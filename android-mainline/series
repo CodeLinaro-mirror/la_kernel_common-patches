@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 94f0b2d4a1d0c Linux v5.13-rc6-2-g94f0b2d4a1d0c
-# Matches android-mainline 80af3825b7d4e ("ANDROID: minor fixups of xt_IDLETIMER support")
+# Matches android-mainline 1f3d36b19a449 ("ANDROID: Revert "bpf: program: Refuse non-O_RDWR flags in BPF_OBJ_GET"")
 #
 Revert-block-grant-IOPRIO_CLASS_RT-to-CAP_SYS_NICE.patch
 Revert-arm64-dts-qcom-sdm845-db845c-Fix-hdmi-nodes.patch
@@ -14,6 +14,7 @@ Revert-binder-Prevent-context-manager-from-incrementing-ref-0.patch
 Revert-Revert-tty-serial-samsung_tty-build-it-for-any-platform.patch
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch
 _____ANNOTATION-pending-upstream_____.patch
+ANDROID-Revert-bpf-program-Refuse-non-O_RDWR-flags-in-BPF_OBJ_GET.patch
 FROMLIST-clk-versatile-remove-dependency-on-ARCH_.patch
 FROMLIST-fs-Generic-function-to-convert-iocb-to-rw-flags.patch
 UPSTREAM-fuse-fix-matching-of-FUSE_DEV_IOC_CLONE-command.patch
