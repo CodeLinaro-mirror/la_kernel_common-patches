@@ -21,6 +21,7 @@ ln: cannot create symbolic link from '../../../../usb_gadget/g1/functions/ffs.ad
 
 [CPNOTE: 21/05/21] Lee: Prodded the MLs
 [CPNOTE: 26/05/21] Lee: Pinged the author privately
+[CPNOTE: 21/06/21] Lee: Maciej is still planning on pushing this forward
 
 Test: With this change b.2 is owned by system:system and the ln succeeds.
 Link: https://lore.kernel.org/lkml/20210123205516.2738060-1-zenczykowski@gmail.com/

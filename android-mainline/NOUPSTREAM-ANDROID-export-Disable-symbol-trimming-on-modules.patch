@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Quentin Perret <qperret@google.com>
 Date: Fri, 15 May 2020 10:18:08 +0100
-Subject: ANDROID: export: Disable symbol trimming on modules
+Subject: NOUPSTREAM: ANDROID: export: Disable symbol trimming on modules
 
 Trimming non-whitelisted symbols from modules will be useful once we
 introduce GKI modules, but in the meantime it causes pain downstream for
@@ -15,6 +15,7 @@ system), let's simply disable the trimming for all modules altogether,
 and get things unblocked for GKI 1.0.
 
 [CPNOTE: 16/06/21] Lee: Reached out to the author for status
+[CPNOTE: 21/06/21] Lee: GKI vendor related code
 
 Bug: 148277666
 Signed-off-by: Quentin Perret <qperret@google.com>
