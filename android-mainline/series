@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 94f0b2d4a1d0c Linux v5.13-rc6-2-g94f0b2d4a1d0c
-# Matches android-mainline 1f3d36b19a449 ("ANDROID: Revert "bpf: program: Refuse non-O_RDWR flags in BPF_OBJ_GET"")
+# Applies onto upstream 13311e74253fe Linux v5.13-rc7
+# Matches android-mainline 377f65b6317d8 ("Merge tag 'v5.13-rc7' into android-mainline")
 #
 Revert-block-grant-IOPRIO_CLASS_RT-to-CAP_SYS_NICE.patch
 Revert-arm64-dts-qcom-sdm845-db845c-Fix-hdmi-nodes.patch

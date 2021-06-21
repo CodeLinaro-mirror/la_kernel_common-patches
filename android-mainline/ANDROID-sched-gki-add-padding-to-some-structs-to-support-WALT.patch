@@ -35,7 +35,7 @@ diff --git a/include/linux/arch_topology.h b/include/linux/arch_topology.h
  
  void topology_normalize_cpu_scale(void);
  int topology_update_cpu_topology(void);
-@@ -67,6 +68,8 @@ struct cpu_topology {
+@@ -66,6 +67,8 @@ struct cpu_topology {
  	cpumask_t thread_sibling;
  	cpumask_t core_sibling;
  	cpumask_t llc_sibling;

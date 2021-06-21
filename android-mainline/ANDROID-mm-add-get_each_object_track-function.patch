@@ -73,7 +73,7 @@ diff --git a/mm/slab.h b/mm/slab.h
 diff --git a/mm/slub.c b/mm/slub.c
 --- a/mm/slub.c
 +++ b/mm/slub.c
-@@ -200,22 +200,6 @@ static inline bool kmem_cache_has_cpu_partial(struct kmem_cache *s)
+@@ -201,22 +201,6 @@ static inline bool kmem_cache_has_cpu_partial(struct kmem_cache *s)
  /* Use cmpxchg_double */
  #define __CMPXCHG_DOUBLE	((slab_flags_t __force)0x40000000U)
  
@@ -96,7 +96,7 @@ diff --git a/mm/slub.c b/mm/slub.c
  #ifdef CONFIG_SYSFS
  static int sysfs_slab_add(struct kmem_cache *);
  static int sysfs_slab_alias(struct kmem_cache *, const char *);
-@@ -585,6 +569,39 @@ static struct track *get_track(struct kmem_cache *s, void *object,
+@@ -586,6 +570,39 @@ static struct track *get_track(struct kmem_cache *s, void *object,
  	return kasan_reset_tag(p + alloc);
  }
  
