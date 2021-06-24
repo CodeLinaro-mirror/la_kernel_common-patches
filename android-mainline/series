@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 13311e74253fe Linux v5.13-rc7
-# Matches android-mainline 377f65b6317d8 ("Merge tag 'v5.13-rc7' into android-mainline")
+# Matches android-mainline e948ede1b3d9d ("ANDROID: mmc: core: Remove left-over MMC_PM_IGNORE_PM_NOTIFY definition")
 #
 Revert-block-grant-IOPRIO_CLASS_RT-to-CAP_SYS_NICE.patch
 Revert-arm64-dts-qcom-sdm845-db845c-Fix-hdmi-nodes.patch
@@ -255,7 +255,6 @@ ANDROID-scsi-ufs-add-UFSHCD_QUIRK_KEYS_IN_PRDT.patch
 ANDROID-export-bkops-and-query-flag-query-functions.patch
 ANDROID-scsi-ufs-set-crypto-keyslot-before-prepare_command.patch
 _____ANNOTATION-MMC-driver-changes_____.patch
-ANDROID-mmc-core-Add-ignore-mmc-pm-notify-functionality.patch
 ANDROID-mmc-support-hardware-that-takes-key-directly.patch
 _____ANNOTATION-block-changes_____.patch
 ANDROID-virtio_blk-Remove-BUG_ON-for-discard-zero-ops.patch
