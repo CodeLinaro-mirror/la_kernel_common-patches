@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 13311e74253fe Linux v5.13-rc7
-# Matches android-mainline e948ede1b3d9d ("ANDROID: mmc: core: Remove left-over MMC_PM_IGNORE_PM_NOTIFY definition")
+# Matches android-mainline 3734b68ca74c3 ("ANDROID: GKI: Add support for a GKI_BUILD_CONFIG_FRAGMENT")
 #
 Revert-block-grant-IOPRIO_CLASS_RT-to-CAP_SYS_NICE.patch
 Revert-arm64-dts-qcom-sdm845-db845c-Fix-hdmi-nodes.patch
@@ -45,6 +45,12 @@ FROMLIST-ext4-support-direct-I-O-with-fscrypt-using-blk-crypto.patch
 FROMLIST-f2fs-support-direct-I-O-with-fscrypt-using-blk-crypto.patch
 FROMLIST-fs-ext4-namei-trivial-Fix-a-couple-of-small-whitespace-issues.patch
 FROMLIST-irqchip-qcom-pdc-Allow-QCOM_PDC-to-be-loadable-as-a-permanent-module.patch
+FROMLIST-bootconfig-Change-array-value-to-use-child-node.patch
+FROMLIST-bootconfig-Support-mixing-a-value-and-subkeys-under-a-key.patch
+FROMLIST-tools-bootconfig-Support-mixed-value-and-subkey-test-cases.patch
+FROMLIST-docs-bootconfig-Update-for-mixing-value-and-subkeys.patch
+FROMLIST-bootconfig-Share-the-checksum-function-with-tools.patch
+FROMGIT-cgroup-make-per-cgroup-pressure-stall-tracking-configurable.patch
 NOUPSTREAM-FROMLIST-scsi-ufs-Export-query-request-interfaces.patch
 _____ANNOTATION-binder-changes_____.patch
 ANDROID-binder-add-support-for-RT-prio-inheritance.patch
@@ -165,7 +171,6 @@ ANDROID-use-ANDROID_OEM_DATA-for-OEM-data.patch
 ANDROID-sched-fair-Sync-task-util-for-strf-hook.patch
 ANDROID-percpu-Export-per_cpu_ptr_to_phys-for-loadable-modules.patch
 ANDROID-sched-time-Export-symbols-needed-for-schedutil-module.patch
-ANDROID-make-per-cgroup-PSI-tracking-configurable.patch
 ANDROID-sched-fair-Do-not-sync-task-util-with-SD_BALANCE_FORK.patch
 ANDROID-sched-core-Move-en-dequeue-hooks-before-related-callbacks.patch
 ANDROID-cpuidle-Move-vendor-hook-to-enter-proper-state.patch
