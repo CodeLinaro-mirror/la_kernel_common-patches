@@ -21,9 +21,9 @@ Signed-off-by: Lee Jones <lee.jones@linaro.org>
 ---
  drivers/staging/android/Kconfig       |  11 ++
  drivers/staging/android/Makefile      |   1 +
- drivers/staging/android/debug_kinfo.c | 179 ++++++++++++++++++++++++++
- drivers/staging/android/debug_kinfo.h |  63 +++++++++
- 4 files changed, 254 insertions(+)
+ drivers/staging/android/debug_kinfo.c | 188 ++++++++++++++++++++++++++
+ drivers/staging/android/debug_kinfo.h |  69 ++++++++++
+ 4 files changed, 269 insertions(+)
  create mode 100644 drivers/staging/android/debug_kinfo.c
  create mode 100644 drivers/staging/android/debug_kinfo.h
 
@@ -60,7 +60,7 @@ diff --git a/drivers/staging/android/debug_kinfo.c b/drivers/staging/android/deb
 new file mode 100644
 --- /dev/null
 +++ b/drivers/staging/android/debug_kinfo.c
-@@ -0,0 +1,179 @@
+@@ -0,0 +1,188 @@
 +// SPDX-License-Identifier: GPL-2.0
 +/*
 + * debug_kinfo.c - backup kernel information for bootloader usage
@@ -173,6 +173,11 @@ new file mode 100644
 +		return -ENODEV;
 +	}
 +
++	/* Need to wait for reserved memory to be mapped */
++	if (!rmem->priv) {
++		return -EPROBE_DEFER;
++	}
++
 +	if (!rmem->base || !rmem->size) {
 +		dev_warn(&pdev->dev, "unexpected reserved memory\n");
 +		return -EINVAL;
@@ -216,6 +221,10 @@ new file mode 100644
 +	info->thread_size = THREAD_SIZE;
 +	info->swapper_pg_dir_pa = (u64)__pa_symbol(swapper_pg_dir);
 +	strlcpy(info->last_uts_release, init_utsname()->release, sizeof(info->last_uts_release));
++	info->enabled_modules_tree_lookup = IS_ENABLED(CONFIG_MODULES_TREE_LOOKUP);
++	info->mod_core_layout_offset = offsetof(struct module, core_layout);
++	info->mod_init_layout_offset = offsetof(struct module, init_layout);
++	info->mod_kallsyms_offset = offsetof(struct module, kallsyms);
 +
 +	update_kernel_all_info(all_info);
 +
@@ -244,7 +253,7 @@ diff --git a/drivers/staging/android/debug_kinfo.h b/drivers/staging/android/deb
 new file mode 100644
 --- /dev/null
 +++ b/drivers/staging/android/debug_kinfo.h
-@@ -0,0 +1,63 @@
+@@ -0,0 +1,69 @@
 +// SPDX-License-Identifier: GPL-2.0
 +/*
 + * debug_kinfo.h - backup kernel information for bootloader usage
@@ -299,6 +308,12 @@ new file mode 100644
 +
 +	/* Info of running build */
 +	__u8 build_info[BUILD_INFO_LEN];
++
++	/* For module kallsyms */
++	__u32 enabled_modules_tree_lookup;
++	__u32 mod_core_layout_offset;
++	__u32 mod_init_layout_offset;
++	__u32 mod_kallsyms_offset;
 +} __packed;
 +
 +struct kernel_all_info {

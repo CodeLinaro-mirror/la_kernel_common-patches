@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 13311e74253fe Linux v5.13-rc7
-# Matches android-mainline 3734b68ca74c3 ("ANDROID: GKI: Add support for a GKI_BUILD_CONFIG_FRAGMENT")
+# Matches android-mainline 3334b77042b04 ("ANDROID: Kleaf: initial bazel based GKI kernel build")
 #
 Revert-block-grant-IOPRIO_CLASS_RT-to-CAP_SYS_NICE.patch
 Revert-arm64-dts-qcom-sdm845-db845c-Fix-hdmi-nodes.patch
@@ -307,6 +307,7 @@ _____ANNOTATION-Android-kconfigs-and-build-scripts_____.patch
 ANDROID-GKI-Supply-Amlogic-SoCs-Config-Fragment-everything-as-modules.patch
 ANDROID-GKI-Supply-Qualcomm-DragonBoard-845c-Config-Fragment.patch
 ANDROID-GKI-Supply-RockPi-4-Config-Fragment.patch
+ANDROID-Kleaf-initial-bazel-based-GKI-kernel-build.patch
 ANDROID-Create-build.config.-file-hierarchy.patch
 ANDROID-gki_defconfig-initial-config.patch
 ANDROID-init-GKI-add-GKI_HACKS_TO_FIX.patch
