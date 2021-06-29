@@ -21,9 +21,9 @@ Signed-off-by: Lee Jones <lee.jones@linaro.org>
 ---
  drivers/staging/android/Kconfig       |  11 ++
  drivers/staging/android/Makefile      |   1 +
- drivers/staging/android/debug_kinfo.c | 188 ++++++++++++++++++++++++++
- drivers/staging/android/debug_kinfo.h |  69 ++++++++++
- 4 files changed, 269 insertions(+)
+ drivers/staging/android/debug_kinfo.c | 195 ++++++++++++++++++++++++++
+ drivers/staging/android/debug_kinfo.h |  71 ++++++++++
+ 4 files changed, 278 insertions(+)
  create mode 100644 drivers/staging/android/debug_kinfo.c
  create mode 100644 drivers/staging/android/debug_kinfo.h
 
@@ -60,7 +60,7 @@ diff --git a/drivers/staging/android/debug_kinfo.c b/drivers/staging/android/deb
 new file mode 100644
 --- /dev/null
 +++ b/drivers/staging/android/debug_kinfo.c
-@@ -0,0 +1,188 @@
+@@ -0,0 +1,195 @@
 +// SPDX-License-Identifier: GPL-2.0
 +/*
 + * debug_kinfo.c - backup kernel information for bootloader usage
@@ -75,6 +75,7 @@ new file mode 100644
 +#include <linux/module.h>
 +#include <linux/of_address.h>
 +#include <linux/of_reserved_mem.h>
++#include <linux/pgtable.h>
 +#include "debug_kinfo.h"
 +
 +/*
@@ -225,7 +226,13 @@ new file mode 100644
 +	info->mod_core_layout_offset = offsetof(struct module, core_layout);
 +	info->mod_init_layout_offset = offsetof(struct module, init_layout);
 +	info->mod_kallsyms_offset = offsetof(struct module, kallsyms);
-+
++#if defined(CONFIG_MODULES) && defined(MODULES_VADDR)
++	info->module_start_va = MODULES_VADDR;
++	info->module_end_va = MODULES_END;
++#else
++	info->module_start_va = VMALLOC_START;
++	info->module_end_va = VMALLOC_END;
++#endif
 +	update_kernel_all_info(all_info);
 +
 +	return 0;
@@ -253,7 +260,7 @@ diff --git a/drivers/staging/android/debug_kinfo.h b/drivers/staging/android/deb
 new file mode 100644
 --- /dev/null
 +++ b/drivers/staging/android/debug_kinfo.h
-@@ -0,0 +1,69 @@
+@@ -0,0 +1,71 @@
 +// SPDX-License-Identifier: GPL-2.0
 +/*
 + * debug_kinfo.h - backup kernel information for bootloader usage
@@ -314,6 +321,8 @@ new file mode 100644
 +	__u32 mod_core_layout_offset;
 +	__u32 mod_init_layout_offset;
 +	__u32 mod_kallsyms_offset;
++	__u64 module_start_va;
++	__u64 module_end_va;
 +} __packed;
 +
 +struct kernel_all_info {

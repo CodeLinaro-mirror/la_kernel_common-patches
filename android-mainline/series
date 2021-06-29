@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 62fb9874f5da5 Linux v5.13
-# Matches android-mainline 7c4aaf7f0dc1c ("Merge tag 'v5.13' into android-mainline")
+# Matches android-mainline f0c48487a5a7a ("ANDROID: kernel: add module info for debug_kinfo")
 #
 Revert-block-grant-IOPRIO_CLASS_RT-to-CAP_SYS_NICE.patch
 Revert-arm64-dts-qcom-sdm845-db845c-Fix-hdmi-nodes.patch
