@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 625acffd7ae2c Linux v5.13-rc7-111-g625acffd7ae2c
-# Matches android-mainline d814dfca936c0 ("Merge 625acffd7ae2 ("Merge tag 's390-5.13-5' of git://git.kernel.org/pub/scm/linux/kernel/git/s390/linux") into android-mainline")
+# Applies onto upstream 62fb9874f5da5 Linux v5.13
+# Matches android-mainline 7c4aaf7f0dc1c ("Merge tag 'v5.13' into android-mainline")
 #
 Revert-block-grant-IOPRIO_CLASS_RT-to-CAP_SYS_NICE.patch
 Revert-arm64-dts-qcom-sdm845-db845c-Fix-hdmi-nodes.patch
