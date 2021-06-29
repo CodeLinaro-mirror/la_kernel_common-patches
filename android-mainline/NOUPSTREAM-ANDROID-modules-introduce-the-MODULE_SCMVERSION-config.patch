@@ -108,7 +108,7 @@ diff --git a/init/Kconfig b/init/Kconfig
 diff --git a/kernel/module.c b/kernel/module.c
 --- a/kernel/module.c
 +++ b/kernel/module.c
-@@ -738,6 +738,7 @@ static struct module_attribute modinfo_##field = {                    \
+@@ -742,6 +742,7 @@ static struct module_attribute modinfo_##field = {                    \
  
  MODINFO_ATTR(version);
  MODINFO_ATTR(srcversion);
@@ -116,7 +116,7 @@ diff --git a/kernel/module.c b/kernel/module.c
  
  static char last_unloaded_module[MODULE_NAME_LEN+1];
  
-@@ -1202,6 +1203,7 @@ static struct module_attribute *modinfo_attrs[] = {
+@@ -1206,6 +1207,7 @@ static struct module_attribute *modinfo_attrs[] = {
  	&module_uevent,
  	&modinfo_version,
  	&modinfo_srcversion,
