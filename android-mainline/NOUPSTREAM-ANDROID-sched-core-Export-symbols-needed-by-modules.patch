@@ -1,12 +1,14 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Satya Durga Srinivasu Prabhala <satyap@codeaurora.org>
 Date: Wed, 25 Nov 2020 04:25:03 -0800
-Subject: ANDROID: sched/core: Export symbols needed by modules
+Subject: NOUPSTREAM: ANDROID: sched/core: Export symbols needed by modules
 
 Below symbols would be used by vendor modules to make better placement
 decisions when respective hooks are registered.
 	1. uclamp_eff_value
 	2. idle_cpu
+
+[CPNOTE: 30/06/21] Lee: Vendor GKI exports
 
 Bug: 174219212
 Change-Id: I2b41ce9a7c3fb67a8170c5c253985c722f06e85a

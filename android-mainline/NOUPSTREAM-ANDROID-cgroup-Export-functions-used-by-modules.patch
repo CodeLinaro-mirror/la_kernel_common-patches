@@ -1,12 +1,14 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Abhijeet Dharmapurikar <adharmap@codeaurora.org>
 Date: Fri, 11 Dec 2020 16:42:56 -0800
-Subject: ANDROID: cgroup: Export functions used by modules
+Subject: NOUPSTREAM: ANDROID: cgroup: Export functions used by modules
 
 Below symbols would be used by vendor modules for tracking tasks
 in various cgroups
 	1. cgroup_taskset_first
 	2. cgroup_taskset_next
+
+[CPNOTE: 30/06/21] Lee: Vendor GKI exports
 
 Bug: 175045928
 Change-Id: I6d89148eb4c71174a02a27acab196ff940be9082

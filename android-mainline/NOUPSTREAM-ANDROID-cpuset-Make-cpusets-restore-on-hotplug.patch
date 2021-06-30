@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Riley Andrews <riandrews@google.com>
 Date: Tue, 6 Sep 2016 15:16:25 -0700
-Subject: ANDROID: cpuset: Make cpusets restore on hotplug
+Subject: NOUPSTREAM: ANDROID: cpuset: Make cpusets restore on hotplug
 
 This deliberately changes the behavior of the per-cpuset
 cpus file to not be effected by hotplug. When a cpu is offlined,
@@ -10,6 +10,8 @@ if the cpuset originally requested that that cpu was part of the cpuset,
 that cpu will be restored to the cpuset. The cpus files still
 have to be hierachical, but the ranges no longer have to be out of
 the currently online cpus, just the physically present cpus.
+
+[CPNOTE: 30/06/21] Lee: Vendor GKI exports
 
 Bug: 174125747
 Bug: 120444281
@@ -21,8 +23,8 @@ Signed-off-by: Amit Pundir <amit.pundir@linaro.org>
 [satyap@codeaurora.org: port to android-mainline kernel]
 Signed-off-by: Satya Durga Srinivasu Prabhala <satyap@codeaurora.org>
 ---
- kernel/cgroup/cpuset.c | 31 ++++++++++++++++++++++---------
- 1 file changed, 22 insertions(+), 9 deletions(-)
+ kernel/cgroup/cpuset.c | 39 ++++++++++++++++++++++++++-------------
+ 1 file changed, 26 insertions(+), 13 deletions(-)
 
 diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
 --- a/kernel/cgroup/cpuset.c
@@ -96,23 +98,35 @@ diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
  	}
  }
  
-@@ -1520,17 +1528,18 @@ static int update_cpumask(struct cpuset *cs, struct cpuset *trialcs,
+@@ -1512,25 +1520,26 @@ static int update_cpumask(struct cpuset *cs, struct cpuset *trialcs,
+ 		return -EACCES;
+ 
+ 	/*
+-	 * An empty cpus_allowed is ok only if the cpuset has no tasks.
++	 * An empty cpus_requested is ok only if the cpuset has no tasks.
+ 	 * Since cpulist_parse() fails on an empty mask, we special case
+ 	 * that parsing.  The validate_change() call ensures that cpusets
+ 	 * with tasks have cpus.
+ 	 */
  	if (!*buf) {
- 		cpumask_clear(trialcs->cpus_allowed);
+-		cpumask_clear(trialcs->cpus_allowed);
++		cpumask_clear(trialcs->cpus_requested);
  	} else {
 -		retval = cpulist_parse(buf, trialcs->cpus_allowed);
 +		retval = cpulist_parse(buf, trialcs->cpus_requested);
  		if (retval < 0)
  			return retval;
- 
+-
 -		if (!cpumask_subset(trialcs->cpus_allowed,
 -				    top_cpuset.cpus_allowed))
-+		if (!cpumask_subset(trialcs->cpus_requested, cpu_present_mask))
- 			return -EINVAL;
-+
-+		cpumask_and(trialcs->cpus_allowed, trialcs->cpus_requested, cpu_active_mask);
+-			return -EINVAL;
  	}
  
++	if (!cpumask_subset(trialcs->cpus_requested, cpu_present_mask))
++		return -EINVAL;
++
++	cpumask_and(trialcs->cpus_allowed, trialcs->cpus_requested, cpu_active_mask);
++
  	/* Nothing to do if the cpus didn't change */
 -	if (cpumask_equal(cs->cpus_allowed, trialcs->cpus_allowed))
 +	if (cpumask_equal(cs->cpus_requested, trialcs->cpus_requested))

@@ -1,9 +1,12 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Rick Yiu <rickyiu@google.com>
 Date: Fri, 16 Oct 2020 23:01:16 +0800
-Subject: ANDROID: sched: Export symbols for vendor EAS wakup path function
+Subject: NOUPSTREAM: ANDROID: sched: Export symbols for vendor EAS wakup path
+ function
 
 It needs to export some symbols so that vendor module could reference.
+
+[CPNOTE: 30/06/21] Lee: Vendor GKI exports
 
 Bug: 170507310
 Signed-off-by: Rick Yiu <rickyiu@google.com>

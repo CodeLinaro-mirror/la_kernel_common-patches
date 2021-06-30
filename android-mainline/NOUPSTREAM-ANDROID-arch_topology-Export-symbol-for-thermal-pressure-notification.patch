@@ -1,12 +1,14 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Wei Wang <wvw@google.com>
 Date: Tue, 3 Nov 2020 21:46:15 -0800
-Subject: ANDROID: arch_topology: Export symbol for thermal pressure
- notification
+Subject: NOUPSTREAM: ANDROID: arch_topology: Export symbol for thermal
+ pressure notification
 
 Vendor cooling device driver need
 arch_set_thermal_pressure/topology_set_thermal_pressure to notify
 scheduler for thermal limit change.
+
+[CPNOTE: 30/06/21] Lee: Vendor GKI export
 
 Test: boot and check trace
 Bug: 172387671

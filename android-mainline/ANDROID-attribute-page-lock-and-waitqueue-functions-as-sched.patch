@@ -34,6 +34,8 @@ function like this.
            <...>-329   (  329) [000] d..3   124.210435: sched_blocked_reason: pid=538 iowait=0 caller=worker_thread+0x378/0x470
   kworker/u16:13-538   (  538) [007] d..3   124.210450: sched_blocked_reason: pid=6 iowait=0 caller=worker_thread+0x378/0x470
 
+[CPNOTE: 30/06/21] Lee: Requested more information (useful/upstreamble) from the author
+
 Test: build pass and boot to home.
 Bug: 144961676
 Bug: 144713689

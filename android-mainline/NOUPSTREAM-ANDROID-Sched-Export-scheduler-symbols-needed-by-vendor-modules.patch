@@ -1,10 +1,13 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Shaleen Agrawal <shalagra@codeaurora.org>
 Date: Mon, 26 Oct 2020 18:23:50 -0700
-Subject: ANDROID: Sched: Export scheduler symbols needed by vendor modules
+Subject: NOUPSTREAM: ANDROID: Sched: Export scheduler symbols needed by vendor
+ modules
 
 Need to export internal scheduler symbols to facilitate vendor module
 with scheduler based value-adds.
+
+[CPNOTE: 30/06/21] Lee: Vendor GKI exports
 
 Bug: 173725277
 Change-Id: I021f09097dfc1480abcc998cc8e05e75b2ee828b

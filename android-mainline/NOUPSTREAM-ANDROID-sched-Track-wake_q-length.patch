@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Quentin Perret <qperret@google.com>
 Date: Tue, 24 Nov 2020 15:33:49 +0000
-Subject: ANDROID: sched: Track wake_q length
+Subject: NOUPSTREAM: ANDROID: sched: Track wake_q length
 
 Some partners have value-adds based on aosp/540066, which cannot be
 carried in ACK in its entirety as it no longer makes sense as-is (the
@@ -16,6 +16,8 @@ sibling_count_hint argument to the select_task_rq callbacks.
 
 Modules needing to access the wake_q length can do so by dereferencing
 p->wake_q_head in the wake-up path when it is non-NULL.
+
+[CPNOTE: 30/06/21] Lee: Vendor specific reference counting
 
 Bug: 173981591
 Signed-off-by: Quentin Perret <qperret@google.com>
