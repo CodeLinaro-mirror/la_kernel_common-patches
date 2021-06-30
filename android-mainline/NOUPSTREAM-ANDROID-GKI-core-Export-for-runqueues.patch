@@ -1,13 +1,15 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Abhilasha Rao <abhilasha.hv@samsung.corp-partner.google.com>
 Date: Wed, 29 Jul 2020 15:38:58 +0530
-Subject: ANDROID: GKI: core: Export for runqueues
+Subject: NOUPSTREAM: ANDROID: GKI: core: Export for runqueues
 
     - Add EXPORT_SYMBOL_GPL for runqueues().
 
     - This API is required by loadable driver module,to get number of
     jobs in the run queue (state R) or waiting for disk I/O (state D)
     averaged over 1 min.
+
+[CPNOTE: 30/06/21] Lee: Vendor GKI exports
 
 Signed-off-by: Abhilasha Rao <abhilasha.hv@samsung.corp-partner.google.com>
 Bug: 158067689

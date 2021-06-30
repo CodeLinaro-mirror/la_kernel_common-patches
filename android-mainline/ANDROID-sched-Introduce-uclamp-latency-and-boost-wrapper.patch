@@ -10,6 +10,8 @@ proposed by Patrick.
 While at it, introduce uclamp_boosted() which returns true only when a
 task has a non-null min-clamp.
 
+[CPNOTE: 30/06/21] Lee: Hoping for an upstream alternative (conversation died)
+
 Change-Id: I5fc747da8b58625257a6604a3c88487b657fbe7a
 Suggested-by: Patrick Bellasi <patrick.bellasi@arm.com>
 Signed-off-by: Quentin Perret <quentin.perret@arm.com>

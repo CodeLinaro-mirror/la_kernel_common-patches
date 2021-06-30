@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Quentin Perret <qperret@google.com>
 Date: Fri, 5 Jun 2020 09:06:50 +0100
-Subject: ANDROID: sched: Allow EAS without schedutil
+Subject: NOUPSTREAM: ANDROID: sched: Allow EAS without schedutil
 
 This effectively reverts 531b5c9f5cd0 ("sched/topology: Make Energy
 Aware Scheduling depend on schedutil"), and updates the documentation
@@ -12,7 +12,10 @@ govenor, but would like to keep EAS enabled.
 
 Remove the hard dependency between them.
 
+[CPNOTE: 30/06/21] Lee: Attempt was made to upstream - it was NACKed
+
 Bug: 157580690
+Link: https://lore.kernel.org/lkml/20200507181012.29791-1-qperret@google.com/
 Signed-off-by: Quentin Perret <qperret@google.com>
 Change-Id: Ied1c5aba6b692e26776b3e2c050780a67cc5bae1
 ---

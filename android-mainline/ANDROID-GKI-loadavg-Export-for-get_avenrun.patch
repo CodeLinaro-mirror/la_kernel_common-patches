@@ -10,6 +10,8 @@ Subject: ANDROID: GKI: loadavg: Export for get_avenrun
     to get Number of jobs in the run queue  (state R) or waiting
     for disk I/O(state D) averaged over 1 min.
 
+[CPNOTE: 30/06/21] Lee: get_avenrun() is not in the XML files - asked Todd for a revert
+
 Signed-off-by: Abhilasha Rao <abhilasha.hv@samsung.corp-partner.google.com>
 Signed-off-by: Todd Kjos <tkjos@google.com>
 Bug: 158067689

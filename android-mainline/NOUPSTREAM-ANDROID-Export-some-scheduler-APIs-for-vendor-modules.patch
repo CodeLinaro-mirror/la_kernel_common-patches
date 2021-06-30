@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Choonghoon Park <choong.park@samsung.com>
 Date: Mon, 27 Jul 2020 13:34:32 +0900
-Subject: ANDROID: Export some scheduler APIs for vendor modules
+Subject: NOUPSTREAM: ANDROID: Export some scheduler APIs for vendor modules
 
 Make some scheduler APIs exports to allow vendor
 modules to use them. It is necessary for the modules
@@ -23,6 +23,8 @@ to migrate tasks as they want.
 
   stop_one_cpu_nowait:
     To move a queued task, stopper should be used.
+
+[CPNOTE: 30/06/21] Lee: Vendor GKI exports
 
 Bug: 155241766
 

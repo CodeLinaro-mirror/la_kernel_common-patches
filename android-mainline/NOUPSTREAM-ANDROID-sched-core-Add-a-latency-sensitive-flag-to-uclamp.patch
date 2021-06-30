@@ -1,7 +1,8 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Quentin Perret <quentin.perret@arm.com>
 Date: Tue, 30 Jul 2019 13:54:00 +0100
-Subject: ANDROID: sched/core: Add a latency-sensitive flag to uclamp
+Subject: NOUPSTREAM: ANDROID: sched/core: Add a latency-sensitive flag to
+ uclamp
 
 Add a 'latency_sensitive' flag to uclamp in order to express the need
 for some tasks to find a CPU where they can wake-up quickly. This is not
@@ -16,6 +17,9 @@ latency_sensitive set to false, regardless of the parent.
 In essence, this is similar to SchedTune's prefer-idle flag which was
 used in android-4.19 and prior.
 
+[CPNOTE: 29/06/21] Lee: Revert once an alternative lands upstream
+
+Bug: 120440300
 Change-Id: I722d8ecabb428bb7b95a5b54bc70a87f182dde2a
 Signed-off-by: Quentin Perret <quentin.perret@arm.com>
 ---
