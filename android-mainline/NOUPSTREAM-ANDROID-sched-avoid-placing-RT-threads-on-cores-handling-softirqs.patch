@@ -1,10 +1,13 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: John Dias <joaodias@google.com>
 Date: Thu, 15 Sep 2016 08:52:27 -0700
-Subject: ANDROID: sched: avoid placing RT threads on cores handling softirqs
+Subject: NOUPSTREAM: ANDROID: sched: avoid placing RT threads on cores
+ handling softirqs
 
 In certain audio use cases, scheduling RT threads on cores that are
 handling softirqs can lead to glitches. Prevent this behavior.
+
+[CPNOTE: 30/06/21] Lee: Still required, but potentially use PREEMPT_RT in Android to solve (big job)
 
 Bug: 31501544
 Bug: 168521633

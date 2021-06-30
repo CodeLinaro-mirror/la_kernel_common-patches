@@ -1,11 +1,13 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Satya Durga Srinivasu Prabhala <satyap@codeaurora.org>
 Date: Tue, 17 Nov 2020 21:16:31 -0800
-Subject: ANDROID: Sched: Export sched_feat_keys symbol needed by vendor
- modules
+Subject: NOUPSTREAM: ANDROID: Sched: Export sched_feat_keys symbol needed by
+ vendor modules
 
 Export sched_feat_keys to check Sched feature is enabled or not
 from vendor modules.
+
+[CPNOTE: 30/06/21] Lee: Vendor GKI exports
 
 Bug: 173559623
 Change-Id: Id03483149f39bfc3e3a18ea56736a84d824a53f7

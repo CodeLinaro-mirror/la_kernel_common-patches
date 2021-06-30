@@ -1,7 +1,8 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Satya Durga Srinivasu Prabhala <satyap@codeaurora.org>
 Date: Wed, 28 Oct 2020 00:02:04 -0700
-Subject: ANDROID: sched: gki: add padding to some structs to support WALT
+Subject: NOUPSTREAM: ANDROID: sched: gki: add padding to some structs to
+ support WALT
 
 Add padding to below structs to support WALT based accounting:
 	1. struct cpu_topology
@@ -13,6 +14,8 @@ Add padding to below structs to support WALT based accounting:
 
 To accommodate potential future changes, reserving more memory than
 what WALT needs today.
+
+[CPNOTE: 30/06/21] Lee: Vendor GKI related changes
 
 Bug: 171858786
 Change-Id: If6d901174fc7963be3ae44daa799cb2953669ec1

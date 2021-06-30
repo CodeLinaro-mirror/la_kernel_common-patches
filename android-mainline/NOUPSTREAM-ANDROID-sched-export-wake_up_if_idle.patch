@@ -1,9 +1,11 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Lina Iyer <ilina@codeaurora.org>
 Date: Tue, 15 Sep 2020 16:24:01 -0600
-Subject: ANDROID: sched: export wake_up_if_idle()
+Subject: NOUPSTREAM: ANDROID: sched: export wake_up_if_idle()
 
 Enable idle drivers to wakeup idle CPUs by exporting wake_up_if_idle().
+
+[CPNOTE: 30/06/21] Lee: Vendor GKI exports
 
 Bug: 169136276
 Signed-off-by: Lina Iyer <ilina@codeaurora.org>

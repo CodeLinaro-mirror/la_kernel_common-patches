@@ -1,10 +1,12 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Prasad Sodagudi <psodagud@codeaurora.org>
 Date: Sat, 16 May 2020 10:38:10 -0700
-Subject: ANDROID: softirq: Export irq_handler_entry tracepoint
+Subject: NOUPSTREAM: ANDROID: softirq: Export irq_handler_entry tracepoint
 
 Export irq_handle_entry tracepoint, so that vendor modules
 can register probes for this tracepoint.
+
+[CPNOTE: 30/06/21] Lee: Vendor GKI exports
 
 Bug: 175806230
 Change-Id: Ieb276e1938ccf819a847cde37d5a25bfa00efe05

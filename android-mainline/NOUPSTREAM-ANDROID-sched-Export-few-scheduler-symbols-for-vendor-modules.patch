@@ -1,7 +1,8 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Pavankumar Kondeti <pkondeti@codeaurora.org>
 Date: Tue, 17 Nov 2020 11:37:48 +0530
-Subject: ANDROID: sched: Export few scheduler symbols for vendor modules
+Subject: NOUPSTREAM: ANDROID: sched: Export few scheduler symbols for vendor
+ modules
 
 The following symbols are exported:
 
@@ -11,6 +12,8 @@ The following symbols are exported:
 
 - migrate_swap(): Brought of NUMA and exported. It is needed to
 migrate tasks running on LITTLE and big CPUs.
+
+[CPNOTE: 30/06/21] Lee: Vendor GKI exports
 
 Bug: 173468448
 Change-Id: I72fb91c49abe365177acc3006ddd038cdb504188

@@ -1,7 +1,8 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Quentin Perret <quentin.perret@arm.com>
 Date: Tue, 30 Jul 2019 13:58:29 +0100
-Subject: ANDROID: sched: Introduce uclamp latency and boost wrapper
+Subject: NOUPSTREAM: ANDROID: sched: Introduce uclamp latency and boost
+ wrapper
 
 Introduce a simple helper to read the latency_sensitive flag from a
 task. It is called uclamp_latency_sensitive() to match the API
@@ -12,6 +13,7 @@ task has a non-null min-clamp.
 
 [CPNOTE: 30/06/21] Lee: Hoping for an upstream alternative (conversation died)
 
+Bug: 120440300
 Change-Id: I5fc747da8b58625257a6604a3c88487b657fbe7a
 Suggested-by: Patrick Bellasi <patrick.bellasi@arm.com>
 Signed-off-by: Quentin Perret <quentin.perret@arm.com>

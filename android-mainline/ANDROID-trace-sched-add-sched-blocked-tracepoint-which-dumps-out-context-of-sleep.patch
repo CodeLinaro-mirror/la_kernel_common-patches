@@ -8,6 +8,8 @@ Declare war on uninterruptible sleep. Add a tracepoint which
 walks the kernel stack and dumps the first non-scheduler function
 called before the scheduler is invoked.
 
+[CPNOTE: 30/06/21] Lee: TODO: Investigate worthiness of upstreaming
+
 Bug: 120445457
 Change-Id: I19e965d5206329360a92cbfe2afcc8c30f65c229
 Signed-off-by: Riley Andrews <riandrews@google.com>
