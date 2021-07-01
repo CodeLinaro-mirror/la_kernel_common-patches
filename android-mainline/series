@@ -165,16 +165,14 @@ NOUPSTREAM-ANDROID-percpu-Export-per_cpu_ptr_to_phys-for-loadable-modules.patch
 NOUPSTREAM-ANDROID-sched-time-Export-symbols-needed-for-schedutil-module.patch
 _____ANNOTATION-uid_sys_stats-support_____.patch
 ANDROID-uid_cputime-Adds-accounting-for-the-cputimes-per-uid.patch
-ANDROID-uid_cputime-add-per-uid-IO-usage-accounting.patch
 ANDROID-taskstats-track-fsync-syscalls.patch
-ANDROID-uid_sys_stats-report-uid_cputime-stats-in-microseconds.patch
 _____ANNOTATION-cpufreq-changes_____.patch
 ANDROID-cpufreq-track-per-task-time-in-state.patch
 ANDROID-cpufreq-create-dummy-cpufreq-driver.patch
 _____ANNOTATION-mm-memory-management-changes_____.patch
 ANDROID-mm-add-a-field-to-store-names-for-private-anonymous-memory.patch
 ANDROID-add-extra-free-kbytes-tunable.patch
-ANDROID-mm-memory.c-export-mm_trace_rss_stat.patch
+NOUPSTREAM-ANDROID-mm-memory.c-export-mm_trace_rss_stat.patch
 ANDROID-mm-Throttle-rss_stat-tracepoint.patch
 ANDROID-GKI-Don-t-compact-data-structures-when-CONFIG_ZSMALLOC-n.patch
 ANDROID-mm-cma-retry-allocations-in-cma_alloc.patch

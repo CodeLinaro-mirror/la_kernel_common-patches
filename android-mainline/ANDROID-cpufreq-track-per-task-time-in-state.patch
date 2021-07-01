@@ -8,6 +8,8 @@ Add time in state data to task structs, and create
 has run at each frequency.
 Create a CONFIG_CPU_FREQ_TIMES option to enable/disable this tracking.
 
+[CPNOTE: 01/07/21] Lee: Requested status on the bug
+
 Bug: 72339335
 Bug: 127641090
 Test: Read /proc/<pid>/time_in_state

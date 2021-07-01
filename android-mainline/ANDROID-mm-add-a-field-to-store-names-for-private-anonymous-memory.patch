@@ -41,6 +41,8 @@ across two vmas at the same time due to a typo, which might
 corrupt the vma list.  Fix it to use tmp instead of end to limit
 the name setting to a single vma at a time.
 
+[CPNOTE: 01/07/21] Lee: Requested status on the bug
+
 Bug: 120441514
 Change-Id: I9aa7b6b5ef536cd780599ba4e2fba8ceebe8b59f
 Signed-off-by: Dmitry Shmidt <dimitrysh@google.com>

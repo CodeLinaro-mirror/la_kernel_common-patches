@@ -12,6 +12,8 @@ any data.
 Add a minimal, fake cpufreq driver that creates a freq table with 2
 frequencies per policy, to allow testing time in state functionality.
 
+[CPNOTE: 01/07/21] Lee: Requested status on the bug
+
 Test: all 3 proc files show reasonable data on cuttlefish
 Test: log shows no errors from bad /proc/uid_time_in_state format
 Bug: 139763108

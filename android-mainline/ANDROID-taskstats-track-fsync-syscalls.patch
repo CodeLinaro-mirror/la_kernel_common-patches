@@ -7,6 +7,8 @@ This adds a counter to the taskstats extended accounting fields, which
 tracks the number of times fsync is called, and then plumbs it through
 to the uid_sys_stats driver.
 
+[CPNOTE: 01/07/21] Lee: Requested status on the bug
+
 Bug: 120442023
 Change-Id: I6c138de5b2332eea70f57e098134d1d141247b3f
 Signed-off-by: Jin Qian <jinqian@google.com>

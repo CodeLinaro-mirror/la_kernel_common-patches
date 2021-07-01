@@ -9,6 +9,8 @@ other ways. However right now, we don't have support for those. Let us
 re introduce the patch to throttle and avoid large number of events
 which are causing data loss.
 
+[CPNOTE: 01/07/21] Lee: Pinged the bug - meant to be going upstream
+
 Bug: 145972256
 
 Change-Id: I4132133aa36163430069b3ca2f57443940fb90b3

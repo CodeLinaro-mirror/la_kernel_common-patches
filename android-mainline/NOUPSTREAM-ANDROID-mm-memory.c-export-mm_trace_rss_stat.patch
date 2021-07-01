@@ -1,11 +1,13 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Yongqin Liu <yongqin.liu@linaro.org>
 Date: Thu, 12 Dec 2019 18:12:01 +0800
-Subject: ANDROID: mm/memory.c: export mm_trace_rss_stat
+Subject: NOUPSTREAM: ANDROID: mm/memory.c: export mm_trace_rss_stat
 
 to workaround following error:
     ERROR: "mm_trace_rss_stat" [drivers/gpu/arm_gpu/mali_kbase.ko] undefined!
 reported when make modules
+
+[CPNOTE: 01/07/21] Lee: Vendor GKI export
 
 Test: test 5.5.0-rc1-mainline with hikey960 with GKI method
 
