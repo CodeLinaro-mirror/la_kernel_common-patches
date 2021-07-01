@@ -35,7 +35,7 @@ diff --git a/include/linux/sched.h b/include/linux/sched.h
  	raw_spinlock_t			pi_lock;
  
  	struct wake_q_node		wake_q;
-+	struct wake_q_head		*wake_q_head;
++	int				wake_q_count;
  
  #ifdef CONFIG_RT_MUTEXES
  	/* PI waiters blocked on a rt_mutex held by this task: */
@@ -73,14 +73,14 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  		/* Task can safely be re-inserted now: */
  		node = node->next;
  		task->wake_q.next = NULL;
-+		task->wake_q_head = head;
++		task->wake_q_count = head->count;
  
  		/*
  		 * wake_up_process() executes a full barrier, which pairs with
  		 * the queueing in wake_q_add() so as not to miss wakeups.
  		 */
  		wake_up_process(task);
-+		task->wake_q_head = NULL;
++		task->wake_q_count = 0;
  		put_task_struct(task);
  	}
  }
