@@ -11,14 +11,16 @@ analysis.
 [CPNOTE: 27/05/21] Lee: Vendor related code - maintain forever
 
 Bug: 162980647
+Bug: 176198732
+Bug: 183690687
 
 Change-Id: I9c2491d524722042e881864488f7b3cf7e903d1e
 Signed-off-by: Park Bumgyu <bumgyu.park@samsung.com>
 ---
- drivers/android/vendor_hooks.c |  2 ++
- drivers/cpuidle/cpuidle.c      |  3 +++
- include/trace/hooks/cpuidle.h  | 20 ++++++++++++++++++++
- 3 files changed, 25 insertions(+)
+ drivers/android/vendor_hooks.c |  3 +++
+ drivers/cpuidle/cpuidle.c      | 14 ++++++++++++--
+ include/trace/hooks/cpuidle.h  | 25 +++++++++++++++++++++++++
+ 3 files changed, 40 insertions(+), 2 deletions(-)
  create mode 100644 include/trace/hooks/cpuidle.h
 
 diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
@@ -32,11 +34,12 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
  #include <trace/hooks/mpam.h>
  #include <trace/hooks/wqlockup.h>
  #include <trace/hooks/debug.h>
-@@ -50,6 +51,7 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_rwsem_read_wait_finish);
+@@ -50,6 +51,8 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_rwsem_read_wait_finish);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_rwsem_write_wait_start);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_rwsem_write_wait_finish);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_sched_show_task);
-+EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_cpu_idle);
++EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_cpu_idle_enter);
++EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_cpu_idle_exit);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_mpam_set);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_find_busiest_group);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_wq_lockup_pool);
@@ -51,19 +54,32 @@ diff --git a/drivers/cpuidle/cpuidle.c b/drivers/cpuidle/cpuidle.c
  
  #include "cpuidle.h"
  
-@@ -228,6 +229,7 @@ int cpuidle_enter_state(struct cpuidle_device *dev, struct cpuidle_driver *drv,
- 	/* Take note of the planned idle state. */
- 	sched_idle_set_state(target_state);
+@@ -202,10 +203,18 @@ int cpuidle_enter_state(struct cpuidle_device *dev, struct cpuidle_driver *drv,
+ {
+ 	int entered_state;
  
-+	trace_android_vh_cpu_idle(0, index, dev->cpu);
- 	trace_cpu_idle(index, dev->cpu);
- 	time_start = ns_to_ktime(local_clock());
+-	struct cpuidle_state *target_state = &drv->states[index];
+-	bool broadcast = !!(target_state->flags & CPUIDLE_FLAG_TIMER_STOP);
++	struct cpuidle_state *target_state;
++	bool broadcast;
+ 	ktime_t time_start, time_end;
  
-@@ -242,6 +244,7 @@ int cpuidle_enter_state(struct cpuidle_device *dev, struct cpuidle_driver *drv,
++	/*
++	 * The vendor hook may modify index, which means target_state and
++	 * broadcast must be assigned after the vendor hook.
++	 */
++	trace_android_vh_cpu_idle_enter(&index, dev);
++	target_state = &drv->states[index];
++	broadcast = !!(target_state->flags & CPUIDLE_FLAG_TIMER_STOP);
++
+ 	/*
+ 	 * Tell the time framework to switch to a broadcast timer because our
+ 	 * local timer will be shut down.  If a local timer is used from another
+@@ -242,6 +251,7 @@ int cpuidle_enter_state(struct cpuidle_device *dev, struct cpuidle_driver *drv,
  	sched_clock_idle_wakeup_event();
  	time_end = ns_to_ktime(local_clock());
  	trace_cpu_idle(PWR_EVENT_EXIT, dev->cpu);
-+	trace_android_vh_cpu_idle(PWR_EVENT_EXIT, entered_state, dev->cpu);
++	trace_android_vh_cpu_idle_exit(entered_state, dev);
  
  	/* The cpu is no longer idle or about to enter idle. */
  	sched_idle_set_state(NULL);
@@ -71,7 +87,7 @@ diff --git a/include/trace/hooks/cpuidle.h b/include/trace/hooks/cpuidle.h
 new file mode 100644
 --- /dev/null
 +++ b/include/trace/hooks/cpuidle.h
-@@ -0,0 +1,20 @@
+@@ -0,0 +1,25 @@
 +/* SPDX-License-Identifier: GPL-2.0 */
 +#undef TRACE_SYSTEM
 +#define TRACE_SYSTEM cpuidle
@@ -84,9 +100,14 @@ new file mode 100644
 +#include <linux/tracepoint.h>
 +#include <trace/hooks/vendor_hooks.h>
 +
-+DECLARE_HOOK(android_vh_cpu_idle,
-+	TP_PROTO(int event, int state, int cpu),
-+	TP_ARGS(event, state, cpu))
++struct cpuidle_device;
++
++DECLARE_HOOK(android_vh_cpu_idle_enter,
++	TP_PROTO(int *state, struct cpuidle_device *dev),
++	TP_ARGS(state, dev))
++DECLARE_HOOK(android_vh_cpu_idle_exit,
++	TP_PROTO(int state, struct cpuidle_device *dev),
++	TP_ARGS(state, dev))
 +
 +#endif /* _TRACE_HOOK_CPUIDLE_H */
 +/* This part must be outside protection */

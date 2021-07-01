@@ -1,9 +1,11 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Abhijeet Dharmapurikar <adharmap@codeaurora.org>
 Date: Fri, 11 Dec 2020 16:53:43 -0800
-Subject: ANDROID: sched: Export key used by module
+Subject: NOUPSTREAM: ANDROID: sched: Export key used by module
 
 sched_uclamp_used will be used by vendor modules for enhancing placements.
+
+[CPNOTE: 01/07/21] Lee: Vendor GKI export
 
 Bug: 175448875
 Change-Id: Ib6aa7839ae4d72de6490e2d1ff92729830830e3b

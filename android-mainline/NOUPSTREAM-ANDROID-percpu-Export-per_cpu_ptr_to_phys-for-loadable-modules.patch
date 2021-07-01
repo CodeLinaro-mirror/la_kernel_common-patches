@@ -1,10 +1,13 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Prasad Sodagudi <psodagud@codeaurora.org>
 Date: Mon, 21 Dec 2020 13:09:29 -0800
-Subject: ANDROID: percpu: Export per_cpu_ptr_to_phys for loadable modules
+Subject: NOUPSTREAM: ANDROID: percpu: Export per_cpu_ptr_to_phys for loadable
+ modules
 
 per_cpu_ptr_to_phys symbols is needed for vendor loadable modules
 to find the per cpu physical address of symbols.
+
+[CPNOTE: 01/07/21] Lee: Vendor GKI export
 
 Bug: 176125613
 Change-Id: Ifc23a8a9cae8eb11c94107eb9b9237a838f830bc

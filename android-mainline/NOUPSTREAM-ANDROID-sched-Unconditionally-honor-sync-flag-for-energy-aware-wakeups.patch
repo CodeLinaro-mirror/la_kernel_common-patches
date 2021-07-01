@@ -39,7 +39,7 @@ diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
  {
  	unsigned long prev_delta = ULONG_MAX, best_delta = ULONG_MAX;
  	struct root_domain *rd = cpu_rq(smp_processor_id())->rd;
-@@ -6743,6 +6743,13 @@ static int find_energy_efficient_cpu(struct task_struct *p, int prev_cpu)
+@@ -6744,6 +6744,13 @@ static int find_energy_efficient_cpu(struct task_struct *p, int prev_cpu)
  	if (!pd || READ_ONCE(rd->overutilized))
  		goto fail;
  
@@ -53,7 +53,7 @@ diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
  	/*
  	 * Energy-aware wake-up happens on the lowest sched_domain starting
  	 * from sd_asym_cpucapacity spanning over this_cpu and prev_cpu.
-@@ -6867,7 +6874,7 @@ select_task_rq_fair(struct task_struct *p, int prev_cpu, int wake_flags)
+@@ -6870,7 +6877,7 @@ select_task_rq_fair(struct task_struct *p, int prev_cpu, int wake_flags)
  		record_wakee(p);
  
  		if (sched_energy_enabled()) {

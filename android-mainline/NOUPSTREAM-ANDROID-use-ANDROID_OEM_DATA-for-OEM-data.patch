@@ -1,11 +1,13 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Todd Kjos <tkjos@google.com>
 Date: Wed, 27 Jan 2021 11:43:47 -0800
-Subject: ANDROID: use ANDROID_OEM_DATA for OEM data
+Subject: NOUPSTREAM: ANDROID: use ANDROID_OEM_DATA for OEM data
 
 Change vendor fields to OEM fields by using
 ANDROID_OEM_DATA when the vendor fields were
 originally requested by an OEM.
+
+[CPNOTE: 01/07/21] Lee: Android vendor code
 
 Bug: 177481081
 Signed-off-by: Todd Kjos <tkjos@google.com>

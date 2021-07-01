@@ -1,13 +1,16 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Quentin Perret <qperret@google.com>
 Date: Fri, 22 Jan 2021 10:42:02 +0000
-Subject: ANDROID: sched: time: Export symbols needed for schedutil module
+Subject: NOUPSTREAM: ANDROID: sched: time: Export symbols needed for schedutil
+ module
 
 Export symbols needed to allow building a schedutil-based vendor module
 with GKI.
 
 This is a small price to pay to give vendors the flexibility they need,
 and avoids littering cpufreq_schedutil.c with many vendor hooks.
+
+[CPNOTE: 01/07/21] Lee: Vendor GKI exports
 
 Bug: 170511085
 Signed-off-by: Quentin Perret <qperret@google.com>
