@@ -5,7 +5,6 @@
 # Matches android-mainline abe2e577c3685 ("ANDROID: sched: Fix wake_q length tracking")
 #
 Revert-block-grant-IOPRIO_CLASS_RT-to-CAP_SYS_NICE.patch
-Revert-arm64-dts-qcom-sdm845-db845c-Fix-hdmi-nodes.patch
 Revert-ubsan-enable-for-all-config-builds.patch
 Revert-ARM-9017-2-Enable-KASan-for-ARM.patch
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -285,7 +284,6 @@ ANDROID-dm-add-support-for-passing-through-derive_raw_secret.patch
 ANDROID-dm-Add-wrapped-key-support-in-dm-default-key.patch
 ANDROID-fscrypt-add-support-for-hardware-wrapped-keys.patch
 _____ANNOTATION-db845c-DragonBoard-845c-support_____.patch
-ANDROID-arm64-dts-sdm845-Unify-Android-specific-changes.patch
 ANDROID-firmware-QCOM_SCM-Allow-qcom_scm-driver-to-be-loadable-as-a-permenent-module.patch
 ANDROID-irqchip-Kconfig-Make-QCOM_PDC-depend-on-QCOM_SCM-QCOM_SCM.patch
 ANDROID-iommu-Kconfig-Make-ARM_SMMU-depend-on-QCOM_SCM-QCOM_SCM.patch
