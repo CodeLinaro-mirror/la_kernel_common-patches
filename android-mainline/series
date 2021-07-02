@@ -176,9 +176,8 @@ NOUPSTREAM-ANDROID-mm-memory.c-export-mm_trace_rss_stat.patch
 ANDROID-mm-Throttle-rss_stat-tracepoint.patch
 ANDROID-GKI-Don-t-compact-data-structures-when-CONFIG_ZSMALLOC-n.patch
 ANDROID-mm-cma-retry-allocations-in-cma_alloc.patch
-ANDROID-mm-memblock-export-memblock_end_of_DRAM.patch
-ANDROID-mm-add-get_each_object_track-function.patch
-ANDROID-mm-hide-get_each_object_track-declaration-when-CONFIG_SLUB-n.patch
+NOUPSTREAM-ANDROID-mm-memblock-export-memblock_end_of_DRAM.patch
+NOUPSTREAM-ANDROID-mm-add-get_each_object_track-function.patch
 _____ANNOTATION-security-changes_____.patch
 ANDROID-selinux-modify-RTM_GETLINK-permission.patch
 ANDROID-selinux-modify-RTM_GETNEIGH-TBL.patch

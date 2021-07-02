@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Vijayanand Jitta <vjitta@codeaurora.org>
 Date: Tue, 12 Jan 2021 00:42:08 +0530
-Subject: ANDROID: mm: add get_each_object_track function
+Subject: NOUPSTREAM: ANDROID: mm: add get_each_object_track function
 
 Add and export get_each_object_track which helps in
 looping through all the slab objects of a page
@@ -10,15 +10,17 @@ make track_item and track structure public, these
 will be used by the minidump module to get slab
 owner info.
 
+[CPNOTE: 02/07/21] Lee: Vendor GKI code
+
 Bug: 177377077
 Change-Id: Ic207fd26a122a5f1b014f4929760d064f7af0225
 Signed-off-by: Vijayanand Jitta <vjitta@codeaurora.org>
 (cherry picked from commit ee8d2c7884a001cddc6c2a6baa070c3b3c6c389b)
 Signed-off-by: Palmer Dabbelt <palmerdabbelt@google.com>
 ---
- mm/slab.h | 29 +++++++++++++++++++++++++++++
+ mm/slab.h | 31 +++++++++++++++++++++++++++++++
  mm/slub.c | 49 +++++++++++++++++++++++++++++++++----------------
- 2 files changed, 62 insertions(+), 16 deletions(-)
+ 2 files changed, 64 insertions(+), 16 deletions(-)
 
 diff --git a/mm/slab.h b/mm/slab.h
 --- a/mm/slab.h
@@ -48,7 +50,7 @@ diff --git a/mm/slab.h b/mm/slab.h
  /* Functions provided by the slab allocators */
  int __kmem_cache_create(struct kmem_cache *, slab_flags_t flags);
  
-@@ -215,10 +233,21 @@ DECLARE_STATIC_KEY_TRUE(slub_debug_enabled);
+@@ -215,10 +233,23 @@ DECLARE_STATIC_KEY_TRUE(slub_debug_enabled);
  DECLARE_STATIC_KEY_FALSE(slub_debug_enabled);
  #endif
  extern void print_tracking(struct kmem_cache *s, void *object);
@@ -60,6 +62,7 @@ diff --git a/mm/slab.h b/mm/slab.h
  static inline void print_tracking(struct kmem_cache *s, void *object)
  {
  }
++#ifdef CONFIG_SLUB
 +static inline unsigned long get_each_object_track(struct kmem_cache *s,
 +		struct page *page, enum track_item alloc,
 +		int (*fn)(const struct kmem_cache *, const void *,
@@ -67,6 +70,7 @@ diff --git a/mm/slab.h b/mm/slab.h
 +{
 +	return 0;
 +}
++#endif
  #endif
  
  /*

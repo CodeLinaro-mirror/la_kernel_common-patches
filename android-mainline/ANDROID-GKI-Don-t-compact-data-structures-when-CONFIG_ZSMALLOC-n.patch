@@ -6,6 +6,8 @@ Subject: ANDROID: GKI: Don't compact data structures when CONFIG_ZSMALLOC=n
 In order to keep abi compatibility for vendor zsmalloc module, ensure
 data structures are not compacted even if zsmalloc is disabled.
 
+[CPNOTE: 02/07/21] Lee: Pinged the bug for status
+
 Bug: 150917000
 Change-Id: I8d5d85e50fa34204a48db67f2ae69eed591e8345
 Signed-off-by: Kalesh Singh <kaleshsingh@google.com>

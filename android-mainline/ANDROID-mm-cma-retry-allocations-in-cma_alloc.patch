@@ -33,6 +33,8 @@ Additionally, based off feedback by Minchan Kim, add the ability to
 exit early if a fatal signal is pending (this is a delta from the
 mailing-list version of this patch).
 
+[CPNOTE: 02/07/21] Lee: We're due an upstream solution - poked the bug
+
 Bug: 168521646
 Link: https://lore.kernel.org/lkml/1596682582-29139-2-git-send-email-cgoldswo@codeaurora.org/
 Signed-off-by: Chris Goldsworthy <cgoldswo@codeaurora.org>

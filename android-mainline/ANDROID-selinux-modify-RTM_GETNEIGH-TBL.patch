@@ -14,6 +14,8 @@ a flag set in system images T and up.
 This change is intended to be backported to all kernels that a T system
 image can run on top of.
 
+[CPNOTE: 02/07/21] Lee: Pinged bug for latest status
+
 Bug: 171572148
 Test: atest NetworkInterfaceTest
 Test: atest CtsSelinuxTargetSdkCurrentTestCases
