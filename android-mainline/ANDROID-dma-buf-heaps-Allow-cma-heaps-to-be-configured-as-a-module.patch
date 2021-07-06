@@ -14,6 +14,8 @@ will show up in lsmod as "[permanent]".
 This patch also exports key functions from dmabuf heaps core and
 the heap helper functions so they can be accessed by the module.
 
+[CPNOTE: 06/07/21] Lee: Vendor GKI code
+
 Cc: Laura Abbott <labbott@redhat.com>
 Cc: Benjamin Gaignard <benjamin.gaignard@linaro.org>
 Cc: Sumit Semwal <sumit.semwal@linaro.org>

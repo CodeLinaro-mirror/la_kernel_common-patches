@@ -1,9 +1,11 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Chris Goldsworthy <cgoldswo@codeaurora.org>
 Date: Sat, 16 May 2020 10:22:16 -0700
-Subject: ANDROID: Export dma_heap_add to modularize heaps
+Subject: NOUPSTREAM: ANDROID: Export dma_heap_add to modularize heaps
 
 Export dma_heap_add in order to allow heaps to be compiled as modules.
+
+[CPNOTE: 06/07/21] Lee: Vendor GKI code
 
 Bug: 155218010
 Signed-off-by: Chris Goldsworthy <cgoldswo@codeaurora.org>

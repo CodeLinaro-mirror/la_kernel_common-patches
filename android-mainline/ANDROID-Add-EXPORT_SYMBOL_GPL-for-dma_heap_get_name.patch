@@ -7,6 +7,8 @@ Upstream has no modules that use it, but in common
 we system/cma/etc are modular, so we need to export
 the new dma_heap_get_name() symbol
 
+[CPNOTE: 06/07/21] Lee: Vendor GKI export
+
 Signed-off-by: John Stultz <john.stultz@linaro.org>
 Bug: 167709539
 Change-Id: I25d77467742ea9c309c909874e0f1e9adf8a64af

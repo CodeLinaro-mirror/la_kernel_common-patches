@@ -10,6 +10,8 @@ Kernel clients will be able to use the dma_buf_begin_cpu_access_partial
 and dma_buf_end_cpu_access_partial functions to only apply cache
 maintenance to a range within the dma-buf.
 
+[CPNOTE: 06/07/21] Lee: Pinged the bug for the upstream plan
+
 Bug: 133508579
 Test: ion-unit-tests
 Change-Id: Icce61fc21b1542f5248daea34f713184449a62c3

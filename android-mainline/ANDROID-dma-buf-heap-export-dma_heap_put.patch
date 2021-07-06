@@ -6,6 +6,8 @@ Subject: ANDROID: dma-buf: heap: export dma_heap_put
 dma_heap_put() symbols is needed for vendor loadable modules
 to drop reference count after dma_heap_find().
 
+[CPNOTE: 06/07/21] Lee: Vendor GKI export
+
 Bug: 176262479
 Signed-off-by: Hyesoo Yu <hyesoo.yu@samsung.com>
 Change-Id: I180698371d16a9e14ed648687e77a68dc3afc951

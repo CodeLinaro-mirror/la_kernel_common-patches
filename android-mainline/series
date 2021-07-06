@@ -184,13 +184,13 @@ _____ANNOTATION-dma-buf-changes_____.patch
 ANDROID-dma-buf-Add-support-for-partial-cache-maintenance.patch
 ANDROID-dma-buf-Add-support-for-mapping-buffers-with-DMA-attributes.patch
 ANDROID-dma-buf-Add-support-to-get-flags-associated-with-a-buffer.patch
-ANDROID-GKI-export-cma-symbols-for-cma-heap-as-a-module.patch
-ANDROID-Export-dma_heap_add-to-modularize-heaps.patch
+NOUPSTREAM-ANDROID-GKI-export-cma-symbols-for-cma-heap-as-a-module.patch
+NOUPSTREAM-ANDROID-Export-dma_heap_add-to-modularize-heaps.patch
 ANDROID-dma-heap-Add-proper-kref-handling-on-dma-buf-heaps.patch
 ANDROID-dma-heap-Refactor-code-to-allow-for-future-in-kernel-users.patch
 ANDROID-dma-heap-Rework-allocation-calls-to-return-struct-dma_buf-instead-of-fd.patch
 ANDROID-dma-heap-Provide-accessors-so-that-in-kernel-drivers-can-allocate-dmabufs-from-specific-heaps.patch
-ANDROID-dma-Rework-so-dev_get_cma_area-can-be-called-from-a-module.patch
+NOUPSTREAM-ANDROID-dma-Rework-so-dev_get_cma_area-can-be-called-from-a-module.patch
 ANDROID-dma-buf-heaps-Allow-cma-heaps-to-be-configured-as-a-module.patch
 ANDROID-dma-buf-heaps-Allow-the-DMA-BUF-system-heap-to-be-a-module.patch
 ANDROID-dma-buf-heap-export-dma_heap_put.patch

@@ -5,6 +5,8 @@ Subject: ANDROID: dma-heap: Refactor code to allow for future in-kernel users
 
 Refactor the code to make in-kernel use a bit more clean.
 
+[CPNOTE: 06/07/21] Lee: Asked vendor for an update via the bug
+
 Signed-off-by: John Stultz <john.stultz@linaro.org>
 Change-Id: I909a36ea6f2351415decbd489fd71ea03b2c2171
 Bug: 154341375

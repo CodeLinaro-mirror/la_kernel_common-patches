@@ -11,6 +11,8 @@ able to properly handle the references to the heaps
 Also moves minor tracking into the heap structure so
 we can properly free things.
 
+[CPNOTE: 06/07/21] Lee: Asked vendor for an update via the bug
+
 Cc: Sumit Semwal <sumit.semwal@linaro.org>
 Cc: Andrew F. Davis <afd@ti.com>
 Cc: Benjamin Gaignard <benjamin.gaignard@linaro.org>

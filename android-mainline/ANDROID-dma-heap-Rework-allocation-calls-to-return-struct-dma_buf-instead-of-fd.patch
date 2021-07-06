@@ -10,6 +10,8 @@ are some cases where it might be useful to have just a dma_buf structure.
 So refactor the heap allocaiton functions to return a struct dma_buf
 and add a dma_heap_bufferfd_alloc() function to convert that return a fd.
 
+[CPNOTE: 06/07/21] Lee: Asked vendor for an update via the bug
+
 Signed-off-by: John Stultz <john.stultz@linaro.org>
 Change-Id: Id6fd7e8471b9555a08bcdf8ca210feb589fa51c1
 Bug: 154341375

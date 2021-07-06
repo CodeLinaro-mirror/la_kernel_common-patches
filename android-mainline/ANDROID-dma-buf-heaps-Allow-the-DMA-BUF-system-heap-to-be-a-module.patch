@@ -19,6 +19,8 @@ DMA-BUF vendor heaps by only letting it access ABI-defined vendor heaps.
 VTS tests will be created to ensure that the system heap is present
 at /dev/dma_heap/system and behaves as expected of the system heap.
 
+[CPNOTE: 06/07/21] Lee: Vendor GKI code
+
 Bug: 175697666
 Bug: 155218010
 Bug: 172527615

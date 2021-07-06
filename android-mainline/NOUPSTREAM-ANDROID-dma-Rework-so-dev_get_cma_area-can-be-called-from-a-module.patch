@@ -1,13 +1,15 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: John Stultz <john.stultz@linaro.org>
 Date: Fri, 30 Oct 2020 06:49:41 +0000
-Subject: ANDROID: dma: Rework so dev_get_cma_area() can be called from a
- module
+Subject: NOUPSTREAM: ANDROID: dma: Rework so dev_get_cma_area() can be called
+ from a module
 
 Export dma_contiguous_default_area so dev_get_cma_area() can be called
 from a module.
 
 This allows the CMA dma-buf heap to be configured and built as a module.
+
+[CPNOTE: 06/07/21] Lee: Vendor GKI code
 
 Signed-off-by: John Stultz <john.stultz@linaro.org>
 Change-Id: I8ae944c147ff83dcd8d42a39efa6769dae4039b7
