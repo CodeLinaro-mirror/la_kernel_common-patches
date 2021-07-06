@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 62fb9874f5da5 Linux v5.13
-# Matches android-mainline abe2e577c3685 ("ANDROID: sched: Fix wake_q length tracking")
+# Matches android-mainline d32d9e8471969 ("ANDROID: Kleaf: drop kernel header outputs")
 #
 Revert-block-grant-IOPRIO_CLASS_RT-to-CAP_SYS_NICE.patch
 Revert-ubsan-enable-for-all-config-builds.patch

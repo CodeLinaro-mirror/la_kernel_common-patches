@@ -18,15 +18,15 @@ Bug: 189451175
 Change-Id: I2f06b2b79dbcbf197cb23d68b3c2f6786191e19d
 Signed-off-by: Matthias Maennich <maennich@google.com>
 ---
- BUILD.bazel | 72 +++++++++++++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 72 insertions(+)
+ BUILD.bazel | 70 +++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 70 insertions(+)
  create mode 100644 BUILD.bazel
 
 diff --git a/BUILD.bazel b/BUILD.bazel
 new file mode 100644
 --- /dev/null
 +++ b/BUILD.bazel
-@@ -0,0 +1,72 @@
+@@ -0,0 +1,70 @@
 +# Copyright (C) 2021 The Android Open Source Project
 +#
 +# Licensed under the Apache License, Version 2.0 (the "License");
@@ -49,8 +49,6 @@ new file mode 100644
 +    "modules.builtin.modinfo",
 +    "vmlinux",
 +    "vmlinux.symvers",
-+    "kernel-headers.tar.gz",
-+    "kernel-uapi-headers.tar.gz",
 +]
 +
 +aarch64_outs = common_outs + [
