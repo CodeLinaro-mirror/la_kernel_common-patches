@@ -12,6 +12,8 @@ dma_common_mmap
 dma_common_get_sgtable
 dma_direct_get_required_mask
 
+[CPNOTE: 06/07/21] Lee: To revert - not present in XML files
+
 Bug: 151050914
 Signed-off-by: Suren Baghdasaryan <surenb@google.com>
 Change-Id: Ia77b797fcd909fce01da7431bfbde282dc70b3b3

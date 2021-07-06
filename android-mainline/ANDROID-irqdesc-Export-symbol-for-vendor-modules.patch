@@ -14,6 +14,8 @@ storms.
 2) kstat_irqs_cpu: it helps in getting per cpu interrupt count
    for an IRQ.
 
+[CPNOTE: 06/07/21] Lee: Vendor GKI exports
+
 Bug: 177393442
 Change-Id: I6f65c5759cd096db391e1c41e4260aa4ebc40fb4
 Signed-off-by: Prateek Sood <prsood@codeaurora.org>

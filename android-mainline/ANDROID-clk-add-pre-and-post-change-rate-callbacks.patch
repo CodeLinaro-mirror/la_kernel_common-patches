@@ -19,6 +19,9 @@ rate changes. The symmetrical post change call back handles the scenario where
 the divider adjusts to a lower value and can only be safely adjusted after the
 parent rate changes.
 
+[CPNOTE: 06/07/21] Lee: Requested status from the bug
+
+Bug: 141621388
 Change-Id: I4f8cf9df6fc256d065599de86a34cf99eae4d853
 Signed-off-by: David Dai <daidavid1@codeaurora.org>
 ---

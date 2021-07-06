@@ -7,6 +7,8 @@ There exists non-bridge PCIe devices with PCI_VENDOR_ID_QCOM, so limit
 the fixup to only affect the PCIe 2.0 (0x106) and PCIe 3.0 (0x107)
 bridges.
 
+[CPNOTE: 06/07/21] Lee: To revert - unused defines
+
 Bug: 146449535
 Signed-off-by: Bjorn Andersson <bjorn.andersson@linaro.org>
 (cherry picked from commit 5ed49c7a1ca12470415229233a3e6b4216a76c62

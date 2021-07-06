@@ -7,6 +7,8 @@ Enabling the BT UART seems to break boot. Corruption can be seen on the
 serial UART (uart2) just before the device restarts. As we aren't using
 this device anyway, disable it until we have time to diagnose it.
 
+[CPNOTE: 06/07/21] Lee: Pinged the author via the bug
+
 Bug: 183963484
 Change-Id: I8b11c6573258164335cd3d13aa143a361eec5971
 Signed-off-by: Alistair Delva <adelva@google.com>

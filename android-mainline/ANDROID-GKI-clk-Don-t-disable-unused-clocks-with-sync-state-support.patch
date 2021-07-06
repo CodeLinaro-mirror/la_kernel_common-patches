@@ -24,6 +24,8 @@ To avoid this, don't turn off an unused clock if its clock provider has
 sync state support and the clock doesn't have the CLK_DONT_HOLD_STATE
 flag set.
 
+[CPNOTE: 06/07/21] Lee: Pinged the author for an update
+
 Bug: 144066914
 Signed-off-by: Saravana Kannan <saravanak@google.com>
 Change-Id: I1f1dbca4994a5b7085930996e1cc5e848266436c

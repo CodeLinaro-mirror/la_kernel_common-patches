@@ -8,6 +8,8 @@ avoid unnecessary probe deferrals of spi devices, defers consumers of
 spi devices till the spi devices probe, and allows spi drivers to
 implement sync_state() callbacks.
 
+[CPNOTE: 06/07/21] Lee: Pinged the author for status - no bug found
+
 Signed-off-by: Daniel Mentz <danielmentz@google.com>
 Change-Id: I5b6a9423815b144e9e57074f0d380b1978f9a4f5
 (cherry picked from commit f3bd5bff1e5e21941df1fbaa24d9fa8a5e02cf5e)

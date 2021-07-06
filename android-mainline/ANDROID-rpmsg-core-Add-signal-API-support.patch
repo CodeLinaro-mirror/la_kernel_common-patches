@@ -13,6 +13,8 @@ communication with modems that expect to receive the DTR serial signal.
 Extend the rpmsg core with an interface to send and receive sideband
 signals for the transports that need it.
 
+[CPNOTE: 06/07/21] Lee: Looked strong going upstream until v7 - poked the MLs
+
 Bug: 161128971
 Link: https://lore.kernel.org/lkml/1593182819-30747-2-git-send-email-deesin@codeaurora.org/
 Change-Id: I54539d8ddce1bfaec9016c2bec9b5a1372601995

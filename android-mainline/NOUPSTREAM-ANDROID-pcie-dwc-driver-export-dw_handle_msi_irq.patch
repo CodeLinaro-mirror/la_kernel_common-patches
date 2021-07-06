@@ -1,9 +1,11 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: David Hongseock Kim <hongpooh.kim@samsung.com>
 Date: Sat, 8 Aug 2020 13:58:25 +0900
-Subject: ANDROID: pcie/dwc: driver: export dw_handle_msi_irq
+Subject: NOUPSTREAM: ANDROID: pcie/dwc: driver: export dw_handle_msi_irq
 
 Needed for vendors' pcie stack.
+
+[CPNOTE: 06/07/21] Lee: Vendor GKI code
 
 Bug: 165922442
 Signed-off-by: David Hongseock Kim <hongpooh.kim@samsung.com>

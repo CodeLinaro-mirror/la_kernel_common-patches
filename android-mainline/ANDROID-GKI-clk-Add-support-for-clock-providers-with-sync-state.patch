@@ -12,6 +12,8 @@ Also, provide a clk_sync_state() API that clock providers can use to
 disable all their unused clocks once they get their sync_state()
 callback.
 
+[CPNOTE: 06/07/21] Lee: Pinged the author for an update
+
 Bug: 144066914
 Signed-off-by: Saravana Kannan <saravanak@google.com>
 Change-Id: Id01bfc15347812faa19802463c088db162c7d117

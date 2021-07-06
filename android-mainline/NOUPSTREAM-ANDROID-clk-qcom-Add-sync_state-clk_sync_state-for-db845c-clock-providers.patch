@@ -1,8 +1,8 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: John Stultz <john.stultz@linaro.org>
 Date: Tue, 3 Dec 2019 23:45:10 +0000
-Subject: ANDROID: clk: qcom: Add sync_state = clk_sync_state for db845c clock
- providers
+Subject: NOUPSTREAM: ANDROID: clk: qcom: Add sync_state = clk_sync_state for
+ db845c clock providers
 
 In order to utilize Saravana's new clk handling code,
 we need to set the sync_state functions to be
@@ -10,6 +10,8 @@ clk_sync_state for the clock providers on db845c.
 
 This allows display to properly come up when trying to
 load the display driver as a module.
+
+[CPNOTE: 06/07/21] Lee: Depends on downstream Android code
 
 Bug: 146449535
 Signed-off-by: John Stultz <john.stultz@linaro.org>
