@@ -10,18 +10,19 @@ with scheduler based value-adds.
 [CPNOTE: 30/06/21] Lee: Vendor GKI exports
 
 Bug: 173725277
+Bug: 192873984
 Change-Id: I021f09097dfc1480abcc998cc8e05e75b2ee828b
 Signed-off-by: Shaleen Agrawal <shalagra@codeaurora.org>
 Signed-off-by: Pavankumar Kondeti <pkondeti@codeaurora.org>
 ---
  kernel/cgroup/cgroup.c | 1 +
- kernel/fork.c          | 1 +
+ kernel/fork.c          | 3 +++
  kernel/irq_work.c      | 2 +-
  kernel/kthread.c       | 1 +
  kernel/sched/core.c    | 3 +++
  kernel/sched/cputime.c | 1 +
  kernel/softirq.c       | 1 +
- 7 files changed, 9 insertions(+), 1 deletion(-)
+ 7 files changed, 11 insertions(+), 1 deletion(-)
 
 diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
 --- a/kernel/cgroup/cgroup.c
@@ -37,7 +38,16 @@ diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
 diff --git a/kernel/fork.c b/kernel/fork.c
 --- a/kernel/fork.c
 +++ b/kernel/fork.c
-@@ -139,6 +139,7 @@ static const char * const resident_page_types[] = {
+@@ -119,6 +119,8 @@
+  */
+ #define MAX_THREADS FUTEX_TID_MASK
+ 
++EXPORT_TRACEPOINT_SYMBOL_GPL(task_newtask);
++
+ /*
+  * Protected counters by write_lock_irq(&tasklist_lock)
+  */
+@@ -139,6 +141,7 @@ static const char * const resident_page_types[] = {
  DEFINE_PER_CPU(unsigned long, process_counts) = 0;
  
  __cacheline_aligned DEFINE_RWLOCK(tasklist_lock);  /* outer */

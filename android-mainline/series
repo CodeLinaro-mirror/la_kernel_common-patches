@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 62fb9874f5da5 Linux v5.13
-# Matches android-mainline d32d9e8471969 ("ANDROID: Kleaf: drop kernel header outputs")
+# Matches android-mainline 1756dedada254 ("Revert "ANDROID: Export functions to be used with dma_map_ops in modules"")
 #
 Revert-block-grant-IOPRIO_CLASS_RT-to-CAP_SYS_NICE.patch
 Revert-ubsan-enable-for-all-config-builds.patch
@@ -202,7 +202,6 @@ ANDROID-GKI-clk-Add-support-for-clock-providers-with-sync-state.patch
 ANDROID-GKI-clk-Don-t-disable-unused-clocks-with-sync-state-support.patch
 NOUPSTREAM-ANDROID-clk-qcom-Add-sync_state-clk_sync_state-for-db845c-clock-providers.patch
 ANDROID-gnss-Add-command-line-test-driver.patch
-ANDROID-Export-functions-to-be-used-with-dma_map_ops-in-modules.patch
 ANDROID-drivers-firmware-psci-Register-with-kernel-restart-handler.patch
 ANDROID-rpmsg-core-Add-signal-API-support.patch
 ANDROID-clk-Enable-writable-debugfs-files.patch
