@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 54a728dc5e4fe Linux v5.13-540-g54a728dc5e4fe
-# Matches android-mainline 7889eed9171e6 ("Merge 54a728dc5e4fe ("Merge tag 'sched-core-2021-06-28' of git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip") into android-mainline")
+# Matches android-mainline 2ae639f21ac05 ("ANDROID: gki_config: Enable TASKSTATS")
 #
 Revert-block-grant-IOPRIO_CLASS_RT-to-CAP_SYS_NICE.patch
 Revert-ubsan-enable-for-all-config-builds.patch
