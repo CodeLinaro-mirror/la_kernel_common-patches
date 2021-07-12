@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream e17c120f48f7d Linux v5.13-1943-ge17c120f48f7d
-# Matches android-mainline 3dad5fb4f7308 ("Merge e17c120f48f7d ("Merge tag 'array-bounds-fixes-5.14-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/gustavoars/linux") into android-mainline")
+# Matches android-mainline bb61c74c3eb50 ("ANDROID: kleaf: sources -> srcs.")
 #
 Revert-block-grant-IOPRIO_CLASS_RT-to-CAP_SYS_NICE.patch
 Revert-ubsan-enable-for-all-config-builds.patch

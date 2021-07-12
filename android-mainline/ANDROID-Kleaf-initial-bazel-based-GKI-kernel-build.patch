@@ -62,7 +62,7 @@ new file mode 100644
 +    name = name,
 +    outs = outs,
 +    build_config = config,
-+    sources = glob(
++    srcs = glob(
 +        ["**"],
 +        exclude = [
 +            "android/*",
