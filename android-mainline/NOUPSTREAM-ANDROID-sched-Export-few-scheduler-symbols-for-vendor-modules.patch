@@ -38,7 +38,7 @@ diff --git a/drivers/base/arch_topology.c b/drivers/base/arch_topology.c
 diff --git a/kernel/sched/core.c b/kernel/sched/core.c
 --- a/kernel/sched/core.c
 +++ b/kernel/sched/core.c
-@@ -333,6 +333,7 @@ void update_rq_clock(struct rq *rq)
+@@ -672,6 +672,7 @@ void update_rq_clock(struct rq *rq)
  	rq->clock += delta;
  	update_rq_clock_task(rq, delta);
  }
@@ -46,7 +46,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  #ifdef CONFIG_SCHED_HRTICK
  /*
-@@ -2493,7 +2494,6 @@ void set_task_cpu(struct task_struct *p, unsigned int new_cpu)
+@@ -2842,7 +2843,6 @@ void set_task_cpu(struct task_struct *p, unsigned int new_cpu)
  }
  EXPORT_SYMBOL_GPL(set_task_cpu);
  
@@ -54,7 +54,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  static void __migrate_swap_task(struct task_struct *p, int cpu)
  {
  	if (task_on_rq_queued(p)) {
-@@ -2608,7 +2608,7 @@ int migrate_swap(struct task_struct *cur, struct task_struct *p,
+@@ -2957,7 +2957,7 @@ int migrate_swap(struct task_struct *cur, struct task_struct *p,
  out:
  	return ret;
  }
@@ -66,7 +66,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
 diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
 --- a/kernel/sched/sched.h
 +++ b/kernel/sched/sched.h
-@@ -1421,8 +1421,6 @@ enum numa_faults_stats {
+@@ -1697,8 +1697,6 @@ enum numa_faults_stats {
  };
  extern void sched_setnuma(struct task_struct *p, int node);
  extern int migrate_task_to(struct task_struct *p, int cpu);
@@ -75,7 +75,7 @@ diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
  extern void init_numa_balancing(unsigned long clone_flags, struct task_struct *p);
  #else
  static inline void
-@@ -1433,6 +1431,9 @@ init_numa_balancing(unsigned long clone_flags, struct task_struct *p)
+@@ -1709,6 +1707,9 @@ init_numa_balancing(unsigned long clone_flags, struct task_struct *p)
  
  #ifdef CONFIG_SMP
  

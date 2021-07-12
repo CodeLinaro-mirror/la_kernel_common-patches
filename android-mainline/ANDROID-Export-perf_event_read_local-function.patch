@@ -18,7 +18,7 @@ Signed-off-by: Prasad Sodagudi <psodagud@codeaurora.org>
 diff --git a/kernel/events/core.c b/kernel/events/core.c
 --- a/kernel/events/core.c
 +++ b/kernel/events/core.c
-@@ -4455,6 +4455,7 @@ int perf_event_read_local(struct perf_event *event, u64 *value,
+@@ -4463,6 +4463,7 @@ int perf_event_read_local(struct perf_event *event, u64 *value,
  
  	return ret;
  }

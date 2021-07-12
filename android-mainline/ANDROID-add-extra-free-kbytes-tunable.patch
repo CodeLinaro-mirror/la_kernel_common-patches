@@ -81,7 +81,7 @@ diff --git a/Documentation/admin-guide/sysctl/vm.rst b/Documentation/admin-guide
 diff --git a/kernel/sysctl.c b/kernel/sysctl.c
 --- a/kernel/sysctl.c
 +++ b/kernel/sysctl.c
-@@ -106,6 +106,9 @@
+@@ -107,6 +107,9 @@
  
  #if defined(CONFIG_SYSCTL)
  
@@ -91,7 +91,7 @@ diff --git a/kernel/sysctl.c b/kernel/sysctl.c
  /* Constants used for minimum and  maximum */
  #ifdef CONFIG_LOCKUP_DETECTOR
  static int sixty = 60;
-@@ -2908,6 +2911,14 @@ static struct ctl_table vm_table[] = {
+@@ -2920,6 +2923,14 @@ static struct ctl_table vm_table[] = {
  		.extra1		= SYSCTL_ONE,
  		.extra2		= &one_thousand,
  	},

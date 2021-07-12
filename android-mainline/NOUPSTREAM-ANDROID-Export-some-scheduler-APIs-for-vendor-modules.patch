@@ -38,7 +38,7 @@ Change-Id: Ied940640525101efbbcef6eca0c39f15eb580007
 diff --git a/kernel/sched/core.c b/kernel/sched/core.c
 --- a/kernel/sched/core.c
 +++ b/kernel/sched/core.c
-@@ -1629,6 +1629,7 @@ void activate_task(struct rq *rq, struct task_struct *p, int flags)
+@@ -1973,6 +1973,7 @@ void activate_task(struct rq *rq, struct task_struct *p, int flags)
  
  	p->on_rq = TASK_ON_RQ_QUEUED;
  }
@@ -46,7 +46,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  void deactivate_task(struct rq *rq, struct task_struct *p, int flags)
  {
-@@ -1636,6 +1637,7 @@ void deactivate_task(struct rq *rq, struct task_struct *p, int flags)
+@@ -1980,6 +1981,7 @@ void deactivate_task(struct rq *rq, struct task_struct *p, int flags)
  
  	dequeue_task(rq, p, flags);
  }
@@ -54,7 +54,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  /*
   * __normal_prio - return the priority that is based on the static prio
-@@ -1730,6 +1732,7 @@ void check_preempt_curr(struct rq *rq, struct task_struct *p, int flags)
+@@ -2074,6 +2076,7 @@ void check_preempt_curr(struct rq *rq, struct task_struct *p, int flags)
  	if (task_on_rq_queued(rq->curr) && test_tsk_need_resched(rq->curr))
  		rq_clock_skip_update(rq);
  }
@@ -62,7 +62,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  #ifdef CONFIG_SMP
  
-@@ -2487,6 +2490,7 @@ void set_task_cpu(struct task_struct *p, unsigned int new_cpu)
+@@ -2836,6 +2839,7 @@ void set_task_cpu(struct task_struct *p, unsigned int new_cpu)
  
  	__set_task_cpu(p, new_cpu);
  }

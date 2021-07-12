@@ -222,7 +222,7 @@ diff --git a/kernel/sched/psi.c b/kernel/sched/psi.c
  
  #ifdef CONFIG_PSI_DEFAULT_DISABLED
  static bool psi_enable;
-@@ -211,6 +212,9 @@ void __init psi_init(void)
+@@ -215,6 +216,9 @@ void __init psi_init(void)
  		return;
  	}
  
@@ -232,7 +232,7 @@ diff --git a/kernel/sched/psi.c b/kernel/sched/psi.c
  	psi_period = jiffies_to_nsecs(PSI_FREQ);
  	group_init(&psi_system);
  }
-@@ -744,23 +748,23 @@ static void psi_group_change(struct psi_group *group, int cpu,
+@@ -748,23 +752,23 @@ static void psi_group_change(struct psi_group *group, int cpu,
  
  static struct psi_group *iterate_groups(struct task_struct *task, void **iter)
  {

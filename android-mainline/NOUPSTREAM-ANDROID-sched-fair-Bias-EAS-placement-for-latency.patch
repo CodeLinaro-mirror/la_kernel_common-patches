@@ -40,27 +40,27 @@ Bug: 120440300
 Change-Id: Ia58516906e9cb5abe08385a8cd088097043d8703
 Signed-off-by: Quentin Perret <quentin.perret@arm.com>
 ---
- kernel/sched/fair.c | 40 ++++++++++++++++++++++++++++++++++++++--
- 1 file changed, 38 insertions(+), 2 deletions(-)
+ kernel/sched/fair.c | 39 +++++++++++++++++++++++++++++++++++++--
+ 1 file changed, 37 insertions(+), 2 deletions(-)
 
 diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
 --- a/kernel/sched/fair.c
 +++ b/kernel/sched/fair.c
-@@ -6728,8 +6728,13 @@ static int find_energy_efficient_cpu(struct task_struct *p, int prev_cpu, int sy
+@@ -6735,8 +6735,13 @@ static int find_energy_efficient_cpu(struct task_struct *p, int prev_cpu, int sy
  {
  	unsigned long prev_delta = ULONG_MAX, best_delta = ULONG_MAX;
  	struct root_domain *rd = cpu_rq(smp_processor_id())->rd;
 +	int max_spare_cap_cpu_ls = prev_cpu, best_idle_cpu = -1;
+ 	int cpu, best_energy_cpu = prev_cpu, target = -1;
 +	unsigned long max_spare_cap_ls = 0, target_cap;
  	unsigned long cpu_cap, util, base_energy = 0;
 +	bool boosted, latency_sensitive = false;
 +	unsigned int min_exit_lat = UINT_MAX;
- 	int cpu, best_energy_cpu = prev_cpu;
 +	struct cpuidle_state *idle;
  	struct sched_domain *sd;
  	struct perf_domain *pd;
  	int new_cpu = INT_MAX;
-@@ -6764,6 +6769,10 @@ static int find_energy_efficient_cpu(struct task_struct *p, int prev_cpu, int sy
+@@ -6773,6 +6778,10 @@ static int find_energy_efficient_cpu(struct task_struct *p, int prev_cpu, int sy
  	if (!task_util_est(p))
  		goto unlock;
  
@@ -70,17 +70,17 @@ diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
 +
  	for (; pd; pd = pd->next) {
  		unsigned long cur_delta, spare_cap, max_spare_cap = 0;
- 		unsigned long base_energy_pd;
-@@ -6794,7 +6803,7 @@ static int find_energy_efficient_cpu(struct task_struct *p, int prev_cpu, int sy
+ 		bool compute_prev_delta = false;
+@@ -6799,7 +6808,7 @@ static int find_energy_efficient_cpu(struct task_struct *p, int prev_cpu, int sy
+ 			if (!fits_capacity(util, cpu_cap))
  				continue;
  
- 			/* Always use prev_cpu as a candidate. */
 -			if (cpu == prev_cpu) {
 +			if (!latency_sensitive && cpu == prev_cpu) {
- 				prev_delta = compute_energy(p, prev_cpu, pd);
- 				prev_delta -= base_energy_pd;
- 				best_delta = min(best_delta, prev_delta);
-@@ -6808,10 +6817,34 @@ static int find_energy_efficient_cpu(struct task_struct *p, int prev_cpu, int sy
+ 				/* Always use prev_cpu as a candidate. */
+ 				compute_prev_delta = true;
+ 			} else if (spare_cap > max_spare_cap) {
+@@ -6810,9 +6819,32 @@ static int find_energy_efficient_cpu(struct task_struct *p, int prev_cpu, int sy
  				max_spare_cap = spare_cap;
  				max_spare_cap_cpu = cpu;
  			}
@@ -109,15 +109,13 @@ diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
 +			}
  		}
  
- 		/* Evaluate the energy impact of using this CPU. */
--		if (max_spare_cap_cpu >= 0 && max_spare_cap_cpu != prev_cpu) {
-+		if (!latency_sensitive && max_spare_cap_cpu >= 0 &&
-+						max_spare_cap_cpu != prev_cpu) {
- 			cur_delta = compute_energy(p, max_spare_cap_cpu, pd);
- 			cur_delta -= base_energy_pd;
- 			if (cur_delta < best_delta) {
-@@ -6823,6 +6856,9 @@ static int find_energy_efficient_cpu(struct task_struct *p, int prev_cpu, int sy
- unlock:
+-		if (max_spare_cap_cpu < 0 && !compute_prev_delta)
++		if (!latency_sensitive && max_spare_cap_cpu < 0 && !compute_prev_delta)
+ 			continue;
+ 
+ 		/* Compute the 'base' energy of the pd, without @p */
+@@ -6842,6 +6874,9 @@ static int find_energy_efficient_cpu(struct task_struct *p, int prev_cpu, int sy
+ 	}
  	rcu_read_unlock();
  
 +	if (latency_sensitive)

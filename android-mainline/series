@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 62fb9874f5da5 Linux v5.13
-# Matches android-mainline 1da7910c1d7d2 ("ANDROID: vendor_hooks: Add vendor hook to the net")
+# Applies onto upstream 54a728dc5e4fe Linux v5.13-540-g54a728dc5e4fe
+# Matches android-mainline 7889eed9171e6 ("Merge 54a728dc5e4fe ("Merge tag 'sched-core-2021-06-28' of git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip") into android-mainline")
 #
 Revert-block-grant-IOPRIO_CLASS_RT-to-CAP_SYS_NICE.patch
 Revert-ubsan-enable-for-all-config-builds.patch
@@ -81,8 +81,8 @@ NOUPSTREAM-ANDROID-gic-Add-vendor-hook-for-gic-v3-resume.patch
 NOUPSTREAM-ANDROID-add-vendor-hooks-to-override-show_cpufinfo_max_freq.patch
 NOUPSTREAM-ANDROID-sysrq-add-vendor-hook-for-sysrq-crash-information.patch
 NOUPSTREAM-ANDROID-gic-v3-Add-vendor-hook-to-GIC-v3.patch
-ANDROID-vendor_hooks-Add-vendor-hook-to-the-net.patch
 ANDROID-iommu-Add-vendor-hook-for-setting-up-DMA-ops-for-IOMMU-clients.patch
+ANDROID-vendor_hooks-Add-vendor-hook-to-the-net.patch
 NOUPSTREAM-ANDROID-scsi-ufs-add-fill_prdt-vendor-hook.patch
 NOUPSTREAM-ANDROID-scsi-ufs-add-a-hook-to-prepare-command.patch
 NOUPSTREAM-ANDROID-scsi-ufs-add-a-hook-to-add-sysfs-entries.patch
@@ -204,7 +204,6 @@ ANDROID-drivers-firmware-psci-Register-with-kernel-restart-handler.patch
 ANDROID-rpmsg-core-Add-signal-API-support.patch
 ANDROID-clk-Enable-writable-debugfs-files.patch
 NOUPSTREAM-ANDROID-pcie-dwc-driver-export-dw_handle_msi_irq.patch
-ANDROID-spi-of-Populate-fwnode-in-of_register_spi_device.patch
 ANDROID-staging-add-debug-kinfo-driver.patch
 ANDROID-irqdesc-Export-symbol-for-vendor-modules.patch
 ANDROID-Make-vsock-virtio-packet-buff-size-configurable.patch

@@ -121,7 +121,7 @@ diff --git a/kernel/locking/rwsem.c b/kernel/locking/rwsem.c
  }
  EXPORT_SYMBOL(__init_rwsem);
  
-@@ -896,6 +898,7 @@ rwsem_down_read_slowpath(struct rw_semaphore *sem, long count, int state)
+@@ -896,6 +898,7 @@ rwsem_down_read_slowpath(struct rw_semaphore *sem, long count, unsigned int stat
  	struct rwsem_waiter waiter;
  	DEFINE_WAKE_Q(wake_q);
  	bool wake = false;
@@ -129,7 +129,7 @@ diff --git a/kernel/locking/rwsem.c b/kernel/locking/rwsem.c
  
  	/*
  	 * To prevent a constant stream of readers from starving a sleeping
-@@ -952,7 +955,11 @@ rwsem_down_read_slowpath(struct rw_semaphore *sem, long count, int state)
+@@ -952,7 +955,11 @@ rwsem_down_read_slowpath(struct rw_semaphore *sem, long count, unsigned int stat
  		}
  		adjustment += RWSEM_FLAG_WAITERS;
  	}
@@ -142,7 +142,7 @@ diff --git a/kernel/locking/rwsem.c b/kernel/locking/rwsem.c
  
  	/* we're now waiting on the lock, but no longer actively locking */
  	count = atomic_long_add_return(adjustment, &sem->count);
-@@ -971,6 +978,7 @@ rwsem_down_read_slowpath(struct rw_semaphore *sem, long count, int state)
+@@ -971,6 +978,7 @@ rwsem_down_read_slowpath(struct rw_semaphore *sem, long count, unsigned int stat
  		    (adjustment & RWSEM_FLAG_WAITERS)))
  		rwsem_mark_wake(sem, RWSEM_WAKE_ANY, &wake_q);
  
