@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 62fb9874f5da5 Linux v5.13
-# Matches android-mainline 1756dedada254 ("Revert "ANDROID: Export functions to be used with dma_map_ops in modules"")
+# Matches android-mainline 1da7910c1d7d2 ("ANDROID: vendor_hooks: Add vendor hook to the net")
 #
 Revert-block-grant-IOPRIO_CLASS_RT-to-CAP_SYS_NICE.patch
 Revert-ubsan-enable-for-all-config-builds.patch
@@ -81,6 +81,7 @@ NOUPSTREAM-ANDROID-gic-Add-vendor-hook-for-gic-v3-resume.patch
 NOUPSTREAM-ANDROID-add-vendor-hooks-to-override-show_cpufinfo_max_freq.patch
 NOUPSTREAM-ANDROID-sysrq-add-vendor-hook-for-sysrq-crash-information.patch
 NOUPSTREAM-ANDROID-gic-v3-Add-vendor-hook-to-GIC-v3.patch
+ANDROID-vendor_hooks-Add-vendor-hook-to-the-net.patch
 ANDROID-iommu-Add-vendor-hook-for-setting-up-DMA-ops-for-IOMMU-clients.patch
 NOUPSTREAM-ANDROID-scsi-ufs-add-fill_prdt-vendor-hook.patch
 NOUPSTREAM-ANDROID-scsi-ufs-add-a-hook-to-prepare-command.patch
@@ -140,7 +141,6 @@ NOUPSTREAM-ANDROID-sched-Allow-EAS-without-schedutil.patch
 NOUPSTREAM-ANDROID-Export-some-scheduler-APIs-for-vendor-modules.patch
 NOUPSTREAM-ANDROID-GKI-core-Export-for-runqueues.patch
 NOUPSTREAM-ANDROID-GKI-cputime-Export-for-thread_group_cputime_adjusted.patch
-ANDROID-GKI-loadavg-Export-for-get_avenrun.patch
 ANDROID-trace-sched-add-sched-blocked-tracepoint-which-dumps-out-context-of-sleep.patch
 NOUPSTREAM-ANDROID-cpu-hotplug-Always-use-real-time-scheduling-when-hotplugging-a-CPU.patch
 NOUPSTREAM-ANDROID-sched-export-wake_up_if_idle.patch
@@ -182,7 +182,6 @@ ANDROID-selinux-modify-RTM_GETLINK-permission.patch
 ANDROID-selinux-modify-RTM_GETNEIGH-TBL.patch
 _____ANNOTATION-dma-buf-changes_____.patch
 ANDROID-dma-buf-Add-support-for-partial-cache-maintenance.patch
-ANDROID-dma-buf-Add-support-for-mapping-buffers-with-DMA-attributes.patch
 ANDROID-dma-buf-Add-support-to-get-flags-associated-with-a-buffer.patch
 NOUPSTREAM-ANDROID-GKI-export-cma-symbols-for-cma-heap-as-a-module.patch
 NOUPSTREAM-ANDROID-Export-dma_heap_add-to-modularize-heaps.patch
@@ -197,7 +196,6 @@ ANDROID-dma-buf-heap-export-dma_heap_put.patch
 ANDROID-Add-EXPORT_SYMBOL_GPL-for-dma_heap_get_name.patch
 _____ANNOTATION-driver-framework-and-misc-driver-changes_____.patch
 ANDROID-clk-add-pre-and-post-change-rate-callbacks.patch
-ANDROID-PCI-qcom-Fix-the-fixup-of-PCI_VENDOR_ID_QCOM.patch
 ANDROID-GKI-clk-Add-support-for-clock-providers-with-sync-state.patch
 ANDROID-GKI-clk-Don-t-disable-unused-clocks-with-sync-state-support.patch
 NOUPSTREAM-ANDROID-clk-qcom-Add-sync_state-clk_sync_state-for-db845c-clock-providers.patch
