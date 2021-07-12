@@ -22,18 +22,18 @@ Change-Id: I30270c667c26e1a7039580b33011665bb3a8cce7
 diff --git a/arch/arm64/kernel/process.c b/arch/arm64/kernel/process.c
 --- a/arch/arm64/kernel/process.c
 +++ b/arch/arm64/kernel/process.c
-@@ -45,6 +45,7 @@
+@@ -44,6 +44,7 @@
  #include <linux/thread_info.h>
  #include <linux/prctl.h>
  #include <trace/hooks/fpsimd.h>
 +#include <trace/hooks/mpam.h>
  
  #include <asm/alternative.h>
- #include <asm/arch_gicv3.h>
-@@ -569,6 +570,11 @@ __notrace_funcgraph struct task_struct *__switch_to(struct task_struct *prev,
- 	ssbs_thread_switch(next);
+ #include <asm/compat.h>
+@@ -525,6 +526,11 @@ __notrace_funcgraph struct task_struct *__switch_to(struct task_struct *prev,
  	erratum_1418040_thread_switch(prev, next);
  	ptrauth_thread_switch_user(next);
+ 	compat_thread_switch(next);
 +	/*
 +	 *  vendor hook is needed before the dsb(),
 +	 *  because MPAM is related to cache maintenance.

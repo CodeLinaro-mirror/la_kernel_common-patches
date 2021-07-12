@@ -46,7 +46,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  #ifdef CONFIG_SCHED_HRTICK
  /*
-@@ -2842,7 +2843,6 @@ void set_task_cpu(struct task_struct *p, unsigned int new_cpu)
+@@ -2847,7 +2848,6 @@ void set_task_cpu(struct task_struct *p, unsigned int new_cpu)
  }
  EXPORT_SYMBOL_GPL(set_task_cpu);
  
@@ -54,7 +54,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  static void __migrate_swap_task(struct task_struct *p, int cpu)
  {
  	if (task_on_rq_queued(p)) {
-@@ -2957,7 +2957,7 @@ int migrate_swap(struct task_struct *cur, struct task_struct *p,
+@@ -2962,7 +2962,7 @@ int migrate_swap(struct task_struct *cur, struct task_struct *p,
  out:
  	return ret;
  }
