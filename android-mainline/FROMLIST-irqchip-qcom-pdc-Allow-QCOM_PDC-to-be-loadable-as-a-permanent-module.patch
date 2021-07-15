@@ -45,42 +45,19 @@ Link: https://lore.kernel.org/r/20200710231824.60699-4-john.stultz@linaro.org
 Change-Id: I9a7736971aa49f8cc344fe29c959cbca024be462
 Signed-off-by: John Stultz <john.stultz@linaro.org>
 ---
- drivers/irqchip/Kconfig    |  2 +-
- drivers/irqchip/qcom-pdc.c | 28 +++++++++++++++++++++++++++-
- 2 files changed, 28 insertions(+), 2 deletions(-)
+ drivers/irqchip/qcom-pdc.c | 26 +++++++++++++++++++++++---
+ 1 file changed, 23 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/irqchip/Kconfig b/drivers/irqchip/Kconfig
---- a/drivers/irqchip/Kconfig
-+++ b/drivers/irqchip/Kconfig
-@@ -416,7 +416,7 @@ config GOLDFISH_PIC
-          for Goldfish based virtual platforms.
- 
- config QCOM_PDC
--	bool "QCOM PDC"
-+	tristate "QCOM PDC"
- 	depends on ARCH_QCOM
- 	select IRQ_DOMAIN_HIERARCHY
- 	help
 diff --git a/drivers/irqchip/qcom-pdc.c b/drivers/irqchip/qcom-pdc.c
 --- a/drivers/irqchip/qcom-pdc.c
 +++ b/drivers/irqchip/qcom-pdc.c
-@@ -11,9 +11,11 @@
- #include <linux/irqdomain.h>
- #include <linux/io.h>
- #include <linux/kernel.h>
-+#include <linux/module.h>
- #include <linux/of.h>
- #include <linux/of_address.h>
- #include <linux/of_device.h>
-+#include <linux/of_irq.h>
- #include <linux/soc/qcom/irq.h>
- #include <linux/spinlock.h>
- #include <linux/slab.h>
-@@ -459,4 +461,28 @@ static int qcom_pdc_init(struct device_node *node, struct device_node *parent)
+@@ -461,8 +461,28 @@ static int qcom_pdc_init(struct device_node *node, struct device_node *parent)
  	return ret;
  }
  
--IRQCHIP_DECLARE(qcom_pdc, "qcom,pdc", qcom_pdc_init);
+-IRQCHIP_PLATFORM_DRIVER_BEGIN(qcom_pdc)
+-IRQCHIP_MATCH("qcom,pdc", qcom_pdc_init)
+-IRQCHIP_PLATFORM_DRIVER_END(qcom_pdc)
 +static int qcom_pdc_probe(struct platform_device *pdev)
 +{
 +	struct device_node *np = pdev->dev.of_node;
@@ -104,5 +81,5 @@ diff --git a/drivers/irqchip/qcom-pdc.c b/drivers/irqchip/qcom-pdc.c
 +	},
 +};
 +module_platform_driver(qcom_pdc_driver);
-+MODULE_DESCRIPTION("Qualcomm Technologies, Inc. Power Domain Controller");
-+MODULE_LICENSE("GPL v2");
+ MODULE_DESCRIPTION("Qualcomm Technologies, Inc. Power Domain Controller");
+ MODULE_LICENSE("GPL v2");

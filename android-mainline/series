@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream e17c120f48f7d Linux v5.13-1943-ge17c120f48f7d
-# Matches android-mainline bb61c74c3eb50 ("ANDROID: kleaf: sources -> srcs.")
+# Applies onto upstream c288d9cd71043 Linux v5.13-5519-gc288d9cd71043
+# Matches android-mainline 8e658623d4fe9 ("Merge commit c288d9cd71043 ("Merge tag 'for-5.14/io_uring-2021-06-30' of git://git.kernel.dk/linux-block") into android-mainline")
 #
 Revert-block-grant-IOPRIO_CLASS_RT-to-CAP_SYS_NICE.patch
 Revert-ubsan-enable-for-all-config-builds.patch
@@ -13,7 +13,6 @@ Revert-binder-Prevent-context-manager-from-incrementing-ref-0.patch
 Revert-Revert-tty-serial-samsung_tty-build-it-for-any-platform.patch
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch
 _____ANNOTATION-pending-upstream_____.patch
-ANDROID-Revert-bpf-program-Refuse-non-O_RDWR-flags-in-BPF_OBJ_GET.patch
 FROMLIST-clk-versatile-remove-dependency-on-ARCH_.patch
 FROMLIST-fs-Generic-function-to-convert-iocb-to-rw-flags.patch
 UPSTREAM-fuse-fix-matching-of-FUSE_DEV_IOC_CLONE-command.patch

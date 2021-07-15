@@ -50,10 +50,10 @@ diff --git a/mm/slab.h b/mm/slab.h
  /* Functions provided by the slab allocators */
  int __kmem_cache_create(struct kmem_cache *, slab_flags_t flags);
  
-@@ -215,10 +233,23 @@ DECLARE_STATIC_KEY_TRUE(slub_debug_enabled);
- DECLARE_STATIC_KEY_FALSE(slub_debug_enabled);
+@@ -216,10 +234,23 @@ DECLARE_STATIC_KEY_FALSE(slub_debug_enabled);
  #endif
  extern void print_tracking(struct kmem_cache *s, void *object);
+ long validate_slab_cache(struct kmem_cache *s);
 +extern unsigned long get_each_object_track(struct kmem_cache *s,
 +		struct page *page, enum track_item alloc,
 +		int (*fn)(const struct kmem_cache *, const void *,
@@ -77,7 +77,7 @@ diff --git a/mm/slab.h b/mm/slab.h
 diff --git a/mm/slub.c b/mm/slub.c
 --- a/mm/slub.c
 +++ b/mm/slub.c
-@@ -201,22 +201,6 @@ static inline bool kmem_cache_has_cpu_partial(struct kmem_cache *s)
+@@ -214,22 +214,6 @@ static inline bool kmem_cache_has_cpu_partial(struct kmem_cache *s)
  /* Use cmpxchg_double */
  #define __CMPXCHG_DOUBLE	((slab_flags_t __force)0x40000000U)
  
@@ -100,7 +100,7 @@ diff --git a/mm/slub.c b/mm/slub.c
  #ifdef CONFIG_SYSFS
  static int sysfs_slab_add(struct kmem_cache *);
  static int sysfs_slab_alias(struct kmem_cache *, const char *);
-@@ -586,6 +570,39 @@ static struct track *get_track(struct kmem_cache *s, void *object,
+@@ -625,6 +609,39 @@ static struct track *get_track(struct kmem_cache *s, void *object,
  	return kasan_reset_tag(p + alloc);
  }
  

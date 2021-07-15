@@ -74,15 +74,15 @@ new file mode 100644
 diff --git a/net/core/dev.c b/net/core/dev.c
 --- a/net/core/dev.c
 +++ b/net/core/dev.c
-@@ -148,6 +148,7 @@
- #include <net/devlink.h>
+@@ -149,6 +149,7 @@
  #include <linux/pm_runtime.h>
  #include <linux/prandom.h>
+ #include <linux/once_lite.h>
 +#include <trace/hooks/net.h>
  
  #include "net-sysfs.h"
  
-@@ -512,6 +513,12 @@ static inline void netdev_set_addr_lockdep_class(struct net_device *dev)
+@@ -513,6 +514,12 @@ static inline void netdev_set_addr_lockdep_class(struct net_device *dev)
  
  static inline struct list_head *ptype_head(const struct packet_type *pt)
  {
@@ -98,7 +98,7 @@ diff --git a/net/core/dev.c b/net/core/dev.c
 diff --git a/net/core/skbuff.c b/net/core/skbuff.c
 --- a/net/core/skbuff.c
 +++ b/net/core/skbuff.c
-@@ -77,6 +77,7 @@
+@@ -78,6 +78,7 @@
  #include <linux/capability.h>
  #include <linux/user_namespace.h>
  #include <linux/indirect_call_wrapper.h>
@@ -106,7 +106,7 @@ diff --git a/net/core/skbuff.c b/net/core/skbuff.c
  
  #include "datagram.h"
  
-@@ -754,6 +755,7 @@ void kfree_skb(struct sk_buff *skb)
+@@ -758,6 +759,7 @@ void kfree_skb(struct sk_buff *skb)
  	if (!skb_unref(skb))
  		return;
  
@@ -125,7 +125,7 @@ diff --git a/net/ipv4/tcp_input.c b/net/ipv4/tcp_input.c
  
  int sysctl_tcp_max_orphans __read_mostly = NR_FILE;
  
-@@ -4635,6 +4636,7 @@ static bool tcp_ooo_try_coalesce(struct sock *sk,
+@@ -4642,6 +4643,7 @@ static bool tcp_ooo_try_coalesce(struct sock *sk,
  
  static void tcp_drop(struct sock *sk, struct sk_buff *skb)
  {

@@ -100,7 +100,7 @@ diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
  
  #define CGROUP_FILE_NAME_MAX		(MAX_CGROUP_TYPE_NAMELEN +	\
  					 MAX_CFTYPE_NAME + 2)
-@@ -2473,6 +2476,7 @@ static int cgroup_migrate_execute(struct cgroup_mgctx *mgctx)
+@@ -2474,6 +2477,7 @@ static int cgroup_migrate_execute(struct cgroup_mgctx *mgctx)
  		do_each_subsys_mask(ss, ssid, mgctx->ss_mask) {
  			if (ss->attach) {
  				tset->ssid = ssid;

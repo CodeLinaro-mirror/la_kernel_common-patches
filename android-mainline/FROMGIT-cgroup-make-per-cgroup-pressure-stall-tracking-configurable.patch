@@ -123,7 +123,7 @@ diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
  static int cgroup_apply_control(struct cgroup *cgrp);
  static void cgroup_finalize_control(struct cgroup *cgrp, int ret);
  static void css_task_iter_skip(struct css_task_iter *it,
-@@ -3631,6 +3647,18 @@ static void cgroup_pressure_release(struct kernfs_open_file *of)
+@@ -3632,6 +3648,18 @@ static void cgroup_pressure_release(struct kernfs_open_file *of)
  {
  	psi_trigger_replace(&of->priv, NULL);
  }
@@ -142,7 +142,7 @@ diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
  #endif /* CONFIG_PSI */
  
  static int cgroup_freeze_show(struct seq_file *seq, void *v)
-@@ -3881,6 +3909,8 @@ static int cgroup_addrm_files(struct cgroup_subsys_state *css,
+@@ -3882,6 +3910,8 @@ static int cgroup_addrm_files(struct cgroup_subsys_state *css,
  restart:
  	for (cft = cfts; cft != cft_end && cft->name[0] != '\0'; cft++) {
  		/* does cft->flags tell us to skip this file on @cgrp? */
@@ -151,7 +151,7 @@ diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
  		if ((cft->flags & __CFTYPE_ONLY_ON_DFL) && !cgroup_on_dfl(cgrp))
  			continue;
  		if ((cft->flags & __CFTYPE_NOT_ON_DFL) && cgroup_on_dfl(cgrp))
-@@ -3958,6 +3988,9 @@ static int cgroup_init_cftypes(struct cgroup_subsys *ss, struct cftype *cfts)
+@@ -3959,6 +3989,9 @@ static int cgroup_init_cftypes(struct cgroup_subsys *ss, struct cftype *cfts)
  
  		WARN_ON(cft->ss || cft->kf_ops);
  
@@ -161,7 +161,7 @@ diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
  		if (cft->seq_start)
  			kf_ops = &cgroup_kf_ops;
  		else
-@@ -4866,6 +4899,7 @@ static struct cftype cgroup_base_files[] = {
+@@ -4867,6 +4900,7 @@ static struct cftype cgroup_base_files[] = {
  #ifdef CONFIG_PSI
  	{
  		.name = "io.pressure",
@@ -169,7 +169,7 @@ diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
  		.seq_show = cgroup_io_pressure_show,
  		.write = cgroup_io_pressure_write,
  		.poll = cgroup_pressure_poll,
-@@ -4873,6 +4907,7 @@ static struct cftype cgroup_base_files[] = {
+@@ -4874,6 +4908,7 @@ static struct cftype cgroup_base_files[] = {
  	},
  	{
  		.name = "memory.pressure",
@@ -177,7 +177,7 @@ diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
  		.seq_show = cgroup_memory_pressure_show,
  		.write = cgroup_memory_pressure_write,
  		.poll = cgroup_pressure_poll,
-@@ -4880,6 +4915,7 @@ static struct cftype cgroup_base_files[] = {
+@@ -4881,6 +4916,7 @@ static struct cftype cgroup_base_files[] = {
  	},
  	{
  		.name = "cpu.pressure",
@@ -185,7 +185,7 @@ diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
  		.seq_show = cgroup_cpu_pressure_show,
  		.write = cgroup_cpu_pressure_write,
  		.poll = cgroup_pressure_poll,
-@@ -6213,6 +6249,15 @@ static int __init cgroup_disable(char *str)
+@@ -6214,6 +6250,15 @@ static int __init cgroup_disable(char *str)
  			pr_info("Disabling %s control group subsystem\n",
  				ss->name);
  		}
@@ -201,7 +201,7 @@ diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
  	}
  	return 1;
  }
-@@ -6511,6 +6556,9 @@ static ssize_t show_delegatable_files(struct cftype *files, char *buf,
+@@ -6512,6 +6557,9 @@ static ssize_t show_delegatable_files(struct cftype *files, char *buf,
  		if (!(cft->flags & CFTYPE_NS_DELEGATABLE))
  			continue;
  

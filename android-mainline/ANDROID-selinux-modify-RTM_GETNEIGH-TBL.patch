@@ -161,7 +161,7 @@ diff --git a/security/selinux/ss/policydb.h b/security/selinux/ss/policydb.h
 diff --git a/security/selinux/ss/services.c b/security/selinux/ss/services.c
 --- a/security/selinux/ss/services.c
 +++ b/security/selinux/ss/services.c
-@@ -2160,6 +2160,7 @@ static void security_load_policycaps(struct selinux_state *state,
+@@ -2164,6 +2164,7 @@ static void security_load_policycaps(struct selinux_state *state,
  	}
  
  	state->android_netlink_route = p->android_netlink_route;

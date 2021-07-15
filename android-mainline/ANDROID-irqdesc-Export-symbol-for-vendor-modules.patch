@@ -27,7 +27,7 @@ Signed-off-by: Mukesh Ojha <mojha@codeaurora.org>
 diff --git a/kernel/irq/irqdesc.c b/kernel/irq/irqdesc.c
 --- a/kernel/irq/irqdesc.c
 +++ b/kernel/irq/irqdesc.c
-@@ -920,6 +920,7 @@ unsigned int kstat_irqs_cpu(unsigned int irq, int cpu)
+@@ -933,6 +933,7 @@ unsigned int kstat_irqs_cpu(unsigned int irq, int cpu)
  	return desc && desc->kstat_irqs ?
  			*per_cpu_ptr(desc->kstat_irqs, cpu) : 0;
  }
@@ -35,7 +35,7 @@ diff --git a/kernel/irq/irqdesc.c b/kernel/irq/irqdesc.c
  
  static bool irq_is_nmi(struct irq_desc *desc)
  {
-@@ -977,3 +978,4 @@ void __irq_set_lockdep_class(unsigned int irq, struct lock_class_key *lock_class
+@@ -990,3 +991,4 @@ void __irq_set_lockdep_class(unsigned int irq, struct lock_class_key *lock_class
  }
  EXPORT_SYMBOL_GPL(__irq_set_lockdep_class);
  #endif

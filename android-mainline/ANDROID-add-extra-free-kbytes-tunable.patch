@@ -48,7 +48,7 @@ Signed-off-by: Eric Biggers <ebiggers@google.com>
 diff --git a/Documentation/admin-guide/sysctl/vm.rst b/Documentation/admin-guide/sysctl/vm.rst
 --- a/Documentation/admin-guide/sysctl/vm.rst
 +++ b/Documentation/admin-guide/sysctl/vm.rst
-@@ -38,6 +38,7 @@ Currently, these files are in /proc/sys/vm:
+@@ -37,6 +37,7 @@ Currently, these files are in /proc/sys/vm:
  - dirty_writeback_centisecs
  - drop_caches
  - extfrag_threshold
@@ -56,7 +56,7 @@ diff --git a/Documentation/admin-guide/sysctl/vm.rst b/Documentation/admin-guide
  - highmem_is_dirtyable
  - hugetlb_shm_group
  - laptop_mode
-@@ -307,6 +308,21 @@ only use the low memory and they can fill it up with dirty data without
+@@ -299,6 +300,21 @@ only use the low memory and they can fill it up with dirty data without
  any throttling.
  
  
@@ -104,12 +104,12 @@ diff --git a/kernel/sysctl.c b/kernel/sysctl.c
 +		.extra1		= SYSCTL_ZERO,
 +	},
  	{
- 		.procname	= "percpu_pagelist_fraction",
- 		.data		= &percpu_pagelist_fraction,
+ 		.procname	= "percpu_pagelist_high_fraction",
+ 		.data		= &percpu_pagelist_high_fraction,
 diff --git a/mm/page_alloc.c b/mm/page_alloc.c
 --- a/mm/page_alloc.c
 +++ b/mm/page_alloc.c
-@@ -329,6 +329,11 @@ compound_page_dtor * const compound_page_dtors[NR_COMPOUND_DTORS] = {
+@@ -347,11 +347,23 @@ compound_page_dtor * const compound_page_dtors[NR_COMPOUND_DTORS] = {
  #endif
  };
  
@@ -120,9 +120,7 @@ diff --git a/mm/page_alloc.c b/mm/page_alloc.c
 + */
  int min_free_kbytes = 1024;
  int user_min_free_kbytes = -1;
- #ifdef CONFIG_DISCONTIGMEM
-@@ -347,6 +352,13 @@ int watermark_boost_factor __read_mostly = 15000;
- #endif
+ int watermark_boost_factor __read_mostly = 15000;
  int watermark_scale_factor = 10;
  
 +/*
@@ -135,7 +133,7 @@ diff --git a/mm/page_alloc.c b/mm/page_alloc.c
  static unsigned long nr_kernel_pages __initdata;
  static unsigned long nr_all_pages __initdata;
  static unsigned long dma_reserve __initdata;
-@@ -8096,6 +8108,7 @@ static void setup_per_zone_lowmem_reserve(void)
+@@ -8339,6 +8351,7 @@ static void setup_per_zone_lowmem_reserve(void)
  static void __setup_per_zone_wmarks(void)
  {
  	unsigned long pages_min = min_free_kbytes >> (PAGE_SHIFT - 10);
@@ -143,7 +141,7 @@ diff --git a/mm/page_alloc.c b/mm/page_alloc.c
  	unsigned long lowmem_pages = 0;
  	struct zone *zone;
  	unsigned long flags;
-@@ -8107,11 +8120,13 @@ static void __setup_per_zone_wmarks(void)
+@@ -8350,11 +8363,13 @@ static void __setup_per_zone_wmarks(void)
  	}
  
  	for_each_zone(zone) {
@@ -158,7 +156,7 @@ diff --git a/mm/page_alloc.c b/mm/page_alloc.c
  		if (is_highmem(zone)) {
  			/*
  			 * __GFP_HIGH and PF_MEMALLOC allocations usually don't
-@@ -8145,8 +8160,8 @@ static void __setup_per_zone_wmarks(void)
+@@ -8388,8 +8403,8 @@ static void __setup_per_zone_wmarks(void)
  				      watermark_scale_factor, 10000));
  
  		zone->watermark_boost = 0;
@@ -169,7 +167,7 @@ diff --git a/mm/page_alloc.c b/mm/page_alloc.c
  
  		spin_unlock_irqrestore(&zone->lock, flags);
  	}
-@@ -8231,7 +8246,7 @@ postcore_initcall(init_per_zone_wmark_min)
+@@ -8482,7 +8497,7 @@ postcore_initcall(init_per_zone_wmark_min)
  /*
   * min_free_kbytes_sysctl_handler - just a wrapper around proc_dointvec() so
   *	that we can call two helper functions whenever min_free_kbytes

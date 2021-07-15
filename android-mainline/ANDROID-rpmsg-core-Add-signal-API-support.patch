@@ -72,7 +72,7 @@ diff --git a/drivers/rpmsg/rpmsg_core.c b/drivers/rpmsg/rpmsg_core.c
  /*
   * match a rpmsg channel with a channel info struct.
   * this is used to make sure we're not creating rpmsg devices for channels
-@@ -512,6 +548,10 @@ static int rpmsg_dev_probe(struct device *dev)
+@@ -514,6 +550,10 @@ static int rpmsg_dev_probe(struct device *dev)
  
  		rpdev->ept = ept;
  		rpdev->src = ept->addr;
