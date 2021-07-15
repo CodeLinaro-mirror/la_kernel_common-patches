@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Ram Muthiah <rammuthiah@google.com>
 Date: Tue, 26 Jan 2021 20:27:32 -0800
-Subject: ANDROID: Make vsock virtio packet buff size configurable
+Subject: SUBMIT: ANDROID: Make vsock virtio packet buff size configurable
 
 When the android virtual device stays up for long periods of time, the
 SLAB sustains everincreasing fragmentation. Contributing to this
@@ -16,6 +16,7 @@ To enable a reduction without impacting other partners, this var is
 being exposed as a command line param.
 
 [CPNOTE: 06/07/21] Lee: Pinged the bug for status
+[CPNOTE: 15/07/21] Lee: Ram suggests that this should go upstream
 
 Bug: 149494272
 Test: atest ManagedProfileLifecycleStressTest#testCreateStartDelete on

@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Rik van Riel <riel@redhat.com>
 Date: Thu, 1 Sep 2011 15:26:50 -0400
-Subject: ANDROID: add extra free kbytes tunable
+Subject: NOUPSTREAM: ANDROID: add extra free kbytes tunable
 
 Add a userspace visible knob to tell the VM to keep an extra amount
 of memory free, by increasing the gap between each zone's min and
@@ -28,6 +28,7 @@ use upstream-supported watermark_scale_factor instead of
 extra_free_kbytes.
 
 [CPNOTE: 01/07/21] Lee: Requested status on the bug
+[CPNOTE: 15/07/21] Lee: Suren is conducting analysis with a view to dropping this
 
 Bug: 86445363
 Bug: 109664768

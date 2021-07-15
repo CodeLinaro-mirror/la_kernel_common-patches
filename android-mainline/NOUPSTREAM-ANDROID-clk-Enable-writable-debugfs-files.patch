@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Mike Tipton <mdtipton@codeaurora.org>
 Date: Mon, 2 Nov 2020 15:27:58 -0800
-Subject: ANDROID: clk: Enable writable debugfs files
+Subject: NOUPSTREAM: ANDROID: clk: Enable writable debugfs files
 
 Enable writable clock debugfs files which are required for debugging and
 testing. This doesn't introduce security or safety issues for Android
@@ -9,6 +9,7 @@ since debugfs itself is already considered unsafe and mounting it isn't
 allowed on user devices.
 
 [CPNOTE: 06/07/21] Lee: Requested an upstreamable solution
+[CPNOTE: 15/07/21] Lee: Upstream have repeatedly rejected making this a Kconfig option
 
 Bug: 172264964
 Change-Id: I68bd54cfe3765e2b3cbb208383c6117e662054b7

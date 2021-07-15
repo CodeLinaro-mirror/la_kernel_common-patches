@@ -1,7 +1,8 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Colin Cross <ccross@android.com>
 Date: Tue, 27 Oct 2015 16:42:08 -0700
-Subject: ANDROID: mm: add a field to store names for private anonymous memory
+Subject: NOUPSTREAM: ANDROID: mm: add a field to store names for private
+ anonymous memory
 
 Userspace processes often have multiple allocators that each do
 anonymous mmaps to get memory.  When examining memory usage of
@@ -42,6 +43,7 @@ corrupt the vma list.  Fix it to use tmp instead of end to limit
 the name setting to a single vma at a time.
 
 [CPNOTE: 01/07/21] Lee: Requested status on the bug
+[CPNOTE: 15/07/21] Lee: This is on the MM roadmap and is due for removal for Android T
 
 Bug: 120441514
 Change-Id: I9aa7b6b5ef536cd780599ba4e2fba8ceebe8b59f
