@@ -31,8 +31,8 @@ Change-Id: I273c3968b70daaf60fd01106fb388475a8645c97
  build.config.gki_kprobes.aarch64  |  4 ++++
  build.config.gki_kprobes.x86_64   |  4 ++++
  build.config.rockpi4              | 19 +++++++++++++++++
- build.config.x86_64               | 20 ++++++++++++++++++
- 22 files changed, 253 insertions(+)
+ build.config.x86_64               | 19 +++++++++++++++++
+ 22 files changed, 252 insertions(+)
  create mode 100644 build.config.aarch64
  create mode 100644 build.config.allmodconfig
  create mode 100644 build.config.allmodconfig.aarch64
@@ -398,7 +398,7 @@ diff --git a/build.config.x86_64 b/build.config.x86_64
 new file mode 100644
 --- /dev/null
 +++ b/build.config.x86_64
-@@ -0,0 +1,20 @@
+@@ -0,0 +1,19 @@
 +ARCH=x86_64
 +
 +LLVM_IAS=1
@@ -408,7 +408,6 @@ new file mode 100644
 +MAKE_GOALS="
 +bzImage
 +modules
-+prepare-objtool
 +"
 +
 +FILES="
