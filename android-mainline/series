@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream df8ba5f160335 Linux v5.13-11823-gdf8ba5f160335
-# Matches android-mainline 50292ffdbbdbe ("FROMLIST: kasan: fix build by including kernel.h")
+# Applies onto upstream e73f0f0ee7541 Linux v5.14-rc1
+# Matches android-mainline a8b636db7ddf9 ("Merge tag 'v5.14-rc1' into android-mainline")
 #
 Revert-block-grant-IOPRIO_CLASS_RT-to-CAP_SYS_NICE.patch
 Revert-ubsan-enable-for-all-config-builds.patch
@@ -24,7 +24,6 @@ FROMLIST-fuse-Use-daemon-creds-in-passthrough-mode.patch
 FROMLIST-fuse-Introduce-passthrough-for-mmap.patch
 FROMLIST-fuse-Allocate-unlikely-used-ioctl-number-for-passthrough-V1.patch
 FROMLIST-scripts-merge_config-add-strict-mode-to-fail-upon-any-redefinition.patch
-FROMLIST-kbuild-improve-libelf-detection.patch
 FROMLIST-dma-buf-dma-heap-Keep-track-of-the-heap-device-struct.patch
 FROMLIST-dma-buf-system_heap-Add-a-system-uncached-heap-re-using-the-system-heap.patch
 FROMLIST-irqchip-irq-meson-gpio-make-it-possible-to-build-as-a-module.patch
@@ -89,15 +88,10 @@ NOUPSTREAM-ANDROID-scripts-setlocalversion-allow-running-in-a-subdir.patch
 NOUPSTREAM-ANDROID-modules-introduce-the-MODULE_SCMVERSION-config.patch
 NOUPSTREAM-ANDROID-modpost-Support-relative-paths-for-module_srcpath.patch
 NOUPSTREAM-ANDROID-Kbuild-Add-support-for-KBUILD_MIXED_TREE.patch
-FROMLIST-kbuild-mkcompile_h-consider-timestamp-if-KBUILD_BUILD_TIMESTAMP-is-set.patch
 _____ANNOTATION-x86-changes_____.patch
 ANDROID-Setting-up-GS-before-calling-__restore_processor_state.patch
 _____ANNOTATION-arm-and-arm64-changes_____.patch
 ANDROID-of-Support-CONFIG_CMDLINE_EXTEND-config-option.patch
-ANDROID-ARM-xen-Register-with-kernel-restart-handler.patch
-ANDROID-ARM-Register-with-kernel-restart-handler.patch
-ANDROID-ARM64-Remove-arm_pm_restart.patch
-ANDROID-ARM-Remove-arm_pm_restart.patch
 ANDROID-arm64-traps-export-dump_backtrace-symbol.patch
 ANDROID-arm64-debug-monitors-export-break-hook-APIs.patch
 NOUPSTREAM-ANDROID-arm64-allow-hooks-into-ipi.patch
@@ -191,7 +185,6 @@ ANDROID-GKI-clk-Add-support-for-clock-providers-with-sync-state.patch
 ANDROID-GKI-clk-Don-t-disable-unused-clocks-with-sync-state-support.patch
 NOUPSTREAM-ANDROID-clk-qcom-Add-sync_state-clk_sync_state-for-db845c-clock-providers.patch
 ANDROID-gnss-Add-command-line-test-driver.patch
-ANDROID-drivers-firmware-psci-Register-with-kernel-restart-handler.patch
 ANDROID-rpmsg-core-Add-signal-API-support.patch
 ANDROID-clk-Enable-writable-debugfs-files.patch
 NOUPSTREAM-ANDROID-pcie-dwc-driver-export-dw_handle_msi_irq.patch

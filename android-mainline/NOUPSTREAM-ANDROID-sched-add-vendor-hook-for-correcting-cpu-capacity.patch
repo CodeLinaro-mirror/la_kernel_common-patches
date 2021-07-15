@@ -49,15 +49,15 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
 diff --git a/drivers/base/arch_topology.c b/drivers/base/arch_topology.c
 --- a/drivers/base/arch_topology.c
 +++ b/drivers/base/arch_topology.c
-@@ -20,6 +20,7 @@
- #include <linux/percpu.h>
+@@ -21,6 +21,7 @@
+ #include <linux/rcupdate.h>
  #include <linux/sched.h>
  #include <linux/smp.h>
 +#include <trace/hooks/topology.h>
  
- static DEFINE_PER_CPU(struct scale_freq_data *, sft_data);
+ static DEFINE_PER_CPU(struct scale_freq_data __rcu *, sft_data);
  static struct cpumask scale_freq_counters_mask;
-@@ -129,6 +130,8 @@ void topology_set_freq_scale(const struct cpumask *cpus, unsigned long cur_freq,
+@@ -144,6 +145,8 @@ void topology_set_freq_scale(const struct cpumask *cpus, unsigned long cur_freq,
  
  	scale = (cur_freq << SCHED_CAPACITY_SHIFT) / max_freq;
  

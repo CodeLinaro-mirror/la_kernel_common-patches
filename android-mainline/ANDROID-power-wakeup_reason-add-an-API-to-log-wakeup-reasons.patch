@@ -79,7 +79,7 @@ diff --git a/drivers/base/power/main.c b/drivers/base/power/main.c
  
  #include "../base.h"
  #include "power.h"
-@@ -1234,6 +1235,8 @@ static int __device_suspend_noirq(struct device *dev, pm_message_t state, bool a
+@@ -1231,6 +1232,8 @@ static int __device_suspend_noirq(struct device *dev, pm_message_t state, bool a
  	error = dpm_run_callback(callback, dev, state, info);
  	if (error) {
  		async_error = error;
@@ -88,7 +88,7 @@ diff --git a/drivers/base/power/main.c b/drivers/base/power/main.c
  		goto Complete;
  	}
  
-@@ -1426,6 +1429,8 @@ static int __device_suspend_late(struct device *dev, pm_message_t state, bool as
+@@ -1423,6 +1426,8 @@ static int __device_suspend_late(struct device *dev, pm_message_t state, bool as
  	error = dpm_run_callback(callback, dev, state, info);
  	if (error) {
  		async_error = error;
@@ -97,7 +97,7 @@ diff --git a/drivers/base/power/main.c b/drivers/base/power/main.c
  		goto Complete;
  	}
  	dpm_propagate_wakeup_to_parent(dev);
-@@ -1696,6 +1701,9 @@ static int __device_suspend(struct device *dev, pm_message_t state, bool async)
+@@ -1693,6 +1698,9 @@ static int __device_suspend(struct device *dev, pm_message_t state, bool async)
  
  		dpm_propagate_wakeup_to_parent(dev);
  		dpm_clear_superiors_direct_complete(dev);
@@ -107,7 +107,7 @@ diff --git a/drivers/base/power/main.c b/drivers/base/power/main.c
  	}
  
  	device_unlock(dev);
-@@ -1900,6 +1908,8 @@ int dpm_prepare(pm_message_t state)
+@@ -1897,6 +1905,8 @@ int dpm_prepare(pm_message_t state)
  			}
  			dev_info(dev, "not prepared for power transition: code %d\n",
  				 error);

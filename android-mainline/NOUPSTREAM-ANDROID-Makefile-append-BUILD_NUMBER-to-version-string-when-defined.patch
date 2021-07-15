@@ -29,7 +29,7 @@ Signed-off-by: Will McVicker <willmcvicker@google.com>
 diff --git a/Makefile b/Makefile
 --- a/Makefile
 +++ b/Makefile
-@@ -1315,12 +1315,17 @@ endif
+@@ -1271,12 +1271,17 @@ uapi-asm-generic:
  # needs to be updated, so this check is forced on all builds
  
  uts_len := 64

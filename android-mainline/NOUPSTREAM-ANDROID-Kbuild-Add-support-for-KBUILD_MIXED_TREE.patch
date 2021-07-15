@@ -31,7 +31,7 @@ Signed-off-by: Elliot Berman <eberman@codeaurora.org>
 diff --git a/Makefile b/Makefile
 --- a/Makefile
 +++ b/Makefile
-@@ -131,6 +131,20 @@ $(if $(word 2, $(KBUILD_EXTMOD)), \
+@@ -136,6 +136,20 @@ endif
  
  export KBUILD_EXTMOD
  
@@ -52,7 +52,7 @@ diff --git a/Makefile b/Makefile
  # Kbuild will save output files in the current working directory.
  # This does not need to match to the root of the kernel source tree.
  #
-@@ -666,11 +680,13 @@ drivers-y	+= virt/
+@@ -678,11 +692,13 @@ drivers-y	+= virt/
  libs-y		:= lib/
  endif # KBUILD_EXTMOD
  
@@ -66,7 +66,7 @@ diff --git a/Makefile b/Makefile
  
  CFLAGS_GCOV	:= -fprofile-arcs -ftest-coverage \
  	$(call cc-option,-fno-tree-loop-im) \
-@@ -1231,8 +1247,10 @@ cmd_link-vmlinux =                                                 \
+@@ -1207,8 +1223,10 @@ cmd_link-vmlinux =                                                 \
  	$(CONFIG_SHELL) $< "$(LD)" "$(KBUILD_LDFLAGS)" "$(LDFLAGS_vmlinux)";    \
  	$(if $(ARCH_POSTLINK), $(MAKE) -f $(ARCH_POSTLINK) $@, true)
  
@@ -77,7 +77,7 @@ diff --git a/Makefile b/Makefile
  
  targets := vmlinux
  
-@@ -1461,7 +1479,9 @@ endif
+@@ -1454,7 +1472,9 @@ endif
  # using awk while concatenating to the final file.
  
  PHONY += modules
@@ -88,7 +88,7 @@ diff --git a/Makefile b/Makefile
  
  cmd_modules_order = $(AWK) '!x[$$0]++' $(real-prereqs) > $@
  
-@@ -1506,8 +1526,8 @@ __modinst_pre:
+@@ -1499,8 +1519,8 @@ __modinst_pre:
  		ln -s $(CURDIR) $(MODLIB)/build ; \
  	fi
  	@sed 's:^:kernel/:' modules.order > $(MODLIB)/modules.order
@@ -99,7 +99,7 @@ diff --git a/Makefile b/Makefile
  
  endif # CONFIG_MODULES
  
-@@ -1784,7 +1804,7 @@ modules_check: $(MODORDER)
+@@ -1777,7 +1797,7 @@ modules_check: $(MODORDER)
  
  quiet_cmd_depmod = DEPMOD  $(MODLIB)
        cmd_depmod = $(CONFIG_SHELL) $(srctree)/scripts/depmod.sh $(DEPMOD) \
@@ -108,7 +108,7 @@ diff --git a/Makefile b/Makefile
  
  modules_install:
  	$(Q)$(MAKE) -f $(srctree)/scripts/Makefile.modinst
-@@ -1863,7 +1883,7 @@ descend: $(build-dirs)
+@@ -1856,7 +1876,7 @@ descend: $(build-dirs)
  $(build-dirs): prepare
  	$(Q)$(MAKE) $(build)=$@ \
  	single-build=$(if $(filter-out $@/, $(filter $@/%, $(KBUILD_SINGLE_TARGETS))),1) \
@@ -120,7 +120,7 @@ diff --git a/Makefile b/Makefile
 diff --git a/arch/arm64/Makefile b/arch/arm64/Makefile
 --- a/arch/arm64/Makefile
 +++ b/arch/arm64/Makefile
-@@ -157,7 +157,10 @@ libs-$(CONFIG_EFI_STUB) += $(objtree)/drivers/firmware/efi/libstub/lib.a
+@@ -156,7 +156,10 @@ libs-$(CONFIG_EFI_STUB) += $(objtree)/drivers/firmware/efi/libstub/lib.a
  boot		:= arch/arm64/boot
  KBUILD_IMAGE	:= $(boot)/Image.gz
  
@@ -134,7 +134,7 @@ diff --git a/arch/arm64/Makefile b/arch/arm64/Makefile
 diff --git a/arch/x86/Makefile b/arch/x86/Makefile
 --- a/arch/x86/Makefile
 +++ b/arch/x86/Makefile
-@@ -261,8 +261,11 @@ BOOT_TARGETS = bzdisk fdimage fdimage144 fdimage288 hdimage isoimage
+@@ -258,8 +258,11 @@ BOOT_TARGETS = bzdisk fdimage fdimage144 fdimage288 hdimage isoimage
  
  PHONY += bzImage $(BOOT_TARGETS)
  

@@ -143,7 +143,7 @@ diff --git a/include/linux/clk-provider.h b/include/linux/clk-provider.h
  
  struct clk;
  struct clk_hw;
-@@ -1155,6 +1156,7 @@ void devm_clk_unregister(struct device *dev, struct clk *clk);
+@@ -1161,6 +1162,7 @@ void devm_clk_unregister(struct device *dev, struct clk *clk);
  
  void clk_hw_unregister(struct clk_hw *hw);
  void devm_clk_hw_unregister(struct device *dev, struct clk_hw *hw);

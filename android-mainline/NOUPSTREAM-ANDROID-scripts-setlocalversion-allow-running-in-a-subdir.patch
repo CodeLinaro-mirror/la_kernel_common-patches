@@ -23,8 +23,8 @@ Link: https://lore.kernel.org/lkml/20201125010541.309848-2-willmcvicker@google.c
 Signed-off-by: Will McVicker <willmcvicker@google.com>
 Change-Id: If12ea75c6be0c0167f29f69b7cf13d1d85b7331c
 ---
- scripts/setlocalversion | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ scripts/setlocalversion | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
 diff --git a/scripts/setlocalversion b/scripts/setlocalversion
 --- a/scripts/setlocalversion
@@ -39,12 +39,3 @@ diff --git a/scripts/setlocalversion b/scripts/setlocalversion
  
  		if [ -n "$android_release" ] && [ -n "$kmi_generation" ]; then
  			printf '%s' "-$android_release-$kmi_generation"
-@@ -126,7 +125,7 @@ scm_version()
- 	fi
- 
- 	# Check for mercurial and a mercurial repo.
--	if test -d .hg && hgid=$(hg id 2>/dev/null); then
-+	if hgid=$(hg id 2>/dev/null); then
- 		# Do we have an tagged version?  If so, latesttagdistance == 1
- 		if [ "$(hg log -r . --template '{latesttagdistance}')" = "1" ]; then
- 			id=$(hg log -r . --template '{latesttag}')

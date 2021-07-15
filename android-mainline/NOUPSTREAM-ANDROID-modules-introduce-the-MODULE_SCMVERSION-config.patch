@@ -73,7 +73,7 @@ diff --git a/Documentation/ABI/stable/sysfs-module b/Documentation/ABI/stable/sy
 diff --git a/include/linux/module.h b/include/linux/module.h
 --- a/include/linux/module.h
 +++ b/include/linux/module.h
-@@ -374,6 +374,7 @@ struct module {
+@@ -380,6 +380,7 @@ struct module {
  	struct module_attribute *modinfo_attrs;
  	const char *version;
  	const char *srcversion;
@@ -84,7 +84,7 @@ diff --git a/include/linux/module.h b/include/linux/module.h
 diff --git a/init/Kconfig b/init/Kconfig
 --- a/init/Kconfig
 +++ b/init/Kconfig
-@@ -2119,6 +2119,20 @@ config MODULE_SRCVERSION_ALL
+@@ -2120,6 +2120,20 @@ config MODULE_SRCVERSION_ALL
  	  the version).  With this option, such a "srcversion" field
  	  will be created for all modules.  If unsure, say N.
  
@@ -108,7 +108,7 @@ diff --git a/init/Kconfig b/init/Kconfig
 diff --git a/kernel/module.c b/kernel/module.c
 --- a/kernel/module.c
 +++ b/kernel/module.c
-@@ -742,6 +742,7 @@ static struct module_attribute modinfo_##field = {                    \
+@@ -743,6 +743,7 @@ static struct module_attribute modinfo_##field = {                    \
  
  MODINFO_ATTR(version);
  MODINFO_ATTR(srcversion);
@@ -168,7 +168,7 @@ diff --git a/scripts/mod/modpost.c b/scripts/mod/modpost.c
  /* Only warn about unresolved symbols */
  static int warn_unresolved = 0;
  /* How a symbol is exported */
-@@ -2221,6 +2223,20 @@ static void add_intree_flag(struct buffer *b, int is_intree)
+@@ -2224,6 +2226,20 @@ static void add_intree_flag(struct buffer *b, int is_intree)
  		buf_printf(b, "\nMODULE_INFO(intree, \"Y\");\n");
  }
  
@@ -189,7 +189,7 @@ diff --git a/scripts/mod/modpost.c b/scripts/mod/modpost.c
  /* Cannot check for assembler */
  static void add_retpoline(struct buffer *b)
  {
-@@ -2490,7 +2506,7 @@ int main(int argc, char **argv)
+@@ -2493,7 +2509,7 @@ int main(int argc, char **argv)
  	struct dump_list *dump_read_start = NULL;
  	struct dump_list **dump_read_iter = &dump_read_start;
  
@@ -198,7 +198,7 @@ diff --git a/scripts/mod/modpost.c b/scripts/mod/modpost.c
  		switch (opt) {
  		case 'e':
  			external_module = 1;
-@@ -2528,6 +2544,9 @@ int main(int argc, char **argv)
+@@ -2531,6 +2547,9 @@ int main(int argc, char **argv)
  		case 'd':
  			missing_namespace_deps = optarg;
  			break;
@@ -208,7 +208,7 @@ diff --git a/scripts/mod/modpost.c b/scripts/mod/modpost.c
  		default:
  			exit(1);
  		}
-@@ -2567,6 +2586,7 @@ int main(int argc, char **argv)
+@@ -2570,6 +2589,7 @@ int main(int argc, char **argv)
  		add_depends(&buf, mod);
  		add_moddevtable(&buf, mod);
  		add_srcversion(&buf, mod);

@@ -20,7 +20,7 @@ Change-Id: Ia54e17b1f2630bcc648e7840cf36e743f08ba9c9
 diff --git a/kernel/signal.c b/kernel/signal.c
 --- a/kernel/signal.c
 +++ b/kernel/signal.c
-@@ -1400,6 +1400,7 @@ struct sighand_struct *__lock_task_sighand(struct task_struct *tsk,
+@@ -1412,6 +1412,7 @@ struct sighand_struct *__lock_task_sighand(struct task_struct *tsk,
  
  	return sighand;
  }

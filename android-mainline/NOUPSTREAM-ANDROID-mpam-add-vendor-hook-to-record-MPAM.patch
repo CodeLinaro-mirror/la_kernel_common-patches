@@ -30,7 +30,7 @@ diff --git a/arch/arm64/kernel/process.c b/arch/arm64/kernel/process.c
  
  #include <asm/alternative.h>
  #include <asm/compat.h>
-@@ -525,6 +526,11 @@ __notrace_funcgraph struct task_struct *__switch_to(struct task_struct *prev,
+@@ -520,6 +521,11 @@ __notrace_funcgraph struct task_struct *__switch_to(struct task_struct *prev,
  	erratum_1418040_thread_switch(prev, next);
  	ptrauth_thread_switch_user(next);
  	compat_thread_switch(next);

@@ -25,7 +25,7 @@ Signed-off-by: Steve Muckle <smuckle@google.com>
 diff --git a/include/linux/module.h b/include/linux/module.h
 --- a/include/linux/module.h
 +++ b/include/linux/module.h
-@@ -399,10 +399,12 @@ struct module {
+@@ -405,10 +405,12 @@ struct module {
  	const s32 *gpl_crcs;
  	bool using_gplonly_symbols;
  
