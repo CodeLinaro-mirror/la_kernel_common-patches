@@ -37,7 +37,7 @@ diff --git a/drivers/usb/typec/tcpm/tcpm.c b/drivers/usb/typec/tcpm/tcpm.c
  #ifdef CONFIG_DEBUG_FS
  	struct dentry *dentry;
  	struct mutex logbuffer_lock;	/* log buffer access lock */
-@@ -941,6 +945,21 @@ static int tcpm_set_vconn(struct tcpm_port *port, bool enable)
+@@ -969,6 +973,21 @@ static int tcpm_set_vconn(struct tcpm_port *port, bool enable)
  	return ret;
  }
  
@@ -59,7 +59,7 @@ diff --git a/drivers/usb/typec/tcpm/tcpm.c b/drivers/usb/typec/tcpm/tcpm.c
  static u32 tcpm_get_current_limit(struct tcpm_port *port)
  {
  	enum typec_cc_status cc;
-@@ -3551,6 +3570,7 @@ static int tcpm_src_attach(struct tcpm_port *port)
+@@ -3593,6 +3612,7 @@ static int tcpm_src_attach(struct tcpm_port *port)
  	port->partner = NULL;
  
  	port->attached = true;
@@ -67,7 +67,7 @@ diff --git a/drivers/usb/typec/tcpm/tcpm.c b/drivers/usb/typec/tcpm/tcpm.c
  	port->send_discover = true;
  
  	return 0;
-@@ -3689,6 +3709,7 @@ static int tcpm_snk_attach(struct tcpm_port *port)
+@@ -3718,6 +3738,7 @@ static int tcpm_snk_attach(struct tcpm_port *port)
  	port->partner = NULL;
  
  	port->attached = true;
@@ -75,7 +75,7 @@ diff --git a/drivers/usb/typec/tcpm/tcpm.c b/drivers/usb/typec/tcpm/tcpm.c
  	port->send_discover = true;
  
  	return 0;
-@@ -3716,6 +3737,7 @@ static int tcpm_acc_attach(struct tcpm_port *port)
+@@ -3745,6 +3766,7 @@ static int tcpm_acc_attach(struct tcpm_port *port)
  	tcpm_typec_connect(port);
  
  	port->attached = true;
@@ -83,7 +83,7 @@ diff --git a/drivers/usb/typec/tcpm/tcpm.c b/drivers/usb/typec/tcpm/tcpm.c
  
  	return 0;
  }
-@@ -3791,6 +3813,15 @@ static void run_state_machine(struct tcpm_port *port)
+@@ -3820,6 +3842,15 @@ static void run_state_machine(struct tcpm_port *port)
  		if (!port->non_pd_role_swap)
  			tcpm_swap_complete(port, -ENOTCONN);
  		tcpm_src_detach(port);
@@ -99,7 +99,7 @@ diff --git a/drivers/usb/typec/tcpm/tcpm.c b/drivers/usb/typec/tcpm/tcpm.c
  		if (tcpm_start_toggling(port, tcpm_rp_cc(port))) {
  			tcpm_set_state(port, TOGGLING, 0);
  			break;
-@@ -3800,6 +3831,7 @@ static void run_state_machine(struct tcpm_port *port)
+@@ -3829,6 +3860,7 @@ static void run_state_machine(struct tcpm_port *port)
  			tcpm_set_state(port, SNK_UNATTACHED, PD_T_DRP_SNK);
  		break;
  	case SRC_ATTACH_WAIT:
@@ -107,7 +107,7 @@ diff --git a/drivers/usb/typec/tcpm/tcpm.c b/drivers/usb/typec/tcpm/tcpm.c
  		if (tcpm_port_is_debug(port))
  			tcpm_set_state(port, DEBUG_ACC_ATTACHED,
  				       PD_T_CC_DEBOUNCE);
-@@ -3814,6 +3846,7 @@ static void run_state_machine(struct tcpm_port *port)
+@@ -3843,6 +3875,7 @@ static void run_state_machine(struct tcpm_port *port)
  		break;
  
  	case SNK_TRY:
@@ -115,7 +115,7 @@ diff --git a/drivers/usb/typec/tcpm/tcpm.c b/drivers/usb/typec/tcpm/tcpm.c
  		port->try_snk_count++;
  		/*
  		 * Requirements:
-@@ -4024,6 +4057,15 @@ static void run_state_machine(struct tcpm_port *port)
+@@ -4053,6 +4086,15 @@ static void run_state_machine(struct tcpm_port *port)
  			tcpm_swap_complete(port, -ENOTCONN);
  		tcpm_pps_complete(port, -ENOTCONN);
  		tcpm_snk_detach(port);
@@ -131,7 +131,7 @@ diff --git a/drivers/usb/typec/tcpm/tcpm.c b/drivers/usb/typec/tcpm/tcpm.c
  		if (tcpm_start_toggling(port, TYPEC_CC_RD)) {
  			tcpm_set_state(port, TOGGLING, 0);
  			break;
-@@ -4033,6 +4075,7 @@ static void run_state_machine(struct tcpm_port *port)
+@@ -4062,6 +4104,7 @@ static void run_state_machine(struct tcpm_port *port)
  			tcpm_set_state(port, SRC_UNATTACHED, PD_T_DRP_SRC);
  		break;
  	case SNK_ATTACH_WAIT:
@@ -139,7 +139,7 @@ diff --git a/drivers/usb/typec/tcpm/tcpm.c b/drivers/usb/typec/tcpm/tcpm.c
  		if ((port->cc1 == TYPEC_CC_OPEN &&
  		     port->cc2 != TYPEC_CC_OPEN) ||
  		    (port->cc1 != TYPEC_CC_OPEN &&
-@@ -4044,17 +4087,20 @@ static void run_state_machine(struct tcpm_port *port)
+@@ -4073,17 +4116,20 @@ static void run_state_machine(struct tcpm_port *port)
  				       PD_T_PD_DEBOUNCE);
  		break;
  	case SNK_DEBOUNCED:
@@ -163,7 +163,7 @@ diff --git a/drivers/usb/typec/tcpm/tcpm.c b/drivers/usb/typec/tcpm/tcpm.c
  		break;
  
  	case SRC_TRY:
-@@ -5095,6 +5141,7 @@ static void _tcpm_pd_vbus_off(struct tcpm_port *port)
+@@ -5135,6 +5181,7 @@ static void _tcpm_pd_vbus_off(struct tcpm_port *port)
  	case SNK_TRYWAIT_DEBOUNCE:
  		break;
  	case SNK_ATTACH_WAIT:
@@ -171,7 +171,7 @@ diff --git a/drivers/usb/typec/tcpm/tcpm.c b/drivers/usb/typec/tcpm/tcpm.c
  		tcpm_set_state(port, SNK_UNATTACHED, 0);
  		break;
  
-@@ -5976,6 +6023,49 @@ static int tcpm_fw_get_caps(struct tcpm_port *port,
+@@ -6020,6 +6067,49 @@ static int tcpm_fw_get_caps(struct tcpm_port *port,
  	return 0;
  }
  
@@ -224,7 +224,7 @@ diff --git a/drivers/usb/typec/tcpm/tcpm.c b/drivers/usb/typec/tcpm/tcpm.c
 diff --git a/include/linux/usb/tcpm.h b/include/linux/usb/tcpm.h
 --- a/include/linux/usb/tcpm.h
 +++ b/include/linux/usb/tcpm.h
-@@ -112,6 +112,14 @@ enum tcpm_transmit_type {
+@@ -114,6 +114,14 @@ enum tcpm_transmit_type {
   *              Optional; The USB Communications Capable bit indicates if port
   *              partner is capable of communication over the USB data lines
   *              (e.g. D+/- or SS Tx/Rx). Called to notify the status of the bit.
@@ -239,7 +239,7 @@ diff --git a/include/linux/usb/tcpm.h b/include/linux/usb/tcpm.h
   */
  struct tcpc_dev {
  	struct fwnode_handle *fwnode;
-@@ -144,6 +152,7 @@ struct tcpc_dev {
+@@ -148,6 +156,7 @@ struct tcpc_dev {
  						 bool pps_active, u32 requested_vbus_voltage);
  	bool (*is_vbus_vsafe0v)(struct tcpc_dev *dev);
  	void (*set_partner_usb_comm_capable)(struct tcpc_dev *dev, bool enable);
@@ -247,7 +247,7 @@ diff --git a/include/linux/usb/tcpm.h b/include/linux/usb/tcpm.h
  };
  
  struct tcpm_port;
-@@ -151,6 +160,10 @@ struct tcpm_port;
+@@ -155,6 +164,10 @@ struct tcpm_port;
  struct tcpm_port *tcpm_register_port(struct device *dev, struct tcpc_dev *tcpc);
  void tcpm_unregister_port(struct tcpm_port *port);
  
@@ -258,7 +258,7 @@ diff --git a/include/linux/usb/tcpm.h b/include/linux/usb/tcpm.h
  void tcpm_vbus_change(struct tcpm_port *port);
  void tcpm_cc_change(struct tcpm_port *port);
  void tcpm_sink_frs(struct tcpm_port *port);
-@@ -161,5 +174,6 @@ void tcpm_pd_transmit_complete(struct tcpm_port *port,
+@@ -165,5 +178,6 @@ void tcpm_pd_transmit_complete(struct tcpm_port *port,
  			       enum tcpm_transmit_status status);
  void tcpm_pd_hard_reset(struct tcpm_port *port);
  void tcpm_tcpc_reset(struct tcpm_port *port);

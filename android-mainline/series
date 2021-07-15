@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream c288d9cd71043 Linux v5.13-5519-gc288d9cd71043
-# Matches android-mainline 8e658623d4fe9 ("Merge commit c288d9cd71043 ("Merge tag 'for-5.14/io_uring-2021-06-30' of git://git.kernel.dk/linux-block") into android-mainline")
+# Applies onto upstream df8ba5f160335 Linux v5.13-11823-gdf8ba5f160335
+# Matches android-mainline 293f275f4da1b ("Merge commit df8ba5f160335 ("Merge tag 'kgdb-5.14-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/danielt/linux") into android-mainline")
 #
 Revert-block-grant-IOPRIO_CLASS_RT-to-CAP_SYS_NICE.patch
 Revert-ubsan-enable-for-all-config-builds.patch
@@ -13,7 +13,6 @@ Revert-binder-Prevent-context-manager-from-incrementing-ref-0.patch
 Revert-Revert-tty-serial-samsung_tty-build-it-for-any-platform.patch
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch
 _____ANNOTATION-pending-upstream_____.patch
-FROMLIST-clk-versatile-remove-dependency-on-ARCH_.patch
 FROMLIST-fs-Generic-function-to-convert-iocb-to-rw-flags.patch
 UPSTREAM-fuse-fix-matching-of-FUSE_DEV_IOC_CLONE-command.patch
 FROMLIST-fuse-32-bit-user-space-ioctl-compat-for-fuse-device.patch
@@ -31,7 +30,6 @@ FROMLIST-dma-buf-system_heap-Add-a-system-uncached-heap-re-using-the-system-heap
 FROMLIST-irqchip-irq-meson-gpio-make-it-possible-to-build-as-a-module.patch
 FROMLIST-arm64-meson-remove-MESON_IRQ_GPIO-selection.patch
 FROMLIST-configfs-make-directories-inherit-uid-gid-from-creator.patch
-FROMLIST-export-Make-CRCs-robust-to-symbol-trimming.patch
 FROMLIST-kbuild-Add-dtc-flag-test.patch
 FROMLIST-reboot-Export-reboot_mode.patch
 FROMLIST-HID-nintendo-add-nintendo-switch-controller-driver.patch
@@ -42,12 +40,6 @@ FROMLIST-ext4-support-direct-I-O-with-fscrypt-using-blk-crypto.patch
 FROMLIST-f2fs-support-direct-I-O-with-fscrypt-using-blk-crypto.patch
 FROMLIST-fs-ext4-namei-trivial-Fix-a-couple-of-small-whitespace-issues.patch
 FROMLIST-irqchip-qcom-pdc-Allow-QCOM_PDC-to-be-loadable-as-a-permanent-module.patch
-FROMLIST-bootconfig-Change-array-value-to-use-child-node.patch
-FROMLIST-bootconfig-Support-mixing-a-value-and-subkeys-under-a-key.patch
-FROMLIST-tools-bootconfig-Support-mixed-value-and-subkey-test-cases.patch
-FROMLIST-docs-bootconfig-Update-for-mixing-value-and-subkeys.patch
-FROMLIST-bootconfig-Share-the-checksum-function-with-tools.patch
-FROMGIT-cgroup-make-per-cgroup-pressure-stall-tracking-configurable.patch
 NOUPSTREAM-FROMLIST-scsi-ufs-Export-query-request-interfaces.patch
 _____ANNOTATION-binder-changes_____.patch
 ANDROID-binder-add-support-for-RT-prio-inheritance.patch

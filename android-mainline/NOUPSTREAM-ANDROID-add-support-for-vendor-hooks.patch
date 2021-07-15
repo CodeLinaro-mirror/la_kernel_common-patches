@@ -264,7 +264,7 @@ new file mode 100644
 diff --git a/kernel/tracepoint.c b/kernel/tracepoint.c
 --- a/kernel/tracepoint.c
 +++ b/kernel/tracepoint.c
-@@ -644,3 +644,82 @@ void syscall_unregfunc(void)
+@@ -671,3 +671,82 @@ void syscall_unregfunc(void)
  	}
  }
  #endif

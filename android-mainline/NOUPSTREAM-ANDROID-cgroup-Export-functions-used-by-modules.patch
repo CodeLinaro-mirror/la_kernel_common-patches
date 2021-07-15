@@ -35,4 +35,4 @@ diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
 +EXPORT_SYMBOL_GPL(cgroup_taskset_next);
  
  /**
-  * cgroup_taskset_migrate - migrate a taskset
+  * cgroup_migrate_execute - migrate a taskset
