@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream e73f0f0ee7541 Linux v5.14-rc1
-# Matches android-mainline c7ca969870922 ("ANDROID: Kleaf: adopt new way of expressing the build config")
+# Matches android-mainline 98d05a75b96e3 ("ANDROID: db845c_gki.fragment: Enable QCOM_COMMAND_DB")
 #
 Revert-block-grant-IOPRIO_CLASS_RT-to-CAP_SYS_NICE.patch
 Revert-ubsan-enable-for-all-config-builds.patch
