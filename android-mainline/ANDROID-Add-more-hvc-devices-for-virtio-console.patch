@@ -5,6 +5,8 @@ Subject: ANDROID: Add more hvc devices for virtio-console.
 
 This allows creating more TTY devices bound to virtio-console devices.
 
+[CPNOTE: 19/07/21] Lee: Requested status via the bug
+
 Bug: 170149708
 Test: ls /dev/hvc* on a cuttlefish device
 Change-Id: Id07c25bded35dac5d17736731bfd8b8f4f1d463b

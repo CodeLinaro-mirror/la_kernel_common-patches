@@ -1,11 +1,13 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Mike Lockwood <lockwood@google.com>
 Date: Fri, 11 May 2012 09:01:08 -0700
-Subject: ANDROID: usb: gadget: f_audio_source: New gadget driver for audio
- output
+Subject: NOUPSTREAM: ANDROID: usb: gadget: f_audio_source: New gadget driver
+ for audio output
 
 This driver presents a standard USB audio class interface to the host
 and an ALSA PCM device to userspace
+
+[CPNOTE: 19/07/21] Lee: Should be re-written to use upstream APIs - pinged Badhri
 
 Bug: 78114713
 Bug: 120441124

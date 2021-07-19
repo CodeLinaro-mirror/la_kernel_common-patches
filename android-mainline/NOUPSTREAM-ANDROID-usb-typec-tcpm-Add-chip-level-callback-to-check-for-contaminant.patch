@@ -1,8 +1,8 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Badhri Jagan Sridharan <badhri@google.com>
 Date: Mon, 14 Sep 2020 15:18:33 -0700
-Subject: ANDROID: usb: typec: tcpm: Add chip level callback to check for
- contaminant
+Subject: NOUPSTREAM: ANDROID: usb: typec: tcpm: Add chip level callback to
+ check for contaminant
 
 TCPC validation revealed that when the Type-C port is exposed
 to water, TCPC stops toggling while reporting Rp or Rd
@@ -14,6 +14,8 @@ burns power while wasting cpu cycles.
 To overcome this issue, When TCPM detects CC open at the end of
 debounce, call chip level callbacks to check for contaminant
 in the connector.
+
+[CPNOTE: 19/07/21] Lee: Requested status from Badhri via the bug
 
 Bug: 168544734
 Signed-off-by: Badhri Jagan Sridharan <badhri@google.com>

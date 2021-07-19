@@ -15,6 +15,8 @@ It is permitted that the blk_keyslot_manager has no keyslots, i.e. is a
 This is needed for FMP support, as well as for wrapped key support on
 some hardware.
 
+[CPNOTE: 19/07/21] Lee: Requested status from Eric via the bug
+
 Bug: 166139333
 Bug: 162257402
 Change-Id: I757c84d3434b935faa8ba7fcf5318af91e694d04

@@ -1,10 +1,12 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Badhri Jagan Sridharan <Badhri@google.com>
 Date: Wed, 2 Sep 2015 22:49:10 -0700
-Subject: ANDROID: usb: gadget: f_midi: create F_midi device
+Subject: NOUPSTREAM: ANDROID: usb: gadget: f_midi: create F_midi device
 
 Android frameworks relies on the alsa
 config reported by the f_midi device.
+
+[CPNOTE: 19/07/21] Lee: Should be re-written to use upstream APIs - pinged Badhri
 
 Bug: 111003288
 Bug: 120441124

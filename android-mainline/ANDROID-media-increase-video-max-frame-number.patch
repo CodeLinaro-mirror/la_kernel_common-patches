@@ -6,6 +6,8 @@ Subject: ANDROID: media: increase video max frame number
 Few userspace clients and drivers need more frames and
 hence increase video max frame number from 32 to 64.
 
+[CPNOTE: 19/07/21] Lee: Poked bug for status
+
 Bug: 143356419
 Change-Id: Ib5394b7b71d75177234333dae23ec30fea01450f
 Signed-off-by: Maheshwar Ajja <majja@codeaurora.org>

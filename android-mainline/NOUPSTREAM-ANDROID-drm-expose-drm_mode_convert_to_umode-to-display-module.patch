@@ -1,7 +1,10 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Ken Huang <kenbshuang@google.com>
 Date: Fri, 6 Nov 2020 22:21:43 +0800
-Subject: ANDROID: drm: expose drm_mode_convert_to_umode to display module
+Subject: NOUPSTREAM: ANDROID: drm: expose drm_mode_convert_to_umode to display
+ module
+
+[CPNOTE: 19/07/21] Lee: Vendor GKI export
 
 Bug: 139367592
 Change-Id: I8473097185aa03df20025b7510633d24a21c758d

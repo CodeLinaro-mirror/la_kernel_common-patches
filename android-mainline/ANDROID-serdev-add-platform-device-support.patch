@@ -24,6 +24,8 @@ The modalias shows up like this:
   # cat /sys/bus/serial/devices/serial0-0/modalias
   platform:serial8250
 
+[CPNOTE: 19/07/21] Lee: Requested status from Alistair via the bug
+
 Bug: 146517987
 Change-Id: I3711c9d9ecd66fad638a45a8745e97569ae01791
 Signed-off-by: Alistair Delva <adelva@google.com>

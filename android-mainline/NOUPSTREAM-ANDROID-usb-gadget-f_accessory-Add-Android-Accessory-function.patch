@@ -1,7 +1,8 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Benoit Goby <benoit@android.com>
 Date: Mon, 19 Dec 2011 14:39:37 -0800
-Subject: ANDROID: usb: gadget: f_accessory: Add Android Accessory function
+Subject: NOUPSTREAM: ANDROID: usb: gadget: f_accessory: Add Android Accessory
+ function
 
 USB accessory mode allows users to connect USB host hardware
 specifically designed for Android-powered devices. The accessories
@@ -11,6 +12,8 @@ Android devices that cannot act as a USB host to still interact with
 USB hardware. When an Android device is in USB accessory mode, the
 attached Android USB accessory acts as the host, provides power
 to the USB bus, and enumerates connected devices.
+
+[CPNOTE: 19/07/21] Lee: Should be re-written to use upstream APIs - pinged Badhri
 
 Bug: 63740241
 Bug: 120441124

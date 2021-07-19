@@ -7,6 +7,8 @@ Minigbm uses dumb ioctls when the virtio gpu is in 2D mode. This
 changes allows those calls to pass the permission checks in
 drm_ioctl_permit().
 
+[CPNOTE: 19/07/21] Lee: This was due for removal - pinged the bug for an update
+
 Bug: b/123764798
 Test: booted cuttlefish on drm stack w/o 3d
 Change-Id: I872ba8f6d0a284127178dd60f8a2048e5e7397fb

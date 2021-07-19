@@ -7,6 +7,8 @@ MSM DSI framework has capability to batch commands and
 do kickoff once MIPI_DSI_MSG_LASTCOMMAND flag is set. This enables
 related commands to be grouped and sent in one dma kickoff.
 
+[CPNOTE: 19/07/21] Lee: Pinged for status on the bug
+
 Signed-off-by: Shashank Babu Chinta Venkata <sbchin@codeaurora.org>
 Bug: 139653858
 Change-Id: I2742c62a90e9a194848a612eef40a22103bb6596
