@@ -15,9 +15,14 @@ DECLARE_HOOK(android_vh_ufs_prepare_command,
 [CPNOTE: 03/06/21] Lee: Vendor related code - maintain forever
 
 Bug: 158050260
+Bug: 162257402
 Bug: 172874931
 Bug: 181359082
 Signed-off-by: Jaegeuk Kim <jaegeuk@google.com>
+[ebiggers: folded in
+ "ANDROID: scsi: ufs: set crypto keyslot before prepare_command",
+ which allows this hook to be used to remap keyslot numbers.]
+Signed-off-by: Eric Biggers <ebiggers@google.com>
 Change-Id: Ib91a735c2cbd215c1854ff57ef9a92642c41e005
 ---
  drivers/android/vendor_hooks.c | 1 +
@@ -39,9 +44,9 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
 diff --git a/drivers/scsi/ufs/ufshcd.c b/drivers/scsi/ufs/ufshcd.c
 --- a/drivers/scsi/ufs/ufshcd.c
 +++ b/drivers/scsi/ufs/ufshcd.c
-@@ -2790,6 +2790,13 @@ static int ufshcd_queuecommand(struct Scsi_Host *host, struct scsi_cmnd *cmd)
- 	lrbp->lun = ufshcd_scsi_to_upiu_lun(cmd->device->lun);
- 	lrbp->intr_cmd = !ufshcd_is_intr_aggr_allowed(hba) ? true : false;
+@@ -2792,6 +2792,13 @@ static int ufshcd_queuecommand(struct Scsi_Host *host, struct scsi_cmnd *cmd)
+ 
+ 	ufshcd_prepare_lrbp_crypto(cmd->request, lrbp);
  
 +	trace_android_vh_ufs_prepare_command(hba, cmd->request, lrbp, &err);
 +	if (err) {
@@ -50,9 +55,9 @@ diff --git a/drivers/scsi/ufs/ufshcd.c b/drivers/scsi/ufs/ufshcd.c
 +		goto out;
 +	}
 +
- 	ufshcd_prepare_lrbp_crypto(cmd->request, lrbp);
- 
  	lrbp->req_abort_skip = false;
+ 
+ 	ufshcd_comp_scsi_upiu(hba, lrbp);
 diff --git a/include/trace/hooks/ufshcd.h b/include/trace/hooks/ufshcd.h
 --- a/include/trace/hooks/ufshcd.h
 +++ b/include/trace/hooks/ufshcd.h

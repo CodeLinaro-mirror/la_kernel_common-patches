@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream e73f0f0ee7541 Linux v5.14-rc1
-# Matches android-mainline 98d05a75b96e3 ("ANDROID: db845c_gki.fragment: Enable QCOM_COMMAND_DB")
+# Applies onto upstream e73f0f0ee754 Linux v5.14-rc1
+# Matches android-mainline 98d05a75b96e ("ANDROID: db845c_gki.fragment: Enable QCOM_COMMAND_DB")
 #
 Revert-block-grant-IOPRIO_CLASS_RT-to-CAP_SYS_NICE.patch
 Revert-ubsan-enable-for-all-config-builds.patch
@@ -222,7 +222,6 @@ ANDROID-scsi-ufs-add-UFSHCD_QUIRK_BROKEN_CRYPTO_ENABLE.patch
 ANDROID-scsi-ufs-allow-ufs-variants-to-override-sg-entry-size.patch
 ANDROID-scsi-ufs-add-UFSHCD_QUIRK_KEYS_IN_PRDT.patch
 NOUPSTREAM-ANDROID-export-bkops-and-query-flag-query-functions.patch
-ANDROID-scsi-ufs-set-crypto-keyslot-before-prepare_command.patch
 _____ANNOTATION-MMC-driver-changes_____.patch
 ANDROID-mmc-support-hardware-that-takes-key-directly.patch
 _____ANNOTATION-block-changes_____.patch
