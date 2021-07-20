@@ -11,6 +11,8 @@ Always export this symbol so vendor kernels can depend on it.
 This may be simpler than the alternative, which is to set
 CONFIG_NET_PKTGEN=m in the GKI kernel.
 
+[CPNOTE: 20/07/21] Lee: Requested more info from the bug
+
 Bug: 171693245
 Signed-off-by: Lorenzo Colitti <lorenzo@google.com>
 Change-Id: I96b48c77121aea90fb4c4c51ecb97a92601bccf6

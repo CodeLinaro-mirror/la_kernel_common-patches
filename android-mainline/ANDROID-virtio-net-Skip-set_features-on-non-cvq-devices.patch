@@ -56,9 +56,12 @@ the endpoint that offload etc. should begin.
 
 [1] https://chromium.googlesource.com/chromiumos/platform/crosvm/
 
+[CPNOTE: 20/07/21] Lee: Upstream was interested in this - poked the author via the OoT bug
+
 Fixes: a02e8964eaf9 ("virtio-net: ethtool configurable LRO")
 Signed-off-by: Alistair Delva <adelva@google.com>
 Bug: 146571786
+Bug: 148279678
 Test: netd_integration_test32
 Change-Id: Ie5f1d372479ffce63c8bfc62cb4d8ef88e7540b4
 Link: https://lore.kernel.org/lkml/20191220212207.76726-1-adelva@google.com/

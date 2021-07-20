@@ -17,6 +17,8 @@ While we work to remove the userspace compatibility mess, disable the
 filtering of compat calls when XFRM_USER_COMPAT is disabled. If the
 XFRM_USER_COMPAT feature is enabled, nothing changes.
 
+[CPNOTE: 20/07/21] Lee: Pinged the author via the bug
+
 Bug: 163141236
 Bug: 172541864
 Signed-off-by: Alistair Delva <adelva@google.com>

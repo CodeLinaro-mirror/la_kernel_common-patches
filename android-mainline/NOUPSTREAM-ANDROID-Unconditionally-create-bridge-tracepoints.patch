@@ -1,11 +1,13 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Alistair Delva <adelva@google.com>
 Date: Mon, 2 Mar 2020 12:50:07 -0800
-Subject: ANDROID: Unconditionally create bridge tracepoints
+Subject: NOUPSTREAM: ANDROID: Unconditionally create bridge tracepoints
 
 Even if the bridge module is not enabled, we may need the tracepoints
 downstream in products that enable bridge.ko, so avoid defining the
 export of these symbols based on a config option.
+
+[CPNOTE: 20/07/21] Lee: Androidness
 
 Bug: 150625937
 Change-Id: Ib961fd6e353fe3bdfde11a38488568f42f1dbe7a

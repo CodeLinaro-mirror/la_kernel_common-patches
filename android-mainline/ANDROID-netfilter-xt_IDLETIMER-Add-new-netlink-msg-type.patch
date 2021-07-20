@@ -14,6 +14,8 @@ This is backport from common android-3.0
 commit: beb914e987cbbd368988d2b94a6661cb907c4d5a
 with uevent support instead of a new netlink message type.
 
+[CPNOTE: 20/07/21] Lee: Pinged the bug
+
 Bug: 120445672
 Change-Id: I31677ef00c94b5f82c8457e5bf9e5e584c23c523
 Signed-off-by: Ashish Sharma <ashishsharma@google.com>

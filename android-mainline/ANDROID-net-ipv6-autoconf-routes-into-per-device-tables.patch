@@ -34,6 +34,8 @@ net.ipv6.conf.default.accept_ra_rt_table. A connection manager
 or distribution could set it to, say, -100 on boot, and
 thereafter just use IP rules.
 
+[CPNOTE: 20/07/21] Lee: Asked Lorenzo for status via the bug
+
 Signed-off-by: Lorenzo Colitti <lorenzo@google.com>
 [AmitP: Refactored original changes to align with
         the changes introduced by upstream commits

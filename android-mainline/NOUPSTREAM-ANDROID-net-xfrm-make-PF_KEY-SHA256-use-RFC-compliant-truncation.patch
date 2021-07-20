@@ -1,7 +1,8 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Lorenzo Colitti <lorenzo@google.com>
 Date: Wed, 10 May 2017 23:54:04 +0900
-Subject: ANDROID: net: xfrm: make PF_KEY SHA256 use RFC-compliant truncation.
+Subject: NOUPSTREAM: ANDROID: net: xfrm: make PF_KEY SHA256 use RFC-compliant
+ truncation.
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,6 +17,8 @@ the app to specify an arbitrary truncation length).
 Change the hardcoded truncation length from 96 to 128 so that
 PF_KEY apps such as racoon will work with standards-compliant VPN
 servers.
+
+[CPNOTE: 20/07/21] Lee: Rejected upstream due to backward capability issues
 
 Bug: 34114242
 Bug: 120440497
