@@ -35,9 +35,12 @@ rather than a bit in bi_opf so that fscrypt_set_bio_crypt_ctx() can set
 the flag, minimizing the changes needed to filesystems.  (bi_opf is
 usually overwritten after fscrypt_set_bio_crypt_ctx() is called.)
 
+[CPNOTE: 20/07/21] Lee: Has been submitted upstream - no current assignee
+
 Bug: 137270441
 Bug: 147814592
 Bug: 160885805
+Link: https://lkml.kernel.org/linux-f2fs-devel/20201217150435.1505269-1-satyat@google.com/T/#u
 Change-Id: I69c9cd1e968ccf990e4ad96e5115b662237f5095
 Signed-off-by: Eric Biggers <ebiggers@google.com>
 ---

@@ -11,6 +11,8 @@ This is needed for dm-default-key.
 These would have already been exported, except that so far they've only
 been used by fs/crypto/, which is no longer modular.
 
+[CPNOTE: 20/07/21] Lee: Required until 'dm-default-key' is upstream
+
 Bug: 137270441
 Bug: 147814592
 Bug: 160885805

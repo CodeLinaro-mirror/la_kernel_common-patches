@@ -12,6 +12,8 @@ discard/zero is a form of I/O not backed by specific data.
 This patch should be submitted upstream once the true root cause has
 been tracked down and full analysis of the issue has been done.
 
+[CPNOTE: 20/07/21] Lee: This is planned for upstreaming - more info in the bug
+
 Originally-by: Satya Tangirala <satyat@google.com>
 Bug: 144592287
 Test: boot cuttlefish with f2fs userdata and wait 1 minute
