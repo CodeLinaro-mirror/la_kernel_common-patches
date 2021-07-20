@@ -7,6 +7,8 @@ Allows a file system to provide its own fs-verity implementation
 but still to hook into the signature check and control file from
 fs-verity
 
+[CPNOTE: 20/07/21] Lee: Requested an update from Paul via the OoT bug
+
 Bug: 160634504
 Bug: 170978993
 Test: incfs_test running on this + subsequent changes

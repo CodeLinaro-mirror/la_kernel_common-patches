@@ -234,11 +234,10 @@ ANDROID-dm-bow-Add-dm-bow-feature.patch
 ANDROID-dm-add-dm-default-key-target-for-metadata-encryption.patch
 ANDROID-dm-dm-user-New-target-that-proxies-BIOs-to-userspace.patch
 _____ANNOTATION-filesystem-changes_____.patch
-ANDROID-export-fscrypt_limit_io_blocks.patch
 ANDROID-fs-epoll-use-freezable-blocking-call.patch
-ANDROID-fs-FS-tracepoints-to-track-IO.patch
-ANDROID-Add-a-tracepoint-for-mapping-inode-to-full-path.patch
-ANDROID-GKI-Don-t-compact-fuse_req-when-CONFIG_VIRTIO_FS-n.patch
+NOUPSTREAM-ANDROID-fs-FS-tracepoints-to-track-IO.patch
+NOUPSTREAM-ANDROID-Add-a-tracepoint-for-mapping-inode-to-full-path.patch
+NOUPSTREAM-ANDROID-GKI-Don-t-compact-fuse_req-when-CONFIG_VIRTIO_FS-n.patch
 ANDROID-vfs-d_canonical_path-for-stacked-FS.patch
 ANDROID-fuse-Add-support-for-d_canonical_path.patch
 ANDROID-fs-verity-Export-function-to-check-signatures.patch

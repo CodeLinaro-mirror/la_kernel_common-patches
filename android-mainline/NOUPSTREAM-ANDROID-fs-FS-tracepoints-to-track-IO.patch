@@ -1,11 +1,13 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Mohan Srinivasan <srmohan@google.com>
 Date: Wed, 14 Dec 2016 16:39:51 -0800
-Subject: ANDROID: fs: FS tracepoints to track IO.
+Subject: NOUPSTREAM: ANDROID: fs: FS tracepoints to track IO.
 
 Adds tracepoints in ext4/f2fs/mpage to track readpages/buffered
 write()s. This allows us to track files that are being read/written
 to PIDs.
+
+[CPNOTE: 20/07/21] Lee: Is this still in use?  Pinged the bug.
 
 Bug: 120445624
 Change-Id: I44476230324e9397e292328463f846af4befbd6d

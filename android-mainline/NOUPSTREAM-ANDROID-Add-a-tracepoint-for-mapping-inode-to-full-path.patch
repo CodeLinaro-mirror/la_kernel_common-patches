@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Joel Fernandes <joelaf@google.com>
 Date: Thu, 14 Mar 2019 17:32:39 -0400
-Subject: ANDROID: Add a tracepoint for mapping inode to full path
+Subject: NOUPSTREAM: ANDROID: Add a tracepoint for mapping inode to full path
 
 This will be used by eBPF and the iorapd project for high speed
 inode/dev numbers to file path lookup. Look at the inodemap CL for more
@@ -18,6 +18,8 @@ Test: Run "find /" command in emulator and measure completion time
 with/without treacepoint. find does a flood of lookups which stresses
 the tracepoint. No performance change observed.
 Test: eBPF prototypes (wip) successfully read data from the tracepoint.
+
+[CPNOTE: 20/07/21] Lee: Android specific tracepoints
 
 OOT Bug: 139663736
 Bug: 135143784

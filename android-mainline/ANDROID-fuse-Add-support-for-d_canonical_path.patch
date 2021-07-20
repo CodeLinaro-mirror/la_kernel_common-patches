@@ -8,6 +8,8 @@ The userspace component returns a string representing the location of the
 underlying file. If the string cannot be resolved into a path, the top
 level path is returned instead.
 
+[CPNOTE: 20/07/21] Lee: Pinged Alessio for an update via the bug
+
 Bug: 23904372
 Bug: 171780975
 Test: FileObserverTest and FileObserverTestLegacyPath on cuttlefish

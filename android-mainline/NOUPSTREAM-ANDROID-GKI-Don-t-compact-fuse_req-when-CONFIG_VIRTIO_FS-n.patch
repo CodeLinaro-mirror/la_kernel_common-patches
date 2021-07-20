@@ -1,9 +1,12 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Alistair Delva <adelva@google.com>
 Date: Fri, 24 Jul 2020 13:51:48 -0700
-Subject: ANDROID: GKI: Don't compact fuse_req when CONFIG_VIRTIO_FS=n
+Subject: NOUPSTREAM: ANDROID: GKI: Don't compact fuse_req when
+ CONFIG_VIRTIO_FS=n
 
 Otherwise we cannot enable VIRTIO_FS downstream.
+
+[CPNOTE: 20/07/21] Lee: GKI code
 
 Bug: 161843089
 Change-Id: I317b8c425ab96a1bd484b85b41ce3cb036327117

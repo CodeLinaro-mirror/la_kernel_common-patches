@@ -11,6 +11,8 @@ d_canonical_path solves this problem by allowing the fs to map a dentry to
 a path in the lower fs. Inotify can use it to find the appropriate place to
 watch to be informed of all changes to a file.
 
+[CPNOTE: 20/07/21] Lee: Requested status from Alessio via the bug
+
 Original-Change-Id: I09563baffad1711a045e45c1bd0bd8713c2cc0b6
 
 Test: FileObserverTest and FileObserverTestLegacyPath on Cuttlefish

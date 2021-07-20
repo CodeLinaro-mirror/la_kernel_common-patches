@@ -29,9 +29,9 @@ Change-Id: I1dbd4f382d510d9b779d5e44a77fadf7040cf077
 Signed-off-by: Eric Biggers <ebiggers@google.com>
 ---
  fs/crypto/crypto.c       |  8 +++++
- fs/crypto/inline_crypt.c | 74 ++++++++++++++++++++++++++++++++++++++++
+ fs/crypto/inline_crypt.c | 75 ++++++++++++++++++++++++++++++++++++++++
  include/linux/fscrypt.h  | 18 ++++++++++
- 3 files changed, 100 insertions(+)
+ 3 files changed, 101 insertions(+)
 
 diff --git a/fs/crypto/crypto.c b/fs/crypto/crypto.c
 --- a/fs/crypto/crypto.c
@@ -62,7 +62,7 @@ diff --git a/fs/crypto/inline_crypt.c b/fs/crypto/inline_crypt.c
  
  #include "fscrypt_private.h"
  
-@@ -363,3 +364,76 @@ bool fscrypt_mergeable_bio_bh(struct bio *bio,
+@@ -363,3 +364,77 @@ bool fscrypt_mergeable_bio_bh(struct bio *bio,
  	return fscrypt_mergeable_bio(bio, inode, next_lblk);
  }
  EXPORT_SYMBOL_GPL(fscrypt_mergeable_bio_bh);
@@ -139,6 +139,7 @@ diff --git a/fs/crypto/inline_crypt.c b/fs/crypto/inline_crypt.c
 +
 +	return min_t(u64, nr_blocks, (u64)U32_MAX + 1 - dun);
 +}
++EXPORT_SYMBOL_GPL(fscrypt_limit_io_blocks);
 diff --git a/include/linux/fscrypt.h b/include/linux/fscrypt.h
 --- a/include/linux/fscrypt.h
 +++ b/include/linux/fscrypt.h
