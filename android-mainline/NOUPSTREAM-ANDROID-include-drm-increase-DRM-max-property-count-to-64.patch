@@ -1,13 +1,15 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Shashank Babu Chinta Venkata <sbchin@codeaurora.org>
 Date: Mon, 9 Sep 2019 17:48:16 -0700
-Subject: ANDROID: include: drm: increase DRM max property count to 64
+Subject: NOUPSTREAM: ANDROID: include: drm: increase DRM max property count to
+ 64
 
 Increase drm property count from 24 to 64 to make
 room for custom properties of drm plane and drm
 crtc objects.
 
 [CPNOTE: 19/07/21] Lee: Pinged for status on the bug
+[CPNOTE: 21/07/21] Lee: Code only supports vendor's features - no upstream user
 
 Signed-off-by: Shashank Babu Chinta Venkata <sbchin@codeaurora.org>
 Bug: 139653858

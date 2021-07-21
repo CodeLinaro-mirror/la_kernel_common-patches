@@ -1,13 +1,14 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Paul Lawrence <paullawrence@google.com>
 Date: Mon, 26 Oct 2020 09:34:26 -0700
-Subject: ANDROID: fs-verity: Export function to check signatures
+Subject: NOUPSTREAM: ANDROID: fs-verity: Export function to check signatures
 
 Allows a file system to provide its own fs-verity implementation
 but still to hook into the signature check and control file from
 fs-verity
 
 [CPNOTE: 20/07/21] Lee: Requested an update from Paul via the OoT bug
+[CPNOTE: 21/07/21] Lee: Depends on upstreaming of IncFS
 
 Bug: 160634504
 Bug: 170978993

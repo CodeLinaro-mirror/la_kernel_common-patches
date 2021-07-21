@@ -206,7 +206,7 @@ NOUPSTREAM-ANDROID-usb-gadget-f_audio_source-New-gadget-driver-for-audio-output.
 NOUPSTREAM-ANDROID-usb-typec-tcpm-Add-chip-level-callback-to-check-for-contaminant.patch
 _____ANNOTATION-graphics-changes_____.patch
 ANDROID-Allow-DRM_IOCTL_MODE_-_DUMB-for-render-clients.patch
-ANDROID-include-drm-increase-DRM-max-property-count-to-64.patch
+NOUPSTREAM-ANDROID-include-drm-increase-DRM-max-property-count-to-64.patch
 ANDROID-drivers-gpu-drm-add-support-to-batch-commands.patch
 NOUPSTREAM-ANDROID-drivers-gpu-drm-export-drm_mode_convert_umode-symbol.patch
 NOUPSTREAM-ANDROID-drm-expose-drm_mode_convert_to_umode-to-display-module.patch
@@ -227,7 +227,7 @@ ANDROID-mmc-support-hardware-that-takes-key-directly.patch
 _____ANNOTATION-block-changes_____.patch
 ANDROID-virtio_blk-Remove-BUG_ON-for-discard-zero-ops.patch
 ANDROID-modularize-BLK_MQ_VIRTIO.patch
-ANDROID-block-export-symbols-needed-for-modules-to-use-inline-crypto.patch
+NOUPSTREAM-ANDROID-block-export-symbols-needed-for-modules-to-use-inline-crypto.patch
 _____ANNOTATION-device-mapper-changes_____.patch
 ANDROID-dm-bow-Add-dm-bow-feature.patch
 ANDROID-dm-add-dm-default-key-target-for-metadata-encryption.patch
@@ -239,7 +239,7 @@ NOUPSTREAM-ANDROID-Add-a-tracepoint-for-mapping-inode-to-full-path.patch
 NOUPSTREAM-ANDROID-GKI-Don-t-compact-fuse_req-when-CONFIG_VIRTIO_FS-n.patch
 ANDROID-vfs-d_canonical_path-for-stacked-FS.patch
 ANDROID-fuse-Add-support-for-d_canonical_path.patch
-ANDROID-fs-verity-Export-function-to-check-signatures.patch
+NOUPSTREAM-ANDROID-fs-verity-Export-function-to-check-signatures.patch
 _____ANNOTATION-Incremental-filesystem_____.patch
 ANDROID-Initial-commit-of-Incremental-FS.patch
 ANDROID-Incremental-fs-Provide-self-tests.patch

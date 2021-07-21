@@ -1,8 +1,8 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Eric Biggers <ebiggers@google.com>
 Date: Wed, 22 Jan 2020 12:32:33 -0800
-Subject: ANDROID: block: export symbols needed for modules to use inline
- crypto
+Subject: NOUPSTREAM: ANDROID: block: export symbols needed for modules to use
+ inline crypto
 
 Export the blk-crypto symbols needed for modules to use inline crypto.
 
