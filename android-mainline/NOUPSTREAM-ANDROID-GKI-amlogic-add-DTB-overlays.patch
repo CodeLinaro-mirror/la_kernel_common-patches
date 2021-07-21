@@ -1,13 +1,15 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Kevin Hilman <khilman@baylibre.com>
 Date: Tue, 9 Feb 2021 17:05:30 -0800
-Subject: ANDROID: GKI: amlogic: add DTB overlays
+Subject: NOUPSTREAM: ANDROID: GKI: amlogic: add DTB overlays
 
 Add Android DTB overlays for sei510, sei610, VIM3 and VIM3L.
 
 Copied from yukawa v5.10 kernel
 - repo: kernel/hikey-linaro
 - branch: amlogic-bmeson-5.10
+
+[CPNOTE: 21/07/21] Lee: GKI code
 
 Bug: 179406580
 Change-Id: Ie257351f7dec6765feb162dff014eb1d97eb1039

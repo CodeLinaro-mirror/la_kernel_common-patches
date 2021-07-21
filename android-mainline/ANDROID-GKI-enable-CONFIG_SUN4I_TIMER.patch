@@ -12,6 +12,8 @@ than modularized for the following limitations in linux timer framework:
    for each cpu when new tick broadcast device is installed by insmod
    (timer-sun4i.c in our case)
 
+[CPNOTE: 21/07/21] Lee: Not sure if this hunk is required - pinged the bug
+
 Bug: 173667601
 Change-Id: If077db348c027ec02549e25eee3e17c2cc429644
 Signed-off-by: Martin Wu <wuyan@allwinnertech.com>

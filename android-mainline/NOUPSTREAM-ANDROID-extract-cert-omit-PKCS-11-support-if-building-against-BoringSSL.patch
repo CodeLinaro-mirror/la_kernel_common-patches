@@ -1,12 +1,14 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Matthias Maennich <maennich@google.com>
 Date: Thu, 26 Nov 2020 10:08:38 +0000
-Subject: ANDROID: extract-cert: omit PKCS#11 support if building against
- BoringSSL
+Subject: NOUPSTREAM: ANDROID: extract-cert: omit PKCS#11 support if building
+ against BoringSSL
 
 BoringSSL does not implement the ENGINE API. In Android we do not seem
 to rely on the PKCS#11 -> DER extraction. Hence, make this conditional
 on the SSL library used.
+
+[CPNOTE: 21/07/21] Lee: Androidness
 
 Bug: 135570712
 Signed-off-by: Matthias Maennich <maennich@google.com>

@@ -1,7 +1,8 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Alistair Delva <adelva@google.com>
 Date: Sat, 29 Aug 2020 10:39:05 -0700
-Subject: ANDROID: Re-enable menus hidden by disabling MEDIA_SUPPORT_FILTER
+Subject: NOUPSTREAM: ANDROID: Re-enable menus hidden by disabling
+ MEDIA_SUPPORT_FILTER
 
 A recent change upstream changed how MEDIA_SUPPORT_FILTER vs driver
 autoselection worked, in a way that is negative for GKI. Either, you can
@@ -16,6 +17,8 @@ So, modify the bool/prompt menus back to regular bool Kconfig options
 and drop the dependency on MEDIA_SUPPORT_FILTER. This still allows the
 media core to be tweaked, but the drivers will all default off, instead
 of on (=m).
+
+[CPNOTE: 21/07/21] Lee: GKI code
 
 Bug: 163582226
 Change-Id: I87f72efbf6321c194982c0bff7a80d1d255522ae

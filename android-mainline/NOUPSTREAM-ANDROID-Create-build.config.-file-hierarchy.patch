@@ -1,11 +1,13 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Amit Pundir <amit.pundir@linaro.org>
 Date: Tue, 1 Oct 2019 12:39:08 +0530
-Subject: ANDROID: Create build.config.* file hierarchy
+Subject: NOUPSTREAM: ANDROID: Create build.config.* file hierarchy
 
 This is a squashed commit containing all build.config.* files.
 
 They are not going upstream so history is unimportant in 'common-patches' context.
+
+[CPNOTE: 21/07/21] Lee: Androidness
 
 Signed-off-by: Lee Jones <lee.jones@linaro.org>
 Change-Id: I273c3968b70daaf60fd01106fb388475a8645c97

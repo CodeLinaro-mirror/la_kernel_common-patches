@@ -1,11 +1,13 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Kevin Hilman <khilman@baylibre.com>
 Date: Wed, 9 Dec 2020 20:27:05 -0800
-Subject: ANDROID: GKI: Supply Amlogic SoCs Config Fragment (everything as
- modules)
+Subject: NOUPSTREAM: ANDROID: GKI: Supply Amlogic SoCs Config Fragment
+ (everything as modules)
 
 Add build config, and kernel config fragment to build a GKI kernel for
 Amlogic SoCs with *all* SoC-specific functionality built as modules.
+
+[CPNOTE: 21/07/21] Lee: GKI code
 
 Bug: 179406580
 Change-Id: I76664649b00f968819f9c8fefd18656e0b519e79

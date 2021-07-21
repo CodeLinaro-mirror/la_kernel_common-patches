@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Todd Kjos <tkjos@google.com>
 Date: Wed, 28 Aug 2019 15:52:02 -0700
-Subject: ANDROID: init: GKI: add GKI_HACKS_TO_FIX
+Subject: NOUPSTREAM: ANDROID: init: GKI: add GKI_HACKS_TO_FIX
 
 Add CONFIG_GKI_HACKS_TO_FIX as a mechanism to force
 hidden configs to be selected for modules that will be built
@@ -10,6 +10,8 @@ modularized.
 
 As these issues are resolved upstream, the configs should
 be removed from GKI_HACKS_TO_FIX
+
+[CPNOTE: 21/07/21] Lee: GKI code
 
 Bug: 141266428
 Change-Id: Ic8b2a17cd3a389ac5ef999c8c79b5b5dfee73c8a

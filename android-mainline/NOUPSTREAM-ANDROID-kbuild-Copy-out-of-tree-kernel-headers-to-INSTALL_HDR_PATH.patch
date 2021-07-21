@@ -1,13 +1,16 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Tai Kuo <taikuo@google.com>
 Date: Thu, 4 Mar 2021 21:37:48 +0800
-Subject: ANDROID: kbuild: Copy out-of-tree kernel headers to INSTALL_HDR_PATH
+Subject: NOUPSTREAM: ANDROID: kbuild: Copy out-of-tree kernel headers to
+ INSTALL_HDR_PATH
 
 The external modules "headers_install" target does not copy the
 out-of-tree kernel headers from external modules obj folders to
 INSTALL_HDR_PATH.
 Add $(hdr-prefix) as the rsync command source folder prefix to copy
 out-of-tree kernel headers.
+
+[CPNOTE: 21/07/21] Lee: Androidness
 
 Bug: 173331163
 Signed-off-by: Tai Kuo <taikuo@google.com>

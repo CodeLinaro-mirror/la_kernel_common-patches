@@ -1,11 +1,13 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Greg Kroah-Hartman <gregkh@google.com>
 Date: Sun, 7 Mar 2021 08:37:58 +0100
-Subject: ANDROID: mark FTRACE_MCOUNT_USE_OBJTOOL as BROKEN
+Subject: ONHOLD: ANDROID: mark FTRACE_MCOUNT_USE_OBJTOOL as BROKEN
 
 The android build system does not have libelf in it just yet, so mark
 FTRACE_MCOUNT_USE_OBJTOOL as BROKEN so as not to break the
 x86-allmodconfig builds in TreeHugger.
+
+[CPNOTE: 21/07/21] Lee: Revert once LibElf is working again
 
 Fixes: 22c8542d7b22 ("tracing: add support for objtool mcount")
 Signed-off-by: Greg Kroah-Hartman <gregkh@google.com>

@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Matthias Maennich <maennich@google.com>
 Date: Mon, 21 Jun 2021 12:54:56 +0100
-Subject: ANDROID: Kleaf: initial bazel based GKI kernel build
+Subject: NOUPSTREAM: ANDROID: Kleaf: initial bazel based GKI kernel build
 
 Add build rules to build the GKI kernels using the hermetic bazel build.
 The rules understand how to set up a build environment from build_config
@@ -13,6 +13,8 @@ Sample invocations:
     $ bazel build //common:kernel_aarch64_debug
     $ bazel build //common:kernel_x86_64
     $ bazel build //common:kernel_x86_64_debug
+
+[CPNOTE: 21/07/21] Lee: GKI code
 
 Bug: 189451175
 Change-Id: I2f06b2b79dbcbf197cb23d68b3c2f6786191e19d

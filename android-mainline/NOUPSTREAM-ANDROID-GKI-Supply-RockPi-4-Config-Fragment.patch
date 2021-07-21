@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Alistair Delva <adelva@google.com>
 Date: Mon, 29 Mar 2021 11:15:56 -0700
-Subject: ANDROID: GKI: Supply RockPi 4 Config Fragment
+Subject: NOUPSTREAM: ANDROID: GKI: Supply RockPi 4 Config Fragment
 
 Add support for the Rock Pi 4 board downstream of GKI. This removes a
 bitrotting custom defconfig and replaces it with a fragment based on
@@ -18,6 +18,8 @@ CONFIG_ROCKCHIP_IOMMU=y
 CONFIG_ROCKCHIP_MBOX=y
 CONFIG_ROCKCHIP_PM_DOMAINS=y
 CONFIG_ROCKCHIP_TIMER=y
+
+[CPNOTE: 21/07/21] Lee: GKI code
 
 Bug: 183963484
 Change-Id: Id7376d6d377f453a3fe2c215d10d0424550de1bc
