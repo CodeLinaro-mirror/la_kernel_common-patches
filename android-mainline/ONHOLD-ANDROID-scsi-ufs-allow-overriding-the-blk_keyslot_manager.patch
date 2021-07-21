@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Eric Biggers <ebiggers@google.com>
 Date: Thu, 8 Oct 2020 17:11:27 -0700
-Subject: ANDROID: scsi: ufs: allow overriding the blk_keyslot_manager
+Subject: ONHOLD: ANDROID: scsi: ufs: allow overriding the blk_keyslot_manager
 
 Add UFSHCD_QUIRK_CUSTOM_KEYSLOT_MANAGER which tells ufshcd-core that the
 host controller supports inline encryption, but it needs to initialize
@@ -16,6 +16,7 @@ This is needed for FMP support, as well as for wrapped key support on
 some hardware.
 
 [CPNOTE: 19/07/21] Lee: Requested status from Eric via the bug
+[CPNOTE: 21/07/21] Lee: Upstream when "hardware key manager" user appears upstream
 
 Bug: 166139333
 Bug: 162257402
