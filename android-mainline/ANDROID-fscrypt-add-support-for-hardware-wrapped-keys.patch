@@ -23,7 +23,10 @@ cryptographically isolated software "secret", which fscrypt then uses as
 the master key for all other purposes besides file contents encryption,
 e.g. to derive filenames encryption keys and the key identifier.
 
+[CPNOTE: 21/07/21] Lee: Due for upstream in August - poked the partner bug
+
 Bug: 147209885
+Bug: 160883266
 Bug: 160883801
 
 Change-Id: I58d1a37f5ba8cf178b80036b813e0bc99512ef3b

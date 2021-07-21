@@ -36,7 +36,10 @@ android-mainline commits, including:
    9c9596e9803d ("ANDROID: block: fix checking for wrapped key support")
    d7afb756ee11 ("ANDROID: dm: sync inline crypto support with patches going upstream")
 
+[CPNOTE: 21/07/21] Lee: Due for upstream in August - poked the partner bug
+
 Bug: 147209885
+Bug: 160883266
 Bug: 160883801
 Change-Id: I29c2a7cda88f8804f54b61e611cbb30a1ade9bff
 Signed-off-by: Eric Biggers <ebiggers@google.com>

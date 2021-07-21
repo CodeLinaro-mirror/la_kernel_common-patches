@@ -16,8 +16,11 @@ hardware-wrapped. When used, dm-default-key will pass the wrapped key
 to the inline encryption hardware to encryption metadata. The hardware
 will internally unwrap the key and derive the metadata encryption key.
 
+[CPNOTE: 21/07/21] Lee: Due for upstream in August - poked the partner bug
+
 Bug: 147209885
 Bug: 160883801
+Bug: 160883266
 Bug: 160885805
 
 Test: Validate metadata encryption & FBE with wrapped keys.
