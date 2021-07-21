@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream e73f0f0ee754 Linux v5.14-rc1
-# Matches android-mainline 98d05a75b96e ("ANDROID: db845c_gki.fragment: Enable QCOM_COMMAND_DB")
+# Applies onto upstream e73f0f0ee7541 Linux v5.14-rc1
+# Matches android-mainline bf72df2331343 ("Revert "ANDROID: drivers: gpu: drm: add support to batch commands"")
 #
 Revert-block-grant-IOPRIO_CLASS_RT-to-CAP_SYS_NICE.patch
 Revert-ubsan-enable-for-all-config-builds.patch
@@ -81,11 +81,11 @@ NOUPSTREAM-ANDROID-scsi-ufs-add-hooks-to-monitor-stats-of-UFS-traffic.patch
 NOUPSTREAM-ANDROID-scsi-ufs-add-hooks-to-track-ufs-commands.patch
 _____ANNOTATION-kbuild-changes_____.patch
 NOUPSTREAM-ANDROID-kbuild-Add-support-for-installing-out-of-tree-kernel-headers.patch
-NOUPSTREAM-ANDROID-Makefile-append-BUILD_NUMBER-to-version-string-when-defined.patch
 NOUPSTREAM-ANDROID-update-the-kernel-release-format-for-GKI.patch
 ANDROID-GKI-scripts-Makefile-update-the-lz4-command.patch
 NOUPSTREAM-ANDROID-modpost-Forbid-double-exports.patch
 NOUPSTREAM-ANDROID-scripts-setlocalversion-allow-running-in-a-subdir.patch
+NOUPSTREAM-ANDROID-Append-BUILD_NUMBER-to-KERNELRELEASE.patch
 NOUPSTREAM-ANDROID-modules-introduce-the-MODULE_SCMVERSION-config.patch
 NOUPSTREAM-ANDROID-modpost-Support-relative-paths-for-module_srcpath.patch
 NOUPSTREAM-ANDROID-Kbuild-Add-support-for-KBUILD_MIXED_TREE.patch
@@ -207,7 +207,6 @@ NOUPSTREAM-ANDROID-usb-typec-tcpm-Add-chip-level-callback-to-check-for-contamina
 _____ANNOTATION-graphics-changes_____.patch
 ANDROID-Allow-DRM_IOCTL_MODE_-_DUMB-for-render-clients.patch
 NOUPSTREAM-ANDROID-include-drm-increase-DRM-max-property-count-to-64.patch
-ANDROID-drivers-gpu-drm-add-support-to-batch-commands.patch
 NOUPSTREAM-ANDROID-drivers-gpu-drm-export-drm_mode_convert_umode-symbol.patch
 NOUPSTREAM-ANDROID-drm-expose-drm_mode_convert_to_umode-to-display-module.patch
 _____ANNOTATION-sound-changes_____.patch
