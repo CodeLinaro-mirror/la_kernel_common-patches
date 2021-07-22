@@ -1,8 +1,8 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: John Stultz <john.stultz@linaro.org>
 Date: Thu, 7 May 2020 20:08:13 +0000
-Subject: FROMLIST: dma-buf: system_heap: Add a system-uncached heap re-using
- the system heap
+Subject: ONHOLD: FROMLIST: dma-buf: system_heap: Add a system-uncached heap
+ re-using the system heap
 
 This adds a heap that allocates non-contiguous buffers that are
 marked as writecombined, so they are not cached by the CPU.

@@ -1,12 +1,13 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Elliot Berman <eberman@codeaurora.org>
 Date: Fri, 8 Nov 2019 15:40:51 -0800
-Subject: FROMLIST: reboot: Export reboot_mode
+Subject: SUBMIT: FROMLIST: reboot: Export reboot_mode
 
 Export reboot_mode to support kernel modules wishing to modify reboot_mode.
 
 [CPNOTE: 24/05/21] Lee: Been on the list a couple of years now - poked Andrew anyway
 [CPNOTE: 26/05/21] Lee: Still exported from all android1{1,2,3} versions
+[CPNOTE: 22/07/21] Lee: Testing this with a view to upstreaming it
 
 Change-Id: I8d25aec75331a57fab85c12b8527a329e2a4f19d
 Bug: 143964928
