@@ -6,6 +6,8 @@ Subject: Revert "ubsan: enable for all*config builds"
 This reverts commit d0a3ac549f389c1511a4df0d7638536305205d20 as it
 breaks allmodconfig builds on clang.
 
+[CPNOTE: 21/07/21] Lee: Attempting to revert this in aosp/1773916
+
 Cc: Kees Cook <keescook@chromium.org>
 Cc: Stephen Rothwell <sfr@canb.auug.org.au>
 Cc: Andrey Ryabinin <aryabinin@virtuozzo.com>

@@ -10,6 +10,8 @@ Right now arm allmodconfig builds fail with:
 which seems to be caused by KASan, so disable it from ARM builds for now
 until we figure it out.
 
+[CPNOTE: 21/07/21] Lee: Attempting to revert this in aosp/1773921
+
 Fixes: 421015713b30 ("ARM: 9017/2: Enable KASan for ARM")
 Signed-off-by: Greg Kroah-Hartman <gregkh@google.com>
 Change-Id: Ie9352cdad01e286ca981692666ceed8d10c9bc23

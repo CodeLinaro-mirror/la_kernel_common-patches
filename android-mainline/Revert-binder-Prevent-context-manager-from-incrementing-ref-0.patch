@@ -8,6 +8,8 @@ This reverts commit c5665cafbedd2e2a523fe933e452391a02d3adb3.
 This patch was causing display hangs for Qualcomm after the 5.4.58
 merge.
 
+[CPNOTE: 21/07/21] Lee: Poked the bug for an update from the reporter
+
 Bug: 166779391
 Change-Id: Iaf22ede68247422709b00f059e5c4d517f219adf
 Signed-off-by: Todd Kjos <tkjos@google.com>

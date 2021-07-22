@@ -8,11 +8,11 @@ Revert-block-grant-IOPRIO_CLASS_RT-to-CAP_SYS_NICE.patch
 Revert-ubsan-enable-for-all-config-builds.patch
 Revert-ARM-9017-2-Enable-KASan-for-ARM.patch
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
-Revert-sched-Remove-sched_setscheduler-EXPORTs.patch
+REVISIT-Revert-sched-Remove-sched_setscheduler-EXPORTs.patch
 Revert-binder-Prevent-context-manager-from-incrementing-ref-0.patch
-Revert-Revert-tty-serial-samsung_tty-build-it-for-any-platform.patch
+REVISIT-Revert-Revert-tty-serial-samsung_tty-build-it-for-any-platform.patch
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch
-Revert-kbuild-remove-libelf-checks-from-top-Makefile.patch
+REVISIT-Revert-kbuild-remove-libelf-checks-from-top-Makefile.patch
 _____ANNOTATION-pending-upstream_____.patch
 FROMLIST-fs-Generic-function-to-convert-iocb-to-rw-flags.patch
 UPSTREAM-fuse-fix-matching-of-FUSE_DEV_IOC_CLONE-command.patch

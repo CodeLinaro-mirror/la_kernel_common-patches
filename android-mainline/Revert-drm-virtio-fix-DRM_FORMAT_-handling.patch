@@ -8,6 +8,8 @@ This reverts commit 42fd9e6c29b39481fd4ef31715c6f0c427966f20.
 This restores the standard pixel formats that Android requires of all
 GPU implementations.
 
+[CPNOTE: 22/07/21] Lee: Requested status via the bug
+
 BUG: 139386555
 Change-Id: Ie6e33501c9d9e308a2636547ad3cd9a210d011bd
 Test: Booted local build of master with -gpu_mode=drm_virgl

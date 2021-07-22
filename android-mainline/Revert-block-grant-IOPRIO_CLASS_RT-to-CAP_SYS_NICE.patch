@@ -6,6 +6,8 @@ Subject: Revert "block: grant IOPRIO_CLASS_RT to CAP_SYS_NICE"
 This reverts commit 9d3a39a5f1e45827b008fff1ee9cf3cac3409665 as that
 commit causes a bunch of SELinux errors.
 
+[CPNOTE: 21/07/21] Lee: Attempting to revert this in aosp/1773914
+
 Signed-off-by: Greg Kroah-Hartman <gregkh@google.com>
 Change-Id: I73dc15c4ecddcf1950ca7fca2cc107be27da8f3f
 ---

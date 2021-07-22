@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Lee Jones <lee.jones@linaro.org>
 Date: Wed, 14 Jul 2021 13:01:24 +0100
-Subject: Revert "kbuild: remove libelf checks from top Makefile"
+Subject: REVISIT: Revert "kbuild: remove libelf checks from top Makefile"
 
 This reverts commit 0d989ac2c90b5f51fe12102d3cddf54b959f2014.
 
@@ -26,6 +26,8 @@ installed instance.
 
 Once OpenSSL (currently provided via BoringSSL) is upgraded to a more
 featureful offering, we can consider re-inclusion of this patch.
+
+[CPNOTE: 22/07/21] Lee: We need to add LibElf support to the android-kernel repo
 
 Change-Id: I810139b034e1a6c2db4dc9fa8871279f5edf215d
 Signed-off-by: Lee Jones <lee.jones@linaro.org>
