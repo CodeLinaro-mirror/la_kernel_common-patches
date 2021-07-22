@@ -15,6 +15,8 @@ the following build error when building CONFIG_KASAN_HW_TAGS on arm64:
 
 Fix it by including kernel.h from kasan.h.
 
+[CPNOTE: 22/07/21] Lee: Merged in -rc2 - should be gone soon
+
 Link: https://lore.kernel.org/lkml/20210705072716.2125074-1-elver@google.com
 Fixes: f39650de687e ("kernel.h: split out panic and oops helpers")
 Cc: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
