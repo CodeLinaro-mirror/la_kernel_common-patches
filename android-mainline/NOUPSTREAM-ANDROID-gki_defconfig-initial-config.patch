@@ -21,8 +21,8 @@ Signed-off-by: Matthias Maennich <maennich@google.com>
 Signed-off-by: Lee Jones <lee.jones@linaro.org>
 ---
  arch/arm64/configs/gki_defconfig | 664 +++++++++++++++++++++++++++++++
- arch/x86/configs/gki_defconfig   | 604 ++++++++++++++++++++++++++++
- 2 files changed, 1268 insertions(+)
+ arch/x86/configs/gki_defconfig   | 605 ++++++++++++++++++++++++++++
+ 2 files changed, 1269 insertions(+)
  create mode 100644 arch/arm64/configs/gki_defconfig
  create mode 100644 arch/x86/configs/gki_defconfig
 
@@ -699,7 +699,7 @@ diff --git a/arch/x86/configs/gki_defconfig b/arch/x86/configs/gki_defconfig
 new file mode 100644
 --- /dev/null
 +++ b/arch/x86/configs/gki_defconfig
-@@ -0,0 +1,604 @@
+@@ -0,0 +1,605 @@
 +CONFIG_LOCALVERSION="-mainline"
 +CONFIG_KERNEL_LZ4=y
 +# CONFIG_USELIB is not set
@@ -1153,6 +1153,7 @@ new file mode 100644
 +CONFIG_RTC_CLASS=y
 +CONFIG_DMABUF_HEAPS=y
 +CONFIG_UIO=y
++# CONFIG_VIRTIO_MEM is not set
 +CONFIG_VHOST_VSOCK=y
 +CONFIG_STAGING=y
 +CONFIG_ASHMEM=y

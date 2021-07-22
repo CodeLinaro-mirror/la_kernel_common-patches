@@ -2,11 +2,8 @@
 # android-mainline patches
 #
 # Applies onto upstream e73f0f0ee7541 Linux v5.14-rc1
-# Matches android-mainline bf72df2331343 ("Revert "ANDROID: drivers: gpu: drm: add support to batch commands"")
+# Matches android-mainline 680e584a305cf ("ANDROID: block: grant IOPRIO_CLASS_RT to CAP_SYS_NICE")
 #
-Revert-block-grant-IOPRIO_CLASS_RT-to-CAP_SYS_NICE.patch
-Revert-ubsan-enable-for-all-config-builds.patch
-Revert-ARM-9017-2-Enable-KASan-for-ARM.patch
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 REVISIT-Revert-sched-Remove-sched_setscheduler-EXPORTs.patch
 Revert-binder-Prevent-context-manager-from-incrementing-ref-0.patch
@@ -213,8 +210,6 @@ _____ANNOTATION-sound-changes_____.patch
 ANDROID-SoC-core-Introduce-macro-SOC_SINGLE_MULTI_EXT.patch
 _____ANNOTATION-media-changes_____.patch
 ANDROID-media-increase-video-max-frame-number.patch
-_____ANNOTATION-input-and-HID-changes_____.patch
-ANDROID-virtio-virtio_input-Set-the-amount-of-multitouch-slots-in-virtio-input.patch
 _____ANNOTATION-UFS-driver-changes_____.patch
 ONHOLD-ANDROID-scsi-ufs-allow-overriding-the-blk_keyslot_manager.patch
 ONHOLD-ANDROID-scsi-ufs-add-UFSHCD_QUIRK_BROKEN_CRYPTO_ENABLE.patch
@@ -276,5 +271,6 @@ NOUPSTREAM-ANDROID-GKI-amlogic-add-DTB-overlays.patch
 NOUPSTREAM-ANDROID-add-initial-set-of-OWNERS.patch
 ONHOLD-ANDROID-mark-FTRACE_MCOUNT_USE_OBJTOOL-as-BROKEN.patch
 NOUPSTREAM-ANDROID-kbuild-Copy-out-of-tree-kernel-headers-to-INSTALL_HDR_PATH.patch
+NOUPSTREAM-ANDROID-Host-an-authoritative-list-of-GKI-Dr.-No-reviewers.patch
 _____ANNOTATION-Patches-for-bringing-up-new-SoCs_____.patch
 _____ANNOTATION-remove-ANNOTATIONS-file_____.patch
