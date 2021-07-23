@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream e73f0f0ee7541 Linux v5.14-rc1
-# Matches android-mainline 680e584a305cf ("ANDROID: block: grant IOPRIO_CLASS_RT to CAP_SYS_NICE")
+# Applies onto upstream 2734d6c1b1a08 Linux v5.14-rc2
+# Matches android-mainline 946e465c81fe5 ("Merge tag 'v5.14-rc2' into android-mainline")
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 REVISIT-Revert-sched-Remove-sched_setscheduler-EXPORTs.patch
@@ -37,7 +37,6 @@ FROMLIST-ext4-support-direct-I-O-with-fscrypt-using-blk-crypto.patch
 FROMLIST-f2fs-support-direct-I-O-with-fscrypt-using-blk-crypto.patch
 FROMLIST-fs-ext4-namei-trivial-Fix-a-couple-of-small-whitespace-issues.patch
 FROMLIST-irqchip-qcom-pdc-Allow-QCOM_PDC-to-be-loadable-as-a-permanent-module.patch
-FROMLIST-kasan-fix-build-by-including-kernel.h.patch
 _____ANNOTATION-binder-changes_____.patch
 ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 _____ANNOTATION-Android-vendor-hooks_____.patch
@@ -274,3 +273,4 @@ NOUPSTREAM-ANDROID-kbuild-Copy-out-of-tree-kernel-headers-to-INSTALL_HDR_PATH.pa
 NOUPSTREAM-ANDROID-Host-an-authoritative-list-of-GKI-Dr.-No-reviewers.patch
 _____ANNOTATION-Patches-for-bringing-up-new-SoCs_____.patch
 _____ANNOTATION-remove-ANNOTATIONS-file_____.patch
+DROPME-docs-kasan-Fix-momentary-discrepancy-with-android-mainline.patch

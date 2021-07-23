@@ -125,7 +125,7 @@ diff --git a/net/ipv4/tcp_input.c b/net/ipv4/tcp_input.c
  
  int sysctl_tcp_max_orphans __read_mostly = NR_FILE;
  
-@@ -4642,6 +4643,7 @@ static bool tcp_ooo_try_coalesce(struct sock *sk,
+@@ -4645,6 +4646,7 @@ static bool tcp_ooo_try_coalesce(struct sock *sk,
  
  static void tcp_drop(struct sock *sk, struct sk_buff *skb)
  {
