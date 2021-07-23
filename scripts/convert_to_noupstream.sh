@@ -5,18 +5,13 @@ set -x
 
 pushd $(dirname $0)/../android-mainline
 
-for f in `git status --short | grep "?? NOUPSTREAM" | sed 's/?? //'`; do
-    orig=`echo ${f} | sed 's/NOUPSTREAM-//'`
+for tag in NOUPSTREAM SUBMIT ONHOLD REVISIT; do
+    for f in `git status --short | grep "?? $tag-" | sed 's/?? //'`; do
+	orig=`echo ${f} | sed "s/$tag-//"`
 
-    mv ${f} ${orig}
-    git mv ${orig} ${f}
-done
-
-for f in `git status --short | grep "?? SUBMIT" | sed 's/?? //'`; do
-    orig=`echo ${f} | sed 's/SUBMIT-//'`
-
-    mv ${f} ${orig}
-    git mv ${orig} ${f}
+	mv ${f} ${orig}
+	git mv ${orig} ${f}
+    done
 done
 
 popd
