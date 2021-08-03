@@ -34,7 +34,7 @@ diff --git a/drivers/net/wireless/virt_wifi.c b/drivers/net/wireless/virt_wifi.c
  };
  
  static struct ieee80211_channel channel_2ghz = {
-@@ -149,6 +151,9 @@ static int virt_wifi_scan(struct wiphy *wiphy,
+@@ -172,6 +174,9 @@ static int virt_wifi_scan(struct wiphy *wiphy,
  
  	priv->scan_request = request;
  	schedule_delayed_work(&priv->scan_result, HZ * 2);
@@ -44,9 +44,9 @@ diff --git a/drivers/net/wireless/virt_wifi.c b/drivers/net/wireless/virt_wifi.c
  
  	return 0;
  }
-@@ -179,6 +184,12 @@ static void virt_wifi_scan_result(struct work_struct *work)
- 					   DBM_TO_MBM(-50), GFP_KERNEL);
- 	cfg80211_put_bss(wiphy, informed_bss);
+@@ -187,6 +192,12 @@ static void virt_wifi_scan_result(struct work_struct *work)
+ 
+ 	virt_wifi_inform_bss(wiphy);
  
 +	if(priv->network_simulation &&
 +	   priv->network_simulation->generate_virt_scan_result) {
@@ -57,7 +57,7 @@ diff --git a/drivers/net/wireless/virt_wifi.c b/drivers/net/wireless/virt_wifi.c
  	/* Schedules work which acquires and releases the rtnl lock. */
  	cfg80211_scan_done(priv->scan_request, &scan_info);
  	priv->scan_request = NULL;
-@@ -366,6 +377,8 @@ static struct wiphy *virt_wifi_make_wiphy(void)
+@@ -378,6 +389,8 @@ static struct wiphy *virt_wifi_make_wiphy(void)
  	priv = wiphy_priv(wiphy);
  	priv->being_deleted = false;
  	priv->scan_request = NULL;
@@ -66,7 +66,7 @@ diff --git a/drivers/net/wireless/virt_wifi.c b/drivers/net/wireless/virt_wifi.c
  	INIT_DELAYED_WORK(&priv->scan_result, virt_wifi_scan_result);
  
  	err = wiphy_register(wiphy);
-@@ -381,7 +394,6 @@ static struct wiphy *virt_wifi_make_wiphy(void)
+@@ -393,7 +406,6 @@ static struct wiphy *virt_wifi_make_wiphy(void)
  static void virt_wifi_destroy_wiphy(struct wiphy *wiphy)
  {
  	struct virt_wifi_wiphy_priv *priv;
@@ -74,7 +74,7 @@ diff --git a/drivers/net/wireless/virt_wifi.c b/drivers/net/wireless/virt_wifi.c
  	WARN(!wiphy, "%s called with null wiphy", __func__);
  	if (!wiphy)
  		return;
-@@ -415,8 +427,13 @@ static netdev_tx_t virt_wifi_start_xmit(struct sk_buff *skb,
+@@ -427,8 +439,13 @@ static netdev_tx_t virt_wifi_start_xmit(struct sk_buff *skb,
  static int virt_wifi_net_device_open(struct net_device *dev)
  {
  	struct virt_wifi_netdev_priv *priv = netdev_priv(dev);
@@ -89,7 +89,7 @@ diff --git a/drivers/net/wireless/virt_wifi.c b/drivers/net/wireless/virt_wifi.c
  	return 0;
  }
  
-@@ -424,16 +441,22 @@ static int virt_wifi_net_device_open(struct net_device *dev)
+@@ -436,16 +453,22 @@ static int virt_wifi_net_device_open(struct net_device *dev)
  static int virt_wifi_net_device_stop(struct net_device *dev)
  {
  	struct virt_wifi_netdev_priv *n_priv = netdev_priv(dev);
@@ -112,7 +112,7 @@ diff --git a/drivers/net/wireless/virt_wifi.c b/drivers/net/wireless/virt_wifi.c
  	return 0;
  }
  
-@@ -676,6 +699,27 @@ static void __exit virt_wifi_cleanup_module(void)
+@@ -688,6 +711,27 @@ static void __exit virt_wifi_cleanup_module(void)
  	unregister_netdevice_notifier(&virt_wifi_notifier);
  }
  
