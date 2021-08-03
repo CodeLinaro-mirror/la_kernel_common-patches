@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Todd Kjos <tkjos@google.com>
 Date: Wed, 12 Aug 2020 08:31:55 -0700
-Subject: REVISIT: Revert "sched: Remove sched_setscheduler*() EXPORTs"
+Subject: NOUPSTREAM: Revert "sched: Remove sched_setscheduler*() EXPORTs"
 
 This reverts commit 616d91b68cd56bcb1954b6a5af7d542401fde772.
 
@@ -9,6 +9,7 @@ Some vendor modules need to set explicit priorities for kernel
 threads (display, audio, graphics)
 
 [CPNOTE: 21/07/21] Lee: Convert to GKI export patch
+[CPNOTE: 02/08/21] Lee: Vendor GKI exports
 
 Bug: 163613349
 Signed-off-by: Todd Kjos <tkjos@google.com>
@@ -20,7 +21,7 @@ Change-Id: I58cadfd975af8b2911c05b61e6a3fa184efb1a8e
 diff --git a/kernel/sched/core.c b/kernel/sched/core.c
 --- a/kernel/sched/core.c
 +++ b/kernel/sched/core.c
-@@ -7163,11 +7163,13 @@ int sched_setscheduler(struct task_struct *p, int policy,
+@@ -7192,11 +7192,13 @@ int sched_setscheduler(struct task_struct *p, int policy,
  {
  	return _sched_setscheduler(p, policy, param, true);
  }
@@ -34,7 +35,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  int sched_setattr_nocheck(struct task_struct *p, const struct sched_attr *attr)
  {
-@@ -7193,6 +7195,7 @@ int sched_setscheduler_nocheck(struct task_struct *p, int policy,
+@@ -7222,6 +7224,7 @@ int sched_setscheduler_nocheck(struct task_struct *p, int policy,
  {
  	return _sched_setscheduler(p, policy, param, false);
  }

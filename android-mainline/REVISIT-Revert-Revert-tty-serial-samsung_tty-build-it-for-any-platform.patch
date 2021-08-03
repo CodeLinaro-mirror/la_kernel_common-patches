@@ -8,6 +8,7 @@ This reverts commit 7e13d0a6b189169d9339a6ef96383cd6f0e00b2c. We want to
 include these earlycon drivers for GKI.
 
 [CPNOTE: 22/07/21] Lee: Perhaps we can enable the dependencies in GKI instead?
+[CPNOTE: 02/08/21] Lee: Aforementioned idea NACKed by Greg (for now)
 
 Bug: 142159113
 Change-Id: I81443b7a743f4155f114d197c7f7299c9f348dad

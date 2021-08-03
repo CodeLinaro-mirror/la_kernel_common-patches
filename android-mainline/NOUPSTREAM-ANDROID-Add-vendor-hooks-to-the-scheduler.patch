@@ -589,7 +589,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  }
  
  /*
-@@ -7624,6 +7653,9 @@ long sched_setaffinity(pid_t pid, const struct cpumask *in_mask)
+@@ -7621,6 +7650,9 @@ long sched_setaffinity(pid_t pid, const struct cpumask *in_mask)
  			goto again;
  		}
  	}
@@ -599,7 +599,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  out_free_new_mask:
  	free_cpumask_var(new_mask);
  out_free_cpus_allowed:
-@@ -8150,6 +8182,7 @@ void sched_show_task(struct task_struct *p)
+@@ -8147,6 +8179,7 @@ void sched_show_task(struct task_struct *p)
  
  	print_worker_info(KERN_INFO, p);
  	print_stop_info(KERN_INFO, p);
@@ -607,7 +607,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  	show_stack(p, NULL, KERN_INFO);
  	put_task_stack(p);
  }
-@@ -9558,6 +9591,9 @@ static int cpu_cgroup_can_attach(struct cgroup_taskset *tset)
+@@ -9555,6 +9588,9 @@ static int cpu_cgroup_can_attach(struct cgroup_taskset *tset)
  		if (ret)
  			break;
  	}
@@ -617,7 +617,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  	return ret;
  }
  
-@@ -9568,6 +9604,8 @@ static void cpu_cgroup_attach(struct cgroup_taskset *tset)
+@@ -9565,6 +9601,8 @@ static void cpu_cgroup_attach(struct cgroup_taskset *tset)
  
  	cgroup_taskset_for_each(task, css, tset)
  		sched_move_task(task);

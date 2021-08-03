@@ -13,10 +13,12 @@ nothing broken with the current code, there's just more work to do.
 
 [CPNOTE: 20/07/21] Lee: Reached out to Palmer - requested a new tracking bug is raised
 [CPNOTE: 21/07/21] Lee: Palmer is no longer on the project, reached out to David via the bug
+[CPNOTE: 03/08/21] Lee: Due for discussion at LPC21
 
 Test: Ran the selftests on the version of this I'm developing for Linus'
       tree, on both 4.19 and 5.8.
 Bug: 161496058
+Bug: 195310033 # OoT
 Signed-off-by: Palmer Dabbelt <palmerdabbelt@google.com>
 Change-Id: If5bcd8a43c3db5b556563ba303f474dd0d2902e8
 [Lee: Squash in subsequent fix-ups to this new file]

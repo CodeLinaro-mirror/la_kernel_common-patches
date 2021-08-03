@@ -5,7 +5,6 @@
 # Matches android-mainline 16835afd85e93 ("ANDROID: kasan: docs: trivial: realign supported platforms paragraph")
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
-REVISIT-Revert-sched-Remove-sched_setscheduler-EXPORTs.patch
 Revert-binder-Prevent-context-manager-from-incrementing-ref-0.patch
 REVISIT-Revert-Revert-tty-serial-samsung_tty-build-it-for-any-platform.patch
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch
@@ -120,6 +119,7 @@ NOUPSTREAM-ANDROID-sched-core-Add-a-latency-sensitive-flag-to-uclamp.patch
 NOUPSTREAM-ANDROID-sched-Introduce-uclamp-latency-and-boost-wrapper.patch
 NOUPSTREAM-ANDROID-sched-fair-Bias-EAS-placement-for-latency.patch
 NOUPSTREAM-ANDROID-sched-Allow-EAS-without-schedutil.patch
+NOUPSTREAM-Revert-sched-Remove-sched_setscheduler-EXPORTs.patch
 NOUPSTREAM-ANDROID-Export-some-scheduler-APIs-for-vendor-modules.patch
 NOUPSTREAM-ANDROID-GKI-core-Export-for-runqueues.patch
 NOUPSTREAM-ANDROID-GKI-cputime-Export-for-thread_group_cputime_adjusted.patch
