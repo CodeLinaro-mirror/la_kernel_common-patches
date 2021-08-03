@@ -23,31 +23,33 @@ All other permissions are already covered by ref/meta/config:OWNERS.
 Signed-off-by: Matthias Maennich <maennich@google.com>
 Change-Id: I02a6563e4dd63842af37c50f7180bf38e9b9b4be
 ---
- Documentation/ABI/testing/OWNERS                 |  1 +
- Documentation/filesystems/OWNERS                 |  1 +
- OWNERS                                           | 12 ++++++++++++
- arch/arm/OWNERS                                  |  1 +
- arch/arm64/OWNERS                                |  4 ++++
- arch/x86/OWNERS                                  |  3 +++
- block/OWNERS                                     |  2 ++
- crypto/OWNERS                                    |  1 +
- drivers/OWNERS                                   |  6 ++++++
- fs/OWNERS                                        |  1 +
- fs/f2fs/OWNERS                                   |  1 +
- fs/fuse/OWNERS                                   |  1 +
- fs/incfs/OWNERS                                  |  2 ++
- include/OWNERS                                   |  1 +
- include/linux/OWNERS                             |  4 ++++
- include/trace/events/OWNERS                      |  1 +
- include/uapi/linux/OWNERS                        |  3 +++
- kernel/sched/OWNERS                              |  4 ++++
- mm/OWNERS                                        |  4 ++++
- net/OWNERS                                       |  2 ++
- tools/testing/selftests/filesystems/incfs/OWNERS |  1 +
- 21 files changed, 56 insertions(+)
+ Documentation/ABI/testing/OWNERS              |  1 +
+ Documentation/filesystems/OWNERS              |  1 +
+ OWNERS                                        | 12 ++++++++++
+ OWNERS_DrNo                                   | 23 +++++++++++++++++++
+ arch/arm/OWNERS                               |  1 +
+ arch/arm64/OWNERS                             |  4 ++++
+ arch/x86/OWNERS                               |  3 +++
+ block/OWNERS                                  |  2 ++
+ crypto/OWNERS                                 |  1 +
+ drivers/OWNERS                                |  6 +++++
+ fs/OWNERS                                     |  1 +
+ fs/f2fs/OWNERS                                |  1 +
+ fs/fuse/OWNERS                                |  1 +
+ fs/incfs/OWNERS                               |  2 ++
+ include/OWNERS                                |  1 +
+ include/linux/OWNERS                          |  4 ++++
+ include/trace/events/OWNERS                   |  1 +
+ include/uapi/linux/OWNERS                     |  3 +++
+ kernel/sched/OWNERS                           |  4 ++++
+ mm/OWNERS                                     |  4 ++++
+ net/OWNERS                                    |  2 ++
+ .../selftests/filesystems/incfs/OWNERS        |  1 +
+ 22 files changed, 79 insertions(+)
  create mode 100644 Documentation/ABI/testing/OWNERS
  create mode 100644 Documentation/filesystems/OWNERS
  create mode 100644 OWNERS
+ create mode 100644 OWNERS_DrNo
  create mode 100644 arch/arm/OWNERS
  create mode 100644 arch/arm64/OWNERS
  create mode 100644 arch/x86/OWNERS
@@ -96,6 +98,34 @@ new file mode 100644
 +saravanak@google.com
 +surenb@google.com
 +tkjos@google.com
+diff --git a/OWNERS_DrNo b/OWNERS_DrNo
+new file mode 100644
+--- /dev/null
++++ b/OWNERS_DrNo
+@@ -0,0 +1,23 @@
++# Authoritative list of Dr. No reviewers to approve changes on GKI release
++# branches, such as android12-5.10.
++#
++# This file has no effect in this branch, but is referred to from release
++# branches. So, please do not move or rename.
++#
++# See the GKI release documentation (go/gki-dr-no) for further details.
++
++# Main reviewers
++adelva@google.com
++maennich@google.com
++saravanak@google.com
++smuckle@google.com
++sspatil@google.com
++tkjos@google.com
++willdeacon@google.com
++
++# GKI Release Team
++howardsoc@google.com
++szuweilin@google.com
++
++# Backup
++malchev@google.com
 diff --git a/arch/arm/OWNERS b/arch/arm/OWNERS
 new file mode 100644
 --- /dev/null

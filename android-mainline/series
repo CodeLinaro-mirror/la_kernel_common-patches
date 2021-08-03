@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 2734d6c1b1a08 Linux v5.14-rc2
-# Matches android-mainline 16835afd85e93 ("ANDROID: kasan: docs: trivial: realign supported platforms paragraph")
+# Matches android-mainline 754a0abed1740 ("ANDROID: OWNERS_DrNo: Add willdeacon@ to increase EMEA coverage")
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 Revert-binder-Prevent-context-manager-from-incrementing-ref-0.patch
@@ -270,6 +270,5 @@ NOUPSTREAM-ANDROID-GKI-amlogic-add-DTB-overlays.patch
 NOUPSTREAM-ANDROID-add-initial-set-of-OWNERS.patch
 ONHOLD-ANDROID-mark-FTRACE_MCOUNT_USE_OBJTOOL-as-BROKEN.patch
 NOUPSTREAM-ANDROID-kbuild-Copy-out-of-tree-kernel-headers-to-INSTALL_HDR_PATH.patch
-NOUPSTREAM-ANDROID-Host-an-authoritative-list-of-GKI-Dr.-No-reviewers.patch
 _____ANNOTATION-Patches-for-bringing-up-new-SoCs_____.patch
 _____ANNOTATION-remove-ANNOTATIONS-file_____.patch
