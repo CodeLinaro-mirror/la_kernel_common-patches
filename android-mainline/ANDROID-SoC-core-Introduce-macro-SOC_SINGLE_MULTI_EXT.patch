@@ -45,7 +45,7 @@ diff --git a/include/sound/soc.h b/include/sound/soc.h
  
  /* SoC PCM stream information */
  struct snd_soc_pcm_stream {
-@@ -1133,6 +1143,11 @@ struct soc_mreg_control {
+@@ -1139,6 +1149,11 @@ struct soc_mreg_control {
  	unsigned int regbase, regcount, nbits, invert;
  };
  

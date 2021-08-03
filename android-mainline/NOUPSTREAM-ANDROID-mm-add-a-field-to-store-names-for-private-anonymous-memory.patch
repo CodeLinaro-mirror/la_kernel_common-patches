@@ -205,7 +205,7 @@ diff --git a/fs/userfaultfd.c b/fs/userfaultfd.c
  		if (prev)
  			vma = prev;
  		else
-@@ -1442,7 +1443,8 @@ static int userfaultfd_register(struct userfaultfd_ctx *ctx,
+@@ -1440,7 +1441,8 @@ static int userfaultfd_register(struct userfaultfd_ctx *ctx,
  		prev = vma_merge(mm, prev, start, vma_end, new_flags,
  				 vma->anon_vma, vma->vm_file, vma->vm_pgoff,
  				 vma_policy(vma),
@@ -215,7 +215,7 @@ diff --git a/fs/userfaultfd.c b/fs/userfaultfd.c
  		if (prev) {
  			vma = prev;
  			goto next;
-@@ -1619,7 +1621,8 @@ static int userfaultfd_unregister(struct userfaultfd_ctx *ctx,
+@@ -1617,7 +1619,8 @@ static int userfaultfd_unregister(struct userfaultfd_ctx *ctx,
  		prev = vma_merge(mm, prev, start, vma_end, new_flags,
  				 vma->anon_vma, vma->vm_file, vma->vm_pgoff,
  				 vma_policy(vma),

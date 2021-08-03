@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 2734d6c1b1a08 Linux v5.14-rc2
-# Matches android-mainline 754a0abed1740 ("ANDROID: OWNERS_DrNo: Add willdeacon@ to increase EMEA coverage")
+# Applies onto upstream ff1176468d368 Linux v5.14-rc3
+# Matches android-mainline e9975a8f2eea7 ("Merge tag 'v5.14-rc3' into android-mainline")
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 Revert-binder-Prevent-context-manager-from-incrementing-ref-0.patch

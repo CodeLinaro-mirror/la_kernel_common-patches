@@ -74,7 +74,7 @@ new file mode 100644
 diff --git a/net/core/dev.c b/net/core/dev.c
 --- a/net/core/dev.c
 +++ b/net/core/dev.c
-@@ -149,6 +149,7 @@
+@@ -150,6 +150,7 @@
  #include <linux/pm_runtime.h>
  #include <linux/prandom.h>
  #include <linux/once_lite.h>
@@ -82,7 +82,7 @@ diff --git a/net/core/dev.c b/net/core/dev.c
  
  #include "net-sysfs.h"
  
-@@ -513,6 +514,12 @@ static inline void netdev_set_addr_lockdep_class(struct net_device *dev)
+@@ -514,6 +515,12 @@ static inline void netdev_set_addr_lockdep_class(struct net_device *dev)
  
  static inline struct list_head *ptype_head(const struct packet_type *pt)
  {
@@ -106,7 +106,7 @@ diff --git a/net/core/skbuff.c b/net/core/skbuff.c
  
  #include "datagram.h"
  
-@@ -758,6 +759,7 @@ void kfree_skb(struct sk_buff *skb)
+@@ -769,6 +770,7 @@ void kfree_skb(struct sk_buff *skb)
  	if (!skb_unref(skb))
  		return;
  
