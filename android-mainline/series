@@ -34,10 +34,10 @@ FROMLIST-direct-io-add-support-for-fscrypt-using-blk-crypto.patch
 FROMLIST-iomap-support-direct-I-O-with-fscrypt-using-blk-crypto.patch
 FROMLIST-ext4-support-direct-I-O-with-fscrypt-using-blk-crypto.patch
 FROMLIST-f2fs-support-direct-I-O-with-fscrypt-using-blk-crypto.patch
-FROMLIST-fs-ext4-namei-trivial-Fix-a-couple-of-small-whitespace-issues.patch
+REVERT-FROMLIST-fs-ext4-namei-trivial-Fix-a-couple-of-small-whitespace-issues.patch
 FROMLIST-irqchip-qcom-pdc-Allow-QCOM_PDC-to-be-loadable-as-a-permanent-module.patch
 _____ANNOTATION-binder-changes_____.patch
-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
+ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 _____ANNOTATION-Android-vendor-hooks_____.patch
 NOUPSTREAM-ANDROID-GKI-add-android_vendor.h.patch
 NOUPSTREAM-ANDROID-add-support-for-vendor-hooks.patch
@@ -66,8 +66,8 @@ NOUPSTREAM-ANDROID-gic-Add-vendor-hook-for-gic-v3-resume.patch
 NOUPSTREAM-ANDROID-add-vendor-hooks-to-override-show_cpufinfo_max_freq.patch
 NOUPSTREAM-ANDROID-sysrq-add-vendor-hook-for-sysrq-crash-information.patch
 NOUPSTREAM-ANDROID-gic-v3-Add-vendor-hook-to-GIC-v3.patch
-ANDROID-iommu-Add-vendor-hook-for-setting-up-DMA-ops-for-IOMMU-clients.patch
-ANDROID-vendor_hooks-Add-vendor-hook-to-the-net.patch
+NOUPSTREAM-ANDROID-iommu-Add-vendor-hook-for-setting-up-DMA-ops-for-IOMMU-clients.patch
+NOUPSTREAM-ANDROID-vendor_hooks-Add-vendor-hook-to-the-net.patch
 NOUPSTREAM-FROMLIST-scsi-ufs-Export-query-request-interfaces.patch
 NOUPSTREAM-ANDROID-scsi-ufs-add-fill_prdt-vendor-hook.patch
 NOUPSTREAM-ANDROID-scsi-ufs-add-a-hook-to-prepare-command.patch

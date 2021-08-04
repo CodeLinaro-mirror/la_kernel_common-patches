@@ -1,12 +1,13 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Martijn Coenen <maco@google.com>
 Date: Tue, 6 Jun 2017 17:04:42 -0700
-Subject: ANDROID: binder: add support for RT prio inheritance.
+Subject: ONHOLD: ANDROID: binder: add support for RT prio inheritance.
 
 Adds support for SCHED_BATCH/SCHED_FIFO/SCHED_RR
 priority inheritance.
 
-[CPNOTE: 27/05/21] Requested latest status on the bug report
+[CPNOTE: 27/05/21] Lee: Requested latest status on the bug report
+[CPNOTE: 04/08/21] Lee: Depends on 'proxy execution'
 
 Bug: 34461621
 Bug: 37293077

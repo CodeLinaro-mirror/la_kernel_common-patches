@@ -1,12 +1,14 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Patrick Daly <pdaly@codeaurora.org>
 Date: Wed, 3 Feb 2021 15:47:52 -0800
-Subject: ANDROID: iommu: Add vendor hook for setting up DMA ops for IOMMU
- clients
+Subject: NOUPSTREAM: ANDROID: iommu: Add vendor hook for setting up DMA ops
+ for IOMMU clients
 
 Add vendor hook for arch_setup_dma_ops to allow vendor enhancement. This
 hook can be used to setup vendor-specific DMA ops for certain IOMMU
 clients based on their IOMMU configuration.
+
+[CPNOTE: 04/08/21] Lee: Vendor hooks
 
 Bug: 179291683
 

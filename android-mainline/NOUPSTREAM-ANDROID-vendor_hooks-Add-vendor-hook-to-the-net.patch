@@ -1,13 +1,15 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Bae Soukjin <soukjin.bae@samsung.com>
 Date: Wed, 19 Aug 2020 08:30:51 +0900
-Subject: ANDROID: vendor_hooks: Add vendor hook to the net
+Subject: NOUPSTREAM: ANDROID: vendor_hooks: Add vendor hook to the net
 
   android_vh_ptype_head:
     To add a debugging chain to ptype list
 
   android_vh_kfree_skb
     To sniff the dropped packet at kernel network
+
+[CPNOTE: 04/08/21] Lee: Vendor hooks
 
 Bug: 163716381
 
