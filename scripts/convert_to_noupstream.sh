@@ -5,7 +5,7 @@ set -x
 
 pushd $(dirname $0)/../android-mainline
 
-for tag in NOUPSTREAM SUBMIT ONHOLD REVISIT; do
+for tag in NOUPSTREAM SUBMIT ONHOLD REVERT REVISIT; do
     for f in `git status --short | grep "?? $tag-" | sed 's/?? //'`; do
 	orig=`echo ${f} | sed "s/$tag-//"`
 
