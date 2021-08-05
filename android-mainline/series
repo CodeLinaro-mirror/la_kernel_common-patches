@@ -88,10 +88,10 @@ _____ANNOTATION-x86-changes_____.patch
 ANDROID-Setting-up-GS-before-calling-__restore_processor_state.patch
 _____ANNOTATION-arm-and-arm64-changes_____.patch
 ANDROID-of-Support-CONFIG_CMDLINE_EXTEND-config-option.patch
-ANDROID-arm64-traps-export-dump_backtrace-symbol.patch
-ANDROID-arm64-debug-monitors-export-break-hook-APIs.patch
+NOUPSTREAM-ANDROID-arm64-traps-export-dump_backtrace-symbol.patch
+NOUPSTREAM-ANDROID-arm64-debug-monitors-export-break-hook-APIs.patch
 NOUPSTREAM-ANDROID-arm64-allow-hooks-into-ipi.patch
-ANDROID-arm-allow-hooks-into-ipi.patch
+NOUPSTREAM-ANDROID-arm-allow-hooks-into-ipi.patch
 NOUPSTREAM-ANDROID-arm64-Export-show_regs-for-vendor-module-usage.patch
 NOUPSTREAM-ANDROID-ipi-Add-function-to-return-nr_ipi-and-ipi_desc.patch
 _____ANNOTATION-core-kernel-changes_____.patch
@@ -238,7 +238,7 @@ ANDROID-Initial-commit-of-Incremental-FS.patch
 ANDROID-Incremental-fs-Provide-self-tests.patch
 _____ANNOTATION-networking-changes_____.patch
 NOUPSTREAM-ANDROID-net-xfrm-make-PF_KEY-SHA256-use-RFC-compliant-truncation.patch
-ANDROID-net-xfrm-always-export-pktgen_xfrm_outer_mode_output.patch
+ONHOLD-ANDROID-net-xfrm-always-export-pktgen_xfrm_outer_mode_output.patch
 ANDROID-netfilter-xt_quota2-add-quota2-from-xtables-addons.patch
 ANDROID-net-ipv6-autoconf-routes-into-per-device-tables.patch
 ANDROID-virt_wifi-Add-data-ops-for-scan-data-simulation.patch

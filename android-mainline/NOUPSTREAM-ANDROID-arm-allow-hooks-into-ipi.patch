@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Lina Iyer <ilina@codeaurora.org>
 Date: Thu, 5 Nov 2020 13:41:07 -0700
-Subject: ANDROID: arm: allow hooks into ipi
+Subject: NOUPSTREAM: ANDROID: arm: allow hooks into ipi
 
 Allow drivers to register hooks when IPIs are sent and handled. The
 statistics of these IPIs are helpful in predicting CPU idle states.

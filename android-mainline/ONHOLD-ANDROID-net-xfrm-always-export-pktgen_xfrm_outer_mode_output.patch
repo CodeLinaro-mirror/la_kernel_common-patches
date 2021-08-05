@@ -1,7 +1,8 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Lorenzo Colitti <lorenzo@google.com>
 Date: Tue, 27 Oct 2020 23:15:13 +0900
-Subject: ANDROID: net: xfrm: always export pktgen_xfrm_outer_mode_output
+Subject: ONHOLD: ANDROID: net: xfrm: always export
+ pktgen_xfrm_outer_mode_output
 
 Currently, it is not possible to set CONFIG_NET_PKTGEN=m in a
 vendor kernel, as it depends on pktgen_xfrm_outer_mode_output,
@@ -12,6 +13,7 @@ This may be simpler than the alternative, which is to set
 CONFIG_NET_PKTGEN=m in the GKI kernel.
 
 [CPNOTE: 20/07/21] Lee: Requested more info from the bug
+[CPNOTE: 04/08/21] Lee: Set NET_PKTGEN=m in Android 'T' (android13)
 
 Bug: 171693245
 Signed-off-by: Lorenzo Colitti <lorenzo@google.com>

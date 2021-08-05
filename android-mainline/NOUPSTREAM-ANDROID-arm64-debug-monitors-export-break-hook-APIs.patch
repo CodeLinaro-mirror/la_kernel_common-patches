@@ -1,12 +1,13 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Jonglin Lee <jonglin@google.com>
 Date: Tue, 22 Sep 2020 18:31:21 -0700
-Subject: ANDROID: arm64: debug-monitors: export break hook APIs
+Subject: NOUPSTREAM: ANDROID: arm64: debug-monitors: export break hook APIs
 
 Export register/unregister kernel/user break hook APIs
 for modules to reference.
 
 [CPNOTE: 03/06/21] Lee: Pinged the author (bug is locked-down)
+[CPNOTE: 05/08/21] Lee: GKI exports
 
 Bug: 169899018
 Signed-off-by: Jonglin Lee <jonglin@google.com>
