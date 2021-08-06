@@ -11,6 +11,7 @@ clients based on their IOMMU configuration.
 [CPNOTE: 04/08/21] Lee: Vendor hooks
 
 Bug: 179291683
+Bug: 195574584
 
 Change-Id: Ie847a14d6536eb151cbd0a93452f6895ee451930
 Signed-off-by: Patrick Daly <pdaly@codeaurora.org>
@@ -42,7 +43,7 @@ diff --git a/arch/arm64/mm/dma-mapping.c b/arch/arm64/mm/dma-mapping.c
 -	if (iommu)
 +	if (iommu) {
  		iommu_setup_dma_ops(dev, dma_base, dma_base + size - 1);
-+		trace_android_vh_iommu_setup_dma_ops(dev, dma_base, size);
++		trace_android_vh_iommu_setup_dma_ops(dev, dma_base, dma_base + size - 1);
 +	}
  
  #ifdef CONFIG_XEN
@@ -85,12 +86,12 @@ new file mode 100644
 +#if defined(CONFIG_TRACEPOINTS) && defined(CONFIG_ANDROID_VENDOR_HOOKS)
 +
 +DECLARE_HOOK(android_vh_iommu_setup_dma_ops,
-+	TP_PROTO(struct device *dev, u64 dma_base, u64 size),
-+	TP_ARGS(dev, dma_base, size));
++	TP_PROTO(struct device *dev, u64 dma_base, u64 dma_limit),
++	TP_ARGS(dev, dma_base, dma_limit));
 +
 +#else
 +
-+#define trace_android_vh_iommu_setup_dma_ops(dev, dma_base, size)
++#define trace_android_vh_iommu_setup_dma_ops(dev, dma_base, dma_limit)
 +
 +#endif
 +
