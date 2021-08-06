@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream c500bee1c5b2f Linux v5.14-rc4
-# Matches android-mainline d1c6df6dc86a0 ("Revert "Revert "binder: Prevent context manager from incrementing ref 0""")
+# Matches android-mainline 3c8369e63e947 ("Revert "FROMLIST: fs: ext4: namei: trivial: Fix a couple of small whitespace issues"")
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 REVISIT-Revert-Revert-tty-serial-samsung_tty-build-it-for-any-platform.patch
@@ -33,7 +33,6 @@ FROMLIST-direct-io-add-support-for-fscrypt-using-blk-crypto.patch
 FROMLIST-iomap-support-direct-I-O-with-fscrypt-using-blk-crypto.patch
 FROMLIST-ext4-support-direct-I-O-with-fscrypt-using-blk-crypto.patch
 FROMLIST-f2fs-support-direct-I-O-with-fscrypt-using-blk-crypto.patch
-REVERT-FROMLIST-fs-ext4-namei-trivial-Fix-a-couple-of-small-whitespace-issues.patch
 FROMLIST-irqchip-qcom-pdc-Allow-QCOM_PDC-to-be-loadable-as-a-permanent-module.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
