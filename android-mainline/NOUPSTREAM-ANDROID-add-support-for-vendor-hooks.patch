@@ -264,7 +264,7 @@ new file mode 100644
 diff --git a/kernel/tracepoint.c b/kernel/tracepoint.c
 --- a/kernel/tracepoint.c
 +++ b/kernel/tracepoint.c
-@@ -671,3 +671,82 @@ void syscall_unregfunc(void)
+@@ -786,3 +786,82 @@ void syscall_unregfunc(void)
  	}
  }
  #endif
@@ -314,7 +314,7 @@ diff --git a/kernel/tracepoint.c b/kernel/tracepoint.c
 +	ret = rvh_func_add(tp, func);
 +	if (ret)
 +		return ret;
-+	tracepoint_update_call(tp, tp->funcs, false);
++	tracepoint_update_call(tp, tp->funcs);
 +	static_key_enable(&tp->key);
 +
 +	return 0;

@@ -52,9 +52,9 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  }
 +EXPORT_SYMBOL_GPL(deactivate_task);
  
- /*
-  * __normal_prio - return the priority that is based on the static prio
-@@ -2079,6 +2081,7 @@ void check_preempt_curr(struct rq *rq, struct task_struct *p, int flags)
+ static inline int __normal_prio(int policy, int rt_prio, int nice)
+ {
+@@ -2077,6 +2079,7 @@ void check_preempt_curr(struct rq *rq, struct task_struct *p, int flags)
  	if (task_on_rq_queued(rq->curr) && test_tsk_need_resched(rq->curr))
  		rq_clock_skip_update(rq);
  }
@@ -62,7 +62,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  #ifdef CONFIG_SMP
  
-@@ -2841,6 +2844,7 @@ void set_task_cpu(struct task_struct *p, unsigned int new_cpu)
+@@ -2839,6 +2842,7 @@ void set_task_cpu(struct task_struct *p, unsigned int new_cpu)
  
  	__set_task_cpu(p, new_cpu);
  }

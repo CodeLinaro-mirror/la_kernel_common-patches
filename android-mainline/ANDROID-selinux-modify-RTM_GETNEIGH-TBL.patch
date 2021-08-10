@@ -128,7 +128,7 @@ diff --git a/security/selinux/nlmsgtab.c b/security/selinux/nlmsgtab.c
 diff --git a/security/selinux/ss/policydb.c b/security/selinux/ss/policydb.c
 --- a/security/selinux/ss/policydb.c
 +++ b/security/selinux/ss/policydb.c
-@@ -2497,6 +2497,10 @@ int policydb_read(struct policydb *p, void *fp)
+@@ -2495,6 +2495,10 @@ int policydb_read(struct policydb *p, void *fp)
  		p->android_netlink_route = 1;
  	}
  

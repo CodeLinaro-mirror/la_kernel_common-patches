@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream c500bee1c5b2f Linux v5.14-rc4
-# Matches android-mainline 3c8369e63e947 ("Revert "FROMLIST: fs: ext4: namei: trivial: Fix a couple of small whitespace issues"")
+# Applies onto upstream 36a21d51725af Linux v5.14-rc5
+# Matches android-mainline 04a7de0108d6f ("Merge tag 'v5.14-rc5' into `android-mainline`")
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 REVISIT-Revert-Revert-tty-serial-samsung_tty-build-it-for-any-platform.patch
