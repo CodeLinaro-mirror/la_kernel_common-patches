@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 36a21d51725af Linux v5.14-rc5
-# Matches android-mainline 04a7de0108d6f ("Merge tag 'v5.14-rc5' into `android-mainline`")
+# Matches android-mainline e24fc6152fb49 ("Revert "ANDROID: Setting up GS before calling __restore_processor_state."")
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 REVISIT-Revert-Revert-tty-serial-samsung_tty-build-it-for-any-platform.patch
@@ -82,8 +82,6 @@ NOUPSTREAM-ANDROID-Append-BUILD_NUMBER-to-KERNELRELEASE.patch
 NOUPSTREAM-ANDROID-modules-introduce-the-MODULE_SCMVERSION-config.patch
 NOUPSTREAM-ANDROID-modpost-Support-relative-paths-for-module_srcpath.patch
 NOUPSTREAM-ANDROID-Kbuild-Add-support-for-KBUILD_MIXED_TREE.patch
-_____ANNOTATION-x86-changes_____.patch
-ANDROID-Setting-up-GS-before-calling-__restore_processor_state.patch
 _____ANNOTATION-arm-and-arm64-changes_____.patch
 ANDROID-of-Support-CONFIG_CMDLINE_EXTEND-config-option.patch
 NOUPSTREAM-ANDROID-arm64-traps-export-dump_backtrace-symbol.patch
