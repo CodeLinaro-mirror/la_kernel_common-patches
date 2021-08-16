@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 7c60610d47676 Linux v5.14-rc6
-# Matches android-mainline ab4d4efea82ef ("Merge tag 'v5.14-rc6' into android-mainline")
+# Matches android-mainline 88e795940a6b0 ("ANDROID: gki_defconfig: Remove CONFIG_SND_DYNAMIC_MINORS")
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 REVISIT-Revert-Revert-tty-serial-samsung_tty-build-it-for-any-platform.patch
