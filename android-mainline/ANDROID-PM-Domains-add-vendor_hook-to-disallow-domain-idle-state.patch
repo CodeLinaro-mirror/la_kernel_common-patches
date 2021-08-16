@@ -1,0 +1,88 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Lina Iyer <ilina@codeaurora.org>
+Date: Tue, 12 Jan 2021 10:26:57 -0700
+Subject: ANDROID: PM / Domains: add vendor_hook to disallow domain idle state
+
+In order to debug critical domain and device power issues, it may be
+necessary to disallow certain idle states at runtime. Enable a vendor
+hook to check if a domain idle state is allowed for powering down the
+domain.
+
+Bug: 175718935
+Bug: 195914333
+Change-Id: I403c0c7d272439fb338bbf54a346861559385047
+Signed-off-by: Lina Iyer <ilina@codeaurora.org>
+Signed-off-by: Maulik Shah <mkshah@codeaurora.org>
+---
+ drivers/android/vendor_hooks.c       |  2 ++
+ drivers/base/power/domain_governor.c |  7 +++++++
+ include/trace/hooks/pm_domain.h      | 21 +++++++++++++++++++++
+ 3 files changed, 30 insertions(+)
+ create mode 100644 include/trace/hooks/pm_domain.h
+
+diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
+--- a/drivers/android/vendor_hooks.c
++++ b/drivers/android/vendor_hooks.c
+@@ -34,6 +34,7 @@
+ #include <trace/hooks/iommu.h>
+ #include <trace/hooks/net.h>
+ #include <trace/hooks/timer.h>
++#include <trace/hooks/pm_domain.h>
+ 
+ /*
+  * Export tracepoints that act as a bare tracehook (ie: have no trace event
+@@ -131,3 +132,4 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_iommu_setup_dma_ops);
+ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_ptype_head);
+ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_kfree_skb);
+ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_timer_calc_index);
++EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_allow_domain_state);
+diff --git a/drivers/base/power/domain_governor.c b/drivers/base/power/domain_governor.c
+--- a/drivers/base/power/domain_governor.c
++++ b/drivers/base/power/domain_governor.c
+@@ -12,6 +12,8 @@
+ #include <linux/cpumask.h>
+ #include <linux/ktime.h>
+ 
++#include <trace/hooks/pm_domain.h>
++
+ static int dev_update_qos_constraint(struct device *dev, void *data)
+ {
+ 	s64 *constraint_ns_p = data;
+@@ -174,6 +176,11 @@ static bool __default_power_down_ok(struct dev_pm_domain *pd,
+ 	struct pm_domain_data *pdd;
+ 	s64 min_off_time_ns;
+ 	s64 off_on_time_ns;
++	bool allow = true;
++
++	trace_android_vh_allow_domain_state(genpd, state, &allow);
++	if (!allow)
++		return false;
+ 
+ 	off_on_time_ns = genpd->states[state].power_off_latency_ns +
+ 		genpd->states[state].power_on_latency_ns;
+diff --git a/include/trace/hooks/pm_domain.h b/include/trace/hooks/pm_domain.h
+new file mode 100644
+--- /dev/null
++++ b/include/trace/hooks/pm_domain.h
+@@ -0,0 +1,21 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++
++#undef TRACE_SYSTEM
++#define TRACE_SYSTEM pm_domain
++
++#define TRACE_INCLUDE_PATH trace/hooks
++
++#if !defined(_TRACE_HOOK_PM_DOMAIN_H) || defined(TRACE_HEADER_MULTI_READ)
++#define _TRACE_HOOK_PM_DOMAIN_H
++
++#include <linux/tracepoint.h>
++#include <trace/hooks/vendor_hooks.h>
++
++struct generic_pm_domain;
++DECLARE_HOOK(android_vh_allow_domain_state,
++	TP_PROTO(struct generic_pm_domain *genpd, uint32_t idx, bool *allow),
++	TP_ARGS(genpd, idx, allow))
++
++#endif /* _TRACE_HOOK_PM_DOMAIN_H */
++
++#include <trace/define_trace.h>
