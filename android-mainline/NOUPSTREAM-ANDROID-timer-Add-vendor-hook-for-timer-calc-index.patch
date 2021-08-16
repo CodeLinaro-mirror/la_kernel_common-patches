@@ -1,11 +1,13 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Huang Yiwei <hyiwei@codeaurora.org>
 Date: Fri, 29 Jan 2021 10:59:25 +0800
-Subject: ANDROID: timer: Add vendor hook for timer calc index
+Subject: NOUPSTREAM: ANDROID: timer: Add vendor hook for timer calc index
 
 Since we're expecting timers more precisely in short period, add
 a vendor hook to calc_index when adding timers. Then we can modify
 the index this timer used to make it accurate.
+
+[CPNOTE: 16/08/21] Lee: Vendor hooks
 
 Bug: 178758017
 Signed-off-by: Huang Yiwei <hyiwei@codeaurora.org>

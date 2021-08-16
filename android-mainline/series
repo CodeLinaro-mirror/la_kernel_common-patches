@@ -72,9 +72,9 @@ NOUPSTREAM-ANDROID-scsi-ufs-add-a-hook-to-prepare-command.patch
 NOUPSTREAM-ANDROID-scsi-ufs-add-a-hook-to-add-sysfs-entries.patch
 NOUPSTREAM-ANDROID-scsi-ufs-add-hooks-to-monitor-stats-of-UFS-traffic.patch
 NOUPSTREAM-ANDROID-scsi-ufs-add-hooks-to-track-ufs-commands.patch
-ANDROID-timer-Add-vendor-hook-for-timer-calc-index.patch
-ANDROID-PM-Domains-add-vendor_hook-to-disallow-domain-idle-state.patch
-ANDROID-cpuidle-psci-Add-vendor-hook-for-cpuidle-psci-enter-and-exit.patch
+NOUPSTREAM-ANDROID-timer-Add-vendor-hook-for-timer-calc-index.patch
+NOUPSTREAM-ANDROID-PM-Domains-add-vendor_hook-to-disallow-domain-idle-state.patch
+NOUPSTREAM-ANDROID-cpuidle-psci-Add-vendor-hook-for-cpuidle-psci-enter-and-exit.patch
 _____ANNOTATION-kbuild-changes_____.patch
 NOUPSTREAM-ANDROID-kbuild-Add-support-for-installing-out-of-tree-kernel-headers.patch
 NOUPSTREAM-ANDROID-update-the-kernel-release-format-for-GKI.patch
@@ -188,7 +188,7 @@ ANDROID-staging-add-debug-kinfo-driver.patch
 ANDROID-irqdesc-Export-symbol-for-vendor-modules.patch
 SUBMIT-ANDROID-Make-vsock-virtio-packet-buff-size-configurable.patch
 ANDROID-Disable-BT-UART-on-rockpi4.patch
-ANDROID-gic-v3-Export-gic_resume-for-vendor-GIC-enhancements.patch
+NOUPSTREAM-ANDROID-gic-v3-Export-gic_resume-for-vendor-GIC-enhancements.patch
 _____ANNOTATION-tty-changes_____.patch
 ANDROID-serdev-add-platform-device-support.patch
 ANDROID-serdev-restrict-claim-of-platform-devices.patch

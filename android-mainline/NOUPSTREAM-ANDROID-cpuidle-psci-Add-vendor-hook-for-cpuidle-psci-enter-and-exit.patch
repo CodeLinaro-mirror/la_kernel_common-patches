@@ -1,11 +1,13 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Maulik Shah <mkshah@codeaurora.org>
 Date: Tue, 8 Jun 2021 14:33:31 +0530
-Subject: ANDROID: cpuidle-psci: Add vendor hook for cpuidle psci enter and
- exit
+Subject: NOUPSTREAM: ANDROID: cpuidle-psci: Add vendor hook for cpuidle psci
+ enter and exit
 
 Add vendor hook for cpuidle to allow vendor modules for s2idle
 enhancements.
+
+[CPNOTE: 16/08/21] Lee: Vendor hooks
 
 Bug: 190353898
 Bug: 195914333

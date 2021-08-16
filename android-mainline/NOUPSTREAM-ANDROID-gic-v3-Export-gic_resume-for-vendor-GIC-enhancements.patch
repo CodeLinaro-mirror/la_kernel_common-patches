@@ -1,7 +1,8 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Maulik Shah <mkshah@codeaurora.org>
 Date: Tue, 8 Jun 2021 14:35:10 +0530
-Subject: ANDROID: gic-v3: Export gic_resume() for vendor GIC enhancements
+Subject: NOUPSTREAM: ANDROID: gic-v3: Export gic_resume() for vendor GIC
+ enhancements
 
 syscore ops in gic-v3 takes care of invoking gic_resume() when
 exiting from "deep" suspend. However for "s2idle" suspend syscore
@@ -9,6 +10,8 @@ ops will not get invoked.
 
 Vendor modules can register for s2idle notifications and
 invoke gic_resume() when the first cpu is waking up from s2idle.
+
+[CPNOTE: 16/08/21] Lee: GKI vendor exports
 
 Bug: 190353898
 Bug: 195914333
