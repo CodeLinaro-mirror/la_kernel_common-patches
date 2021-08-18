@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 7c60610d47676 Linux v5.14-rc6
-# Matches android-mainline 88e795940a6b0 ("ANDROID: gki_defconfig: Remove CONFIG_SND_DYNAMIC_MINORS")
+# Matches android-mainline 3cc02cd189138 ("Revert "ANDROID: add extra free kbytes tunable"")
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 REVISIT-Revert-Revert-tty-serial-samsung_tty-build-it-for-any-platform.patch
@@ -112,6 +112,7 @@ ANDROID-power_supply-Add-POWER_SUPPLY_CHARGE_TYPE_TAPER.patch
 NOUPSTREAM-ANDROID-PM-sleep-export-device_pm_callback_start-end-trace-event.patch
 ANDROID-perf-Export-clock_set_rate-tracepoint.patch
 ANDROID-GKI-export-dev_pm_qos_read_value.patch
+Revert-Revert-FROMLIST-cpuidle-governor-export-cpuidle-governor-functions.patch
 _____ANNOTATION-scheduler-changes_____.patch
 NOUPSTREAM-ANDROID-sched-Unconditionally-honor-sync-flag-for-energy-aware-wakeups.patch
 NOUPSTREAM-ANDROID-sched-core-Add-a-latency-sensitive-flag-to-uclamp.patch
@@ -151,7 +152,6 @@ ANDROID-cpufreq-track-per-task-time-in-state.patch
 ANDROID-cpufreq-create-dummy-cpufreq-driver.patch
 _____ANNOTATION-mm-memory-management-changes_____.patch
 NOUPSTREAM-ANDROID-mm-add-a-field-to-store-names-for-private-anonymous-memory.patch
-NOUPSTREAM-ANDROID-add-extra-free-kbytes-tunable.patch
 NOUPSTREAM-ANDROID-mm-memory.c-export-mm_trace_rss_stat.patch
 ANDROID-mm-Throttle-rss_stat-tracepoint.patch
 NOUPSTREAM-ANDROID-GKI-Don-t-compact-data-structures-when-CONFIG_ZSMALLOC-n.patch
