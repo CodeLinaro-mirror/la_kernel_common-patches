@@ -1,14 +1,16 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Maulik Shah <mkshah@codeaurora.org>
 Date: Fri, 13 Aug 2021 12:47:10 +0530
-Subject: Revert "Revert "FROMLIST: cpuidle: governor: export cpuidle governor
- functions""
+Subject: NOUPSTREAM: FROMLIST: cpuidle: governor: export cpuidle governor
+ functions
 
 This reverts commit 4f4ec94fcb2de8576613298ac47e78573cf9054d.
 
 NOTE: Downstream modular governor is used on Qualcomm Technologies, Inc.
 chipsets and this change can not be upstreamed due to lack of consumer of
 export symbols in upstream.
+
+[CPNOTE: 18/08/21] Lee: GKI vendor exports
 
 Bug: 169136276
 Bug: 195914333
