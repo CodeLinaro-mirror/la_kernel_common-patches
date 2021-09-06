@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream e5e726f7bb9f7 Linux v5.14-684-ge5e726f7bb9f7
-# Matches android-mainline 883f370b3b5d1 ("Merge e5e726f7bb9f ("Merge tag 'locking-core-2021-08-30' of git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip") into android-mainline")
+# Applies onto upstream 7d6e3fa87e732 Linux v5.14-752-g7d6e3fa87e732
+# Matches android-mainline bddc58eb1a4a9 ("Merge 7d6e3fa87e73 ("Merge tag 'irq-core-2021-08-30' of git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip") into android-mainline")
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 REVISIT-Revert-Revert-tty-serial-samsung_tty-build-it-for-any-platform.patch

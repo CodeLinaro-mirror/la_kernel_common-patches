@@ -13,8 +13,8 @@ Bug: 165340180
 Change-Id: I18f96613242a7a821ff707bcdaac794ccefd0bba
 Signed-off-by: Prasad Sodagudi <psodagud@codeaurora.org>
 ---
- kernel/irq/cpuhotplug.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ kernel/irq/cpuhotplug.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/kernel/irq/cpuhotplug.c b/kernel/irq/cpuhotplug.c
 --- a/kernel/irq/cpuhotplug.c
@@ -27,13 +27,4 @@ diff --git a/kernel/irq/cpuhotplug.c b/kernel/irq/cpuhotplug.c
 +		pr_debug("Eff. affinity %*pbl of IRQ %u contains only offline CPUs after offlining CPU %u\n",
  			cpumask_pr_args(m), d->irq, cpu);
  		return true;
- 	}
-@@ -166,7 +166,7 @@ void irq_migrate_all_off_this_cpu(void)
- 		raw_spin_unlock(&desc->lock);
- 
- 		if (affinity_broken) {
--			pr_warn_ratelimited("IRQ %u: no longer affine to CPU%u\n",
-+			pr_debug_ratelimited("IRQ %u: no longer affine to CPU%u\n",
- 					    irq, smp_processor_id());
- 		}
  	}

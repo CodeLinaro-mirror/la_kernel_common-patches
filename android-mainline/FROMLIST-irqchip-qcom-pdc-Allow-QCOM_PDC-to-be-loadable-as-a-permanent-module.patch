@@ -53,7 +53,7 @@ Signed-off-by: John Stultz <john.stultz@linaro.org>
 diff --git a/drivers/irqchip/qcom-pdc.c b/drivers/irqchip/qcom-pdc.c
 --- a/drivers/irqchip/qcom-pdc.c
 +++ b/drivers/irqchip/qcom-pdc.c
-@@ -461,8 +461,28 @@ static int qcom_pdc_init(struct device_node *node, struct device_node *parent)
+@@ -415,8 +415,28 @@ static int qcom_pdc_init(struct device_node *node, struct device_node *parent)
  	return ret;
  }
  
