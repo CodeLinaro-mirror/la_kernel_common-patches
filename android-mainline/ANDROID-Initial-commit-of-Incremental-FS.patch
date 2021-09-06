@@ -237,7 +237,7 @@ diff --git a/MAINTAINERS b/MAINTAINERS
 diff --git a/fs/Kconfig b/fs/Kconfig
 --- a/fs/Kconfig
 +++ b/fs/Kconfig
-@@ -122,6 +122,7 @@ source "fs/quota/Kconfig"
+@@ -112,6 +112,7 @@ source "fs/quota/Kconfig"
  source "fs/autofs/Kconfig"
  source "fs/fuse/Kconfig"
  source "fs/overlayfs/Kconfig"
