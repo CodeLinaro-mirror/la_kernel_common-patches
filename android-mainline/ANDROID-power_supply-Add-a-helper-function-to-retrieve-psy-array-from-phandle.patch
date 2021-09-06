@@ -128,7 +128,7 @@ diff --git a/drivers/power/supply/power_supply_core.c b/drivers/power/supply/pow
 diff --git a/include/linux/power_supply.h b/include/linux/power_supply.h
 --- a/include/linux/power_supply.h
 +++ b/include/linux/power_supply.h
-@@ -392,12 +392,22 @@ static inline struct power_supply *power_supply_get_by_name(const char *name)
+@@ -393,12 +393,22 @@ static inline struct power_supply *power_supply_get_by_name(const char *name)
  #ifdef CONFIG_OF
  extern struct power_supply *power_supply_get_by_phandle(struct device_node *np,
  							const char *property);

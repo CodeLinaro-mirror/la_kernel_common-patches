@@ -118,7 +118,7 @@ diff --git a/fs/fuse/dir.c b/fs/fuse/dir.c
 diff --git a/fs/fuse/fuse_i.h b/fs/fuse/fuse_i.h
 --- a/fs/fuse/fuse_i.h
 +++ b/fs/fuse/fuse_i.h
-@@ -284,6 +284,9 @@ struct fuse_args {
+@@ -277,6 +277,9 @@ struct fuse_args {
  	struct fuse_in_arg in_args[3];
  	struct fuse_arg out_args[2];
  	void (*end)(struct fuse_mount *fm, struct fuse_args *args, int error);
@@ -128,7 +128,7 @@ diff --git a/fs/fuse/fuse_i.h b/fs/fuse/fuse_i.h
  };
  
  struct fuse_args_pages {
-@@ -1287,8 +1290,7 @@ void fuse_file_release(struct inode *inode, struct fuse_file *ff,
+@@ -1280,8 +1283,7 @@ void fuse_file_release(struct inode *inode, struct fuse_file *ff,
  		       unsigned int open_flags, fl_owner_t id, bool isdir);
  
  /* passthrough.c */

@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 7d2a07b769330 Linux v5.14
-# Matches android-mainline 571976d07a104 ("Merge tag 'v5.14' into `android-mainline`")
+# Applies onto upstream 4520dcbe0df41 Linux v5.14-200-g4520dcbe0df41
+# Matches android-mainline 7c647e3d195c9 ("Merge 4520dcbe0df4 ("Merge tag 'for-v5.15' of git://git.kernel.org/pub/scm/linux/kernel/git/sre/linux-power-supply") into android-mainline")
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 REVISIT-Revert-Revert-tty-serial-samsung_tty-build-it-for-any-platform.patch
