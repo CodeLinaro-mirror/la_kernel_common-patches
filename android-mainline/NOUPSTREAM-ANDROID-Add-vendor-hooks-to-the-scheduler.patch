@@ -50,17 +50,17 @@ Signed-off-by: Park Bumgyu <bumgyu.park@samsung.com>
     ANDROID: sched: move vendor hook to check scheduling nice value
 Signed-off-by: Lee Jones <lee.jones@linaro.org>
 ---
- drivers/android/vendor_hooks.c   |  36 +++++++
+ drivers/android/vendor_hooks.c   |  34 +++++++
  include/linux/sched.h            |   2 +
- include/trace/hooks/dtask.h      |  43 ++++++++
+ include/trace/hooks/dtask.h      |  35 +++++++
  include/trace/hooks/sched.h      | 168 +++++++++++++++++++++++++++++++
- kernel/locking/mutex.c           |   5 +
+ kernel/locking/mutex.c           |   1 -
  kernel/locking/rwsem.c           |   7 ++
  kernel/sched/core.c              |  43 +++++++-
  kernel/sched/cpufreq_schedutil.c |  15 ++-
  kernel/sched/fair.c              |  73 +++++++++++++-
  kernel/sched/rt.c                |  23 ++++-
- 10 files changed, 404 insertions(+), 11 deletions(-)
+ 10 files changed, 389 insertions(+), 12 deletions(-)
  create mode 100644 include/trace/hooks/dtask.h
  create mode 100644 include/trace/hooks/sched.h
 
@@ -79,7 +79,7 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
  #include <trace/hooks/mpam.h>
  #include <trace/hooks/wqlockup.h>
  #include <trace/hooks/debug.h>
-@@ -20,14 +22,48 @@
+@@ -20,14 +22,46 @@
   * Export tracepoints that act as a bare tracehook (ie: have no trace event
   * associated with them) to allow external modules to probe them.
   */
@@ -102,8 +102,6 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_rwsem_write_finished);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_alter_rwsem_list_add);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_alter_futex_plist_add);
-+EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_mutex_wait_start);
-+EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_mutex_wait_finish);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_rwsem_read_wait_start);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_rwsem_read_wait_finish);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_rwsem_write_wait_start);
@@ -151,7 +149,7 @@ diff --git a/include/trace/hooks/dtask.h b/include/trace/hooks/dtask.h
 new file mode 100644
 --- /dev/null
 +++ b/include/trace/hooks/dtask.h
-@@ -0,0 +1,43 @@
+@@ -0,0 +1,35 @@
 +/* SPDX-License-Identifier: GPL-2.0 */
 +#undef TRACE_SYSTEM
 +#define TRACE_SYSTEM dtask
@@ -165,14 +163,6 @@ new file mode 100644
 + * Following tracepoints are not exported in tracefs and provide a
 + * mechanism for vendor modules to hook and extend functionality
 + */
-+struct mutex;
-+DECLARE_HOOK(android_vh_mutex_wait_start,
-+	TP_PROTO(struct mutex *lock),
-+	TP_ARGS(lock));
-+DECLARE_HOOK(android_vh_mutex_wait_finish,
-+	TP_PROTO(struct mutex *lock),
-+	TP_ARGS(lock));
-+
 +struct rw_semaphore;
 +DECLARE_HOOK(android_vh_rwsem_read_wait_start,
 +	TP_PROTO(struct rw_semaphore *sem),
@@ -371,39 +361,14 @@ new file mode 100644
 diff --git a/kernel/locking/mutex.c b/kernel/locking/mutex.c
 --- a/kernel/locking/mutex.c
 +++ b/kernel/locking/mutex.c
-@@ -36,6 +36,8 @@
- # include "mutex.h"
- #endif
- 
-+#include <trace/hooks/dtask.h>
-+
- void
- __mutex_init(struct mutex *lock, const char *name, struct lock_class_key *key)
- {
-@@ -1005,6 +1007,7 @@ __mutex_lock_common(struct mutex *lock, unsigned int state, unsigned int subclas
- 
- 	waiter.task = current;
- 
-+	trace_android_vh_mutex_wait_start(lock);
- 	set_current_state(state);
- 	for (;;) {
- 		/*
-@@ -1060,6 +1063,7 @@ __mutex_lock_common(struct mutex *lock, unsigned int state, unsigned int subclas
- 	spin_lock(&lock->wait_lock);
- acquired:
- 	__set_current_state(TASK_RUNNING);
-+	trace_android_vh_mutex_wait_finish(lock);
- 
- 	if (ww_ctx) {
- 		/*
-@@ -1088,6 +1092,7 @@ __mutex_lock_common(struct mutex *lock, unsigned int state, unsigned int subclas
+@@ -1088,7 +1088,6 @@ __mutex_lock_common(struct mutex *lock, unsigned int state, unsigned int subclas
  
  err:
  	__set_current_state(TASK_RUNNING);
-+	trace_android_vh_mutex_wait_finish(lock);
- 	__mutex_remove_waiter(lock, &waiter);
+-	__mutex_remove_waiter(lock, &waiter);
  err_early_kill:
  	spin_unlock(&lock->wait_lock);
+ 	debug_mutex_free_waiter(&waiter);
 diff --git a/kernel/locking/rwsem.c b/kernel/locking/rwsem.c
 --- a/kernel/locking/rwsem.c
 +++ b/kernel/locking/rwsem.c

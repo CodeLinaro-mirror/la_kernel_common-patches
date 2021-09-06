@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 4a2b88eb0265a Linux v5.14-573-g4a2b88eb0265a
-# Matches android-mainline 92c11ff14b26c ("Merge 4a2b88eb0265 ("Merge tag 'perf-core-2021-08-30' of git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip") into android-mainline")
+# Matches android-mainline 31c9ccb1389d1 ("Revert "ANDROID: vendor_hooks: add waiting information for blocked tasks"")
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 REVISIT-Revert-Revert-tty-serial-samsung_tty-build-it-for-any-platform.patch
@@ -47,7 +47,6 @@ NOUPSTREAM-ANDROID-futex-Add-vendor-hook-for-wait-queue.patch
 NOUPSTREAM-ANDROID-workqueue-add-vendor-hook-for-wq-lockup-information.patch
 NOUPSTREAM-ANDROID-printk-add-vendor-hook-for-console-flush.patch
 NOUPSTREAM-ANDROID-Add-vendor-hooks-to-the-scheduler.patch
-NOUPSTREAM-ANDROID-vendor_hooks-set-debugging-data-when-rt_mutex-is-working.patch
 NOUPSTREAM-ANDROID-vendor_hooks-add-cpuidle-event.patch
 NOUPSTREAM-ANDROID-sched-add-vendor-hook-for-correcting-cpu-capacity.patch
 NOUPSTREAM-ANDROID-vendor_hooks-Add-hook-for-jiffies-updates.patch
