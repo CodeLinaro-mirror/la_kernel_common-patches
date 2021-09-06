@@ -78,7 +78,7 @@ diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
 diff --git a/kernel/sched/core.c b/kernel/sched/core.c
 --- a/kernel/sched/core.c
 +++ b/kernel/sched/core.c
-@@ -7241,9 +7241,6 @@ static int __sched_setscheduler(struct task_struct *p,
+@@ -7316,9 +7316,6 @@ static int __sched_setscheduler(struct task_struct *p,
  			return retval;
  	}
  
@@ -88,7 +88,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  	/*
  	 * Make sure no PI-waiters arrive (or leave) while we are
  	 * changing the priority of the task:
-@@ -7318,8 +7315,6 @@ static int __sched_setscheduler(struct task_struct *p,
+@@ -7393,8 +7390,6 @@ static int __sched_setscheduler(struct task_struct *p,
  	if (unlikely(oldpolicy != -1 && oldpolicy != p->policy)) {
  		policy = oldpolicy = -1;
  		task_rq_unlock(rq, p, &rf);
@@ -97,7 +97,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  		goto recheck;
  	}
  
-@@ -7385,10 +7380,8 @@ static int __sched_setscheduler(struct task_struct *p,
+@@ -7460,10 +7455,8 @@ static int __sched_setscheduler(struct task_struct *p,
  	head = splice_balance_callbacks(rq);
  	task_rq_unlock(rq, p, &rf);
  
@@ -109,7 +109,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  	/* Run balance callbacks after we've adjusted the PI chain: */
  	balance_callbacks(rq, head);
-@@ -7398,8 +7391,6 @@ static int __sched_setscheduler(struct task_struct *p,
+@@ -7473,8 +7466,6 @@ static int __sched_setscheduler(struct task_struct *p,
  
  unlock:
  	task_rq_unlock(rq, p, &rf);
@@ -118,7 +118,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  	return retval;
  }
  
-@@ -7529,14 +7520,9 @@ do_sched_setscheduler(pid_t pid, int policy, struct sched_param __user *param)
+@@ -7604,14 +7595,9 @@ do_sched_setscheduler(pid_t pid, int policy, struct sched_param __user *param)
  	rcu_read_lock();
  	retval = -ESRCH;
  	p = find_process_by_pid(pid);

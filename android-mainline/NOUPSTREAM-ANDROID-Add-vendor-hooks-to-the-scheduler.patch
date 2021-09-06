@@ -137,7 +137,7 @@ diff --git a/include/linux/sched.h b/include/linux/sched.h
  #include <asm/kmap_size.h>
  
  /* task_struct member predeclarations (sorted alphabetically): */
-@@ -1400,6 +1401,7 @@ struct task_struct {
+@@ -1469,6 +1470,7 @@ struct task_struct {
  					__mce_reserved : 62;
  	struct callback_head		mce_kill_me;
  #endif
@@ -361,26 +361,26 @@ new file mode 100644
 diff --git a/kernel/locking/mutex.c b/kernel/locking/mutex.c
 --- a/kernel/locking/mutex.c
 +++ b/kernel/locking/mutex.c
-@@ -1088,7 +1088,6 @@ __mutex_lock_common(struct mutex *lock, unsigned int state, unsigned int subclas
+@@ -713,7 +713,6 @@ __mutex_lock_common(struct mutex *lock, unsigned int state, unsigned int subclas
  
  err:
  	__set_current_state(TASK_RUNNING);
 -	__mutex_remove_waiter(lock, &waiter);
  err_early_kill:
- 	spin_unlock(&lock->wait_lock);
+ 	raw_spin_unlock(&lock->wait_lock);
  	debug_mutex_free_waiter(&waiter);
 diff --git a/kernel/locking/rwsem.c b/kernel/locking/rwsem.c
 --- a/kernel/locking/rwsem.c
 +++ b/kernel/locking/rwsem.c
-@@ -30,6 +30,7 @@
- 
+@@ -31,6 +31,7 @@
+ #ifndef CONFIG_PREEMPT_RT
  #include "lock_events.h"
  #include <trace/hooks/rwsem.h>
 +#include <trace/hooks/dtask.h>
  
  /*
   * The least significant 2 bits of the owner value has the following
-@@ -983,6 +984,7 @@ rwsem_down_read_slowpath(struct rw_semaphore *sem, long count, unsigned int stat
+@@ -984,6 +985,7 @@ rwsem_down_read_slowpath(struct rw_semaphore *sem, long count, unsigned int stat
  	wake_up_q(&wake_q);
  
  	/* wait to be given the lock */
@@ -388,7 +388,7 @@ diff --git a/kernel/locking/rwsem.c b/kernel/locking/rwsem.c
  	for (;;) {
  		set_current_state(state);
  		if (!smp_load_acquire(&waiter.task)) {
-@@ -1002,6 +1004,7 @@ rwsem_down_read_slowpath(struct rw_semaphore *sem, long count, unsigned int stat
+@@ -1003,6 +1005,7 @@ rwsem_down_read_slowpath(struct rw_semaphore *sem, long count, unsigned int stat
  	}
  
  	__set_current_state(TASK_RUNNING);
@@ -396,7 +396,7 @@ diff --git a/kernel/locking/rwsem.c b/kernel/locking/rwsem.c
  	lockevent_inc(rwsem_rlock);
  	return sem;
  
-@@ -1013,6 +1016,7 @@ rwsem_down_read_slowpath(struct rw_semaphore *sem, long count, unsigned int stat
+@@ -1014,6 +1017,7 @@ rwsem_down_read_slowpath(struct rw_semaphore *sem, long count, unsigned int stat
  	}
  	raw_spin_unlock_irq(&sem->wait_lock);
  	__set_current_state(TASK_RUNNING);
@@ -404,7 +404,7 @@ diff --git a/kernel/locking/rwsem.c b/kernel/locking/rwsem.c
  	lockevent_inc(rwsem_rlock_fail);
  	return ERR_PTR(-EINTR);
  }
-@@ -1091,6 +1095,7 @@ rwsem_down_write_slowpath(struct rw_semaphore *sem, int state)
+@@ -1092,6 +1096,7 @@ rwsem_down_write_slowpath(struct rw_semaphore *sem, int state)
  wait:
  	trace_android_vh_rwsem_wake(sem);
  	/* wait until we successfully acquire the lock */
@@ -412,7 +412,7 @@ diff --git a/kernel/locking/rwsem.c b/kernel/locking/rwsem.c
  	set_current_state(state);
  	for (;;) {
  		if (rwsem_try_write_lock(sem, wstate)) {
-@@ -1150,6 +1155,7 @@ rwsem_down_write_slowpath(struct rw_semaphore *sem, int state)
+@@ -1151,6 +1156,7 @@ rwsem_down_write_slowpath(struct rw_semaphore *sem, int state)
  		raw_spin_lock_irq(&sem->wait_lock);
  	}
  	__set_current_state(TASK_RUNNING);
@@ -420,7 +420,7 @@ diff --git a/kernel/locking/rwsem.c b/kernel/locking/rwsem.c
  	list_del(&waiter.list);
  	raw_spin_unlock_irq(&sem->wait_lock);
  	lockevent_inc(rwsem_wlock);
-@@ -1158,6 +1164,7 @@ rwsem_down_write_slowpath(struct rw_semaphore *sem, int state)
+@@ -1159,6 +1165,7 @@ rwsem_down_write_slowpath(struct rw_semaphore *sem, int state)
  
  out_nolock:
  	__set_current_state(TASK_RUNNING);
@@ -496,7 +496,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  	/*
  	 * If the node that the CPU is on has been offlined, cpu_to_node()
-@@ -4297,6 +4318,7 @@ int sched_fork(unsigned long clone_flags, struct task_struct *p)
+@@ -4342,6 +4363,7 @@ int sched_fork(unsigned long clone_flags, struct task_struct *p)
  	 * Make sure we do not leak PI boosting priority to the child.
  	 */
  	p->prio = current->normal_prio;
@@ -504,7 +504,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  	uclamp_fork(p);
  
-@@ -4329,6 +4351,7 @@ int sched_fork(unsigned long clone_flags, struct task_struct *p)
+@@ -4374,6 +4396,7 @@ int sched_fork(unsigned long clone_flags, struct task_struct *p)
  		p->sched_class = &fair_sched_class;
  
  	init_entity_runnable_average(&p->se);
@@ -512,7 +512,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  	/*
  	 * The child is not yet in the pid-hash so no cgroup attach races,
-@@ -5179,6 +5202,8 @@ void scheduler_tick(void)
+@@ -5224,6 +5247,8 @@ void scheduler_tick(void)
  	rq->idle_balance = idle_cpu(cpu);
  	trigger_load_balance(rq);
  #endif
@@ -521,7 +521,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  }
  
  #ifdef CONFIG_NO_HZ_FULL
-@@ -6673,6 +6698,7 @@ void rt_mutex_setprio(struct task_struct *p, struct task_struct *pi_task)
+@@ -6748,6 +6773,7 @@ void rt_mutex_setprio(struct task_struct *p, struct task_struct *pi_task)
  	struct rq_flags rf;
  	struct rq *rq;
  
@@ -529,7 +529,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  	/* XXX used to be waiter->prio, not waiter->task->prio */
  	prio = __rt_effective_prio(pi_task, p->normal_prio);
  
-@@ -6791,12 +6817,13 @@ static inline int rt_effective_prio(struct task_struct *p, int prio)
+@@ -6866,12 +6892,13 @@ static inline int rt_effective_prio(struct task_struct *p, int prio)
  
  void set_user_nice(struct task_struct *p, long nice)
  {
@@ -545,7 +545,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  		return;
  	/*
  	 * We have to be careful, if called from sys_setpriority(),
-@@ -7920,6 +7947,8 @@ long sched_setaffinity(pid_t pid, const struct cpumask *in_mask)
+@@ -7995,6 +8022,8 @@ long sched_setaffinity(pid_t pid, const struct cpumask *in_mask)
  		goto out_put_task;
  
  	retval = __sched_setaffinity(p, in_mask);
@@ -554,7 +554,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  out_put_task:
  	put_task_struct(p);
  	return retval;
-@@ -8453,6 +8482,7 @@ void sched_show_task(struct task_struct *p)
+@@ -8528,6 +8557,7 @@ void sched_show_task(struct task_struct *p)
  
  	print_worker_info(KERN_INFO, p);
  	print_stop_info(KERN_INFO, p);
@@ -562,7 +562,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  	show_stack(p, NULL, KERN_INFO);
  	put_task_stack(p);
  }
-@@ -9864,6 +9894,9 @@ static int cpu_cgroup_can_attach(struct cgroup_taskset *tset)
+@@ -9939,6 +9969,9 @@ static int cpu_cgroup_can_attach(struct cgroup_taskset *tset)
  		if (ret)
  			break;
  	}
@@ -572,7 +572,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  	return ret;
  }
  
-@@ -9874,6 +9907,8 @@ static void cpu_cgroup_attach(struct cgroup_taskset *tset)
+@@ -9949,6 +9982,8 @@ static void cpu_cgroup_attach(struct cgroup_taskset *tset)
  
  	cgroup_taskset_for_each(task, css, tset)
  		sched_move_task(task);

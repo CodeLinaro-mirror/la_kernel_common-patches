@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 4a2b88eb0265a Linux v5.14-573-g4a2b88eb0265a
-# Matches android-mainline 31c9ccb1389d1 ("Revert "ANDROID: vendor_hooks: add waiting information for blocked tasks"")
+# Applies onto upstream e5e726f7bb9f7 Linux v5.14-684-ge5e726f7bb9f7
+# Matches android-mainline 883f370b3b5d1 ("Merge e5e726f7bb9f ("Merge tag 'locking-core-2021-08-30' of git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip") into android-mainline")
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 REVISIT-Revert-Revert-tty-serial-samsung_tty-build-it-for-any-platform.patch

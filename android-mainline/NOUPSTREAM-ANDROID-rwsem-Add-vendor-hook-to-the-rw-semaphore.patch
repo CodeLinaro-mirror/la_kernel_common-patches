@@ -49,7 +49,7 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
 diff --git a/include/linux/rwsem.h b/include/linux/rwsem.h
 --- a/include/linux/rwsem.h
 +++ b/include/linux/rwsem.h
-@@ -19,6 +19,7 @@
+@@ -32,6 +32,7 @@
  #ifdef CONFIG_RWSEM_SPIN_ON_OWNER
  #include <linux/osq_lock.h>
  #endif
@@ -57,7 +57,7 @@ diff --git a/include/linux/rwsem.h b/include/linux/rwsem.h
  
  /*
   * For an uncontended rwsem, count and owner are the only fields a task
-@@ -51,6 +52,7 @@ struct rw_semaphore {
+@@ -64,6 +65,7 @@ struct rw_semaphore {
  #ifdef CONFIG_DEBUG_LOCK_ALLOC
  	struct lockdep_map	dep_map;
  #endif
@@ -105,15 +105,15 @@ new file mode 100644
 diff --git a/kernel/locking/rwsem.c b/kernel/locking/rwsem.c
 --- a/kernel/locking/rwsem.c
 +++ b/kernel/locking/rwsem.c
-@@ -29,6 +29,7 @@
- #include <linux/atomic.h>
+@@ -30,6 +30,7 @@
  
+ #ifndef CONFIG_PREEMPT_RT
  #include "lock_events.h"
 +#include <trace/hooks/rwsem.h>
  
  /*
   * The least significant 2 bits of the owner value has the following
-@@ -321,6 +322,7 @@ void __init_rwsem(struct rw_semaphore *sem, const char *name,
+@@ -322,6 +323,7 @@ void __init_rwsem(struct rw_semaphore *sem, const char *name,
  #ifdef CONFIG_RWSEM_SPIN_ON_OWNER
  	osq_lock_init(&sem->osq);
  #endif
@@ -121,7 +121,7 @@ diff --git a/kernel/locking/rwsem.c b/kernel/locking/rwsem.c
  }
  EXPORT_SYMBOL(__init_rwsem);
  
-@@ -896,6 +898,7 @@ rwsem_down_read_slowpath(struct rw_semaphore *sem, long count, unsigned int stat
+@@ -897,6 +899,7 @@ rwsem_down_read_slowpath(struct rw_semaphore *sem, long count, unsigned int stat
  	struct rwsem_waiter waiter;
  	DEFINE_WAKE_Q(wake_q);
  	bool wake = false;
@@ -129,7 +129,7 @@ diff --git a/kernel/locking/rwsem.c b/kernel/locking/rwsem.c
  
  	/*
  	 * To prevent a constant stream of readers from starving a sleeping
-@@ -952,7 +955,11 @@ rwsem_down_read_slowpath(struct rw_semaphore *sem, long count, unsigned int stat
+@@ -953,7 +956,11 @@ rwsem_down_read_slowpath(struct rw_semaphore *sem, long count, unsigned int stat
  		}
  		adjustment += RWSEM_FLAG_WAITERS;
  	}
@@ -142,7 +142,7 @@ diff --git a/kernel/locking/rwsem.c b/kernel/locking/rwsem.c
  
  	/* we're now waiting on the lock, but no longer actively locking */
  	count = atomic_long_add_return(adjustment, &sem->count);
-@@ -971,6 +978,7 @@ rwsem_down_read_slowpath(struct rw_semaphore *sem, long count, unsigned int stat
+@@ -972,6 +979,7 @@ rwsem_down_read_slowpath(struct rw_semaphore *sem, long count, unsigned int stat
  		    (adjustment & RWSEM_FLAG_WAITERS)))
  		rwsem_mark_wake(sem, RWSEM_WAKE_ANY, &wake_q);
  
@@ -150,7 +150,7 @@ diff --git a/kernel/locking/rwsem.c b/kernel/locking/rwsem.c
  	raw_spin_unlock_irq(&sem->wait_lock);
  	wake_up_q(&wake_q);
  
-@@ -1020,6 +1028,7 @@ rwsem_down_write_slowpath(struct rw_semaphore *sem, int state)
+@@ -1021,6 +1029,7 @@ rwsem_down_write_slowpath(struct rw_semaphore *sem, int state)
  	struct rwsem_waiter waiter;
  	struct rw_semaphore *ret = sem;
  	DEFINE_WAKE_Q(wake_q);
@@ -158,7 +158,7 @@ diff --git a/kernel/locking/rwsem.c b/kernel/locking/rwsem.c
  
  	/* do optimistic spinning and steal lock if possible */
  	if (rwsem_can_spin_on_owner(sem) && rwsem_optimistic_spin(sem)) {
-@@ -1040,7 +1049,11 @@ rwsem_down_write_slowpath(struct rw_semaphore *sem, int state)
+@@ -1041,7 +1050,11 @@ rwsem_down_write_slowpath(struct rw_semaphore *sem, int state)
  	/* account for this before adding a new element to the list */
  	wstate = list_empty(&sem->wait_list) ? WRITER_FIRST : WRITER_NOT_FIRST;
  
@@ -171,7 +171,7 @@ diff --git a/kernel/locking/rwsem.c b/kernel/locking/rwsem.c
  
  	/* we're now waiting on the lock */
  	if (wstate == WRITER_NOT_FIRST) {
-@@ -1076,6 +1089,7 @@ rwsem_down_write_slowpath(struct rw_semaphore *sem, int state)
+@@ -1077,6 +1090,7 @@ rwsem_down_write_slowpath(struct rw_semaphore *sem, int state)
  	}
  
  wait:
@@ -179,7 +179,7 @@ diff --git a/kernel/locking/rwsem.c b/kernel/locking/rwsem.c
  	/* wait until we successfully acquire the lock */
  	set_current_state(state);
  	for (;;) {
-@@ -1456,6 +1470,7 @@ EXPORT_SYMBOL(up_read);
+@@ -1565,6 +1579,7 @@ EXPORT_SYMBOL(up_read);
  void up_write(struct rw_semaphore *sem)
  {
  	rwsem_release(&sem->dep_map, _RET_IP_);
@@ -187,7 +187,7 @@ diff --git a/kernel/locking/rwsem.c b/kernel/locking/rwsem.c
  	__up_write(sem);
  }
  EXPORT_SYMBOL(up_write);
-@@ -1466,6 +1481,7 @@ EXPORT_SYMBOL(up_write);
+@@ -1575,6 +1590,7 @@ EXPORT_SYMBOL(up_write);
  void downgrade_write(struct rw_semaphore *sem)
  {
  	lock_downgrade(&sem->dep_map, _RET_IP_);
