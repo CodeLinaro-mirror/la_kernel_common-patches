@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 916d636e0a2df Linux v5.14-1527-g916d636e0a2df
-# Matches android-mainline dc39b05494189 ("Merge 916d636e0a2d ("Merge tag 'vfs-5.15-merge-1' of git://git.kernel.org/pub/scm/fs/xfs/xfs-linux") into android-mainline")
+# Applies onto upstream 0ee7c3e25d8c2 Linux v5.14-1569-g0ee7c3e25d8c2
+# Matches android-mainline 2cd4951e46846 ("Merge 0ee7c3e25d8c ("Merge tag 'iomap-5.15-merge-4' of git://git.kernel.org/pub/scm/fs/xfs/xfs-linux") into android-mainline")
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 REVISIT-Revert-Revert-tty-serial-samsung_tty-build-it-for-any-platform.patch
