@@ -391,7 +391,7 @@ new file mode 100644
 diff --git a/include/linux/sched.h b/include/linux/sched.h
 --- a/include/linux/sched.h
 +++ b/include/linux/sched.h
-@@ -928,6 +928,10 @@ struct task_struct {
+@@ -933,6 +933,10 @@ struct task_struct {
  	u64				stimescaled;
  #endif
  	u64				gtime;
@@ -418,10 +418,10 @@ diff --git a/kernel/fork.c b/kernel/fork.c
  void free_task(struct task_struct *tsk)
  {
 +	cpufreq_task_times_exit(tsk);
+ 	release_user_cpus_ptr(tsk);
  	scs_release(tsk);
  
- #ifndef CONFIG_THREAD_INFO_IN_TASK
-@@ -1964,6 +1966,8 @@ static __latent_entropy struct task_struct *copy_process(
+@@ -1966,6 +1968,8 @@ static __latent_entropy struct task_struct *copy_process(
  		siginitsetinv(&p->blocked, sigmask(SIGKILL)|sigmask(SIGSTOP));
  	}
  
@@ -430,7 +430,7 @@ diff --git a/kernel/fork.c b/kernel/fork.c
  	/*
  	 * This _must_ happen before we call free_task(), i.e. before we jump
  	 * to any of the bad_fork_* labels. This is to avoid freeing
-@@ -2515,6 +2519,8 @@ pid_t kernel_clone(struct kernel_clone_args *args)
+@@ -2517,6 +2521,8 @@ pid_t kernel_clone(struct kernel_clone_args *args)
  	if (IS_ERR(p))
  		return PTR_ERR(p);
  

@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 230bda0873a6c Linux v5.14-519-g230bda0873a6c
-# Matches android-mainline 0fada0a4a9527 ("Merge 230bda0873a6 ("Merge tag 'x86_cleanups_for_v5.15' of git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip") into android-mainline")
+# Applies onto upstream 5d3c0db4598c5 Linux v5.14-547-g5d3c0db4598c5
+# Matches android-mainline 506f6a3567ce3 ("Merge 5d3c0db4598c ("Merge tag 'sched-core-2021-08-30' of git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip") into android-mainline")
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 REVISIT-Revert-Revert-tty-serial-samsung_tty-build-it-for-any-platform.patch

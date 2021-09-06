@@ -35,16 +35,16 @@ Signed-off-by: Todd Kjos <tkjos@google.com>
 diff --git a/include/linux/cpuset.h b/include/linux/cpuset.h
 --- a/include/linux/cpuset.h
 +++ b/include/linux/cpuset.h
-@@ -55,8 +55,6 @@ extern void cpuset_init_smp(void);
+@@ -56,8 +56,6 @@ extern void cpuset_init_smp(void);
  extern void cpuset_force_rebuild(void);
  extern void cpuset_update_active_cpus(void);
  extern void cpuset_wait_for_hotplug(void);
 -extern void cpuset_read_lock(void);
 -extern void cpuset_read_unlock(void);
  extern void cpuset_cpus_allowed(struct task_struct *p, struct cpumask *mask);
- extern void cpuset_cpus_allowed_fallback(struct task_struct *p);
+ extern bool cpuset_cpus_allowed_fallback(struct task_struct *p);
  extern nodemask_t cpuset_mems_allowed(struct task_struct *p);
-@@ -178,9 +176,6 @@ static inline void cpuset_update_active_cpus(void)
+@@ -179,9 +177,6 @@ static inline void cpuset_update_active_cpus(void)
  
  static inline void cpuset_wait_for_hotplug(void) { }
  
@@ -78,7 +78,7 @@ diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
 diff --git a/kernel/sched/core.c b/kernel/sched/core.c
 --- a/kernel/sched/core.c
 +++ b/kernel/sched/core.c
-@@ -7043,9 +7043,6 @@ static int __sched_setscheduler(struct task_struct *p,
+@@ -7241,9 +7241,6 @@ static int __sched_setscheduler(struct task_struct *p,
  			return retval;
  	}
  
@@ -88,7 +88,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  	/*
  	 * Make sure no PI-waiters arrive (or leave) while we are
  	 * changing the priority of the task:
-@@ -7120,8 +7117,6 @@ static int __sched_setscheduler(struct task_struct *p,
+@@ -7318,8 +7315,6 @@ static int __sched_setscheduler(struct task_struct *p,
  	if (unlikely(oldpolicy != -1 && oldpolicy != p->policy)) {
  		policy = oldpolicy = -1;
  		task_rq_unlock(rq, p, &rf);
@@ -97,7 +97,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  		goto recheck;
  	}
  
-@@ -7187,10 +7182,8 @@ static int __sched_setscheduler(struct task_struct *p,
+@@ -7385,10 +7380,8 @@ static int __sched_setscheduler(struct task_struct *p,
  	head = splice_balance_callbacks(rq);
  	task_rq_unlock(rq, p, &rf);
  
@@ -109,7 +109,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  	/* Run balance callbacks after we've adjusted the PI chain: */
  	balance_callbacks(rq, head);
-@@ -7200,8 +7193,6 @@ static int __sched_setscheduler(struct task_struct *p,
+@@ -7398,8 +7391,6 @@ static int __sched_setscheduler(struct task_struct *p,
  
  unlock:
  	task_rq_unlock(rq, p, &rf);
@@ -118,7 +118,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  	return retval;
  }
  
-@@ -7331,14 +7322,9 @@ do_sched_setscheduler(pid_t pid, int policy, struct sched_param __user *param)
+@@ -7529,14 +7520,9 @@ do_sched_setscheduler(pid_t pid, int policy, struct sched_param __user *param)
  	rcu_read_lock();
  	retval = -ESRCH;
  	p = find_process_by_pid(pid);
