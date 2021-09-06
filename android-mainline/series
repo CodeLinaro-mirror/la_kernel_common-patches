@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream e22ce8eb631bd Linux v5.14-rc7
-# Matches android-mainline ca55c680f3f91 ("ANDROID: gki_defconfig: set DEFAULT_MMAP_MIN_ADDR=32768")
+# Applies onto upstream 7d2a07b769330 Linux v5.14
+# Matches android-mainline 571976d07a104 ("Merge tag 'v5.14' into `android-mainline`")
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 REVISIT-Revert-Revert-tty-serial-samsung_tty-build-it-for-any-platform.patch

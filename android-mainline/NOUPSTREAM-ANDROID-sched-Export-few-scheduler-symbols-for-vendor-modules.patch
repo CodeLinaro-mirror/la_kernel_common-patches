@@ -38,7 +38,7 @@ diff --git a/drivers/base/arch_topology.c b/drivers/base/arch_topology.c
 diff --git a/kernel/sched/core.c b/kernel/sched/core.c
 --- a/kernel/sched/core.c
 +++ b/kernel/sched/core.c
-@@ -672,6 +672,7 @@ void update_rq_clock(struct rq *rq)
+@@ -686,6 +686,7 @@ void update_rq_clock(struct rq *rq)
  	rq->clock += delta;
  	update_rq_clock_task(rq, delta);
  }
@@ -46,7 +46,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  #ifdef CONFIG_SCHED_HRTICK
  /*
-@@ -2845,7 +2846,6 @@ void set_task_cpu(struct task_struct *p, unsigned int new_cpu)
+@@ -2859,7 +2860,6 @@ void set_task_cpu(struct task_struct *p, unsigned int new_cpu)
  }
  EXPORT_SYMBOL_GPL(set_task_cpu);
  
@@ -54,7 +54,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  static void __migrate_swap_task(struct task_struct *p, int cpu)
  {
  	if (task_on_rq_queued(p)) {
-@@ -2960,7 +2960,7 @@ int migrate_swap(struct task_struct *cur, struct task_struct *p,
+@@ -2974,7 +2974,7 @@ int migrate_swap(struct task_struct *cur, struct task_struct *p,
  out:
  	return ret;
  }

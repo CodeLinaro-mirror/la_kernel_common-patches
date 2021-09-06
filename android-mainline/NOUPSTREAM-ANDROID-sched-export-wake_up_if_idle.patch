@@ -17,7 +17,7 @@ Change-Id: If1529ad4b883f36de1692cd3ac1853ff722e3522
 diff --git a/kernel/sched/core.c b/kernel/sched/core.c
 --- a/kernel/sched/core.c
 +++ b/kernel/sched/core.c
-@@ -3516,6 +3516,7 @@ void wake_up_if_idle(int cpu)
+@@ -3530,6 +3530,7 @@ void wake_up_if_idle(int cpu)
  out:
  	rcu_read_unlock();
  }
