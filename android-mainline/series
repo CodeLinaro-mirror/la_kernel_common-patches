@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 5d3c0db4598c5 Linux v5.14-547-g5d3c0db4598c5
-# Matches android-mainline 506f6a3567ce3 ("Merge 5d3c0db4598c ("Merge tag 'sched-core-2021-08-30' of git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip") into android-mainline")
+# Applies onto upstream 4a2b88eb0265a Linux v5.14-573-g4a2b88eb0265a
+# Matches android-mainline 92c11ff14b26c ("Merge 4a2b88eb0265 ("Merge tag 'perf-core-2021-08-30' of git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip") into android-mainline")
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 REVISIT-Revert-Revert-tty-serial-samsung_tty-build-it-for-any-platform.patch
