@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream c547d89a9a445 Linux v5.14-1079-gc547d89a9a445
-# Matches android-mainline d8cb93f7eb765 ("Merge c547d89a9a44 ("Merge tag 'for-5.15/io_uring-2021-08-30' of git://git.kernel.dk/linux-block") into android-mainline")
+# Matches android-mainline e446554f63058 ("ANDROID: Incremental fs: fix up the build for 5.15-rc1")
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 REVISIT-Revert-Revert-tty-serial-samsung_tty-build-it-for-any-platform.patch
