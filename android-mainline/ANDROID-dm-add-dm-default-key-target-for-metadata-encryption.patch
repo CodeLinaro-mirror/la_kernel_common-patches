@@ -71,7 +71,7 @@ diff --git a/block/blk-crypto-fallback.c b/block/blk-crypto-fallback.c
 diff --git a/drivers/md/Kconfig b/drivers/md/Kconfig
 --- a/drivers/md/Kconfig
 +++ b/drivers/md/Kconfig
-@@ -287,6 +287,27 @@ config DM_CRYPT
+@@ -289,6 +289,27 @@ config DM_CRYPT
  
  	  If unsure, say N.
  
@@ -663,7 +663,7 @@ diff --git a/include/linux/blk-crypto.h b/include/linux/blk-crypto.h
 diff --git a/include/linux/blk_types.h b/include/linux/blk_types.h
 --- a/include/linux/blk_types.h
 +++ b/include/linux/blk_types.h
-@@ -250,6 +250,9 @@ struct bio {
+@@ -246,6 +246,9 @@ struct bio {
  
  #ifdef CONFIG_BLK_INLINE_ENCRYPTION
  	struct bio_crypt_ctx	*bi_crypt_context;

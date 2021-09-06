@@ -115,7 +115,7 @@ diff --git a/block/blk-crypto.c b/block/blk-crypto.c
 +			return -EINVAL;
 +	}
  
- 	if (dun_bytes == 0 || dun_bytes > BLK_CRYPTO_MAX_IV_SIZE)
+ 	if (dun_bytes == 0 || dun_bytes > mode->ivsize)
  		return -EINVAL;
 @@ -342,9 +357,10 @@ int blk_crypto_init_key(struct blk_crypto_key *blk_key, const u8 *raw_key,
  	blk_key->crypto_cfg.crypto_mode = crypto_mode;

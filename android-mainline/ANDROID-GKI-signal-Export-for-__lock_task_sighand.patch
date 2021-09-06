@@ -26,5 +26,5 @@ diff --git a/kernel/signal.c b/kernel/signal.c
  }
 +EXPORT_SYMBOL_GPL(__lock_task_sighand);
  
- /*
-  * send signal info to all the members of a group
+ #ifdef CONFIG_LOCKDEP
+ void lockdep_assert_task_sighand_held(struct task_struct *task)
