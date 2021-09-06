@@ -80,6 +80,6 @@ diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
 +	if (!vi->has_cvq)
 +		return 0;
 +
- 	if ((dev->features ^ features) & NETIF_F_LRO) {
+ 	if ((dev->features ^ features) & NETIF_F_GRO_HW) {
  		if (vi->xdp_enabled)
  			return -EBUSY;

@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 7c60610d47676 Linux v5.14-rc6
-# Matches android-mainline 79b3abce0931c ("ANDROID: disable BTF generation")
+# Applies onto upstream e22ce8eb631bd Linux v5.14-rc7
+# Matches android-mainline ec118ccf4f695 ("Merge tag 'v5.14-rc7' into android-mainline")
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 REVISIT-Revert-Revert-tty-serial-samsung_tty-build-it-for-any-platform.patch

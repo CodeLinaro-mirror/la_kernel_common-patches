@@ -19,7 +19,7 @@ Change-Id: I420e7e7e40749a7b6223650ae67d331a9f8e9b04
 diff --git a/kernel/trace/Kconfig b/kernel/trace/Kconfig
 --- a/kernel/trace/Kconfig
 +++ b/kernel/trace/Kconfig
-@@ -681,6 +681,7 @@ config FTRACE_MCOUNT_USE_CC
+@@ -686,6 +686,7 @@ config FTRACE_MCOUNT_USE_CC
  
  config FTRACE_MCOUNT_USE_OBJTOOL
  	def_bool y
