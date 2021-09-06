@@ -1,23 +1,10 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
-From: Maulik Shah <mkshah@codeaurora.org>
-Date: Fri, 13 Aug 2021 12:47:10 +0530
-Subject: NOUPSTREAM: FROMLIST: cpuidle: governor: export cpuidle governor
- functions
+From: Lee Jones <lee.jones@linaro.org>
+Date: Mon, 6 Sep 2021 13:31:00 +0100
+Subject: DROPME: cpuidle: governor: Fix android-mainline disparity
 
-This reverts commit 4f4ec94fcb2de8576613298ac47e78573cf9054d.
-
-NOTE: Downstream modular governor is used on Qualcomm Technologies, Inc.
-chipsets and this change can not be upstreamed due to lack of consumer of
-export symbols in upstream.
-
-[CPNOTE: 18/08/21] Lee: GKI vendor exports
-
-Bug: 169136276
-Bug: 195914333
-Change-Id: I84f0056f5df48fe39b06aab36515347bdb5b023a
-Signed-off-by: Maulik Shah <mkshah@codeaurora.org>
----
- drivers/cpuidle/governor.c | 2 ++
+Signed-off-by: Lee Jones <lee.jones@linaro.org>
+Change-Id: I23ec4dc5c0ce614b3c4bc2061f79cfcaff0a4ddc
 ---
  drivers/cpuidle/governor.c | 2 ++
  1 file changed, 2 insertions(+)

@@ -20,9 +20,9 @@ Signed-off-by: Matthias Maennich <maennich@google.com>
 [joneslee: Squash latest config changes]
 Signed-off-by: Lee Jones <lee.jones@linaro.org>
 ---
- arch/arm64/configs/gki_defconfig | 663 +++++++++++++++++++++++++++++++
- arch/x86/configs/gki_defconfig   | 605 ++++++++++++++++++++++++++++
- 2 files changed, 1268 insertions(+)
+ arch/arm64/configs/gki_defconfig | 664 +++++++++++++++++++++++++++++++
+ arch/x86/configs/gki_defconfig   | 606 ++++++++++++++++++++++++++++
+ 2 files changed, 1270 insertions(+)
  create mode 100644 arch/arm64/configs/gki_defconfig
  create mode 100644 arch/x86/configs/gki_defconfig
 
@@ -30,7 +30,7 @@ diff --git a/arch/arm64/configs/gki_defconfig b/arch/arm64/configs/gki_defconfig
 new file mode 100644
 --- /dev/null
 +++ b/arch/arm64/configs/gki_defconfig
-@@ -0,0 +1,663 @@
+@@ -0,0 +1,664 @@
 +CONFIG_LOCALVERSION="-mainline"
 +CONFIG_AUDIT=y
 +CONFIG_NO_HZ=y
@@ -297,6 +297,7 @@ new file mode 100644
 +# CONFIG_CFG80211_CRDA_SUPPORT is not set
 +CONFIG_MAC80211=y
 +CONFIG_RFKILL=y
++CONFIG_NFC=y
 +CONFIG_PCI=y
 +CONFIG_PCIEPORTBUS=y
 +CONFIG_PCI_IOV=y
@@ -698,7 +699,7 @@ diff --git a/arch/x86/configs/gki_defconfig b/arch/x86/configs/gki_defconfig
 new file mode 100644
 --- /dev/null
 +++ b/arch/x86/configs/gki_defconfig
-@@ -0,0 +1,605 @@
+@@ -0,0 +1,606 @@
 +CONFIG_LOCALVERSION="-mainline"
 +CONFIG_KERNEL_LZ4=y
 +# CONFIG_USELIB is not set
@@ -947,6 +948,7 @@ new file mode 100644
 +# CONFIG_CFG80211_CRDA_SUPPORT is not set
 +CONFIG_MAC80211=y
 +CONFIG_RFKILL=y
++CONFIG_NFC=y
 +CONFIG_PCI=y
 +CONFIG_PCIEPORTBUS=y
 +CONFIG_PCI_MSI=y

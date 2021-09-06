@@ -24,7 +24,7 @@ Change-Id: I273c3968b70daaf60fd01106fb388475a8645c97
  build.config.gki                  |  6 ++++++
  build.config.gki-debug.aarch64    |  3 +++
  build.config.gki-debug.x86_64     |  3 +++
- build.config.gki.aarch64          | 13 ++++++++++++
+ build.config.gki.aarch64          | 11 ++++++++++
  build.config.gki.x86_64           |  4 ++++
  build.config.gki_kasan            | 22 ++++++++++++++++++++
  build.config.gki_kasan.aarch64    |  3 +++
@@ -34,7 +34,7 @@ Change-Id: I273c3968b70daaf60fd01106fb388475a8645c97
  build.config.gki_kprobes.x86_64   |  4 ++++
  build.config.rockpi4              | 19 +++++++++++++++++
  build.config.x86_64               | 19 +++++++++++++++++
- 22 files changed, 254 insertions(+)
+ 22 files changed, 252 insertions(+)
  create mode 100644 build.config.aarch64
  create mode 100644 build.config.allmodconfig
  create mode 100644 build.config.allmodconfig.aarch64
@@ -264,7 +264,7 @@ diff --git a/build.config.gki.aarch64 b/build.config.gki.aarch64
 new file mode 100644
 --- /dev/null
 +++ b/build.config.gki.aarch64
-@@ -0,0 +1,13 @@
+@@ -0,0 +1,11 @@
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.common
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.aarch64
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.gki
@@ -272,8 +272,6 @@ new file mode 100644
 +MAKE_GOALS="${MAKE_GOALS}
 +Image.lz4
 +"
-+
-+GENERATE_VMLINUX_BTF=1
 +
 +FILES="${FILES}
 +arch/arm64/boot/Image.lz4

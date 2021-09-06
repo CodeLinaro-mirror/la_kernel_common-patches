@@ -1,0 +1,27 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Lee Jones <lee.jones@linaro.org>
+Date: Mon, 6 Sep 2021 13:34:31 +0100
+Subject: REVERTME: Fix left-over code from recent revert
+
+3cc02cd189138 ("Revert "ANDROID: add extra free kbytes tunable"")
+
+The revert of this patch needs to be sent to android-mainline
+
+Signed-off-by: Lee Jones <lee.jones@linaro.org>
+Change-Id: I037962aa4e4239aaccf70843852be89693872f30
+---
+ kernel/sysctl.c | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/kernel/sysctl.c b/kernel/sysctl.c
+--- a/kernel/sysctl.c
++++ b/kernel/sysctl.c
+@@ -108,6 +108,8 @@
+ 
+ #if defined(CONFIG_SYSCTL)
+ 
++/* External variables not in a header file. */
++
+ /* Constants used for minimum and  maximum */
+ #ifdef CONFIG_LOCKUP_DETECTOR
+ static int sixty = 60;
