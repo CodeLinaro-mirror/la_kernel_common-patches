@@ -25,7 +25,7 @@ Signed-off-by: Eric Biggers <ebiggers@google.com>
 diff --git a/drivers/tty/serdev/core.c b/drivers/tty/serdev/core.c
 --- a/drivers/tty/serdev/core.c
 +++ b/drivers/tty/serdev/core.c
-@@ -778,16 +778,18 @@ static int platform_serdev_register_devices(struct serdev_controller *ctrl)
+@@ -776,16 +776,18 @@ static int platform_serdev_register_devices(struct serdev_controller *ctrl)
  	return err;
  }
  
@@ -48,7 +48,7 @@ diff --git a/drivers/tty/serdev/core.c b/drivers/tty/serdev/core.c
  
  	/* Can't register until after driver model init */
  	if (WARN_ON(!is_registered))
-@@ -801,7 +803,8 @@ int serdev_controller_add(struct serdev_controller *ctrl)
+@@ -799,7 +801,8 @@ int serdev_controller_add(struct serdev_controller *ctrl)
  
  	ret_of = of_serdev_register_devices(ctrl);
  	ret_acpi = acpi_serdev_register_devices(ctrl);
@@ -58,7 +58,7 @@ diff --git a/drivers/tty/serdev/core.c b/drivers/tty/serdev/core.c
  	if (ret_of && ret_acpi && ret_platform) {
  		dev_dbg(&ctrl->dev,
  			"no devices registered: of:%pe acpi:%pe platform:%pe\n",
-@@ -820,7 +823,7 @@ int serdev_controller_add(struct serdev_controller *ctrl)
+@@ -818,7 +821,7 @@ int serdev_controller_add(struct serdev_controller *ctrl)
  	device_del(&ctrl->dev);
  	return ret;
  };
