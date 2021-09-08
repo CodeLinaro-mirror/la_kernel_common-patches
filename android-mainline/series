@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 0ee7c3e25d8c2 Linux v5.14-1569-g0ee7c3e25d8c2
-# Matches android-mainline 2cd4951e46846 ("Merge 0ee7c3e25d8c ("Merge tag 'iomap-5.15-merge-4' of git://git.kernel.org/pub/scm/fs/xfs/xfs-linux") into android-mainline")
+# Matches android-mainline 2344019e040ef ("ANDROID: arm64: gki_defconfig: Enable ARCH_EXYNOS")
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 REVISIT-Revert-Revert-tty-serial-samsung_tty-build-it-for-any-platform.patch
