@@ -2,13 +2,15 @@
 # android-mainline patches
 #
 # Applies onto upstream 9e9fb7655ed58 Linux v5.14-3754-g9e9fb7655ed58
-# Matches android-mainline bc2f6edebd94a ("Merge 9e9fb7655ed5 ("Merge tag 'net-next-5.15' of git://git.kernel.org/pub/scm/linux/kernel/git/netdev/net-next") into android-mainline")
+# Matches android-mainline 6c78a36ce69ba ("UPSTREAM: iscsi_ibft: Fix isa_bus_to_virt not working under ARM")
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 REVISIT-Revert-Revert-tty-serial-samsung_tty-build-it-for-any-platform.patch
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch
 REVISIT-Revert-kbuild-remove-libelf-checks-from-top-Makefile.patch
 _____ANNOTATION-pending-upstream_____.patch
+UPSTREAM-x86-setup-Explicitly-include-acpi.h.patch
+UPSTREAM-iscsi_ibft-Fix-isa_bus_to_virt-not-working-under-ARM.patch
 FROMLIST-fs-Generic-function-to-convert-iocb-to-rw-flags.patch
 UPSTREAM-fuse-fix-matching-of-FUSE_DEV_IOC_CLONE-command.patch
 FROMLIST-fuse-32-bit-user-space-ioctl-compat-for-fuse-device.patch
