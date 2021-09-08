@@ -137,7 +137,7 @@ diff --git a/include/linux/sched.h b/include/linux/sched.h
  #include <asm/kmap_size.h>
  
  /* task_struct member predeclarations (sorted alphabetically): */
-@@ -1469,6 +1470,7 @@ struct task_struct {
+@@ -1472,6 +1473,7 @@ struct task_struct {
  					__mce_reserved : 62;
  	struct callback_head		mce_kill_me;
  #endif
@@ -626,7 +626,7 @@ diff --git a/kernel/sched/cpufreq_schedutil.c b/kernel/sched/cpufreq_schedutil.c
  
  	if (freq == sg_policy->cached_raw_freq && !sg_policy->need_freq_update)
  		return sg_policy->next_freq;
-@@ -588,6 +600,7 @@ static int sugov_kthread_create(struct sugov_policy *sg_policy)
+@@ -596,6 +608,7 @@ static int sugov_kthread_create(struct sugov_policy *sg_policy)
  	if (policy->fast_switch_enabled)
  		return 0;
  
