@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 9e9fb7655ed58 Linux v5.14-3754-g9e9fb7655ed58
-# Matches android-mainline 6c78a36ce69ba ("UPSTREAM: iscsi_ibft: Fix isa_bus_to_virt not working under ARM")
+# Applies onto upstream ba1dc7f273c73 Linux v5.14-3933-gba1dc7f273c73
+# Matches android-mainline 2b044265a17f4 ("Merge ba1dc7f273c7 ("Merge tag 'char-misc-5.15-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/gregkh/char-misc") into android-mainline")
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 REVISIT-Revert-Revert-tty-serial-samsung_tty-build-it-for-any-platform.patch
