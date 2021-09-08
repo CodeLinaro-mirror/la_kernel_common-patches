@@ -150,6 +150,7 @@ ANDROID-taskstats-track-fsync-syscalls.patch
 _____ANNOTATION-cpufreq-changes_____.patch
 ANDROID-cpufreq-track-per-task-time-in-state.patch
 ANDROID-cpufreq-create-dummy-cpufreq-driver.patch
+NOUPSTREAM-ANDROID-cpuidle-governor-export-cpuidle-governor-functions.patch
 _____ANNOTATION-mm-memory-management-changes_____.patch
 NOUPSTREAM-ANDROID-mm-add-a-field-to-store-names-for-private-anonymous-memory.patch
 NOUPSTREAM-ANDROID-mm-memory.c-export-mm_trace_rss_stat.patch
@@ -275,5 +276,4 @@ NOUPSTREAM-ANDROID-gki_defconfig-initial-config.patch
 NOUPSTREAM-ANDROID-init-GKI-add-GKI_HACKS_TO_FIX.patch
 _____ANNOTATION-remove-ANNOTATIONS-file_____.patch
 DROPME-Docs-vm-Fix-android-mainline-disparity.patch
-DROPME-cpuidle-governor-Fix-android-mainline-disparity.patch
 REVERTME-Fix-left-over-code-from-recent-revert.patch
