@@ -2,10 +2,9 @@
 # android-mainline patches
 #
 # Applies onto upstream c6c3c5704ba70 Linux v5.14-3970-gc6c3c5704ba70
-# Matches android-mainline b5c77f60c3cba ("Merge c6c3c5704ba7 ("Merge tag 'driver-core-5.15-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/gregkh/driver-core") into android-mainline")
+# Matches android-mainline 90afe921288ec ("ANDROID: gki_defconfig: Don't explicity enable CONFIG_SERIAL_SAMSUNG{_CONSOLE}")
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
-REVISIT-Revert-Revert-tty-serial-samsung_tty-build-it-for-any-platform.patch
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch
 REVISIT-Revert-kbuild-remove-libelf-checks-from-top-Makefile.patch
 _____ANNOTATION-pending-upstream_____.patch
@@ -274,6 +273,7 @@ NOUPSTREAM-ANDROID-GKI-amlogic-add-DTB-overlays.patch
 NOUPSTREAM-ANDROID-add-initial-set-of-OWNERS.patch
 ONHOLD-ANDROID-mark-FTRACE_MCOUNT_USE_OBJTOOL-as-BROKEN.patch
 NOUPSTREAM-ANDROID-kbuild-Copy-out-of-tree-kernel-headers-to-INSTALL_HDR_PATH.patch
+NOUPSTREAM-ANDROID-add-TEST_MAPPING-for-net-include-net.patch
 _____ANNOTATION-Patches-for-bringing-up-new-SoCs_____.patch
 _____ANNOTATION-remove-ANNOTATIONS-file_____.patch
 DROPME-Docs-vm-Fix-android-mainline-disparity.patch
