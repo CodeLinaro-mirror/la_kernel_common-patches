@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream c6c3c5704ba70 Linux v5.14-3970-gc6c3c5704ba70
-# Matches android-mainline 90afe921288ec ("ANDROID: gki_defconfig: Don't explicity enable CONFIG_SERIAL_SAMSUNG{_CONSOLE}")
+# Matches android-mainline ef5731f4ba62c ("ANDROID: sysctl: Remove left-over diff from recent 'kbytes tunable' revert")
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch
@@ -276,4 +276,3 @@ NOUPSTREAM-ANDROID-gki_defconfig-initial-config.patch
 NOUPSTREAM-ANDROID-init-GKI-add-GKI_HACKS_TO_FIX.patch
 _____ANNOTATION-remove-ANNOTATIONS-file_____.patch
 DROPME-Docs-vm-Fix-android-mainline-disparity.patch
-REVERTME-Fix-left-over-code-from-recent-revert.patch
