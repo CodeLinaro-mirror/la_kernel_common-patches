@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 89b6b8cd92c06 Linux v5.14-8034-g89b6b8cd92c06
-# Matches android-mainline 5d35041cc9b99 ("Merge 89b6b8cd92c0 ("Merge tag 'vfio-v5.15-rc1' of git://github.com/awilliam/linux-vfio") into android-mainline")
+# Applies onto upstream 7ba88a2a09f47 Linux v5.14-8100-g7ba88a2a09f47
+# Matches android-mainline 6a4b4e7cccd0b ("Merge 7ba88a2a09f4 ("Merge tag 'platform-drivers-x86-v5.15-1' of git://git.kernel.org/pub/scm/linux/kernel/git/pdx86/platform-drivers-x86") into android-mainline")
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch
