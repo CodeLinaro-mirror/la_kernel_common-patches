@@ -23,9 +23,9 @@ Signed-off-by: Lee Jones <lee.jones@linaro.org>
 ---
  drivers/staging/android/Kconfig       |  11 ++
  drivers/staging/android/Makefile      |   1 +
- drivers/staging/android/debug_kinfo.c | 195 ++++++++++++++++++++++++++
- drivers/staging/android/debug_kinfo.h |  71 ++++++++++
- 4 files changed, 278 insertions(+)
+ drivers/staging/android/debug_kinfo.c | 199 ++++++++++++++++++++++++++
+ drivers/staging/android/debug_kinfo.h |  71 +++++++++
+ 4 files changed, 282 insertions(+)
  create mode 100644 drivers/staging/android/debug_kinfo.c
  create mode 100644 drivers/staging/android/debug_kinfo.h
 
@@ -62,7 +62,7 @@ diff --git a/drivers/staging/android/debug_kinfo.c b/drivers/staging/android/deb
 new file mode 100644
 --- /dev/null
 +++ b/drivers/staging/android/debug_kinfo.c
-@@ -0,0 +1,195 @@
+@@ -0,0 +1,199 @@
 +// SPDX-License-Identifier: GPL-2.0
 +/*
 + * debug_kinfo.c - backup kernel information for bootloader usage
@@ -78,6 +78,7 @@ new file mode 100644
 +#include <linux/of_address.h>
 +#include <linux/of_reserved_mem.h>
 +#include <linux/pgtable.h>
++#include <asm/module.h>
 +#include "debug_kinfo.h"
 +
 +/*
@@ -228,7 +229,10 @@ new file mode 100644
 +	info->mod_core_layout_offset = offsetof(struct module, core_layout);
 +	info->mod_init_layout_offset = offsetof(struct module, init_layout);
 +	info->mod_kallsyms_offset = offsetof(struct module, kallsyms);
-+#if defined(CONFIG_MODULES) && defined(MODULES_VADDR)
++#if defined(CONFIG_RANDOMIZE_BASE) && defined(MODULES_VSIZE)
++	info->module_start_va = module_alloc_base;
++	info->module_end_va = info->module_start_va + MODULES_VSIZE;
++#elif defined(CONFIG_MODULES) && defined(MODULES_VADDR)
 +	info->module_start_va = MODULES_VADDR;
 +	info->module_end_va = MODULES_END;
 +#else

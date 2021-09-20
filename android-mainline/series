@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 90c90cda05aec Linux v5.14-7797-g90c90cda05aec
-# Matches android-mainline 59437fa4baec7 ("Merge 90c90cda05ae ("Merge tag 'xfs-5.15-merge-6' of git://git.kernel.org/pub/scm/fs/xfs/xfs-linux") into android-mainline")
+# Matches android-mainline 18afae4adbead ("Revert "Revert "ANDROID: GKI: temporarily disable LTO/CFI""")
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch
