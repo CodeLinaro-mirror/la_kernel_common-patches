@@ -1,14 +1,13 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 07281a257a686 Linux v5.14-4766-g07281a257a686
-# Matches android-mainline 0e87436ae9164 ("Merge 07281a257a68 ("Merge tag 'usb-5.15-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/gregkh/usb") into android-mainline")
+# Applies onto upstream 835d31d319d9c Linux v5.14-5424-g835d31d319d9c
+# Matches android-mainline ce9e960b12715 ("Merge 835d31d319d9 ("Merge tag 'media/v5.15-1' of git://git.kernel.org/pub/scm/linux/kernel/git/mchehab/linux-media") into android-mainline")
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch
 REVISIT-Revert-kbuild-remove-libelf-checks-from-top-Makefile.patch
 _____ANNOTATION-pending-upstream_____.patch
-UPSTREAM-x86-setup-Explicitly-include-acpi.h.patch
 UPSTREAM-iscsi_ibft-Fix-isa_bus_to_virt-not-working-under-ARM.patch
 FROMLIST-fs-Generic-function-to-convert-iocb-to-rw-flags.patch
 UPSTREAM-fuse-fix-matching-of-FUSE_DEV_IOC_CLONE-command.patch
