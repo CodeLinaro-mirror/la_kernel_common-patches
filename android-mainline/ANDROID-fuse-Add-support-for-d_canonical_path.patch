@@ -128,7 +128,7 @@ diff --git a/fs/fuse/fuse_i.h b/fs/fuse/fuse_i.h
  };
  
  struct fuse_args_pages {
-@@ -1280,8 +1283,7 @@ void fuse_file_release(struct inode *inode, struct fuse_file *ff,
+@@ -1300,8 +1303,7 @@ void fuse_file_release(struct inode *inode, struct fuse_file *ff,
  		       unsigned int open_flags, fl_owner_t id, bool isdir);
  
  /* passthrough.c */

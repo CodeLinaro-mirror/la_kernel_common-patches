@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 996fe06160998 Linux v5.14-9728-g996fe06160998
-# Matches android-mainline 5606699789b87 ("Merge 996fe0616099 ("Merge tag 'kgdb-5.15-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/danielt/linux") into android-mainline")
+# Applies onto upstream 75b96f0ec5faf Linux v5.14-9738-g75b96f0ec5faf
+# Matches android-mainline c90859e710fee ("Merge 75b96f0ec5fa ("Merge tag 'fuse-update-5.15' of git://git.kernel.org/pub/scm/linux/kernel/git/mszeredi/fuse") into android-mainline")
 #
 ANDROID-Revert-Enable-Werror-by-default-for-all-kernel-builds.patch
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
