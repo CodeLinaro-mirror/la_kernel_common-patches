@@ -101,7 +101,7 @@ diff --git a/drivers/tty/serdev/core.c b/drivers/tty/serdev/core.c
  }
  
  /**
-@@ -727,6 +749,33 @@ static inline int acpi_serdev_register_devices(struct serdev_controller *ctrl)
+@@ -749,6 +771,33 @@ static inline int acpi_serdev_register_devices(struct serdev_controller *ctrl)
  }
  #endif /* CONFIG_ACPI */
  
@@ -135,7 +135,7 @@ diff --git a/drivers/tty/serdev/core.c b/drivers/tty/serdev/core.c
  /**
   * serdev_controller_add() - Add an serdev controller
   * @ctrl:	controller to be registered.
-@@ -736,7 +785,7 @@ static inline int acpi_serdev_register_devices(struct serdev_controller *ctrl)
+@@ -758,7 +807,7 @@ static inline int acpi_serdev_register_devices(struct serdev_controller *ctrl)
   */
  int serdev_controller_add(struct serdev_controller *ctrl)
  {
@@ -144,7 +144,7 @@ diff --git a/drivers/tty/serdev/core.c b/drivers/tty/serdev/core.c
  
  	/* Can't register until after driver model init */
  	if (WARN_ON(!is_registered))
-@@ -750,9 +799,12 @@ int serdev_controller_add(struct serdev_controller *ctrl)
+@@ -772,9 +821,12 @@ int serdev_controller_add(struct serdev_controller *ctrl)
  
  	ret_of = of_serdev_register_devices(ctrl);
  	ret_acpi = acpi_serdev_register_devices(ctrl);
