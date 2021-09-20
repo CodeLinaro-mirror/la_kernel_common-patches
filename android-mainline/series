@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 4e71add02821b Linux v5.14-9237-g4e71add02821b
-# Matches android-mainline c2b303f98f811 ("Merge 4e71add02821 ("Merge branch 'stable/for-linus-5.15-rc0' of git://git.kernel.org/pub/scm/linux/kernel/git/konrad/ibft") into android-mainline")
+# Applies onto upstream b250e6d141ce4 Linux v5.14-9277-gb250e6d141ce4
+# Matches android-mainline 6ca04bd7aecaa ("Merge b250e6d141ce ("Merge tag 'kbuild-v5.15' of git://git.kernel.org/pub/scm/linux/kernel/git/masahiroy/linux-kbuild") into android-mainline")
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch
@@ -18,7 +18,6 @@ FROMLIST-fuse-Handle-asynchronous-read-and-write-in-passthrough.patch
 FROMLIST-fuse-Use-daemon-creds-in-passthrough-mode.patch
 FROMLIST-fuse-Introduce-passthrough-for-mmap.patch
 FROMLIST-fuse-Allocate-unlikely-used-ioctl-number-for-passthrough-V1.patch
-FROMLIST-scripts-merge_config-add-strict-mode-to-fail-upon-any-redefinition.patch
 ONHOLD-FROMLIST-dma-buf-dma-heap-Keep-track-of-the-heap-device-struct.patch
 ONHOLD-FROMLIST-dma-buf-system_heap-Add-a-system-uncached-heap-re-using-the-system-heap.patch
 FROMLIST-irqchip-irq-meson-gpio-make-it-possible-to-build-as-a-module.patch

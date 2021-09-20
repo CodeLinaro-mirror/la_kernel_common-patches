@@ -22,7 +22,7 @@ Signed-off-by: Elliot Berman <eberman@codeaurora.org>
 diff --git a/scripts/Makefile.lib b/scripts/Makefile.lib
 --- a/scripts/Makefile.lib
 +++ b/scripts/Makefile.lib
-@@ -298,24 +298,34 @@ quiet_cmd_gzip = GZIP    $@
+@@ -304,24 +304,34 @@ quiet_cmd_gzip = GZIP    $@
  
  # DTC
  # ---------------------------------------------------------------------------
