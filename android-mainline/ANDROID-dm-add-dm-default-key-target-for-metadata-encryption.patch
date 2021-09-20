@@ -44,18 +44,32 @@ Link: https://lkml.kernel.org/linux-f2fs-devel/20201217150435.1505269-1-satyat@g
 Change-Id: I69c9cd1e968ccf990e4ad96e5115b662237f5095
 Signed-off-by: Eric Biggers <ebiggers@google.com>
 ---
+ block/bio.c                 |   3 +
  block/blk-crypto-fallback.c |   2 +
  drivers/md/Kconfig          |  21 ++
  drivers/md/Makefile         |   1 +
- drivers/md/dm-default-key.c | 414 ++++++++++++++++++++++++++++++++++++
+ drivers/md/dm-default-key.c | 415 ++++++++++++++++++++++++++++++++++++
  fs/crypto/inline_crypt.c    |  14 +-
  fs/f2fs/data.c              |   6 +-
  include/linux/blk-crypto.h  |  36 ++++
  include/linux/blk_types.h   |   3 +
  include/linux/fscrypt.h     |  14 ++
- 9 files changed, 509 insertions(+), 2 deletions(-)
+ 10 files changed, 513 insertions(+), 2 deletions(-)
  create mode 100644 drivers/md/dm-default-key.c
 
+diff --git a/block/bio.c b/block/bio.c
+--- a/block/bio.c
++++ b/block/bio.c
+@@ -273,6 +273,9 @@ void bio_init(struct bio *bio, struct bio_vec *table,
+ #endif
+ #ifdef CONFIG_BLK_INLINE_ENCRYPTION
+ 	bio->bi_crypt_context = NULL;
++#if IS_ENABLED(CONFIG_DM_DEFAULT_KEY)
++	bio->bi_skip_dm_default_key = false;
++#endif
+ #endif
+ #ifdef CONFIG_BLK_DEV_INTEGRITY
+ 	bio->bi_integrity = NULL;
 diff --git a/block/blk-crypto-fallback.c b/block/blk-crypto-fallback.c
 --- a/block/blk-crypto-fallback.c
 +++ b/block/blk-crypto-fallback.c
@@ -114,7 +128,7 @@ diff --git a/drivers/md/dm-default-key.c b/drivers/md/dm-default-key.c
 new file mode 100644
 --- /dev/null
 +++ b/drivers/md/dm-default-key.c
-@@ -0,0 +1,414 @@
+@@ -0,0 +1,415 @@
 +// SPDX-License-Identifier: GPL-2.0
 +/*
 + * Copyright (C) 2017 Google, Inc.
@@ -436,6 +450,7 @@ new file mode 100644
 +
 +	switch (type) {
 +	case STATUSTYPE_INFO:
++	case STATUSTYPE_IMA:
 +		result[0] = '\0';
 +		break;
 +

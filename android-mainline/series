@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream c6c3c5704ba70 Linux v5.14-3970-gc6c3c5704ba70
-# Matches android-mainline e1fc7698ca9d1 ("ANDROID: docs: sysctl: vm: Fix merge error relating to extra_free_kbytes")
+# Matches android-mainline ea2bf27237e01 ("Revert "ANDROID: printk: printk_deferred for modules"")
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch
@@ -102,7 +102,6 @@ ANDROID-GKI-time-Export-for-nsec_to_clock_t.patch
 NOUPSTREAM-ANDROID-tick-nohz-export-tick_nohz_get_sleep_length.patch
 ANDROID-GKI-pid-Export-for-find_task_by_vpid.patch
 ANDROID-Export-perf_event_read_local-function.patch
-ANDROID-printk-printk_deferred-for-modules.patch
 ANDROID-Reduce-log-level-for-couple-of-prints-in-hotplug-flow.patch
 ANDROID-driver-core-Set-fw_devlink.strict-true-by-default.patch
 _____ANNOTATION-power-management-changes_____.patch

@@ -82,8 +82,8 @@ Signed-off-by: Eric Biggers <ebiggers@google.com>
  Documentation/device-mapper/dm-bow.txt |   99 ++
  drivers/md/Kconfig                     |   12 +
  drivers/md/Makefile                    |    1 +
- drivers/md/dm-bow.c                    | 1300 ++++++++++++++++++++++++
- 4 files changed, 1412 insertions(+)
+ drivers/md/dm-bow.c                    | 1301 ++++++++++++++++++++++++
+ 4 files changed, 1413 insertions(+)
  create mode 100644 Documentation/device-mapper/dm-bow.txt
  create mode 100644 drivers/md/dm-bow.c
 
@@ -226,7 +226,7 @@ diff --git a/drivers/md/dm-bow.c b/drivers/md/dm-bow.c
 new file mode 100644
 --- /dev/null
 +++ b/drivers/md/dm-bow.c
-@@ -0,0 +1,1300 @@
+@@ -0,0 +1,1301 @@
 +/*
 + * Copyright (C) 2018 Google Limited.
 + *
@@ -1467,6 +1467,7 @@ new file mode 100644
 +{
 +	switch (type) {
 +	case STATUSTYPE_INFO:
++	case STATUSTYPE_IMA:
 +		if (maxlen)
 +			result[0] = 0;
 +		break;

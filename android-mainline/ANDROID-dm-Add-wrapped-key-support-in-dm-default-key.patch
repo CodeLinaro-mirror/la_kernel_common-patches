@@ -109,7 +109,7 @@ diff --git a/drivers/md/dm-default-key.c b/drivers/md/dm-default-key.c
  				  dun_bytes, dkc->sector_size);
  	if (err) {
  		ti->error = "Error initializing blk-crypto key";
-@@ -331,6 +338,8 @@ static void default_key_status(struct dm_target *ti, status_type_t type,
+@@ -332,6 +339,8 @@ static void default_key_status(struct dm_target *ti, status_type_t type,
  		num_feature_args += !!ti->num_discard_bios;
  		if (dkc->sector_size != SECTOR_SIZE)
  			num_feature_args += 2;
@@ -118,7 +118,7 @@ diff --git a/drivers/md/dm-default-key.c b/drivers/md/dm-default-key.c
  		if (num_feature_args != 0) {
  			DMEMIT(" %d", num_feature_args);
  			if (ti->num_discard_bios)
-@@ -339,6 +348,8 @@ static void default_key_status(struct dm_target *ti, status_type_t type,
+@@ -340,6 +349,8 @@ static void default_key_status(struct dm_target *ti, status_type_t type,
  				DMEMIT(" sector_size:%u", dkc->sector_size);
  				DMEMIT(" iv_large_sectors");
  			}
@@ -127,7 +127,7 @@ diff --git a/drivers/md/dm-default-key.c b/drivers/md/dm-default-key.c
  		}
  		break;
  	}
-@@ -383,7 +394,7 @@ static void default_key_io_hints(struct dm_target *ti,
+@@ -384,7 +395,7 @@ static void default_key_io_hints(struct dm_target *ti,
  
  static struct target_type default_key_target = {
  	.name			= "default-key",
