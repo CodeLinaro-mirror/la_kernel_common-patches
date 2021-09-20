@@ -28,7 +28,7 @@ Change-Id: I853e1b6a9a51e24f770423bbc39fdd84265d78fc
 diff --git a/arch/arm64/include/asm/processor.h b/arch/arm64/include/asm/processor.h
 --- a/arch/arm64/include/asm/processor.h
 +++ b/arch/arm64/include/asm/processor.h
-@@ -24,6 +24,7 @@
+@@ -30,6 +30,7 @@
  #include <linux/stddef.h>
  #include <linux/string.h>
  #include <linux/thread_info.h>
@@ -36,7 +36,7 @@ diff --git a/arch/arm64/include/asm/processor.h b/arch/arm64/include/asm/process
  
  #include <vdso/processor.h>
  
-@@ -139,6 +140,8 @@ struct thread_struct {
+@@ -145,6 +146,8 @@ struct thread_struct {
  		struct user_fpsimd_state fpsimd_state;
  	} uw;
  
@@ -48,7 +48,7 @@ diff --git a/arch/arm64/include/asm/processor.h b/arch/arm64/include/asm/process
 diff --git a/arch/arm64/kernel/process.c b/arch/arm64/kernel/process.c
 --- a/arch/arm64/kernel/process.c
 +++ b/arch/arm64/kernel/process.c
-@@ -43,6 +43,7 @@
+@@ -44,6 +44,7 @@
  #include <linux/percpu.h>
  #include <linux/thread_info.h>
  #include <linux/prctl.h>
@@ -56,7 +56,7 @@ diff --git a/arch/arm64/kernel/process.c b/arch/arm64/kernel/process.c
  
  #include <asm/alternative.h>
  #include <asm/compat.h>
-@@ -538,6 +539,8 @@ __notrace_funcgraph struct task_struct *__switch_to(struct task_struct *prev,
+@@ -526,6 +527,8 @@ __notrace_funcgraph struct task_struct *__switch_to(struct task_struct *prev,
  	if (prev->thread.sctlr_user != next->thread.sctlr_user)
  		update_sctlr_el1(next->thread.sctlr_user);
  

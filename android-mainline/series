@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream bcfeebbff3627 Linux v5.14-6794-gbcfeebbff3627
-# Matches android-mainline 3cb11a72db559 ("Merge bcfeebbff362 ("Merge branch 'exit-cleanups-for-v5.15' of git://git.kernel.org/pub/scm/linux/kernel/git/ebiederm/user-namespace") into android-mainline")
+# Applies onto upstream 57c78a234e809 Linux v5.14-6855-g57c78a234e809
+# Matches android-mainline a3cf571865aa5 ("Merge 57c78a234e80 ("Merge tag 'arm64-upstream' of git://git.kernel.org/pub/scm/linux/kernel/git/arm64/linux") into android-mainline")
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch

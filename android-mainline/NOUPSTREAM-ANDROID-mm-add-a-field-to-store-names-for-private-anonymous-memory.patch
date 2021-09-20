@@ -280,7 +280,7 @@ diff --git a/include/linux/mm_types.h b/include/linux/mm_types.h
 diff --git a/include/uapi/linux/prctl.h b/include/uapi/linux/prctl.h
 --- a/include/uapi/linux/prctl.h
 +++ b/include/uapi/linux/prctl.h
-@@ -268,4 +268,7 @@ struct prctl_mm_map {
+@@ -269,4 +269,7 @@ struct prctl_mm_map {
  # define PR_SCHED_CORE_SHARE_FROM	3 /* pull core_sched cookie to pid */
  # define PR_SCHED_CORE_MAX		4
  
