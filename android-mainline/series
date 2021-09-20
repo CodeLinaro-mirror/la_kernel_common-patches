@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream b55060d796c53 Linux v5.14-7932-gb55060d796c53
-# Matches android-mainline 9d74691f8fcdf ("Merge b55060d796c5 ("Merge tag 'hardening-v5.15-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/kees/linux") into android-mainline")
+# Matches android-mainline 2a31b47318666 ("ANDROID: GKI: remove CONFIG_INIT_STACK_ALL_ZERO from gki_defconfig")
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch
