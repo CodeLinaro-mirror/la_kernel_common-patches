@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream eceae1e7acaef Linux v5.14-7885-geceae1e7acaef
-# Matches android-mainline 6e6c6d450743c ("Merge eceae1e7acae ("Merge tag 'configfs-5.15' of git://git.infradead.org/users/hch/configfs") into android-mainline")
+# Matches android-mainline 2e05fcdfd4efa ("ANDROID: virtio: disable virtio_dma_buf callback checks with CFI")
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch
@@ -34,6 +34,7 @@ FROMLIST-iomap-support-direct-I-O-with-fscrypt-using-blk-crypto.patch
 FROMLIST-ext4-support-direct-I-O-with-fscrypt-using-blk-crypto.patch
 FROMLIST-f2fs-support-direct-I-O-with-fscrypt-using-blk-crypto.patch
 FROMLIST-irqchip-qcom-pdc-Allow-QCOM_PDC-to-be-loadable-as-a-permanent-module.patch
+FROMLIST-x86-uaccess-Fix-32-bit-__get_user_asm_u64-when-CC_HAS_ASM_GOTO_OUTPUT-y.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 _____ANNOTATION-Android-vendor-hooks_____.patch
@@ -175,6 +176,7 @@ ANDROID-dma-buf-heaps-Allow-cma-heaps-to-be-configured-as-a-module.patch
 ANDROID-dma-buf-heaps-Allow-the-DMA-BUF-system-heap-to-be-a-module.patch
 ANDROID-dma-buf-heap-export-dma_heap_put.patch
 ANDROID-Add-EXPORT_SYMBOL_GPL-for-dma_heap_get_name.patch
+ANDROID-virtio-disable-virtio_dma_buf-callback-checks-with-CFI.patch
 _____ANNOTATION-driver-framework-and-misc-driver-changes_____.patch
 ANDROID-clk-add-pre-and-post-change-rate-callbacks.patch
 ANDROID-GKI-clk-Add-support-for-clock-providers-with-sync-state.patch
