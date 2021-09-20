@@ -1,14 +1,13 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream a9c9a6f741cda Linux v5.14-8747-ga9c9a6f741cda
-# Matches android-mainline 5febb590b7ac7 ("Merge a9c9a6f741cd ("Merge tag 'scsi-misc' of git://git.kernel.org/pub/scm/linux/kernel/git/jejb/scsi") into android-mainline")
+# Applies onto upstream 4e71add02821b Linux v5.14-9237-g4e71add02821b
+# Matches android-mainline c2b303f98f811 ("Merge 4e71add02821 ("Merge branch 'stable/for-linus-5.15-rc0' of git://git.kernel.org/pub/scm/linux/kernel/git/konrad/ibft") into android-mainline")
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch
 REVISIT-Revert-kbuild-remove-libelf-checks-from-top-Makefile.patch
 _____ANNOTATION-pending-upstream_____.patch
-UPSTREAM-iscsi_ibft-Fix-isa_bus_to_virt-not-working-under-ARM.patch
 FROMLIST-fs-Generic-function-to-convert-iocb-to-rw-flags.patch
 UPSTREAM-fuse-fix-matching-of-FUSE_DEV_IOC_CLONE-command.patch
 FROMLIST-fuse-32-bit-user-space-ioctl-compat-for-fuse-device.patch
