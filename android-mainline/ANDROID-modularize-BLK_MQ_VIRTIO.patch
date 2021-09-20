@@ -17,7 +17,7 @@ Signed-off-by: Ram Muthiah <rammuthiah@google.com>
 diff --git a/block/Kconfig b/block/Kconfig
 --- a/block/Kconfig
 +++ b/block/Kconfig
-@@ -229,7 +229,7 @@ config BLK_MQ_PCI
+@@ -209,7 +209,7 @@ config BLK_MQ_PCI
  	default y
  
  config BLK_MQ_VIRTIO

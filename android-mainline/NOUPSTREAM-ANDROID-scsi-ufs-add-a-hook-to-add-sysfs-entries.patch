@@ -48,7 +48,7 @@ diff --git a/drivers/scsi/ufs/ufs-sysfs.c b/drivers/scsi/ufs/ufs-sysfs.c
  static const char *ufshcd_uic_link_state_to_string(
  			enum uic_link_state state)
  {
-@@ -1227,15 +1229,19 @@ const struct attribute_group ufs_sysfs_lun_attributes_group = {
+@@ -1250,15 +1252,19 @@ const struct attribute_group ufs_sysfs_lun_attributes_group = {
  	.attrs = ufs_sysfs_lun_attributes,
  };
  
@@ -87,15 +87,15 @@ diff --git a/drivers/scsi/ufs/ufs-sysfs.h b/drivers/scsi/ufs/ufs-sysfs.h
 diff --git a/drivers/scsi/ufs/ufshcd.c b/drivers/scsi/ufs/ufshcd.c
 --- a/drivers/scsi/ufs/ufshcd.c
 +++ b/drivers/scsi/ufs/ufshcd.c
-@@ -9641,7 +9641,7 @@ int ufshcd_init(struct ufs_hba *hba, void __iomem *mmio_base, unsigned int irq)
+@@ -9703,7 +9703,7 @@ int ufshcd_init(struct ufs_hba *hba, void __iomem *mmio_base, unsigned int irq)
  	ufshcd_set_ufs_dev_active(hba);
  
  	async_schedule(ufshcd_async_scan, hba);
 -	ufs_sysfs_add_nodes(hba->dev);
 +	ufs_sysfs_add_nodes(hba);
  
+ 	device_enable_async_suspend(dev);
  	return 0;
- 
 diff --git a/include/trace/hooks/ufshcd.h b/include/trace/hooks/ufshcd.h
 --- a/include/trace/hooks/ufshcd.h
 +++ b/include/trace/hooks/ufshcd.h
