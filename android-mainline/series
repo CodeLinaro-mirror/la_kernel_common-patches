@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream b55060d796c53 Linux v5.14-7932-gb55060d796c53
-# Matches android-mainline 2a31b47318666 ("ANDROID: GKI: remove CONFIG_INIT_STACK_ALL_ZERO from gki_defconfig")
+# Applies onto upstream aef4892a63c24 Linux v5.14-7946-gaef4892a63c24
+# Matches android-mainline 5750dc3b69c35 ("Merge aef4892a63c2 ("Merge tag 'integrity-v5.15' of git://git.kernel.org/pub/scm/linux/kernel/git/zohar/linux-integrity") into android-mainline")
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch
