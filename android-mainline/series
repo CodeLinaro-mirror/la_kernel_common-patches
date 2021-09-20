@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream c815f04ba9494 Linux v5.14-7926-gc815f04ba9494
-# Matches android-mainline 897ef22bc30a4 ("Merge c815f04ba949 ("Merge tag 'linux-kselftest-kunit-5.15-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/shuah/linux-kselftest") into android-mainline")
+# Applies onto upstream b55060d796c53 Linux v5.14-7932-gb55060d796c53
+# Matches android-mainline 9d74691f8fcdf ("Merge b55060d796c5 ("Merge tag 'hardening-v5.15-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/kees/linux") into android-mainline")
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch
