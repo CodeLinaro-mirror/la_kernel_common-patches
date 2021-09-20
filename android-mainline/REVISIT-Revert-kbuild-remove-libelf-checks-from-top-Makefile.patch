@@ -39,7 +39,7 @@ Signed-off-by: Lee Jones <lee.jones@linaro.org>
 diff --git a/Makefile b/Makefile
 --- a/Makefile
 +++ b/Makefile
-@@ -1109,6 +1109,41 @@ export INSTALL_DTBS_PATH ?= $(INSTALL_PATH)/dtbs/$(KERNELRELEASE)
+@@ -1112,6 +1112,41 @@ export INSTALL_DTBS_PATH ?= $(INSTALL_PATH)/dtbs/$(KERNELRELEASE)
  MODLIB	= $(INSTALL_MOD_PATH)/lib/modules/$(KERNELRELEASE)
  export MODLIB
  
@@ -81,7 +81,7 @@ diff --git a/Makefile b/Makefile
  PHONY += prepare0
  
  export extmod_prefix = $(if $(KBUILD_EXTMOD),$(KBUILD_EXTMOD)/)
-@@ -1220,7 +1255,7 @@ prepare0: archprepare
+@@ -1223,7 +1258,7 @@ prepare0: archprepare
  	$(Q)$(MAKE) $(build)=.
  
  # All the preparing..
@@ -90,7 +90,7 @@ diff --git a/Makefile b/Makefile
  
  PHONY += remove-stale-files
  remove-stale-files:
-@@ -1237,6 +1272,26 @@ uapi-asm-generic:
+@@ -1240,6 +1275,26 @@ uapi-asm-generic:
  	$(Q)$(MAKE) $(asm-generic)=arch/$(SRCARCH)/include/generated/uapi/asm \
  	generic=include/uapi/asm-generic
  
@@ -117,7 +117,7 @@ diff --git a/Makefile b/Makefile
  # Generate some files
  # ---------------------------------------------------------------------------
  
-@@ -1337,27 +1392,6 @@ install: sub_make_done :=
+@@ -1340,27 +1395,6 @@ install: sub_make_done :=
  # ---------------------------------------------------------------------------
  # Tools
  

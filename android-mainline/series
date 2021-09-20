@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream fd47ff55c9c31 Linux v5.14-9461-gfd47ff55c9c31
-# Matches android-mainline c5cd945b2470f ("Merge fd47ff55c9c3 ("Merge tag 'usb-5.15-rc1-2' of git://git.kernel.org/pub/scm/linux/kernel/git/gregkh/usb") into android-mainline")
+# Applies onto upstream 3fe617ccafd6f Linux v5.14-9462-g3fe617ccafd6f
+# Matches android-mainline ed3fcb2c280cd ("Merge 3fe617ccafd6 ("Enable '-Werror' by default for all kernel builds") into android-mainline")
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch
