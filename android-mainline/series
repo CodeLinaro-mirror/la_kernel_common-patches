@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 612b23f27793e Linux v5.14-7920-g612b23f27793e
-# Matches android-mainline 42820acb67546 ("Merge 612b23f27793 ("Merge tag 'memblock-v5.15-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/rppt/memblock") into android-mainline")
+# Applies onto upstream c815f04ba9494 Linux v5.14-7926-gc815f04ba9494
+# Matches android-mainline 897ef22bc30a4 ("Merge c815f04ba949 ("Merge tag 'linux-kselftest-kunit-5.15-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/shuah/linux-kselftest") into android-mainline")
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch
