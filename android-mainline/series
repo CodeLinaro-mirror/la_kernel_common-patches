@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 7ba88a2a09f47 Linux v5.14-8100-g7ba88a2a09f47
-# Matches android-mainline 6a4b4e7cccd0b ("Merge 7ba88a2a09f4 ("Merge tag 'platform-drivers-x86-v5.15-1' of git://git.kernel.org/pub/scm/linux/kernel/git/pdx86/platform-drivers-x86") into android-mainline")
+# Applies onto upstream a180eab0b564a Linux v5.14-8116-ga180eab0b564a
+# Matches android-mainline 19ee570bb37ee ("Merge a180eab0b564 ("Merge tag 'mailbox-v5.15' of git://git.linaro.org/landing-teams/working/fujitsu/integration") into android-mainline")
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch
