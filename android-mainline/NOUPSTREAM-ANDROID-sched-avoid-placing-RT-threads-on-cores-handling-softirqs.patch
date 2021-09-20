@@ -25,7 +25,7 @@ Signed-off-by: J. Avila <elavila@google.com>
 diff --git a/init/Kconfig b/init/Kconfig
 --- a/init/Kconfig
 +++ b/init/Kconfig
-@@ -1269,6 +1269,17 @@ config SCHED_AUTOGROUP
+@@ -1255,6 +1255,17 @@ config SCHED_AUTOGROUP
  	  desktop applications.  Task group autogeneration is currently based
  	  upon task session.
  
