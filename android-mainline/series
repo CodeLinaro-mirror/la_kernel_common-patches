@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 4a3bb4200a595 Linux v5.14-7917-g4a3bb4200a595
-# Matches android-mainline ef029941e4776 ("Merge 4a3bb4200a59 ("Merge tag 'dma-mapping-5.15' of git://git.infradead.org/users/hch/dma-mapping") into android-mainline")
+# Applies onto upstream 612b23f27793e Linux v5.14-7920-g612b23f27793e
+# Matches android-mainline 42820acb67546 ("Merge 612b23f27793 ("Merge tag 'memblock-v5.15-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/rppt/memblock") into android-mainline")
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch
