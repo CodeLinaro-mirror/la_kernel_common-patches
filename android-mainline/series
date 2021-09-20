@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 3fe617ccafd6f Linux v5.14-9462-g3fe617ccafd6f
-# Matches android-mainline 828bab93de6e9 ("ANDROID: Revert "Enable '-Werror' by default for all kernel builds"")
+# Applies onto upstream 063df71a574b8 Linux v5.14-9484-g063df71a574b8
+# Matches android-mainline 3fdfb2622ce4c ("Merge 063df71a574b ("Merge tag 'riscv-for-linus-5.15-mw0' of git://git.kernel.org/pub/scm/linux/kernel/git/riscv/linux") into android-mainline")
 #
 ANDROID-Revert-Enable-Werror-by-default-for-all-kernel-builds.patch
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
