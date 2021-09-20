@@ -51,7 +51,7 @@ diff --git a/fs/ext4/inline.c b/fs/ext4/inline.c
  
  #define EXT4_XATTR_SYSTEM_DATA	"data"
  #define EXT4_MIN_INLINE_DATA_SIZE	((sizeof(__le32) * EXT4_N_BLOCKS))
-@@ -505,6 +506,17 @@ int ext4_readpage_inline(struct inode *inode, struct page *page)
+@@ -508,6 +509,17 @@ int ext4_readpage_inline(struct inode *inode, struct page *page)
  		return -EAGAIN;
  	}
  
@@ -69,7 +69,7 @@ diff --git a/fs/ext4/inline.c b/fs/ext4/inline.c
  	/*
  	 * Current inline data can only exist in the 1st page,
  	 * So for all the other pages, just set them uptodate.
-@@ -516,6 +528,8 @@ int ext4_readpage_inline(struct inode *inode, struct page *page)
+@@ -519,6 +531,8 @@ int ext4_readpage_inline(struct inode *inode, struct page *page)
  		SetPageUptodate(page);
  	}
  
@@ -89,7 +89,7 @@ diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
  
  static __u32 ext4_inode_csum(struct inode *inode, struct ext4_inode *raw,
  			      struct ext4_inode_info *ei)
-@@ -1143,6 +1144,16 @@ static int ext4_write_begin(struct file *file, struct address_space *mapping,
+@@ -1144,6 +1145,16 @@ static int ext4_write_begin(struct file *file, struct address_space *mapping,
  	if (unlikely(ext4_forced_shutdown(EXT4_SB(inode->i_sb))))
  		return -EIO;
  
@@ -106,7 +106,7 @@ diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
  	trace_ext4_write_begin(inode, pos, len, flags);
  	/*
  	 * Reserve one block more for addition to orphan list in case
-@@ -1285,6 +1296,7 @@ static int ext4_write_end(struct file *file,
+@@ -1287,6 +1298,7 @@ static int ext4_write_end(struct file *file,
  	int inline_data = ext4_has_inline_data(inode);
  	bool verity = ext4_verity_in_progress(inode);
  
@@ -114,7 +114,7 @@ diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
  	trace_ext4_write_end(inode, pos, len, copied);
  	if (inline_data) {
  		ret = ext4_write_inline_data_end(inode, pos, len,
-@@ -1395,6 +1407,7 @@ static int ext4_journalled_write_end(struct file *file,
+@@ -1398,6 +1410,7 @@ static int ext4_journalled_write_end(struct file *file,
  	int inline_data = ext4_has_inline_data(inode);
  	bool verity = ext4_verity_in_progress(inode);
  
@@ -122,7 +122,7 @@ diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
  	trace_ext4_journalled_write_end(inode, pos, len, copied);
  	from = pos & (PAGE_SIZE - 1);
  	to = from + len;
-@@ -2961,6 +2974,16 @@ static int ext4_da_write_begin(struct file *file, struct address_space *mapping,
+@@ -2967,6 +2980,16 @@ static int ext4_da_write_begin(struct file *file, struct address_space *mapping,
  					len, flags, pagep, fsdata);
  	}
  	*fsdata = (void *)0;
@@ -139,7 +139,7 @@ diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
  	trace_ext4_da_write_begin(inode, pos, len, flags);
  
  	if (ext4_test_inode_state(inode, EXT4_STATE_MAY_INLINE_DATA)) {
-@@ -3079,6 +3102,7 @@ static int ext4_da_write_end(struct file *file,
+@@ -3085,6 +3108,7 @@ static int ext4_da_write_end(struct file *file,
  		return ext4_write_end(file, mapping, pos,
  				      len, copied, page, fsdata);
  

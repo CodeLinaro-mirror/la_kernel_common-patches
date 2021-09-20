@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 815409a12c0a9 Linux v5.14-7838-g815409a12c0a9
-# Matches android-mainline a874acdc18a7d ("Merge 815409a12c0a ("Merge tag 'ovl-update-5.15' of git://git.kernel.org/pub/scm/linux/kernel/git/mszeredi/vfs") into android-mainline")
+# Applies onto upstream 111c1aa8cad4a Linux v5.14-7862-g111c1aa8cad4a
+# Matches android-mainline 2be075f945d19 ("Merge 111c1aa8cad4 ("Merge tag 'ext4_for_linus' of git://git.kernel.org/pub/scm/linux/kernel/git/tytso/ext4") into android-mainline")
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch
