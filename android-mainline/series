@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream eceae1e7acaef Linux v5.14-7885-geceae1e7acaef
-# Matches android-mainline 2e05fcdfd4efa ("ANDROID: virtio: disable virtio_dma_buf callback checks with CFI")
+# Applies onto upstream 4a3bb4200a595 Linux v5.14-7917-g4a3bb4200a595
+# Matches android-mainline ef029941e4776 ("Merge 4a3bb4200a59 ("Merge tag 'dma-mapping-5.15' of git://git.infradead.org/users/hch/dma-mapping") into android-mainline")
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch
