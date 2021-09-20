@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 477f70cd2a679 Linux v5.14-6779-g477f70cd2a679
-# Matches android-mainline 685e7fee8d366 ("Merge 477f70cd2a67 ("Merge tag 'drm-next-2021-08-31-1' of git://anongit.freedesktop.org/drm/drm") into android-mainline")
+# Applies onto upstream bcfeebbff3627 Linux v5.14-6794-gbcfeebbff3627
+# Matches android-mainline 3cb11a72db559 ("Merge bcfeebbff362 ("Merge branch 'exit-cleanups-for-v5.15' of git://git.kernel.org/pub/scm/linux/kernel/git/ebiederm/user-namespace") into android-mainline")
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch
