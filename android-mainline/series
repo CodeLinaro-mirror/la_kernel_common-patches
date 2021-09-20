@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 90c90cda05aec Linux v5.14-7797-g90c90cda05aec
-# Matches android-mainline 18afae4adbead ("Revert "Revert "ANDROID: GKI: temporarily disable LTO/CFI""")
+# Applies onto upstream 89594c746b00d Linux v5.14-7811-g89594c746b00d
+# Matches android-mainline fc07a9608c155 ("Merge 89594c746b00 ("Merge tag 'fscache-next-20210829' of git://git.kernel.org/pub/scm/linux/kernel/git/dhowells/linux-fs") into android-mainline")
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch
