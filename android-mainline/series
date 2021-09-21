@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 2d7b4cdbb523c Linux v5.14-9811-g2d7b4cdbb523c
-# Matches android-mainline c47abe0f1fadb ("Merge 2d7b4cdbb523 ("Merge tag 'backlight-next-5.15' of git://git.kernel.org/pub/scm/linux/kernel/git/lee/backlight") into android-mainline")
+# Applies onto upstream 626bf91a292e2 Linux v5.14-10155-g626bf91a292e2
+# Matches android-mainline ab9ab647e5f65 ("Merge 626bf91a292e ("Merge tag 'net-5.15-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/netdev/net") into android-mainline")
 #
 ANDROID-Revert-Enable-Werror-by-default-for-all-kernel-builds.patch
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
