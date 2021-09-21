@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream d4d016caa4b85 Linux v5.15-rc1-239-gd4d016caa4b85
-# Matches android-mainline 63d593678ae81 ("Merge d4d016caa4b8 ("alpha: move __udiv_qrnnd library function to arch/alpha/lib/") into android-mainline")
+# Applies onto upstream e4e737bb5c170 Linux v5.15-rc2
+# Matches android-mainline 54244a0c1d1db ("Merge tag 'v5.15-rc2' into 'android-mainline'")
 #
 ANDROID-Revert-Enable-Werror-by-default-for-all-kernel-builds.patch
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
