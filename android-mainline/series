@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 626bf91a292e2 Linux v5.14-10155-g626bf91a292e2
-# Matches android-mainline ab9ab647e5f65 ("Merge 626bf91a292e ("Merge tag 'net-5.15-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/netdev/net") into android-mainline")
+# Applies onto upstream ac08b1c68d1b1 Linux v5.14-10318-gac08b1c68d1b1
+# Matches android-mainline f318f4a0d7fc2 ("Merge ac08b1c68d1b ("Merge tag 'pci-v5.15-changes' of git://git.kernel.org/pub/scm/linux/kernel/git/helgaas/pci") into android-mainline")
 #
 ANDROID-Revert-Enable-Werror-by-default-for-all-kernel-builds.patch
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
