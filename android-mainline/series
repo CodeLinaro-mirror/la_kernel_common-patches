@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream bdb575f872175 Linux v5.15-rc1-164-gbdb575f872175
-# Matches android-mainline d47c37b3c1fe4 ("Merge bdb575f87217 ("Merge tag 'drm-fixes-2021-09-17' of git://anongit.freedesktop.org/drm/drm") into android-mainline")
+# Applies onto upstream 4357f03d66117 Linux v5.15-rc1-221-g4357f03d66117
+# Matches android-mainline e2420d4187e01 ("Merge 4357f03d6611 ("Merge tag 'pm-5.15-rc2' of git://git.kernel.org/pub/scm/linux/kernel/git/rafael/linux-pm") into android-mainline")
 #
 ANDROID-Revert-Enable-Werror-by-default-for-all-kernel-builds.patch
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch

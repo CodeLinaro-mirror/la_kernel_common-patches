@@ -48,7 +48,7 @@ diff --git a/arch/arm64/include/asm/processor.h b/arch/arm64/include/asm/process
 diff --git a/arch/arm64/kernel/process.c b/arch/arm64/kernel/process.c
 --- a/arch/arm64/kernel/process.c
 +++ b/arch/arm64/kernel/process.c
-@@ -41,6 +41,7 @@
+@@ -40,6 +40,7 @@
  #include <linux/percpu.h>
  #include <linux/thread_info.h>
  #include <linux/prctl.h>
@@ -56,7 +56,7 @@ diff --git a/arch/arm64/kernel/process.c b/arch/arm64/kernel/process.c
  
  #include <asm/alternative.h>
  #include <asm/compat.h>
-@@ -523,6 +524,8 @@ __notrace_funcgraph struct task_struct *__switch_to(struct task_struct *prev,
+@@ -522,6 +523,8 @@ __notrace_funcgraph struct task_struct *__switch_to(struct task_struct *prev,
  	if (prev->thread.sctlr_user != next->thread.sctlr_user)
  		update_sctlr_el1(next->thread.sctlr_user);
  
