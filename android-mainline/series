@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 6880fa6c56601 Linux v5.15-rc1
-# Matches android-mainline c60eb69d9ffe0 ("ANDROID: db845c_gki.fragment: Remove CONFIG_USB_NET_AX8817X from fragment")
+# Applies onto upstream bdb575f872175 Linux v5.15-rc1-164-gbdb575f872175
+# Matches android-mainline d47c37b3c1fe4 ("Merge bdb575f87217 ("Merge tag 'drm-fixes-2021-09-17' of git://anongit.freedesktop.org/drm/drm") into android-mainline")
 #
 ANDROID-Revert-Enable-Werror-by-default-for-all-kernel-builds.patch
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -32,7 +32,6 @@ FROMLIST-iomap-support-direct-I-O-with-fscrypt-using-blk-crypto.patch
 FROMLIST-ext4-support-direct-I-O-with-fscrypt-using-blk-crypto.patch
 FROMLIST-f2fs-support-direct-I-O-with-fscrypt-using-blk-crypto.patch
 FROMLIST-irqchip-qcom-pdc-Allow-QCOM_PDC-to-be-loadable-as-a-permanent-module.patch
-FROMLIST-x86-uaccess-Fix-32-bit-__get_user_asm_u64-when-CC_HAS_ASM_GOTO_OUTPUT-y.patch
 FROMLIST-scripts-sorttable-riscv-fix-undelcred-identifier-EM_RISCV-error.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
