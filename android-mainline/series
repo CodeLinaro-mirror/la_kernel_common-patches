@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream cc09ee80c3b18 Linux v5.14-10353-gcc09ee80c3b18
-# Matches android-mainline 2febafed49d33 ("Merge cc09ee80c3b1 ("Merge tag 'mm-slub-5.15-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/vbabka/linux") into android-mainline")
+# Applies onto upstream 2d338201d5311 Linux v5.14-10448-g2d338201d5311
+# Matches android-mainline c0d1ebaba1c57 ("Merge 2d338201d531 ("Merge branch 'akpm' (patches from Andrew)") into android-mainline")
 #
 ANDROID-Revert-Enable-Werror-by-default-for-all-kernel-builds.patch
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
