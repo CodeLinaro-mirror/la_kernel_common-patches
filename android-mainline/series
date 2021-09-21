@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream e4e737bb5c170 Linux v5.15-rc2
-# Matches android-mainline 54244a0c1d1db ("Merge tag 'v5.15-rc2' into 'android-mainline'")
+# Matches android-mainline 5dbfb483d52d2 ("Revert "ANDROID: Add a tracepoint for mapping inode to full path"")
 #
 ANDROID-Revert-Enable-Werror-by-default-for-all-kernel-builds.patch
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -224,7 +224,6 @@ ANDROID-dm-dm-user-New-target-that-proxies-BIOs-to-userspace.patch
 _____ANNOTATION-filesystem-changes_____.patch
 ANDROID-fs-epoll-use-freezable-blocking-call.patch
 NOUPSTREAM-ANDROID-fs-FS-tracepoints-to-track-IO.patch
-NOUPSTREAM-ANDROID-Add-a-tracepoint-for-mapping-inode-to-full-path.patch
 NOUPSTREAM-ANDROID-GKI-Don-t-compact-fuse_req-when-CONFIG_VIRTIO_FS-n.patch
 ANDROID-vfs-d_canonical_path-for-stacked-FS.patch
 ANDROID-fuse-Add-support-for-d_canonical_path.patch
