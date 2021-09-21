@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream ac08b1c68d1b1 Linux v5.14-10318-gac08b1c68d1b1
-# Matches android-mainline 58ec8f8eafa89 ("Revert "ANDROID: mm: add get_each_object_track function"")
+# Applies onto upstream cc09ee80c3b18 Linux v5.14-10353-gcc09ee80c3b18
+# Matches android-mainline 2febafed49d33 ("Merge cc09ee80c3b1 ("Merge tag 'mm-slub-5.15-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/vbabka/linux") into android-mainline")
 #
 ANDROID-Revert-Enable-Werror-by-default-for-all-kernel-builds.patch
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
