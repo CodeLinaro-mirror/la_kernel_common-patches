@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 75b96f0ec5faf Linux v5.14-9738-g75b96f0ec5faf
-# Matches android-mainline c90859e710fee ("Merge 75b96f0ec5fa ("Merge tag 'fuse-update-5.15' of git://git.kernel.org/pub/scm/linux/kernel/git/mszeredi/fuse") into android-mainline")
+# Matches android-mainline df30793b7c7be ("ANDROID: fix export made in "Revert "genirq: Restrict export of irq_to_desc()""")
 #
 ANDROID-Revert-Enable-Werror-by-default-for-all-kernel-builds.patch
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch

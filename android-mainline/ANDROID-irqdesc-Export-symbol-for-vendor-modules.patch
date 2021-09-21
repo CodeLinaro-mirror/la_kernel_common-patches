@@ -17,17 +17,28 @@ storms.
 [CPNOTE: 06/07/21] Lee: Vendor GKI exports
 
 Bug: 177393442
+Bug: 199823932
 Change-Id: I6f65c5759cd096db391e1c41e4260aa4ebc40fb4
 Signed-off-by: Prateek Sood <prsood@codeaurora.org>
 Signed-off-by: Mukesh Ojha <mojha@codeaurora.org>
 ---
- kernel/irq/irqdesc.c | 2 ++
- 1 file changed, 2 insertions(+)
+ kernel/irq/irqdesc.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/kernel/irq/irqdesc.c b/kernel/irq/irqdesc.c
 --- a/kernel/irq/irqdesc.c
 +++ b/kernel/irq/irqdesc.c
-@@ -932,6 +932,7 @@ unsigned int kstat_irqs_cpu(unsigned int irq, int cpu)
+@@ -352,9 +352,7 @@ struct irq_desc *irq_to_desc(unsigned int irq)
+ {
+ 	return radix_tree_lookup(&irq_desc_tree, irq);
+ }
+-#ifdef CONFIG_KVM_BOOK3S_64_HV_MODULE
+ EXPORT_SYMBOL_GPL(irq_to_desc);
+-#endif
+ 
+ static void delete_irq_desc(unsigned int irq)
+ {
+@@ -932,6 +930,7 @@ unsigned int kstat_irqs_cpu(unsigned int irq, int cpu)
  	return desc && desc->kstat_irqs ?
  			*per_cpu_ptr(desc->kstat_irqs, cpu) : 0;
  }
@@ -35,7 +46,7 @@ diff --git a/kernel/irq/irqdesc.c b/kernel/irq/irqdesc.c
  
  static bool irq_is_nmi(struct irq_desc *desc)
  {
-@@ -989,3 +990,4 @@ void __irq_set_lockdep_class(unsigned int irq, struct lock_class_key *lock_class
+@@ -989,3 +988,4 @@ void __irq_set_lockdep_class(unsigned int irq, struct lock_class_key *lock_class
  }
  EXPORT_SYMBOL_GPL(__irq_set_lockdep_class);
  #endif
