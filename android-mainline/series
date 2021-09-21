@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 2d338201d5311 Linux v5.14-10448-g2d338201d5311
-# Matches android-mainline c0d1ebaba1c57 ("Merge 2d338201d531 ("Merge branch 'akpm' (patches from Andrew)") into android-mainline")
+# Matches android-mainline 936699ade8cbe ("ANDROID: disable INFINIBAND_QIB from allmodconfig build")
 #
 ANDROID-Revert-Enable-Werror-by-default-for-all-kernel-builds.patch
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -34,6 +34,7 @@ FROMLIST-ext4-support-direct-I-O-with-fscrypt-using-blk-crypto.patch
 FROMLIST-f2fs-support-direct-I-O-with-fscrypt-using-blk-crypto.patch
 FROMLIST-irqchip-qcom-pdc-Allow-QCOM_PDC-to-be-loadable-as-a-permanent-module.patch
 FROMLIST-x86-uaccess-Fix-32-bit-__get_user_asm_u64-when-CC_HAS_ASM_GOTO_OUTPUT-y.patch
+FROMLIST-scripts-sorttable-riscv-fix-undelcred-identifier-EM_RISCV-error.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 _____ANNOTATION-Android-vendor-hooks_____.patch

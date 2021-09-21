@@ -12,9 +12,9 @@ Bug: 186664401
 Change-Id: I3cf942bd0418ad55a6559d6933927b0da86da595
 Signed-off-by: Steve Muckle <smuckle@google.com>
 ---
- include/net/TEST_MAPPING | 7 +++++++
- net/TEST_MAPPING         | 7 +++++++
- 2 files changed, 14 insertions(+)
+ include/net/TEST_MAPPING | 12 ++++++++++++
+ net/TEST_MAPPING         | 12 ++++++++++++
+ 2 files changed, 24 insertions(+)
  create mode 100644 include/net/TEST_MAPPING
  create mode 100644 net/TEST_MAPPING
 
@@ -22,11 +22,16 @@ diff --git a/include/net/TEST_MAPPING b/include/net/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/include/net/TEST_MAPPING
-@@ -0,0 +1,7 @@
+@@ -0,0 +1,12 @@
 +{
 +  "presubmit": [
 +    {
-+      "name": "CtsNetTestCases"
++      "name": "CtsNetTestCases",
++      "options": [
++        {
++          "exclude-annotation": "com.android.testutils.SkipPresubmit"
++        }
++      ]
 +    }
 +  ]
 +}
@@ -34,11 +39,16 @@ diff --git a/net/TEST_MAPPING b/net/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/net/TEST_MAPPING
-@@ -0,0 +1,7 @@
+@@ -0,0 +1,12 @@
 +{
 +  "presubmit": [
 +    {
-+      "name": "CtsNetTestCases"
++      "name": "CtsNetTestCases",
++      "options": [
++        {
++          "exclude-annotation": "com.android.testutils.SkipPresubmit"
++        }
++      ]
 +    }
 +  ]
 +}
