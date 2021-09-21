@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 6880fa6c56601 Linux v5.15-rc1
-# Matches android-mainline e74ef7cf8f75e ("Merge tag 'v5.15-rc1' into `android-mainline`")
+# Matches android-mainline c60eb69d9ffe0 ("ANDROID: db845c_gki.fragment: Remove CONFIG_USB_NET_AX8817X from fragment")
 #
 ANDROID-Revert-Enable-Werror-by-default-for-all-kernel-builds.patch
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -24,7 +24,6 @@ ONHOLD-FROMLIST-dma-buf-system_heap-Add-a-system-uncached-heap-re-using-the-syst
 FROMLIST-irqchip-irq-meson-gpio-make-it-possible-to-build-as-a-module.patch
 FROMLIST-arm64-meson-remove-MESON_IRQ_GPIO-selection.patch
 FROMLIST-configfs-make-directories-inherit-uid-gid-from-creator.patch
-FROMLIST-kbuild-Add-dtc-flag-test.patch
 SUBMIT-FROMLIST-reboot-Export-reboot_mode.patch
 FROMLIST-HID-nintendo-add-nintendo-switch-controller-driver.patch
 FROMLIST-fscrypt-Add-functions-for-direct-I-O-support.patch

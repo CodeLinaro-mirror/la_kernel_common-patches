@@ -20,9 +20,9 @@ Signed-off-by: Matthias Maennich <maennich@google.com>
 [joneslee: Squash latest config changes]
 Signed-off-by: Lee Jones <lee.jones@linaro.org>
 ---
- arch/arm64/configs/gki_defconfig | 667 +++++++++++++++++++++++++++++++
- arch/x86/configs/gki_defconfig   | 608 ++++++++++++++++++++++++++++
- 2 files changed, 1275 insertions(+)
+ arch/arm64/configs/gki_defconfig | 666 +++++++++++++++++++++++++++++++
+ arch/x86/configs/gki_defconfig   | 607 ++++++++++++++++++++++++++++
+ 2 files changed, 1273 insertions(+)
  create mode 100644 arch/arm64/configs/gki_defconfig
  create mode 100644 arch/x86/configs/gki_defconfig
 
@@ -30,7 +30,7 @@ diff --git a/arch/arm64/configs/gki_defconfig b/arch/arm64/configs/gki_defconfig
 new file mode 100644
 --- /dev/null
 +++ b/arch/arm64/configs/gki_defconfig
-@@ -0,0 +1,667 @@
+@@ -0,0 +1,666 @@
 +CONFIG_LOCALVERSION="-mainline"
 +CONFIG_AUDIT=y
 +CONFIG_NO_HZ=y
@@ -357,7 +357,6 @@ new file mode 100644
 +CONFIG_USB_RTL8150=y
 +CONFIG_USB_RTL8152=y
 +CONFIG_USB_USBNET=y
-+# CONFIG_USB_NET_AX8817X is not set
 +# CONFIG_USB_NET_AX88179_178A is not set
 +CONFIG_USB_NET_CDC_EEM=y
 +# CONFIG_USB_NET_NET1080 is not set
@@ -702,7 +701,7 @@ diff --git a/arch/x86/configs/gki_defconfig b/arch/x86/configs/gki_defconfig
 new file mode 100644
 --- /dev/null
 +++ b/arch/x86/configs/gki_defconfig
-@@ -0,0 +1,608 @@
+@@ -0,0 +1,607 @@
 +CONFIG_LOCALVERSION="-mainline"
 +CONFIG_KERNEL_LZ4=y
 +# CONFIG_USELIB is not set
@@ -1006,7 +1005,6 @@ new file mode 100644
 +CONFIG_USB_RTL8150=y
 +CONFIG_USB_RTL8152=y
 +CONFIG_USB_USBNET=y
-+# CONFIG_USB_NET_AX8817X is not set
 +# CONFIG_USB_NET_AX88179_178A is not set
 +CONFIG_USB_NET_CDC_EEM=y
 +# CONFIG_USB_NET_NET1080 is not set
