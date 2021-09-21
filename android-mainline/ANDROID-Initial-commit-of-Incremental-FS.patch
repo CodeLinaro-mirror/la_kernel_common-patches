@@ -220,7 +220,7 @@ new file mode 100644
 diff --git a/MAINTAINERS b/MAINTAINERS
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
-@@ -9151,6 +9151,13 @@ F:	Documentation/hwmon/ina2xx.rst
+@@ -9156,6 +9156,13 @@ F:	Documentation/hwmon/ina2xx.rst
  F:	drivers/hwmon/ina2xx.c
  F:	include/linux/platform_data/ina2xx.h
  
@@ -237,7 +237,7 @@ diff --git a/MAINTAINERS b/MAINTAINERS
 diff --git a/fs/Kconfig b/fs/Kconfig
 --- a/fs/Kconfig
 +++ b/fs/Kconfig
-@@ -112,6 +112,7 @@ source "fs/quota/Kconfig"
+@@ -127,6 +127,7 @@ source "fs/quota/Kconfig"
  source "fs/autofs/Kconfig"
  source "fs/fuse/Kconfig"
  source "fs/overlayfs/Kconfig"

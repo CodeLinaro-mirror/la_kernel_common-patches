@@ -42,7 +42,7 @@ diff --git a/Documentation/scheduler/sched-energy.rst b/Documentation/scheduler/
 diff --git a/drivers/cpufreq/cpufreq.c b/drivers/cpufreq/cpufreq.c
 --- a/drivers/cpufreq/cpufreq.c
 +++ b/drivers/cpufreq/cpufreq.c
-@@ -2560,7 +2560,6 @@ static int cpufreq_set_policy(struct cpufreq_policy *policy,
+@@ -2569,7 +2569,6 @@ static int cpufreq_set_policy(struct cpufreq_policy *policy,
  		ret = cpufreq_start_governor(policy);
  		if (!ret) {
  			pr_debug("governor change\n");
@@ -53,7 +53,7 @@ diff --git a/drivers/cpufreq/cpufreq.c b/drivers/cpufreq/cpufreq.c
 diff --git a/include/linux/cpufreq.h b/include/linux/cpufreq.h
 --- a/include/linux/cpufreq.h
 +++ b/include/linux/cpufreq.h
-@@ -1016,14 +1016,6 @@ static inline bool policy_has_boost_freq(struct cpufreq_policy *policy)
+@@ -1078,14 +1078,6 @@ static inline int of_perf_domain_get_sharing_cpumask(int pcpu, const char *list_
  }
  #endif
  

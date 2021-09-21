@@ -179,7 +179,7 @@ diff --git a/kernel/locking/rwsem.c b/kernel/locking/rwsem.c
  	/* wait until we successfully acquire the lock */
  	set_current_state(state);
  	for (;;) {
-@@ -1565,6 +1579,7 @@ EXPORT_SYMBOL(up_read);
+@@ -1567,6 +1581,7 @@ EXPORT_SYMBOL(up_read);
  void up_write(struct rw_semaphore *sem)
  {
  	rwsem_release(&sem->dep_map, _RET_IP_);
@@ -187,7 +187,7 @@ diff --git a/kernel/locking/rwsem.c b/kernel/locking/rwsem.c
  	__up_write(sem);
  }
  EXPORT_SYMBOL(up_write);
-@@ -1575,6 +1590,7 @@ EXPORT_SYMBOL(up_write);
+@@ -1577,6 +1592,7 @@ EXPORT_SYMBOL(up_write);
  void downgrade_write(struct rw_semaphore *sem)
  {
  	lock_downgrade(&sem->dep_map, _RET_IP_);

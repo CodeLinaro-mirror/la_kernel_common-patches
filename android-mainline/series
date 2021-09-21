@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 2d338201d5311 Linux v5.14-10448-g2d338201d5311
-# Matches android-mainline 936699ade8cbe ("ANDROID: disable INFINIBAND_QIB from allmodconfig build")
+# Applies onto upstream 6880fa6c56601 Linux v5.15-rc1
+# Matches android-mainline e74ef7cf8f75e ("Merge tag 'v5.15-rc1' into `android-mainline`")
 #
 ANDROID-Revert-Enable-Werror-by-default-for-all-kernel-builds.patch
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -131,7 +131,6 @@ NOUPSTREAM-ANDROID-softirq-Export-irq_handler_entry-tracepoint.patch
 NOUPSTREAM-ANDROID-sched-Export-few-scheduler-symbols-for-vendor-modules.patch
 NOUPSTREAM-ANDROID-Sched-Export-sched_feat_keys-symbol-needed-by-vendor-modules.patch
 NOUPSTREAM-ANDROID-sched-core-Export-symbols-needed-by-modules.patch
-NOUPSTREAM-ANDROID-arch_topology-Export-symbol-for-thermal-pressure-notification.patch
 ANDROID-attribute-page-lock-and-waitqueue-functions-as-sched.patch
 NOUPSTREAM-ANDROID-sched-Export-symbols-for-vendor-EAS-wakup-path-function.patch
 NOUPSTREAM-ANDROID-cpuset-Make-cpusets-restore-on-hotplug.patch

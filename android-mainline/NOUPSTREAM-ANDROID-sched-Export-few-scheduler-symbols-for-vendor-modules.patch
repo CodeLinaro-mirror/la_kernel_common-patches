@@ -19,22 +19,10 @@ Bug: 173468448
 Change-Id: I72fb91c49abe365177acc3006ddd038cdb504188
 Signed-off-by: Pavankumar Kondeti <pkondeti@codeaurora.org>
 ---
- drivers/base/arch_topology.c | 1 +
- kernel/sched/core.c          | 4 ++--
- kernel/sched/sched.h         | 5 +++--
- 3 files changed, 6 insertions(+), 4 deletions(-)
+ kernel/sched/core.c  | 4 ++--
+ kernel/sched/sched.h | 5 +++--
+ 2 files changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/base/arch_topology.c b/drivers/base/arch_topology.c
---- a/drivers/base/arch_topology.c
-+++ b/drivers/base/arch_topology.c
-@@ -152,6 +152,7 @@ void topology_set_freq_scale(const struct cpumask *cpus, unsigned long cur_freq,
- }
- 
- DEFINE_PER_CPU(unsigned long, cpu_scale) = SCHED_CAPACITY_SCALE;
-+EXPORT_PER_CPU_SYMBOL_GPL(cpu_scale);
- 
- void topology_set_cpu_scale(unsigned int cpu, unsigned long capacity)
- {
 diff --git a/kernel/sched/core.c b/kernel/sched/core.c
 --- a/kernel/sched/core.c
 +++ b/kernel/sched/core.c
