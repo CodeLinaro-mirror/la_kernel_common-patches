@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 75b96f0ec5faf Linux v5.14-9738-g75b96f0ec5faf
-# Matches android-mainline df30793b7c7be ("ANDROID: fix export made in "Revert "genirq: Restrict export of irq_to_desc()""")
+# Applies onto upstream 2d7b4cdbb523c Linux v5.14-9811-g2d7b4cdbb523c
+# Matches android-mainline c47abe0f1fadb ("Merge 2d7b4cdbb523 ("Merge tag 'backlight-next-5.15' of git://git.kernel.org/pub/scm/linux/kernel/git/lee/backlight") into android-mainline")
 #
 ANDROID-Revert-Enable-Werror-by-default-for-all-kernel-builds.patch
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
