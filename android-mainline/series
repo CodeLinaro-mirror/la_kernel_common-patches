@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream ac08b1c68d1b1 Linux v5.14-10318-gac08b1c68d1b1
-# Matches android-mainline f318f4a0d7fc2 ("Merge ac08b1c68d1b ("Merge tag 'pci-v5.15-changes' of git://git.kernel.org/pub/scm/linux/kernel/git/helgaas/pci") into android-mainline")
+# Matches android-mainline 58ec8f8eafa89 ("Revert "ANDROID: mm: add get_each_object_track function"")
 #
 ANDROID-Revert-Enable-Werror-by-default-for-all-kernel-builds.patch
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -156,7 +156,6 @@ ANDROID-mm-Throttle-rss_stat-tracepoint.patch
 NOUPSTREAM-ANDROID-GKI-Don-t-compact-data-structures-when-CONFIG_ZSMALLOC-n.patch
 ANDROID-mm-cma-retry-allocations-in-cma_alloc.patch
 NOUPSTREAM-ANDROID-mm-memblock-export-memblock_end_of_DRAM.patch
-NOUPSTREAM-ANDROID-mm-add-get_each_object_track-function.patch
 _____ANNOTATION-security-changes_____.patch
 ANDROID-selinux-modify-RTM_GETLINK-permission.patch
 ANDROID-selinux-modify-RTM_GETNEIGH-TBL.patch
