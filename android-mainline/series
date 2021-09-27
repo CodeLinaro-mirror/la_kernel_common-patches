@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream e4e737bb5c170 Linux v5.15-rc2
-# Matches android-mainline 93c605314b423 ("ANDROID: sched: Add vendor hooks for update_topology")
+# Applies onto upstream 92477dd1faa65 Linux v5.15-rc2-32-g92477dd1faa65
+# Matches android-mainline 2d03f6ec4bd5a ("Merge 92477dd1faa6 ("Merge tag 's390-5.15-ebpf-jit-fixes' of git://git.kernel.org/pub/scm/linux/kernel/git/s390/linux") into android-mainline")
 #
 ANDROID-Revert-arm64-Drop-support-for-CMDLINE_EXTEND.patch
 ANDROID-Revert-Enable-Werror-by-default-for-all-kernel-builds.patch
