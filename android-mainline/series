@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream f9e36107ec704 Linux v5.15-rc2-123-gf9e36107ec704
-# Matches android-mainline af696131413a9 ("ANDROID: fs/fuse: Keep FUSE file times consistent with lower file")
+# Applies onto upstream 7d42e98182586 Linux v5.15-rc2-159-g7d42e98182586
+# Matches android-mainline 48bf4d3b6b773 ("Merge 7d42e9818258 ("Merge tag 'gpio-fixes-for-v5.15-rc3' of git://git.kernel.org/pub/scm/linux/kernel/git/brgl/linux") into android-mainline")
 #
 ANDROID-Revert-arm64-Drop-support-for-CMDLINE_EXTEND.patch
 ANDROID-Revert-Enable-Werror-by-default-for-all-kernel-builds.patch
