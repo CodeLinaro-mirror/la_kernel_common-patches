@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 92477dd1faa65 Linux v5.15-rc2-32-g92477dd1faa65
-# Matches android-mainline 2d03f6ec4bd5a ("Merge 92477dd1faa6 ("Merge tag 's390-5.15-ebpf-jit-fixes' of git://git.kernel.org/pub/scm/linux/kernel/git/s390/linux") into android-mainline")
+# Applies onto upstream 58e2cf5d79461 Linux v5.15-rc2-51-g58e2cf5d79461
+# Matches android-mainline 5b79693625190 ("Merge 58e2cf5d7946 ("init: Revert accidental changes to print irqs_disabled()") into android-mainline")
 #
 ANDROID-Revert-arm64-Drop-support-for-CMDLINE_EXTEND.patch
 ANDROID-Revert-Enable-Werror-by-default-for-all-kernel-builds.patch

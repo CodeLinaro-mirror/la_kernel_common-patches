@@ -35,7 +35,7 @@ Signed-off-by: Siarhei Vishniakou <svv@google.com>
 diff --git a/MAINTAINERS b/MAINTAINERS
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
-@@ -13254,6 +13254,12 @@ W:	http://www.netlab.is.tsukuba.ac.jp/~yokota/izumi/ninja/
+@@ -13253,6 +13253,12 @@ W:	http://www.netlab.is.tsukuba.ac.jp/~yokota/izumi/ninja/
  F:	Documentation/scsi/NinjaSCSI.rst
  F:	drivers/scsi/nsp32*
  
@@ -46,7 +46,7 @@ diff --git a/MAINTAINERS b/MAINTAINERS
 +F:	drivers/hid/hid-nintendo*
 +
  NIOS2 ARCHITECTURE
- M:	Ley Foon Tan <ley.foon.tan@intel.com>
+ M:	Dinh Nguyen <dinguyen@kernel.org>
  S:	Maintained
 diff --git a/drivers/hid/Kconfig b/drivers/hid/Kconfig
 --- a/drivers/hid/Kconfig
