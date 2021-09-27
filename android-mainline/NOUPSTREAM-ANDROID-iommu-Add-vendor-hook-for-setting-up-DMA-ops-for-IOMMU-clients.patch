@@ -59,11 +59,14 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
  
  /*
   * Export tracepoints that act as a bare tracehook (ie: have no trace event
-@@ -111,3 +112,4 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_ftrace_dump_buffer);
+@@ -131,6 +132,7 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_ftrace_dump_buffer);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_cgroup_set_task);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_syscall_prctl_finished);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_cgroup_attach);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_iommu_setup_dma_ops);
+ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_check_preempt_tick);
+ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_check_preempt_wakeup_ignore);
+ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_replace_next_task_fair);
 diff --git a/include/trace/hooks/iommu.h b/include/trace/hooks/iommu.h
 new file mode 100644
 --- /dev/null

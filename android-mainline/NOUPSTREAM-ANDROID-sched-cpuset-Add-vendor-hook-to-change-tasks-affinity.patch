@@ -27,9 +27,9 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_set_sugov_update);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_sched_setaffinity);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_update_cpus_allowed);
- EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_cpu_cgroup_attach);
- EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_cpu_cgroup_can_attach);
- EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_map_util_freq);
+ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_set_task_cpu);
+ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_try_to_wake_up);
+ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_try_to_wake_up_success);
 diff --git a/include/trace/hooks/sched.h b/include/trace/hooks/sched.h
 --- a/include/trace/hooks/sched.h
 +++ b/include/trace/hooks/sched.h
@@ -42,17 +42,17 @@ diff --git a/include/trace/hooks/sched.h b/include/trace/hooks/sched.h
 +		 const struct cpumask *new_mask, int *ret),
 +	TP_ARGS(p, cpus_requested, new_mask, ret), 1);
 +
- struct cgroup_taskset;
- DECLARE_RESTRICTED_HOOK(android_rvh_cpu_cgroup_attach,
- 	TP_PROTO(struct cgroup_taskset *tset),
-@@ -166,6 +171,7 @@ DECLARE_HOOK(android_vh_em_cpu_energy,
+ DECLARE_RESTRICTED_HOOK(android_rvh_set_task_cpu,
+ 	TP_PROTO(struct task_struct *p, unsigned int new_cpu),
+ 	TP_ARGS(p, new_cpu), 1);
+@@ -267,6 +272,7 @@ DECLARE_RESTRICTED_HOOK(android_rvh_replace_next_task_fair,
  #define trace_android_rvh_set_iowait(p, should_iowait_boost)
  #define trace_android_rvh_set_sugov_update(sg_policy, next_freq, should_update)
  #define trace_android_rvh_sched_setaffinity(p, in_mask, retval)
 +#define trace_android_rvh_update_cpus_allowed(p, cpus_requested, new_mask, ret)
  #define trace_android_rvh_cpu_cgroup_attach(tset)
  #endif
- #endif /* _TRACE_HOOK_SCHED_H */
+ 
 diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
 --- a/kernel/cgroup/cpuset.c
 +++ b/kernel/cgroup/cpuset.c

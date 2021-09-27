@@ -62,7 +62,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  #ifdef CONFIG_SMP
  
-@@ -3057,6 +3060,7 @@ void set_task_cpu(struct task_struct *p, unsigned int new_cpu)
+@@ -3058,6 +3061,7 @@ void set_task_cpu(struct task_struct *p, unsigned int new_cpu)
  
  	__set_task_cpu(p, new_cpu);
  }

@@ -1,8 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Yun Hsiang <yun.hsiang@mediatek.com>
 Date: Thu, 13 Aug 2020 14:41:46 +0800
-Subject: NOUPSTREAM: ANDROID: sched: add vendor hook for correcting cpu
- capacity
+Subject: NOUPSTREAM: ANDROID: sched: add vendor hooks to arch_topology
 
 Current CPU capacity is scaled by frequency
 but it will sometime overestimate.
@@ -14,6 +13,7 @@ android_vh_arch_set_freq_scale
 [CPNOTE: 27/05/21] Lee: Vendor related code - maintain forever
 
 Bug: 163935827
+Bug: 200103201
 
 Signed-off-by: Yun Hsiang <yun.hsiang@mediatek.com>
 Change-Id: I054740a7f60301d5a3b085bfa540d52853f5eec5
@@ -21,10 +21,10 @@ Change-Id: I054740a7f60301d5a3b085bfa540d52853f5eec5
            d6d9bb4ff41b ("ANDROID: fix kernelci build break")]
 Signed-off-by: Eric Biggers <ebiggers@google.com>
 ---
- drivers/android/vendor_hooks.c |  2 ++
- drivers/base/arch_topology.c   |  3 +++
- include/trace/hooks/topology.h | 21 +++++++++++++++++++++
- 3 files changed, 26 insertions(+)
+ drivers/android/vendor_hooks.c |  3 +++
+ drivers/base/arch_topology.c   |  4 ++++
+ include/trace/hooks/topology.h | 25 +++++++++++++++++++++++++
+ 3 files changed, 32 insertions(+)
  create mode 100644 include/trace/hooks/topology.h
 
 diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
@@ -46,6 +46,11 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_is_fpsimd_save);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_rwsem_init);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_rwsem_wake);
+@@ -93,3 +95,4 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_check_preempt_tick);
+ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_check_preempt_wakeup_ignore);
+ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_replace_next_task_fair);
+ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_build_sched_domains);
++EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_update_topology_flags_workfn);
 diff --git a/drivers/base/arch_topology.c b/drivers/base/arch_topology.c
 --- a/drivers/base/arch_topology.c
 +++ b/drivers/base/arch_topology.c
@@ -66,11 +71,19 @@ diff --git a/drivers/base/arch_topology.c b/drivers/base/arch_topology.c
  	for_each_cpu(i, cpus)
  		per_cpu(arch_freq_scale, i) = scale;
  }
+@@ -216,6 +219,7 @@ static void update_topology_flags_workfn(struct work_struct *work)
+ {
+ 	update_topology = 1;
+ 	rebuild_sched_domains();
++	trace_android_vh_update_topology_flags_workfn(NULL);
+ 	pr_debug("sched_domain hierarchy rebuilt, flags updated\n");
+ 	update_topology = 0;
+ }
 diff --git a/include/trace/hooks/topology.h b/include/trace/hooks/topology.h
 new file mode 100644
 --- /dev/null
 +++ b/include/trace/hooks/topology.h
-@@ -0,0 +1,21 @@
+@@ -0,0 +1,25 @@
 +/* SPDX-License-Identifier: GPL-2.0 */
 +#undef TRACE_SYSTEM
 +#define TRACE_SYSTEM topology
@@ -88,6 +101,10 @@ new file mode 100644
 +	TP_PROTO(const struct cpumask *cpus, unsigned long freq,
 +		 unsigned long max, unsigned long *scale),
 +	TP_ARGS(cpus, freq, max, scale));
++
++DECLARE_HOOK(android_vh_update_topology_flags_workfn,
++	TP_PROTO(void *unused),
++	TP_ARGS(unused));
 +
 +#endif /* _TRACE_HOOK_TOPOLOGY_H */
 +/* This part must be outside protection */

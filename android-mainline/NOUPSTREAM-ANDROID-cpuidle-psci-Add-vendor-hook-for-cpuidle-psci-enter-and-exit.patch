@@ -31,12 +31,15 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
  
  /*
   * Export tracepoints that act as a bare tracehook (ie: have no trace event
-@@ -129,3 +130,5 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_ptype_head);
+@@ -149,6 +150,8 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_ptype_head);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_kfree_skb);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_timer_calc_index);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_allow_domain_state);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_cpuidle_psci_enter);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_cpuidle_psci_exit);
+ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_check_preempt_tick);
+ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_check_preempt_wakeup_ignore);
+ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_replace_next_task_fair);
 diff --git a/drivers/cpuidle/cpuidle-psci.c b/drivers/cpuidle/cpuidle-psci.c
 --- a/drivers/cpuidle/cpuidle-psci.c
 +++ b/drivers/cpuidle/cpuidle-psci.c

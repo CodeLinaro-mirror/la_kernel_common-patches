@@ -28,6 +28,7 @@ Add vendor hooks for vendor-specific scheduling.
 Bug: 155241766
 Bug: 183306209
 Bug: 183543978
+Bug: 200103201
 
 Change-Id: I926458b0a911d564e5932e200125b12406c2deee
 Signed-off-by: Park Bumgyu <bumgyu.park@samsung.com>
@@ -50,17 +51,19 @@ Signed-off-by: Park Bumgyu <bumgyu.park@samsung.com>
     ANDROID: sched: move vendor hook to check scheduling nice value
 Signed-off-by: Lee Jones <lee.jones@linaro.org>
 ---
- drivers/android/vendor_hooks.c   |  34 +++++++
+ drivers/android/vendor_hooks.c   |  59 +++++++
  include/linux/sched.h            |   2 +
- include/trace/hooks/dtask.h      |  35 +++++++
- include/trace/hooks/sched.h      | 168 +++++++++++++++++++++++++++++++
+ include/trace/hooks/dtask.h      |  35 ++++
+ include/trace/hooks/sched.h      | 270 +++++++++++++++++++++++++++++++
  kernel/locking/mutex.c           |   1 -
- kernel/locking/rwsem.c           |   7 ++
- kernel/sched/core.c              |  43 +++++++-
- kernel/sched/cpufreq_schedutil.c |  15 ++-
- kernel/sched/fair.c              |  73 +++++++++++++-
- kernel/sched/rt.c                |  23 ++++-
- 10 files changed, 389 insertions(+), 12 deletions(-)
+ kernel/locking/rwsem.c           |   7 +
+ kernel/sched/core.c              |  81 +++++++++-
+ kernel/sched/cpufreq_schedutil.c |  15 +-
+ kernel/sched/cputime.c           |   3 +
+ kernel/sched/fair.c              |  94 ++++++++++-
+ kernel/sched/rt.c                |  23 ++-
+ kernel/sched/topology.c          |  12 +-
+ 12 files changed, 585 insertions(+), 17 deletions(-)
  create mode 100644 include/trace/hooks/dtask.h
  create mode 100644 include/trace/hooks/sched.h
 
@@ -79,7 +82,7 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
  #include <trace/hooks/mpam.h>
  #include <trace/hooks/wqlockup.h>
  #include <trace/hooks/debug.h>
-@@ -20,14 +22,46 @@
+@@ -20,14 +22,71 @@
   * Export tracepoints that act as a bare tracehook (ie: have no trace event
   * associated with them) to allow external modules to probe them.
   */
@@ -122,10 +125,35 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_set_iowait);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_set_sugov_update);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_sched_setaffinity);
++EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_set_task_cpu);
++EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_try_to_wake_up);
++EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_try_to_wake_up_success);
++EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_sched_fork);
++EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_wake_up_new_task);
++EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_new_task_stats);
++EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_flush_task);
++EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_tick_entry);
++EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_schedule);
++EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_sched_cpu_starting);
++EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_sched_cpu_dying);
++EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_account_irq);
++EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_place_entity);
++EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_build_perf_domains);
++EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_update_cpu_capacity);
++EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_update_misfit_status);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_cpu_cgroup_attach);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_cpu_cgroup_can_attach);
++EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_cpu_cgroup_online);
++EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_sched_fork_init);
++EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_ttwu_cond);
++EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_schedule_bug);
++EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_sched_exec);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_map_util_freq);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_em_cpu_energy);
++EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_check_preempt_tick);
++EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_check_preempt_wakeup_ignore);
++EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_replace_next_task_fair);
++EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_build_sched_domains);
 diff --git a/include/linux/sched.h b/include/linux/sched.h
 --- a/include/linux/sched.h
 +++ b/include/linux/sched.h
@@ -141,7 +169,7 @@ diff --git a/include/linux/sched.h b/include/linux/sched.h
  	struct callback_head		mce_kill_me;
  	int				mce_count;
  #endif
-+	ANDROID_VENDOR_DATA_ARRAY(1, 2);
++	ANDROID_OEM_DATA_ARRAY(1, 2);
  
  #ifdef CONFIG_KRETPROBES
  	struct llist_head               kretprobe_instances;
@@ -189,7 +217,7 @@ diff --git a/include/trace/hooks/sched.h b/include/trace/hooks/sched.h
 new file mode 100644
 --- /dev/null
 +++ b/include/trace/hooks/sched.h
-@@ -0,0 +1,168 @@
+@@ -0,0 +1,270 @@
 +/* SPDX-License-Identifier: GPL-2.0 */
 +#undef TRACE_SYSTEM
 +#define TRACE_SYSTEM sched
@@ -308,6 +336,71 @@ new file mode 100644
 +	TP_PROTO(struct task_struct *p, const struct cpumask *in_mask, int *retval),
 +	TP_ARGS(p, in_mask, retval), 1);
 +
++DECLARE_RESTRICTED_HOOK(android_rvh_set_task_cpu,
++	TP_PROTO(struct task_struct *p, unsigned int new_cpu),
++	TP_ARGS(p, new_cpu), 1);
++
++DECLARE_RESTRICTED_HOOK(android_rvh_try_to_wake_up,
++	TP_PROTO(struct task_struct *p),
++	TP_ARGS(p), 1);
++
++DECLARE_RESTRICTED_HOOK(android_rvh_try_to_wake_up_success,
++	TP_PROTO(struct task_struct *p),
++	TP_ARGS(p), 1);
++
++DECLARE_RESTRICTED_HOOK(android_rvh_sched_fork,
++	TP_PROTO(struct task_struct *p),
++	TP_ARGS(p), 1);
++
++DECLARE_RESTRICTED_HOOK(android_rvh_wake_up_new_task,
++	TP_PROTO(struct task_struct *p),
++	TP_ARGS(p), 1);
++
++DECLARE_RESTRICTED_HOOK(android_rvh_new_task_stats,
++	TP_PROTO(struct task_struct *p),
++	TP_ARGS(p), 1);
++
++DECLARE_RESTRICTED_HOOK(android_rvh_flush_task,
++	TP_PROTO(struct task_struct *prev),
++	TP_ARGS(prev), 1);
++
++DECLARE_RESTRICTED_HOOK(android_rvh_tick_entry,
++	TP_PROTO(struct rq *rq),
++	TP_ARGS(rq), 1);
++
++DECLARE_RESTRICTED_HOOK(android_rvh_schedule,
++	TP_PROTO(struct task_struct *prev, struct task_struct *next, struct rq *rq),
++	TP_ARGS(prev, next, rq), 1);
++
++DECLARE_RESTRICTED_HOOK(android_rvh_sched_cpu_starting,
++	TP_PROTO(int cpu),
++	TP_ARGS(cpu), 1);
++
++DECLARE_RESTRICTED_HOOK(android_rvh_sched_cpu_dying,
++	TP_PROTO(int cpu),
++	TP_ARGS(cpu), 1);
++
++DECLARE_RESTRICTED_HOOK(android_rvh_account_irq,
++	TP_PROTO(struct task_struct *curr, int cpu, s64 delta),
++	TP_ARGS(curr, cpu, delta), 1);
++
++struct sched_entity;
++DECLARE_RESTRICTED_HOOK(android_rvh_place_entity,
++	TP_PROTO(struct cfs_rq *cfs_rq, struct sched_entity *se, int initial, u64 vruntime),
++	TP_ARGS(cfs_rq, se, initial, vruntime), 1);
++
++DECLARE_RESTRICTED_HOOK(android_rvh_build_perf_domains,
++	TP_PROTO(bool *eas_check),
++	TP_ARGS(eas_check), 1);
++
++DECLARE_RESTRICTED_HOOK(android_rvh_update_cpu_capacity,
++	TP_PROTO(int cpu, unsigned long *capacity),
++	TP_ARGS(cpu, capacity), 1);
++
++DECLARE_RESTRICTED_HOOK(android_rvh_update_misfit_status,
++	TP_PROTO(struct task_struct *p, struct rq *rq, bool *need_update),
++	TP_ARGS(p, rq, need_update), 1);
++
 +struct cgroup_taskset;
 +DECLARE_RESTRICTED_HOOK(android_rvh_cpu_cgroup_attach,
 +	TP_PROTO(struct cgroup_taskset *tset),
@@ -316,6 +409,27 @@ new file mode 100644
 +DECLARE_RESTRICTED_HOOK(android_rvh_cpu_cgroup_can_attach,
 +	TP_PROTO(struct cgroup_taskset *tset, int *retval),
 +	TP_ARGS(tset, retval), 1);
++
++struct cgroup_subsys_state;
++DECLARE_RESTRICTED_HOOK(android_rvh_cpu_cgroup_online,
++	TP_PROTO(struct cgroup_subsys_state *css),
++	TP_ARGS(css), 1);
++
++DECLARE_RESTRICTED_HOOK(android_rvh_sched_fork_init,
++	TP_PROTO(struct task_struct *p),
++	TP_ARGS(p), 1);
++
++DECLARE_RESTRICTED_HOOK(android_rvh_ttwu_cond,
++	TP_PROTO(bool *cond),
++	TP_ARGS(cond), 1);
++
++DECLARE_RESTRICTED_HOOK(android_rvh_schedule_bug,
++	TP_PROTO(void *unused),
++	TP_ARGS(unused), 1);
++
++DECLARE_RESTRICTED_HOOK(android_rvh_sched_exec,
++	TP_PROTO(bool *cond),
++	TP_ARGS(cond), 1);
 +
 +DECLARE_HOOK(android_vh_map_util_freq,
 +	TP_PROTO(unsigned long util, unsigned long freq,
@@ -328,6 +442,21 @@ new file mode 100644
 +		unsigned long max_util, unsigned long sum_util,
 +		unsigned long *energy),
 +	TP_ARGS(pd, max_util, sum_util, energy));
++
++DECLARE_HOOK(android_vh_build_sched_domains,
++	TP_PROTO(bool has_asym),
++	TP_ARGS(has_asym));
++DECLARE_RESTRICTED_HOOK(android_rvh_check_preempt_tick,
++	TP_PROTO(struct task_struct *p, unsigned long *ideal_runtime, bool *skip_preempt),
++	TP_ARGS(p, ideal_runtime, skip_preempt), 1);
++DECLARE_RESTRICTED_HOOK(android_rvh_check_preempt_wakeup_ignore,
++	TP_PROTO(struct task_struct *p, bool *ignore),
++	TP_ARGS(p, ignore), 1);
++DECLARE_RESTRICTED_HOOK(android_rvh_replace_next_task_fair,
++	TP_PROTO(struct rq *rq, struct task_struct **p, struct sched_entity **se,
++		 bool *repick, bool simple),
++	TP_ARGS(rq, p, se, repick, simple), 1);
++
 +#else
 +#define trace_android_rvh_select_task_rq_fair(p, prev_cpu, sd_flag, wake_flags, new_cpu)
 +#define trace_android_rvh_select_task_rq_rt(p, prev_cpu, sd_flag, wake_flags, new_cpu)
@@ -355,6 +484,7 @@ new file mode 100644
 +#define trace_android_rvh_sched_setaffinity(p, in_mask, retval)
 +#define trace_android_rvh_cpu_cgroup_attach(tset)
 +#endif
++
 +#endif /* _TRACE_HOOK_SCHED_H */
 +/* This part must be outside protection */
 +#include <trace/define_trace.h>
@@ -483,7 +613,15 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  	rq = cpu_rq(new_cpu);
  
  	rq_lock(rq, rf);
-@@ -3318,7 +3335,11 @@ static int select_fallback_rq(int cpu, struct task_struct *p)
+@@ -3036,6 +3053,7 @@ void set_task_cpu(struct task_struct *p, unsigned int new_cpu)
+ 		p->se.nr_migrations++;
+ 		rseq_migrate(p);
+ 		perf_event_task_migrate(p);
++		trace_android_rvh_set_task_cpu(p, new_cpu);
+ 	}
+ 
+ 	__set_task_cpu(p, new_cpu);
+@@ -3318,7 +3336,11 @@ static int select_fallback_rq(int cpu, struct task_struct *p)
  	int nid = cpu_to_node(cpu);
  	const struct cpumask *nodemask = NULL;
  	enum { cpuset, possible, fail } state = cpuset;
@@ -496,7 +634,60 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  	/*
  	 * If the node that the CPU is on has been offlined, cpu_to_node()
-@@ -4342,6 +4363,7 @@ int sched_fork(unsigned long clone_flags, struct task_struct *p)
+@@ -3740,7 +3762,12 @@ static inline bool ttwu_queue_cond(int cpu, int wake_flags)
+ 
+ static bool ttwu_queue_wakelist(struct task_struct *p, int cpu, int wake_flags)
+ {
+-	if (sched_feat(TTWU_QUEUE) && ttwu_queue_cond(cpu, wake_flags)) {
++	bool cond = false;
++
++	trace_android_rvh_ttwu_cond(&cond);
++
++	if ((sched_feat(TTWU_QUEUE) && ttwu_queue_cond(cpu, wake_flags)) ||
++			cond) {
+ 		if (WARN_ON_ONCE(cpu == smp_processor_id()))
+ 			return false;
+ 
+@@ -4079,6 +4106,8 @@ try_to_wake_up(struct task_struct *p, unsigned int state, int wake_flags)
+ 	 */
+ 	smp_cond_load_acquire(&p->on_cpu, !VAL);
+ 
++	trace_android_rvh_try_to_wake_up(p);
++
+ 	cpu = select_task_rq(p, p->wake_cpu, wake_flags | WF_TTWU);
+ 	if (task_cpu(p) != cpu) {
+ 		if (p->in_iowait) {
+@@ -4098,8 +4127,10 @@ try_to_wake_up(struct task_struct *p, unsigned int state, int wake_flags)
+ unlock:
+ 	raw_spin_unlock_irqrestore(&p->pi_lock, flags);
+ out:
+-	if (success)
++	if (success) {
++		trace_android_rvh_try_to_wake_up_success(p);
+ 		ttwu_stat(p, task_cpu(p), wake_flags);
++	}
+ 	preempt_enable();
+ 
+ 	return success;
+@@ -4194,6 +4225,8 @@ static void __sched_fork(unsigned long clone_flags, struct task_struct *p)
+ 	p->se.cfs_rq			= NULL;
+ #endif
+ 
++	trace_android_rvh_sched_fork_init(p);
++
+ #ifdef CONFIG_SCHEDSTATS
+ 	/* Even if schedstat is disabled, there should not be garbage */
+ 	memset(&p->se.statistics, 0, sizeof(p->se.statistics));
+@@ -4330,6 +4363,8 @@ int sched_fork(unsigned long clone_flags, struct task_struct *p)
+ {
+ 	unsigned long flags;
+ 
++	trace_android_rvh_sched_fork(p);
++
+ 	__sched_fork(clone_flags, p);
+ 	/*
+ 	 * We mark the process as NEW here. This guarantees that
+@@ -4342,6 +4377,7 @@ int sched_fork(unsigned long clone_flags, struct task_struct *p)
  	 * Make sure we do not leak PI boosting priority to the child.
  	 */
  	p->prio = current->normal_prio;
@@ -504,7 +695,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  	uclamp_fork(p);
  
-@@ -4374,6 +4396,7 @@ int sched_fork(unsigned long clone_flags, struct task_struct *p)
+@@ -4374,6 +4410,7 @@ int sched_fork(unsigned long clone_flags, struct task_struct *p)
  		p->sched_class = &fair_sched_class;
  
  	init_entity_runnable_average(&p->se);
@@ -512,7 +703,52 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  	/*
  	 * The child is not yet in the pid-hash so no cgroup attach races,
-@@ -5224,6 +5247,8 @@ void scheduler_tick(void)
+@@ -4441,6 +4478,8 @@ void wake_up_new_task(struct task_struct *p)
+ 	struct rq_flags rf;
+ 	struct rq *rq;
+ 
++	trace_android_rvh_wake_up_new_task(p);
++
+ 	raw_spin_lock_irqsave(&p->pi_lock, rf.flags);
+ 	WRITE_ONCE(p->__state, TASK_RUNNING);
+ #ifdef CONFIG_SMP
+@@ -4459,6 +4498,7 @@ void wake_up_new_task(struct task_struct *p)
+ 	rq = __task_rq_lock(p, &rf);
+ 	update_rq_clock(rq);
+ 	post_init_entity_util_avg(p);
++	trace_android_rvh_new_task_stats(p);
+ 
+ 	activate_task(rq, p, ENQUEUE_NOCLOCK);
+ 	trace_sched_wakeup_new(p);
+@@ -4847,6 +4887,7 @@ static struct rq *finish_task_switch(struct task_struct *prev)
+ 		 * task and put them back on the free list.
+ 		 */
+ 		kprobe_flush_task(prev);
++		trace_android_rvh_flush_task(prev);
+ 
+ 		/* Task is done with its stack. */
+ 		put_task_stack(prev);
+@@ -5052,6 +5093,11 @@ void sched_exec(void)
+ 	struct task_struct *p = current;
+ 	unsigned long flags;
+ 	int dest_cpu;
++	bool cond = false;
++
++	trace_android_rvh_sched_exec(&cond);
++	if (cond)
++		return;
+ 
+ 	raw_spin_lock_irqsave(&p->pi_lock, flags);
+ 	dest_cpu = p->sched_class->select_task_rq(p, task_cpu(p), WF_EXEC);
+@@ -5205,6 +5251,7 @@ void scheduler_tick(void)
+ 
+ 	rq_lock(rq, &rf);
+ 
++	trace_android_rvh_tick_entry(rq);
+ 	update_rq_clock(rq);
+ 	thermal_pressure = arch_scale_thermal_pressure(cpu_of(rq));
+ 	update_thermal_load_avg(rq_clock_thermal(rq), rq, thermal_pressure);
+@@ -5224,6 +5271,8 @@ void scheduler_tick(void)
  	rq->idle_balance = idle_cpu(cpu);
  	trigger_load_balance(rq);
  #endif
@@ -521,7 +757,24 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  }
  
  #ifdef CONFIG_NO_HZ_FULL
-@@ -6748,6 +6773,7 @@ void rt_mutex_setprio(struct task_struct *p, struct task_struct *pi_task)
+@@ -5480,6 +5529,8 @@ static noinline void __schedule_bug(struct task_struct *prev)
+ 	if (panic_on_warn)
+ 		panic("scheduling while atomic\n");
+ 
++	trace_android_rvh_schedule_bug(prev);
++
+ 	dump_stack();
+ 	add_taint(TAINT_WARN, LOCKDEP_STILL_OK);
+ }
+@@ -6255,6 +6306,7 @@ static void __sched notrace __schedule(unsigned int sched_mode)
+ 	rq->last_seen_need_resched_ns = 0;
+ #endif
+ 
++	trace_android_rvh_schedule(prev, next, rq);
+ 	if (likely(prev != next)) {
+ 		rq->nr_switches++;
+ 		/*
+@@ -6748,6 +6800,7 @@ void rt_mutex_setprio(struct task_struct *p, struct task_struct *pi_task)
  	struct rq_flags rf;
  	struct rq *rq;
  
@@ -529,7 +782,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  	/* XXX used to be waiter->prio, not waiter->task->prio */
  	prio = __rt_effective_prio(pi_task, p->normal_prio);
  
-@@ -6866,12 +6892,13 @@ static inline int rt_effective_prio(struct task_struct *p, int prio)
+@@ -6866,12 +6919,13 @@ static inline int rt_effective_prio(struct task_struct *p, int prio)
  
  void set_user_nice(struct task_struct *p, long nice)
  {
@@ -545,7 +798,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  		return;
  	/*
  	 * We have to be careful, if called from sys_setpriority(),
-@@ -7995,6 +8022,8 @@ long sched_setaffinity(pid_t pid, const struct cpumask *in_mask)
+@@ -7995,6 +8049,8 @@ long sched_setaffinity(pid_t pid, const struct cpumask *in_mask)
  		goto out_put_task;
  
  	retval = __sched_setaffinity(p, in_mask);
@@ -554,7 +807,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  out_put_task:
  	put_task_struct(p);
  	return retval;
-@@ -8528,6 +8557,7 @@ void sched_show_task(struct task_struct *p)
+@@ -8528,6 +8584,7 @@ void sched_show_task(struct task_struct *p)
  
  	print_worker_info(KERN_INFO, p);
  	print_stop_info(KERN_INFO, p);
@@ -562,7 +815,42 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  	show_stack(p, NULL, KERN_INFO);
  	put_task_stack(p);
  }
-@@ -9939,6 +9969,9 @@ static int cpu_cgroup_can_attach(struct cgroup_taskset *tset)
+@@ -9124,6 +9181,7 @@ int sched_cpu_starting(unsigned int cpu)
+ 	sched_core_cpu_starting(cpu);
+ 	sched_rq_cpu_starting(cpu);
+ 	sched_tick_start(cpu);
++	trace_android_rvh_sched_cpu_starting(cpu);
+ 	return 0;
+ }
+ 
+@@ -9197,6 +9255,8 @@ int sched_cpu_dying(unsigned int cpu)
+ 	}
+ 	rq_unlock_irqrestore(rq, &rf);
+ 
++	trace_android_rvh_sched_cpu_dying(cpu);
++
+ 	calc_load_migrate(rq);
+ 	update_max_interval();
+ 	hrtick_clear(rq);
+@@ -9521,6 +9581,9 @@ void ___might_sleep(const char *file, int line, int preempt_offset)
+ 		pr_err("Preemption disabled at:");
+ 		print_ip_sym(KERN_ERR, preempt_disable_ip);
+ 	}
++
++	trace_android_rvh_schedule_bug(NULL);
++
+ 	dump_stack();
+ 	add_taint(TAINT_WARN, LOCKDEP_STILL_OK);
+ }
+@@ -9874,6 +9937,7 @@ static int cpu_cgroup_css_online(struct cgroup_subsys_state *css)
+ 	mutex_unlock(&uclamp_mutex);
+ #endif
+ 
++	trace_android_rvh_cpu_cgroup_online(css);
+ 	return 0;
+ }
+ 
+@@ -9939,6 +10003,9 @@ static int cpu_cgroup_can_attach(struct cgroup_taskset *tset)
  		if (ret)
  			break;
  	}
@@ -572,7 +860,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  	return ret;
  }
  
-@@ -9949,6 +9982,8 @@ static void cpu_cgroup_attach(struct cgroup_taskset *tset)
+@@ -9949,6 +10016,8 @@ static void cpu_cgroup_attach(struct cgroup_taskset *tset)
  
  	cgroup_taskset_for_each(task, css, tset)
  		sched_move_task(task);
@@ -634,6 +922,26 @@ diff --git a/kernel/sched/cpufreq_schedutil.c b/kernel/sched/cpufreq_schedutil.c
  	kthread_init_work(&sg_policy->work, sugov_work);
  	kthread_init_worker(&sg_policy->worker);
  	thread = kthread_create(kthread_worker_fn, &sg_policy->worker,
+diff --git a/kernel/sched/cputime.c b/kernel/sched/cputime.c
+--- a/kernel/sched/cputime.c
++++ b/kernel/sched/cputime.c
+@@ -3,6 +3,7 @@
+  * Simple CPU accounting cgroup controller
+  */
+ #include "sched.h"
++#include <trace/hooks/sched.h>
+ 
+ #ifdef CONFIG_IRQ_TIME_ACCOUNTING
+ 
+@@ -72,6 +73,8 @@ void irqtime_account_irq(struct task_struct *curr, unsigned int offset)
+ 		irqtime_account_delta(irqtime, delta, CPUTIME_IRQ);
+ 	else if ((pc & SOFTIRQ_OFFSET) && curr != this_cpu_ksoftirqd())
+ 		irqtime_account_delta(irqtime, delta, CPUTIME_SOFTIRQ);
++
++	trace_android_rvh_account_irq(curr, cpu, delta);
+ }
+ 
+ static u64 irqtime_tick_accounted(u64 maxtime)
 diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
 --- a/kernel/sched/fair.c
 +++ b/kernel/sched/fair.c
@@ -646,7 +954,41 @@ diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
  /*
   * Targeted preemption latency for CPU-bound tasks:
   *
-@@ -5592,6 +5594,7 @@ enqueue_task_fair(struct rq *rq, struct task_struct *p, int flags)
+@@ -4117,7 +4119,10 @@ static inline int task_fits_capacity(struct task_struct *p, long capacity)
+ 
+ static inline void update_misfit_status(struct task_struct *p, struct rq *rq)
+ {
+-	if (!static_branch_unlikely(&sched_asym_cpucapacity))
++	bool need_update = true;
++
++	trace_android_rvh_update_misfit_status(p, rq, &need_update);
++	if (!static_branch_unlikely(&sched_asym_cpucapacity) || !need_update)
+ 		return;
+ 
+ 	if (!p || p->nr_cpus_allowed == 1) {
+@@ -4221,6 +4226,7 @@ place_entity(struct cfs_rq *cfs_rq, struct sched_entity *se, int initial)
+ 
+ 	/* ensure we never gain time by being placed backwards. */
+ 	se->vruntime = max_vruntime(se->vruntime, vruntime);
++	trace_android_rvh_place_entity(cfs_rq, se, initial, vruntime);
+ }
+ 
+ static void check_enqueue_throttle(struct cfs_rq *cfs_rq);
+@@ -4444,9 +4450,13 @@ check_preempt_tick(struct cfs_rq *cfs_rq, struct sched_entity *curr)
+ 	unsigned long ideal_runtime, delta_exec;
+ 	struct sched_entity *se;
+ 	s64 delta;
++	bool skip_preempt = false;
+ 
+ 	ideal_runtime = sched_slice(cfs_rq, curr);
+ 	delta_exec = curr->sum_exec_runtime - curr->prev_sum_exec_runtime;
++	trace_android_rvh_check_preempt_tick(current, &ideal_runtime, &skip_preempt);
++	if (skip_preempt)
++		return;
+ 	if (delta_exec > ideal_runtime) {
+ 		resched_curr(rq_of(cfs_rq));
+ 		/*
+@@ -5592,6 +5602,7 @@ enqueue_task_fair(struct rq *rq, struct task_struct *p, int flags)
  	struct sched_entity *se = &p->se;
  	int idle_h_nr_running = task_has_idle_policy(p);
  	int task_new = !(flags & ENQUEUE_WAKEUP);
@@ -654,7 +996,7 @@ diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
  
  	/*
  	 * The code below (indirectly) updates schedutil which looks at
-@@ -5606,7 +5609,9 @@ enqueue_task_fair(struct rq *rq, struct task_struct *p, int flags)
+@@ -5606,7 +5617,9 @@ enqueue_task_fair(struct rq *rq, struct task_struct *p, int flags)
  	 * utilization updates, so do it here explicitly with the IOWAIT flag
  	 * passed.
  	 */
@@ -665,7 +1007,7 @@ diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
  		cpufreq_update_util(rq, SCHED_CPUFREQ_IOWAIT);
  
  	for_each_sched_entity(se) {
-@@ -6681,6 +6686,7 @@ compute_energy(struct task_struct *p, int dst_cpu, struct perf_domain *pd)
+@@ -6681,6 +6694,7 @@ compute_energy(struct task_struct *p, int dst_cpu, struct perf_domain *pd)
  	unsigned long cpu_cap = arch_scale_cpu_capacity(cpumask_first(pd_mask));
  	unsigned long max_util = 0, sum_util = 0;
  	unsigned long _cpu_cap = cpu_cap;
@@ -673,7 +1015,7 @@ diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
  	int cpu;
  
  	_cpu_cap -= arch_scale_thermal_pressure(cpumask_first(pd_mask));
-@@ -6737,7 +6743,11 @@ compute_energy(struct task_struct *p, int dst_cpu, struct perf_domain *pd)
+@@ -6737,7 +6751,11 @@ compute_energy(struct task_struct *p, int dst_cpu, struct perf_domain *pd)
  		max_util = max(max_util, min(cpu_util, _cpu_cap));
  	}
  
@@ -686,7 +1028,7 @@ diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
  }
  
  /*
-@@ -6787,6 +6797,12 @@ static int find_energy_efficient_cpu(struct task_struct *p, int prev_cpu)
+@@ -6787,6 +6805,12 @@ static int find_energy_efficient_cpu(struct task_struct *p, int prev_cpu)
  	unsigned long cpu_cap, util, base_energy = 0;
  	struct sched_domain *sd;
  	struct perf_domain *pd;
@@ -699,7 +1041,7 @@ diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
  
  	rcu_read_lock();
  	pd = rcu_dereference(rd->pd);
-@@ -6805,7 +6821,6 @@ static int find_energy_efficient_cpu(struct task_struct *p, int prev_cpu)
+@@ -6805,7 +6829,6 @@ static int find_energy_efficient_cpu(struct task_struct *p, int prev_cpu)
  
  	target = prev_cpu;
  
@@ -707,7 +1049,7 @@ diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
  	if (!task_util_est(p))
  		goto unlock;
  
-@@ -6912,9 +6927,18 @@ select_task_rq_fair(struct task_struct *p, int prev_cpu, int wake_flags)
+@@ -6912,9 +6935,18 @@ select_task_rq_fair(struct task_struct *p, int prev_cpu, int wake_flags)
  	int cpu = smp_processor_id();
  	int new_cpu = prev_cpu;
  	int want_affine = 0;
@@ -726,7 +1068,48 @@ diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
  	/*
  	 * required for stable ->cpus_allowed
  	 */
-@@ -7668,6 +7692,7 @@ struct lb_env {
+@@ -7132,9 +7164,13 @@ static void check_preempt_wakeup(struct rq *rq, struct task_struct *p, int wake_
+ 	int scale = cfs_rq->nr_running >= sched_nr_latency;
+ 	int next_buddy_marked = 0;
+ 	int cse_is_idle, pse_is_idle;
++	bool ignore = false;
+ 
+ 	if (unlikely(se == pse))
+ 		return;
++	trace_android_rvh_check_preempt_wakeup_ignore(curr, &ignore);
++	if (ignore)
++		return;
+ 
+ 	/*
+ 	 * This is possible from callers such as attach_tasks(), in which we
+@@ -7261,6 +7297,7 @@ pick_next_task_fair(struct rq *rq, struct task_struct *prev, struct rq_flags *rf
+ 	struct sched_entity *se;
+ 	struct task_struct *p;
+ 	int new_tasks;
++	bool repick = false;
+ 
+ again:
+ 	if (!sched_fair_runnable(rq))
+@@ -7314,6 +7351,7 @@ pick_next_task_fair(struct rq *rq, struct task_struct *prev, struct rq_flags *rf
+ 	} while (cfs_rq);
+ 
+ 	p = task_of(se);
++	trace_android_rvh_replace_next_task_fair(rq, &p, &se, &repick, false);
+ 
+ 	/*
+ 	 * Since we haven't yet done put_prev_entity and if the selected task
+@@ -7347,6 +7385,10 @@ pick_next_task_fair(struct rq *rq, struct task_struct *prev, struct rq_flags *rf
+ 	if (prev)
+ 		put_prev_task(rq, prev);
+ 
++	trace_android_rvh_replace_next_task_fair(rq, &p, &se, &repick, true);
++	if (repick)
++		goto done;
++
+ 	do {
+ 		se = pick_next_entity(cfs_rq, NULL);
+ 		set_next_entity(cfs_rq, se);
+@@ -7668,6 +7710,7 @@ struct lb_env {
  	enum fbq_type		fbq_type;
  	enum migration_type	migration_type;
  	struct list_head	tasks;
@@ -734,7 +1117,7 @@ diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
  };
  
  /*
-@@ -7782,9 +7807,14 @@ static
+@@ -7782,9 +7825,14 @@ static
  int can_migrate_task(struct task_struct *p, struct lb_env *env)
  {
  	int tsk_cache_hot;
@@ -749,7 +1132,7 @@ diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
  	/*
  	 * We do not migrate tasks that are:
  	 * 1) throttled_lb_pair, or
-@@ -7872,8 +7902,20 @@ int can_migrate_task(struct task_struct *p, struct lb_env *env)
+@@ -7872,8 +7920,20 @@ int can_migrate_task(struct task_struct *p, struct lb_env *env)
   */
  static void detach_task(struct task_struct *p, struct lb_env *env)
  {
@@ -770,7 +1153,15 @@ diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
  	deactivate_task(env->src_rq, p, DEQUEUE_NOCLOCK);
  	set_task_cpu(p, env->dst_cpu);
  }
-@@ -9430,8 +9472,12 @@ static struct sched_group *find_busiest_group(struct lb_env *env)
+@@ -8399,6 +8459,7 @@ static void update_cpu_capacity(struct sched_domain *sd, int cpu)
+ 	if (!capacity)
+ 		capacity = 1;
+ 
++	trace_android_rvh_update_cpu_capacity(cpu, &capacity);
+ 	cpu_rq(cpu)->cpu_capacity = capacity;
+ 	trace_sched_cpu_capacity_tp(cpu_rq(cpu));
+ 
+@@ -9430,8 +9491,12 @@ static struct sched_group *find_busiest_group(struct lb_env *env)
  
  	if (sched_energy_enabled()) {
  		struct root_domain *rd = env->dst_rq->rd;
@@ -784,7 +1175,7 @@ diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
  			goto out_balanced;
  	}
  
-@@ -9550,7 +9596,12 @@ static struct rq *find_busiest_queue(struct lb_env *env,
+@@ -9550,7 +9615,12 @@ static struct rq *find_busiest_queue(struct lb_env *env,
  	struct rq *busiest = NULL, *rq;
  	unsigned long busiest_util = 0, busiest_load = 0, busiest_capacity = 1;
  	unsigned int busiest_nr = 0;
@@ -798,7 +1189,7 @@ diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
  
  	for_each_cpu_and(i, sched_group_span(group), env->cpus) {
  		unsigned long capacity, load, util;
-@@ -9841,6 +9892,7 @@ static int load_balance(int this_cpu, struct rq *this_rq,
+@@ -9841,6 +9911,7 @@ static int load_balance(int this_cpu, struct rq *this_rq,
  
  more_balance:
  		rq_lock_irqsave(busiest, &rf);
@@ -806,7 +1197,7 @@ diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
  		update_rq_clock(busiest);
  
  		/*
-@@ -10134,6 +10186,7 @@ static int active_load_balance_cpu_stop(void *data)
+@@ -10134,6 +10205,7 @@ static int active_load_balance_cpu_stop(void *data)
  			.src_rq		= busiest_rq,
  			.idle		= CPU_IDLE,
  			.flags		= LBF_ACTIVE_LB,
@@ -814,7 +1205,7 @@ diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
  		};
  
  		schedstat_inc(sd->alb_count);
-@@ -10346,6 +10399,7 @@ static void nohz_balancer_kick(struct rq *rq)
+@@ -10346,6 +10418,7 @@ static void nohz_balancer_kick(struct rq *rq)
  	struct sched_domain *sd;
  	int nr_busy, i, cpu = rq->cpu;
  	unsigned int flags = 0;
@@ -822,7 +1213,7 @@ diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
  
  	if (unlikely(rq->idle_balance))
  		return;
-@@ -10370,6 +10424,10 @@ static void nohz_balancer_kick(struct rq *rq)
+@@ -10370,6 +10443,10 @@ static void nohz_balancer_kick(struct rq *rq)
  	if (time_before(now, nohz.next_balance))
  		goto out;
  
@@ -833,7 +1224,7 @@ diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
  	if (rq->nr_running >= 2) {
  		flags = NOHZ_KICK_MASK;
  		goto out;
-@@ -10762,6 +10820,11 @@ static int newidle_balance(struct rq *this_rq, struct rq_flags *rf)
+@@ -10762,6 +10839,11 @@ static int newidle_balance(struct rq *this_rq, struct rq_flags *rf)
  	struct sched_domain *sd;
  	int pulled_task = 0;
  	u64 curr_cost = 0;
@@ -909,3 +1300,43 @@ diff --git a/kernel/sched/rt.c b/kernel/sched/rt.c
  	/*
  	 * At this point we have built a mask of CPUs representing the
  	 * lowest priority tasks in the system.  Now we want to elect
+diff --git a/kernel/sched/topology.c b/kernel/sched/topology.c
+--- a/kernel/sched/topology.c
++++ b/kernel/sched/topology.c
+@@ -4,6 +4,8 @@
+  */
+ #include "sched.h"
+ 
++#include <trace/hooks/sched.h>
++
+ DEFINE_MUTEX(sched_domains_mutex);
+ 
+ /* Protected by sched_domains_mutex: */
+@@ -357,12 +359,17 @@ static bool build_perf_domains(const struct cpumask *cpu_map)
+ 	struct root_domain *rd = cpu_rq(cpu)->rd;
+ 	struct cpufreq_policy *policy;
+ 	struct cpufreq_governor *gov;
++	bool eas_check = false;
+ 
+ 	if (!sysctl_sched_energy_aware)
+ 		goto free;
+ 
+-	/* EAS is enabled for asymmetric CPU capacity topologies. */
+-	if (!per_cpu(sd_asym_cpucapacity, cpu)) {
++	/*
++	 * EAS is enabled for asymmetric CPU capacity topologies.
++	 * Allow vendor to override if desired.
++	 */
++	trace_android_rvh_build_perf_domains(&eas_check);
++	if (!per_cpu(sd_asym_cpucapacity, cpu) && !eas_check) {
+ 		if (sched_debug()) {
+ 			pr_info("rd %*pbl: CPUs do not have asymmetric capacities\n",
+ 					cpumask_pr_args(cpu_map));
+@@ -2259,6 +2266,7 @@ build_sched_domains(const struct cpumask *cpu_map, struct sched_domain_attr *att
+ 		pr_info("root domain span: %*pbl (max cpu_capacity = %lu)\n",
+ 			cpumask_pr_args(cpu_map), rq->rd->max_cpu_capacity);
+ 	}
++	trace_android_vh_build_sched_domains(has_asym);
+ 
+ 	ret = 0;
+ error:

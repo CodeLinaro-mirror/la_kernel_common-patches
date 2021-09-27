@@ -89,7 +89,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  /*
   * task_rq_lock - lock p->pi_lock and lock the rq @p resides on.
-@@ -9301,7 +9302,9 @@ int in_sched_functions(unsigned long addr)
+@@ -9331,7 +9332,9 @@ int in_sched_functions(unsigned long addr)
   * Every task in system belongs to this group at bootup.
   */
  struct task_group root_task_group;
@@ -102,7 +102,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
 diff --git a/kernel/sched/cputime.c b/kernel/sched/cputime.c
 --- a/kernel/sched/cputime.c
 +++ b/kernel/sched/cputime.c
-@@ -18,6 +18,7 @@
+@@ -19,6 +19,7 @@
   * compromise in place of having locks on each irq in account_system_time.
   */
  DEFINE_PER_CPU(struct irqtime, cpu_irqtime);

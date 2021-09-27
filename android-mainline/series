@@ -2,8 +2,9 @@
 # android-mainline patches
 #
 # Applies onto upstream e4e737bb5c170 Linux v5.15-rc2
-# Matches android-mainline 5dbfb483d52d2 ("Revert "ANDROID: Add a tracepoint for mapping inode to full path"")
+# Matches android-mainline 93c605314b423 ("ANDROID: sched: Add vendor hooks for update_topology")
 #
+ANDROID-Revert-arm64-Drop-support-for-CMDLINE_EXTEND.patch
 ANDROID-Revert-Enable-Werror-by-default-for-all-kernel-builds.patch
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch
@@ -47,7 +48,7 @@ NOUPSTREAM-ANDROID-workqueue-add-vendor-hook-for-wq-lockup-information.patch
 NOUPSTREAM-ANDROID-printk-add-vendor-hook-for-console-flush.patch
 NOUPSTREAM-ANDROID-Add-vendor-hooks-to-the-scheduler.patch
 NOUPSTREAM-ANDROID-vendor_hooks-add-cpuidle-event.patch
-NOUPSTREAM-ANDROID-sched-add-vendor-hook-for-correcting-cpu-capacity.patch
+NOUPSTREAM-ANDROID-sched-add-vendor-hooks-to-arch_topology.patch
 NOUPSTREAM-ANDROID-vendor_hooks-Add-hook-for-jiffies-updates.patch
 NOUPSTREAM-ANDROID-sched_clock-Add-vendor-hook-to-print-epoch-values.patch
 NOUPSTREAM-ANDROID-sched-cpuset-Add-vendor-hook-to-change-tasks-affinity.patch
@@ -100,7 +101,6 @@ ANDROID-GKI-time-Export-for-nsec_to_clock_t.patch
 NOUPSTREAM-ANDROID-tick-nohz-export-tick_nohz_get_sleep_length.patch
 ANDROID-GKI-pid-Export-for-find_task_by_vpid.patch
 ANDROID-Export-perf_event_read_local-function.patch
-ANDROID-Reduce-log-level-for-couple-of-prints-in-hotplug-flow.patch
 ANDROID-driver-core-Set-fw_devlink.strict-true-by-default.patch
 _____ANNOTATION-power-management-changes_____.patch
 ANDROID-Log-which-device-failed-to-suspend-in-dpm_suspend_start.patch
@@ -137,7 +137,6 @@ NOUPSTREAM-ANDROID-Sched-Export-scheduler-symbols-needed-by-vendor-modules.patch
 NOUPSTREAM-ANDROID-cgroup-Export-functions-used-by-modules.patch
 NOUPSTREAM-ANDROID-sched-Export-key-used-by-module.patch
 NOUPSTREAM-ANDROID-sched-Export-sched_switch-tracepoint-symbol.patch
-NOUPSTREAM-ANDROID-use-ANDROID_OEM_DATA-for-OEM-data.patch
 NOUPSTREAM-ANDROID-percpu-Export-per_cpu_ptr_to_phys-for-loadable-modules.patch
 NOUPSTREAM-ANDROID-sched-time-Export-symbols-needed-for-schedutil-module.patch
 _____ANNOTATION-uid_sys_stats-support_____.patch
