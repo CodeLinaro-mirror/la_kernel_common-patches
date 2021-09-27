@@ -12,6 +12,7 @@ have to be hierachical, but the ranges no longer have to be out of
 the currently online cpus, just the physically present cpus.
 
 [CPNOTE: 30/06/21] Lee: Vendor GKI exports
+[CPNOTE: 21/09/21] Lee: This goes away when we move to cgroups-v2 (Suren)
 
 Bug: 174125747
 Bug: 120444281
