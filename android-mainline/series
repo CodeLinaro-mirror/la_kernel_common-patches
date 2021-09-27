@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream f9e36107ec704 Linux v5.15-rc2-123-gf9e36107ec704
-# Matches android-mainline f30aef53ca07f ("Merge f9e36107ec70 ("Merge tag 'for-5.15-rc2-tag' of git://git.kernel.org/pub/scm/linux/kernel/git/kdave/linux") into android-mainline")
+# Matches android-mainline af696131413a9 ("ANDROID: fs/fuse: Keep FUSE file times consistent with lower file")
 #
 ANDROID-Revert-arm64-Drop-support-for-CMDLINE_EXTEND.patch
 ANDROID-Revert-Enable-Werror-by-default-for-all-kernel-builds.patch
@@ -226,6 +226,7 @@ NOUPSTREAM-ANDROID-fs-FS-tracepoints-to-track-IO.patch
 NOUPSTREAM-ANDROID-GKI-Don-t-compact-fuse_req-when-CONFIG_VIRTIO_FS-n.patch
 ANDROID-vfs-d_canonical_path-for-stacked-FS.patch
 ANDROID-fuse-Add-support-for-d_canonical_path.patch
+ANDROID-fs-fuse-Keep-FUSE-file-times-consistent-with-lower-file.patch
 NOUPSTREAM-ANDROID-fs-verity-Export-function-to-check-signatures.patch
 _____ANNOTATION-Incremental-filesystem_____.patch
 ANDROID-Initial-commit-of-Incremental-FS.patch
