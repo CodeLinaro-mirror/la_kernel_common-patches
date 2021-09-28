@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 7d42e98182586 Linux v5.15-rc2-159-g7d42e98182586
-# Matches android-mainline 48bf4d3b6b773 ("Merge 7d42e9818258 ("Merge tag 'gpio-fixes-for-v5.15-rc3' of git://git.kernel.org/pub/scm/linux/kernel/git/brgl/linux") into android-mainline")
+# Applies onto upstream 5816b3e6577ea Linux v5.15-rc3
+# Matches android-mainline 2de4b1013165b ("Merge tag 'v5.15-rc3' into 'android-mainline'")
 #
 ANDROID-Revert-arm64-Drop-support-for-CMDLINE_EXTEND.patch
 ANDROID-Revert-Enable-Werror-by-default-for-all-kernel-builds.patch
@@ -33,7 +33,6 @@ FROMLIST-iomap-support-direct-I-O-with-fscrypt-using-blk-crypto.patch
 FROMLIST-ext4-support-direct-I-O-with-fscrypt-using-blk-crypto.patch
 FROMLIST-f2fs-support-direct-I-O-with-fscrypt-using-blk-crypto.patch
 FROMLIST-irqchip-qcom-pdc-Allow-QCOM_PDC-to-be-loadable-as-a-permanent-module.patch
-FROMLIST-scripts-sorttable-riscv-fix-undelcred-identifier-EM_RISCV-error.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 _____ANNOTATION-Android-vendor-hooks_____.patch
