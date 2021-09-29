@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Abhilasha Rao <abhilasha.hv@samsung.corp-partner.google.com>
 Date: Wed, 29 Jul 2020 15:43:52 +0530
-Subject: ANDROID: GKI: pid: Export for find_task_by_vpid
+Subject: NOUPSTREAM: ANDROID: GKI: pid: Export for find_task_by_vpid
 
     - Add EXPORT_SYMBOL_GPL for find_task_by_vpid() so that drivers
     can be loadable as a module.

@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Prasad Sodagudi <psodagud@codeaurora.org>
 Date: Wed, 23 Sep 2020 06:03:14 -0700
-Subject: ANDROID: Export perf_event_read_local function
+Subject: NOUPSTREAM: ANDROID: Export perf_event_read_local function
 
 perf_event_read_local function is used by downstream
 vendor modules, so export perf_event_read_local function.

@@ -1,7 +1,8 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Saravana Kannan <saravanak@google.com>
 Date: Thu, 25 Feb 2021 16:59:05 -0800
-Subject: ANDROID: driver core: Set fw_devlink.strict=true by default
+Subject: NOUPSTREAM: ANDROID: driver core: Set fw_devlink.strict=true by
+ default
 
 fw_devlink.strict makes sure all the iommus and dmas probe before their
 consumers. Without this, some consumers could probe before the
@@ -9,6 +10,8 @@ iommus/dmas and function without iommu/dma capability.
 
 For Android, if an iommu/dma is listed as a supplier for a device tree
 node, we assume the driver for the iommu/dma exists and will be loaded.
+
+[CPNOTE: 29/09/21] Lee: Potentially re-work to accept Kconfig symbols
 
 Bug: 181264536
 Signed-off-by: Saravana Kannan <saravanak@google.com>

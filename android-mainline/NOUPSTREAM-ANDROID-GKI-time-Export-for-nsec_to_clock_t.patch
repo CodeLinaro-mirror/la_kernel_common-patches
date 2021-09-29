@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Abhilasha Rao <abhilasha.hv@samsung.corp-partner.google.com>
 Date: Wed, 29 Jul 2020 15:45:19 +0530
-Subject: ANDROID: GKI: time: Export for nsec_to_clock_t
+Subject: NOUPSTREAM: ANDROID: GKI: time: Export for nsec_to_clock_t
 
     - Add EXPORT_SYMBOL_GPL for nsec_to_clock_t() so that drivers
     be loadable as a module.
@@ -11,6 +11,7 @@ Subject: ANDROID: GKI: time: Export for nsec_to_clock_t
     during which app is scheduled in user mode.
 
 [CPNOTE: 16/06/21] Lee: Reopened/assigned bug
+[CPNOTE: 29/09/21] Lee: Symbol is listed in the XML files
 
 Signed-off-by: Abhilasha Rao <abhilasha.hv@samsung.corp-partner.google.com>
 Bug: 158067689

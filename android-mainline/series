@@ -4,7 +4,6 @@
 # Applies onto upstream 5816b3e6577ea Linux v5.15-rc3
 # Matches android-mainline 2de4b1013165b ("Merge tag 'v5.15-rc3' into 'android-mainline'")
 #
-ANDROID-Revert-arm64-Drop-support-for-CMDLINE_EXTEND.patch
 ANDROID-Revert-Enable-Werror-by-default-for-all-kernel-builds.patch
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch
@@ -25,7 +24,7 @@ ONHOLD-FROMLIST-dma-buf-system_heap-Add-a-system-uncached-heap-re-using-the-syst
 FROMLIST-irqchip-irq-meson-gpio-make-it-possible-to-build-as-a-module.patch
 FROMLIST-arm64-meson-remove-MESON_IRQ_GPIO-selection.patch
 FROMLIST-configfs-make-directories-inherit-uid-gid-from-creator.patch
-SUBMIT-FROMLIST-reboot-Export-reboot_mode.patch
+REVERT-FROMLIST-reboot-Export-reboot_mode.patch
 FROMLIST-HID-nintendo-add-nintendo-switch-controller-driver.patch
 FROMLIST-fscrypt-Add-functions-for-direct-I-O-support.patch
 FROMLIST-direct-io-add-support-for-fscrypt-using-blk-crypto.patch
@@ -84,7 +83,7 @@ NOUPSTREAM-ANDROID-modules-introduce-the-MODULE_SCMVERSION-config.patch
 NOUPSTREAM-ANDROID-modpost-Support-relative-paths-for-module_srcpath.patch
 NOUPSTREAM-ANDROID-Kbuild-Add-support-for-KBUILD_MIXED_TREE.patch
 _____ANNOTATION-arm-and-arm64-changes_____.patch
-ANDROID-of-Support-CONFIG_CMDLINE_EXTEND-config-option.patch
+ANDROID-Support-CONFIG_CMDLINE_EXTEND.patch
 NOUPSTREAM-ANDROID-arm64-traps-export-dump_backtrace-symbol.patch
 NOUPSTREAM-ANDROID-arm64-debug-monitors-export-break-hook-APIs.patch
 NOUPSTREAM-ANDROID-arm64-allow-hooks-into-ipi.patch
@@ -96,11 +95,11 @@ CHROMIUM-cgroups-relax-permissions-on-moving-tasks-between-cgroups.patch
 NOUPSTREAM-ANDROID-export-Disable-symbol-trimming-on-modules.patch
 ANDROID-unconditionally-compile-sig_ok-in-struct-module.patch
 ANDROID-GKI-signal-Export-for-__lock_task_sighand.patch
-ANDROID-GKI-time-Export-for-nsec_to_clock_t.patch
+NOUPSTREAM-ANDROID-GKI-time-Export-for-nsec_to_clock_t.patch
 NOUPSTREAM-ANDROID-tick-nohz-export-tick_nohz_get_sleep_length.patch
-ANDROID-GKI-pid-Export-for-find_task_by_vpid.patch
-ANDROID-Export-perf_event_read_local-function.patch
-ANDROID-driver-core-Set-fw_devlink.strict-true-by-default.patch
+NOUPSTREAM-ANDROID-GKI-pid-Export-for-find_task_by_vpid.patch
+NOUPSTREAM-ANDROID-Export-perf_event_read_local-function.patch
+NOUPSTREAM-ANDROID-driver-core-Set-fw_devlink.strict-true-by-default.patch
 _____ANNOTATION-power-management-changes_____.patch
 ANDROID-Log-which-device-failed-to-suspend-in-dpm_suspend_start.patch
 ANDROID-power-wakeup_reason-add-an-API-to-log-wakeup-reasons.patch

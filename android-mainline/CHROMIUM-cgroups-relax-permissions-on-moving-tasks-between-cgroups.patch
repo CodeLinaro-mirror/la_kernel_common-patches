@@ -14,6 +14,7 @@ CAP_SYS_NICE in the affected task's user namespace.
 
 BUG=b:31790445,chromium:647994
 Bug: 147109865
+But: 120445593 # OoT
 TEST=Boot android container, examine logcat
 
 Signed-off-by: Dmitry Torokhov <dtor@chromium.org>
