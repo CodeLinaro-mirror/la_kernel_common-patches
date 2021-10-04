@@ -41,7 +41,7 @@ diff --git a/drivers/scsi/ufs/ufshcd.c b/drivers/scsi/ufs/ufshcd.c
  	ufshcd_add_command_trace(hba, task_tag, UFS_CMD_SEND);
  	ufshcd_clk_scaling_start_busy(hba);
  	if (unlikely(ufshcd_should_inform_monitor(hba, lrbp)))
-@@ -5267,6 +5268,7 @@ static void __ufshcd_transfer_req_compl(struct ufs_hba *hba,
+@@ -5268,6 +5269,7 @@ static void __ufshcd_transfer_req_compl(struct ufs_hba *hba,
  		lrbp->compl_time_stamp = ktime_get();
  		cmd = lrbp->cmd;
  		if (cmd) {

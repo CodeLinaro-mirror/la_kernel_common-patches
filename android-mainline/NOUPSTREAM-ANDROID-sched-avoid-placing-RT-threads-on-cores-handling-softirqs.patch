@@ -128,7 +128,7 @@ diff --git a/kernel/sched/cpupri.c b/kernel/sched/cpupri.c
 diff --git a/kernel/sched/rt.c b/kernel/sched/rt.c
 --- a/kernel/sched/rt.c
 +++ b/kernel/sched/rt.c
-@@ -1438,6 +1438,21 @@ static void yield_task_rt(struct rq *rq)
+@@ -1429,12 +1429,28 @@ static void yield_task_rt(struct rq *rq)
  #ifdef CONFIG_SMP
  static int find_lowest_rq(struct task_struct *task);
  
@@ -150,15 +150,14 @@ diff --git a/kernel/sched/rt.c b/kernel/sched/rt.c
  static int
  select_task_rq_rt(struct task_struct *p, int cpu, int flags)
  {
-@@ -1445,6 +1460,7 @@ select_task_rq_rt(struct task_struct *p, int cpu, int flags)
+ 	struct task_struct *curr;
  	struct rq *rq;
  	bool test;
- 	int target_cpu = -1;
 +	bool may_not_preempt;
  
- 	trace_android_rvh_select_task_rq_rt(p, cpu, flags & 0xF,
- 					flags, &target_cpu);
-@@ -1461,7 +1477,12 @@ select_task_rq_rt(struct task_struct *p, int cpu, int flags)
+ 	/* For anything but wake ups, just return the task_cpu */
+ 	if (!(flags & (WF_TTWU | WF_FORK)))
+@@ -1446,7 +1462,12 @@ select_task_rq_rt(struct task_struct *p, int cpu, int flags)
  	curr = READ_ONCE(rq->curr); /* unlocked access */
  
  	/*
@@ -172,7 +171,7 @@ diff --git a/kernel/sched/rt.c b/kernel/sched/rt.c
  	 * try to see if we can wake this RT task up on another
  	 * runqueue. Otherwise simply start this RT task
  	 * on its current runqueue.
-@@ -1486,9 +1507,10 @@ select_task_rq_rt(struct task_struct *p, int cpu, int flags)
+@@ -1471,9 +1492,10 @@ select_task_rq_rt(struct task_struct *p, int cpu, int flags)
  	 * requirement of the task - which is only important on heterogeneous
  	 * systems like big.LITTLE.
  	 */
@@ -186,7 +185,7 @@ diff --git a/kernel/sched/rt.c b/kernel/sched/rt.c
  
  	if (test || !rt_task_fits_capacity(p, cpu)) {
  		int target = find_lowest_rq(p);
-@@ -1501,11 +1523,14 @@ select_task_rq_rt(struct task_struct *p, int cpu, int flags)
+@@ -1486,11 +1508,14 @@ select_task_rq_rt(struct task_struct *p, int cpu, int flags)
  			goto out_unlock;
  
  		/*

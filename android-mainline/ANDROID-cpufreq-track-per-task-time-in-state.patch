@@ -78,7 +78,7 @@ diff --git a/drivers/cpufreq/cpufreq.c b/drivers/cpufreq/cpufreq.c
  #include <linux/cpu_cooling.h>
  #include <linux/delay.h>
  #include <linux/device.h>
-@@ -387,6 +388,7 @@ static void cpufreq_notify_transition(struct cpufreq_policy *policy,
+@@ -386,6 +387,7 @@ static void cpufreq_notify_transition(struct cpufreq_policy *policy,
  					 CPUFREQ_POSTCHANGE, freqs);
  
  		cpufreq_stats_record_transition(policy, freqs->new);
@@ -86,7 +86,7 @@ diff --git a/drivers/cpufreq/cpufreq.c b/drivers/cpufreq/cpufreq.c
  		policy->cur = freqs->new;
  	}
  }
-@@ -1495,6 +1497,7 @@ static int cpufreq_online(unsigned int cpu)
+@@ -1487,6 +1489,7 @@ static int cpufreq_online(unsigned int cpu)
  			goto out_destroy_policy;
  
  		cpufreq_stats_create_table(policy);
@@ -391,7 +391,7 @@ new file mode 100644
 diff --git a/include/linux/sched.h b/include/linux/sched.h
 --- a/include/linux/sched.h
 +++ b/include/linux/sched.h
-@@ -1000,6 +1000,10 @@ struct task_struct {
+@@ -999,6 +999,10 @@ struct task_struct {
  	u64				stimescaled;
  #endif
  	u64				gtime;
@@ -448,9 +448,9 @@ diff --git a/kernel/sched/cputime.c b/kernel/sched/cputime.c
   */
 +#include <linux/cpufreq_times.h>
  #include "sched.h"
- #include <trace/hooks/sched.h>
  
-@@ -133,6 +134,9 @@ void account_user_time(struct task_struct *p, u64 cputime)
+ #ifdef CONFIG_IRQ_TIME_ACCOUNTING
+@@ -130,6 +131,9 @@ void account_user_time(struct task_struct *p, u64 cputime)
  
  	/* Account for user time used */
  	acct_account_cputime(p);
@@ -460,7 +460,7 @@ diff --git a/kernel/sched/cputime.c b/kernel/sched/cputime.c
  }
  
  /*
-@@ -177,6 +181,9 @@ void account_system_index_time(struct task_struct *p,
+@@ -174,6 +178,9 @@ void account_system_index_time(struct task_struct *p,
  
  	/* Account for system time used */
  	acct_account_cputime(p);

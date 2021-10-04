@@ -82,7 +82,7 @@ diff --git a/kernel/cgroup/cgroup-v1.c b/kernel/cgroup/cgroup-v1.c
  
  /*
   * pidlists linger the following amount before being destroyed.  The goal
-@@ -521,6 +522,7 @@ static ssize_t __cgroup1_procs_write(struct kernfs_open_file *of,
+@@ -522,6 +523,7 @@ static ssize_t __cgroup1_procs_write(struct kernfs_open_file *of,
  		goto out_finish;
  
  	ret = cgroup_attach_task(cgrp, task, threadgroup);

@@ -42,7 +42,7 @@ diff --git a/Documentation/scheduler/sched-energy.rst b/Documentation/scheduler/
 diff --git a/drivers/cpufreq/cpufreq.c b/drivers/cpufreq/cpufreq.c
 --- a/drivers/cpufreq/cpufreq.c
 +++ b/drivers/cpufreq/cpufreq.c
-@@ -2569,7 +2569,6 @@ static int cpufreq_set_policy(struct cpufreq_policy *policy,
+@@ -2561,7 +2561,6 @@ static int cpufreq_set_policy(struct cpufreq_policy *policy,
  		ret = cpufreq_start_governor(policy);
  		if (!ret) {
  			pr_debug("governor change\n");
@@ -71,7 +71,7 @@ diff --git a/include/linux/cpufreq.h b/include/linux/cpufreq.h
 diff --git a/kernel/sched/cpufreq_schedutil.c b/kernel/sched/cpufreq_schedutil.c
 --- a/kernel/sched/cpufreq_schedutil.c
 +++ b/kernel/sched/cpufreq_schedutil.c
-@@ -848,29 +848,3 @@ struct cpufreq_governor *cpufreq_default_governor(void)
+@@ -835,29 +835,3 @@ struct cpufreq_governor *cpufreq_default_governor(void)
  #endif
  
  cpufreq_governor_init(schedutil_gov);
@@ -104,7 +104,7 @@ diff --git a/kernel/sched/cpufreq_schedutil.c b/kernel/sched/cpufreq_schedutil.c
 diff --git a/kernel/sched/topology.c b/kernel/sched/topology.c
 --- a/kernel/sched/topology.c
 +++ b/kernel/sched/topology.c
-@@ -329,8 +329,7 @@ static void sched_energy_set(bool has_eas)
+@@ -327,8 +327,7 @@ static void sched_energy_set(bool has_eas)
   *    2. the SD_ASYM_CPUCAPACITY flag is set in the sched_domain hierarchy.
   *    3. no SMT is detected.
   *    4. the EM complexity is low enough to keep scheduling overheads low;
@@ -114,7 +114,7 @@ diff --git a/kernel/sched/topology.c b/kernel/sched/topology.c
   *
   * The complexity of the Energy Model is defined as:
   *
-@@ -350,15 +349,12 @@ static void sched_energy_set(bool has_eas)
+@@ -348,15 +347,12 @@ static void sched_energy_set(bool has_eas)
   */
  #define EM_MAX_COMPLEXITY 2048
  
@@ -127,10 +127,10 @@ diff --git a/kernel/sched/topology.c b/kernel/sched/topology.c
  	struct root_domain *rd = cpu_rq(cpu)->rd;
 -	struct cpufreq_policy *policy;
 -	struct cpufreq_governor *gov;
- 	bool eas_check = false;
  
  	if (!sysctl_sched_energy_aware)
-@@ -397,19 +393,6 @@ static bool build_perf_domains(const struct cpumask *cpu_map)
+ 		goto free;
+@@ -390,19 +386,6 @@ static bool build_perf_domains(const struct cpumask *cpu_map)
  		if (find_pd(pd, i))
  			continue;
  
