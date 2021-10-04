@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 7b66f4393ad42 Linux v5.15-rc3-319-g7b66f4393ad42
-# Matches android-mainline c215171735907 ("Revert "ANDROID: pause DrNo for maennich@ due to OOO"")
+# Applies onto upstream 9e1ff307c779c Linux v5.15-rc4
+# Matches android-mainline 445d5c153c66c ("Merge tag 'v5.15-rc4' into 'android-mainline'")
 #
 ANDROID-Revert-Enable-Werror-by-default-for-all-kernel-builds.patch
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch

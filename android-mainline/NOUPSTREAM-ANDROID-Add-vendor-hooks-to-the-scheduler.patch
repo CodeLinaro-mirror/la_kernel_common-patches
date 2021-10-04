@@ -988,7 +988,7 @@ diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
  	if (delta_exec > ideal_runtime) {
  		resched_curr(rq_of(cfs_rq));
  		/*
-@@ -5592,6 +5602,7 @@ enqueue_task_fair(struct rq *rq, struct task_struct *p, int flags)
+@@ -5596,6 +5606,7 @@ enqueue_task_fair(struct rq *rq, struct task_struct *p, int flags)
  	struct sched_entity *se = &p->se;
  	int idle_h_nr_running = task_has_idle_policy(p);
  	int task_new = !(flags & ENQUEUE_WAKEUP);
@@ -996,7 +996,7 @@ diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
  
  	/*
  	 * The code below (indirectly) updates schedutil which looks at
-@@ -5606,7 +5617,9 @@ enqueue_task_fair(struct rq *rq, struct task_struct *p, int flags)
+@@ -5610,7 +5621,9 @@ enqueue_task_fair(struct rq *rq, struct task_struct *p, int flags)
  	 * utilization updates, so do it here explicitly with the IOWAIT flag
  	 * passed.
  	 */
@@ -1007,7 +1007,7 @@ diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
  		cpufreq_update_util(rq, SCHED_CPUFREQ_IOWAIT);
  
  	for_each_sched_entity(se) {
-@@ -6681,6 +6694,7 @@ compute_energy(struct task_struct *p, int dst_cpu, struct perf_domain *pd)
+@@ -6685,6 +6698,7 @@ compute_energy(struct task_struct *p, int dst_cpu, struct perf_domain *pd)
  	unsigned long cpu_cap = arch_scale_cpu_capacity(cpumask_first(pd_mask));
  	unsigned long max_util = 0, sum_util = 0;
  	unsigned long _cpu_cap = cpu_cap;
@@ -1015,7 +1015,7 @@ diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
  	int cpu;
  
  	_cpu_cap -= arch_scale_thermal_pressure(cpumask_first(pd_mask));
-@@ -6737,7 +6751,11 @@ compute_energy(struct task_struct *p, int dst_cpu, struct perf_domain *pd)
+@@ -6741,7 +6755,11 @@ compute_energy(struct task_struct *p, int dst_cpu, struct perf_domain *pd)
  		max_util = max(max_util, min(cpu_util, _cpu_cap));
  	}
  
@@ -1028,7 +1028,7 @@ diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
  }
  
  /*
-@@ -6787,6 +6805,12 @@ static int find_energy_efficient_cpu(struct task_struct *p, int prev_cpu)
+@@ -6791,6 +6809,12 @@ static int find_energy_efficient_cpu(struct task_struct *p, int prev_cpu)
  	unsigned long cpu_cap, util, base_energy = 0;
  	struct sched_domain *sd;
  	struct perf_domain *pd;
@@ -1041,7 +1041,7 @@ diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
  
  	rcu_read_lock();
  	pd = rcu_dereference(rd->pd);
-@@ -6805,7 +6829,6 @@ static int find_energy_efficient_cpu(struct task_struct *p, int prev_cpu)
+@@ -6809,7 +6833,6 @@ static int find_energy_efficient_cpu(struct task_struct *p, int prev_cpu)
  
  	target = prev_cpu;
  
@@ -1049,7 +1049,7 @@ diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
  	if (!task_util_est(p))
  		goto unlock;
  
-@@ -6912,9 +6935,18 @@ select_task_rq_fair(struct task_struct *p, int prev_cpu, int wake_flags)
+@@ -6916,9 +6939,18 @@ select_task_rq_fair(struct task_struct *p, int prev_cpu, int wake_flags)
  	int cpu = smp_processor_id();
  	int new_cpu = prev_cpu;
  	int want_affine = 0;
@@ -1068,7 +1068,7 @@ diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
  	/*
  	 * required for stable ->cpus_allowed
  	 */
-@@ -7132,9 +7164,13 @@ static void check_preempt_wakeup(struct rq *rq, struct task_struct *p, int wake_
+@@ -7136,9 +7168,13 @@ static void check_preempt_wakeup(struct rq *rq, struct task_struct *p, int wake_
  	int scale = cfs_rq->nr_running >= sched_nr_latency;
  	int next_buddy_marked = 0;
  	int cse_is_idle, pse_is_idle;
@@ -1082,7 +1082,7 @@ diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
  
  	/*
  	 * This is possible from callers such as attach_tasks(), in which we
-@@ -7261,6 +7297,7 @@ pick_next_task_fair(struct rq *rq, struct task_struct *prev, struct rq_flags *rf
+@@ -7265,6 +7301,7 @@ pick_next_task_fair(struct rq *rq, struct task_struct *prev, struct rq_flags *rf
  	struct sched_entity *se;
  	struct task_struct *p;
  	int new_tasks;
@@ -1090,7 +1090,7 @@ diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
  
  again:
  	if (!sched_fair_runnable(rq))
-@@ -7314,6 +7351,7 @@ pick_next_task_fair(struct rq *rq, struct task_struct *prev, struct rq_flags *rf
+@@ -7318,6 +7355,7 @@ pick_next_task_fair(struct rq *rq, struct task_struct *prev, struct rq_flags *rf
  	} while (cfs_rq);
  
  	p = task_of(se);
@@ -1098,7 +1098,7 @@ diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
  
  	/*
  	 * Since we haven't yet done put_prev_entity and if the selected task
-@@ -7347,6 +7385,10 @@ pick_next_task_fair(struct rq *rq, struct task_struct *prev, struct rq_flags *rf
+@@ -7351,6 +7389,10 @@ pick_next_task_fair(struct rq *rq, struct task_struct *prev, struct rq_flags *rf
  	if (prev)
  		put_prev_task(rq, prev);
  
@@ -1109,7 +1109,7 @@ diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
  	do {
  		se = pick_next_entity(cfs_rq, NULL);
  		set_next_entity(cfs_rq, se);
-@@ -7668,6 +7710,7 @@ struct lb_env {
+@@ -7672,6 +7714,7 @@ struct lb_env {
  	enum fbq_type		fbq_type;
  	enum migration_type	migration_type;
  	struct list_head	tasks;
@@ -1117,7 +1117,7 @@ diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
  };
  
  /*
-@@ -7782,9 +7825,14 @@ static
+@@ -7786,9 +7829,14 @@ static
  int can_migrate_task(struct task_struct *p, struct lb_env *env)
  {
  	int tsk_cache_hot;
@@ -1132,7 +1132,7 @@ diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
  	/*
  	 * We do not migrate tasks that are:
  	 * 1) throttled_lb_pair, or
-@@ -7872,8 +7920,20 @@ int can_migrate_task(struct task_struct *p, struct lb_env *env)
+@@ -7876,8 +7924,20 @@ int can_migrate_task(struct task_struct *p, struct lb_env *env)
   */
  static void detach_task(struct task_struct *p, struct lb_env *env)
  {
@@ -1153,7 +1153,7 @@ diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
  	deactivate_task(env->src_rq, p, DEQUEUE_NOCLOCK);
  	set_task_cpu(p, env->dst_cpu);
  }
-@@ -8399,6 +8459,7 @@ static void update_cpu_capacity(struct sched_domain *sd, int cpu)
+@@ -8403,6 +8463,7 @@ static void update_cpu_capacity(struct sched_domain *sd, int cpu)
  	if (!capacity)
  		capacity = 1;
  
@@ -1161,7 +1161,7 @@ diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
  	cpu_rq(cpu)->cpu_capacity = capacity;
  	trace_sched_cpu_capacity_tp(cpu_rq(cpu));
  
-@@ -9430,8 +9491,12 @@ static struct sched_group *find_busiest_group(struct lb_env *env)
+@@ -9434,8 +9495,12 @@ static struct sched_group *find_busiest_group(struct lb_env *env)
  
  	if (sched_energy_enabled()) {
  		struct root_domain *rd = env->dst_rq->rd;
@@ -1175,7 +1175,7 @@ diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
  			goto out_balanced;
  	}
  
-@@ -9550,7 +9615,12 @@ static struct rq *find_busiest_queue(struct lb_env *env,
+@@ -9554,7 +9619,12 @@ static struct rq *find_busiest_queue(struct lb_env *env,
  	struct rq *busiest = NULL, *rq;
  	unsigned long busiest_util = 0, busiest_load = 0, busiest_capacity = 1;
  	unsigned int busiest_nr = 0;
@@ -1189,7 +1189,7 @@ diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
  
  	for_each_cpu_and(i, sched_group_span(group), env->cpus) {
  		unsigned long capacity, load, util;
-@@ -9841,6 +9911,7 @@ static int load_balance(int this_cpu, struct rq *this_rq,
+@@ -9845,6 +9915,7 @@ static int load_balance(int this_cpu, struct rq *this_rq,
  
  more_balance:
  		rq_lock_irqsave(busiest, &rf);
@@ -1197,7 +1197,7 @@ diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
  		update_rq_clock(busiest);
  
  		/*
-@@ -10134,6 +10205,7 @@ static int active_load_balance_cpu_stop(void *data)
+@@ -10138,6 +10209,7 @@ static int active_load_balance_cpu_stop(void *data)
  			.src_rq		= busiest_rq,
  			.idle		= CPU_IDLE,
  			.flags		= LBF_ACTIVE_LB,
@@ -1205,7 +1205,7 @@ diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
  		};
  
  		schedstat_inc(sd->alb_count);
-@@ -10346,6 +10418,7 @@ static void nohz_balancer_kick(struct rq *rq)
+@@ -10350,6 +10422,7 @@ static void nohz_balancer_kick(struct rq *rq)
  	struct sched_domain *sd;
  	int nr_busy, i, cpu = rq->cpu;
  	unsigned int flags = 0;
@@ -1213,7 +1213,7 @@ diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
  
  	if (unlikely(rq->idle_balance))
  		return;
-@@ -10370,6 +10443,10 @@ static void nohz_balancer_kick(struct rq *rq)
+@@ -10374,6 +10447,10 @@ static void nohz_balancer_kick(struct rq *rq)
  	if (time_before(now, nohz.next_balance))
  		goto out;
  
@@ -1224,7 +1224,7 @@ diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
  	if (rq->nr_running >= 2) {
  		flags = NOHZ_KICK_MASK;
  		goto out;
-@@ -10762,6 +10839,11 @@ static int newidle_balance(struct rq *this_rq, struct rq_flags *rf)
+@@ -10766,6 +10843,11 @@ static int newidle_balance(struct rq *this_rq, struct rq_flags *rf)
  	struct sched_domain *sd;
  	int pulled_task = 0;
  	u64 curr_cost = 0;
