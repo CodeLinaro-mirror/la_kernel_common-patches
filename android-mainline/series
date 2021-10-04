@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 5816b3e6577ea Linux v5.15-rc3
-# Matches android-mainline 1e2c746b956f9 ("Revert "ANDROID: GKI: signal: Export for __lock_task_sighand"")
+# Matches android-mainline 7129e36983670 ("ANDROID: gki_defconfig: set CONFIG_STACK_HASH_ORDER to 12")
 #
 ANDROID-Revert-Enable-Werror-by-default-for-all-kernel-builds.patch
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -236,7 +236,6 @@ ANDROID-xt_quota2-clear-quota2_log-message-before-sending.patch
 ANDROID-xt_quota2-set-usersize-in-xt_match-registration-object.patch
 ANDROID-net-ipv6-autoconf-routes-into-per-device-tables.patch
 ANDROID-virt_wifi-Add-data-ops-for-scan-data-simulation.patch
-ANDROID-virtio-net-Skip-set_features-on-non-cvq-devices.patch
 NOUPSTREAM-ANDROID-Unconditionally-create-bridge-tracepoints.patch
 ANDROID-Temporarily-disable-XFRM_USER_COMPAT-filtering.patch
 ANDROID-netfilter-xt_IDLETIMER-Add-new-netlink-msg-type.patch
