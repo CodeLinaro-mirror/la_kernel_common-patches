@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 9e1ff307c779c Linux v5.15-rc4
-# Matches android-mainline 445d5c153c66c ("Merge tag 'v5.15-rc4' into 'android-mainline'")
+# Matches android-mainline 2eaf08f4ce7d5 ("ANDROID: irqchip: qcom-pdc: Re-apply work to convert to IRQCHIP helpers")
 #
 ANDROID-Revert-Enable-Werror-by-default-for-all-kernel-builds.patch
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -30,7 +30,6 @@ FROMLIST-direct-io-add-support-for-fscrypt-using-blk-crypto.patch
 FROMLIST-iomap-support-direct-I-O-with-fscrypt-using-blk-crypto.patch
 FROMLIST-ext4-support-direct-I-O-with-fscrypt-using-blk-crypto.patch
 FROMLIST-f2fs-support-direct-I-O-with-fscrypt-using-blk-crypto.patch
-FROMLIST-irqchip-qcom-pdc-Allow-QCOM_PDC-to-be-loadable-as-a-permanent-module.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 _____ANNOTATION-Android-vendor-hooks_____.patch
@@ -195,8 +194,6 @@ ANDROID-block-add-hardware-wrapped-key-support.patch
 ANDROID-dm-add-support-for-passing-through-derive_raw_secret.patch
 ANDROID-dm-Add-wrapped-key-support-in-dm-default-key.patch
 ANDROID-fscrypt-add-support-for-hardware-wrapped-keys.patch
-_____ANNOTATION-db845c-DragonBoard-845c-support_____.patch
-ANDROID-firmware-QCOM_SCM-Allow-qcom_scm-driver-to-be-loadable-as-a-permenent-module.patch
 _____ANNOTATION-Android-exports_____.patch
 NOUPSTREAM-ANDROID-reboot-Export-reboot_mode.patch
 NOUPSTREAM-FROMLIST-scsi-ufs-Export-query-request-interfaces.patch
