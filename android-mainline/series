@@ -100,10 +100,9 @@ NOUPSTREAM-ANDROID-GKI-pid-Export-for-find_task_by_vpid.patch
 NOUPSTREAM-ANDROID-Export-perf_event_read_local-function.patch
 NOUPSTREAM-ANDROID-driver-core-Set-fw_devlink.strict-true-by-default.patch
 _____ANNOTATION-power-management-changes_____.patch
-ANDROID-Log-which-device-failed-to-suspend-in-dpm_suspend_start.patch
-ANDROID-power-wakeup_reason-add-an-API-to-log-wakeup-reasons.patch
+REVISIT-ANDROID-power-wakeup_reason-add-an-API-to-log-wakeup-reasons.patch
 ANDROID-power_supply-Add-a-helper-function-to-retrieve-psy-array-from-phandle.patch
-ANDROID-power_supply-Add-POWER_SUPPLY_CHARGE_TYPE_TAPER.patch
+NOUPSTREAM-ANDROID-power_supply-Add-POWER_SUPPLY_CHARGE_TYPE_TAPER.patch
 NOUPSTREAM-ANDROID-PM-sleep-export-device_pm_callback_start-end-trace-event.patch
 ANDROID-perf-Export-clock_set_rate-tracepoint.patch
 ANDROID-GKI-export-dev_pm_qos_read_value.patch
@@ -117,7 +116,7 @@ NOUPSTREAM-Revert-sched-Remove-sched_setscheduler-EXPORTs.patch
 NOUPSTREAM-ANDROID-Export-some-scheduler-APIs-for-vendor-modules.patch
 NOUPSTREAM-ANDROID-GKI-core-Export-for-runqueues.patch
 NOUPSTREAM-ANDROID-GKI-cputime-Export-for-thread_group_cputime_adjusted.patch
-ANDROID-trace-sched-add-sched-blocked-tracepoint-which-dumps-out-context-of-sleep.patch
+NOUPSTREAM-ANDROID-trace-sched-add-sched-blocked-tracepoint-which-dumps-out-context-of-sleep.patch
 NOUPSTREAM-ANDROID-cpu-hotplug-Always-use-real-time-scheduling-when-hotplugging-a-CPU.patch
 NOUPSTREAM-ANDROID-sched-export-wake_up_if_idle.patch
 NOUPSTREAM-ANDROID-sched-gki-add-padding-to-some-structs-to-support-WALT.patch

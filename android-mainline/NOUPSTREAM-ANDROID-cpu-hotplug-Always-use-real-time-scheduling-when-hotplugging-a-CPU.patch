@@ -25,6 +25,7 @@ calling task belongs to the idle and deadline classes or those that
 use the SCHED_BATCH policy.
 
 [CPNOTE: 30/06/21] Lee: Vendor workaround - asked if this is still required via the bug
+[CPNOTE: 30/09/21] Lee: Still no answer - if no one replies we should try and revert his 5 year old patch
 
 Bug: 169238689
 Change-Id: Idbb1384626e6ddff46c0d2ce752eee68396c78af
