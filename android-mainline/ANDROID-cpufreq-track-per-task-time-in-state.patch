@@ -413,7 +413,7 @@ diff --git a/kernel/fork.c b/kernel/fork.c
  
  #include <asm/pgalloc.h>
  #include <linux/uaccess.h>
-@@ -449,6 +450,7 @@ void put_task_stack(struct task_struct *tsk)
+@@ -446,6 +447,7 @@ void put_task_stack(struct task_struct *tsk)
  
  void free_task(struct task_struct *tsk)
  {
@@ -421,7 +421,7 @@ diff --git a/kernel/fork.c b/kernel/fork.c
  	release_user_cpus_ptr(tsk);
  	scs_release(tsk);
  
-@@ -2038,6 +2040,8 @@ static __latent_entropy struct task_struct *copy_process(
+@@ -2035,6 +2037,8 @@ static __latent_entropy struct task_struct *copy_process(
  		siginitsetinv(&p->blocked, sigmask(SIGKILL)|sigmask(SIGSTOP));
  	}
  
@@ -430,7 +430,7 @@ diff --git a/kernel/fork.c b/kernel/fork.c
  	/*
  	 * This _must_ happen before we call free_task(), i.e. before we jump
  	 * to any of the bad_fork_* labels. This is to avoid freeing
-@@ -2590,6 +2594,8 @@ pid_t kernel_clone(struct kernel_clone_args *args)
+@@ -2587,6 +2591,8 @@ pid_t kernel_clone(struct kernel_clone_args *args)
  	if (IS_ERR(p))
  		return PTR_ERR(p);
  
@@ -450,7 +450,7 @@ diff --git a/kernel/sched/cputime.c b/kernel/sched/cputime.c
  #include "sched.h"
  #include <trace/hooks/sched.h>
  
-@@ -134,6 +135,9 @@ void account_user_time(struct task_struct *p, u64 cputime)
+@@ -133,6 +134,9 @@ void account_user_time(struct task_struct *p, u64 cputime)
  
  	/* Account for user time used */
  	acct_account_cputime(p);
@@ -460,7 +460,7 @@ diff --git a/kernel/sched/cputime.c b/kernel/sched/cputime.c
  }
  
  /*
-@@ -178,6 +182,9 @@ void account_system_index_time(struct task_struct *p,
+@@ -177,6 +181,9 @@ void account_system_index_time(struct task_struct *p,
  
  	/* Account for system time used */
  	acct_account_cputime(p);

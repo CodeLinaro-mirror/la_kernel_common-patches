@@ -20,7 +20,7 @@ Signed-off-by: Satya Durga Srinivasu Prabhala <satyap@codeaurora.org>
 diff --git a/kernel/sched/core.c b/kernel/sched/core.c
 --- a/kernel/sched/core.c
 +++ b/kernel/sched/core.c
-@@ -1481,6 +1481,7 @@ unsigned long uclamp_eff_value(struct task_struct *p, enum uclamp_id clamp_id)
+@@ -1484,6 +1484,7 @@ unsigned long uclamp_eff_value(struct task_struct *p, enum uclamp_id clamp_id)
  
  	return (unsigned long)uc_eff.value;
  }
@@ -28,7 +28,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  /*
   * When a task is enqueued on a rq, the clamp bucket currently defined by the
-@@ -7067,6 +7068,7 @@ int idle_cpu(int cpu)
+@@ -7070,6 +7071,7 @@ int idle_cpu(int cpu)
  
  	return 1;
  }

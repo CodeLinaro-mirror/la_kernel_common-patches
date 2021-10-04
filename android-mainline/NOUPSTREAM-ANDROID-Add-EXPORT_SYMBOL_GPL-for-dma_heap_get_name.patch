@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: John Stultz <john.stultz@linaro.org>
 Date: Wed, 10 Feb 2021 19:23:09 +0000
-Subject: ANDROID: Add EXPORT_SYMBOL_GPL for dma_heap_get_name
+Subject: NOUPSTREAM: ANDROID: Add EXPORT_SYMBOL_GPL for dma_heap_get_name
 
 Upstream has no modules that use it, but in common
 we system/cma/etc are modular, so we need to export

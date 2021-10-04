@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Hyesoo Yu <hyesoo.yu@samsung.com>
 Date: Thu, 24 Dec 2020 15:52:38 +0900
-Subject: ANDROID: dma-buf: heap: export dma_heap_put
+Subject: NOUPSTREAM: ANDROID: dma-buf: heap: export dma_heap_put
 
 dma_heap_put() symbols is needed for vendor loadable modules
 to drop reference count after dma_heap_find().

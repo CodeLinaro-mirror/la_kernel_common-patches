@@ -1,8 +1,8 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: John Stultz <john.stultz@linaro.org>
 Date: Tue, 5 May 2020 18:40:52 +0000
-Subject: ANDROID: dma-heap: Provide accessors so that in-kernel drivers can
- allocate dmabufs from specific heaps
+Subject: NOUPSTREAM: ANDROID: dma-heap: Provide accessors so that in-kernel
+ drivers can allocate dmabufs from specific heaps
 
 This allows drivers who don't want to create their own
 DMA-BUF exporter to be able to allocate DMA-BUFs directly
@@ -21,6 +21,7 @@ for this, so I'm submitting it to Andorid Common in the
 hopes that we can eventually find what vendors are doing.
 
 [CPNOTE: 06/07/21] Lee: Asked vendor for an update via the bug
+[CPNOTE: 04/10/21] Lee: GKI vendor exports
 
 Signed-off-by: John Stultz <john.stultz@linaro.org>
 Change-Id: I7b5ef690cefd2bfbbc2e01220ada49e44ef4fa04

@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Mark Salyzyn <salyzyn@google.com>
 Date: Wed, 19 Aug 2020 05:29:01 -0700
-Subject: ANDROID: GKI: export dev_pm_qos_read_value
+Subject: NOUPSTREAM: ANDROID: GKI: export dev_pm_qos_read_value
 
 min_freq and max_freq from sysfs now go to the dev_pm_qos_request
 interface, so porting will require access to dev_pm_qos_read_value.

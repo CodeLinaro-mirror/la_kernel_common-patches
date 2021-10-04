@@ -38,7 +38,7 @@ diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
 diff --git a/kernel/fork.c b/kernel/fork.c
 --- a/kernel/fork.c
 +++ b/kernel/fork.c
-@@ -119,6 +119,8 @@
+@@ -120,6 +120,8 @@
   */
  #define MAX_THREADS FUTEX_TID_MASK
  
@@ -47,7 +47,7 @@ diff --git a/kernel/fork.c b/kernel/fork.c
  /*
   * Protected counters by write_lock_irq(&tasklist_lock)
   */
-@@ -139,6 +141,7 @@ static const char * const resident_page_types[] = {
+@@ -140,6 +142,7 @@ static const char * const resident_page_types[] = {
  DEFINE_PER_CPU(unsigned long, process_counts) = 0;
  
  __cacheline_aligned DEFINE_RWLOCK(tasklist_lock);  /* outer */
@@ -102,7 +102,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
 diff --git a/kernel/sched/cputime.c b/kernel/sched/cputime.c
 --- a/kernel/sched/cputime.c
 +++ b/kernel/sched/cputime.c
-@@ -19,6 +19,7 @@
+@@ -20,6 +20,7 @@
   * compromise in place of having locks on each irq in account_system_time.
   */
  DEFINE_PER_CPU(struct irqtime, cpu_irqtime);

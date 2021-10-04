@@ -1,7 +1,8 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: John Stultz <john.stultz@linaro.org>
 Date: Wed, 2 Oct 2019 03:12:09 +0000
-Subject: ANDROID: dma-buf: heaps: Allow cma heaps to be configured as a module
+Subject: NOUPSTREAM: ANDROID: dma-buf: heaps: Allow cma heaps to be configured
+ as a module
 
 Allow loading cma heap as a module instead of just as a
 statically built in heap.

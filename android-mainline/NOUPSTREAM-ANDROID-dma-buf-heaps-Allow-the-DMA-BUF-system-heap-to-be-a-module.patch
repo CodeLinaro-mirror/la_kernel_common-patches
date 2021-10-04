@@ -1,7 +1,8 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Hridya Valsaraju <hridya@google.com>
 Date: Mon, 21 Dec 2020 11:36:46 -0800
-Subject: ANDROID: dma-buf: heaps: Allow the DMA-BUF system heap to be a module
+Subject: NOUPSTREAM: ANDROID: dma-buf: heaps: Allow the DMA-BUF system heap to
+ be a module
 
 This patch sets CONFIG_DMABUF_HEAPS_SYSTEM to tristate and exports the
 symbol dma_heap_get_dev() to allow the DMA-BUF system heap to be a
