@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 9e1ff307c779c Linux v5.15-rc4
-# Matches android-mainline 2eaf08f4ce7d5 ("ANDROID: irqchip: qcom-pdc: Re-apply work to convert to IRQCHIP helpers")
+# Matches android-mainline 81bf238a3bd84 ("Revert "ANDROID: disable BLK_DEV_NBD for allmodconfig"")
 #
 ANDROID-Revert-Enable-Werror-by-default-for-all-kernel-builds.patch
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
