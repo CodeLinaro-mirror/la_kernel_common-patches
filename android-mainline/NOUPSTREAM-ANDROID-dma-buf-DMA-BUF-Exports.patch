@@ -1,35 +1,31 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
-From: John Stultz <john.stultz@linaro.org>
-Date: Tue, 5 May 2020 18:40:52 +0000
-Subject: NOUPSTREAM: ANDROID: dma-heap: Provide accessors so that in-kernel
- drivers can allocate dmabufs from specific heaps
+From: Chris Goldsworthy <cgoldswo@codeaurora.org>
+Date: Sat, 16 May 2020 10:22:16 -0700
+Subject: NOUPSTREAM: ANDROID: dma-buf: DMA-BUF Exports
 
-This allows drivers who don't want to create their own
-DMA-BUF exporter to be able to allocate DMA-BUFs directly
-from existing DMA-BUF Heaps.
+[CPNOTE: 06/07/21] Lee: Vendor GKI code
 
-There is some concern that the premise of DMA-BUF heaps is
-that userland knows better about what type of heap memory
-is needed for a pipeline, so it would likely be best for
-drivers to import and fill DMA-BUFs allocated by userland
-instead of allocating one themselves, but this is still
-up for debate.
+Squash:
 
-Unfortunately we don't have any public users of this, so
-we cannot push it upstream. However, vendors have asked
-for this, so I'm submitting it to Andorid Common in the
-hopes that we can eventually find what vendors are doing.
+  NOUPSTREAM: ANDROID: dma-heap: Provide accessors so that in-kernel drivers can allocate dmabufs from specific heaps
+  NOUPSTREAM: ANDROID: dma-buf: heaps: Allow cma heaps to be configured as a module
+  NOUPSTREAM: ANDROID: dma-buf: heaps: Allow the DMA-BUF system heap to be a module
+  NOUPSTREAM: ANDROID: dma-buf: heap: export dma_heap_put
+  NOUPSTREAM: ANDROID: Add EXPORT_SYMBOL_GPL for dma_heap_get_name
 
-[CPNOTE: 06/07/21] Lee: Asked vendor for an update via the bug
-[CPNOTE: 04/10/21] Lee: GKI vendor exports
-
-Signed-off-by: John Stultz <john.stultz@linaro.org>
-Change-Id: I7b5ef690cefd2bfbbc2e01220ada49e44ef4fa04
+Bug: 155218010
 Bug: 154341375
+Bug: 175697666
+Bug: 172527615
+Bug: 176262479
+Bug: 167709539
+Change-Id: I7e63c8e757d8cbbfaa1ef34eba8f589d70ba0b91
+Signed-off-by: Lee Jones <lee.jones@linaro.org>
 ---
- drivers/dma-buf/dma-heap.c |  7 ++++++-
- include/linux/dma-heap.h   | 39 ++++++++++++++++++++++++++++++++++++++
- 2 files changed, 45 insertions(+), 1 deletion(-)
+ drivers/dma-buf/dma-heap.c    | 12 ++++++++++-
+ drivers/dma-buf/heaps/Kconfig |  4 ++--
+ include/linux/dma-heap.h      | 39 +++++++++++++++++++++++++++++++++++
+ 3 files changed, 52 insertions(+), 3 deletions(-)
 
 diff --git a/drivers/dma-buf/dma-heap.c b/drivers/dma-buf/dma-heap.c
 --- a/drivers/dma-buf/dma-heap.c
@@ -74,6 +70,64 @@ diff --git a/drivers/dma-buf/dma-heap.c b/drivers/dma-buf/dma-heap.c
  
  static int dma_heap_open(struct inode *inode, struct file *file)
  {
+@@ -233,6 +238,7 @@ void *dma_heap_get_drvdata(struct dma_heap *heap)
+ {
+ 	return heap->priv;
+ }
++EXPORT_SYMBOL_GPL(dma_heap_get_drvdata);
+ 
+ static void dma_heap_release(struct kref *ref)
+ {
+@@ -259,6 +265,7 @@ void dma_heap_put(struct dma_heap *h)
+ 	kref_put(&h->refcount, dma_heap_release);
+ 	mutex_unlock(&heap_list_lock);
+ }
++EXPORT_SYMBOL_GPL(dma_heap_put);
+ 
+ /**
+  * dma_heap_get_dev() - get device struct for the heap
+@@ -271,6 +278,7 @@ struct device *dma_heap_get_dev(struct dma_heap *heap)
+ {
+ 	return heap->heap_dev;
+ }
++EXPORT_SYMBOL_GPL(dma_heap_get_dev);
+ 
+ /**
+  * dma_heap_get_name() - get heap name
+@@ -283,6 +291,7 @@ const char *dma_heap_get_name(struct dma_heap *heap)
+ {
+ 	return heap->name;
+ }
++EXPORT_SYMBOL_GPL(dma_heap_get_name);
+ 
+ struct dma_heap *dma_heap_add(const struct dma_heap_export_info *exp_info)
+ {
+@@ -367,6 +376,7 @@ struct dma_heap *dma_heap_add(const struct dma_heap_export_info *exp_info)
+ 	kfree(heap);
+ 	return err_ret;
+ }
++EXPORT_SYMBOL_GPL(dma_heap_add);
+ 
+ static char *dma_heap_devnode(struct device *dev, umode_t *mode)
+ {
+diff --git a/drivers/dma-buf/heaps/Kconfig b/drivers/dma-buf/heaps/Kconfig
+--- a/drivers/dma-buf/heaps/Kconfig
++++ b/drivers/dma-buf/heaps/Kconfig
+@@ -1,12 +1,12 @@
+ config DMABUF_HEAPS_SYSTEM
+-	bool "DMA-BUF System Heap"
++	tristate "DMA-BUF System Heap"
+ 	depends on DMABUF_HEAPS
+ 	help
+ 	  Choose this option to enable the system dmabuf heap. The system heap
+ 	  is backed by pages from the buddy allocator. If in doubt, say Y.
+ 
+ config DMABUF_HEAPS_CMA
+-	bool "DMA-BUF CMA Heap"
++	tristate "DMA-BUF CMA Heap"
+ 	depends on DMABUF_HEAPS && DMA_CMA
+ 	help
+ 	  Choose this option to enable dma-buf CMA heap. This heap is backed
 diff --git a/include/linux/dma-heap.h b/include/linux/dma-heap.h
 --- a/include/linux/dma-heap.h
 +++ b/include/linux/dma-heap.h
