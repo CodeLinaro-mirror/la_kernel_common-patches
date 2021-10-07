@@ -2,12 +2,11 @@
 # android-mainline patches
 #
 # Applies onto upstream 60a9483534ed Linux v5.15-rc4-15-g60a9483534ed
-# Matches android-mainline 253e6970fed9 ("Merge 60a9483534ed ("Merge tag 'warning-fixes-20211005' of git://git.kernel.org/pub/scm/linux/kernel/git/dhowells/linux-fs") into android-mainline")
+# Matches android-mainline fad17703b529 ("ANDROID: sign-file: Fix warning when OPENSSL_NO_ENGINE is set")
 #
 ANDROID-Revert-Enable-Werror-by-default-for-all-kernel-builds.patch
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch
-REVISIT-Revert-kbuild-remove-libelf-checks-from-top-Makefile.patch
 _____ANNOTATION-pending-upstream_____.patch
 FROMLIST-fs-Generic-function-to-convert-iocb-to-rw-flags.patch
 UPSTREAM-fuse-fix-matching-of-FUSE_DEV_IOC_CLONE-command.patch
@@ -30,6 +29,8 @@ FROMLIST-direct-io-add-support-for-fscrypt-using-blk-crypto.patch
 FROMLIST-iomap-support-direct-I-O-with-fscrypt-using-blk-crypto.patch
 FROMLIST-ext4-support-direct-I-O-with-fscrypt-using-blk-crypto.patch
 FROMLIST-f2fs-support-direct-I-O-with-fscrypt-using-blk-crypto.patch
+FROMLIST-dm-verity-skip-verity_handle_error-on-I-O-errors.patch
+FROMLIST-sign-file-Use-OpenSSL-provided-define-to-compile-out-deprecated-APIs.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 _____ANNOTATION-kbuild-changes_____.patch
@@ -80,6 +81,7 @@ ANDROID-mm-cma-retry-allocations-in-cma_alloc.patch
 _____ANNOTATION-security-changes_____.patch
 ANDROID-selinux-modify-RTM_GETLINK-permission.patch
 ANDROID-selinux-modify-RTM_GETNEIGH-TBL.patch
+ANDROID-sign-file-Fix-warning-when-OPENSSL_NO_ENGINE-is-set.patch
 _____ANNOTATION-dma-buf-changes_____.patch
 ANDROID-dma-buf-Add-support-for-partial-cache-maintenance.patch
 ANDROID-dma-buf-Add-support-for-mapping-buffers-with-DMA-attributes.patch
@@ -212,7 +214,6 @@ ANDROID-GKI-enable-CONFIG_SUN4I_TIMER.patch
 ANDROID-GKI-Unhide-VIRTIO_DMA_SHARED_BUFFER.patch
 NOUPSTREAM-ANDROID-extract-cert-omit-PKCS-11-support-if-building-against-BoringSSL.patch
 NOUPSTREAM-ANDROID-GKI-amlogic-add-DTB-overlays.patch
-ONHOLD-ANDROID-mark-FTRACE_MCOUNT_USE_OBJTOOL-as-BROKEN.patch
 NOUPSTREAM-ANDROID-kbuild-Copy-out-of-tree-kernel-headers-to-INSTALL_HDR_PATH.patch
 NOUPSTREAM-ANDROID-add-TEST_MAPPING-for-net-include-net.patch
 NOUPSTREAM-ANDROID-add-README.md.patch
