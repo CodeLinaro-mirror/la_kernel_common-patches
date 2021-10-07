@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 9e1ff307c779c Linux v5.15-rc4
-# Matches android-mainline 81bf238a3bd84 ("Revert "ANDROID: disable BLK_DEV_NBD for allmodconfig"")
+# Applies onto upstream 60a9483534ed Linux v5.15-rc4-15-g60a9483534ed
+# Matches android-mainline 253e6970fed9 ("Merge 60a9483534ed ("Merge tag 'warning-fixes-20211005' of git://git.kernel.org/pub/scm/linux/kernel/git/dhowells/linux-fs") into android-mainline")
 #
 ANDROID-Revert-Enable-Werror-by-default-for-all-kernel-builds.patch
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
