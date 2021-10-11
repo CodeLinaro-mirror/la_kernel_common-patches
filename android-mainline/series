@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 60a9483534ed Linux v5.15-rc4-15-g60a9483534ed0
-# Matches android-mainline fad17703b529 ("ANDROID: sign-file: Fix warning when OPENSSL_NO_ENGINE is set")
+# Applies onto upstream 60a9483534ed0 Linux v5.15-rc4-15-g60a9483534ed0
+# Matches android-mainline fad17703b529e ("ANDROID: sign-file: Fix warning when OPENSSL_NO_ENGINE is set")
 #
 ANDROID-Revert-Enable-Werror-by-default-for-all-kernel-builds.patch
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -161,40 +161,18 @@ ANDROID-fscrypt-add-support-for-hardware-wrapped-keys.patch
 _____ANNOTATION-Android-vendor-hooks_____.patch
 NOUPSTREAM-ANDROID-GKI-add-android_vendor.h.patch
 NOUPSTREAM-ANDROID-add-support-for-vendor-hooks.patch
-NOUPSTREAM-ANDROID-vendor_hooks-FPSIMD-save-restore-by-using-vendor_hooks.patch
-NOUPSTREAM-ANDROID-mpam-add-vendor-hook-to-record-MPAM.patch
-NOUPSTREAM-ANDROID-vendor_hooks-Add-new-android-vendor-hooks-for-ipi-stop.patch
-NOUPSTREAM-ANDROID-rwsem-Add-vendor-hook-to-the-rw-semaphore.patch
-NOUPSTREAM-ANDROID-futex-Add-vendor-hook-for-wait-queue.patch
-NOUPSTREAM-ANDROID-workqueue-add-vendor-hook-for-wq-lockup-information.patch
-NOUPSTREAM-ANDROID-printk-add-vendor-hook-for-console-flush.patch
+NOUPSTREAM-ANDROID-arm64-ARM64-related-vendor-hooks.patch
 NOUPSTREAM-ANDROID-Add-vendor-hooks-to-the-scheduler.patch
-NOUPSTREAM-ANDROID-vendor_hooks-add-cpuidle-event.patch
-NOUPSTREAM-ANDROID-sched-add-vendor-hooks-to-arch_topology.patch
-NOUPSTREAM-ANDROID-vendor_hooks-Add-hook-for-jiffies-updates.patch
-NOUPSTREAM-ANDROID-sched_clock-Add-vendor-hook-to-print-epoch-values.patch
-NOUPSTREAM-ANDROID-sched-cpuset-Add-vendor-hook-to-change-tasks-affinity.patch
-NOUPSTREAM-ANDROID-tracing-Add-restricted-vendor-hooks-for-preemptirq-events.patch
-NOUPSTREAM-ANDROID-simplify-vendor-hooks-for-non-GKI-builds.patch
-NOUPSTREAM-ANDROID-ftrace-vendor-hook-for-ftrace-dump-on-oops.patch
-NOUPSTREAM-ANDROID-cgroup-Add-vendor-hook-to-the-cgroup.patch
-NOUPSTREAM-ANDROID-Add-vendor-hooks-when-syscall-prctl-finished.patch
+NOUPSTREAM-ANDROID-kernel-Core-kernel-related-vendor-hooks.patch
+NOUPSTREAM-ANDROID-cpuidle-CPU-Idle-related-vendor-hooks.patch
+NOUPSTREAM-ANDROID-base-Base-related-vendor-hooks.patch
 NOUPSTREAM-ANDROID-mm-Create-vendor-hooks-to-control-ZONE_MOVABLE-allocations.patch
 NOUPSTREAM-ANDROID-binder-Add-vendor-hook-to-the-binder.patch
-NOUPSTREAM-ANDROID-gic-Add-vendor-hook-for-gic-v3-resume.patch
+NOUPSTREAM-ANDROID-irqchip-IRQ-Chip-releated-vendor-hooks.patch
 NOUPSTREAM-ANDROID-add-vendor-hooks-to-override-show_cpufinfo_max_freq.patch
 NOUPSTREAM-ANDROID-sysrq-add-vendor-hook-for-sysrq-crash-information.patch
-NOUPSTREAM-ANDROID-gic-v3-Add-vendor-hook-to-GIC-v3.patch
-NOUPSTREAM-ANDROID-iommu-Add-vendor-hook-for-setting-up-DMA-ops-for-IOMMU-clients.patch
-NOUPSTREAM-ANDROID-vendor_hooks-Add-vendor-hook-to-the-net.patch
-NOUPSTREAM-ANDROID-scsi-ufs-add-fill_prdt-vendor-hook.patch
-NOUPSTREAM-ANDROID-scsi-ufs-add-a-hook-to-prepare-command.patch
-NOUPSTREAM-ANDROID-scsi-ufs-add-a-hook-to-add-sysfs-entries.patch
-NOUPSTREAM-ANDROID-scsi-ufs-add-hooks-to-monitor-stats-of-UFS-traffic.patch
-NOUPSTREAM-ANDROID-scsi-ufs-add-hooks-to-track-ufs-commands.patch
-NOUPSTREAM-ANDROID-timer-Add-vendor-hook-for-timer-calc-index.patch
-NOUPSTREAM-ANDROID-PM-Domains-add-vendor_hook-to-disallow-domain-idle-state.patch
-NOUPSTREAM-ANDROID-cpuidle-psci-Add-vendor-hook-for-cpuidle-psci-enter-and-exit.patch
+NOUPSTREAM-ANDROID-net-NET-related-vendor-hooks.patch
+NOUPSTREAM-ANDROID-scsi-SCSI-related-vendor-hooks.patch
 _____ANNOTATION-Android-exports_____.patch
 NOUPSTREAM-ANDROID-scsi-SCSI-UFS-Exports.patch
 NOUPSTREAM-ANDROID-arm64-ARM64-Exports.patch

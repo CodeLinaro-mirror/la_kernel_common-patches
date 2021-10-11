@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Bae Soukjin <soukjin.bae@samsung.com>
 Date: Wed, 19 Aug 2020 08:30:51 +0900
-Subject: NOUPSTREAM: ANDROID: vendor_hooks: Add vendor hook to the net
+Subject: NOUPSTREAM: ANDROID: net: NET related vendor hooks
 
   android_vh_ptype_head:
     To add a debugging chain to ptype list
@@ -18,34 +18,13 @@ Change-Id: Ide80bf0a129da31a1824d4a33026ac42be327361
 (cherry picked from commit d88b2969cfa78608ad4563e5f4fa84497cc0ffa6)
 (cherry picked from commit a8021ba684c584b8a4361d1680f6e466748ab012)
 ---
- drivers/android/vendor_hooks.c |  3 +++
- include/trace/hooks/net.h      | 25 +++++++++++++++++++++++++
- net/core/dev.c                 |  7 +++++++
- net/core/skbuff.c              |  2 ++
- net/ipv4/tcp_input.c           |  2 ++
- 5 files changed, 39 insertions(+)
+ include/trace/hooks/net.h | 25 +++++++++++++++++++++++++
+ net/core/dev.c            |  7 +++++++
+ net/core/skbuff.c         |  2 ++
+ net/ipv4/tcp_input.c      |  2 ++
+ 4 files changed, 36 insertions(+)
  create mode 100644 include/trace/hooks/net.h
 
-diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
---- a/drivers/android/vendor_hooks.c
-+++ b/drivers/android/vendor_hooks.c
-@@ -31,6 +31,7 @@
- #include <trace/hooks/cgroup.h>
- #include <trace/hooks/sys.h>
- #include <trace/hooks/iommu.h>
-+#include <trace/hooks/net.h>
- 
- /*
-  * Export tracepoints that act as a bare tracehook (ie: have no trace event
-@@ -133,6 +134,8 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_cgroup_set_task);
- EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_syscall_prctl_finished);
- EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_cgroup_attach);
- EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_iommu_setup_dma_ops);
-+EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_ptype_head);
-+EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_kfree_skb);
- EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_check_preempt_tick);
- EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_check_preempt_wakeup_ignore);
- EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_replace_next_task_fair);
 diff --git a/include/trace/hooks/net.h b/include/trace/hooks/net.h
 new file mode 100644
 --- /dev/null

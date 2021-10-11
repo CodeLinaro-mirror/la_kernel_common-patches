@@ -29,6 +29,7 @@ Bug: 155241766
 Bug: 183306209
 Bug: 183543978
 Bug: 200103201
+Bug: 177416721
 
 Change-Id: I926458b0a911d564e5932e200125b12406c2deee
 Signed-off-by: Park Bumgyu <bumgyu.park@samsung.com>
@@ -49,40 +50,40 @@ Signed-off-by: Park Bumgyu <bumgyu.park@samsung.com>
     ANDROID: sched: Add rvh for cpu controller cgroup can attach
     ANDROID: sched: add em_cpu_energy vendor hook
     ANDROID: sched: move vendor hook to check scheduling nice value
+    NOUPSTREAM: ANDROID: simplify vendor hooks for non-GKI builds
 Signed-off-by: Lee Jones <lee.jones@linaro.org>
 ---
- drivers/android/vendor_hooks.c   |  59 +++++++
- include/linux/sched.h            |   1 +
- include/trace/hooks/dtask.h      |  35 ++++
- include/trace/hooks/sched.h      | 270 +++++++++++++++++++++++++++++++
- kernel/locking/mutex.c           |   1 -
- kernel/locking/rwsem.c           |   7 +
- kernel/sched/core.c              |  81 +++++++++-
- kernel/sched/cpufreq_schedutil.c |  15 +-
- kernel/sched/cputime.c           |   3 +
- kernel/sched/fair.c              |  94 ++++++++++-
- kernel/sched/rt.c                |  23 ++-
- kernel/sched/topology.c          |  12 +-
- 12 files changed, 584 insertions(+), 17 deletions(-)
+ drivers/android/vendor_hooks.c     |  59 +++++++
+ include/linux/sched.h              |   1 +
+ include/trace/hooks/dtask.h        |  35 +++++
+ include/trace/hooks/sched.h        | 241 +++++++++++++++++++++++++++++
+ include/trace/hooks/vendor_hooks.h |   9 ++
+ kernel/locking/mutex.c             |   1 -
+ kernel/locking/rwsem.c             |   7 +
+ kernel/sched/core.c                |  81 +++++++++-
+ kernel/sched/cpufreq_schedutil.c   |  15 +-
+ kernel/sched/cputime.c             |   3 +
+ kernel/sched/fair.c                |  94 ++++++++++-
+ kernel/sched/rt.c                  |  23 ++-
+ kernel/sched/topology.c            |  12 +-
+ 13 files changed, 564 insertions(+), 17 deletions(-)
  create mode 100644 include/trace/hooks/dtask.h
  create mode 100644 include/trace/hooks/sched.h
 
 diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
 --- a/drivers/android/vendor_hooks.c
 +++ b/drivers/android/vendor_hooks.c
-@@ -8,9 +8,11 @@
+@@ -8,7 +8,9 @@
  
  #define CREATE_TRACE_POINTS
  #include <trace/hooks/vendor_hooks.h>
 +#include <trace/hooks/sched.h>
  #include <trace/hooks/fpsimd.h>
- #include <trace/hooks/rwsem.h>
- #include <trace/hooks/futex.h>
 +#include <trace/hooks/dtask.h>
  #include <trace/hooks/mpam.h>
- #include <trace/hooks/wqlockup.h>
  #include <trace/hooks/debug.h>
-@@ -20,14 +22,71 @@
+ #include <trace/hooks/iommu.h>
+@@ -17,7 +19,64 @@
   * Export tracepoints that act as a bare tracehook (ie: have no trace event
   * associated with them) to allow external modules to probe them.
   */
@@ -100,22 +101,14 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_set_user_nice);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_setscheduler);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_is_fpsimd_save);
- EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_rwsem_init);
- EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_rwsem_wake);
- EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_rwsem_write_finished);
- EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_alter_rwsem_list_add);
- EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_alter_futex_plist_add);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_rwsem_read_wait_start);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_rwsem_read_wait_finish);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_rwsem_write_wait_start);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_rwsem_write_wait_finish);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_sched_show_task);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_mpam_set);
- EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_find_busiest_group);
- EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_wq_lockup_pool);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_ipi_stop);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_dump_throttled_rt_tasks);
- EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_printk_hotplug);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_sched_newidle_balance);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_sched_nohz_balancer_kick);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_find_busiest_queue);
@@ -150,6 +143,7 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_sched_exec);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_map_util_freq);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_em_cpu_energy);
+ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_iommu_setup_dma_ops);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_check_preempt_tick);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_check_preempt_wakeup_ignore);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_replace_next_task_fair);
@@ -209,7 +203,7 @@ diff --git a/include/trace/hooks/sched.h b/include/trace/hooks/sched.h
 new file mode 100644
 --- /dev/null
 +++ b/include/trace/hooks/sched.h
-@@ -0,0 +1,270 @@
+@@ -0,0 +1,241 @@
 +/* SPDX-License-Identifier: GPL-2.0 */
 +#undef TRACE_SYSTEM
 +#define TRACE_SYSTEM sched
@@ -222,7 +216,6 @@ new file mode 100644
 + * Following tracepoints are not exported in tracefs and provide a
 + * mechanism for vendor modules to hook and extend functionality
 + */
-+#if defined(CONFIG_TRACEPOINTS) && defined(CONFIG_ANDROID_VENDOR_HOOKS)
 +struct task_struct;
 +DECLARE_RESTRICTED_HOOK(android_rvh_select_task_rq_fair,
 +	TP_PROTO(struct task_struct *p, int prev_cpu, int sd_flag, int wake_flags, int *new_cpu),
@@ -449,37 +442,32 @@ new file mode 100644
 +		 bool *repick, bool simple),
 +	TP_ARGS(rq, p, se, repick, simple), 1);
 +
-+#else
-+#define trace_android_rvh_select_task_rq_fair(p, prev_cpu, sd_flag, wake_flags, new_cpu)
-+#define trace_android_rvh_select_task_rq_rt(p, prev_cpu, sd_flag, wake_flags, new_cpu)
-+#define trace_android_rvh_select_fallback_rq(cpu, p, dest_cpu)
-+#define trace_android_vh_scheduler_tick(rq)
-+#define trace_android_rvh_enqueue_task(rq, p, flags)
-+#define trace_android_rvh_dequeue_task(rq, p, flags)
-+#define trace_android_rvh_can_migrate_task(p, dst_cpu, can_migrate)
-+#define trace_android_rvh_find_lowest_rq(p, local_cpu_mask, ret, lowest_cpu)
-+#define trace_android_rvh_prepare_prio_fork(p)
-+#define trace_android_rvh_finish_prio_fork(p)
-+#define trace_android_rvh_rtmutex_prepare_setprio(p, pi_task)
-+#define trace_android_rvh_set_user_nice(p, nice)
-+#define trace_android_rvh_setscheduler(p)
-+#define trace_android_rvh_find_busiest_group(busiest, dst_rq, out_balance)
-+#define trace_android_vh_dump_throttled_rt_tasks(cpu, clock, rt_period, rt_runtime, rt_period_timer_expires)
-+#define trace_android_rvh_sched_newidle_balance(this_rq, rf, pulled_task, done)
-+#define trace_android_rvh_sched_nohz_balancer_kick(rq, flags, done)
-+#define trace_android_rvh_find_busiest_queue(dst_cpu, group, env_cpus, busiest, done)
-+#define trace_android_rvh_migrate_queued_task(rq, rf, p, new_cpu, detached)
-+#define trace_android_rvh_find_energy_efficient_cpu(p, prev_cpu, sync, new_cpu)
-+#define trace_android_vh_set_sugov_sched_attr(attr)
-+#define trace_android_rvh_set_iowait(p, should_iowait_boost)
-+#define trace_android_rvh_set_sugov_update(sg_policy, next_freq, should_update)
-+#define trace_android_rvh_sched_setaffinity(p, in_mask, retval)
-+#define trace_android_rvh_cpu_cgroup_attach(tset)
-+#endif
-+
 +#endif /* _TRACE_HOOK_SCHED_H */
 +/* This part must be outside protection */
 +#include <trace/define_trace.h>
+diff --git a/include/trace/hooks/vendor_hooks.h b/include/trace/hooks/vendor_hooks.h
+--- a/include/trace/hooks/vendor_hooks.h
++++ b/include/trace/hooks/vendor_hooks.h
+@@ -9,6 +9,8 @@
+ 
+ #include <linux/tracepoint.h>
+ 
++#if defined(CONFIG_TRACEPOINTS) && defined(CONFIG_ANDROID_VENDOR_HOOKS)
++
+ #define DECLARE_HOOK DECLARE_TRACE
+ 
+ int android_rvh_probe_register(struct tracepoint *tp, void *probe, void *data);
+@@ -109,3 +111,10 @@ int android_rvh_probe_register(struct tracepoint *tp, void *probe, void *data);
+ 			PARAMS(void *__data, proto))
+ 
+ #endif /* TRACE_HEADER_MULTI_READ */
++
++#else /* !CONFIG_TRACEPOINTS || !CONFIG_ANDROID_VENDOR_HOOKS */
++/* suppress trace hooks */
++#define DECLARE_HOOK DECLARE_EVENT_NOP
++#define DECLARE_RESTRICTED_HOOK(name, proto, args, cond)		\
++	DECLARE_EVENT_NOP(name, PARAMS(proto), PARAMS(args))
++#endif
 diff --git a/kernel/locking/mutex.c b/kernel/locking/mutex.c
 --- a/kernel/locking/mutex.c
 +++ b/kernel/locking/mutex.c
@@ -494,15 +482,15 @@ diff --git a/kernel/locking/mutex.c b/kernel/locking/mutex.c
 diff --git a/kernel/locking/rwsem.c b/kernel/locking/rwsem.c
 --- a/kernel/locking/rwsem.c
 +++ b/kernel/locking/rwsem.c
-@@ -31,6 +31,7 @@
+@@ -30,6 +30,7 @@
+ 
  #ifndef CONFIG_PREEMPT_RT
  #include "lock_events.h"
- #include <trace/hooks/rwsem.h>
 +#include <trace/hooks/dtask.h>
  
  /*
   * The least significant 2 bits of the owner value has the following
-@@ -984,6 +985,7 @@ rwsem_down_read_slowpath(struct rw_semaphore *sem, long count, unsigned int stat
+@@ -976,6 +977,7 @@ rwsem_down_read_slowpath(struct rw_semaphore *sem, long count, unsigned int stat
  	wake_up_q(&wake_q);
  
  	/* wait to be given the lock */
@@ -510,7 +498,7 @@ diff --git a/kernel/locking/rwsem.c b/kernel/locking/rwsem.c
  	for (;;) {
  		set_current_state(state);
  		if (!smp_load_acquire(&waiter.task)) {
-@@ -1003,6 +1005,7 @@ rwsem_down_read_slowpath(struct rw_semaphore *sem, long count, unsigned int stat
+@@ -995,6 +997,7 @@ rwsem_down_read_slowpath(struct rw_semaphore *sem, long count, unsigned int stat
  	}
  
  	__set_current_state(TASK_RUNNING);
@@ -518,7 +506,7 @@ diff --git a/kernel/locking/rwsem.c b/kernel/locking/rwsem.c
  	lockevent_inc(rwsem_rlock);
  	return sem;
  
-@@ -1014,6 +1017,7 @@ rwsem_down_read_slowpath(struct rw_semaphore *sem, long count, unsigned int stat
+@@ -1006,6 +1009,7 @@ rwsem_down_read_slowpath(struct rw_semaphore *sem, long count, unsigned int stat
  	}
  	raw_spin_unlock_irq(&sem->wait_lock);
  	__set_current_state(TASK_RUNNING);
@@ -526,15 +514,15 @@ diff --git a/kernel/locking/rwsem.c b/kernel/locking/rwsem.c
  	lockevent_inc(rwsem_rlock_fail);
  	return ERR_PTR(-EINTR);
  }
-@@ -1092,6 +1096,7 @@ rwsem_down_write_slowpath(struct rw_semaphore *sem, int state)
+@@ -1078,6 +1082,7 @@ rwsem_down_write_slowpath(struct rw_semaphore *sem, int state)
+ 
  wait:
- 	trace_android_vh_rwsem_wake(sem);
  	/* wait until we successfully acquire the lock */
 +	trace_android_vh_rwsem_write_wait_start(sem);
  	set_current_state(state);
  	for (;;) {
  		if (rwsem_try_write_lock(sem, wstate)) {
-@@ -1151,6 +1156,7 @@ rwsem_down_write_slowpath(struct rw_semaphore *sem, int state)
+@@ -1137,6 +1142,7 @@ rwsem_down_write_slowpath(struct rw_semaphore *sem, int state)
  		raw_spin_lock_irq(&sem->wait_lock);
  	}
  	__set_current_state(TASK_RUNNING);
@@ -542,7 +530,7 @@ diff --git a/kernel/locking/rwsem.c b/kernel/locking/rwsem.c
  	list_del(&waiter.list);
  	raw_spin_unlock_irq(&sem->wait_lock);
  	lockevent_inc(rwsem_wlock);
-@@ -1159,6 +1165,7 @@ rwsem_down_write_slowpath(struct rw_semaphore *sem, int state)
+@@ -1145,6 +1151,7 @@ rwsem_down_write_slowpath(struct rw_semaphore *sem, int state)
  
  out_nolock:
  	__set_current_state(TASK_RUNNING);

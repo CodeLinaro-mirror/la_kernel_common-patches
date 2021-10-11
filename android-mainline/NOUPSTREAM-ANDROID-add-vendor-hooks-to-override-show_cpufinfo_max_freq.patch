@@ -23,16 +23,16 @@ Change-Id: Ida11256f399f0730bc1228524b9687df3e7b8bf4
 diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
 --- a/drivers/android/vendor_hooks.c
 +++ b/drivers/android/vendor_hooks.c
-@@ -22,6 +22,7 @@
- #include <trace/hooks/debug.h>
+@@ -23,6 +23,7 @@
  #include <trace/hooks/printk.h>
+ #include <trace/hooks/gic_v3.h>
  #include <trace/hooks/epoch.h>
 +#include <trace/hooks/cpufreq.h>
  #include <trace/hooks/mm.h>
  #include <trace/hooks/preemptirq.h>
  #include <trace/hooks/ftrace_dump.h>
-@@ -73,6 +74,8 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_printk_hotplug);
- EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_jiffies_update);
+@@ -81,6 +82,8 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_gic_v3_set_affinity);
+ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_gic_v3_affinity_init);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_show_suspend_epoch_val);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_show_resume_epoch_val);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_show_max_freq);
