@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 5af4055fa8133 Linux v5.15-rc4-19-g5af4055fa8133
-# Matches android-mainline 281b8f39b5451 ("Merge 5af4055fa813 ("Merge tag 'devicetree-fixes-for-5.15-3' of git://git.kernel.org/pub/scm/linux/kernel/git/robh/linux") into android-mainline")
+# Applies onto upstream 1da38549dd64c Linux v5.15-rc4-193-g1da38549dd64c
+# Matches android-mainline 8d3bbb35751ae ("Merge 1da38549dd64 ("Merge tag 'nfsd-5.15-3' of git://git.kernel.org/pub/scm/linux/kernel/git/cel/linux") into android-mainline")
 #
 ANDROID-Revert-Enable-Werror-by-default-for-all-kernel-builds.patch
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
