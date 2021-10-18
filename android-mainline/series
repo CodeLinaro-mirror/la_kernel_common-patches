@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 60a9483534ed0 Linux v5.15-rc4-15-g60a9483534ed0
-# Matches android-mainline fad17703b529e ("ANDROID: sign-file: Fix warning when OPENSSL_NO_ENGINE is set")
+# Matches android-mainline d6c38d63fdba0 ("Revert "ANDROID: modularize BLK_MQ_VIRTIO"")
 #
 ANDROID-Revert-Enable-Werror-by-default-for-all-kernel-builds.patch
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -125,7 +125,6 @@ ONHOLD-ANDROID-scsi-ufs-allow-ufs-variants-to-override-sg-entry-size.patch
 ONHOLD-ANDROID-scsi-ufs-add-UFSHCD_QUIRK_KEYS_IN_PRDT.patch
 _____ANNOTATION-block-changes_____.patch
 ANDROID-virtio_blk-Remove-BUG_ON-for-discard-zero-ops.patch
-ANDROID-modularize-BLK_MQ_VIRTIO.patch
 _____ANNOTATION-device-mapper-changes_____.patch
 ANDROID-dm-bow-Add-dm-bow-feature.patch
 ANDROID-dm-add-dm-default-key-target-for-metadata-encryption.patch
