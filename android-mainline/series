@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 60a9483534ed0 Linux v5.15-rc4-15-g60a9483534ed0
-# Matches android-mainline d6c38d63fdba0 ("Revert "ANDROID: modularize BLK_MQ_VIRTIO"")
+# Applies onto upstream 5af4055fa8133 Linux v5.15-rc4-19-g5af4055fa8133
+# Matches android-mainline 281b8f39b5451 ("Merge 5af4055fa813 ("Merge tag 'devicetree-fixes-for-5.15-3' of git://git.kernel.org/pub/scm/linux/kernel/git/robh/linux") into android-mainline")
 #
 ANDROID-Revert-Enable-Werror-by-default-for-all-kernel-builds.patch
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
