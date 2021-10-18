@@ -58,7 +58,6 @@ Signed-off-by: Lee Jones <lee.jones@linaro.org>
  include/trace/hooks/dtask.h        |  35 +++++
  include/trace/hooks/sched.h        | 241 +++++++++++++++++++++++++++++
  include/trace/hooks/vendor_hooks.h |   9 ++
- kernel/locking/mutex.c             |   1 -
  kernel/locking/rwsem.c             |   7 +
  kernel/sched/core.c                |  81 +++++++++-
  kernel/sched/cpufreq_schedutil.c   |  15 +-
@@ -66,7 +65,7 @@ Signed-off-by: Lee Jones <lee.jones@linaro.org>
  kernel/sched/fair.c                |  94 ++++++++++-
  kernel/sched/rt.c                  |  23 ++-
  kernel/sched/topology.c            |  12 +-
- 13 files changed, 564 insertions(+), 17 deletions(-)
+ 12 files changed, 564 insertions(+), 16 deletions(-)
  create mode 100644 include/trace/hooks/dtask.h
  create mode 100644 include/trace/hooks/sched.h
 
@@ -468,17 +467,6 @@ diff --git a/include/trace/hooks/vendor_hooks.h b/include/trace/hooks/vendor_hoo
 +#define DECLARE_RESTRICTED_HOOK(name, proto, args, cond)		\
 +	DECLARE_EVENT_NOP(name, PARAMS(proto), PARAMS(args))
 +#endif
-diff --git a/kernel/locking/mutex.c b/kernel/locking/mutex.c
---- a/kernel/locking/mutex.c
-+++ b/kernel/locking/mutex.c
-@@ -713,7 +713,6 @@ __mutex_lock_common(struct mutex *lock, unsigned int state, unsigned int subclas
- 
- err:
- 	__set_current_state(TASK_RUNNING);
--	__mutex_remove_waiter(lock, &waiter);
- err_early_kill:
- 	raw_spin_unlock(&lock->wait_lock);
- 	debug_mutex_free_waiter(&waiter);
 diff --git a/kernel/locking/rwsem.c b/kernel/locking/rwsem.c
 --- a/kernel/locking/rwsem.c
 +++ b/kernel/locking/rwsem.c

@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 1da38549dd64c Linux v5.15-rc4-193-g1da38549dd64c
-# Matches android-mainline 8d3bbb35751ae ("Merge 1da38549dd64 ("Merge tag 'nfsd-5.15-3' of git://git.kernel.org/pub/scm/linux/kernel/git/cel/linux") into android-mainline")
+# Matches android-mainline e5e5f587d915f ("ANDROID: Restore a line removed accidentally during a revert")
 #
 ANDROID-Revert-Enable-Werror-by-default-for-all-kernel-builds.patch
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
