@@ -165,7 +165,7 @@ diff --git a/drivers/usb/typec/tcpm/tcpm.c b/drivers/usb/typec/tcpm/tcpm.c
  		break;
  
  	case SRC_TRY:
-@@ -5158,6 +5204,7 @@ static void _tcpm_pd_vbus_off(struct tcpm_port *port)
+@@ -5159,6 +5205,7 @@ static void _tcpm_pd_vbus_off(struct tcpm_port *port)
  	case SNK_TRYWAIT_DEBOUNCE:
  		break;
  	case SNK_ATTACH_WAIT:
@@ -173,7 +173,7 @@ diff --git a/drivers/usb/typec/tcpm/tcpm.c b/drivers/usb/typec/tcpm/tcpm.c
  		tcpm_set_state(port, SNK_UNATTACHED, 0);
  		break;
  
-@@ -6065,6 +6112,49 @@ static int tcpm_fw_get_caps(struct tcpm_port *port,
+@@ -6066,6 +6113,49 @@ static int tcpm_fw_get_caps(struct tcpm_port *port,
  	return 0;
  }
  

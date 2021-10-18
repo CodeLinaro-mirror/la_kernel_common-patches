@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 1da38549dd64c Linux v5.15-rc4-193-g1da38549dd64c
-# Matches android-mainline e5e5f587d915f ("ANDROID: Restore a line removed accidentally during a revert")
+# Applies onto upstream 5d6ab0bb408ff Linux v5.15-rc4-271-g5d6ab0bb408ff
+# Matches android-mainline ae01864b8773d ("Merge 5d6ab0bb408f ("Merge tag 'xtensa-20211008' of git://github.com/jcmvbkbc/linux-xtensa") into android-mainline")
 #
 ANDROID-Revert-Enable-Werror-by-default-for-all-kernel-builds.patch
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
