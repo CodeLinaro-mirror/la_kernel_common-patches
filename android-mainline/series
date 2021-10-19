@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 64570fbc14f8d Linux v5.15-rc5
-# Matches android-mainline 1f1e86960bf81 ("Merge 'v5.15-rc5' into 'android-mainline'")
+# Matches android-mainline 55b46b6236754 ("ANDROID: mm: vmscan: support equal reclaim for anon and file pages")
 #
 ANDROID-Revert-Enable-Werror-by-default-for-all-kernel-builds.patch
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -165,13 +165,14 @@ NOUPSTREAM-ANDROID-Add-vendor-hooks-to-the-scheduler.patch
 NOUPSTREAM-ANDROID-kernel-Core-kernel-related-vendor-hooks.patch
 NOUPSTREAM-ANDROID-cpuidle-CPU-Idle-related-vendor-hooks.patch
 NOUPSTREAM-ANDROID-base-Base-related-vendor-hooks.patch
-NOUPSTREAM-ANDROID-mm-Create-vendor-hooks-to-control-ZONE_MOVABLE-allocations.patch
+NOUPSTREAM-ANDROID-mm-Memory-Managment-related-vendor-hooks.patch
 NOUPSTREAM-ANDROID-binder-Add-vendor-hook-to-the-binder.patch
 NOUPSTREAM-ANDROID-irqchip-IRQ-Chip-releated-vendor-hooks.patch
-NOUPSTREAM-ANDROID-add-vendor-hooks-to-override-show_cpufinfo_max_freq.patch
+NOUPSTREAM-ANDROID-cpufreq-CPUFreq-related-vendor-hooks.patch
 NOUPSTREAM-ANDROID-sysrq-add-vendor-hook-for-sysrq-crash-information.patch
 NOUPSTREAM-ANDROID-net-NET-related-vendor-hooks.patch
 NOUPSTREAM-ANDROID-scsi-SCSI-related-vendor-hooks.patch
+ANDROID-iommu-Add-vendor-hook-for-iova-allocation-and-free-tracking.patch
 _____ANNOTATION-Android-exports_____.patch
 NOUPSTREAM-ANDROID-scsi-SCSI-UFS-Exports.patch
 NOUPSTREAM-ANDROID-arm64-ARM64-Exports.patch

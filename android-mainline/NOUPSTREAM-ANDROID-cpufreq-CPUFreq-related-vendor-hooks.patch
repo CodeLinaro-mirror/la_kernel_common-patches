@@ -1,23 +1,26 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Todd Kjos <tkjos@google.com>
 Date: Mon, 23 Nov 2020 11:08:48 -0800
-Subject: NOUPSTREAM: ANDROID: add vendor hooks to override
- show_cpufinfo_max_freq
+Subject: NOUPSTREAM: ANDROID: cpufreq: CPUFreq related vendor hooks
 
 QC value-add requires the ability to override the value displayed
 by show_cpuinfo_max_freq.
 
 [CPNOTE: 03/06/21] Lee: Vendor related code - maintain forever
 
+Squash:
+  ANDROID: cpufreq: Add a restricted vendor hook for freq transition
+
 Bug: 173984660
+Bug: 181889516
 Signed-off-by: Todd Kjos <tkjos@google.com>
 Change-Id: Ida11256f399f0730bc1228524b9687df3e7b8bf4
 ---
- drivers/android/vendor_hooks.c |  3 +++
- drivers/cpufreq/cpufreq.c      | 10 +++++++++-
+ drivers/android/vendor_hooks.c |  4 ++++
+ drivers/cpufreq/cpufreq.c      | 12 +++++++++++-
  drivers/cpufreq/freq_table.c   |  2 ++
- include/trace/hooks/cpufreq.h  | 25 +++++++++++++++++++++++++
- 4 files changed, 39 insertions(+), 1 deletion(-)
+ include/trace/hooks/cpufreq.h  | 29 +++++++++++++++++++++++++++++
+ 4 files changed, 46 insertions(+), 1 deletion(-)
  create mode 100644 include/trace/hooks/cpufreq.h
 
 diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
@@ -31,7 +34,7 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
  #include <trace/hooks/mm.h>
  #include <trace/hooks/preemptirq.h>
  #include <trace/hooks/ftrace_dump.h>
-@@ -81,6 +82,8 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_gic_v3_set_affinity);
+@@ -82,6 +83,8 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_gic_v3_set_affinity);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_gic_v3_affinity_init);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_show_suspend_epoch_val);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_show_resume_epoch_val);
@@ -40,6 +43,12 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_sched_newidle_balance);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_sched_nohz_balancer_kick);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_find_busiest_queue);
+@@ -148,4 +151,5 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_update_topology_flags_workfn);
+ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_sched_balance_rt);
+ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_pick_next_entity);
+ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_check_preempt_wakeup);
++EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_cpufreq_transition);
+ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_set_balance_anon_file_reclaim);
 diff --git a/drivers/cpufreq/cpufreq.c b/drivers/cpufreq/cpufreq.c
 --- a/drivers/cpufreq/cpufreq.c
 +++ b/drivers/cpufreq/cpufreq.c
@@ -51,7 +60,15 @@ diff --git a/drivers/cpufreq/cpufreq.c b/drivers/cpufreq/cpufreq.c
  
  static LIST_HEAD(cpufreq_policy_list);
  
-@@ -690,8 +691,15 @@ static ssize_t show_##file_name				\
+@@ -389,6 +390,7 @@ static void cpufreq_notify_transition(struct cpufreq_policy *policy,
+ 		cpufreq_stats_record_transition(policy, freqs->new);
+ 		cpufreq_times_record_transition(policy, freqs->new);
+ 		policy->cur = freqs->new;
++		trace_android_rvh_cpufreq_transition(policy);
+ 	}
+ }
+ 
+@@ -690,8 +692,15 @@ static ssize_t show_##file_name				\
  	return sprintf(buf, "%u\n", policy->object);	\
  }
  
@@ -68,6 +85,14 @@ diff --git a/drivers/cpufreq/cpufreq.c b/drivers/cpufreq/cpufreq.c
  show_one(cpuinfo_transition_latency, cpuinfo.transition_latency);
  show_one(scaling_min_freq, min);
  show_one(scaling_max_freq, max);
+@@ -2103,6 +2112,7 @@ unsigned int cpufreq_driver_fast_switch(struct cpufreq_policy *policy,
+ 	arch_set_freq_scale(policy->related_cpus, freq,
+ 			    policy->cpuinfo.max_freq);
+ 	cpufreq_stats_record_transition(policy, freq);
++	trace_android_rvh_cpufreq_transition(policy);
+ 
+ 	if (trace_cpu_frequency_enabled()) {
+ 		for_each_cpu(cpu, policy->cpus)
 diff --git a/drivers/cpufreq/freq_table.c b/drivers/cpufreq/freq_table.c
 --- a/drivers/cpufreq/freq_table.c
 +++ b/drivers/cpufreq/freq_table.c
@@ -91,7 +116,7 @@ diff --git a/include/trace/hooks/cpufreq.h b/include/trace/hooks/cpufreq.h
 new file mode 100644
 --- /dev/null
 +++ b/include/trace/hooks/cpufreq.h
-@@ -0,0 +1,25 @@
+@@ -0,0 +1,29 @@
 +/* SPDX-License-Identifier: GPL-2.0 */
 +#undef TRACE_SYSTEM
 +#define TRACE_SYSTEM cpufreq
@@ -113,6 +138,10 @@ new file mode 100644
 +	TP_PROTO(struct cpufreq_policy *policy, unsigned int min_freq,
 +		 unsigned int max_freq),
 +	TP_ARGS(policy, min_freq, max_freq));
++
++DECLARE_RESTRICTED_HOOK(android_rvh_cpufreq_transition,
++	TP_PROTO(struct cpufreq_policy *policy),
++	TP_ARGS(policy), 1);
 +
 +#endif /* _TRACE_HOOK_CPUFREQ_H */
 +/* This part must be outside protection */

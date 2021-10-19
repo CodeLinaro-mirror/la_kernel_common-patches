@@ -25,6 +25,7 @@ Squash:
   NOUPSTREAM: ANDROID: cgroup: Add vendor hook to the cgroup
   NOUPSTREAM: ANDROID: Add vendor hooks when syscall prctl finished
   NOUPSTREAM: ANDROID: timer: Add vendor hook for timer calc index
+  ANDROID: cgroup: Add android_rvh_cgroup_force_kthread_migration
 
 Bug: 161400830
 Bug: 163431711
@@ -38,13 +39,14 @@ Bug: 177387994
 Bug: 181917687
 Bug: 181819699
 Bug: 178758017
+Bug: 184594949
 
 Signed-off-by: JianMin Liu <jian-min.liu@mediatek.com>
 Change-Id: I007a5e26f3db2adaeaf4e5ccea414ce7abfa83b8
 ---
- drivers/android/vendor_hooks.c    | 38 +++++++++++++++++++++++
+ drivers/android/vendor_hooks.c    | 39 ++++++++++++++++++++++++
  include/linux/rwsem.h             |  2 ++
- include/trace/hooks/cgroup.h      | 23 ++++++++++++++
+ include/trace/hooks/cgroup.h      | 26 ++++++++++++++++
  include/trace/hooks/epoch.h       | 23 ++++++++++++++
  include/trace/hooks/ftrace_dump.h | 50 +++++++++++++++++++++++++++++++
  include/trace/hooks/futex.h       | 22 ++++++++++++++
@@ -55,8 +57,9 @@ Change-Id: I007a5e26f3db2adaeaf4e5ccea414ce7abfa83b8
  include/trace/hooks/sys.h         | 17 +++++++++++
  include/trace/hooks/timer.h       | 19 ++++++++++++
  include/trace/hooks/wqlockup.h    | 20 +++++++++++++
- kernel/cgroup/cgroup-v1.c         |  2 ++
- kernel/cgroup/cgroup.c            |  4 +++
+ kernel/cgroup/cgroup-internal.h   |  3 +-
+ kernel/cgroup/cgroup-v1.c         |  4 ++-
+ kernel/cgroup/cgroup.c            | 15 ++++++++--
  kernel/cgroup/cpuset.c            | 18 +++++++++--
  kernel/futex.c                    |  6 +++-
  kernel/locking/rwsem.c            | 20 +++++++++++--
@@ -69,7 +72,7 @@ Change-Id: I007a5e26f3db2adaeaf4e5ccea414ce7abfa83b8
  kernel/trace/trace.c              | 37 +++++++++++++++++++++--
  kernel/trace/trace_preemptirq.c   | 40 ++++++++++++++++++++-----
  kernel/workqueue.c                |  5 ++++
- 27 files changed, 446 insertions(+), 16 deletions(-)
+ 28 files changed, 461 insertions(+), 21 deletions(-)
  create mode 100644 include/trace/hooks/cgroup.h
  create mode 100644 include/trace/hooks/epoch.h
  create mode 100644 include/trace/hooks/ftrace_dump.h
@@ -144,7 +147,7 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_set_task_cpu);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_try_to_wake_up);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_try_to_wake_up_success);
-@@ -75,7 +102,18 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_schedule_bug);
+@@ -75,7 +102,19 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_schedule_bug);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_sched_exec);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_map_util_freq);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_em_cpu_energy);
@@ -160,6 +163,7 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_ptype_head);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_kfree_skb);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_timer_calc_index);
++EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_cgroup_force_kthread_migration);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_check_preempt_tick);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_check_preempt_wakeup_ignore);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_replace_next_task_fair);
@@ -186,7 +190,7 @@ diff --git a/include/trace/hooks/cgroup.h b/include/trace/hooks/cgroup.h
 new file mode 100644
 --- /dev/null
 +++ b/include/trace/hooks/cgroup.h
-@@ -0,0 +1,23 @@
+@@ -0,0 +1,26 @@
 +/* SPDX-License-Identifier: GPL-2.0 */
 +#undef TRACE_SYSTEM
 +#define TRACE_SYSTEM cgroup
@@ -207,6 +211,9 @@ new file mode 100644
 +DECLARE_HOOK(android_vh_cgroup_attach,
 +	TP_PROTO(struct cgroup_subsys *ss, struct cgroup_taskset *tset),
 +	TP_ARGS(ss, tset))
++DECLARE_RESTRICTED_HOOK(android_rvh_cgroup_force_kthread_migration,
++	TP_PROTO(struct task_struct *tsk, struct cgroup *dst_cgrp, bool *force_migration),
++	TP_ARGS(tsk, dst_cgrp, force_migration), 1);
 +#endif
 +
 +#include <trace/define_trace.h>
@@ -515,6 +522,19 @@ new file mode 100644
 +#endif /* _TRACE_HOOK_WQLOCKUP_H */
 +/* This part must be outside protection */
 +#include <trace/define_trace.h>
+diff --git a/kernel/cgroup/cgroup-internal.h b/kernel/cgroup/cgroup-internal.h
+--- a/kernel/cgroup/cgroup-internal.h
++++ b/kernel/cgroup/cgroup-internal.h
+@@ -232,7 +232,8 @@ int cgroup_migrate(struct task_struct *leader, bool threadgroup,
+ int cgroup_attach_task(struct cgroup *dst_cgrp, struct task_struct *leader,
+ 		       bool threadgroup);
+ struct task_struct *cgroup_procs_write_start(char *buf, bool threadgroup,
+-					     bool *locked)
++					     bool *locked,
++					     struct cgroup *dst_cgrp);
+ 	__acquires(&cgroup_threadgroup_rwsem);
+ void cgroup_procs_write_finish(struct task_struct *task, bool locked)
+ 	__releases(&cgroup_threadgroup_rwsem);
 diff --git a/kernel/cgroup/cgroup-v1.c b/kernel/cgroup/cgroup-v1.c
 --- a/kernel/cgroup/cgroup-v1.c
 +++ b/kernel/cgroup/cgroup-v1.c
@@ -526,6 +546,15 @@ diff --git a/kernel/cgroup/cgroup-v1.c b/kernel/cgroup/cgroup-v1.c
  
  /*
   * pidlists linger the following amount before being destroyed.  The goal
+@@ -501,7 +502,7 @@ static ssize_t __cgroup1_procs_write(struct kernfs_open_file *of,
+ 	if (!cgrp)
+ 		return -ENODEV;
+ 
+-	task = cgroup_procs_write_start(buf, threadgroup, &locked);
++	task = cgroup_procs_write_start(buf, threadgroup, &locked, cgrp);
+ 	ret = PTR_ERR_OR_ZERO(task);
+ 	if (ret)
+ 		goto out_unlock;
 @@ -522,6 +523,7 @@ static ssize_t __cgroup1_procs_write(struct kernfs_open_file *of,
  		goto out_finish;
  
@@ -555,6 +584,48 @@ diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
  				ss->attach(tset);
  			}
  		} while_each_subsys_mask();
+@@ -2787,11 +2791,13 @@ int cgroup_attach_task(struct cgroup *dst_cgrp, struct task_struct *leader,
+ }
+ 
+ struct task_struct *cgroup_procs_write_start(char *buf, bool threadgroup,
+-					     bool *locked)
++					     bool *locked,
++					     struct cgroup *dst_cgrp)
+ 	__acquires(&cgroup_threadgroup_rwsem)
+ {
+ 	struct task_struct *tsk;
+ 	pid_t pid;
++	bool force_migration = false;
+ 
+ 	if (kstrtoint(strstrip(buf), 0, &pid) || pid < 0)
+ 		return ERR_PTR(-EINVAL);
+@@ -2826,13 +2832,16 @@ struct task_struct *cgroup_procs_write_start(char *buf, bool threadgroup,
+ 	if (threadgroup)
+ 		tsk = tsk->group_leader;
+ 
++	if (tsk->flags & PF_KTHREAD)
++		trace_android_rvh_cgroup_force_kthread_migration(tsk, dst_cgrp, &force_migration);
++
+ 	/*
+ 	 * kthreads may acquire PF_NO_SETAFFINITY during initialization.
+ 	 * If userland migrates such a kthread to a non-root cgroup, it can
+ 	 * become trapped in a cpuset, or RT kthread may be born in a
+ 	 * cgroup with no rt_runtime allocated.  Just say no.
+ 	 */
+-	if (tsk->no_cgroup_migration || (tsk->flags & PF_NO_SETAFFINITY)) {
++	if (!force_migration && (tsk->no_cgroup_migration || (tsk->flags & PF_NO_SETAFFINITY))) {
+ 		tsk = ERR_PTR(-EINVAL);
+ 		goto out_unlock_threadgroup;
+ 	}
+@@ -4874,7 +4883,7 @@ static ssize_t __cgroup_procs_write(struct kernfs_open_file *of, char *buf,
+ 	if (!dst_cgrp)
+ 		return -ENODEV;
+ 
+-	task = cgroup_procs_write_start(buf, threadgroup, &locked);
++	task = cgroup_procs_write_start(buf, threadgroup, &locked, dst_cgrp);
+ 	ret = PTR_ERR_OR_ZERO(task);
+ 	if (ret)
+ 		goto out_unlock;
 diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
 --- a/kernel/cgroup/cpuset.c
 +++ b/kernel/cgroup/cpuset.c

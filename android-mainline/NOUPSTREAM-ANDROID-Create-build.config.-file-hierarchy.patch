@@ -32,9 +32,10 @@ Change-Id: I273c3968b70daaf60fd01106fb388475a8645c97
  build.config.gki_kprobes          | 20 ++++++++++++++++++
  build.config.gki_kprobes.aarch64  |  4 ++++
  build.config.gki_kprobes.x86_64   |  4 ++++
+ build.config.khwasan              | 17 ++++++++++++++++
  build.config.rockpi4              | 19 +++++++++++++++++
  build.config.x86_64               | 19 +++++++++++++++++
- 22 files changed, 251 insertions(+)
+ 23 files changed, 268 insertions(+)
  create mode 100644 build.config.aarch64
  create mode 100644 build.config.allmodconfig
  create mode 100644 build.config.allmodconfig.aarch64
@@ -55,6 +56,7 @@ Change-Id: I273c3968b70daaf60fd01106fb388475a8645c97
  create mode 100644 build.config.gki_kprobes
  create mode 100644 build.config.gki_kprobes.aarch64
  create mode 100644 build.config.gki_kprobes.x86_64
+ create mode 100644 build.config.khwasan
  create mode 100644 build.config.rockpi4
  create mode 100644 build.config.x86_64
 
@@ -371,6 +373,28 @@ new file mode 100644
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.x86_64
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.gki_kprobes
 +
+diff --git a/build.config.khwasan b/build.config.khwasan
+new file mode 100644
+--- /dev/null
++++ b/build.config.khwasan
+@@ -0,0 +1,17 @@
++append_cmd POST_DEFCONFIG_CMDS update_khwasan_config
++
++function update_khwasan_config() {
++  ${KERNEL_DIR}/scripts/config --file ${OUT_DIR}/.config \
++    -e CONFIG_KASAN \
++    -d CONFIG_KASAN_HW_TAGS \
++    -e CONFIG_KASAN_SW_TAGS \
++    -e CONFIG_KASAN_OUTLINE \
++    -e CONFIG_KASAN_PANIC_ON_WARN \
++    -e CONFIG_KCOV \
++    -e CONFIG_PANIC_ON_WARN_DEFAULT_ENABLE \
++    -d CONFIG_RANDOMIZE_BASE \
++    --set-val CONFIG_FRAME_WARN 0 \
++    -d SHADOW_CALL_STACK
++  (cd ${OUT_DIR} && \
++   make O=${OUT_DIR} "${TOOL_ARGS[@]}" ${MAKE_ARGS} olddefconfig)
++}
 diff --git a/build.config.rockpi4 b/build.config.rockpi4
 new file mode 100644
 --- /dev/null
