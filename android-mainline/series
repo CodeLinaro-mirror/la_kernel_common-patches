@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream f4d0cc426f77d Linux v5.15-rc5-39-gf4d0cc426f77d
-# Matches android-mainline 8861ab35bcfb0 ("Merge f4d0cc426f77 ("Merge tag 'arm64-fixes' of git://git.kernel.org/pub/scm/linux/kernel/git/arm64/linux") into android-mainline")
+# Matches android-mainline 35613e1fcbf4b ("ANDROID: gki_defconfig: Enable NET_ACT_BPF")
 #
 ANDROID-Revert-Enable-Werror-by-default-for-all-kernel-builds.patch
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
