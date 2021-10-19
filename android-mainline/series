@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream dcd619847ca7b Linux v5.15-rc5-292-gdcd619847ca7b
-# Matches android-mainline f04c05a5f5a02 ("Merge dcd619847ca7 ("Merge tag 'for-5.15/dm-fixes' of git://git.kernel.org/pub/scm/linux/kernel/git/device-mapper/linux-dm") into android-mainline")
+# Applies onto upstream 519d81956ee27 Linux v5.15-rc6
+# Matches android-mainline 3298ae9895ca0 ("Merge tag 'v5.15-rc6' into android-mainline")
 #
 ANDROID-Revert-Enable-Werror-by-default-for-all-kernel-builds.patch
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch

@@ -24,7 +24,7 @@ Change-Id: I36e69269eb16fbedb8f7efc48e8b0b20c66a765f
 diff --git a/drivers/base/core.c b/drivers/base/core.c
 --- a/drivers/base/core.c
 +++ b/drivers/base/core.c
-@@ -1582,7 +1582,7 @@ static int __init fw_devlink_setup(char *arg)
+@@ -1583,7 +1583,7 @@ static int __init fw_devlink_setup(char *arg)
  }
  early_param("fw_devlink", fw_devlink_setup);
  

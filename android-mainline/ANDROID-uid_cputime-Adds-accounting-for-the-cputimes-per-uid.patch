@@ -53,7 +53,7 @@ Signed-off-by: Eric Biggers <ebiggers@google.com>
 diff --git a/drivers/misc/Kconfig b/drivers/misc/Kconfig
 --- a/drivers/misc/Kconfig
 +++ b/drivers/misc/Kconfig
-@@ -459,6 +459,21 @@ config MISC_RTSX
+@@ -460,6 +460,21 @@ config MISC_RTSX
  	tristate
  	default MISC_RTSX_PCI || MISC_RTSX_USB
  
