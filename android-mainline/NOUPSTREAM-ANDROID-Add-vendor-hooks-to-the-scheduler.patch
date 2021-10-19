@@ -61,7 +61,7 @@ Signed-off-by: Park Bumgyu <bumgyu.park@samsung.com>
     ANDROID: sched: Update android_rvh_check_preempt_wakeup hook
 Signed-off-by: Lee Jones <lee.jones@linaro.org>
 ---
- drivers/android/vendor_hooks.c     |  63 +++++++
+ drivers/android/vendor_hooks.c     |  62 +++++++
  drivers/cpufreq/cpufreq.c          |   8 +
  include/linux/sched.h              |   1 +
  include/trace/hooks/dtask.h        |  35 ++++
@@ -75,7 +75,7 @@ Signed-off-by: Lee Jones <lee.jones@linaro.org>
  kernel/sched/rt.c                  |  32 +++-
  kernel/sched/sched.h               |   1 +
  kernel/sched/topology.c            |  12 +-
- 14 files changed, 612 insertions(+), 21 deletions(-)
+ 14 files changed, 611 insertions(+), 21 deletions(-)
  create mode 100644 include/trace/hooks/dtask.h
  create mode 100644 include/trace/hooks/sched.h
 
@@ -92,7 +92,7 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
  #include <trace/hooks/mpam.h>
  #include <trace/hooks/debug.h>
  #include <trace/hooks/iommu.h>
-@@ -17,7 +19,68 @@
+@@ -17,7 +19,67 @@
   * Export tracepoints that act as a bare tracehook (ie: have no trace event
   * associated with them) to allow external modules to probe them.
   */
@@ -118,7 +118,6 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_mpam_set);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_ipi_stop);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_dump_throttled_rt_tasks);
-+EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_show_max_freq);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_sched_newidle_balance);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_sched_nohz_balancer_kick);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_find_busiest_queue);

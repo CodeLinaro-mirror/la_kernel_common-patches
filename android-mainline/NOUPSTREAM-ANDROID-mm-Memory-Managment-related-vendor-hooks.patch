@@ -52,7 +52,7 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
  
  /*
   * Export tracepoints that act as a bare tracehook (ie: have no trace event
-@@ -81,6 +83,9 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_set_iowait);
+@@ -80,6 +82,9 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_set_iowait);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_set_sugov_update);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_sched_setaffinity);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_update_cpus_allowed);
@@ -62,7 +62,7 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_preempt_disable);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_preempt_enable);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_irqs_disable);
-@@ -134,3 +139,4 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_update_topology_flags_workfn);
+@@ -133,3 +138,4 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_update_topology_flags_workfn);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_sched_balance_rt);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_pick_next_entity);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_check_preempt_wakeup);

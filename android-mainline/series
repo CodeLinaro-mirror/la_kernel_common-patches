@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 348949d9a4440 Linux v5.15-rc5-41-g348949d9a4440
-# Matches android-mainline 07ecea7cb88a6 ("Revert "Revert "ANDROID: trace: Add trace points for tasklet entry/exit""")
+# Applies onto upstream 304040fb4909f Linux v5.15-rc5-287-g304040fb4909f
+# Matches android-mainline 161302b766930 ("Merge 304040fb4909 ("Merge tag 's390-5.15-6' of git://git.kernel.org/pub/scm/linux/kernel/git/s390/linux") into android-mainline")
 #
 ANDROID-Revert-Enable-Werror-by-default-for-all-kernel-builds.patch
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
