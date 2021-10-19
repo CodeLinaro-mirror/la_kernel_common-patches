@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 348949d9a4440 Linux v5.15-rc5-41-g348949d9a4440
-# Matches android-mainline 0b369073d11b3 ("Merge 348949d9a444 ("Merge tag 'modules-for-v5.15-rc6' of git://git.kernel.org/pub/scm/linux/kernel/git/jeyu/linux") into android-mainline")
+# Matches android-mainline 07ecea7cb88a6 ("Revert "Revert "ANDROID: trace: Add trace points for tasklet entry/exit""")
 #
 ANDROID-Revert-Enable-Werror-by-default-for-all-kernel-builds.patch
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -67,6 +67,7 @@ NOUPSTREAM-ANDROID-sched-avoid-placing-RT-threads-on-cores-handling-softirqs.pat
 ANDROID-attribute-page-lock-and-waitqueue-functions-as-sched.patch
 NOUPSTREAM-ANDROID-cpuset-Make-cpusets-restore-on-hotplug.patch
 NOUPSTREAM-ANDROID-sched-Track-wake_q-length.patch
+ANDROID-sched-SoftIRQ-related-changes.patch
 _____ANNOTATION-uid_sys_stats-support_____.patch
 ANDROID-uid_cputime-Adds-accounting-for-the-cputimes-per-uid.patch
 ANDROID-taskstats-track-fsync-syscalls.patch
@@ -189,6 +190,7 @@ NOUPSTREAM-ANDROID-block-export-symbols-needed-for-modules-to-use-inline-crypto.
 _____ANNOTATION-Android-kconfigs-and-build-scripts_____.patch
 ANDROID-GKI-enable-CONFIG_SUN4I_TIMER.patch
 ANDROID-GKI-Unhide-VIRTIO_DMA_SHARED_BUFFER.patch
+Revert-ANDROID-tty-serial-samsung_tty-Re-apply-the-depends-line-back-into-SERIAL_SAMSUNG.patch
 REVISIT-ANDROID-extract-cert-omit-PKCS-11-support-if-building-against-BoringSSL.patch
 NOUPSTREAM-ANDROID-GKI-amlogic-add-DTB-overlays.patch
 NOUPSTREAM-ANDROID-kbuild-Copy-out-of-tree-kernel-headers-to-INSTALL_HDR_PATH.patch
