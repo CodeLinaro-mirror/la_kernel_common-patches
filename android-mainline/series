@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 5d6ab0bb408ff Linux v5.15-rc4-271-g5d6ab0bb408ff
-# Matches android-mainline ae01864b8773d ("Merge 5d6ab0bb408f ("Merge tag 'xtensa-20211008' of git://github.com/jcmvbkbc/linux-xtensa") into android-mainline")
+# Matches android-mainline 75e080794aab9 ("ANDROID: GKI: update arm64 gki_defconfig due to upstream changes")
 #
 ANDROID-Revert-Enable-Werror-by-default-for-all-kernel-builds.patch
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
