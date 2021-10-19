@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream f4d0cc426f77d Linux v5.15-rc5-39-gf4d0cc426f77d
-# Matches android-mainline 35613e1fcbf4b ("ANDROID: gki_defconfig: Enable NET_ACT_BPF")
+# Applies onto upstream 348949d9a4440 Linux v5.15-rc5-41-g348949d9a4440
+# Matches android-mainline 0b369073d11b3 ("Merge 348949d9a444 ("Merge tag 'modules-for-v5.15-rc6' of git://git.kernel.org/pub/scm/linux/kernel/git/jeyu/linux") into android-mainline")
 #
 ANDROID-Revert-Enable-Werror-by-default-for-all-kernel-builds.patch
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
