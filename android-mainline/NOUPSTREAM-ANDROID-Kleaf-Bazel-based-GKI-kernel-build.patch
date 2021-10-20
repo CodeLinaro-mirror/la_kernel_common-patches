@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Matthias Maennich <maennich@google.com>
 Date: Mon, 21 Jun 2021 12:54:56 +0100
-Subject: NOUPSTREAM: ANDROID: Kleaf: initial bazel based GKI kernel build
+Subject: NOUPSTREAM: ANDROID: Kleaf: Bazel based GKI kernel build
 
 Add build rules to build the GKI kernels using the hermetic bazel build.
 The rules understand how to set up a build environment from build_config
