@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 9c0c4d24ac000 Linux v5.15-rc6-209-g9c0c4d24ac000
-# Matches android-mainline e98e8e3ad60cd ("Merge 9c0c4d24ac00 ("Merge tag 'block-5.15-2021-10-22' of git://git.kernel.dk/linux-block") into android-mainline")
+# Applies onto upstream 87066fdd2e30f Linux v5.15-rc6-238-g87066fdd2e30f
+# Matches android-mainline c20e72b4f2d1b ("Merge 87066fdd2e30 ("Revert "mm/secretmem: use refcount_t instead of atomic_t"") into android-mainline")
 #
 ANDROID-Revert-Enable-Werror-by-default-for-all-kernel-builds.patch
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch

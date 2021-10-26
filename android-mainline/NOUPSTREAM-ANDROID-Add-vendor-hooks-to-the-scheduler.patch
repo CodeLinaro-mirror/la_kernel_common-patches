@@ -906,7 +906,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  	show_stack(p, NULL, KERN_INFO);
  	put_task_stack(p);
  }
-@@ -9130,6 +9189,7 @@ int sched_cpu_starting(unsigned int cpu)
+@@ -9131,6 +9190,7 @@ int sched_cpu_starting(unsigned int cpu)
  	sched_core_cpu_starting(cpu);
  	sched_rq_cpu_starting(cpu);
  	sched_tick_start(cpu);
@@ -914,7 +914,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  	return 0;
  }
  
-@@ -9203,6 +9263,8 @@ int sched_cpu_dying(unsigned int cpu)
+@@ -9204,6 +9264,8 @@ int sched_cpu_dying(unsigned int cpu)
  	}
  	rq_unlock_irqrestore(rq, &rf);
  
@@ -923,7 +923,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  	calc_load_migrate(rq);
  	update_max_interval();
  	hrtick_clear(rq);
-@@ -9527,6 +9589,9 @@ void ___might_sleep(const char *file, int line, int preempt_offset)
+@@ -9528,6 +9590,9 @@ void ___might_sleep(const char *file, int line, int preempt_offset)
  		pr_err("Preemption disabled at:");
  		print_ip_sym(KERN_ERR, preempt_disable_ip);
  	}
@@ -933,7 +933,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  	dump_stack();
  	add_taint(TAINT_WARN, LOCKDEP_STILL_OK);
  }
-@@ -9880,6 +9945,7 @@ static int cpu_cgroup_css_online(struct cgroup_subsys_state *css)
+@@ -9881,6 +9946,7 @@ static int cpu_cgroup_css_online(struct cgroup_subsys_state *css)
  	mutex_unlock(&uclamp_mutex);
  #endif
  
@@ -941,7 +941,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  	return 0;
  }
  
-@@ -9945,6 +10011,9 @@ static int cpu_cgroup_can_attach(struct cgroup_taskset *tset)
+@@ -9946,6 +10012,9 @@ static int cpu_cgroup_can_attach(struct cgroup_taskset *tset)
  		if (ret)
  			break;
  	}
@@ -951,7 +951,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  	return ret;
  }
  
-@@ -9955,6 +10024,8 @@ static void cpu_cgroup_attach(struct cgroup_taskset *tset)
+@@ -9956,6 +10025,8 @@ static void cpu_cgroup_attach(struct cgroup_taskset *tset)
  
  	cgroup_taskset_for_each(task, css, tset)
  		sched_move_task(task);
