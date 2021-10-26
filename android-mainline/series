@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream d9abdee5fd5ab Linux v5.15-rc6-20-gd9abdee5fd5ab
-# Matches android-mainline 4cd67c09b61cb ("ANDROID: sched: Export symbol for scheduler vendor module")
+# Applies onto upstream 9c0c4d24ac000 Linux v5.15-rc6-209-g9c0c4d24ac000
+# Matches android-mainline e98e8e3ad60cd ("Merge 9c0c4d24ac00 ("Merge tag 'block-5.15-2021-10-22' of git://git.kernel.dk/linux-block") into android-mainline")
 #
 ANDROID-Revert-Enable-Werror-by-default-for-all-kernel-builds.patch
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
