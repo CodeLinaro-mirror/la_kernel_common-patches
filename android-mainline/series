@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 519d81956ee27 Linux v5.15-rc6
-# Matches android-mainline 5e93939f6d8a7 ("ANDROID: Clang LTO: Only set -fvisibility=hidden for x86")
+# Applies onto upstream d9abdee5fd5ab Linux v5.15-rc6-20-gd9abdee5fd5ab
+# Matches android-mainline 93c46202e6d3e ("Merge d9abdee5fd5a ("Merge branch 'akpm' (patches from Andrew)") into android-mainline")
 #
 ANDROID-Revert-Enable-Werror-by-default-for-all-kernel-builds.patch
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
