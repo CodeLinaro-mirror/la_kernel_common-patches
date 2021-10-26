@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 519d81956ee27 Linux v5.15-rc6
-# Matches android-mainline 3298ae9895ca0 ("Merge tag 'v5.15-rc6' into android-mainline")
+# Matches android-mainline 5e93939f6d8a7 ("ANDROID: Clang LTO: Only set -fvisibility=hidden for x86")
 #
 ANDROID-Revert-Enable-Werror-by-default-for-all-kernel-builds.patch
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -36,6 +36,7 @@ _____ANNOTATION-kbuild-changes_____.patch
 NOUPSTREAM-ANDROID-kbuild-Add-support-for-installing-out-of-tree-kernel-headers.patch
 NOUPSTREAM-ANDROID-update-the-kernel-release-format-for-GKI.patch
 ANDROID-GKI-scripts-Makefile-update-the-lz4-command.patch
+ANDROID-Clang-LTO-Only-set-fvisibility-hidden-for-x86.patch
 NOUPSTREAM-ANDROID-modpost-Forbid-double-exports.patch
 NOUPSTREAM-ANDROID-scripts-setlocalversion-allow-running-in-a-subdir.patch
 NOUPSTREAM-ANDROID-Append-BUILD_NUMBER-to-KERNELRELEASE.patch
@@ -181,11 +182,13 @@ NOUPSTREAM-ANDROID-mm-Memory-Management-Exports.patch
 NOUPSTREAM-ANDROID-dma-buf-DMA-BUF-Exports.patch
 NOUPSTREAM-ANDROID-gpu-drm-GPU-Exports.patch
 NOUPSTREAM-ANDROID-arm-allow-hooks-into-ipi.patch
-NOUPSTREAM-ANDROID-GKI-export-dev_pm_qos_read_value.patch
+NOUPSTREAM-ANDROID-base-Drivers-Base-related-exports.patch
 NOUPSTREAM-ANDROID-cpuidle-governor-export-cpuidle-governor-functions.patch
 NOUPSTREAM-ANDROID-pcie-dwc-driver-export-dw_handle_msi_irq.patch
 NOUPSTREAM-ANDROID-gic-v3-Export-gic_resume-for-vendor-GIC-enhancements.patch
 NOUPSTREAM-ANDROID-block-export-symbols-needed-for-modules-to-use-inline-crypto.patch
+ANDROID-binder-Export-binder_transaction_received-trace-point.patch
+ANDROID-cpufreq-Export-cpu_frequency_limits-tracepoint.patch
 _____ANNOTATION-Android-kconfigs-and-build-scripts_____.patch
 ANDROID-GKI-enable-CONFIG_SUN4I_TIMER.patch
 ANDROID-GKI-Unhide-VIRTIO_DMA_SHARED_BUFFER.patch

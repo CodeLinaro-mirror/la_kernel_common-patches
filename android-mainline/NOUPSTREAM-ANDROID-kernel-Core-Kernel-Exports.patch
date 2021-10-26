@@ -29,6 +29,12 @@ Squash:
   NOUPSTREAM: ANDROID: sched: time: Export symbols needed for schedutil module
   NOUPSTREAM: ANDROID: dma: Rework so dev_get_cma_area() can be called from a module
   NOUPSTREAM: ANDROID: irqdesc: Export symbol for vendor modules
+  ANDROID: sched: Export set_next_entity
+  ANDROID: sched/fair: export sysctl_sched_latency symbol
+  ANDROID: sched: Add export symbol resched_curr
+  ANDROID: sched: Add export symbols for sched features
+  ANDROID: sched: Export max_load_balance_interval
+  ANDROID: printk: Export symbol for scheduler vendor hook
 
 Bug: 143964928
 Bug: 158067689
@@ -57,6 +63,12 @@ Bug: 170511085
 Bug: 155218010
 Bug: 177393442
 Bug: 199823932
+Bug: 183674818
+Bug: 175448877
+Bug: 176077958
+Bug: 177050087
+Bug: 180125905
+Bug: 203530090
 Change-Id: I9667d55296a0c73115a7a55d27e406b1291104ef
 Signed-off-by: Lee Jones <lee.jones@linaro.org>
 ---
@@ -68,19 +80,21 @@ Signed-off-by: Lee Jones <lee.jones@linaro.org>
  kernel/irq_work.c           |  2 +-
  kernel/kthread.c            |  1 +
  kernel/pid.c                |  1 +
+ kernel/printk/printk.c      |  1 +
  kernel/reboot.c             |  2 ++
- kernel/sched/core.c         | 20 ++++++++++++++++++--
+ kernel/sched/core.c         | 22 ++++++++++++++++++++--
  kernel/sched/cpufreq.c      |  1 +
  kernel/sched/cputime.c      |  4 ++++
- kernel/sched/debug.c        |  1 +
+ kernel/sched/debug.c        |  4 +++-
+ kernel/sched/fair.c         |  7 +++++--
  kernel/sched/pelt.c         |  1 +
- kernel/sched/sched.h        |  5 +++--
+ kernel/sched/sched.h        |  8 ++++++--
  kernel/softirq.c            |  3 +++
  kernel/stop_machine.c       |  1 +
  kernel/time/tick-sched.c    |  2 ++
  kernel/time/time.c          |  1 +
  kernel/trace/power-traces.c |  4 +++-
- 20 files changed, 53 insertions(+), 8 deletions(-)
+ 22 files changed, 66 insertions(+), 11 deletions(-)
 
 diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
 --- a/kernel/cgroup/cgroup.c
@@ -134,7 +148,7 @@ diff --git a/kernel/events/core.c b/kernel/events/core.c
 diff --git a/kernel/fork.c b/kernel/fork.c
 --- a/kernel/fork.c
 +++ b/kernel/fork.c
-@@ -120,6 +120,8 @@
+@@ -122,6 +122,8 @@
   */
  #define MAX_THREADS FUTEX_TID_MASK
  
@@ -143,7 +157,7 @@ diff --git a/kernel/fork.c b/kernel/fork.c
  /*
   * Protected counters by write_lock_irq(&tasklist_lock)
   */
-@@ -140,6 +142,7 @@ static const char * const resident_page_types[] = {
+@@ -142,6 +144,7 @@ static const char * const resident_page_types[] = {
  DEFINE_PER_CPU(unsigned long, process_counts) = 0;
  
  __cacheline_aligned DEFINE_RWLOCK(tasklist_lock);  /* outer */
@@ -211,6 +225,17 @@ diff --git a/kernel/pid.c b/kernel/pid.c
  
  struct task_struct *find_get_task_by_vpid(pid_t nr)
  {
+diff --git a/kernel/printk/printk.c b/kernel/printk/printk.c
+--- a/kernel/printk/printk.c
++++ b/kernel/printk/printk.c
+@@ -3281,6 +3281,7 @@ int _printk_deferred(const char *fmt, ...)
+ 
+ 	return r;
+ }
++EXPORT_SYMBOL_GPL(_printk_deferred);
+ 
+ /*
+  * printk rate limiting, lifted from the networking subsystem.
 diff --git a/kernel/reboot.c b/kernel/reboot.c
 --- a/kernel/reboot.c
 +++ b/kernel/reboot.c
@@ -238,7 +263,15 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  #ifdef CONFIG_SCHED_DEBUG
  /*
-@@ -563,6 +565,7 @@ struct rq *__task_rq_lock(struct task_struct *p, struct rq_flags *rf)
+@@ -60,6 +62,7 @@ DEFINE_PER_CPU_SHARED_ALIGNED(struct rq, runqueues);
+ const_debug unsigned int sysctl_sched_features =
+ #include "features.h"
+ 	0;
++EXPORT_SYMBOL_GPL(sysctl_sched_features);
+ #undef SCHED_FEAT
+ 
+ /*
+@@ -563,6 +566,7 @@ struct rq *__task_rq_lock(struct task_struct *p, struct rq_flags *rf)
  			cpu_relax();
  	}
  }
@@ -246,7 +279,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  /*
   * task_rq_lock - lock p->pi_lock and lock the rq @p resides on.
-@@ -685,6 +688,7 @@ void update_rq_clock(struct rq *rq)
+@@ -685,6 +689,7 @@ void update_rq_clock(struct rq *rq)
  	rq->clock += delta;
  	update_rq_clock_task(rq, delta);
  }
@@ -254,7 +287,15 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  #ifdef CONFIG_SCHED_HRTICK
  /*
-@@ -1289,6 +1293,7 @@ static struct uclamp_se uclamp_default[UCLAMP_CNT];
+@@ -987,6 +992,7 @@ void resched_curr(struct rq *rq)
+ 	else
+ 		trace_sched_wake_idle_without_ipi(cpu);
+ }
++EXPORT_SYMBOL_GPL(resched_curr);
+ 
+ void resched_cpu(int cpu)
+ {
+@@ -1289,6 +1295,7 @@ static struct uclamp_se uclamp_default[UCLAMP_CNT];
   *   * An admin modifying the cgroup cpu.uclamp.{min, max}
   */
  DEFINE_STATIC_KEY_FALSE(sched_uclamp_used);
@@ -262,7 +303,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  /* Integer rounded range for each bucket */
  #define UCLAMP_BUCKET_DELTA DIV_ROUND_CLOSEST(SCHED_CAPACITY_SCALE, UCLAMP_BUCKETS)
-@@ -1482,6 +1487,7 @@ unsigned long uclamp_eff_value(struct task_struct *p, enum uclamp_id clamp_id)
+@@ -1482,6 +1489,7 @@ unsigned long uclamp_eff_value(struct task_struct *p, enum uclamp_id clamp_id)
  
  	return (unsigned long)uc_eff.value;
  }
@@ -270,7 +311,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  /*
   * When a task is enqueued on a rq, the clamp bucket currently defined by the
-@@ -2010,6 +2016,7 @@ void activate_task(struct rq *rq, struct task_struct *p, int flags)
+@@ -2012,6 +2020,7 @@ void activate_task(struct rq *rq, struct task_struct *p, int flags)
  
  	p->on_rq = TASK_ON_RQ_QUEUED;
  }
@@ -278,7 +319,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  void deactivate_task(struct rq *rq, struct task_struct *p, int flags)
  {
-@@ -2017,6 +2024,7 @@ void deactivate_task(struct rq *rq, struct task_struct *p, int flags)
+@@ -2019,6 +2028,7 @@ void deactivate_task(struct rq *rq, struct task_struct *p, int flags)
  
  	dequeue_task(rq, p, flags);
  }
@@ -286,7 +327,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  static inline int __normal_prio(int policy, int rt_prio, int nice)
  {
-@@ -2109,6 +2117,7 @@ void check_preempt_curr(struct rq *rq, struct task_struct *p, int flags)
+@@ -2111,6 +2121,7 @@ void check_preempt_curr(struct rq *rq, struct task_struct *p, int flags)
  	if (task_on_rq_queued(rq->curr) && test_tsk_need_resched(rq->curr))
  		rq_clock_skip_update(rq);
  }
@@ -294,7 +335,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  #ifdef CONFIG_SMP
  
-@@ -3061,8 +3070,8 @@ void set_task_cpu(struct task_struct *p, unsigned int new_cpu)
+@@ -3063,8 +3074,8 @@ void set_task_cpu(struct task_struct *p, unsigned int new_cpu)
  
  	__set_task_cpu(p, new_cpu);
  }
@@ -304,7 +345,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  static void __migrate_swap_task(struct task_struct *p, int cpu)
  {
  	if (task_on_rq_queued(p)) {
-@@ -3177,7 +3186,7 @@ int migrate_swap(struct task_struct *cur, struct task_struct *p,
+@@ -3179,7 +3190,7 @@ int migrate_swap(struct task_struct *cur, struct task_struct *p,
  out:
  	return ret;
  }
@@ -313,7 +354,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  /*
   * wait_task_inactive - wait for a thread to unschedule.
-@@ -3729,6 +3738,7 @@ void wake_up_if_idle(int cpu)
+@@ -3731,6 +3742,7 @@ void wake_up_if_idle(int cpu)
  out:
  	rcu_read_unlock();
  }
@@ -321,7 +362,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  bool cpus_share_cache(int this_cpu, int that_cpu)
  {
-@@ -7064,6 +7074,7 @@ int idle_cpu(int cpu)
+@@ -7069,6 +7081,7 @@ int idle_cpu(int cpu)
  
  	return 1;
  }
@@ -329,7 +370,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  /**
   * available_idle_cpu - is a given CPU idle for enqueuing work.
-@@ -7561,11 +7572,13 @@ int sched_setscheduler(struct task_struct *p, int policy,
+@@ -7566,11 +7579,13 @@ int sched_setscheduler(struct task_struct *p, int policy,
  {
  	return _sched_setscheduler(p, policy, param, true);
  }
@@ -343,7 +384,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  int sched_setattr_nocheck(struct task_struct *p, const struct sched_attr *attr)
  {
-@@ -7591,6 +7604,7 @@ int sched_setscheduler_nocheck(struct task_struct *p, int policy,
+@@ -7596,6 +7611,7 @@ int sched_setscheduler_nocheck(struct task_struct *p, int policy,
  {
  	return _sched_setscheduler(p, policy, param, false);
  }
@@ -351,7 +392,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  /*
   * SCHED_FIFO is a broken scheduler model; that is, it is fundamentally
-@@ -9320,7 +9334,9 @@ int in_sched_functions(unsigned long addr)
+@@ -9325,7 +9341,9 @@ int in_sched_functions(unsigned long addr)
   * Every task in system belongs to this group at bootup.
   */
  struct task_group root_task_group;
@@ -400,13 +441,63 @@ diff --git a/kernel/sched/cputime.c b/kernel/sched/cputime.c
 diff --git a/kernel/sched/debug.c b/kernel/sched/debug.c
 --- a/kernel/sched/debug.c
 +++ b/kernel/sched/debug.c
-@@ -79,6 +79,7 @@ static int sched_feat_show(struct seq_file *m, void *v)
+@@ -48,9 +48,10 @@ static unsigned long nsec_low(unsigned long long nsec)
+ #define SCHED_FEAT(name, enabled)	\
+ 	#name ,
+ 
+-static const char * const sched_feat_names[] = {
++const char * const sched_feat_names[] = {
+ #include "features.h"
+ };
++EXPORT_SYMBOL_GPL(sched_feat_names);
+ 
+ #undef SCHED_FEAT
+ 
+@@ -79,6 +80,7 @@ static int sched_feat_show(struct seq_file *m, void *v)
  struct static_key sched_feat_keys[__SCHED_FEAT_NR] = {
  #include "features.h"
  };
 +EXPORT_SYMBOL_GPL(sched_feat_keys);
  
  #undef SCHED_FEAT
+ 
+diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
+--- a/kernel/sched/fair.c
++++ b/kernel/sched/fair.c
+@@ -38,6 +38,7 @@
+  * (default: 6ms * (1 + ilog(ncpus)), units: nanoseconds)
+  */
+ unsigned int sysctl_sched_latency			= 6000000ULL;
++EXPORT_SYMBOL_GPL(sysctl_sched_latency);
+ static unsigned int normalized_sysctl_sched_latency	= 6000000ULL;
+ 
+ /*
+@@ -4488,7 +4489,7 @@ check_preempt_tick(struct cfs_rq *cfs_rq, struct sched_entity *curr)
+ 		resched_curr(rq_of(cfs_rq));
+ }
+ 
+-static void set_next_entity(struct cfs_rq *cfs_rq, struct sched_entity *se)
++void set_next_entity(struct cfs_rq *cfs_rq, struct sched_entity *se)
+ {
+ 	clear_buddies(cfs_rq, se);
+ 
+@@ -4521,6 +4522,7 @@ static void set_next_entity(struct cfs_rq *cfs_rq, struct sched_entity *se)
+ 
+ 	se->prev_sum_exec_runtime = se->sum_exec_runtime;
+ }
++EXPORT_SYMBOL_GPL(set_next_entity);
+ 
+ static int
+ wakeup_preempt_entity(struct sched_entity *curr, struct sched_entity *se);
+@@ -7694,7 +7696,8 @@ static bool yield_to_task_fair(struct rq *rq, struct task_struct *p)
+  *      rewrite all of this once again.]
+  */
+ 
+-static unsigned long __read_mostly max_load_balance_interval = HZ/10;
++unsigned long __read_mostly max_load_balance_interval = HZ/10;
++EXPORT_SYMBOL_GPL(max_load_balance_interval);
+ 
+ enum fbq_type { regular, remote, all };
  
 diff --git a/kernel/sched/pelt.c b/kernel/sched/pelt.c
 --- a/kernel/sched/pelt.c
@@ -441,6 +532,23 @@ diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
  static inline void
  queue_balance_callback(struct rq *rq,
  		       struct callback_head *head,
+@@ -1984,6 +1985,8 @@ static __always_inline bool static_branch_##name(struct static_key *key) \
+ #undef SCHED_FEAT
+ 
+ extern struct static_key sched_feat_keys[__SCHED_FEAT_NR];
++extern const char * const sched_feat_names[__SCHED_FEAT_NR];
++
+ #define sched_feat(x) (static_branch_##x(&sched_feat_keys[__SCHED_FEAT_##x]))
+ 
+ #else /* !CONFIG_JUMP_LABEL */
+@@ -2285,6 +2288,7 @@ static inline struct task_struct *get_push_task(struct rq *rq)
+ 
+ extern int push_cpu_stop(void *arg);
+ 
++extern unsigned long __read_mostly max_load_balance_interval;
+ #endif
+ 
+ #ifdef CONFIG_CPU_IDLE
 diff --git a/kernel/softirq.c b/kernel/softirq.c
 --- a/kernel/softirq.c
 +++ b/kernel/softirq.c

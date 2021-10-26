@@ -11,7 +11,11 @@ called before the scheduler is invoked.
 [CPNOTE: 30/06/21] Lee: TODO: Investigate worthiness of upstreaming
 [CPNOTE: 30/09/21] Lee: Peter Zijlstra has said 'no more trace events'
 
+Squash:
+  ANDROID: sched: move blocked reason trace point to cover all class
+
 Bug: 120445457
+Bug: 203080186
 Change-Id: I19e965d5206329360a92cbfe2afcc8c30f65c229
 Signed-off-by: Riley Andrews <riandrews@google.com>
 [astrachan: deleted an unnecessary whitespace change]
@@ -20,8 +24,8 @@ Bug: 170916884
 Signed-off-by: Todd Kjos <tkjos@google.com>
 ---
  include/trace/events/sched.h | 24 ++++++++++++++++++++++++
- kernel/sched/fair.c          |  1 +
- 2 files changed, 25 insertions(+)
+ kernel/sched/core.c          |  3 +++
+ 2 files changed, 27 insertions(+)
 
 diff --git a/include/trace/events/sched.h b/include/trace/events/sched.h
 --- a/include/trace/events/sched.h
@@ -57,14 +61,16 @@ diff --git a/include/trace/events/sched.h b/include/trace/events/sched.h
  /*
   * Tracepoint for accounting runtime (time the task is executing
   * on a CPU).
-diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
---- a/kernel/sched/fair.c
-+++ b/kernel/sched/fair.c
-@@ -973,6 +973,7 @@ update_stats_enqueue_sleeper(struct cfs_rq *cfs_rq, struct sched_entity *se)
- 			}
+diff --git a/kernel/sched/core.c b/kernel/sched/core.c
+--- a/kernel/sched/core.c
++++ b/kernel/sched/core.c
+@@ -4011,6 +4011,9 @@ try_to_wake_up(struct task_struct *p, unsigned int state, int wake_flags)
+ 	if (READ_ONCE(p->on_rq) && ttwu_runnable(p, wake_flags))
+ 		goto unlock;
  
- 			trace_sched_stat_blocked(tsk, delta);
-+			trace_sched_blocked_reason(tsk);
- 
- 			/*
- 			 * Blocking time is in units of nanosecs, so shift by
++	if (READ_ONCE(p->__state) & TASK_UNINTERRUPTIBLE)
++		trace_sched_blocked_reason(p);
++
+ #ifdef CONFIG_SMP
+ 	/*
+ 	 * Ensure we load p->on_cpu _after_ p->on_rq, otherwise it would be
