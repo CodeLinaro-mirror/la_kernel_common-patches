@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 3906fe9bb7f1a Linux v5.15-rc7
-# Matches android-mainline 38b56fe080e45 ("Merge tag 'v5.15-rc7' into android-mainline")
+# Matches android-mainline a7e3180850a3b ("ANDROID: Incremental fs: Fix dentry get/put imbalance on vfs_mkdir() failure")
 #
 ANDROID-Revert-Enable-Werror-by-default-for-all-kernel-builds.patch
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
