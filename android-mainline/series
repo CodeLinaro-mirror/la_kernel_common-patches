@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 87066fdd2e30f Linux v5.15-rc6-238-g87066fdd2e30f
-# Matches android-mainline c20e72b4f2d1b ("Merge 87066fdd2e30 ("Revert "mm/secretmem: use refcount_t instead of atomic_t"") into android-mainline")
+# Applies onto upstream 3906fe9bb7f1a Linux v5.15-rc7
+# Matches android-mainline 38b56fe080e45 ("Merge tag 'v5.15-rc7' into android-mainline")
 #
 ANDROID-Revert-Enable-Werror-by-default-for-all-kernel-builds.patch
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
