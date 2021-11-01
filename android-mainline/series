@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 3906fe9bb7f1a Linux v5.15-rc7
-# Matches android-mainline a7e3180850a3b ("ANDROID: Incremental fs: Fix dentry get/put imbalance on vfs_mkdir() failure")
+# Applies onto upstream d25f27432f80a Linux v5.15-rc7-18-gd25f27432f80a
+# Matches android-mainline c9e4f1b5ddbcb ("Merge d25f27432f80 ("Merge tag 'arm-soc-fixes-5.15-3' of git://git.kernel.org/pub/scm/linux/kernel/git/soc/soc") into android-mainline")
 #
 ANDROID-Revert-Enable-Werror-by-default-for-all-kernel-builds.patch
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
