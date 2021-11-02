@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream d25f27432f80a Linux v5.15-rc7-18-gd25f27432f80a
-# Matches android-mainline c68c223735eb1 ("ANDROID: syscall_check: add vendor hook for bpf syscall")
+# Applies onto upstream 8bb7eca972ad5 Linux v5.15
+# Matches android-mainline d1a66e79429a0 ("Merge tag 'v5.15' into android-mainline")
 #
 ANDROID-Revert-Enable-Werror-by-default-for-all-kernel-builds.patch
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
