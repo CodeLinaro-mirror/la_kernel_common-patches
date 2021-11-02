@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream d25f27432f80a Linux v5.15-rc7-18-gd25f27432f80a
-# Matches android-mainline c9e4f1b5ddbcb ("Merge d25f27432f80 ("Merge tag 'arm-soc-fixes-5.15-3' of git://git.kernel.org/pub/scm/linux/kernel/git/soc/soc") into android-mainline")
+# Matches android-mainline c68c223735eb1 ("ANDROID: syscall_check: add vendor hook for bpf syscall")
 #
 ANDROID-Revert-Enable-Werror-by-default-for-all-kernel-builds.patch
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -95,15 +95,12 @@ ANDROID-clk-add-pre-and-post-change-rate-callbacks.patch
 ANDROID-GKI-clk-Add-support-for-clock-providers-with-sync-state.patch
 ANDROID-GKI-clk-Don-t-disable-unused-clocks-with-sync-state-support.patch
 NOUPSTREAM-ANDROID-clk-qcom-Add-sync_state-clk_sync_state-for-db845c-clock-providers.patch
-ANDROID-gnss-Add-command-line-test-driver.patch
 ANDROID-rpmsg-core-Add-signal-API-support.patch
 NOUPSTREAM-ANDROID-clk-Enable-writable-debugfs-files.patch
 ANDROID-staging-add-debug-kinfo-driver.patch
 SUBMIT-ANDROID-Make-vsock-virtio-packet-buff-size-configurable.patch
 ANDROID-Disable-BT-UART-on-rockpi4.patch
 _____ANNOTATION-tty-changes_____.patch
-ANDROID-serdev-add-platform-device-support.patch
-ANDROID-serdev-restrict-claim-of-platform-devices.patch
 ANDROID-tty-hvc_dcc-Add-parameter-to-enable-DCC.patch
 ANDROID-Add-more-hvc-devices-for-virtio-console.patch
 _____ANNOTATION-USB-changes_____.patch
@@ -163,10 +160,10 @@ NOUPSTREAM-ANDROID-GKI-add-android_vendor.h.patch
 NOUPSTREAM-ANDROID-add-support-for-vendor-hooks.patch
 NOUPSTREAM-ANDROID-arm64-ARM64-related-vendor-hooks.patch
 NOUPSTREAM-ANDROID-Add-vendor-hooks-to-the-scheduler.patch
+NOUPSTREAM-ANDROID-mm-Memory-Managment-related-vendor-hooks.patch
 NOUPSTREAM-ANDROID-kernel-Core-kernel-related-vendor-hooks.patch
 NOUPSTREAM-ANDROID-cpuidle-CPU-Idle-related-vendor-hooks.patch
 NOUPSTREAM-ANDROID-base-Base-related-vendor-hooks.patch
-NOUPSTREAM-ANDROID-mm-Memory-Managment-related-vendor-hooks.patch
 NOUPSTREAM-ANDROID-binder-Add-vendor-hook-to-the-binder.patch
 NOUPSTREAM-ANDROID-irqchip-IRQ-Chip-releated-vendor-hooks.patch
 NOUPSTREAM-ANDROID-cpufreq-CPUFreq-related-vendor-hooks.patch
@@ -174,6 +171,8 @@ NOUPSTREAM-ANDROID-sysrq-add-vendor-hook-for-sysrq-crash-information.patch
 NOUPSTREAM-ANDROID-net-NET-related-vendor-hooks.patch
 NOUPSTREAM-ANDROID-scsi-SCSI-related-vendor-hooks.patch
 ANDROID-iommu-Add-vendor-hook-for-iova-allocation-and-free-tracking.patch
+ANDROID-security-selinux-Add-restricted-vendor-hook-in-avc.patch
+ANDROID-syscall_check-add-vendor-hook-for-open-syscall.patch
 _____ANNOTATION-Android-exports_____.patch
 NOUPSTREAM-ANDROID-scsi-SCSI-UFS-Exports.patch
 NOUPSTREAM-ANDROID-arm64-ARM64-Exports.patch

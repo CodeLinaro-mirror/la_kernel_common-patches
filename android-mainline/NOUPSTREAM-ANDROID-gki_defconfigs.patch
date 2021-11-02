@@ -20,9 +20,9 @@ Signed-off-by: Matthias Maennich <maennich@google.com>
 [joneslee: Squash latest config changes]
 Signed-off-by: Lee Jones <lee.jones@linaro.org>
 ---
- arch/arm64/configs/gki_defconfig | 675 +++++++++++++++++++++++++++++++
- arch/x86/configs/gki_defconfig   | 614 ++++++++++++++++++++++++++++
- 2 files changed, 1289 insertions(+)
+ arch/arm64/configs/gki_defconfig | 676 +++++++++++++++++++++++++++++++
+ arch/x86/configs/gki_defconfig   | 615 ++++++++++++++++++++++++++++
+ 2 files changed, 1291 insertions(+)
  create mode 100644 arch/arm64/configs/gki_defconfig
  create mode 100644 arch/x86/configs/gki_defconfig
 
@@ -30,7 +30,7 @@ diff --git a/arch/arm64/configs/gki_defconfig b/arch/arm64/configs/gki_defconfig
 new file mode 100644
 --- /dev/null
 +++ b/arch/arm64/configs/gki_defconfig
-@@ -0,0 +1,675 @@
+@@ -0,0 +1,676 @@
 +CONFIG_LOCALVERSION="-mainline"
 +CONFIG_AUDIT=y
 +CONFIG_NO_HZ=y
@@ -665,6 +665,7 @@ new file mode 100644
 +CONFIG_CRYPTO_XCBC=y
 +CONFIG_CRYPTO_BLAKE2B=y
 +CONFIG_CRYPTO_MD5=y
++CONFIG_CRYPTO_LZO=y
 +CONFIG_CRYPTO_LZ4=y
 +CONFIG_CRYPTO_ZSTD=y
 +CONFIG_CRYPTO_ANSI_CPRNG=y
@@ -710,7 +711,7 @@ diff --git a/arch/x86/configs/gki_defconfig b/arch/x86/configs/gki_defconfig
 new file mode 100644
 --- /dev/null
 +++ b/arch/x86/configs/gki_defconfig
-@@ -0,0 +1,614 @@
+@@ -0,0 +1,615 @@
 +CONFIG_LOCALVERSION="-mainline"
 +CONFIG_KERNEL_LZ4=y
 +# CONFIG_USELIB is not set
@@ -1288,6 +1289,7 @@ new file mode 100644
 +CONFIG_CRYPTO_SHA256_SSSE3=y
 +CONFIG_CRYPTO_SHA512_SSSE3=y
 +CONFIG_CRYPTO_AES_NI_INTEL=y
++CONFIG_CRYPTO_LZO=y
 +CONFIG_CRYPTO_LZ4=y
 +CONFIG_CRYPTO_ZSTD=y
 +CONFIG_CRYPTO_ANSI_CPRNG=y

@@ -26,6 +26,7 @@ Squash:
   NOUPSTREAM: ANDROID: Add vendor hooks when syscall prctl finished
   NOUPSTREAM: ANDROID: timer: Add vendor hook for timer calc index
   ANDROID: cgroup: Add android_rvh_cgroup_force_kthread_migration
+  ANDROID: kernel: Add restricted vendor hook in creds
 
 Bug: 161400830
 Bug: 163431711
@@ -40,43 +41,77 @@ Bug: 181917687
 Bug: 181819699
 Bug: 178758017
 Bug: 184594949
+Bug: 181639260
 
 Signed-off-by: JianMin Liu <jian-min.liu@mediatek.com>
 Change-Id: I007a5e26f3db2adaeaf4e5ccea414ce7abfa83b8
+
+ANDROID: module: Add vendor hook
+
+Add vendor hook for module init, so we can get memory type and
+use it to do memory type check for architecture
+dependent page table setting.
+
+Bug: 181639260
+
+Signed-off-by: Kuan-Ying Lee <Kuan-Ying.Lee@mediatek.com>
+Change-Id: I95b70d7a57994f2548fddfb2290d4c9136f58785
+
+ANDROID: syscall_check: add vendor hook for bpf syscall
+
+Through this vendor hook, we can get the timing to check
+current running task for the validation of its credential
+and bpf operations.
+
+Bug: 191291287
+
+Signed-off-by: Kuan-Ying Lee <Kuan-Ying.Lee@mediatek.com>
+Change-Id: Ie4ed8df7ad66df2486fc7e52a26d9191fc0c176e
+(cherry picked from commit 38abaebab795d87a4e5bbf2ce00e7e37a3db3847)
 ---
- drivers/android/vendor_hooks.c    | 39 ++++++++++++++++++++++++
- include/linux/rwsem.h             |  2 ++
- include/trace/hooks/cgroup.h      | 26 ++++++++++++++++
- include/trace/hooks/epoch.h       | 23 ++++++++++++++
- include/trace/hooks/ftrace_dump.h | 50 +++++++++++++++++++++++++++++++
- include/trace/hooks/futex.h       | 22 ++++++++++++++
- include/trace/hooks/preemptirq.h  | 32 ++++++++++++++++++++
- include/trace/hooks/printk.h      | 19 ++++++++++++
- include/trace/hooks/rwsem.h       | 32 ++++++++++++++++++++
- include/trace/hooks/sched.h       |  9 ++++++
- include/trace/hooks/sys.h         | 17 +++++++++++
- include/trace/hooks/timer.h       | 19 ++++++++++++
- include/trace/hooks/wqlockup.h    | 20 +++++++++++++
- kernel/cgroup/cgroup-internal.h   |  3 +-
- kernel/cgroup/cgroup-v1.c         |  4 ++-
- kernel/cgroup/cgroup.c            | 15 ++++++++--
- kernel/cgroup/cpuset.c            | 18 +++++++++--
- kernel/futex.c                    |  6 +++-
- kernel/locking/rwsem.c            | 20 +++++++++++--
- kernel/printk/printk.c            |  8 +++++
- kernel/sys.c                      |  3 ++
- kernel/time/sched_clock.c         |  3 ++
- kernel/time/tick-common.c         |  2 ++
- kernel/time/tick-sched.c          |  5 +++-
- kernel/time/timer.c               |  3 ++
- kernel/trace/trace.c              | 37 +++++++++++++++++++++--
- kernel/trace/trace_preemptirq.c   | 40 ++++++++++++++++++++-----
- kernel/workqueue.c                |  5 ++++
- 28 files changed, 461 insertions(+), 21 deletions(-)
+ drivers/android/vendor_hooks.c      | 51 +++++++++++++++++++++++++++++
+ include/linux/rwsem.h               |  2 ++
+ include/trace/hooks/cgroup.h        | 26 +++++++++++++++
+ include/trace/hooks/creds.h         | 34 +++++++++++++++++++
+ include/trace/hooks/epoch.h         | 23 +++++++++++++
+ include/trace/hooks/ftrace_dump.h   | 50 ++++++++++++++++++++++++++++
+ include/trace/hooks/futex.h         | 22 +++++++++++++
+ include/trace/hooks/memory.h        | 24 ++++++++++++++
+ include/trace/hooks/module.h        | 25 ++++++++++++++
+ include/trace/hooks/preemptirq.h    | 32 ++++++++++++++++++
+ include/trace/hooks/printk.h        | 19 +++++++++++
+ include/trace/hooks/rwsem.h         | 32 ++++++++++++++++++
+ include/trace/hooks/sched.h         |  9 +++++
+ include/trace/hooks/sys.h           | 17 ++++++++++
+ include/trace/hooks/syscall_check.h |  5 +++
+ include/trace/hooks/timer.h         | 19 +++++++++++
+ include/trace/hooks/wqlockup.h      | 20 +++++++++++
+ kernel/bpf/syscall.c                |  4 +++
+ kernel/cgroup/cgroup-internal.h     |  3 +-
+ kernel/cgroup/cgroup-v1.c           |  4 ++-
+ kernel/cgroup/cgroup.c              | 15 +++++++--
+ kernel/cgroup/cpuset.c              | 18 ++++++++--
+ kernel/cred.c                       |  6 ++++
+ kernel/futex.c                      |  6 +++-
+ kernel/locking/rwsem.c              | 20 +++++++++--
+ kernel/module.c                     | 26 +++++++++++++++
+ kernel/printk/printk.c              |  8 +++++
+ kernel/sys.c                        |  3 ++
+ kernel/time/sched_clock.c           |  3 ++
+ kernel/time/tick-common.c           |  2 ++
+ kernel/time/tick-sched.c            |  5 ++-
+ kernel/time/timer.c                 |  3 ++
+ kernel/trace/trace.c                | 37 +++++++++++++++++++--
+ kernel/trace/trace_preemptirq.c     | 40 +++++++++++++++++-----
+ kernel/workqueue.c                  |  5 +++
+ 35 files changed, 597 insertions(+), 21 deletions(-)
  create mode 100644 include/trace/hooks/cgroup.h
+ create mode 100644 include/trace/hooks/creds.h
  create mode 100644 include/trace/hooks/epoch.h
  create mode 100644 include/trace/hooks/ftrace_dump.h
  create mode 100644 include/trace/hooks/futex.h
+ create mode 100644 include/trace/hooks/memory.h
+ create mode 100644 include/trace/hooks/module.h
  create mode 100644 include/trace/hooks/preemptirq.h
  create mode 100644 include/trace/hooks/printk.h
  create mode 100644 include/trace/hooks/rwsem.h
@@ -87,7 +122,7 @@ Change-Id: I007a5e26f3db2adaeaf4e5ccea414ce7abfa83b8
 diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
 --- a/drivers/android/vendor_hooks.c
 +++ b/drivers/android/vendor_hooks.c
-@@ -10,10 +10,21 @@
+@@ -10,12 +10,26 @@
  #include <trace/hooks/vendor_hooks.h>
  #include <trace/hooks/sched.h>
  #include <trace/hooks/fpsimd.h>
@@ -99,6 +134,7 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
  #include <trace/hooks/debug.h>
 +#include <trace/hooks/printk.h>
 +#include <trace/hooks/epoch.h>
+ #include <trace/hooks/mm.h>
 +#include <trace/hooks/preemptirq.h>
 +#include <trace/hooks/ftrace_dump.h>
 +#include <trace/hooks/cgroup.h>
@@ -106,10 +142,14 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
  #include <trace/hooks/iommu.h>
 +#include <trace/hooks/net.h>
 +#include <trace/hooks/timer.h>
+ #include <trace/hooks/vmscan.h>
++#include <trace/hooks/creds.h>
++#include <trace/hooks/memory.h>
++#include <trace/hooks/module.h>
+ #include <trace/hooks/syscall_check.h>
  
  /*
-  * Export tracepoints that act as a bare tracehook (ie: have no trace event
-@@ -33,14 +44,25 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_finish_prio_fork);
+@@ -36,14 +50,25 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_finish_prio_fork);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_set_user_nice);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_setscheduler);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_is_fpsimd_save);
@@ -135,11 +175,14 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_sched_newidle_balance);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_sched_nohz_balancer_kick);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_find_busiest_queue);
-@@ -50,6 +72,11 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_set_sugov_sched_attr);
+@@ -53,9 +78,14 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_set_sugov_sched_attr);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_set_iowait);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_set_sugov_update);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_sched_setaffinity);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_update_cpus_allowed);
+ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_set_skip_swapcache_flags);
+ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_set_gfp_zone_flags);
+ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_set_readahead_gfp_mask);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_preempt_disable);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_preempt_enable);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_irqs_disable);
@@ -147,7 +190,7 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_set_task_cpu);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_try_to_wake_up);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_try_to_wake_up_success);
-@@ -75,7 +102,19 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_schedule_bug);
+@@ -81,7 +111,19 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_schedule_bug);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_sched_exec);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_map_util_freq);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_em_cpu_energy);
@@ -167,6 +210,20 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_check_preempt_tick);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_check_preempt_wakeup_ignore);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_replace_next_task_fair);
+@@ -98,4 +140,13 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_dequeue_entity);
+ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_entity_tick);
+ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_enqueue_task_fair);
+ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_dequeue_task_fair);
++EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_commit_creds);
++EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_exit_creds);
++EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_override_creds);
++EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_revert_creds);
++EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_set_memory_nx);
++EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_set_memory_rw);
++EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_set_module_permit_before_init);
++EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_set_module_permit_after_init);
+ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_check_mmap_file);
++EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_check_bpf_syscall);
 diff --git a/include/linux/rwsem.h b/include/linux/rwsem.h
 --- a/include/linux/rwsem.h
 +++ b/include/linux/rwsem.h
@@ -216,6 +273,45 @@ new file mode 100644
 +	TP_ARGS(tsk, dst_cgrp, force_migration), 1);
 +#endif
 +
++#include <trace/define_trace.h>
+diff --git a/include/trace/hooks/creds.h b/include/trace/hooks/creds.h
+new file mode 100644
+--- /dev/null
++++ b/include/trace/hooks/creds.h
+@@ -0,0 +1,34 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++#undef TRACE_SYSTEM
++#define TRACE_SYSTEM creds
++
++#define TRACE_INCLUDE_PATH trace/hooks
++#if !defined(_TRACE_HOOK_CREDS_H) || defined(TRACE_HEADER_MULTI_READ)
++#define _TRACE_HOOK_CREDS_H
++#include <linux/tracepoint.h>
++#include <trace/hooks/vendor_hooks.h>
++/*
++ * Following tracepoints are not exported in tracefs and provide a
++ * mechanism for vendor modules to hook and extend functionality
++ */
++struct cred;
++struct task_struct;
++DECLARE_RESTRICTED_HOOK(android_rvh_commit_creds,
++	TP_PROTO(const struct task_struct *task, const struct cred *new),
++	TP_ARGS(task, new), 1);
++
++DECLARE_RESTRICTED_HOOK(android_rvh_exit_creds,
++	TP_PROTO(const struct task_struct *task, const struct cred *cred),
++	TP_ARGS(task, cred), 1);
++
++DECLARE_RESTRICTED_HOOK(android_rvh_override_creds,
++	TP_PROTO(const struct task_struct *task, const struct cred *new),
++	TP_ARGS(task, new), 1);
++
++DECLARE_RESTRICTED_HOOK(android_rvh_revert_creds,
++	TP_PROTO(const struct task_struct *task, const struct cred *old),
++	TP_ARGS(task, old), 1);
++
++#endif /* _TRACE_HOOK_CREDS_H */
++/* This part must be outside protection */
 +#include <trace/define_trace.h>
 diff --git a/include/trace/hooks/epoch.h b/include/trace/hooks/epoch.h
 new file mode 100644
@@ -325,6 +421,65 @@ new file mode 100644
 +		 bool *already_on_hb),
 +	TP_ARGS(node, head, already_on_hb));
 +#endif /* _TRACE_HOOK_FUTEX_H */
++/* This part must be outside protection */
++#include <trace/define_trace.h>
+diff --git a/include/trace/hooks/memory.h b/include/trace/hooks/memory.h
+new file mode 100644
+--- /dev/null
++++ b/include/trace/hooks/memory.h
+@@ -0,0 +1,24 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++#undef TRACE_SYSTEM
++#define TRACE_SYSTEM memory
++
++#define TRACE_INCLUDE_PATH trace/hooks
++#if !defined(_TRACE_HOOK_MEMORY_H) || defined(TRACE_HEADER_MULTI_READ)
++#define _TRACE_HOOK_MEMORY_H
++#include <linux/tracepoint.h>
++#include <trace/hooks/vendor_hooks.h>
++/*
++ * Following tracepoints are not exported in tracefs and provide a
++ * mechanism for vendor modules to hook and extend functionality
++ */
++DECLARE_HOOK(android_vh_set_memory_nx,
++	TP_PROTO(unsigned long addr, int nr_pages),
++	TP_ARGS(addr, nr_pages));
++
++DECLARE_HOOK(android_vh_set_memory_rw,
++	TP_PROTO(unsigned long addr, int nr_pages),
++	TP_ARGS(addr, nr_pages));
++
++#endif /* _TRACE_HOOK_MEMORY_H */
++/* This part must be outside protection */
++#include <trace/define_trace.h>
+diff --git a/include/trace/hooks/module.h b/include/trace/hooks/module.h
+new file mode 100644
+--- /dev/null
++++ b/include/trace/hooks/module.h
+@@ -0,0 +1,25 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++#undef TRACE_SYSTEM
++#define TRACE_SYSTEM module
++
++#define TRACE_INCLUDE_PATH trace/hooks
++#if !defined(_TRACE_HOOK_MODULE_H) || defined(TRACE_HEADER_MULTI_READ)
++#define _TRACE_HOOK_MODULE_H
++#include <linux/tracepoint.h>
++#include <trace/hooks/vendor_hooks.h>
++/*
++ * Following tracepoints are not exported in tracefs and provide a
++ * mechanism for vendor modules to hook and extend functionality
++ */
++struct module;
++DECLARE_HOOK(android_vh_set_module_permit_before_init,
++	TP_PROTO(const struct module *mod),
++	TP_ARGS(mod));
++
++DECLARE_HOOK(android_vh_set_module_permit_after_init,
++	TP_PROTO(const struct module *mod),
++	TP_ARGS(mod));
++
++#endif /* _TRACE_HOOK_MODULE_H */
 +/* This part must be outside protection */
 +#include <trace/define_trace.h>
 diff --git a/include/trace/hooks/preemptirq.h b/include/trace/hooks/preemptirq.h
@@ -473,6 +628,26 @@ new file mode 100644
 +#endif
 +
 +#include <trace/define_trace.h>
+diff --git a/include/trace/hooks/syscall_check.h b/include/trace/hooks/syscall_check.h
+--- a/include/trace/hooks/syscall_check.h
++++ b/include/trace/hooks/syscall_check.h
+@@ -12,11 +12,16 @@
+  * mechanism for vendor modules to hook and extend functionality
+  */
+ struct file;
++union bpf_attr;
+ DECLARE_HOOK(android_vh_check_mmap_file,
+ 	TP_PROTO(const struct file *file, unsigned long prot,
+ 		unsigned long flag, unsigned long ret),
+ 	TP_ARGS(file, prot, flag, ret));
+ 
++DECLARE_HOOK(android_vh_check_bpf_syscall,
++	TP_PROTO(int cmd, const union bpf_attr *attr, unsigned int size),
++	TP_ARGS(cmd, attr, size));
++
+ #endif /* _TRACE_HOOK_SYSCALL_CHECK_H */
+ /* This part must be outside protection */
+ #include <trace/define_trace.h>
 diff --git a/include/trace/hooks/timer.h b/include/trace/hooks/timer.h
 new file mode 100644
 --- /dev/null
@@ -522,6 +697,27 @@ new file mode 100644
 +#endif /* _TRACE_HOOK_WQLOCKUP_H */
 +/* This part must be outside protection */
 +#include <trace/define_trace.h>
+diff --git a/kernel/bpf/syscall.c b/kernel/bpf/syscall.c
+--- a/kernel/bpf/syscall.c
++++ b/kernel/bpf/syscall.c
+@@ -32,6 +32,8 @@
+ #include <linux/rcupdate_trace.h>
+ #include <linux/memcontrol.h>
+ 
++#include <trace/hooks/syscall_check.h>
++
+ #define IS_FD_ARRAY(map) ((map)->map_type == BPF_MAP_TYPE_PERF_EVENT_ARRAY || \
+ 			  (map)->map_type == BPF_MAP_TYPE_CGROUP_ARRAY || \
+ 			  (map)->map_type == BPF_MAP_TYPE_ARRAY_OF_MAPS)
+@@ -4560,6 +4562,8 @@ static int __sys_bpf(int cmd, bpfptr_t uattr, unsigned int size)
+ 	if (copy_from_bpfptr(&attr, uattr, size) != 0)
+ 		return -EFAULT;
+ 
++	trace_android_vh_check_bpf_syscall(cmd, &attr, size);
++
+ 	err = security_bpf(cmd, &attr, size);
+ 	if (err < 0)
+ 		return err;
 diff --git a/kernel/cgroup/cgroup-internal.h b/kernel/cgroup/cgroup-internal.h
 --- a/kernel/cgroup/cgroup-internal.h
 +++ b/kernel/cgroup/cgroup-internal.h
@@ -675,6 +871,50 @@ diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
  
  		cpuset_change_task_nodemask(task, &cpuset_attach_nodemask_to);
  		cpuset_update_task_spread_flag(cs, task);
+diff --git a/kernel/cred.c b/kernel/cred.c
+--- a/kernel/cred.c
++++ b/kernel/cred.c
+@@ -17,6 +17,8 @@
+ #include <linux/cn_proc.h>
+ #include <linux/uidgid.h>
+ 
++#include <trace/hooks/creds.h>
++
+ #if 0
+ #define kdebug(FMT, ...)						\
+ 	printk("[%-5.5s%5u] " FMT "\n",					\
+@@ -181,6 +183,7 @@ void exit_creds(struct task_struct *tsk)
+ 	key_put(tsk->cached_requested_key);
+ 	tsk->cached_requested_key = NULL;
+ #endif
++	trace_android_rvh_exit_creds(tsk, cred);
+ }
+ 
+ /**
+@@ -499,6 +502,7 @@ int commit_creds(struct cred *new)
+ 		inc_rlimit_ucounts(new->ucounts, UCOUNT_RLIMIT_NPROC, 1);
+ 	rcu_assign_pointer(task->real_cred, new);
+ 	rcu_assign_pointer(task->cred, new);
++	trace_android_rvh_commit_creds(task, new);
+ 	if (new->user != old->user || new->user_ns != old->user_ns)
+ 		dec_rlimit_ucounts(old->ucounts, UCOUNT_RLIMIT_NPROC, 1);
+ 	alter_cred_subscribers(old, -2);
+@@ -576,6 +580,7 @@ const struct cred *override_creds(const struct cred *new)
+ 	get_new_cred((struct cred *)new);
+ 	alter_cred_subscribers(new, 1);
+ 	rcu_assign_pointer(current->cred, new);
++	trace_android_rvh_override_creds(current, new);
+ 	alter_cred_subscribers(old, -1);
+ 
+ 	kdebug("override_creds() = %p{%d,%d}", old,
+@@ -604,6 +609,7 @@ void revert_creds(const struct cred *old)
+ 	validate_creds(override);
+ 	alter_cred_subscribers(old, 1);
+ 	rcu_assign_pointer(current->cred, old);
++	trace_android_rvh_revert_creds(current, old);
+ 	alter_cred_subscribers(override, -1);
+ 	put_cred(override);
+ }
 diff --git a/kernel/futex.c b/kernel/futex.c
 --- a/kernel/futex.c
 +++ b/kernel/futex.c
@@ -798,6 +1038,80 @@ diff --git a/kernel/locking/rwsem.c b/kernel/locking/rwsem.c
  	__downgrade_write(sem);
  }
  EXPORT_SYMBOL(downgrade_write);
+diff --git a/kernel/module.c b/kernel/module.c
+--- a/kernel/module.c
++++ b/kernel/module.c
+@@ -63,6 +63,10 @@
+ #define CREATE_TRACE_POINTS
+ #include <trace/events/module.h>
+ 
++#undef CREATE_TRACE_POINTS
++#include <trace/hooks/module.h>
++#include <trace/hooks/memory.h>
++
+ #ifndef ARCH_SHF_SMALL
+ #define ARCH_SHF_SMALL 0
+ #endif
+@@ -2202,6 +2206,10 @@ static void free_module(struct module *mod)
+ 
+ 	/* This may be empty, but that's OK */
+ 	module_arch_freeing_init(mod);
++	trace_android_vh_set_memory_rw((unsigned long)mod->init_layout.base,
++		(mod->init_layout.size)>>PAGE_SHIFT);
++	trace_android_vh_set_memory_nx((unsigned long)mod->init_layout.base,
++		(mod->init_layout.size)>>PAGE_SHIFT);
+ 	module_memfree(mod->init_layout.base);
+ 	kfree(mod->args);
+ 	percpu_modfree(mod);
+@@ -2210,6 +2218,10 @@ static void free_module(struct module *mod)
+ 	lockdep_free_key_range(mod->core_layout.base, mod->core_layout.size);
+ 
+ 	/* Finally, free the core (containing the module structure) */
++	trace_android_vh_set_memory_rw((unsigned long)mod->core_layout.base,
++		(mod->core_layout.size)>>PAGE_SHIFT);
++	trace_android_vh_set_memory_nx((unsigned long)mod->core_layout.base,
++		(mod->core_layout.size)>>PAGE_SHIFT);
+ 	module_memfree(mod->core_layout.base);
+ }
+ 
+@@ -3587,7 +3599,15 @@ static void module_deallocate(struct module *mod, struct load_info *info)
+ {
+ 	percpu_modfree(mod);
+ 	module_arch_freeing_init(mod);
++	trace_android_vh_set_memory_rw((unsigned long)mod->init_layout.base,
++		(mod->init_layout.size)>>PAGE_SHIFT);
++	trace_android_vh_set_memory_nx((unsigned long)mod->init_layout.base,
++		(mod->init_layout.size)>>PAGE_SHIFT);
+ 	module_memfree(mod->init_layout.base);
++	trace_android_vh_set_memory_rw((unsigned long)mod->core_layout.base,
++		(mod->core_layout.size)>>PAGE_SHIFT);
++	trace_android_vh_set_memory_nx((unsigned long)mod->core_layout.base,
++		(mod->core_layout.size)>>PAGE_SHIFT);
+ 	module_memfree(mod->core_layout.base);
+ }
+ 
+@@ -3745,8 +3765,13 @@ static noinline int do_init_module(struct module *mod)
+ 	rcu_assign_pointer(mod->kallsyms, &mod->core_kallsyms);
+ #endif
+ 	module_enable_ro(mod, true);
++	trace_android_vh_set_module_permit_after_init(mod);
+ 	mod_tree_remove_init(mod);
+ 	module_arch_freeing_init(mod);
++	trace_android_vh_set_memory_rw((unsigned long)mod->init_layout.base,
++		(mod->init_layout.size)>>PAGE_SHIFT);
++	trace_android_vh_set_memory_nx((unsigned long)mod->init_layout.base,
++		(mod->init_layout.size)>>PAGE_SHIFT);
+ 	mod->init_layout.base = NULL;
+ 	mod->init_layout.size = 0;
+ 	mod->init_layout.ro_size = 0;
+@@ -3857,6 +3882,7 @@ static int complete_formation(struct module *mod, struct load_info *info)
+ 	module_enable_ro(mod, false);
+ 	module_enable_nx(mod);
+ 	module_enable_x(mod);
++	trace_android_vh_set_module_permit_before_init(mod);
+ 
+ 	/*
+ 	 * Mark state as coming so strong_try_module_get() ignores us,
 diff --git a/kernel/printk/printk.c b/kernel/printk/printk.c
 --- a/kernel/printk/printk.c
 +++ b/kernel/printk/printk.c

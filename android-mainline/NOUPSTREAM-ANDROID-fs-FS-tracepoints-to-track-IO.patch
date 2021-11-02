@@ -31,12 +31,12 @@ Signed-off-by: Eric Biggers <ebiggers@google.com>
  fs/ext4/inline.c                           | 14 +++++
  fs/ext4/inode.c                            | 24 ++++++++
  fs/ext4/readpage.c                         | 47 +++++++++++++--
- fs/f2fs/data.c                             | 42 ++++++++++++++
+ fs/f2fs/data.c                             | 48 ++++++++++++++++
  fs/f2fs/inline.c                           | 18 ++++++
  fs/mpage.c                                 | 36 ++++++++++++
  include/trace/events/android_fs.h          | 66 ++++++++++++++++++++++
  include/trace/events/android_fs_template.h | 64 +++++++++++++++++++++
- 8 files changed, 307 insertions(+), 4 deletions(-)
+ 8 files changed, 313 insertions(+), 4 deletions(-)
  create mode 100644 include/trace/events/android_fs.h
  create mode 100644 include/trace/events/android_fs_template.h
 
@@ -263,11 +263,17 @@ diff --git a/fs/f2fs/data.c b/fs/f2fs/data.c
  
  #define NUM_PREALLOC_POST_READ_CTXS	128
  
-@@ -3375,6 +3376,16 @@ static int f2fs_write_begin(struct file *file, struct address_space *mapping,
+@@ -3375,6 +3376,22 @@ static int f2fs_write_begin(struct file *file, struct address_space *mapping,
  	block_t blkaddr = NULL_ADDR;
  	int err = 0;
  
-+	if (trace_android_fs_datawrite_start_enabled()) {
++	/*
++	 * Should avoid quota operations which can make deadlock:
++	 * kswapd -> f2fs_evict_inode -> dquot_drop ->
++	 *   f2fs_dquot_commit -> f2fs_write_begin ->
++	 *   d_obtain_alias -> __d_alloc -> kmem_cache_alloc(GFP_KERNEL)
++	 */
++	if (trace_android_fs_datawrite_start_enabled() && !IS_NOQUOTA(inode)) {
 +		char *path, pathbuf[MAX_TRACE_PATHBUF_LEN];
 +
 +		path = android_fstrace_get_pathname(pathbuf,
@@ -280,7 +286,7 @@ diff --git a/fs/f2fs/data.c b/fs/f2fs/data.c
  	trace_f2fs_write_begin(inode, pos, len, flags);
  
  	if (!f2fs_is_checkpoint_ready(sbi)) {
-@@ -3505,6 +3516,7 @@ static int f2fs_write_end(struct file *file,
+@@ -3505,6 +3522,7 @@ static int f2fs_write_end(struct file *file,
  {
  	struct inode *inode = page->mapping->host;
  
@@ -288,7 +294,7 @@ diff --git a/fs/f2fs/data.c b/fs/f2fs/data.c
  	trace_f2fs_write_end(inode, pos, len, copied);
  
  	/*
-@@ -3638,6 +3650,29 @@ static ssize_t f2fs_direct_IO(struct kiocb *iocb, struct iov_iter *iter)
+@@ -3638,6 +3656,29 @@ static ssize_t f2fs_direct_IO(struct kiocb *iocb, struct iov_iter *iter)
  
  	trace_f2fs_direct_IO_enter(inode, offset, count, rw);
  
@@ -318,7 +324,7 @@ diff --git a/fs/f2fs/data.c b/fs/f2fs/data.c
  	if (rw == WRITE && whint_mode == WHINT_MODE_OFF)
  		iocb->ki_hint = WRITE_LIFE_NOT_SET;
  
-@@ -3693,6 +3728,13 @@ static ssize_t f2fs_direct_IO(struct kiocb *iocb, struct iov_iter *iter)
+@@ -3693,6 +3734,13 @@ static ssize_t f2fs_direct_IO(struct kiocb *iocb, struct iov_iter *iter)
  	}
  
  out:
