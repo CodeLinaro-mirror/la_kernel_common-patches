@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 8bb7eca972ad5 Linux v5.15
-# Matches android-mainline d1a66e79429a0 ("Merge tag 'v5.15' into android-mainline")
+# Matches android-mainline 4bb35a89f8fe2 ("Revert "ONHOLD: ANDROID: scsi: ufs: allow overriding the blk_keyslot_manager"")
 #
 ANDROID-Revert-Enable-Werror-by-default-for-all-kernel-builds.patch
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -117,7 +117,6 @@ ANDROID-SoC-core-Introduce-macro-SOC_SINGLE_MULTI_EXT.patch
 _____ANNOTATION-media-changes_____.patch
 ANDROID-media-increase-video-max-frame-number.patch
 _____ANNOTATION-UFS-driver-changes_____.patch
-ONHOLD-ANDROID-scsi-ufs-allow-overriding-the-blk_keyslot_manager.patch
 ONHOLD-ANDROID-scsi-ufs-add-UFSHCD_QUIRK_BROKEN_CRYPTO_ENABLE.patch
 ONHOLD-ANDROID-scsi-ufs-allow-ufs-variants-to-override-sg-entry-size.patch
 ONHOLD-ANDROID-scsi-ufs-add-UFSHCD_QUIRK_KEYS_IN_PRDT.patch
@@ -151,10 +150,6 @@ NOUPSTREAM-ANDROID-Unconditionally-create-bridge-tracepoints.patch
 ANDROID-Temporarily-disable-XFRM_USER_COMPAT-filtering.patch
 ANDROID-netfilter-xt_IDLETIMER-Add-new-netlink-msg-type.patch
 _____ANNOTATION-hardware-wrapped-key-support_____.patch
-ANDROID-block-add-hardware-wrapped-key-support.patch
-ANDROID-dm-add-support-for-passing-through-derive_raw_secret.patch
-ANDROID-dm-Add-wrapped-key-support-in-dm-default-key.patch
-ANDROID-fscrypt-add-support-for-hardware-wrapped-keys.patch
 _____ANNOTATION-Android-vendor-hooks_____.patch
 NOUPSTREAM-ANDROID-GKI-add-android_vendor.h.patch
 NOUPSTREAM-ANDROID-add-support-for-vendor-hooks.patch
