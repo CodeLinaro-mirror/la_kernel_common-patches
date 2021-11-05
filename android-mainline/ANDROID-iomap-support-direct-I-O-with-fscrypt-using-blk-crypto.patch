@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Eric Biggers <ebiggers@google.com>
 Date: Fri, 24 Jul 2020 18:44:57 +0000
-Subject: FROMLIST: iomap: support direct I/O with fscrypt using blk-crypto
+Subject: ANDROID: iomap: support direct I/O with fscrypt using blk-crypto
 
 Set bio crypt contexts on bios by calling into fscrypt when required.
 No DUN contiguity checks are done - callers are expected to set up the

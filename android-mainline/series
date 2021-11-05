@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 8bb7eca972ad5 Linux v5.15
-# Matches android-mainline 4bb35a89f8fe2 ("Revert "ONHOLD: ANDROID: scsi: ufs: allow overriding the blk_keyslot_manager"")
+# Applies onto upstream 8bb7eca972ad Linux v5.15
+# Matches android-mainline 4bb35a89f8fe ("Revert "ONHOLD: ANDROID: scsi: ufs: allow overriding the blk_keyslot_manager"")
 #
 ANDROID-Revert-Enable-Werror-by-default-for-all-kernel-builds.patch
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -24,11 +24,6 @@ FROMLIST-irqchip-irq-meson-gpio-make-it-possible-to-build-as-a-module.patch
 FROMLIST-arm64-meson-remove-MESON_IRQ_GPIO-selection.patch
 FROMLIST-configfs-make-directories-inherit-uid-gid-from-creator.patch
 FROMLIST-HID-nintendo-add-nintendo-switch-controller-driver.patch
-FROMLIST-fscrypt-Add-functions-for-direct-I-O-support.patch
-FROMLIST-direct-io-add-support-for-fscrypt-using-blk-crypto.patch
-FROMLIST-iomap-support-direct-I-O-with-fscrypt-using-blk-crypto.patch
-FROMLIST-ext4-support-direct-I-O-with-fscrypt-using-blk-crypto.patch
-FROMLIST-f2fs-support-direct-I-O-with-fscrypt-using-blk-crypto.patch
 FROMLIST-sign-file-Use-OpenSSL-provided-define-to-compile-out-deprecated-APIs.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
@@ -134,6 +129,11 @@ ANDROID-vfs-d_canonical_path-for-stacked-FS.patch
 ANDROID-fuse-Add-support-for-d_canonical_path.patch
 ANDROID-fs-fuse-Keep-FUSE-file-times-consistent-with-lower-file.patch
 NOUPSTREAM-ANDROID-fs-verity-Export-function-to-check-signatures.patch
+ANDROID-fscrypt-Add-functions-for-direct-I-O-support.patch
+ANDROID-direct-io-add-support-for-fscrypt-using-blk-crypto.patch
+ANDROID-iomap-support-direct-I-O-with-fscrypt-using-blk-crypto.patch
+ANDROID-ext4-support-direct-I-O-with-fscrypt-using-blk-crypto.patch
+ANDROID-f2fs-support-direct-I-O-with-fscrypt-using-blk-crypto.patch
 _____ANNOTATION-Incremental-filesystem_____.patch
 ANDROID-Initial-commit-of-Incremental-FS.patch
 ANDROID-Incremental-fs-Provide-self-tests.patch

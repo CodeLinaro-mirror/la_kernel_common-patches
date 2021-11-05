@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Eric Biggers <ebiggers@google.com>
 Date: Fri, 24 Jul 2020 18:44:55 +0000
-Subject: FROMLIST: fscrypt: Add functions for direct I/O support
+Subject: ANDROID: fscrypt: Add functions for direct I/O support
 
 Introduce fscrypt_dio_supported() to check whether a direct I/O request
 is unsupported due to encryption constraints.
@@ -66,7 +66,7 @@ diff --git a/fs/crypto/inline_crypt.c b/fs/crypto/inline_crypt.c
  
  #include "fscrypt_private.h"
  
-@@ -363,3 +364,77 @@ bool fscrypt_mergeable_bio_bh(struct bio *bio,
+@@ -375,3 +376,77 @@ bool fscrypt_mergeable_bio_bh(struct bio *bio,
  	return fscrypt_mergeable_bio(bio, inode, next_lblk);
  }
  EXPORT_SYMBOL_GPL(fscrypt_mergeable_bio_bh);
@@ -178,4 +178,4 @@ diff --git a/include/linux/fscrypt.h b/include/linux/fscrypt.h
 +}
  #endif /* !CONFIG_FS_ENCRYPTION_INLINE_CRYPT */
  
- /**
+ #if IS_ENABLED(CONFIG_FS_ENCRYPTION) && IS_ENABLED(CONFIG_DM_DEFAULT_KEY)
