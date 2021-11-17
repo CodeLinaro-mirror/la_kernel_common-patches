@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 2dc26d98cfdf7 Linux v5.15-1336-g2dc26d98cfdf7
-# Matches android-mainline b83dfb6d2d0b3 ("ANDROID: GKI: CONFIG_FORTIFY is broken in clang, so it has been disabled")
+# Applies onto upstream 4dee060625e10 Linux v5.15-1695-g4dee060625e10
+# Matches android-mainline f090f47c10ea3 ("Merge 4dee060625e1 ("Merge tag 'leds-5.16-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/pavel/linux-leds") into android-mainline")
 #
 ANDROID-Revert-Enable-Werror-by-default-for-all-kernel-builds.patch
 ANDROID-fix-build-error-in-arch-arm64-include-asm-arch_timer.h.patch
