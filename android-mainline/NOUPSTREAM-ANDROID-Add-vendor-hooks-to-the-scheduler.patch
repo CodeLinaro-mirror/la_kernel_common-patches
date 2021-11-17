@@ -569,7 +569,7 @@ diff --git a/include/trace/hooks/vendor_hooks.h b/include/trace/hooks/vendor_hoo
 diff --git a/kernel/fork.c b/kernel/fork.c
 --- a/kernel/fork.c
 +++ b/kernel/fork.c
-@@ -110,6 +110,8 @@
+@@ -109,6 +109,8 @@
  #define CREATE_TRACE_POINTS
  #include <trace/events/task.h>
  
@@ -578,7 +578,7 @@ diff --git a/kernel/fork.c b/kernel/fork.c
  /*
   * Minimum number of threads to boot the kernel
   */
-@@ -451,6 +453,7 @@ void free_task(struct task_struct *tsk)
+@@ -450,6 +452,7 @@ void free_task(struct task_struct *tsk)
  	release_user_cpus_ptr(tsk);
  	scs_release(tsk);
  
@@ -898,7 +898,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  out_put_task:
  	put_task_struct(p);
  	return retval;
-@@ -8534,6 +8592,7 @@ void sched_show_task(struct task_struct *p)
+@@ -8535,6 +8593,7 @@ void sched_show_task(struct task_struct *p)
  
  	print_worker_info(KERN_INFO, p);
  	print_stop_info(KERN_INFO, p);
@@ -906,7 +906,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  	show_stack(p, NULL, KERN_INFO);
  	put_task_stack(p);
  }
-@@ -9131,6 +9190,7 @@ int sched_cpu_starting(unsigned int cpu)
+@@ -9132,6 +9191,7 @@ int sched_cpu_starting(unsigned int cpu)
  	sched_core_cpu_starting(cpu);
  	sched_rq_cpu_starting(cpu);
  	sched_tick_start(cpu);
@@ -914,7 +914,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  	return 0;
  }
  
-@@ -9204,6 +9264,8 @@ int sched_cpu_dying(unsigned int cpu)
+@@ -9205,6 +9265,8 @@ int sched_cpu_dying(unsigned int cpu)
  	}
  	rq_unlock_irqrestore(rq, &rf);
  
@@ -923,7 +923,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  	calc_load_migrate(rq);
  	update_max_interval();
  	hrtick_clear(rq);
-@@ -9528,6 +9590,9 @@ void ___might_sleep(const char *file, int line, int preempt_offset)
+@@ -9529,6 +9591,9 @@ void ___might_sleep(const char *file, int line, int preempt_offset)
  		pr_err("Preemption disabled at:");
  		print_ip_sym(KERN_ERR, preempt_disable_ip);
  	}
@@ -933,7 +933,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  	dump_stack();
  	add_taint(TAINT_WARN, LOCKDEP_STILL_OK);
  }
-@@ -9881,6 +9946,7 @@ static int cpu_cgroup_css_online(struct cgroup_subsys_state *css)
+@@ -9882,6 +9947,7 @@ static int cpu_cgroup_css_online(struct cgroup_subsys_state *css)
  	mutex_unlock(&uclamp_mutex);
  #endif
  
@@ -941,7 +941,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  	return 0;
  }
  
-@@ -9946,6 +10012,9 @@ static int cpu_cgroup_can_attach(struct cgroup_taskset *tset)
+@@ -9947,6 +10013,9 @@ static int cpu_cgroup_can_attach(struct cgroup_taskset *tset)
  		if (ret)
  			break;
  	}
@@ -951,7 +951,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  	return ret;
  }
  
-@@ -9956,6 +10025,8 @@ static void cpu_cgroup_attach(struct cgroup_taskset *tset)
+@@ -9957,6 +10026,8 @@ static void cpu_cgroup_attach(struct cgroup_taskset *tset)
  
  	cgroup_taskset_for_each(task, css, tset)
  		sched_move_task(task);
@@ -1524,7 +1524,7 @@ diff --git a/kernel/sched/rt.c b/kernel/sched/rt.c
 diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
 --- a/kernel/sched/sched.h
 +++ b/kernel/sched/sched.h
-@@ -873,6 +873,7 @@ extern void sched_put_rd(struct root_domain *rd);
+@@ -872,6 +872,7 @@ extern void sched_put_rd(struct root_domain *rd);
  #ifdef HAVE_RT_PUSH_IPI
  extern void rto_push_irq_work_func(struct irq_work *work);
  #endif

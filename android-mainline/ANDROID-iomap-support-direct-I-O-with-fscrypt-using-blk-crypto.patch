@@ -39,7 +39,7 @@ diff --git a/fs/iomap/direct-io.c b/fs/iomap/direct-io.c
  #include <linux/iomap.h>
  #include <linux/backing-dev.h>
  #include <linux/uio.h>
-@@ -182,11 +183,14 @@ static void iomap_dio_bio_end_io(struct bio *bio)
+@@ -174,11 +175,14 @@ static void iomap_dio_bio_end_io(struct bio *bio)
  static void iomap_dio_zero(const struct iomap_iter *iter, struct iomap_dio *dio,
  		loff_t pos, unsigned len)
  {
@@ -54,7 +54,7 @@ diff --git a/fs/iomap/direct-io.c b/fs/iomap/direct-io.c
  	bio_set_dev(bio, iter->iomap.bdev);
  	bio->bi_iter.bi_sector = iomap_sector(&iter->iomap, pos);
  	bio->bi_private = dio;
-@@ -306,6 +310,8 @@ static loff_t iomap_dio_bio_iter(const struct iomap_iter *iter,
+@@ -305,6 +309,8 @@ static loff_t iomap_dio_bio_iter(const struct iomap_iter *iter,
  		}
  
  		bio = bio_alloc(GFP_KERNEL, nr_pages);
