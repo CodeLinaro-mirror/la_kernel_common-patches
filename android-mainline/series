@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 8bb7eca972ad Linux v5.15
-# Matches android-mainline 4bb35a89f8fe ("Revert "ONHOLD: ANDROID: scsi: ufs: allow overriding the blk_keyslot_manager"")
+# Applies onto upstream 8bb7eca972ad5 Linux v5.15
+# Matches android-mainline 8c3fc59e08b95 ("Revert "ANDROID: attribute page lock and waitqueue functions as sched"")
 #
 ANDROID-Revert-Enable-Werror-by-default-for-all-kernel-builds.patch
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -59,7 +59,6 @@ NOUPSTREAM-ANDROID-trace-sched-add-sched-blocked-tracepoint-which-dumps-out-cont
 NOUPSTREAM-ANDROID-cpu-hotplug-Always-use-real-time-scheduling-when-hotplugging-a-CPU.patch
 NOUPSTREAM-ANDROID-sched-gki-add-padding-to-some-structs-to-support-WALT.patch
 NOUPSTREAM-ANDROID-sched-avoid-placing-RT-threads-on-cores-handling-softirqs.patch
-ANDROID-attribute-page-lock-and-waitqueue-functions-as-sched.patch
 NOUPSTREAM-ANDROID-cpuset-Make-cpusets-restore-on-hotplug.patch
 NOUPSTREAM-ANDROID-sched-Track-wake_q-length.patch
 ANDROID-sched-SoftIRQ-related-changes.patch
