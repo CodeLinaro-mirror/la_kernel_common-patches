@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 9a7e0a90a454a Linux v5.15-980-g9a7e0a90a454a
-# Matches android-mainline 732e4b98eb58b ("Merge 9a7e0a90a454 ("Merge tag 'sched-core-2021-11-01' of git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip") into android-mainline")
+# Matches android-mainline 3d1f7b2753458 ("ANDROID: GKI: update Kconfig options for CONFIG_PREEMPT")
 #
 ANDROID-Revert-Enable-Werror-by-default-for-all-kernel-builds.patch
 ANDROID-fix-build-error-in-arch-arm64-include-asm-arch_timer.h.patch
