@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream bfc484fe6abba Linux v5.15-2229-gbfc484fe6abba
-# Matches android-mainline 74abe0418e5c4 ("Merge bfc484fe6abb ("Merge branch 'linus' of git://git.kernel.org/pub/scm/linux/kernel/git/herbert/crypto-2.6") into android-mainline")
+# Matches android-mainline 4f055f707c3c2 ("Revert "ANDROID: Kbuild: Support KBUILD_MIXED_TREE in Makefile.modfinal"")
 #
 ANDROID-Revert-Enable-Werror-by-default-for-all-kernel-builds.patch
 ANDROID-fix-build-error-in-arch-arm64-include-asm-arch_timer.h.patch
@@ -193,7 +193,6 @@ REVISIT-ANDROID-Revert-Revert-tty-serial-samsung_tty-build-it-for-any-platform.p
 NOUPSTREAM-ANDROID-Re-enable-menus-hidden-by-disabling-MEDIA_SUPPORT_FILTER.patch
 NOUPSTREAM-ANDROID-init-GKI-add-GKI_HACKS_TO_FIX.patch
 NOUPSTREAM-ANDROID-kbuild-Copy-out-of-tree-kernel-headers-to-INSTALL_HDR_PATH.patch
-ANDROID-Kbuild-Support-KBUILD_MIXED_TREE-in-Makefile.modfinal.patch
 REVISIT-ANDROID-extract-cert-omit-PKCS-11-support-if-building-against-BoringSSL.patch
 NOUPSTREAM-ANDROID-GKI-amlogic-add-DTB-overlays.patch
 NOUPSTREAM-ANDROID-GKI-Supply-Amlogic-SoCs-Config-Fragment-everything-as-modules.patch
