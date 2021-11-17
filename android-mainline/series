@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 33c8846c814c1 Linux v5.15-277-g33c8846c814c1
-# Matches android-mainline d103e6b9633dc ("Merge 33c8846c814c ("Merge tag 'for-5.16/block-2021-10-29' of git://git.kernel.dk/linux-block") into android-mainline")
+# Applies onto upstream 737f1cd8a8e80 Linux v5.15-539-g737f1cd8a8e80
+# Matches android-mainline 61be9be4395a9 ("Merge 737f1cd8a8e8 ("Merge tag 'for-5.16/cdrom-2021-10-29' of git://git.kernel.dk/linux-block") into android-mainline")
 #
 ANDROID-Revert-Enable-Werror-by-default-for-all-kernel-builds.patch
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
