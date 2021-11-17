@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream f594e28d805ac Linux v5.15-1305-gf594e28d805ac
-# Matches android-mainline 3dfbbce2175ec ("Revert "FROMLIST: configfs: make directories inherit uid/gid from creator"")
+# Applies onto upstream 2dc26d98cfdf7 Linux v5.15-1336-g2dc26d98cfdf7
+# Matches android-mainline 1f3e65794a17a ("Merge 2dc26d98cfdf ("Merge tag 'overflow-v5.16-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/kees/linux") into android-mainline")
 #
 ANDROID-Revert-Enable-Werror-by-default-for-all-kernel-builds.patch
 ANDROID-fix-build-error-in-arch-arm64-include-asm-arch_timer.h.patch
