@@ -150,7 +150,7 @@ diff --git a/security/selinux/avc.c b/security/selinux/avc.c
  	hlist_replace_rcu(&old->list, &new->list);
  	call_rcu(&old->rhead, avc_node_free);
  	atomic_dec(&avc->avc_cache.active_nodes);
-@@ -565,8 +570,10 @@ static struct avc_node *avc_lookup(struct selinux_avc *avc,
+@@ -566,8 +571,10 @@ static struct avc_node *avc_lookup(struct selinux_avc *avc,
  	avc_cache_stats_incr(lookups);
  	node = avc_search_node(avc, ssid, tsid, tclass);
  
@@ -162,7 +162,7 @@ diff --git a/security/selinux/avc.c b/security/selinux/avc.c
  
  	avc_cache_stats_incr(misses);
  	return NULL;
-@@ -650,6 +657,7 @@ static struct avc_node *avc_insert(struct selinux_avc *avc,
+@@ -652,6 +659,7 @@ static struct avc_node *avc_insert(struct selinux_avc *avc,
  		}
  	}
  	hlist_add_head_rcu(&node->list, head);
@@ -182,7 +182,7 @@ diff --git a/security/selinux/ss/services.c b/security/selinux/ss/services.c
  struct convert_context_args {
  	struct selinux_state *state;
  	struct policydb *oldp;
-@@ -2261,6 +2263,7 @@ void selinux_policy_commit(struct selinux_state *state,
+@@ -2264,6 +2266,7 @@ void selinux_policy_commit(struct selinux_state *state,
  		 */
  		selinux_mark_initialized(state);
  		selinux_complete_init();
