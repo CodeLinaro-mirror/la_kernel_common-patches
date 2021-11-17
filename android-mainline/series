@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 19901165d90fd Linux v5.15-559-g19901165d90fd
-# Matches android-mainline 625ef9a5f23da ("Merge 19901165d90f ("Merge tag 'for-5.16/inode-sync-2021-10-29' of git://git.kernel.dk/linux-block") into android-mainline")
+# Matches android-mainline 8c07eec25d534 ("ANDROID: fuse: passthrough: fix up build error in ki_complete")
 #
 ANDROID-Revert-Enable-Werror-by-default-for-all-kernel-builds.patch
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
