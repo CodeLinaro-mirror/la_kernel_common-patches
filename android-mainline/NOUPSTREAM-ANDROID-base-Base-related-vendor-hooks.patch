@@ -41,15 +41,15 @@ Signed-off-by: Eric Biggers <ebiggers@google.com>
 diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
 --- a/drivers/android/vendor_hooks.c
 +++ b/drivers/android/vendor_hooks.c
-@@ -14,6 +14,7 @@
- #include <trace/hooks/futex.h>
+@@ -13,6 +13,7 @@
+ #include <trace/hooks/rwsem.h>
  #include <trace/hooks/dtask.h>
  #include <trace/hooks/cpuidle.h>
 +#include <trace/hooks/topology.h>
  #include <trace/hooks/mpam.h>
  #include <trace/hooks/wqlockup.h>
  #include <trace/hooks/debug.h>
-@@ -52,6 +53,7 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_prepare_prio_fork);
+@@ -51,6 +52,7 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_prepare_prio_fork);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_finish_prio_fork);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_set_user_nice);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_setscheduler);
@@ -57,7 +57,7 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_is_fpsimd_save);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_rwsem_init);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_rwsem_wake);
-@@ -136,6 +138,7 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_check_preempt_tick);
+@@ -134,6 +136,7 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_check_preempt_tick);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_check_preempt_wakeup_ignore);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_replace_next_task_fair);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_build_sched_domains);

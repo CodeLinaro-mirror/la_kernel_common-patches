@@ -26,7 +26,7 @@ Signed-off-by: Elliot Berman <eberman@codeaurora.org>
 diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
 --- a/drivers/android/vendor_hooks.c
 +++ b/drivers/android/vendor_hooks.c
-@@ -17,9 +17,11 @@
+@@ -16,9 +16,11 @@
  #include <trace/hooks/cpuidle.h>
  #include <trace/hooks/topology.h>
  #include <trace/hooks/mpam.h>
@@ -38,7 +38,7 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
  #include <trace/hooks/epoch.h>
  #include <trace/hooks/mm.h>
  #include <trace/hooks/preemptirq.h>
-@@ -74,11 +76,14 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_cpu_idle_enter);
+@@ -72,11 +74,14 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_cpu_idle_enter);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_cpu_idle_exit);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_mpam_set);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_find_busiest_group);

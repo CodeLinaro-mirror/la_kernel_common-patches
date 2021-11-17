@@ -37,7 +37,7 @@ Signed-off-by: Eric Biggers <ebiggers@google.com>
 diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
 --- a/drivers/android/vendor_hooks.c
 +++ b/drivers/android/vendor_hooks.c
-@@ -28,6 +28,7 @@
+@@ -27,6 +27,7 @@
  #include <trace/hooks/mm.h>
  #include <trace/hooks/preemptirq.h>
  #include <trace/hooks/ftrace_dump.h>
@@ -45,7 +45,7 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
  #include <trace/hooks/cgroup.h>
  #include <trace/hooks/sys.h>
  #include <trace/hooks/iommu.h>
-@@ -137,8 +138,16 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_ftrace_oops_exit);
+@@ -135,8 +136,16 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_ftrace_oops_exit);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_ftrace_size_check);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_ftrace_format_check);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_ftrace_dump_buffer);

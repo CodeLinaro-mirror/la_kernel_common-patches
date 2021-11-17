@@ -14,7 +14,6 @@ Subject: NOUPSTREAM: ANDROID: kernel: Core kernel related vendor hooks
 [CPNOTE: 27/05/21] Lee: Vendor related code - maintain forever
 
 Squash:
-  NOUPSTREAM: ANDROID: futex: Add vendor hook for wait queue
   NOUPSTREAM: ANDROID: workqueue: add vendor hook for wq lockup information
   NOUPSTREAM: ANDROID: printk: add vendor hook for console flush
   NOUPSTREAM: ANDROID: vendor_hooks: Add hook for jiffies updates
@@ -29,7 +28,6 @@ Squash:
   ANDROID: kernel: Add restricted vendor hook in creds
 
 Bug: 161400830
-Bug: 163431711
 Bug: 169374262
 Bug: 165340180
 Bug: 148928265
@@ -69,31 +67,29 @@ Signed-off-by: Kuan-Ying Lee <Kuan-Ying.Lee@mediatek.com>
 Change-Id: Ie4ed8df7ad66df2486fc7e52a26d9191fc0c176e
 (cherry picked from commit 38abaebab795d87a4e5bbf2ce00e7e37a3db3847)
 ---
- drivers/android/vendor_hooks.c      | 51 +++++++++++++++++++++++++++++
+ drivers/android/vendor_hooks.c      | 49 ++++++++++++++++++++++++++++
  include/linux/rwsem.h               |  2 ++
  include/trace/hooks/cgroup.h        | 26 +++++++++++++++
- include/trace/hooks/creds.h         | 34 +++++++++++++++++++
+ include/trace/hooks/creds.h         | 34 ++++++++++++++++++++
  include/trace/hooks/epoch.h         | 23 +++++++++++++
- include/trace/hooks/ftrace_dump.h   | 50 ++++++++++++++++++++++++++++
- include/trace/hooks/futex.h         | 22 +++++++++++++
+ include/trace/hooks/ftrace_dump.h   | 50 +++++++++++++++++++++++++++++
  include/trace/hooks/memory.h        | 24 ++++++++++++++
- include/trace/hooks/module.h        | 25 ++++++++++++++
+ include/trace/hooks/module.h        | 25 +++++++++++++++
  include/trace/hooks/preemptirq.h    | 32 ++++++++++++++++++
  include/trace/hooks/printk.h        | 19 +++++++++++
  include/trace/hooks/rwsem.h         | 32 ++++++++++++++++++
- include/trace/hooks/sched.h         |  9 +++++
+ include/trace/hooks/sched.h         |  9 ++++++
  include/trace/hooks/sys.h           | 17 ++++++++++
  include/trace/hooks/syscall_check.h |  5 +++
  include/trace/hooks/timer.h         | 19 +++++++++++
- include/trace/hooks/wqlockup.h      | 20 +++++++++++
+ include/trace/hooks/wqlockup.h      | 20 ++++++++++++
  kernel/bpf/syscall.c                |  4 +++
  kernel/cgroup/cgroup-internal.h     |  3 +-
  kernel/cgroup/cgroup-v1.c           |  4 ++-
  kernel/cgroup/cgroup.c              | 15 +++++++--
- kernel/cgroup/cpuset.c              | 18 ++++++++--
+ kernel/cgroup/cpuset.c              | 18 +++++++++--
  kernel/cred.c                       |  6 ++++
- kernel/futex.c                      |  6 +++-
- kernel/locking/rwsem.c              | 20 +++++++++--
+ kernel/locking/rwsem.c              | 20 ++++++++++--
  kernel/module.c                     | 26 +++++++++++++++
  kernel/printk/printk.c              |  8 +++++
  kernel/sys.c                        |  3 ++
@@ -102,14 +98,13 @@ Change-Id: Ie4ed8df7ad66df2486fc7e52a26d9191fc0c176e
  kernel/time/tick-sched.c            |  5 ++-
  kernel/time/timer.c                 |  3 ++
  kernel/trace/trace.c                | 37 +++++++++++++++++++--
- kernel/trace/trace_preemptirq.c     | 40 +++++++++++++++++-----
+ kernel/trace/trace_preemptirq.c     | 40 ++++++++++++++++++-----
  kernel/workqueue.c                  |  5 +++
- 35 files changed, 597 insertions(+), 21 deletions(-)
+ 33 files changed, 568 insertions(+), 20 deletions(-)
  create mode 100644 include/trace/hooks/cgroup.h
  create mode 100644 include/trace/hooks/creds.h
  create mode 100644 include/trace/hooks/epoch.h
  create mode 100644 include/trace/hooks/ftrace_dump.h
- create mode 100644 include/trace/hooks/futex.h
  create mode 100644 include/trace/hooks/memory.h
  create mode 100644 include/trace/hooks/module.h
  create mode 100644 include/trace/hooks/preemptirq.h
@@ -122,12 +117,11 @@ Change-Id: Ie4ed8df7ad66df2486fc7e52a26d9191fc0c176e
 diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
 --- a/drivers/android/vendor_hooks.c
 +++ b/drivers/android/vendor_hooks.c
-@@ -10,12 +10,26 @@
+@@ -10,12 +10,25 @@
  #include <trace/hooks/vendor_hooks.h>
  #include <trace/hooks/sched.h>
  #include <trace/hooks/fpsimd.h>
 +#include <trace/hooks/rwsem.h>
-+#include <trace/hooks/futex.h>
  #include <trace/hooks/dtask.h>
  #include <trace/hooks/mpam.h>
 +#include <trace/hooks/wqlockup.h>
@@ -149,7 +143,7 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
  #include <trace/hooks/syscall_check.h>
  
  /*
-@@ -36,14 +50,25 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_finish_prio_fork);
+@@ -36,14 +49,24 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_finish_prio_fork);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_set_user_nice);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_setscheduler);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_is_fpsimd_save);
@@ -157,7 +151,6 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_rwsem_wake);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_rwsem_write_finished);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_alter_rwsem_list_add);
-+EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_alter_futex_plist_add);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_rwsem_read_wait_start);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_rwsem_read_wait_finish);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_rwsem_write_wait_start);
@@ -175,7 +168,7 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_sched_newidle_balance);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_sched_nohz_balancer_kick);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_find_busiest_queue);
-@@ -53,9 +78,14 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_set_sugov_sched_attr);
+@@ -53,9 +76,14 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_set_sugov_sched_attr);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_set_iowait);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_set_sugov_update);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_sched_setaffinity);
@@ -190,7 +183,7 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_set_task_cpu);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_try_to_wake_up);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_try_to_wake_up_success);
-@@ -81,7 +111,19 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_schedule_bug);
+@@ -81,7 +109,19 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_schedule_bug);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_sched_exec);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_map_util_freq);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_em_cpu_energy);
@@ -210,7 +203,7 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_check_preempt_tick);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_check_preempt_wakeup_ignore);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_replace_next_task_fair);
-@@ -98,4 +140,13 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_dequeue_entity);
+@@ -98,4 +138,13 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_dequeue_entity);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_entity_tick);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_enqueue_task_fair);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_dequeue_task_fair);
@@ -394,33 +387,6 @@ new file mode 100644
 +#endif
 +
 +#endif /* _TRACE_HOOK_FTRACE_DUMP_H */
-+/* This part must be outside protection */
-+#include <trace/define_trace.h>
-diff --git a/include/trace/hooks/futex.h b/include/trace/hooks/futex.h
-new file mode 100644
---- /dev/null
-+++ b/include/trace/hooks/futex.h
-@@ -0,0 +1,22 @@
-+/* SPDX-License-Identifier: GPL-2.0 */
-+#undef TRACE_SYSTEM
-+#define TRACE_SYSTEM futex
-+#undef TRACE_INCLUDE_PATH
-+#define TRACE_INCLUDE_PATH trace/hooks
-+#if !defined(_TRACE_HOOK_FUTEX_H) || defined(TRACE_HEADER_MULTI_READ)
-+#define _TRACE_HOOK_FUTEX_H
-+#include <linux/tracepoint.h>
-+#include <trace/hooks/vendor_hooks.h>
-+#include <linux/plist.h>
-+/*
-+ * Following tracepoints are not exported in tracefs and provide a
-+ * mechanism for vendor modules to hook and extend functionality
-+ */
-+DECLARE_HOOK(android_vh_alter_futex_plist_add,
-+	TP_PROTO(struct plist_node *node,
-+		 struct plist_head *head,
-+		 bool *already_on_hb),
-+	TP_ARGS(node, head, already_on_hb));
-+#endif /* _TRACE_HOOK_FUTEX_H */
 +/* This part must be outside protection */
 +#include <trace/define_trace.h>
 diff --git a/include/trace/hooks/memory.h b/include/trace/hooks/memory.h
@@ -915,36 +881,6 @@ diff --git a/kernel/cred.c b/kernel/cred.c
  	alter_cred_subscribers(override, -1);
  	put_cred(override);
  }
-diff --git a/kernel/futex.c b/kernel/futex.c
---- a/kernel/futex.c
-+++ b/kernel/futex.c
-@@ -43,6 +43,7 @@
- #include <asm/futex.h>
- 
- #include "locking/rtmutex_common.h"
-+#include <trace/hooks/futex.h>
- 
- /*
-  * READ this before attempting to hack on futexes!
-@@ -2475,6 +2476,7 @@ queue_unlock(struct futex_hash_bucket *hb)
- static inline void __queue_me(struct futex_q *q, struct futex_hash_bucket *hb)
- {
- 	int prio;
-+	bool already_on_hb = false;
- 
- 	/*
- 	 * The priority used to register this element is
-@@ -2487,7 +2489,9 @@ static inline void __queue_me(struct futex_q *q, struct futex_hash_bucket *hb)
- 	prio = min(current->normal_prio, MAX_RT_PRIO);
- 
- 	plist_node_init(&q->list, prio);
--	plist_add(&q->list, &hb->chain);
-+	trace_android_vh_alter_futex_plist_add(&q->list, &hb->chain, &already_on_hb);
-+	if (!already_on_hb)
-+		plist_add(&q->list, &hb->chain);
- 	q->task = current;
- }
- 
 diff --git a/kernel/locking/rwsem.c b/kernel/locking/rwsem.c
 --- a/kernel/locking/rwsem.c
 +++ b/kernel/locking/rwsem.c

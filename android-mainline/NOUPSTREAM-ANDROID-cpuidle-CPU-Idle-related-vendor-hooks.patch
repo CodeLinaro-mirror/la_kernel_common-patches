@@ -35,15 +35,15 @@ Signed-off-by: Park Bumgyu <bumgyu.park@samsung.com>
 diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
 --- a/drivers/android/vendor_hooks.c
 +++ b/drivers/android/vendor_hooks.c
-@@ -13,6 +13,7 @@
+@@ -12,6 +12,7 @@
+ #include <trace/hooks/fpsimd.h>
  #include <trace/hooks/rwsem.h>
- #include <trace/hooks/futex.h>
  #include <trace/hooks/dtask.h>
 +#include <trace/hooks/cpuidle.h>
  #include <trace/hooks/mpam.h>
  #include <trace/hooks/wqlockup.h>
  #include <trace/hooks/debug.h>
-@@ -26,6 +27,8 @@
+@@ -25,6 +26,8 @@
  #include <trace/hooks/iommu.h>
  #include <trace/hooks/net.h>
  #include <trace/hooks/timer.h>
@@ -52,7 +52,7 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
  #include <trace/hooks/vmscan.h>
  #include <trace/hooks/creds.h>
  #include <trace/hooks/memory.h>
-@@ -60,6 +63,8 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_rwsem_read_wait_finish);
+@@ -58,6 +61,8 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_rwsem_read_wait_finish);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_rwsem_write_wait_start);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_rwsem_write_wait_finish);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_sched_show_task);
@@ -61,7 +61,7 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_mpam_set);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_find_busiest_group);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_wq_lockup_pool);
-@@ -123,6 +128,9 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_iommu_setup_dma_ops);
+@@ -121,6 +126,9 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_iommu_setup_dma_ops);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_ptype_head);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_kfree_skb);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_timer_calc_index);

@@ -118,9 +118,9 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
  #include <trace/hooks/fpsimd.h>
 +#include <trace/hooks/binder.h>
  #include <trace/hooks/rwsem.h>
- #include <trace/hooks/futex.h>
  #include <trace/hooks/dtask.h>
-@@ -55,6 +56,10 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_set_user_nice);
+ #include <trace/hooks/cpuidle.h>
+@@ -54,6 +55,10 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_set_user_nice);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_setscheduler);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_arch_set_freq_scale);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_is_fpsimd_save);

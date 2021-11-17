@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 91e1c99e175ae Linux v5.15-802-g91e1c99e175ae
-# Matches android-mainline d9bdbf0207a11 ("Merge 91e1c99e175a ("Merge tag 'perf-core-2021-10-31' of git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip") into android-mainline")
+# Matches android-mainline 6b7933539f489 ("ANDROID: Kbuild: Support KBUILD_MIXED_TREE in Makefile.modfinal")
 #
 ANDROID-Revert-Enable-Werror-by-default-for-all-kernel-builds.patch
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -188,6 +188,7 @@ REVISIT-ANDROID-Revert-Revert-tty-serial-samsung_tty-build-it-for-any-platform.p
 NOUPSTREAM-ANDROID-Re-enable-menus-hidden-by-disabling-MEDIA_SUPPORT_FILTER.patch
 NOUPSTREAM-ANDROID-init-GKI-add-GKI_HACKS_TO_FIX.patch
 NOUPSTREAM-ANDROID-kbuild-Copy-out-of-tree-kernel-headers-to-INSTALL_HDR_PATH.patch
+ANDROID-Kbuild-Support-KBUILD_MIXED_TREE-in-Makefile.modfinal.patch
 REVISIT-ANDROID-extract-cert-omit-PKCS-11-support-if-building-against-BoringSSL.patch
 NOUPSTREAM-ANDROID-GKI-amlogic-add-DTB-overlays.patch
 NOUPSTREAM-ANDROID-GKI-Supply-Amlogic-SoCs-Config-Fragment-everything-as-modules.patch

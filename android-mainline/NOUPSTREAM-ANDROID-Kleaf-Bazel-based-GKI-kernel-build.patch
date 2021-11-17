@@ -21,15 +21,15 @@ Bug: 192655270
 Change-Id: I2f06b2b79dbcbf197cb23d68b3c2f6786191e19d
 Signed-off-by: Matthias Maennich <maennich@google.com>
 ---
- BUILD.bazel | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
+ BUILD.bazel | 22 ++++++++++++++++++++++
+ 1 file changed, 22 insertions(+)
  create mode 100644 BUILD.bazel
 
 diff --git a/BUILD.bazel b/BUILD.bazel
 new file mode 100644
 --- /dev/null
 +++ b/BUILD.bazel
-@@ -0,0 +1,17 @@
+@@ -0,0 +1,22 @@
 +# Copyright (C) 2021 The Android Open Source Project
 +#
 +# Licensed under the Apache License, Version 2.0 (the "License");
@@ -43,6 +43,11 @@ new file mode 100644
 +# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 +# See the License for the specific language governing permissions and
 +# limitations under the License.
++package(
++    default_visibility = [
++        "//visibility:public",
++    ],
++)
 +
 +load("//build/kleaf:common_kernels.bzl", "define_common_kernels")
 +
