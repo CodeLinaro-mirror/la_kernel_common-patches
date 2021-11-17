@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 43aa0a195f061 Linux v5.15-891-g43aa0a195f061
-# Matches android-mainline 80ab4454de680 ("Merge 43aa0a195f06 ("Merge tag 'objtool-core-2021-10-31' of git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip") into android-mainline")
+# Matches android-mainline 2fd53f8098349 ("ANDROID: fscrypt: add support for hardware-wrapped keys")
 #
 ANDROID-Revert-Enable-Werror-by-default-for-all-kernel-builds.patch
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -113,12 +113,17 @@ _____ANNOTATION-UFS-driver-changes_____.patch
 ONHOLD-ANDROID-scsi-ufs-add-UFSHCD_QUIRK_BROKEN_CRYPTO_ENABLE.patch
 ONHOLD-ANDROID-scsi-ufs-allow-ufs-variants-to-override-sg-entry-size.patch
 ONHOLD-ANDROID-scsi-ufs-add-UFSHCD_QUIRK_KEYS_IN_PRDT.patch
+ANDROID-scsi-ufs-allow-overriding-the-blk_crypto_profile.patch
 _____ANNOTATION-block-changes_____.patch
 ANDROID-virtio_blk-Remove-BUG_ON-for-discard-zero-ops.patch
+ANDROID-block-add-basic-hardware-wrapped-key-support.patch
+ANDROID-fscrypt-add-support-for-hardware-wrapped-keys.patch
 _____ANNOTATION-device-mapper-changes_____.patch
 ANDROID-dm-bow-Add-dm-bow-feature.patch
 ANDROID-dm-add-dm-default-key-target-for-metadata-encryption.patch
 ANDROID-dm-dm-user-New-target-that-proxies-BIOs-to-userspace.patch
+ANDROID-dm-Add-wrapped-key-support-in-dm-default-key.patch
+ANDROID-dm-add-support-for-passing-through-derive_sw_secret.patch
 _____ANNOTATION-filesystem-changes_____.patch
 ANDROID-fs-epoll-use-freezable-blocking-call.patch
 NOUPSTREAM-ANDROID-fs-FS-tracepoints-to-track-IO.patch
