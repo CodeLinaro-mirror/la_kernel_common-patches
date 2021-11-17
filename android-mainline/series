@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream ad98a9246616e Linux v5.15-96-gad98a9246616e
-# Matches android-mainline 0f8c04a4edefa ("Merge ad98a9246616 ("Merge tag 'tpmdd-next-v5.16' of git://git.kernel.org/pub/scm/linux/kernel/git/jarkko/linux-tpmdd") into android-mainline")
+# Applies onto upstream 9ac211426fb67 Linux v5.15-102-g9ac211426fb67
+# Matches android-mainline ae2e82873297a ("Merge 9ac211426fb6 ("Merge tag 'locks-v5.16' of git://git.kernel.org/pub/scm/linux/kernel/git/jlayton/linux") into android-mainline")
 #
 ANDROID-Revert-Enable-Werror-by-default-for-all-kernel-builds.patch
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
