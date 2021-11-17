@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 5a47ebe98e6e5 Linux v5.15-786-g5a47ebe98e6e5
-# Matches android-mainline dcc475d86c884 ("Merge 5a47ebe98e6e ("Merge tag 'irq-core-2021-10-31' of git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip") into android-mainline")
+# Applies onto upstream 91e1c99e175ae Linux v5.15-802-g91e1c99e175ae
+# Matches android-mainline d9bdbf0207a11 ("Merge 91e1c99e175a ("Merge tag 'perf-core-2021-10-31' of git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip") into android-mainline")
 #
 ANDROID-Revert-Enable-Werror-by-default-for-all-kernel-builds.patch
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
