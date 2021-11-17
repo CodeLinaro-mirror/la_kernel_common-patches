@@ -57,7 +57,7 @@ diff --git a/include/linux/interrupt.h b/include/linux/interrupt.h
 diff --git a/include/linux/sched.h b/include/linux/sched.h
 --- a/include/linux/sched.h
 +++ b/include/linux/sched.h
-@@ -1793,6 +1793,16 @@ current_restore_flags(unsigned long orig_flags, unsigned long flags)
+@@ -1789,6 +1789,16 @@ current_restore_flags(unsigned long orig_flags, unsigned long flags)
  
  extern int cpuset_cpumask_can_shrink(const struct cpumask *cur, const struct cpumask *trial);
  extern int task_can_attach(struct task_struct *p, const struct cpumask *cs_cpus_allowed);
