@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 49f8275c7d924 Linux v5.15-91-g49f8275c7d924
-# Matches android-mainline 0542092546d3c ("Merge 49f8275c7d92 ("Merge tag 'folio-5.16' of git://git.infradead.org/users/willy/pagecache") into android-mainline")
+# Matches android-mainline dc7512451c7a8 ("UPSTREAM: mm: fix mismerge of folio page flag manipulators")
 #
 ANDROID-Revert-Enable-Werror-by-default-for-all-kernel-builds.patch
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -25,6 +25,7 @@ FROMLIST-arm64-meson-remove-MESON_IRQ_GPIO-selection.patch
 FROMLIST-configfs-make-directories-inherit-uid-gid-from-creator.patch
 FROMLIST-HID-nintendo-add-nintendo-switch-controller-driver.patch
 FROMLIST-sign-file-Use-OpenSSL-provided-define-to-compile-out-deprecated-APIs.patch
+UPSTREAM-mm-fix-mismerge-of-folio-page-flag-manipulators.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 _____ANNOTATION-kbuild-changes_____.patch
