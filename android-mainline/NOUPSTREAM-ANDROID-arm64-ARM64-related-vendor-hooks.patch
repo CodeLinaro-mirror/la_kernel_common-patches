@@ -52,7 +52,7 @@ diff --git a/arch/arm64/include/asm/processor.h b/arch/arm64/include/asm/process
  
  #include <vdso/processor.h>
  
-@@ -145,6 +146,8 @@ struct thread_struct {
+@@ -150,6 +151,8 @@ struct thread_struct {
  		struct user_fpsimd_state fpsimd_state;
  	} uw;
  
@@ -60,7 +60,7 @@ diff --git a/arch/arm64/include/asm/processor.h b/arch/arm64/include/asm/process
 +
  	unsigned int		fpsimd_cpu;
  	void			*sve_state;	/* SVE registers, if any */
- 	unsigned int		sve_vl;		/* SVE vector length */
+ 	unsigned int		vl[ARM64_VEC_MAX];	/* vector length */
 diff --git a/arch/arm64/kernel/process.c b/arch/arm64/kernel/process.c
 --- a/arch/arm64/kernel/process.c
 +++ b/arch/arm64/kernel/process.c

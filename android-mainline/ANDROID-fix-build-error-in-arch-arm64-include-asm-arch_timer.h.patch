@@ -19,7 +19,7 @@ Change-Id: I0ccd2fa80b3f9fea92464ba40cd3ca6ad013a5d1
 diff --git a/arch/arm64/include/asm/arch_timer.h b/arch/arm64/include/asm/arch_timer.h
 --- a/arch/arm64/include/asm/arch_timer.h
 +++ b/arch/arm64/include/asm/arch_timer.h
-@@ -117,8 +117,6 @@ void arch_timer_reg_write_cp15(int access, enum arch_timer_reg reg, u64 val)
+@@ -129,8 +129,6 @@ void arch_timer_reg_write_cp15(int access, enum arch_timer_reg reg, u64 val)
  		default:
  			BUILD_BUG();
  		}
@@ -28,7 +28,7 @@ diff --git a/arch/arm64/include/asm/arch_timer.h b/arch/arm64/include/asm/arch_t
  	}
  }
  
-@@ -141,7 +139,6 @@ u64 arch_timer_reg_read_cp15(int access, enum arch_timer_reg reg)
+@@ -153,7 +151,6 @@ u64 arch_timer_reg_read_cp15(int access, enum arch_timer_reg reg)
  		}
  	}
  

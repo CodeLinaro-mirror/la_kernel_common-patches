@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 879dbe9ffebc1 Linux v5.15-1148-g879dbe9ffebc1
-# Matches android-mainline b0d00c9d42c39 ("Merge 879dbe9ffebc ("Merge tag 'x86_sgx_for_v5.16_rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip") into android-mainline")
+# Applies onto upstream 46f876322820c Linux v5.15-1249-g46f876322820c
+# Matches android-mainline 422ae5fb27b79 ("Merge 46f876322820 ("Merge tag 'arm64-upstream' of git://git.kernel.org/pub/scm/linux/kernel/git/arm64/linux") into android-mainline")
 #
 ANDROID-Revert-Enable-Werror-by-default-for-all-kernel-builds.patch
 ANDROID-fix-build-error-in-arch-arm64-include-asm-arch_timer.h.patch
