@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 43aa0a195f061 Linux v5.15-891-g43aa0a195f061
-# Matches android-mainline 2fd53f8098349 ("ANDROID: fscrypt: add support for hardware-wrapped keys")
+# Applies onto upstream 57a315cd71989 Linux v5.15-910-g57a315cd71989
+# Matches android-mainline a1cb80290f8d7 ("Merge 57a315cd7198 ("Merge tag 'timers-core-2021-10-31' of git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip") into android-mainline")
 #
 ANDROID-Revert-Enable-Werror-by-default-for-all-kernel-builds.patch
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
