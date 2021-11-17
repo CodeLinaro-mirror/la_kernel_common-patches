@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 9c6e8d52a7299 Linux v5.15-583-g9c6e8d52a7299
-# Matches android-mainline 517fa78020313 ("Merge 9c6e8d52a729 ("Merge tag 'exfat-for-5.16-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/linkinjeon/exfat") into android-mainline")
+# Applies onto upstream 037c50bfbeb33 Linux v5.15-725-g037c50bfbeb33
+# Matches android-mainline ebabcb70edfb7 ("Merge 037c50bfbeb3 ("Merge tag 'for-5.16-tag' of git://git.kernel.org/pub/scm/linux/kernel/git/kdave/linux") into android-mainline")
 #
 ANDROID-Revert-Enable-Werror-by-default-for-all-kernel-builds.patch
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
