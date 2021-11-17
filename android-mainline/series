@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream cd3e8ea847eea Linux v5.15-565-gcd3e8ea847eea
-# Matches android-mainline 599f82ec1ee11 ("Merge cd3e8ea847ee ("Merge tag 'fscrypt-for-linus' of git://git.kernel.org/pub/scm/fs/fscrypt/fscrypt") into android-mainline")
+# Applies onto upstream 67a135b80eb75 Linux v5.15-581-g67a135b80eb75
+# Matches android-mainline 180ba6be9ff21 ("Merge 67a135b80eb7 ("Merge tag 'erofs-for-5.16-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/xiang/erofs") into android-mainline")
 #
 ANDROID-Revert-Enable-Werror-by-default-for-all-kernel-builds.patch
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
