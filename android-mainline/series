@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 49f8275c7d924 Linux v5.15-91-g49f8275c7d924
-# Matches android-mainline dc7512451c7a8 ("UPSTREAM: mm: fix mismerge of folio page flag manipulators")
+# Applies onto upstream ad98a9246616e Linux v5.15-96-gad98a9246616e
+# Matches android-mainline 0f8c04a4edefa ("Merge ad98a9246616 ("Merge tag 'tpmdd-next-v5.16' of git://git.kernel.org/pub/scm/linux/kernel/git/jarkko/linux-tpmdd") into android-mainline")
 #
 ANDROID-Revert-Enable-Werror-by-default-for-all-kernel-builds.patch
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
