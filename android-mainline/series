@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 595b28fb0c894 Linux v5.15-848-g595b28fb0c894
-# Matches android-mainline 367ad519237de ("Merge 595b28fb0c89 ("Merge tag 'locking-core-2021-10-31' of git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip") into android-mainline")
+# Matches android-mainline 384f4652986e3 ("ANDROID: GKI: Enable CONFIG_IOMMU_IO_PGTABLE_ARMV7S")
 #
 ANDROID-Revert-Enable-Werror-by-default-for-all-kernel-builds.patch
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
