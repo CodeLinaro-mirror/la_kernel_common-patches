@@ -2,9 +2,10 @@
 # android-mainline patches
 #
 # Applies onto upstream 57a315cd71989 Linux v5.15-910-g57a315cd71989
-# Matches android-mainline a1cb80290f8d7 ("Merge 57a315cd7198 ("Merge tag 'timers-core-2021-10-31' of git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip") into android-mainline")
+# Matches android-mainline 24430bad49d4b ("ANDROID: fix build error in arch/arm64/include/asm/arch_timer.h")
 #
 ANDROID-Revert-Enable-Werror-by-default-for-all-kernel-builds.patch
+ANDROID-fix-build-error-in-arch-arm64-include-asm-arch_timer.h.patch
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch
 _____ANNOTATION-pending-upstream_____.patch
@@ -24,6 +25,7 @@ FROMLIST-configfs-make-directories-inherit-uid-gid-from-creator.patch
 FROMLIST-HID-nintendo-add-nintendo-switch-controller-driver.patch
 FROMLIST-sign-file-Use-OpenSSL-provided-define-to-compile-out-deprecated-APIs.patch
 UPSTREAM-mm-fix-mismerge-of-folio-page-flag-manipulators.patch
+FROMLIST-compiler_types-mark-__compiletime_assert-failure-as-__noreturn.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 _____ANNOTATION-kbuild-changes_____.patch
