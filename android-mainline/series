@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 037c50bfbeb33 Linux v5.15-725-g037c50bfbeb33
-# Matches android-mainline ebabcb70edfb7 ("Merge 037c50bfbeb3 ("Merge tag 'for-5.16-tag' of git://git.kernel.org/pub/scm/linux/kernel/git/kdave/linux") into android-mainline")
+# Matches android-mainline d1a7e1ba6c43b ("Revert "FROMLIST: irqchip: irq-meson-gpio: make it possible to build as a module"")
 #
 ANDROID-Revert-Enable-Werror-by-default-for-all-kernel-builds.patch
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -20,7 +20,6 @@ FROMLIST-fuse-Introduce-passthrough-for-mmap.patch
 FROMLIST-fuse-Allocate-unlikely-used-ioctl-number-for-passthrough-V1.patch
 ONHOLD-FROMLIST-dma-buf-dma-heap-Keep-track-of-the-heap-device-struct.patch
 ONHOLD-FROMLIST-dma-buf-system_heap-Add-a-system-uncached-heap-re-using-the-system-heap.patch
-FROMLIST-irqchip-irq-meson-gpio-make-it-possible-to-build-as-a-module.patch
 FROMLIST-arm64-meson-remove-MESON_IRQ_GPIO-selection.patch
 FROMLIST-configfs-make-directories-inherit-uid-gid-from-creator.patch
 FROMLIST-HID-nintendo-add-nintendo-switch-controller-driver.patch
