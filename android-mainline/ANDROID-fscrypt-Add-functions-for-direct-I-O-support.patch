@@ -147,7 +147,7 @@ diff --git a/fs/crypto/inline_crypt.c b/fs/crypto/inline_crypt.c
 diff --git a/include/linux/fscrypt.h b/include/linux/fscrypt.h
 --- a/include/linux/fscrypt.h
 +++ b/include/linux/fscrypt.h
-@@ -717,6 +717,10 @@ bool fscrypt_mergeable_bio(struct bio *bio, const struct inode *inode,
+@@ -714,6 +714,10 @@ bool fscrypt_mergeable_bio(struct bio *bio, const struct inode *inode,
  bool fscrypt_mergeable_bio_bh(struct bio *bio,
  			      const struct buffer_head *next_bh);
  
@@ -158,7 +158,7 @@ diff --git a/include/linux/fscrypt.h b/include/linux/fscrypt.h
  #else /* CONFIG_FS_ENCRYPTION_INLINE_CRYPT */
  
  static inline bool __fscrypt_inode_uses_inline_crypto(const struct inode *inode)
-@@ -745,6 +749,20 @@ static inline bool fscrypt_mergeable_bio_bh(struct bio *bio,
+@@ -742,6 +746,20 @@ static inline bool fscrypt_mergeable_bio_bh(struct bio *bio,
  {
  	return true;
  }

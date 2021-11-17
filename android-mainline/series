@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 19901165d90fd Linux v5.15-559-g19901165d90fd
-# Matches android-mainline 8c07eec25d534 ("ANDROID: fuse: passthrough: fix up build error in ki_complete")
+# Applies onto upstream cd3e8ea847eea Linux v5.15-565-gcd3e8ea847eea
+# Matches android-mainline 599f82ec1ee11 ("Merge cd3e8ea847ee ("Merge tag 'fscrypt-for-linus' of git://git.kernel.org/pub/scm/fs/fscrypt/fscrypt") into android-mainline")
 #
 ANDROID-Revert-Enable-Werror-by-default-for-all-kernel-builds.patch
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
