@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 9a7e0a90a454a Linux v5.15-980-g9a7e0a90a454a
-# Matches android-mainline 3d1f7b2753458 ("ANDROID: GKI: update Kconfig options for CONFIG_PREEMPT")
+# Applies onto upstream 879dbe9ffebc1 Linux v5.15-1148-g879dbe9ffebc1
+# Matches android-mainline b0d00c9d42c39 ("Merge 879dbe9ffebc ("Merge tag 'x86_sgx_for_v5.16_rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip") into android-mainline")
 #
 ANDROID-Revert-Enable-Werror-by-default-for-all-kernel-builds.patch
 ANDROID-fix-build-error-in-arch-arm64-include-asm-arch_timer.h.patch
@@ -24,7 +24,6 @@ ONHOLD-FROMLIST-dma-buf-system_heap-Add-a-system-uncached-heap-re-using-the-syst
 FROMLIST-configfs-make-directories-inherit-uid-gid-from-creator.patch
 FROMLIST-HID-nintendo-add-nintendo-switch-controller-driver.patch
 FROMLIST-sign-file-Use-OpenSSL-provided-define-to-compile-out-deprecated-APIs.patch
-UPSTREAM-mm-fix-mismerge-of-folio-page-flag-manipulators.patch
 FROMLIST-compiler_types-mark-__compiletime_assert-failure-as-__noreturn.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
