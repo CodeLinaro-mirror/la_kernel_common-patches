@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream f594e28d805ac Linux v5.15-1305-gf594e28d805ac
-# Matches android-mainline cd4bd5eb3f247 ("Merge f594e28d805a ("Merge tag 'hardening-v5.16-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/kees/linux") into android-mainline")
+# Matches android-mainline 3dfbbce2175ec ("Revert "FROMLIST: configfs: make directories inherit uid/gid from creator"")
 #
 ANDROID-Revert-Enable-Werror-by-default-for-all-kernel-builds.patch
 ANDROID-fix-build-error-in-arch-arm64-include-asm-arch_timer.h.patch
@@ -21,7 +21,6 @@ FROMLIST-fuse-Introduce-passthrough-for-mmap.patch
 FROMLIST-fuse-Allocate-unlikely-used-ioctl-number-for-passthrough-V1.patch
 ONHOLD-FROMLIST-dma-buf-dma-heap-Keep-track-of-the-heap-device-struct.patch
 ONHOLD-FROMLIST-dma-buf-system_heap-Add-a-system-uncached-heap-re-using-the-system-heap.patch
-FROMLIST-configfs-make-directories-inherit-uid-gid-from-creator.patch
 FROMLIST-HID-nintendo-add-nintendo-switch-controller-driver.patch
 FROMLIST-sign-file-Use-OpenSSL-provided-define-to-compile-out-deprecated-APIs.patch
 FROMLIST-compiler_types-mark-__compiletime_assert-failure-as-__noreturn.patch
