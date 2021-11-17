@@ -46,7 +46,7 @@ Signed-off-by: Quentin Perret <quentin.perret@arm.com>
 diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
 --- a/kernel/sched/fair.c
 +++ b/kernel/sched/fair.c
-@@ -6787,8 +6787,13 @@ static int find_energy_efficient_cpu(struct task_struct *p, int prev_cpu, int sy
+@@ -6751,8 +6751,13 @@ static int find_energy_efficient_cpu(struct task_struct *p, int prev_cpu, int sy
  {
  	unsigned long prev_delta = ULONG_MAX, best_delta = ULONG_MAX;
  	struct root_domain *rd = cpu_rq(smp_processor_id())->rd;
@@ -60,7 +60,7 @@ diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
  	struct sched_domain *sd;
  	struct perf_domain *pd;
  
-@@ -6820,6 +6825,10 @@ static int find_energy_efficient_cpu(struct task_struct *p, int prev_cpu, int sy
+@@ -6784,6 +6789,10 @@ static int find_energy_efficient_cpu(struct task_struct *p, int prev_cpu, int sy
  	if (!task_util_est(p))
  		goto unlock;
  
@@ -71,7 +71,7 @@ diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
  	for (; pd; pd = pd->next) {
  		unsigned long cur_delta, spare_cap, max_spare_cap = 0;
  		bool compute_prev_delta = false;
-@@ -6846,7 +6855,7 @@ static int find_energy_efficient_cpu(struct task_struct *p, int prev_cpu, int sy
+@@ -6810,7 +6819,7 @@ static int find_energy_efficient_cpu(struct task_struct *p, int prev_cpu, int sy
  			if (!fits_capacity(util, cpu_cap))
  				continue;
  
@@ -80,7 +80,7 @@ diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
  				/* Always use prev_cpu as a candidate. */
  				compute_prev_delta = true;
  			} else if (spare_cap > max_spare_cap) {
-@@ -6857,9 +6866,32 @@ static int find_energy_efficient_cpu(struct task_struct *p, int prev_cpu, int sy
+@@ -6821,9 +6830,32 @@ static int find_energy_efficient_cpu(struct task_struct *p, int prev_cpu, int sy
  				max_spare_cap = spare_cap;
  				max_spare_cap_cpu = cpu;
  			}
@@ -114,7 +114,7 @@ diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
  			continue;
  
  		/* Compute the 'base' energy of the pd, without @p */
-@@ -6889,6 +6921,9 @@ static int find_energy_efficient_cpu(struct task_struct *p, int prev_cpu, int sy
+@@ -6853,6 +6885,9 @@ static int find_energy_efficient_cpu(struct task_struct *p, int prev_cpu, int sy
  	}
  	rcu_read_unlock();
  

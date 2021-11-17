@@ -313,7 +313,7 @@ new file mode 100644
 diff --git a/fs/proc/base.c b/fs/proc/base.c
 --- a/fs/proc/base.c
 +++ b/fs/proc/base.c
-@@ -96,6 +96,7 @@
+@@ -97,6 +97,7 @@
  #include <linux/time_namespace.h>
  #include <linux/resctrl.h>
  #include <linux/cn_proc.h>
@@ -321,7 +321,7 @@ diff --git a/fs/proc/base.c b/fs/proc/base.c
  #include <trace/events/oom.h>
  #include "internal.h"
  #include "fd.h"
-@@ -3272,6 +3273,9 @@ static const struct pid_entry tgid_base_stuff[] = {
+@@ -3275,6 +3276,9 @@ static const struct pid_entry tgid_base_stuff[] = {
  #ifdef CONFIG_LIVEPATCH
  	ONE("patch_state",  S_IRUSR, proc_pid_patch_state),
  #endif
@@ -331,7 +331,7 @@ diff --git a/fs/proc/base.c b/fs/proc/base.c
  #ifdef CONFIG_STACKLEAK_METRICS
  	ONE("stack_depth", S_IRUGO, proc_stack_depth),
  #endif
-@@ -3614,6 +3618,9 @@ static const struct pid_entry tid_base_stuff[] = {
+@@ -3617,6 +3621,9 @@ static const struct pid_entry tid_base_stuff[] = {
  #ifdef CONFIG_SECCOMP_CACHE_DEBUG
  	ONE("seccomp_cache", S_IRUSR, proc_pid_seccomp_cache),
  #endif
@@ -391,7 +391,7 @@ new file mode 100644
 diff --git a/include/linux/sched.h b/include/linux/sched.h
 --- a/include/linux/sched.h
 +++ b/include/linux/sched.h
-@@ -999,6 +999,10 @@ struct task_struct {
+@@ -1001,6 +1001,10 @@ struct task_struct {
  	u64				stimescaled;
  #endif
  	u64				gtime;
