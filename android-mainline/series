@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 8bb7eca972ad5 Linux v5.15
-# Matches android-mainline 8c3fc59e08b95 ("Revert "ANDROID: attribute page lock and waitqueue functions as sched"")
+# Applies onto upstream 49f8275c7d924 Linux v5.15-91-g49f8275c7d924
+# Matches android-mainline 0542092546d3c ("Merge 49f8275c7d92 ("Merge tag 'folio-5.16' of git://git.infradead.org/users/willy/pagecache") into android-mainline")
 #
 ANDROID-Revert-Enable-Werror-by-default-for-all-kernel-builds.patch
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
