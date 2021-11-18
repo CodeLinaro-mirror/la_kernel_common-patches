@@ -103,7 +103,7 @@ diff --git a/drivers/usb/gadget/configfs.c b/drivers/usb/gadget/configfs.c
  };
  
  static inline struct gadget_info *to_gadget_info(struct config_item *item)
-@@ -272,7 +304,7 @@ static ssize_t gadget_dev_desc_UDC_store(struct config_item *item,
+@@ -277,7 +309,7 @@ static ssize_t gadget_dev_desc_UDC_store(struct config_item *item,
  
  	mutex_lock(&gi->lock);
  
@@ -112,7 +112,7 @@ diff --git a/drivers/usb/gadget/configfs.c b/drivers/usb/gadget/configfs.c
  		ret = unregister_gadget(gi);
  		if (ret)
  			goto err;
-@@ -1426,6 +1458,57 @@ static int configfs_composite_bind(struct usb_gadget *gadget,
+@@ -1434,6 +1466,57 @@ static int configfs_composite_bind(struct usb_gadget *gadget,
  	return ret;
  }
  
@@ -170,7 +170,7 @@ diff --git a/drivers/usb/gadget/configfs.c b/drivers/usb/gadget/configfs.c
  static void configfs_composite_unbind(struct usb_gadget *gadget)
  {
  	struct usb_composite_dev	*cdev;
-@@ -1451,6 +1534,50 @@ static void configfs_composite_unbind(struct usb_gadget *gadget)
+@@ -1459,6 +1542,50 @@ static void configfs_composite_unbind(struct usb_gadget *gadget)
  	spin_unlock_irqrestore(&gi->spinlock, flags);
  }
  
@@ -221,7 +221,7 @@ diff --git a/drivers/usb/gadget/configfs.c b/drivers/usb/gadget/configfs.c
  static int configfs_composite_setup(struct usb_gadget *gadget,
  		const struct usb_ctrlrequest *ctrl)
  {
-@@ -1476,6 +1603,8 @@ static int configfs_composite_setup(struct usb_gadget *gadget,
+@@ -1484,6 +1611,8 @@ static int configfs_composite_setup(struct usb_gadget *gadget,
  	return ret;
  }
  
@@ -230,7 +230,7 @@ diff --git a/drivers/usb/gadget/configfs.c b/drivers/usb/gadget/configfs.c
  static void configfs_composite_disconnect(struct usb_gadget *gadget)
  {
  	struct usb_composite_dev *cdev;
-@@ -1486,6 +1615,14 @@ static void configfs_composite_disconnect(struct usb_gadget *gadget)
+@@ -1494,6 +1623,14 @@ static void configfs_composite_disconnect(struct usb_gadget *gadget)
  	if (!cdev)
  		return;
  
@@ -245,7 +245,7 @@ diff --git a/drivers/usb/gadget/configfs.c b/drivers/usb/gadget/configfs.c
  	gi = container_of(cdev, struct gadget_info, cdev);
  	spin_lock_irqsave(&gi->spinlock, flags);
  	cdev = get_gadget_data(gadget);
-@@ -1494,6 +1631,10 @@ static void configfs_composite_disconnect(struct usb_gadget *gadget)
+@@ -1502,6 +1639,10 @@ static void configfs_composite_disconnect(struct usb_gadget *gadget)
  		return;
  	}
  
@@ -256,7 +256,7 @@ diff --git a/drivers/usb/gadget/configfs.c b/drivers/usb/gadget/configfs.c
  	composite_disconnect(gadget);
  	spin_unlock_irqrestore(&gi->spinlock, flags);
  }
-@@ -1568,10 +1709,13 @@ static const struct usb_gadget_driver configfs_driver_template = {
+@@ -1576,10 +1717,13 @@ static const struct usb_gadget_driver configfs_driver_template = {
  	.bind           = configfs_composite_bind,
  	.unbind         = configfs_composite_unbind,
  
@@ -271,7 +271,7 @@ diff --git a/drivers/usb/gadget/configfs.c b/drivers/usb/gadget/configfs.c
  	.suspend	= configfs_composite_suspend,
  	.resume		= configfs_composite_resume,
  
-@@ -1583,6 +1727,91 @@ static const struct usb_gadget_driver configfs_driver_template = {
+@@ -1591,6 +1735,91 @@ static const struct usb_gadget_driver configfs_driver_template = {
  	.match_existing_only = 1,
  };
  
@@ -363,7 +363,7 @@ diff --git a/drivers/usb/gadget/configfs.c b/drivers/usb/gadget/configfs.c
  static struct config_group *gadgets_make(
  		struct config_group *group,
  		const char *name)
-@@ -1635,7 +1864,11 @@ static struct config_group *gadgets_make(
+@@ -1643,7 +1872,11 @@ static struct config_group *gadgets_make(
  	if (!gi->composite.gadget_driver.function)
  		goto err;
  
@@ -375,7 +375,7 @@ diff --git a/drivers/usb/gadget/configfs.c b/drivers/usb/gadget/configfs.c
  err:
  	kfree(gi);
  	return ERR_PTR(-ENOMEM);
-@@ -1643,7 +1876,11 @@ static struct config_group *gadgets_make(
+@@ -1651,7 +1884,11 @@ static struct config_group *gadgets_make(
  
  static void gadgets_drop(struct config_group *group, struct config_item *item)
  {
@@ -387,7 +387,7 @@ diff --git a/drivers/usb/gadget/configfs.c b/drivers/usb/gadget/configfs.c
  }
  
  static struct configfs_group_operations gadgets_ops = {
-@@ -1683,6 +1920,13 @@ static int __init gadget_cfs_init(void)
+@@ -1691,6 +1928,13 @@ static int __init gadget_cfs_init(void)
  	config_group_init(&gadget_subsys.su_group);
  
  	ret = configfs_register_subsystem(&gadget_subsys);
@@ -401,7 +401,7 @@ diff --git a/drivers/usb/gadget/configfs.c b/drivers/usb/gadget/configfs.c
  	return ret;
  }
  module_init(gadget_cfs_init);
-@@ -1690,5 +1934,10 @@ module_init(gadget_cfs_init);
+@@ -1698,5 +1942,10 @@ module_init(gadget_cfs_init);
  static void __exit gadget_cfs_exit(void)
  {
  	configfs_unregister_subsystem(&gadget_subsys);
