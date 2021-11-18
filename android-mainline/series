@@ -2,8 +2,8 @@
 # android-mainline patches
 #
 # Applies onto upstream 5a1bcbd965341 Linux v5.15-10311-g5a1bcbd965341
-# Matches android-mainline fe64823676065 ("Merge 5a1bcbd96534 ("Merge tag 'pinctrl-v5.16-1' of git://git.kernel.org/pub/scm/linux/kernel/git/linusw/linux-pinctrl") into android-mainline")
-# Status: Tested
+# Matches android-mainline 0526d8b334e68 ("ANDROID: GKI: fix up gki_defconfig to keep CONFIG_HID_PLAYSTATION")
+# Status: Untested
 #
 ANDROID-Revert-Enable-Werror-by-default-for-all-kernel-builds.patch
 ANDROID-fix-build-error-in-arch-arm64-include-asm-arch_timer.h.patch
