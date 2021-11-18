@@ -1,0 +1,48 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Greg Kroah-Hartman <gregkh@google.com>
+Date: Wed, 10 Nov 2021 17:20:38 +0100
+Subject: Revert "kbuild: Enable DT schema checks for %.dtb targets"
+
+This reverts commit 53182e81f47d4ea0c727c49ad23cb782173ab849.
+
+Right now it breaks the Android kernel build as libyaml needs to be
+added to it, and an updated version of DTC also needs to be added to the
+build system.
+
+Until then, revert this change as we don't "need" to validate the yaml
+at this point in time as we "trust" the files are good for now.
+
+Cc: Rob Herring <robh@kernel.org>
+Fixes: 53182e81f47d ("kbuild: Enable DT schema checks for %.dtb targets")
+Signed-off-by: Greg Kroah-Hartman <gregkh@google.com>
+Change-Id: I72acd7d9a2475137c53d910d997e0c9b8f4fe905
+---
+ Makefile | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/Makefile b/Makefile
+--- a/Makefile
++++ b/Makefile
+@@ -1397,17 +1397,17 @@ endif
+ 
+ ifneq ($(dtstree),)
+ 
+-%.dtb: dt_binding_check include/config/kernel.release scripts_dtc
+-	$(Q)$(MAKE) $(build)=$(dtstree) $(dtstree)/$@ $(dtstree)/$*.dt.yaml
++%.dtb: include/config/kernel.release scripts_dtc
++	$(Q)$(MAKE) $(build)=$(dtstree) $(dtstree)/$@
+ 
+-%.dtbo: dt_binding_check include/config/kernel.release scripts_dtc
+-	$(Q)$(MAKE) $(build)=$(dtstree) $(dtstree)/$@ $(dtstree)/$*.dt.yaml
++%.dtbo: include/config/kernel.release scripts_dtc
++	$(Q)$(MAKE) $(build)=$(dtstree) $(dtstree)/$@
+ 
+ PHONY += dtbs dtbs_install dtbs_check
+ dtbs: include/config/kernel.release scripts_dtc
+ 	$(Q)$(MAKE) $(build)=$(dtstree)
+ 
+-ifneq ($(filter dtbs_check %.dtb %.dtbo, $(MAKECMDGOALS)),)
++ifneq ($(filter dtbs_check, $(MAKECMDGOALS)),)
+ export CHECK_DTBS=y
+ dtbs: dt_binding_check
+ endif

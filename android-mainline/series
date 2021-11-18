@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream dcd68326d29b6 Linux v5.15-6700-gdcd68326d29b6
-# Matches android-mainline 1e5a1d093bfc5 ("Merge dcd68326d29b ("Merge tag 'devicetree-for-5.16' of git://git.kernel.org/pub/scm/linux/kernel/git/robh/linux") into android-mainline")
+# Matches android-mainline 0bc9a82c5f36d ("Revert "kbuild: Enable DT schema checks for %.dtb targets"")
 # Status: Tested
 #
 ANDROID-Revert-Enable-Werror-by-default-for-all-kernel-builds.patch
@@ -11,6 +11,8 @@ Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch
 Revert-drm-virtio-implement-context-init-advertise-feature-to-userspace.patch
 Revert-drm-virtio-implement-context-init-add-virtio_gpu_fence_event.patch
+Revert-of-unittest-Disable-new-dtc-node_name_vs_property_name-and-interrupt_map-warnings.patch
+Revert-kbuild-Enable-DT-schema-checks-for-.dtb-targets.patch
 _____ANNOTATION-pending-upstream_____.patch
 FROMLIST-fs-Generic-function-to-convert-iocb-to-rw-flags.patch
 UPSTREAM-fuse-fix-matching-of-FUSE_DEV_IOC_CLONE-command.patch
