@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 56d33754481fe Linux v5.15-6420-g56d33754481fe
-# Matches android-mainline e8a7240707486 ("Revert "drm/virtio: implement context init: add virtio_gpu_fence_event"")
+# Applies onto upstream 6ab1d4839a486 Linux v5.15-6527-g6ab1d4839a486
+# Matches android-mainline 6ff08305e307f ("Merge 6ab1d4839a48 ("Merge tag 'platform-drivers-x86-v5.16-1' of git://git.kernel.org/pub/scm/linux/kernel/git/pdx86/platform-drivers-x86") into android-mainline")
 # Status: Tested
 #
 ANDROID-Revert-Enable-Werror-by-default-for-all-kernel-builds.patch
