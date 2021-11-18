@@ -20,9 +20,9 @@ Signed-off-by: Matthias Maennich <maennich@google.com>
 [joneslee: Squash latest config changes]
 Signed-off-by: Lee Jones <lee.jones@linaro.org>
 ---
- arch/arm64/configs/gki_defconfig | 678 +++++++++++++++++++++++++++++++
- arch/x86/configs/gki_defconfig   | 615 ++++++++++++++++++++++++++++
- 2 files changed, 1293 insertions(+)
+ arch/arm64/configs/gki_defconfig | 679 +++++++++++++++++++++++++++++++
+ arch/x86/configs/gki_defconfig   | 616 ++++++++++++++++++++++++++++
+ 2 files changed, 1295 insertions(+)
  create mode 100644 arch/arm64/configs/gki_defconfig
  create mode 100644 arch/x86/configs/gki_defconfig
 
@@ -30,7 +30,7 @@ diff --git a/arch/arm64/configs/gki_defconfig b/arch/arm64/configs/gki_defconfig
 new file mode 100644
 --- /dev/null
 +++ b/arch/arm64/configs/gki_defconfig
-@@ -0,0 +1,678 @@
+@@ -0,0 +1,679 @@
 +CONFIG_LOCALVERSION="-mainline"
 +CONFIG_AUDIT=y
 +CONFIG_NO_HZ=y
@@ -38,6 +38,7 @@ new file mode 100644
 +CONFIG_BPF_SYSCALL=y
 +CONFIG_BPF_JIT=y
 +CONFIG_BPF_JIT_ALWAYS_ON=y
++# CONFIG_BPF_UNPRIV_DEFAULT_OFF is not set
 +CONFIG_PREEMPT_BEHAVIOUR=y
 +CONFIG_IRQ_TIME_ACCOUNTING=y
 +CONFIG_TASKSTATS=y
@@ -713,7 +714,7 @@ diff --git a/arch/x86/configs/gki_defconfig b/arch/x86/configs/gki_defconfig
 new file mode 100644
 --- /dev/null
 +++ b/arch/x86/configs/gki_defconfig
-@@ -0,0 +1,615 @@
+@@ -0,0 +1,616 @@
 +CONFIG_LOCALVERSION="-mainline"
 +CONFIG_KERNEL_LZ4=y
 +# CONFIG_USELIB is not set
@@ -723,6 +724,7 @@ new file mode 100644
 +CONFIG_BPF_SYSCALL=y
 +CONFIG_BPF_JIT=y
 +CONFIG_BPF_JIT_ALWAYS_ON=y
++# CONFIG_BPF_UNPRIV_DEFAULT_OFF is not set
 +CONFIG_PREEMPT_BEHAVIOUR=y
 +CONFIG_IRQ_TIME_ACCOUNTING=y
 +CONFIG_TASKSTATS=y
