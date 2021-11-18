@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream d4ec3d5535c78 Linux v5.15-7431-gd4ec3d5535c78
-# Matches android-mainline f82ce01c0dd0c ("Merge d4ec3d5535c7 ("Merge tag 'vfio-v5.16-rc1' of git://github.com/awilliam/linux-vfio") into android-mainline")
+# Matches android-mainline 67923a0609972 ("Revert "ANDROID: virtio_blk: Remove BUG_ON for discard/zero ops"")
 # Status: Tested
 #
 ANDROID-Revert-Enable-Werror-by-default-for-all-kernel-builds.patch
