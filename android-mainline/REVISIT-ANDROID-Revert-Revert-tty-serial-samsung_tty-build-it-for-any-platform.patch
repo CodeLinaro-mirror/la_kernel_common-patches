@@ -27,4 +27,4 @@ diff --git a/drivers/tty/serial/Kconfig b/drivers/tty/serial/Kconfig
 -	depends on PLAT_SAMSUNG || ARCH_S5PV210 || ARCH_EXYNOS || ARCH_APPLE || COMPILE_TEST
  	select SERIAL_CORE
  	help
- 	  Support for the on-chip UARTs on the Samsung S3C24XX series CPUs,
+ 	  Support for the on-chip UARTs on the Samsung
