@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 95faf6ba654dd Linux v5.15-9994-g95faf6ba654dd
-# Matches android-mainline 2ace361bc3dd7 ("Merge 95faf6ba654d ("Merge tag 'driver-core-5.16-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/gregkh/driver-core") into android-mainline")
+# Matches android-mainline f52847a7d4d12 ("Revert "ANDROID: rpmsg: core: Add signal API support"")
 # Status: Tested
 #
 ANDROID-Revert-Enable-Werror-by-default-for-all-kernel-builds.patch
@@ -99,7 +99,6 @@ ANDROID-clk-add-pre-and-post-change-rate-callbacks.patch
 ANDROID-GKI-clk-Add-support-for-clock-providers-with-sync-state.patch
 ANDROID-GKI-clk-Don-t-disable-unused-clocks-with-sync-state-support.patch
 NOUPSTREAM-ANDROID-clk-qcom-Add-sync_state-clk_sync_state-for-db845c-clock-providers.patch
-ANDROID-rpmsg-core-Add-signal-API-support.patch
 NOUPSTREAM-ANDROID-clk-Enable-writable-debugfs-files.patch
 ANDROID-staging-add-debug-kinfo-driver.patch
 SUBMIT-ANDROID-Make-vsock-virtio-packet-buff-size-configurable.patch
