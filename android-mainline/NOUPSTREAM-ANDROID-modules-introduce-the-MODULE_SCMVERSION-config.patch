@@ -48,10 +48,10 @@ Change-Id: Ib7c72c72f95c4545adb7cd4e842729557039ce3a
 diff --git a/Documentation/ABI/stable/sysfs-module b/Documentation/ABI/stable/sysfs-module
 --- a/Documentation/ABI/stable/sysfs-module
 +++ b/Documentation/ABI/stable/sysfs-module
-@@ -32,3 +32,21 @@ Description:
- 		Note: If the module is built into the kernel, or if the
- 		CONFIG_MODULE_UNLOAD kernel configuration value is not enabled,
- 		this file will not be present.
+@@ -45,3 +45,21 @@ Date:		Jun 2005
+ Description:
+ 		If the module source has MODULE_VERSION, this file will contain
+ 		the version of the source code.
 +
 +What:		/sys/module/MODULENAME/scmversion
 +Date:		November 2020

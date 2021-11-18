@@ -25,7 +25,7 @@ Signed-off-by: Will McVicker <willmcvicker@google.com>
 diff --git a/drivers/base/arch_topology.c b/drivers/base/arch_topology.c
 --- a/drivers/base/arch_topology.c
 +++ b/drivers/base/arch_topology.c
-@@ -160,6 +160,7 @@ void topology_set_cpu_scale(unsigned int cpu, unsigned long capacity)
+@@ -157,6 +157,7 @@ void topology_set_cpu_scale(unsigned int cpu, unsigned long capacity)
  }
  
  DEFINE_PER_CPU(unsigned long, thermal_pressure);

@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 5c904c66ed4e8 Linux v5.15-9869-g5c904c66ed4e8
-# Matches android-mainline 703816224fe60 ("UPSTREAM: arm64: cpufeature: Export this_cpu_has_cap helper")
+# Applies onto upstream 95faf6ba654dd Linux v5.15-9994-g95faf6ba654dd
+# Matches android-mainline 2ace361bc3dd7 ("Merge 95faf6ba654d ("Merge tag 'driver-core-5.16-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/gregkh/driver-core") into android-mainline")
 # Status: Tested
 #
 ANDROID-Revert-Enable-Werror-by-default-for-all-kernel-builds.patch
