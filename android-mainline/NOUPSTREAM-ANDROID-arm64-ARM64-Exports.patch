@@ -96,7 +96,7 @@ diff --git a/arch/arm64/kernel/smp.c b/arch/arm64/kernel/smp.c
  
  /*
   * as from 2.5, kernels no longer have an init_tasks structure
-@@ -1134,3 +1137,15 @@ bool cpus_are_stuck_in_kernel(void)
+@@ -1107,3 +1110,15 @@ bool cpus_are_stuck_in_kernel(void)
  	return !!cpus_stuck_in_kernel || smp_spin_tables ||
  		is_protected_kvm_enabled();
  }

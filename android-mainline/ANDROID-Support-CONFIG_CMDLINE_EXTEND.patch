@@ -89,7 +89,7 @@ diff --git a/arch/arm64/kernel/idreg-override.c b/arch/arm64/kernel/idreg-overri
 diff --git a/drivers/of/fdt.c b/drivers/of/fdt.c
 --- a/drivers/of/fdt.c
 +++ b/drivers/of/fdt.c
-@@ -1128,16 +1128,40 @@ int __init early_init_dt_scan_memory(unsigned long node, const char *uname,
+@@ -1124,16 +1124,40 @@ int __init early_init_dt_scan_memory(unsigned long node, const char *uname,
  	return 0;
  }
  
@@ -133,7 +133,7 @@ diff --git a/drivers/of/fdt.c b/drivers/of/fdt.c
  	    (strcmp(uname, "chosen") != 0 && strcmp(uname, "chosen@0") != 0))
  		return 0;
  
-@@ -1145,28 +1169,28 @@ int __init early_init_dt_scan_chosen(unsigned long node, const char *uname,
+@@ -1141,28 +1165,28 @@ int __init early_init_dt_scan_chosen(unsigned long node, const char *uname,
  	early_init_dt_check_for_elfcorehdr(node);
  	early_init_dt_check_for_usable_mem_range(node);
  
