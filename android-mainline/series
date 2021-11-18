@@ -2,13 +2,15 @@
 # android-mainline patches
 #
 # Applies onto upstream 56d33754481fe Linux v5.15-6420-g56d33754481fe
-# Matches android-mainline 6a9c0ec079363 ("Merge 56d33754481f ("Merge tag 'drm-next-2021-11-03' of git://anongit.freedesktop.org/drm/drm") into android-mainline")
+# Matches android-mainline e8a7240707486 ("Revert "drm/virtio: implement context init: add virtio_gpu_fence_event"")
 # Status: Tested
 #
 ANDROID-Revert-Enable-Werror-by-default-for-all-kernel-builds.patch
 ANDROID-fix-build-error-in-arch-arm64-include-asm-arch_timer.h.patch
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch
+Revert-drm-virtio-implement-context-init-advertise-feature-to-userspace.patch
+Revert-drm-virtio-implement-context-init-add-virtio_gpu_fence_event.patch
 _____ANNOTATION-pending-upstream_____.patch
 FROMLIST-fs-Generic-function-to-convert-iocb-to-rw-flags.patch
 UPSTREAM-fuse-fix-matching-of-FUSE_DEV_IOC_CLONE-command.patch
