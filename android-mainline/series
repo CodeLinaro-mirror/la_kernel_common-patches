@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 5c904c66ed4e8 Linux v5.15-9869-g5c904c66ed4e8
-# Matches android-mainline 56be63c7e84a1 ("Merge 5c904c66ed4e ("Merge tag 'char-misc-5.16-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/gregkh/char-misc") into android-mainline")
+# Matches android-mainline 703816224fe60 ("UPSTREAM: arm64: cpufeature: Export this_cpu_has_cap helper")
 # Status: Tested
 #
 ANDROID-Revert-Enable-Werror-by-default-for-all-kernel-builds.patch
@@ -33,6 +33,7 @@ ONHOLD-FROMLIST-dma-buf-system_heap-Add-a-system-uncached-heap-re-using-the-syst
 FROMLIST-HID-nintendo-add-nintendo-switch-controller-driver.patch
 FROMLIST-sign-file-Use-OpenSSL-provided-define-to-compile-out-deprecated-APIs.patch
 FROMLIST-compiler_types-mark-__compiletime_assert-failure-as-__noreturn.patch
+UPSTREAM-arm64-cpufeature-Export-this_cpu_has_cap-helper.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 _____ANNOTATION-kbuild-changes_____.patch
@@ -91,6 +92,7 @@ ANDROID-dma-buf-Add-support-to-get-flags-associated-with-a-buffer.patch
 ANDROID-dma-heap-Add-proper-kref-handling-on-dma-buf-heaps.patch
 ANDROID-dma-heap-Refactor-code-to-allow-for-future-in-kernel-users.patch
 ANDROID-dma-heap-Rework-allocation-calls-to-return-struct-dma_buf-instead-of-fd.patch
+ANDROID-add-dma-buf-namespace-to-system_heap.c-cma_heap.c.patch
 ANDROID-virtio-disable-virtio_dma_buf-callback-checks-with-CFI.patch
 _____ANNOTATION-driver-framework-and-misc-driver-changes_____.patch
 ANDROID-clk-add-pre-and-post-change-rate-callbacks.patch
