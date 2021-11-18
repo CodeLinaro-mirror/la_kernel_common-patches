@@ -240,7 +240,7 @@ diff --git a/include/linux/mm.h b/include/linux/mm.h
 diff --git a/include/linux/mm_types.h b/include/linux/mm_types.h
 --- a/include/linux/mm_types.h
 +++ b/include/linux/mm_types.h
-@@ -428,11 +428,18 @@ struct vm_area_struct {
+@@ -417,11 +417,18 @@ struct vm_area_struct {
  	/*
  	 * For areas with an address space and backing store,
  	 * linkage into the address_space->i_mmap interval tree.
@@ -263,7 +263,7 @@ diff --git a/include/linux/mm_types.h b/include/linux/mm_types.h
  
  	/*
  	 * A file's MAP_PRIVATE vma can be in both i_mmap tree and anon_vma
-@@ -890,4 +897,13 @@ typedef struct {
+@@ -879,4 +886,13 @@ typedef struct {
  	unsigned long val;
  } swp_entry_t;
  

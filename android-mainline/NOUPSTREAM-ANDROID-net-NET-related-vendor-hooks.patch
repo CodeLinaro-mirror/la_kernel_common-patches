@@ -66,7 +66,7 @@ diff --git a/net/core/dev.c b/net/core/dev.c
  
  #include "net-sysfs.h"
  
-@@ -514,6 +515,12 @@ static inline void netdev_set_addr_lockdep_class(struct net_device *dev)
+@@ -520,6 +521,12 @@ static inline void netdev_set_addr_lockdep_class(struct net_device *dev)
  
  static inline struct list_head *ptype_head(const struct packet_type *pt)
  {
@@ -82,7 +82,7 @@ diff --git a/net/core/dev.c b/net/core/dev.c
 diff --git a/net/core/skbuff.c b/net/core/skbuff.c
 --- a/net/core/skbuff.c
 +++ b/net/core/skbuff.c
-@@ -78,6 +78,7 @@
+@@ -79,6 +79,7 @@
  #include <linux/capability.h>
  #include <linux/user_namespace.h>
  #include <linux/indirect_call_wrapper.h>
@@ -109,7 +109,7 @@ diff --git a/net/ipv4/tcp_input.c b/net/ipv4/tcp_input.c
  
  int sysctl_tcp_max_orphans __read_mostly = NR_FILE;
  
-@@ -4677,6 +4678,7 @@ static bool tcp_ooo_try_coalesce(struct sock *sk,
+@@ -4684,6 +4685,7 @@ static bool tcp_ooo_try_coalesce(struct sock *sk,
  
  static void tcp_drop(struct sock *sk, struct sk_buff *skb)
  {

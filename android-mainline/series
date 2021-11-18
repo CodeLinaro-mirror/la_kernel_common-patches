@@ -1,9 +1,9 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream bfc484fe6abba Linux v5.15-2229-gbfc484fe6abba
-# Matches android-mainline 33c994022015a ("ANDROID: sched: Add parameter to android_rvh_set_iowait")
-# Status: Untested
+# Applies onto upstream fc02cb2b37fe2 Linux v5.15-4566-gfc02cb2b37fe2
+# Matches android-mainline 73658a3e41f1a ("Merge fc02cb2b37fe ("Merge tag 'net-next-for-5.16' of git://git.kernel.org/pub/scm/linux/kernel/git/netdev/net-next") into android-mainline")
+# Status: Tested
 #
 ANDROID-Revert-Enable-Werror-by-default-for-all-kernel-builds.patch
 ANDROID-fix-build-error-in-arch-arm64-include-asm-arch_timer.h.patch
@@ -25,8 +25,6 @@ ONHOLD-FROMLIST-dma-buf-system_heap-Add-a-system-uncached-heap-re-using-the-syst
 FROMLIST-HID-nintendo-add-nintendo-switch-controller-driver.patch
 FROMLIST-sign-file-Use-OpenSSL-provided-define-to-compile-out-deprecated-APIs.patch
 FROMLIST-compiler_types-mark-__compiletime_assert-failure-as-__noreturn.patch
-UPSTREAM-marvell-octeontx2-build-error-unknown-type-name-u64.patch
-UPSTREAM-net-bridge-switchdev-fix-shim-definition-for-br_switchdev_mdb_notify.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 _____ANNOTATION-kbuild-changes_____.patch

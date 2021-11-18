@@ -22,7 +22,7 @@ Change-Id: I7e6a0ebb76ab2876cb180214911c1c25b0904a23
 diff --git a/Makefile b/Makefile
 --- a/Makefile
 +++ b/Makefile
-@@ -785,9 +785,6 @@ stackp-flags-$(CONFIG_STACKPROTECTOR_STRONG)      := -fstack-protector-strong
+@@ -788,9 +788,6 @@ stackp-flags-$(CONFIG_STACKPROTECTOR_STRONG)      := -fstack-protector-strong
  
  KBUILD_CFLAGS += $(stackp-flags-y)
  
