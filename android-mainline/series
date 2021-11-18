@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream d4ec3d5535c78 Linux v5.15-7431-gd4ec3d5535c78
-# Matches android-mainline 67923a0609972 ("Revert "ANDROID: virtio_blk: Remove BUG_ON for discard/zero ops"")
+# Applies onto upstream 43e1b12927276 Linux v5.15-7477-g43e1b12927276
+# Matches android-mainline 48487cfbab468 ("Merge 43e1b1292727 ("Merge tag 'for_linus' of git://git.kernel.org/pub/scm/linux/kernel/git/mst/vhost") into android-mainline")
 # Status: Tested
 #
 ANDROID-Revert-Enable-Werror-by-default-for-all-kernel-builds.patch
@@ -120,7 +120,6 @@ ONHOLD-ANDROID-scsi-ufs-allow-ufs-variants-to-override-sg-entry-size.patch
 ONHOLD-ANDROID-scsi-ufs-add-UFSHCD_QUIRK_KEYS_IN_PRDT.patch
 ANDROID-scsi-ufs-allow-overriding-the-blk_crypto_profile.patch
 _____ANNOTATION-block-changes_____.patch
-ANDROID-virtio_blk-Remove-BUG_ON-for-discard-zero-ops.patch
 ANDROID-block-add-basic-hardware-wrapped-key-support.patch
 ANDROID-fscrypt-add-support-for-hardware-wrapped-keys.patch
 _____ANNOTATION-device-mapper-changes_____.patch
