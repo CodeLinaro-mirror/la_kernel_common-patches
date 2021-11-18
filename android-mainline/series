@@ -2,7 +2,8 @@
 # android-mainline patches
 #
 # Applies onto upstream bfc484fe6abba Linux v5.15-2229-gbfc484fe6abba
-# Matches android-mainline 4f055f707c3c2 ("Revert "ANDROID: Kbuild: Support KBUILD_MIXED_TREE in Makefile.modfinal"")
+# Matches android-mainline a372f38fba2e5 ("UPSTREAM: marvell: octeontx2: build error: unknown type name 'u64'")
+# Status: Untested
 #
 ANDROID-Revert-Enable-Werror-by-default-for-all-kernel-builds.patch
 ANDROID-fix-build-error-in-arch-arm64-include-asm-arch_timer.h.patch
@@ -24,6 +25,7 @@ ONHOLD-FROMLIST-dma-buf-system_heap-Add-a-system-uncached-heap-re-using-the-syst
 FROMLIST-HID-nintendo-add-nintendo-switch-controller-driver.patch
 FROMLIST-sign-file-Use-OpenSSL-provided-define-to-compile-out-deprecated-APIs.patch
 FROMLIST-compiler_types-mark-__compiletime_assert-failure-as-__noreturn.patch
+UPSTREAM-marvell-octeontx2-build-error-unknown-type-name-u64.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 _____ANNOTATION-kbuild-changes_____.patch
