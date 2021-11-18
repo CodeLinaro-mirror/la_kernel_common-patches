@@ -1,9 +1,9 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 464fddbba1dfb Linux v5.15-5137-g464fddbba1dfb
-# Matches android-mainline 02dbd8a73fa91 ("ANDROID: db845c_gki.fragment: Enable QCOM_SPMI_ADC5_TM5, QCOM_CPR and QCOM_SPM")
-# Status: Untested
+# Applies onto upstream 56d33754481fe Linux v5.15-6420-g56d33754481fe
+# Matches android-mainline 6a9c0ec079363 ("Merge 56d33754481f ("Merge tag 'drm-next-2021-11-03' of git://anongit.freedesktop.org/drm/drm") into android-mainline")
+# Status: Tested
 #
 ANDROID-Revert-Enable-Werror-by-default-for-all-kernel-builds.patch
 ANDROID-fix-build-error-in-arch-arm64-include-asm-arch_timer.h.patch
