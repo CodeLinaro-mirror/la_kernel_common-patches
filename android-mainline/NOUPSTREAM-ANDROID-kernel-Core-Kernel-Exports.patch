@@ -254,7 +254,7 @@ diff --git a/kernel/pid.c b/kernel/pid.c
 diff --git a/kernel/printk/printk.c b/kernel/printk/printk.c
 --- a/kernel/printk/printk.c
 +++ b/kernel/printk/printk.c
-@@ -3281,6 +3281,7 @@ int _printk_deferred(const char *fmt, ...)
+@@ -3282,6 +3282,7 @@ int _printk_deferred(const char *fmt, ...)
  
  	return r;
  }

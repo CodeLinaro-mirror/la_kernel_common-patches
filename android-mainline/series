@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream fc02cb2b37fe2 Linux v5.15-4566-gfc02cb2b37fe2
-# Matches android-mainline 5f4d4e124584d ("ANDROID: GKI: continue to allow eBPF unprivileged programs to run")
+# Applies onto upstream d7e0a795bf37a Linux v5.15-4867-gd7e0a795bf37a
+# Matches android-mainline d8257d3c92717 ("Merge d7e0a795bf37 ("Merge tag 'for-linus' of git://git.kernel.org/pub/scm/virt/kvm/kvm") into android-mainline")
 # Status: Tested
 #
 ANDROID-Revert-Enable-Werror-by-default-for-all-kernel-builds.patch
