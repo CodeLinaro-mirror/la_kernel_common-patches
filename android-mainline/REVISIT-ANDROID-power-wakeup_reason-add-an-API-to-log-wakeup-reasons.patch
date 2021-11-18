@@ -371,7 +371,7 @@ diff --git a/kernel/power/process.c b/kernel/power/process.c
  		       todo - wq_busy, wq_busy);
  
  		if (wq_busy)
- 			show_workqueue_state();
+ 			show_all_workqueues();
  
 -		if (!wakeup || pm_debug_messages_on) {
 +		if (pm_debug_messages_on) {
