@@ -40,7 +40,7 @@ diff --git a/drivers/iommu/dma-iommu.c b/drivers/iommu/dma-iommu.c
  
  struct iommu_dma_msi_page {
  	struct list_head	list;
-@@ -467,6 +468,8 @@ static dma_addr_t iommu_dma_alloc_iova(struct iommu_domain *domain,
+@@ -465,6 +466,8 @@ static dma_addr_t iommu_dma_alloc_iova(struct iommu_domain *domain,
  		iova = alloc_iova_fast(iovad, iova_len, dma_limit >> shift,
  				       true);
  
@@ -49,7 +49,7 @@ diff --git a/drivers/iommu/dma-iommu.c b/drivers/iommu/dma-iommu.c
  	return (dma_addr_t)iova << shift;
  }
  
-@@ -485,6 +488,8 @@ static void iommu_dma_free_iova(struct iommu_dma_cookie *cookie,
+@@ -483,6 +486,8 @@ static void iommu_dma_free_iova(struct iommu_dma_cookie *cookie,
  	else
  		free_iova_fast(iovad, iova_pfn(iovad, iova),
  				size >> iova_shift(iovad));
