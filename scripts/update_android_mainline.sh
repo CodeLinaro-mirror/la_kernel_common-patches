@@ -42,6 +42,12 @@ function read_series_file()
     base_commit=$(cat patches/series | grep "# Applies onto" | awk '{print $5}')  # Last Mainline commit we processed
     last_commit=$(cat patches/series | grep "# Matches " | awk '{print $4}')      # Last ${target} commit we processed
     target=aosp/$(cat patches/series | grep "# Matches " | awk '{print $3}')      # Remote branch (aosp/android-mainline)
+    status=$(cat patches/series | grep "# Status: " | awk '{print $3}')      # Common patches branch status
+
+    UNTESTABLE=""
+    if [ "${status}" == "Untested" ]; then
+	UNTESTABLE=true
+    fi
 
     if [ ! -z ${LOCAL} ]; then
         target=$(echo ${target} | sed 's!aosp/!!')
@@ -113,11 +119,13 @@ function preamble()
         print_red "Internal error: .git appears to be neither a regular file or a directory"
     fi
 
-    # Ensure repo is in expected state
-    if ! git diff ${last_commit} --exit-code > /dev/null; then
-        print_blue "Tree is out of sync with 'common-patches' - resetting\n"
-        git reset --hard ${base_commit}
-        git quiltimport
+    if [ -z "${UNTESTABLE}" ]; then
+	# Ensure repo is in expected state
+	if ! git diff ${last_commit} --exit-code > /dev/null; then
+            print_blue "Tree is out of sync with 'common-patches' - resetting\n"
+            git reset --hard ${base_commit}
+            git quiltimport
+	fi
     fi
 
     LOCAL_LAST_COMMIT=$(git log -n1 --format=%H)    # HEAD
@@ -175,6 +183,12 @@ function create_series_and_patch_files()
     up_to=${1}
     branch=${target#*/}
 
+    if [ ! -z "${UNTESTABLE}" ]; then
+	status="Untested"
+    else
+	status="Tested"
+    fi
+
     rm patches/*.patch
 
     echo "# Android Series" > patches/series
@@ -184,6 +198,7 @@ function create_series_and_patch_files()
 #
 # Applies onto upstream $(git log -1 --format=%h $base_commit) Linux $(git describe $base_commit)
 # Matches $branch $(git show -s --pretty='format:%h ("%s")' $up_to)
+# Status: ${status}
 #
 EOT
 
@@ -225,14 +240,19 @@ EOT
 commit_patches () {
     local commit=${1}
 
-    while ! git --no-pager diff ${commit} --exit-code > /dev/null; do
-        print_red "Failed to commit patches: Unexpected diff found:\n"
-        git --no-pager diff ${commit}
-        echo
+    if [ -z "${UNTESTABLE}" ]; then
+	while ! git --no-pager diff ${commit} --exit-code > /dev/null; do
+            print_red "Failed to commit patches: Unexpected diff found:\n"
+            git --no-pager diff ${commit}
+            echo
 
-        print_blue "Either use another shell or Ctrl+z this one to fix, then \`fg\` and hit return"
-        read
-    done
+            print_blue "Either use another shell or Ctrl+z this one to fix, then \`fg\` and hit return"
+            read
+	done
+    else
+	print_red "WARNING: Committing to Common Patches without testing\n"
+	sleep 2
+    fi
 
     if ! is_merge_commit ${commit}; then
         print_blue "Entering interactive rebase to rearrange (press return to continue or Ctrl+c to exit)"
@@ -255,14 +275,22 @@ function process_merge_commit()
 {
     local commit=${1}
 
-    base_commit=$(git show --no-patch --format="%p" ${commit} | awk '{print $2}')
-    base_commit_desc=$(git describe $base_commit)
+    parent_commit=$(git show --no-patch --format="%p" ${commit} | awk '{print $2}')
+    parent_commit_desc=$(git describe $parent_commit)
 
-    print_blue "Found merge (new base) commit - rebasing onto upstream commit ${base_commit_desc}\n"
+    UNTESTABLE=""
+    if ! git show ${parent_commit} --no-patch --format=%an | grep -q "Linus Torvalds"; then
+	print_red "WARNING: Skipping non-Torvalds merge\n"
+	UNTESTABLE=true
+	return
+    fi
+    base_commit=${parent_commit}
+
+    print_blue "Found merge (new base) commit - rebasing onto upstream commit ${parent_commit_desc}\n"
 
     rebase_no_fail ${base_commit}
 
-    commit_additional_text=" (rebase onto ${base_commit_desc})"
+    commit_additional_text=" (rebase onto ${parent_commit_desc})"
     commit_patches ${commit}
 }
 
