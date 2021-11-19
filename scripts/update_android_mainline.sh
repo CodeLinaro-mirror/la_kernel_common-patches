@@ -272,8 +272,12 @@ function process_normal_commit()
 
     print_blue "Applying: "
 
-    git cherry-pick ${commit}
+    if ! git cherry-pick ${commit} --exit-code; then
+        print_red "Failed to check-pick commit: $(git log --oneline -n1 ${commit})\n"
 
+        print_blue "Either use another shell or Ctrl+z this one to fix, then \`fg\` and hit return"
+        read
+    fi
     echo
 }
 
