@@ -39,9 +39,9 @@ function is_merge_commit()
 
 function read_series_file()
 {
-    base_commit=$(cat patches/series | grep "Applies onto" | awk '{print $5}')  # Last Mainline commit we processed
-    last_commit=$(cat patches/series | grep "Matches " | awk '{print $4}')      # Last ${target} commit we processed
-    target=aosp/$(cat patches/series | grep "Matches " | awk '{print $3}')      # Remote branch (aosp/android-mainline)
+    base_commit=$(cat patches/series | grep "# Applies onto" | awk '{print $5}')  # Last Mainline commit we processed
+    last_commit=$(cat patches/series | grep "# Matches " | awk '{print $4}')      # Last ${target} commit we processed
+    target=aosp/$(cat patches/series | grep "# Matches " | awk '{print $3}')      # Remote branch (aosp/android-mainline)
 
     if [ ! -z ${LOCAL} ]; then
         target=$(echo ${target} | sed 's!aosp/!!')
