@@ -8,15 +8,15 @@ The ANNOTATION commits had to update this file as a workaround for
 
 Signed-off-by: Eric Biggers <ebiggers@google.com>
 ---
- ANNOTATIONS | 28 ----------------------------
- 1 file changed, 28 deletions(-)
+ ANNOTATIONS | 27 ---------------------------
+ 1 file changed, 27 deletions(-)
  delete mode 100644 ANNOTATIONS
 
 diff --git a/ANNOTATIONS b/ANNOTATIONS
 deleted file mode 100644
 --- a/ANNOTATIONS
 +++ /dev/null
-@@ -1,28 +0,0 @@
+@@ -1,27 +0,0 @@
 -pending upstream
 -binder changes
 -kbuild changes
@@ -34,7 +34,6 @@ deleted file mode 100644
 -USB changes
 -graphics changes
 -sound changes
--media changes
 -UFS driver changes
 -block changes
 -device-mapper changes

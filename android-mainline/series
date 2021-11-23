@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 5a1bcbd965341 Linux v5.15-10311-g5a1bcbd965341
-# Matches android-mainline 0526d8b334e68 ("ANDROID: GKI: fix up gki_defconfig to keep CONFIG_HID_PLAYSTATION")
+# Matches android-mainline cbf08185402d7 ("Revert "ANDROID: mm: Throttle rss_stat tracepoint"")
 # Status: Untested
 #
 ANDROID-Revert-Enable-Werror-by-default-for-all-kernel-builds.patch
@@ -39,11 +39,12 @@ ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 _____ANNOTATION-kbuild-changes_____.patch
 NOUPSTREAM-ANDROID-kbuild-Add-support-for-installing-out-of-tree-kernel-headers.patch
 NOUPSTREAM-ANDROID-update-the-kernel-release-format-for-GKI.patch
+NOUPSTREAM-ANDROID-scripts-setlocalversion-allow-running-in-a-subdir.patch
+NOUPSTREAM-ANDROID-Append-BUILD_NUMBER-to-KERNELRELEASE.patch
+ANDROID-setlocalversion-make-KMI_GENERATION-optional.patch
 ANDROID-GKI-scripts-Makefile-update-the-lz4-command.patch
 ANDROID-Clang-LTO-Only-set-fvisibility-hidden-for-x86.patch
 NOUPSTREAM-ANDROID-modpost-Forbid-double-exports.patch
-NOUPSTREAM-ANDROID-scripts-setlocalversion-allow-running-in-a-subdir.patch
-NOUPSTREAM-ANDROID-Append-BUILD_NUMBER-to-KERNELRELEASE.patch
 NOUPSTREAM-ANDROID-modules-introduce-the-MODULE_SCMVERSION-config.patch
 NOUPSTREAM-ANDROID-modpost-Support-relative-paths-for-module_srcpath.patch
 NOUPSTREAM-ANDROID-Kbuild-Add-support-for-KBUILD_MIXED_TREE.patch
@@ -79,7 +80,6 @@ ANDROID-cpufreq-track-per-task-time-in-state.patch
 ANDROID-cpufreq-create-dummy-cpufreq-driver.patch
 _____ANNOTATION-mm-memory-management-changes_____.patch
 NOUPSTREAM-ANDROID-mm-add-a-field-to-store-names-for-private-anonymous-memory.patch
-ANDROID-mm-Throttle-rss_stat-tracepoint.patch
 NOUPSTREAM-ANDROID-GKI-Don-t-compact-data-structures-when-CONFIG_ZSMALLOC-n.patch
 ANDROID-mm-cma-retry-allocations-in-cma_alloc.patch
 _____ANNOTATION-security-changes_____.patch
@@ -117,8 +117,6 @@ ANDROID-Allow-DRM_IOCTL_MODE_-_DUMB-for-render-clients.patch
 NOUPSTREAM-ANDROID-include-drm-increase-DRM-max-property-count-to-64.patch
 _____ANNOTATION-sound-changes_____.patch
 ANDROID-SoC-core-Introduce-macro-SOC_SINGLE_MULTI_EXT.patch
-_____ANNOTATION-media-changes_____.patch
-ANDROID-media-increase-video-max-frame-number.patch
 _____ANNOTATION-UFS-driver-changes_____.patch
 ONHOLD-ANDROID-scsi-ufs-add-UFSHCD_QUIRK_BROKEN_CRYPTO_ENABLE.patch
 ONHOLD-ANDROID-scsi-ufs-allow-ufs-variants-to-override-sg-entry-size.patch
