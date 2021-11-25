@@ -99,7 +99,7 @@ diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
  #endif
  
  };
-@@ -860,6 +863,8 @@ struct root_domain {
+@@ -861,6 +864,8 @@ struct root_domain {
  	 * CPUs of the rd. Protected by RCU.
  	 */
  	struct perf_domain __rcu *pd;
@@ -108,7 +108,7 @@ diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
  };
  
  extern void init_defrootdomain(void);
-@@ -1115,6 +1120,8 @@ struct rq {
+@@ -1116,6 +1121,8 @@ struct rq {
  	unsigned char		core_forceidle;
  	unsigned int		core_forceidle_seq;
  #endif

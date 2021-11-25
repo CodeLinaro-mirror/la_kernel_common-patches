@@ -128,7 +128,7 @@ diff --git a/kernel/sched/cpupri.c b/kernel/sched/cpupri.c
 diff --git a/kernel/sched/rt.c b/kernel/sched/rt.c
 --- a/kernel/sched/rt.c
 +++ b/kernel/sched/rt.c
-@@ -1544,12 +1544,28 @@ static void yield_task_rt(struct rq *rq)
+@@ -1550,12 +1550,28 @@ static void yield_task_rt(struct rq *rq)
  #ifdef CONFIG_SMP
  static int find_lowest_rq(struct task_struct *task);
  
@@ -157,7 +157,7 @@ diff --git a/kernel/sched/rt.c b/kernel/sched/rt.c
  
  	/* For anything but wake ups, just return the task_cpu */
  	if (!(flags & (WF_TTWU | WF_FORK)))
-@@ -1561,7 +1577,12 @@ select_task_rq_rt(struct task_struct *p, int cpu, int flags)
+@@ -1567,7 +1583,12 @@ select_task_rq_rt(struct task_struct *p, int cpu, int flags)
  	curr = READ_ONCE(rq->curr); /* unlocked access */
  
  	/*
@@ -171,7 +171,7 @@ diff --git a/kernel/sched/rt.c b/kernel/sched/rt.c
  	 * try to see if we can wake this RT task up on another
  	 * runqueue. Otherwise simply start this RT task
  	 * on its current runqueue.
-@@ -1586,9 +1607,10 @@ select_task_rq_rt(struct task_struct *p, int cpu, int flags)
+@@ -1592,9 +1613,10 @@ select_task_rq_rt(struct task_struct *p, int cpu, int flags)
  	 * requirement of the task - which is only important on heterogeneous
  	 * systems like big.LITTLE.
  	 */
@@ -185,7 +185,7 @@ diff --git a/kernel/sched/rt.c b/kernel/sched/rt.c
  
  	if (test || !rt_task_fits_capacity(p, cpu)) {
  		int target = find_lowest_rq(p);
-@@ -1601,11 +1623,14 @@ select_task_rq_rt(struct task_struct *p, int cpu, int flags)
+@@ -1607,11 +1629,14 @@ select_task_rq_rt(struct task_struct *p, int cpu, int flags)
  			goto out_unlock;
  
  		/*
@@ -205,7 +205,7 @@ diff --git a/kernel/sched/rt.c b/kernel/sched/rt.c
 diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
 --- a/kernel/sched/sched.h
 +++ b/kernel/sched/sched.h
-@@ -3091,3 +3091,14 @@ extern int sched_dynamic_mode(const char *str);
+@@ -3092,3 +3092,14 @@ extern int sched_dynamic_mode(const char *str);
  extern void sched_dynamic_update(int mode);
  #endif
  
