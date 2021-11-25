@@ -30,7 +30,7 @@ diff --git a/include/linux/gfp.h b/include/linux/gfp.h
 diff --git a/include/linux/percpu.h b/include/linux/percpu.h
 --- a/include/linux/percpu.h
 +++ b/include/linux/percpu.h
-@@ -123,7 +123,7 @@ extern int __init pcpu_page_first_chunk(size_t reserved_size,
+@@ -122,7 +122,7 @@ extern int __init pcpu_page_first_chunk(size_t reserved_size,
  				pcpu_fc_populate_pte_fn_t populate_pte_fn);
  #endif
  
@@ -39,7 +39,7 @@ diff --git a/include/linux/percpu.h b/include/linux/percpu.h
  extern bool __is_kernel_percpu_address(unsigned long addr, unsigned long *can_addr);
  extern bool is_kernel_percpu_address(unsigned long addr);
  
-@@ -131,8 +131,8 @@ extern bool is_kernel_percpu_address(unsigned long addr);
+@@ -130,8 +130,8 @@ extern bool is_kernel_percpu_address(unsigned long addr);
  extern void __init setup_per_cpu_areas(void);
  #endif
  
