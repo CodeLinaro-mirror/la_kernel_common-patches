@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream fc661f2dcb7e4 Linux v5.15-13082-gfc661f2dcb7e4
-# Matches android-mainline 50eb2817ffa29 ("Merge fc661f2dcb7e ("Merge tag 'sched_urgent_for_v5.16_rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip") into android-mainline")
+# Matches android-mainline fcd62521793f9 ("Revert "ANDROID: GKI: update Kconfig options for CONFIG_PREEMPT"")
 # Status: Tested
 #
 ANDROID-Revert-Enable-Werror-by-default-for-all-kernel-builds.patch
