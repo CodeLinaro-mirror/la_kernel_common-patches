@@ -81,7 +81,7 @@ diff --git a/fs/overlayfs/file.c b/fs/overlayfs/file.c
 diff --git a/include/linux/fs.h b/include/linux/fs.h
 --- a/include/linux/fs.h
 +++ b/include/linux/fs.h
-@@ -3508,6 +3508,11 @@ static inline int kiocb_set_rw_flags(struct kiocb *ki, rwf_t flags)
+@@ -3510,6 +3510,11 @@ static inline int kiocb_set_rw_flags(struct kiocb *ki, rwf_t flags)
  	return 0;
  }
  

@@ -94,7 +94,7 @@ Signed-off-by: Shaleen Agrawal <shalagra@codeaurora.org>
  kernel/kthread.c            |  1 +
  kernel/pid.c                |  1 +
  kernel/printk/printk.c      |  1 +
- kernel/reboot.c             |  2 ++
+ kernel/reboot.c             |  1 +
  kernel/sched/core.c         | 26 ++++++++++++++++++++++++--
  kernel/sched/cpufreq.c      |  1 +
  kernel/sched/cputime.c      |  4 ++++
@@ -107,7 +107,7 @@ Signed-off-by: Shaleen Agrawal <shalagra@codeaurora.org>
  kernel/time/tick-sched.c    |  2 ++
  kernel/time/time.c          |  1 +
  kernel/trace/power-traces.c |  4 +++-
- 23 files changed, 73 insertions(+), 13 deletions(-)
+ 23 files changed, 72 insertions(+), 13 deletions(-)
 
 diff --git a/include/trace/hooks/sched.h b/include/trace/hooks/sched.h
 --- a/include/trace/hooks/sched.h
@@ -265,11 +265,9 @@ diff --git a/kernel/printk/printk.c b/kernel/printk/printk.c
 diff --git a/kernel/reboot.c b/kernel/reboot.c
 --- a/kernel/reboot.c
 +++ b/kernel/reboot.c
-@@ -33,7 +33,9 @@ EXPORT_SYMBOL(cad_pid);
- #define DEFAULT_REBOOT_MODE
- #endif
+@@ -35,6 +35,7 @@ EXPORT_SYMBOL(cad_pid);
  enum reboot_mode reboot_mode DEFAULT_REBOOT_MODE;
-+EXPORT_SYMBOL_GPL(reboot_mode);
+ EXPORT_SYMBOL_GPL(reboot_mode);
  enum reboot_mode panic_reboot_mode = REBOOT_UNDEFINED;
 +EXPORT_SYMBOL_GPL(panic_reboot_mode);
  

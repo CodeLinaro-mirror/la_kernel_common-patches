@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream d422555f323c0 Linux v5.15-12100-gd422555f323c0
-# Matches android-mainline 3ba5988e21b73 ("Merge d422555f323c ("Merge tag 'pm-5.16-rc1-2' of git://git.kernel.org/pub/scm/linux/kernel/git/rafael/linux-pm") into android-mainline")
+# Applies onto upstream f78e9de80f5ad Linux v5.15-12566-gf78e9de80f5ad
+# Matches android-mainline 64d2f9bc975f0 ("Merge f78e9de80f5a ("Merge branch 'for-linus' of git://git.kernel.org/pub/scm/linux/kernel/git/dtor/input") into android-mainline")
 # Status: Tested
 #
 ANDROID-Revert-Enable-Werror-by-default-for-all-kernel-builds.patch
@@ -31,7 +31,6 @@ FROMLIST-fuse-Allocate-unlikely-used-ioctl-number-for-passthrough-V1.patch
 ONHOLD-FROMLIST-dma-buf-dma-heap-Keep-track-of-the-heap-device-struct.patch
 ONHOLD-FROMLIST-dma-buf-system_heap-Add-a-system-uncached-heap-re-using-the-system-heap.patch
 FROMLIST-sign-file-Use-OpenSSL-provided-define-to-compile-out-deprecated-APIs.patch
-UPSTREAM-arm64-cpufeature-Export-this_cpu_has_cap-helper.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 _____ANNOTATION-kbuild-changes_____.patch
