@@ -6,35 +6,20 @@ Subject: DROP-ME: Nintendo
 Signed-off-by: Lee Jones <lee.jones@linaro.org>
 Change-Id: I796a9631d7b7a279b059e8c4093b2083812fc556
 ---
- drivers/hid/Kconfig        |   20 -
- drivers/hid/Makefile       |    1 -
- drivers/hid/hid-ids.h      |    7 -
- drivers/hid/hid-nintendo.c | 1841 ++++--------------------------------
- drivers/hid/hid-u2fzero.c  |   45 +-
- drivers/hid/hid-xiaomi.c   |   94 --
- drivers/hid/wacom_sys.c    |   15 +-
+ drivers/hid/Kconfig        |   13 -
+ drivers/hid/hid-ids.h      |    1 -
+ drivers/hid/hid-nintendo.c | 1846 ++++--------------------------------
  drivers/input/joydev.c     |   10 -
- 8 files changed, 189 insertions(+), 1844 deletions(-)
- delete mode 100644 drivers/hid/hid-xiaomi.c
+ include/linux/gfp.h        |    4 +-
+ include/linux/percpu.h     |    6 +-
+ include/linux/slab.h       |   77 +-
+ include/linux/vmalloc.h    |   22 +-
+ 8 files changed, 223 insertions(+), 1756 deletions(-)
 
 diff --git a/drivers/hid/Kconfig b/drivers/hid/Kconfig
 --- a/drivers/hid/Kconfig
 +++ b/drivers/hid/Kconfig
-@@ -468,13 +468,6 @@ config HID_VIEWSONIC
- 	help
- 	  Support for ViewSonic/Signotec PD1011 signature pad.
- 
--config HID_XIAOMI
--	tristate "Xiaomi"
--	depends on HID
--	help
--	  Adds support for side buttons of Xiaomi Mi Dual Mode Wireless
--	  Mouse Silent Edition.
--
- config HID_GYRATION
- 	tristate "Gyration remote control"
- 	depends on HID
-@@ -741,9 +734,6 @@ config HID_MULTITOUCH
+@@ -741,9 +741,6 @@ config HID_MULTITOUCH
  config HID_NINTENDO
  	tristate "Nintendo Joy-Con and Pro Controller support"
  	depends on HID
@@ -44,7 +29,7 @@ diff --git a/drivers/hid/Kconfig b/drivers/hid/Kconfig
  	help
  	Adds support for the Nintendo Switch Joy-Cons and Pro Controller.
  	All controllers support bluetooth, and the Pro Controller also supports
-@@ -752,16 +742,6 @@ config HID_NINTENDO
+@@ -752,16 +749,6 @@ config HID_NINTENDO
  	To compile this driver as a module, choose M here: the
  	module will be called hid-nintendo.
  
@@ -61,31 +46,10 @@ diff --git a/drivers/hid/Kconfig b/drivers/hid/Kconfig
  config HID_NTI
  	tristate "NTI keyboard adapters"
  	help
-diff --git a/drivers/hid/Makefile b/drivers/hid/Makefile
---- a/drivers/hid/Makefile
-+++ b/drivers/hid/Makefile
-@@ -126,7 +126,6 @@ hid-uclogic-objs		:= hid-uclogic-core.o \
- obj-$(CONFIG_HID_UCLOGIC)	+= hid-uclogic.o
- obj-$(CONFIG_HID_UDRAW_PS3)	+= hid-udraw-ps3.o
- obj-$(CONFIG_HID_LED)		+= hid-led.o
--obj-$(CONFIG_HID_XIAOMI)	+= hid-xiaomi.o
- obj-$(CONFIG_HID_XINMO)		+= hid-xinmo.o
- obj-$(CONFIG_HID_ZEROPLUS)	+= hid-zpff.o
- obj-$(CONFIG_HID_ZYDACRON)	+= hid-zydacron.o
 diff --git a/drivers/hid/hid-ids.h b/drivers/hid/hid-ids.h
 --- a/drivers/hid/hid-ids.h
 +++ b/drivers/hid/hid-ids.h
-@@ -289,9 +289,6 @@
- #define USB_DEVICE_ID_CJTOUCH_MULTI_TOUCH_0020	0x0020
- #define USB_DEVICE_ID_CJTOUCH_MULTI_TOUCH_0040	0x0040
- 
--#define USB_VENDOR_ID_CLAY_LOGIC	0x20a0
--#define USB_DEVICE_ID_NITROKEY_U2F	0x4287
--
- #define USB_VENDOR_ID_CMEDIA		0x0d8c
- #define USB_DEVICE_ID_CM109		0x000e
- #define USB_DEVICE_ID_CMEDIA_HS100B	0x0014
-@@ -924,7 +921,6 @@
+@@ -925,7 +925,6 @@
  #define USB_DEVICE_ID_NINTENDO_JOYCONL	0x2006
  #define USB_DEVICE_ID_NINTENDO_JOYCONR	0x2007
  #define USB_DEVICE_ID_NINTENDO_PROCON	0x2009
@@ -93,16 +57,6 @@ diff --git a/drivers/hid/hid-ids.h b/drivers/hid/hid-ids.h
  
  #define USB_VENDOR_ID_NOVATEK		0x0603
  #define USB_DEVICE_ID_NOVATEK_PCT	0x0600
-@@ -1309,9 +1305,6 @@
- #define USB_VENDOR_ID_XAT	0x2505
- #define USB_DEVICE_ID_XAT_CSR	0x0220
- 
--#define USB_VENDOR_ID_XIAOMI		0x2717
--#define USB_DEVICE_ID_MI_SILENT_MOUSE	0x5014
--
- #define USB_VENDOR_ID_XIN_MO			0x16c0
- #define USB_DEVICE_ID_XIN_MO_DUAL_ARCADE	0x05e1
- #define USB_DEVICE_ID_THT_2P_ARCADE		0x75e1
 diff --git a/drivers/hid/hid-nintendo.c b/drivers/hid/hid-nintendo.c
 --- a/drivers/hid/hid-nintendo.c
 +++ b/drivers/hid/hid-nintendo.c
@@ -142,7 +96,7 @@ diff --git a/drivers/hid/hid-nintendo.c b/drivers/hid/hid-nintendo.c
  #include <linux/spinlock.h>
  
  /*
-@@ -41,267 +34,78 @@
+@@ -41,272 +34,78 @@
   */
  
  /* Output Reports */
@@ -309,7 +263,7 @@ diff --git a/drivers/hid/hid-nintendo.c b/drivers/hid/hid-nintendo.c
 -#define JC_IMU_ACCEL_RES_PER_G		4096
 -#define JC_IMU_ACCEL_FUZZ		10
 -#define JC_IMU_ACCEL_FLAT		0
- 
+-
 -/*
 - * The controller's gyroscope has a sensor resolution of 16bits and is
 - * configured with a range of +-2000 degrees/second.
@@ -345,6 +299,7 @@ diff --git a/drivers/hid/hid-nintendo.c b/drivers/hid/hid-nintendo.c
 -	u16 amp;
 -};
 -
+-#if IS_ENABLED(CONFIG_NINTENDO_FF)
 -/*
 - * These tables are from
 - * https://github.com/dekuNukem/Nintendo_Switch_Reverse_Engineering/blob/master/rumble_data_table.md
@@ -405,7 +360,7 @@ diff --git a/drivers/hid/hid-nintendo.c b/drivers/hid/hid-nintendo.c
 -	{ 0xe801, 0x00, 1124 }, { 0xec01, 0x00, 1149 }, { 0xf001, 0x00, 1174 },
 -	{ 0xf401, 0x00, 1199 }, { 0xf801, 0x00, 1226 }, { 0xfc01, 0x00, 1253 }
 -};
--
+ 
 -#define joycon_max_rumble_amp	(1003)
 -static const struct joycon_rumble_amp_data joycon_rumble_amplitudes[] = {
 -	/* high, low, amp */
@@ -445,6 +400,10 @@ diff --git a/drivers/hid/hid-nintendo.c b/drivers/hid/hid-nintendo.c
 -	{ 0xc2, 0x8070,  940 }, { 0xc4, 0x0071,  960 }, { 0xc6, 0x8071,  981 },
 -	{ 0xc8, 0x0072, joycon_max_rumble_amp }
 -};
+-static const u16 JC_RUMBLE_DFLT_LOW_FREQ = 160;
+-static const u16 JC_RUMBLE_DFLT_HIGH_FREQ = 320;
+-#endif /* IS_ENABLED(CONFIG_NINTENDO_FF) */
+-static const u16 JC_RUMBLE_PERIOD_MS = 50;
 +/* The raw analog joystick values will be mapped in terms of this magnitude */
 +static const u16 JC_MAX_STICK_MAG		= 32767;
 +static const u16 JC_STICK_FUZZ			= 250;
@@ -465,7 +424,7 @@ diff --git a/drivers/hid/hid-nintendo.c b/drivers/hid/hid-nintendo.c
  };
  
  struct joycon_stick_cal {
-@@ -310,11 +114,6 @@ struct joycon_stick_cal {
+@@ -315,11 +114,6 @@ struct joycon_stick_cal {
  	s32 center;
  };
  
@@ -477,7 +436,7 @@ diff --git a/drivers/hid/hid-nintendo.c b/drivers/hid/hid-nintendo.c
  /*
   * All the controller's button values are stored in a u32.
   * They can be accessed with bitwise ANDs.
-@@ -348,33 +147,18 @@ enum joycon_msg_type {
+@@ -353,33 +147,18 @@ enum joycon_msg_type {
  	JOYCON_MSG_TYPE_SUBCMD,
  };
  
@@ -513,7 +472,7 @@ diff --git a/drivers/hid/hid-nintendo.c b/drivers/hid/hid-nintendo.c
  } __packed;
  
  struct joycon_input_report {
-@@ -386,41 +170,20 @@ struct joycon_input_report {
+@@ -391,38 +170,20 @@ struct joycon_input_report {
  	u8 right_stick[3];
  	u8 vibrator_report;
  
@@ -533,9 +492,6 @@ diff --git a/drivers/hid/hid-nintendo.c b/drivers/hid/hid-nintendo.c
 -#define JC_RUMBLE_DATA_SIZE	8
 -#define JC_RUMBLE_QUEUE_SIZE	8
 -
--static const u16 JC_RUMBLE_DFLT_LOW_FREQ = 160;
--static const u16 JC_RUMBLE_DFLT_HIGH_FREQ = 320;
--static const u16 JC_RUMBLE_PERIOD_MS = 50;
 -static const unsigned short JC_RUMBLE_ZERO_AMP_PKT_CNT = 5;
 -
 -static const char * const joycon_player_led_names[] = {
@@ -560,7 +516,7 @@ diff --git a/drivers/hid/hid-nintendo.c b/drivers/hid/hid-nintendo.c
  
  	/* The following members are used for synchronous sends/receives */
  	enum joycon_msg_type msg_type;
-@@ -431,8 +194,6 @@ struct joycon_ctlr {
+@@ -433,8 +194,6 @@ struct joycon_ctlr {
  	bool received_resp;
  	u8 usb_ack_match;
  	u8 subcmd_ack_match;
@@ -569,7 +525,7 @@ diff --git a/drivers/hid/hid-nintendo.c b/drivers/hid/hid-nintendo.c
  
  	/* factory calibration data */
  	struct joycon_stick_cal left_stick_cal_x;
-@@ -440,64 +201,8 @@ struct joycon_ctlr {
+@@ -442,64 +201,8 @@ struct joycon_ctlr {
  	struct joycon_stick_cal right_stick_cal_x;
  	struct joycon_stick_cal right_stick_cal_y;
  
@@ -634,7 +590,7 @@ diff --git a/drivers/hid/hid-nintendo.c b/drivers/hid/hid-nintendo.c
  static int __joycon_hid_send(struct hid_device *hdev, u8 *data, size_t len)
  {
  	u8 *buf;
-@@ -513,91 +218,27 @@ static int __joycon_hid_send(struct hid_device *hdev, u8 *data, size_t len)
+@@ -515,91 +218,27 @@ static int __joycon_hid_send(struct hid_device *hdev, u8 *data, size_t len)
  	return ret;
  }
  
@@ -737,7 +693,7 @@ diff --git a/drivers/hid/hid-nintendo.c b/drivers/hid/hid-nintendo.c
  {
  	int ret;
  	u8 buf[2] = {JC_OUTPUT_USB_CMD};
-@@ -605,7 +246,7 @@ static int joycon_send_usb(struct joycon_ctlr *ctlr, u8 cmd, u32 timeout)
+@@ -607,7 +246,7 @@ static int joycon_send_usb(struct joycon_ctlr *ctlr, u8 cmd, u32 timeout)
  	buf[1] = cmd;
  	ctlr->usb_ack_match = cmd;
  	ctlr->msg_type = JOYCON_MSG_TYPE_USB;
@@ -746,7 +702,7 @@ diff --git a/drivers/hid/hid-nintendo.c b/drivers/hid/hid-nintendo.c
  	if (ret)
  		hid_dbg(ctlr->hdev, "send usb command failed; ret=%d\n", ret);
  	return ret;
-@@ -613,23 +254,9 @@ static int joycon_send_usb(struct joycon_ctlr *ctlr, u8 cmd, u32 timeout)
+@@ -615,23 +254,9 @@ static int joycon_send_usb(struct joycon_ctlr *ctlr, u8 cmd, u32 timeout)
  
  static int joycon_send_subcmd(struct joycon_ctlr *ctlr,
  			      struct joycon_subcmd_request *subcmd,
@@ -771,7 +727,7 @@ diff --git a/drivers/hid/hid-nintendo.c b/drivers/hid/hid-nintendo.c
  
  	subcmd->output_id = JC_OUTPUT_RUMBLE_AND_SUBCMD;
  	subcmd->packet_num = ctlr->subcmd_num;
-@@ -639,7 +266,7 @@ static int joycon_send_subcmd(struct joycon_ctlr *ctlr,
+@@ -641,7 +266,7 @@ static int joycon_send_subcmd(struct joycon_ctlr *ctlr,
  	ctlr->msg_type = JOYCON_MSG_TYPE_SUBCMD;
  
  	ret = joycon_hid_send_sync(ctlr, (u8 *)subcmd,
@@ -780,7 +736,7 @@ diff --git a/drivers/hid/hid-nintendo.c b/drivers/hid/hid-nintendo.c
  	if (ret < 0)
  		hid_dbg(ctlr->hdev, "send subcommand failed; ret=%d\n", ret);
  	else
-@@ -658,143 +285,41 @@ static int joycon_set_player_leds(struct joycon_ctlr *ctlr, u8 flash, u8 on)
+@@ -660,143 +285,41 @@ static int joycon_set_player_leds(struct joycon_ctlr *ctlr, u8 flash, u8 on)
  	req->data[0] = (flash << 4) | on;
  
  	hid_dbg(ctlr->hdev, "setting player leds\n");
@@ -943,7 +899,7 @@ diff --git a/drivers/hid/hid-nintendo.c b/drivers/hid/hid-nintendo.c
  			 ret);
  
  		ctlr->left_stick_cal_x.center = DFLT_STICK_CAL_CEN;
-@@ -804,17 +329,6 @@ static int joycon_request_calibration(struct joycon_ctlr *ctlr)
+@@ -806,17 +329,6 @@ static int joycon_request_calibration(struct joycon_ctlr *ctlr)
  		ctlr->left_stick_cal_y.center = DFLT_STICK_CAL_CEN;
  		ctlr->left_stick_cal_y.max = DFLT_STICK_CAL_MAX;
  		ctlr->left_stick_cal_y.min = DFLT_STICK_CAL_MIN;
@@ -961,7 +917,7 @@ diff --git a/drivers/hid/hid-nintendo.c b/drivers/hid/hid-nintendo.c
  
  		ctlr->right_stick_cal_x.center = DFLT_STICK_CAL_CEN;
  		ctlr->right_stick_cal_x.max = DFLT_STICK_CAL_MAX;
-@@ -823,8 +337,44 @@ static int joycon_request_calibration(struct joycon_ctlr *ctlr)
+@@ -825,8 +337,44 @@ static int joycon_request_calibration(struct joycon_ctlr *ctlr)
  		ctlr->right_stick_cal_y.center = DFLT_STICK_CAL_CEN;
  		ctlr->right_stick_cal_y.max = DFLT_STICK_CAL_MAX;
  		ctlr->right_stick_cal_y.min = DFLT_STICK_CAL_MIN;
@@ -1006,7 +962,7 @@ diff --git a/drivers/hid/hid-nintendo.c b/drivers/hid/hid-nintendo.c
  	hid_dbg(ctlr->hdev, "calibration:\n"
  			    "l_x_c=%d l_x_max=%d l_x_min=%d\n"
  			    "l_y_c=%d l_y_max=%d l_y_min=%d\n"
-@@ -846,94 +396,6 @@ static int joycon_request_calibration(struct joycon_ctlr *ctlr)
+@@ -848,94 +396,6 @@ static int joycon_request_calibration(struct joycon_ctlr *ctlr)
  	return 0;
  }
  
@@ -1101,7 +1057,7 @@ diff --git a/drivers/hid/hid-nintendo.c b/drivers/hid/hid-nintendo.c
  static int joycon_set_report_mode(struct joycon_ctlr *ctlr)
  {
  	struct joycon_subcmd_request *req;
-@@ -944,33 +406,7 @@ static int joycon_set_report_mode(struct joycon_ctlr *ctlr)
+@@ -946,33 +406,7 @@ static int joycon_set_report_mode(struct joycon_ctlr *ctlr)
  	req->data[0] = 0x30; /* standard, full report mode */
  
  	hid_dbg(ctlr->hdev, "setting controller report mode\n");
@@ -1136,7 +1092,7 @@ diff --git a/drivers/hid/hid-nintendo.c b/drivers/hid/hid-nintendo.c
  }
  
  static s32 joycon_map_stick_val(struct joycon_stick_cal *cal, s32 val)
-@@ -991,281 +427,16 @@ static s32 joycon_map_stick_val(struct joycon_stick_cal *cal, s32 val)
+@@ -993,281 +427,16 @@ static s32 joycon_map_stick_val(struct joycon_stick_cal *cal, s32 val)
  	return new_val;
  }
  
@@ -1420,7 +1376,7 @@ diff --git a/drivers/hid/hid-nintendo.c b/drivers/hid/hid-nintendo.c
  		u16 raw_x;
  		u16 raw_y;
  		s32 x;
-@@ -1285,43 +456,20 @@ static void joycon_parse_report(struct joycon_ctlr *ctlr,
+@@ -1287,43 +456,20 @@ static void joycon_parse_report(struct joycon_ctlr *ctlr,
  		/* report buttons */
  		input_report_key(dev, BTN_TL, btns & JC_BTN_L);
  		input_report_key(dev, BTN_TL2, btns & JC_BTN_ZL);
@@ -1473,7 +1429,7 @@ diff --git a/drivers/hid/hid-nintendo.c b/drivers/hid/hid-nintendo.c
  		u16 raw_x;
  		u16 raw_y;
  		s32 x;
-@@ -1341,7 +489,7 @@ static void joycon_parse_report(struct joycon_ctlr *ctlr,
+@@ -1343,7 +489,7 @@ static void joycon_parse_report(struct joycon_ctlr *ctlr,
  		/* report buttons */
  		input_report_key(dev, BTN_TR, btns & JC_BTN_R);
  		input_report_key(dev, BTN_TR2, btns & JC_BTN_ZR);
@@ -1482,7 +1438,7 @@ diff --git a/drivers/hid/hid-nintendo.c b/drivers/hid/hid-nintendo.c
  			/* Report the S buttons as the non-existent triggers */
  			input_report_key(dev, BTN_TL, btns & JC_BTN_SL_R);
  			input_report_key(dev, BTN_TL2, btns & JC_BTN_SR_R);
-@@ -1356,220 +504,12 @@ static void joycon_parse_report(struct joycon_ctlr *ctlr,
+@@ -1358,220 +504,12 @@ static void joycon_parse_report(struct joycon_ctlr *ctlr,
  	}
  
  	input_sync(dev);
@@ -1534,8 +1490,8 @@ diff --git a/drivers/hid/hid-nintendo.c b/drivers/hid/hid-nintendo.c
 -	ret = __joycon_hid_send(ctlr->hdev, (u8 *)&rumble_output,
 -				sizeof(rumble_output));
 -	return ret;
--}
--
+ }
+ 
 -static void joycon_rumble_worker(struct work_struct *work)
 -{
 -	struct joycon_ctlr *ctlr = container_of(work, struct joycon_ctlr,
@@ -1597,8 +1553,8 @@ diff --git a/drivers/hid/hid-nintendo.c b/drivers/hid/hid-nintendo.c
 -	}
 -
 -	return data[i];
- }
- 
+-}
+-
 -static void joycon_encode_rumble(u8 *data, u16 freq_low, u16 freq_high, u16 amp)
 -{
 -	struct joycon_rumble_freq_data freq_data_low;
@@ -1704,7 +1660,7 @@ diff --git a/drivers/hid/hid-nintendo.c b/drivers/hid/hid-nintendo.c
  	BTN_TL, BTN_TL2,
  	0 /* 0 signals end of array */
  };
-@@ -1581,16 +521,12 @@ static const unsigned int joycon_button_inputs_r[] = {
+@@ -1583,16 +521,12 @@ static const unsigned int joycon_button_inputs_r[] = {
  	0 /* 0 signals end of array */
  };
  
@@ -1723,7 +1679,7 @@ diff --git a/drivers/hid/hid-nintendo.c b/drivers/hid/hid-nintendo.c
  	int ret;
  	int i;
  
-@@ -1599,24 +535,12 @@ static int joycon_input_create(struct joycon_ctlr *ctlr)
+@@ -1601,24 +535,12 @@ static int joycon_input_create(struct joycon_ctlr *ctlr)
  	switch (hdev->product) {
  	case USB_DEVICE_ID_NINTENDO_PROCON:
  		name = "Nintendo Switch Pro Controller";
@@ -1748,7 +1704,7 @@ diff --git a/drivers/hid/hid-nintendo.c b/drivers/hid/hid-nintendo.c
  		break;
  	default: /* Should be impossible */
  		hid_err(hdev, "Invalid hid product\n");
-@@ -1630,212 +554,44 @@ static int joycon_input_create(struct joycon_ctlr *ctlr)
+@@ -1632,212 +554,44 @@ static int joycon_input_create(struct joycon_ctlr *ctlr)
  	ctlr->input->id.vendor = hdev->vendor;
  	ctlr->input->id.product = hdev->product;
  	ctlr->input->id.version = hdev->version;
@@ -1973,7 +1929,7 @@ diff --git a/drivers/hid/hid-nintendo.c b/drivers/hid/hid-nintendo.c
  	/* Set the default controller player leds based on controller number */
  	mutex_lock(&joycon_input_num_mutex);
  	mutex_lock(&ctlr->output_mutex);
-@@ -1843,187 +599,10 @@ static int joycon_leds_create(struct joycon_ctlr *ctlr)
+@@ -1845,190 +599,10 @@ static int joycon_leds_create(struct joycon_ctlr *ctlr)
  	if (ret)
  		hid_warn(ctlr->hdev, "Failed to set leds; ret=%d\n", ret);
  	mutex_unlock(&ctlr->output_mutex);
@@ -1984,8 +1940,10 @@ diff --git a/drivers/hid/hid-nintendo.c b/drivers/hid/hid-nintendo.c
 -				      d_name,
 -				      "green",
 -				      joycon_player_led_names[i]);
--		if (!name)
+-		if (!name) {
+-			mutex_unlock(&joycon_input_num_mutex);
 -			return -ENOMEM;
+-		}
 -
 -		led = &ctlr->leds[i];
 -		led->name = name;
@@ -1998,6 +1956,7 @@ diff --git a/drivers/hid/hid-nintendo.c b/drivers/hid/hid-nintendo.c
 -		ret = devm_led_classdev_register(&hdev->dev, led);
 -		if (ret) {
 -			hid_err(hdev, "Failed registering %s LED\n", led->name);
+-			mutex_unlock(&joycon_input_num_mutex);
 -			return ret;
 -		}
 -	}
@@ -2161,7 +2120,7 @@ diff --git a/drivers/hid/hid-nintendo.c b/drivers/hid/hid-nintendo.c
  	return 0;
  }
  
-@@ -2031,6 +610,8 @@ static int joycon_read_info(struct joycon_ctlr *ctlr)
+@@ -2036,6 +610,8 @@ static int joycon_read_info(struct joycon_ctlr *ctlr)
  static int joycon_ctlr_read_handler(struct joycon_ctlr *ctlr, u8 *data,
  							      int size)
  {
@@ -2170,7 +2129,7 @@ diff --git a/drivers/hid/hid-nintendo.c b/drivers/hid/hid-nintendo.c
  	if (data[0] == JC_INPUT_SUBCMD_REPLY || data[0] == JC_INPUT_IMU_DATA ||
  	    data[0] == JC_INPUT_MCU_DATA) {
  		if (size >= 12) /* make sure it contains the input report */
-@@ -2038,7 +619,7 @@ static int joycon_ctlr_read_handler(struct joycon_ctlr *ctlr, u8 *data,
+@@ -2043,7 +619,7 @@ static int joycon_ctlr_read_handler(struct joycon_ctlr *ctlr, u8 *data,
  					    (struct joycon_input_report *)data);
  	}
  
@@ -2179,7 +2138,7 @@ diff --git a/drivers/hid/hid-nintendo.c b/drivers/hid/hid-nintendo.c
  }
  
  static int joycon_ctlr_handle_event(struct joycon_ctlr *ctlr, u8 *data,
-@@ -2063,7 +644,7 @@ static int joycon_ctlr_handle_event(struct joycon_ctlr *ctlr, u8 *data,
+@@ -2068,7 +644,7 @@ static int joycon_ctlr_handle_event(struct joycon_ctlr *ctlr, u8 *data,
  			    data[0] != JC_INPUT_SUBCMD_REPLY)
  				break;
  			report = (struct joycon_input_report *)data;
@@ -2188,7 +2147,7 @@ diff --git a/drivers/hid/hid-nintendo.c b/drivers/hid/hid-nintendo.c
  				match = true;
  			break;
  		default:
-@@ -2115,35 +696,20 @@ static int nintendo_hid_probe(struct hid_device *hdev,
+@@ -2120,35 +696,20 @@ static int nintendo_hid_probe(struct hid_device *hdev,
  
  	ctlr->hdev = hdev;
  	ctlr->ctlr_state = JOYCON_CTLR_STATE_INIT;
@@ -2226,7 +2185,7 @@ diff --git a/drivers/hid/hid-nintendo.c b/drivers/hid/hid-nintendo.c
  	}
  
  	ret = hid_hw_open(hdev);
-@@ -2157,17 +723,17 @@ static int nintendo_hid_probe(struct hid_device *hdev,
+@@ -2162,17 +723,17 @@ static int nintendo_hid_probe(struct hid_device *hdev,
  	/* Initialize the controller */
  	mutex_lock(&ctlr->output_mutex);
  	/* if handshake command fails, assume ble pro controller */
@@ -2248,7 +2207,7 @@ diff --git a/drivers/hid/hid-nintendo.c b/drivers/hid/hid-nintendo.c
  		if (ret) {
  			hid_err(hdev, "Failed handshake; ret=%d\n", ret);
  			goto err_mutex;
-@@ -2176,11 +742,7 @@ static int nintendo_hid_probe(struct hid_device *hdev,
+@@ -2181,11 +742,7 @@ static int nintendo_hid_probe(struct hid_device *hdev,
  		 * Set no timeout (to keep controller in USB mode).
  		 * This doesn't send a response, so ignore the timeout.
  		 */
@@ -2261,7 +2220,7 @@ diff --git a/drivers/hid/hid-nintendo.c b/drivers/hid/hid-nintendo.c
  	}
  
  	/* get controller calibration data, and parse it */
-@@ -2193,16 +755,6 @@ static int nintendo_hid_probe(struct hid_device *hdev,
+@@ -2198,16 +755,6 @@ static int nintendo_hid_probe(struct hid_device *hdev,
  		hid_warn(hdev, "Analog stick positions may be inaccurate\n");
  	}
  
@@ -2278,7 +2237,7 @@ diff --git a/drivers/hid/hid-nintendo.c b/drivers/hid/hid-nintendo.c
  	/* Set the reporting mode to 0x30, which is the full report mode */
  	ret = joycon_set_report_mode(ctlr);
  	if (ret) {
-@@ -2210,43 +762,8 @@ static int nintendo_hid_probe(struct hid_device *hdev,
+@@ -2215,43 +762,8 @@ static int nintendo_hid_probe(struct hid_device *hdev,
  		goto err_mutex;
  	}
  
@@ -2322,7 +2281,7 @@ diff --git a/drivers/hid/hid-nintendo.c b/drivers/hid/hid-nintendo.c
  	ret = joycon_input_create(ctlr);
  	if (ret) {
  		hid_err(hdev, "Failed to create input device; ret=%d\n", ret);
-@@ -2264,8 +781,6 @@ static int nintendo_hid_probe(struct hid_device *hdev,
+@@ -2269,8 +781,6 @@ static int nintendo_hid_probe(struct hid_device *hdev,
  	hid_hw_close(hdev);
  err_stop:
  	hid_hw_stop(hdev);
@@ -2331,7 +2290,7 @@ diff --git a/drivers/hid/hid-nintendo.c b/drivers/hid/hid-nintendo.c
  err:
  	hid_err(hdev, "probe - fail = %d\n", ret);
  	return ret;
-@@ -2273,18 +788,7 @@ static int nintendo_hid_probe(struct hid_device *hdev,
+@@ -2278,18 +788,7 @@ static int nintendo_hid_probe(struct hid_device *hdev,
  
  static void nintendo_hid_remove(struct hid_device *hdev)
  {
@@ -2350,7 +2309,7 @@ diff --git a/drivers/hid/hid-nintendo.c b/drivers/hid/hid-nintendo.c
  	hid_hw_close(hdev);
  	hid_hw_stop(hdev);
  }
-@@ -2294,8 +798,6 @@ static const struct hid_device_id nintendo_hid_devices[] = {
+@@ -2299,8 +798,6 @@ static const struct hid_device_id nintendo_hid_devices[] = {
  			 USB_DEVICE_ID_NINTENDO_PROCON) },
  	{ HID_BLUETOOTH_DEVICE(USB_VENDOR_ID_NINTENDO,
  			 USB_DEVICE_ID_NINTENDO_PROCON) },
@@ -2359,262 +2318,11 @@ diff --git a/drivers/hid/hid-nintendo.c b/drivers/hid/hid-nintendo.c
  	{ HID_BLUETOOTH_DEVICE(USB_VENDOR_ID_NINTENDO,
  			 USB_DEVICE_ID_NINTENDO_JOYCONL) },
  	{ HID_BLUETOOTH_DEVICE(USB_VENDOR_ID_NINTENDO,
-@@ -2316,4 +818,3 @@ module_hid_driver(nintendo_hid_driver);
+@@ -2321,4 +818,3 @@ module_hid_driver(nintendo_hid_driver);
  MODULE_LICENSE("GPL");
  MODULE_AUTHOR("Daniel J. Ogorchock <djogorchock@gmail.com>");
  MODULE_DESCRIPTION("Driver for Nintendo Switch Controllers");
 -
-diff --git a/drivers/hid/hid-u2fzero.c b/drivers/hid/hid-u2fzero.c
---- a/drivers/hid/hid-u2fzero.c
-+++ b/drivers/hid/hid-u2fzero.c
-@@ -26,30 +26,6 @@
- 
- #define HID_REPORT_SIZE		64
- 
--enum hw_revision {
--	HW_U2FZERO,
--	HW_NITROKEY_U2F,
--};
--
--struct hw_revision_config {
--	u8 rng_cmd;
--	u8 wink_cmd;
--	const char *name;
--};
--
--static const struct hw_revision_config hw_configs[] = {
--	[HW_U2FZERO] = {
--		.rng_cmd  = 0x21,
--		.wink_cmd = 0x24,
--		.name = "U2F Zero",
--	},
--	[HW_NITROKEY_U2F] = {
--		.rng_cmd  = 0xc0,
--		.wink_cmd = 0xc2,
--		.name = "NitroKey U2F",
--	},
--};
--
- /* We only use broadcast (CID-less) messages */
- #define CID_BROADCAST		0xffffffff
- 
-@@ -76,6 +52,10 @@ struct u2f_hid_report {
- 
- #define U2F_HID_MSG_LEN(f)	(size_t)(((f).init.bcnth << 8) + (f).init.bcntl)
- 
-+/* Custom extensions to the U2FHID protocol */
-+#define U2F_CUSTOM_GET_RNG	0x21
-+#define U2F_CUSTOM_WINK		0x24
-+
- struct u2fzero_device {
- 	struct hid_device	*hdev;
- 	struct urb		*urb;	    /* URB for the RNG data */
-@@ -87,7 +67,6 @@ struct u2fzero_device {
- 	u8			*buf_in;
- 	struct mutex		lock;
- 	bool			present;
--	kernel_ulong_t		hw_revision;
- };
- 
- static int u2fzero_send(struct u2fzero_device *dev, struct u2f_hid_report *req)
-@@ -175,7 +154,7 @@ static int u2fzero_blink(struct led_classdev *ldev)
- 		.report_type = 0,
- 		.msg.cid = CID_BROADCAST,
- 		.msg.init = {
--			.cmd = hw_configs[dev->hw_revision].wink_cmd,
-+			.cmd = U2F_CUSTOM_WINK,
- 			.bcnth = 0,
- 			.bcntl = 0,
- 			.data  = {0},
-@@ -203,7 +182,7 @@ static int u2fzero_rng_read(struct hwrng *rng, void *data,
- 		.report_type = 0,
- 		.msg.cid = CID_BROADCAST,
- 		.msg.init = {
--			.cmd = hw_configs[dev->hw_revision].rng_cmd,
-+			.cmd = U2F_CUSTOM_GET_RNG,
- 			.bcnth = 0,
- 			.bcntl = 0,
- 			.data  = {0},
-@@ -318,8 +297,6 @@ static int u2fzero_probe(struct hid_device *hdev,
- 	if (dev == NULL)
- 		return -ENOMEM;
- 
--	dev->hw_revision = id->driver_data;
--
- 	dev->buf_out = devm_kmalloc(&hdev->dev,
- 		sizeof(struct u2f_hid_report), GFP_KERNEL);
- 	if (dev->buf_out == NULL)
-@@ -354,7 +331,7 @@ static int u2fzero_probe(struct hid_device *hdev,
- 		return ret;
- 	}
- 
--	hid_info(hdev, "%s LED initialised\n", hw_configs[dev->hw_revision].name);
-+	hid_info(hdev, "U2F Zero LED initialised\n");
- 
- 	ret = u2fzero_init_hwrng(dev, minor);
- 	if (ret) {
-@@ -362,7 +339,7 @@ static int u2fzero_probe(struct hid_device *hdev,
- 		return ret;
- 	}
- 
--	hid_info(hdev, "%s RNG initialised\n", hw_configs[dev->hw_revision].name);
-+	hid_info(hdev, "U2F Zero RNG initialised\n");
- 
- 	return 0;
- }
-@@ -382,11 +359,7 @@ static void u2fzero_remove(struct hid_device *hdev)
- 
- static const struct hid_device_id u2fzero_table[] = {
- 	{ HID_USB_DEVICE(USB_VENDOR_ID_CYGNAL,
--	  USB_DEVICE_ID_U2F_ZERO),
--	  .driver_data = HW_U2FZERO },
--	{ HID_USB_DEVICE(USB_VENDOR_ID_CLAY_LOGIC,
--	  USB_DEVICE_ID_NITROKEY_U2F),
--	  .driver_data = HW_NITROKEY_U2F },
-+	  USB_DEVICE_ID_U2F_ZERO) },
- 	{ }
- };
- MODULE_DEVICE_TABLE(hid, u2fzero_table);
-diff --git a/drivers/hid/hid-xiaomi.c b/drivers/hid/hid-xiaomi.c
-deleted file mode 100644
---- a/drivers/hid/hid-xiaomi.c
-+++ /dev/null
-@@ -1,94 +0,0 @@
--// SPDX-License-Identifier: GPL-2.0
--/*
-- * HID driver for Xiaomi Mi Dual Mode Wireless Mouse Silent Edition
-- *
-- * Copyright (c) 2021 Ilya Skriblovsky
-- */
--
--#include <linux/init.h>
--#include <linux/module.h>
--#include <linux/hid.h>
--
--#include "hid-ids.h"
--
--/* Fixed Mi Silent Mouse report descriptor */
--/* Button's Usage Maximum changed from 3 to 5 to make side buttons work */
--#define MI_SILENT_MOUSE_ORIG_RDESC_LENGTH   87
--static __u8 mi_silent_mouse_rdesc_fixed[] = {
--	0x05, 0x01,         /*  Usage Page (Desktop),               */
--	0x09, 0x02,         /*  Usage (Mouse),                      */
--	0xA1, 0x01,         /*  Collection (Application),           */
--	0x85, 0x03,         /*      Report ID (3),                  */
--	0x09, 0x01,         /*      Usage (Pointer),                */
--	0xA1, 0x00,         /*      Collection (Physical),          */
--	0x05, 0x09,         /*          Usage Page (Button),        */
--	0x19, 0x01,         /*          Usage Minimum (01h),        */
--	0x29, 0x05, /* X */ /*          Usage Maximum (05h),        */
--	0x15, 0x00,         /*          Logical Minimum (0),        */
--	0x25, 0x01,         /*          Logical Maximum (1),        */
--	0x75, 0x01,         /*          Report Size (1),            */
--	0x95, 0x05,         /*          Report Count (5),           */
--	0x81, 0x02,         /*          Input (Variable),           */
--	0x75, 0x03,         /*          Report Size (3),            */
--	0x95, 0x01,         /*          Report Count (1),           */
--	0x81, 0x01,         /*          Input (Constant),           */
--	0x05, 0x01,         /*          Usage Page (Desktop),       */
--	0x09, 0x30,         /*          Usage (X),                  */
--	0x09, 0x31,         /*          Usage (Y),                  */
--	0x15, 0x81,         /*          Logical Minimum (-127),     */
--	0x25, 0x7F,         /*          Logical Maximum (127),      */
--	0x75, 0x08,         /*          Report Size (8),            */
--	0x95, 0x02,         /*          Report Count (2),           */
--	0x81, 0x06,         /*          Input (Variable, Relative), */
--	0x09, 0x38,         /*          Usage (Wheel),              */
--	0x15, 0x81,         /*          Logical Minimum (-127),     */
--	0x25, 0x7F,         /*          Logical Maximum (127),      */
--	0x75, 0x08,         /*          Report Size (8),            */
--	0x95, 0x01,         /*          Report Count (1),           */
--	0x81, 0x06,         /*          Input (Variable, Relative), */
--	0xC0,               /*      End Collection,                 */
--	0xC0,               /*  End Collection,                     */
--	0x06, 0x01, 0xFF,   /*  Usage Page (FF01h),                 */
--	0x09, 0x01,         /*  Usage (01h),                        */
--	0xA1, 0x01,         /*  Collection (Application),           */
--	0x85, 0x05,         /*      Report ID (5),                  */
--	0x09, 0x05,         /*      Usage (05h),                    */
--	0x15, 0x00,         /*      Logical Minimum (0),            */
--	0x26, 0xFF, 0x00,   /*      Logical Maximum (255),          */
--	0x75, 0x08,         /*      Report Size (8),                */
--	0x95, 0x04,         /*      Report Count (4),               */
--	0xB1, 0x02,         /*      Feature (Variable),             */
--	0xC0                /*  End Collection                      */
--};
--
--static __u8 *xiaomi_report_fixup(struct hid_device *hdev, __u8 *rdesc,
--				 unsigned int *rsize)
--{
--	switch (hdev->product) {
--	case USB_DEVICE_ID_MI_SILENT_MOUSE:
--		if (*rsize == MI_SILENT_MOUSE_ORIG_RDESC_LENGTH) {
--			hid_info(hdev, "fixing up Mi Silent Mouse report descriptor\n");
--			rdesc = mi_silent_mouse_rdesc_fixed;
--			*rsize = sizeof(mi_silent_mouse_rdesc_fixed);
--		}
--		break;
--	}
--	return rdesc;
--}
--
--static const struct hid_device_id xiaomi_devices[] = {
--	{ HID_BLUETOOTH_DEVICE(USB_VENDOR_ID_XIAOMI, USB_DEVICE_ID_MI_SILENT_MOUSE) },
--	{ }
--};
--MODULE_DEVICE_TABLE(hid, xiaomi_devices);
--
--static struct hid_driver xiaomi_driver = {
--	.name = "xiaomi",
--	.id_table = xiaomi_devices,
--	.report_fixup = xiaomi_report_fixup,
--};
--module_hid_driver(xiaomi_driver);
--
--MODULE_LICENSE("GPL");
--MODULE_AUTHOR("Ilya Skriblovsky <IlyaSkriblovsky@gmail.com>");
--MODULE_DESCRIPTION("Fixing side buttons of Xiaomi Mi Silent Mouse");
-diff --git a/drivers/hid/wacom_sys.c b/drivers/hid/wacom_sys.c
---- a/drivers/hid/wacom_sys.c
-+++ b/drivers/hid/wacom_sys.c
-@@ -881,8 +881,8 @@ static int wacom_add_shared_data(struct hid_device *hdev)
- 	if (!data) {
- 		data = kzalloc(sizeof(struct wacom_hdev_data), GFP_KERNEL);
- 		if (!data) {
--			mutex_unlock(&wacom_udev_list_lock);
--			return -ENOMEM;
-+			retval = -ENOMEM;
-+			goto out;
- 		}
- 
- 		kref_init(&data->kref);
-@@ -890,19 +890,22 @@ static int wacom_add_shared_data(struct hid_device *hdev)
- 		list_add_tail(&data->list, &wacom_udev_list);
- 	}
- 
--	mutex_unlock(&wacom_udev_list_lock);
--
- 	wacom_wac->shared = &data->shared;
- 
--	retval = devm_add_action_or_reset(&hdev->dev, wacom_remove_shared_data, wacom);
--	if (retval)
-+	retval = devm_add_action(&hdev->dev, wacom_remove_shared_data, wacom);
-+	if (retval) {
-+		mutex_unlock(&wacom_udev_list_lock);
-+		wacom_remove_shared_data(wacom);
- 		return retval;
-+	}
- 
- 	if (wacom_wac->features.device_type & WACOM_DEVICETYPE_TOUCH)
- 		wacom_wac->shared->touch = hdev;
- 	else if (wacom_wac->features.device_type & WACOM_DEVICETYPE_PEN)
- 		wacom_wac->shared->pen = hdev;
- 
-+out:
-+	mutex_unlock(&wacom_udev_list_lock);
- 	return retval;
- }
- 
 diff --git a/drivers/input/joydev.c b/drivers/input/joydev.c
 --- a/drivers/input/joydev.c
 +++ b/drivers/input/joydev.c
@@ -2642,3 +2350,312 @@ diff --git a/drivers/input/joydev.c b/drivers/input/joydev.c
  	{ /* sentinel */ }
  };
  
+diff --git a/include/linux/gfp.h b/include/linux/gfp.h
+--- a/include/linux/gfp.h
++++ b/include/linux/gfp.h
+@@ -613,9 +613,9 @@ static inline struct folio *folio_alloc(gfp_t gfp, unsigned int order)
+ extern unsigned long __get_free_pages(gfp_t gfp_mask, unsigned int order);
+ extern unsigned long get_zeroed_page(gfp_t gfp_mask);
+ 
+-void *alloc_pages_exact(size_t size, gfp_t gfp_mask) __alloc_size(1);
++void *alloc_pages_exact(size_t size, gfp_t gfp_mask);
+ void free_pages_exact(void *virt, size_t size);
+-__meminit void *alloc_pages_exact_nid(int nid, size_t size, gfp_t gfp_mask) __alloc_size(1);
++void * __meminit alloc_pages_exact_nid(int nid, size_t size, gfp_t gfp_mask);
+ 
+ #define __get_free_page(gfp_mask) \
+ 		__get_free_pages((gfp_mask), 0)
+diff --git a/include/linux/percpu.h b/include/linux/percpu.h
+--- a/include/linux/percpu.h
++++ b/include/linux/percpu.h
+@@ -122,7 +122,7 @@ extern int __init pcpu_page_first_chunk(size_t reserved_size,
+ 				pcpu_fc_populate_pte_fn_t populate_pte_fn);
+ #endif
+ 
+-extern void __percpu *__alloc_reserved_percpu(size_t size, size_t align) __alloc_size(1);
++extern void __percpu *__alloc_reserved_percpu(size_t size, size_t align);
+ extern bool __is_kernel_percpu_address(unsigned long addr, unsigned long *can_addr);
+ extern bool is_kernel_percpu_address(unsigned long addr);
+ 
+@@ -130,8 +130,8 @@ extern bool is_kernel_percpu_address(unsigned long addr);
+ extern void __init setup_per_cpu_areas(void);
+ #endif
+ 
+-extern void __percpu *__alloc_percpu_gfp(size_t size, size_t align, gfp_t gfp) __alloc_size(1);
+-extern void __percpu *__alloc_percpu(size_t size, size_t align) __alloc_size(1);
++extern void __percpu *__alloc_percpu_gfp(size_t size, size_t align, gfp_t gfp);
++extern void __percpu *__alloc_percpu(size_t size, size_t align);
+ extern void free_percpu(void __percpu *__pdata);
+ extern phys_addr_t per_cpu_ptr_to_phys(void *addr);
+ 
+diff --git a/include/linux/slab.h b/include/linux/slab.h
+--- a/include/linux/slab.h
++++ b/include/linux/slab.h
+@@ -179,7 +179,7 @@ int kmem_cache_shrink(struct kmem_cache *s);
+ /*
+  * Common kmalloc functions provided by all allocators
+  */
+-void * __must_check krealloc(const void *objp, size_t new_size, gfp_t flags) __alloc_size(2);
++void * __must_check krealloc(const void *objp, size_t new_size, gfp_t flags);
+ void kfree(const void *objp);
+ void kfree_sensitive(const void *objp);
+ size_t __ksize(const void *objp);
+@@ -423,7 +423,7 @@ static __always_inline unsigned int __kmalloc_index(size_t size,
+ #define kmalloc_index(s) __kmalloc_index(s, true)
+ #endif /* !CONFIG_SLOB */
+ 
+-void *__kmalloc(size_t size, gfp_t flags) __assume_kmalloc_alignment __alloc_size(1);
++void *__kmalloc(size_t size, gfp_t flags) __assume_kmalloc_alignment __malloc;
+ void *kmem_cache_alloc(struct kmem_cache *s, gfp_t flags) __assume_slab_alignment __malloc;
+ void kmem_cache_free(struct kmem_cache *s, void *objp);
+ 
+@@ -447,12 +447,11 @@ static __always_inline void kfree_bulk(size_t size, void **p)
+ }
+ 
+ #ifdef CONFIG_NUMA
+-void *__kmalloc_node(size_t size, gfp_t flags, int node) __assume_kmalloc_alignment
+-							 __alloc_size(1);
++void *__kmalloc_node(size_t size, gfp_t flags, int node) __assume_kmalloc_alignment __malloc;
+ void *kmem_cache_alloc_node(struct kmem_cache *s, gfp_t flags, int node) __assume_slab_alignment
+ 									 __malloc;
+ #else
+-static __always_inline __alloc_size(1) void *__kmalloc_node(size_t size, gfp_t flags, int node)
++static __always_inline void *__kmalloc_node(size_t size, gfp_t flags, int node)
+ {
+ 	return __kmalloc(size, flags);
+ }
+@@ -465,23 +464,23 @@ static __always_inline void *kmem_cache_alloc_node(struct kmem_cache *s, gfp_t f
+ 
+ #ifdef CONFIG_TRACING
+ extern void *kmem_cache_alloc_trace(struct kmem_cache *s, gfp_t flags, size_t size)
+-				   __assume_slab_alignment __alloc_size(3);
++				   __assume_slab_alignment __malloc;
+ 
+ #ifdef CONFIG_NUMA
+ extern void *kmem_cache_alloc_node_trace(struct kmem_cache *s, gfp_t gfpflags,
+-					 int node, size_t size) __assume_slab_alignment
+-								__alloc_size(4);
++					 int node, size_t size) __assume_slab_alignment __malloc;
+ #else
+-static __always_inline __alloc_size(4) void *kmem_cache_alloc_node_trace(struct kmem_cache *s,
+-						 gfp_t gfpflags, int node, size_t size)
++static __always_inline void *kmem_cache_alloc_node_trace(struct kmem_cache *s,
++							 gfp_t gfpflags, int node,
++							 size_t size)
+ {
+ 	return kmem_cache_alloc_trace(s, gfpflags, size);
+ }
+ #endif /* CONFIG_NUMA */
+ 
+ #else /* CONFIG_TRACING */
+-static __always_inline __alloc_size(3) void *kmem_cache_alloc_trace(struct kmem_cache *s,
+-								    gfp_t flags, size_t size)
++static __always_inline void *kmem_cache_alloc_trace(struct kmem_cache *s, gfp_t flags,
++						    size_t size)
+ {
+ 	void *ret = kmem_cache_alloc(s, flags);
+ 
+@@ -500,20 +499,19 @@ static __always_inline void *kmem_cache_alloc_node_trace(struct kmem_cache *s, g
+ #endif /* CONFIG_TRACING */
+ 
+ extern void *kmalloc_order(size_t size, gfp_t flags, unsigned int order) __assume_page_alignment
+-									 __alloc_size(1);
++									 __malloc;
+ 
+ #ifdef CONFIG_TRACING
+ extern void *kmalloc_order_trace(size_t size, gfp_t flags, unsigned int order)
+-				__assume_page_alignment __alloc_size(1);
++				__assume_page_alignment __malloc;
+ #else
+-static __always_inline __alloc_size(1) void *kmalloc_order_trace(size_t size, gfp_t flags,
+-								 unsigned int order)
++static __always_inline void *kmalloc_order_trace(size_t size, gfp_t flags, unsigned int order)
+ {
+ 	return kmalloc_order(size, flags, order);
+ }
+ #endif
+ 
+-static __always_inline __alloc_size(1) void *kmalloc_large(size_t size, gfp_t flags)
++static __always_inline void *kmalloc_large(size_t size, gfp_t flags)
+ {
+ 	unsigned int order = get_order(size);
+ 	return kmalloc_order_trace(size, flags, order);
+@@ -573,7 +571,7 @@ static __always_inline __alloc_size(1) void *kmalloc_large(size_t size, gfp_t fl
+  *	Try really hard to succeed the allocation but fail
+  *	eventually.
+  */
+-static __always_inline __alloc_size(1) void *kmalloc(size_t size, gfp_t flags)
++static __always_inline void *kmalloc(size_t size, gfp_t flags)
+ {
+ 	if (__builtin_constant_p(size)) {
+ #ifndef CONFIG_SLOB
+@@ -595,7 +593,7 @@ static __always_inline __alloc_size(1) void *kmalloc(size_t size, gfp_t flags)
+ 	return __kmalloc(size, flags);
+ }
+ 
+-static __always_inline __alloc_size(1) void *kmalloc_node(size_t size, gfp_t flags, int node)
++static __always_inline void *kmalloc_node(size_t size, gfp_t flags, int node)
+ {
+ #ifndef CONFIG_SLOB
+ 	if (__builtin_constant_p(size) &&
+@@ -619,7 +617,7 @@ static __always_inline __alloc_size(1) void *kmalloc_node(size_t size, gfp_t fla
+  * @size: element size.
+  * @flags: the type of memory to allocate (see kmalloc).
+  */
+-static inline __alloc_size(1, 2) void *kmalloc_array(size_t n, size_t size, gfp_t flags)
++static inline void *kmalloc_array(size_t n, size_t size, gfp_t flags)
+ {
+ 	size_t bytes;
+ 
+@@ -637,10 +635,8 @@ static inline __alloc_size(1, 2) void *kmalloc_array(size_t n, size_t size, gfp_
+  * @new_size: new size of a single member of the array
+  * @flags: the type of memory to allocate (see kmalloc)
+  */
+-static inline __alloc_size(2, 3) void * __must_check krealloc_array(void *p,
+-								    size_t new_n,
+-								    size_t new_size,
+-								    gfp_t flags)
++static inline void * __must_check krealloc_array(void *p, size_t new_n, size_t new_size,
++						 gfp_t flags)
+ {
+ 	size_t bytes;
+ 
+@@ -656,7 +652,7 @@ static inline __alloc_size(2, 3) void * __must_check krealloc_array(void *p,
+  * @size: element size.
+  * @flags: the type of memory to allocate (see kmalloc).
+  */
+-static inline __alloc_size(1, 2) void *kcalloc(size_t n, size_t size, gfp_t flags)
++static inline void *kcalloc(size_t n, size_t size, gfp_t flags)
+ {
+ 	return kmalloc_array(n, size, flags | __GFP_ZERO);
+ }
+@@ -669,13 +665,12 @@ static inline __alloc_size(1, 2) void *kcalloc(size_t n, size_t size, gfp_t flag
+  * allocator where we care about the real place the memory allocation
+  * request comes from.
+  */
+-extern void *__kmalloc_track_caller(size_t size, gfp_t flags, unsigned long caller)
+-				   __alloc_size(1);
++extern void *__kmalloc_track_caller(size_t size, gfp_t flags, unsigned long caller);
+ #define kmalloc_track_caller(size, flags) \
+ 	__kmalloc_track_caller(size, flags, _RET_IP_)
+ 
+-static inline __alloc_size(1, 2) void *kmalloc_array_node(size_t n, size_t size, gfp_t flags,
+-							  int node)
++static inline void *kmalloc_array_node(size_t n, size_t size, gfp_t flags,
++				       int node)
+ {
+ 	size_t bytes;
+ 
+@@ -686,7 +681,7 @@ static inline __alloc_size(1, 2) void *kmalloc_array_node(size_t n, size_t size,
+ 	return __kmalloc_node(bytes, flags, node);
+ }
+ 
+-static inline __alloc_size(1, 2) void *kcalloc_node(size_t n, size_t size, gfp_t flags, int node)
++static inline void *kcalloc_node(size_t n, size_t size, gfp_t flags, int node)
+ {
+ 	return kmalloc_array_node(n, size, flags | __GFP_ZERO, node);
+ }
+@@ -694,7 +689,7 @@ static inline __alloc_size(1, 2) void *kcalloc_node(size_t n, size_t size, gfp_t
+ 
+ #ifdef CONFIG_NUMA
+ extern void *__kmalloc_node_track_caller(size_t size, gfp_t flags, int node,
+-					 unsigned long caller) __alloc_size(1);
++					 unsigned long caller);
+ #define kmalloc_node_track_caller(size, flags, node) \
+ 	__kmalloc_node_track_caller(size, flags, node, \
+ 			_RET_IP_)
+@@ -719,7 +714,7 @@ static inline void *kmem_cache_zalloc(struct kmem_cache *k, gfp_t flags)
+  * @size: how many bytes of memory are required.
+  * @flags: the type of memory to allocate (see kmalloc).
+  */
+-static inline __alloc_size(1) void *kzalloc(size_t size, gfp_t flags)
++static inline void *kzalloc(size_t size, gfp_t flags)
+ {
+ 	return kmalloc(size, flags | __GFP_ZERO);
+ }
+@@ -730,26 +725,26 @@ static inline __alloc_size(1) void *kzalloc(size_t size, gfp_t flags)
+  * @flags: the type of memory to allocate (see kmalloc).
+  * @node: memory node from which to allocate
+  */
+-static inline __alloc_size(1) void *kzalloc_node(size_t size, gfp_t flags, int node)
++static inline void *kzalloc_node(size_t size, gfp_t flags, int node)
+ {
+ 	return kmalloc_node(size, flags | __GFP_ZERO, node);
+ }
+ 
+-extern void *kvmalloc_node(size_t size, gfp_t flags, int node) __alloc_size(1);
+-static inline __alloc_size(1) void *kvmalloc(size_t size, gfp_t flags)
++extern void *kvmalloc_node(size_t size, gfp_t flags, int node);
++static inline void *kvmalloc(size_t size, gfp_t flags)
+ {
+ 	return kvmalloc_node(size, flags, NUMA_NO_NODE);
+ }
+-static inline __alloc_size(1) void *kvzalloc_node(size_t size, gfp_t flags, int node)
++static inline void *kvzalloc_node(size_t size, gfp_t flags, int node)
+ {
+ 	return kvmalloc_node(size, flags | __GFP_ZERO, node);
+ }
+-static inline __alloc_size(1) void *kvzalloc(size_t size, gfp_t flags)
++static inline void *kvzalloc(size_t size, gfp_t flags)
+ {
+ 	return kvmalloc(size, flags | __GFP_ZERO);
+ }
+ 
+-static inline __alloc_size(1, 2) void *kvmalloc_array(size_t n, size_t size, gfp_t flags)
++static inline void *kvmalloc_array(size_t n, size_t size, gfp_t flags)
+ {
+ 	size_t bytes;
+ 
+@@ -759,13 +754,13 @@ static inline __alloc_size(1, 2) void *kvmalloc_array(size_t n, size_t size, gfp
+ 	return kvmalloc(bytes, flags);
+ }
+ 
+-static inline __alloc_size(1, 2) void *kvcalloc(size_t n, size_t size, gfp_t flags)
++static inline void *kvcalloc(size_t n, size_t size, gfp_t flags)
+ {
+ 	return kvmalloc_array(n, size, flags | __GFP_ZERO);
+ }
+ 
+-extern void *kvrealloc(const void *p, size_t oldsize, size_t newsize, gfp_t flags)
+-		      __alloc_size(3);
++extern void *kvrealloc(const void *p, size_t oldsize, size_t newsize,
++		gfp_t flags);
+ extern void kvfree(const void *addr);
+ extern void kvfree_sensitive(const void *addr, size_t len);
+ 
+diff --git a/include/linux/vmalloc.h b/include/linux/vmalloc.h
+--- a/include/linux/vmalloc.h
++++ b/include/linux/vmalloc.h
+@@ -136,21 +136,21 @@ static inline void vmalloc_init(void)
+ static inline unsigned long vmalloc_nr_pages(void) { return 0; }
+ #endif
+ 
+-extern void *vmalloc(unsigned long size) __alloc_size(1);
+-extern void *vzalloc(unsigned long size) __alloc_size(1);
+-extern void *vmalloc_user(unsigned long size) __alloc_size(1);
+-extern void *vmalloc_node(unsigned long size, int node) __alloc_size(1);
+-extern void *vzalloc_node(unsigned long size, int node) __alloc_size(1);
+-extern void *vmalloc_32(unsigned long size) __alloc_size(1);
+-extern void *vmalloc_32_user(unsigned long size) __alloc_size(1);
+-extern void *__vmalloc(unsigned long size, gfp_t gfp_mask) __alloc_size(1);
++extern void *vmalloc(unsigned long size);
++extern void *vzalloc(unsigned long size);
++extern void *vmalloc_user(unsigned long size);
++extern void *vmalloc_node(unsigned long size, int node);
++extern void *vzalloc_node(unsigned long size, int node);
++extern void *vmalloc_32(unsigned long size);
++extern void *vmalloc_32_user(unsigned long size);
++extern void *__vmalloc(unsigned long size, gfp_t gfp_mask);
+ extern void *__vmalloc_node_range(unsigned long size, unsigned long align,
+ 			unsigned long start, unsigned long end, gfp_t gfp_mask,
+ 			pgprot_t prot, unsigned long vm_flags, int node,
+-			const void *caller) __alloc_size(1);
++			const void *caller);
+ void *__vmalloc_node(unsigned long size, unsigned long align, gfp_t gfp_mask,
+-		int node, const void *caller) __alloc_size(1);
+-void *vmalloc_no_huge(unsigned long size) __alloc_size(1);
++		int node, const void *caller);
++void *vmalloc_no_huge(unsigned long size);
+ 
+ extern void vfree(const void *addr);
+ extern void vfree_atomic(const void *addr);
