@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 512b7931ad056 Linux v5.15-10901-g512b7931ad056
-# Matches android-mainline baabe599de8c3 ("ANDROID: GKI: remove CONFIG_HARDENED_USERCOPY_FALLBACK from gki defconfig")
+# Applies onto upstream d20f7a09e5eee Linux v5.15-11543-gd20f7a09e5eee
+# Matches android-mainline 205b00fd30883 ("Merge d20f7a09e5ee ("Merge tag 'gpio-updates-for-v5.16' of git://git.kernel.org/pub/scm/linux/kernel/git/brgl/linux") into android-mainline")
 # Status: Tested
 #
 ANDROID-Revert-Enable-Werror-by-default-for-all-kernel-builds.patch
@@ -31,7 +31,6 @@ FROMLIST-fuse-Allocate-unlikely-used-ioctl-number-for-passthrough-V1.patch
 ONHOLD-FROMLIST-dma-buf-dma-heap-Keep-track-of-the-heap-device-struct.patch
 ONHOLD-FROMLIST-dma-buf-system_heap-Add-a-system-uncached-heap-re-using-the-system-heap.patch
 FROMLIST-sign-file-Use-OpenSSL-provided-define-to-compile-out-deprecated-APIs.patch
-FROMLIST-compiler_types-mark-__compiletime_assert-failure-as-__noreturn.patch
 UPSTREAM-arm64-cpufeature-Export-this_cpu_has_cap-helper.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch

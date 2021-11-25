@@ -1010,7 +1010,7 @@ diff --git a/kernel/module.c b/kernel/module.c
  	module_memfree(mod->core_layout.base);
  }
  
-@@ -3587,7 +3599,15 @@ static void module_deallocate(struct module *mod, struct load_info *info)
+@@ -3626,7 +3638,15 @@ static void module_deallocate(struct module *mod, struct load_info *info)
  {
  	percpu_modfree(mod);
  	module_arch_freeing_init(mod);
@@ -1026,7 +1026,7 @@ diff --git a/kernel/module.c b/kernel/module.c
  	module_memfree(mod->core_layout.base);
  }
  
-@@ -3745,8 +3765,13 @@ static noinline int do_init_module(struct module *mod)
+@@ -3784,8 +3804,13 @@ static noinline int do_init_module(struct module *mod)
  	rcu_assign_pointer(mod->kallsyms, &mod->core_kallsyms);
  #endif
  	module_enable_ro(mod, true);
@@ -1040,7 +1040,7 @@ diff --git a/kernel/module.c b/kernel/module.c
  	mod->init_layout.base = NULL;
  	mod->init_layout.size = 0;
  	mod->init_layout.ro_size = 0;
-@@ -3857,6 +3882,7 @@ static int complete_formation(struct module *mod, struct load_info *info)
+@@ -3896,6 +3921,7 @@ static int complete_formation(struct module *mod, struct load_info *info)
  	module_enable_ro(mod, false);
  	module_enable_nx(mod);
  	module_enable_x(mod);
