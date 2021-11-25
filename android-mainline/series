@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 6cbcc7ab2147d Linux v5.15-12778-g6cbcc7ab2147d
-# Matches android-mainline c75b1d6ae3280 ("Merge 6cbcc7ab2147 ("Merge tag 'scsi-misc' of git://git.kernel.org/pub/scm/linux/kernel/git/jejb/scsi") into android-mainline")
+# Matches android-mainline dd71af64302a7 ("Revert "scsi: ufs: core: Add a compile-time structure size check"")
 # Status: Tested
 #
 ANDROID-Revert-Enable-Werror-by-default-for-all-kernel-builds.patch
@@ -15,6 +15,7 @@ Revert-virtio-scsi-don-t-let-virtio-core-to-validate-used-buffer-length.patch
 Revert-virtio-blk-don-t-let-virtio-core-to-validate-used-length.patch
 Revert-virtio-net-don-t-let-virtio-core-to-validate-used-length.patch
 Revert-virtio_ring-validate-used-buffer-length.patch
+Revert-scsi-ufs-core-Add-a-compile-time-structure-size-check.patch
 _____ANNOTATION-pending-upstream_____.patch
 FROMLIST-fs-Generic-function-to-convert-iocb-to-rw-flags.patch
 UPSTREAM-fuse-fix-matching-of-FUSE_DEV_IOC_CLONE-command.patch
