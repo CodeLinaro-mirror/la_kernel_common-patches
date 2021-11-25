@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream f78e9de80f5ad Linux v5.15-12566-gf78e9de80f5ad
-# Matches android-mainline bd12cf5f2c282 ("Revert "Revert "drm/virtio: implement context init: advertise feature to userspace""")
+# Applies onto upstream 304ac8032d3fa Linux v5.15-12701-g304ac8032d3fa
+# Matches android-mainline 1a51d129e92dd ("Merge 304ac8032d3f ("Merge tag 'drm-next-2021-11-12' of git://anongit.freedesktop.org/drm/drm") into android-mainline")
 # Status: Tested
 #
 ANDROID-Revert-Enable-Werror-by-default-for-all-kernel-builds.patch
