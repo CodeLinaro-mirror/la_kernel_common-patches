@@ -194,9 +194,9 @@ new file mode 100644
 diff --git a/drivers/md/Kconfig b/drivers/md/Kconfig
 --- a/drivers/md/Kconfig
 +++ b/drivers/md/Kconfig
-@@ -642,4 +642,16 @@ config DM_ZONED
- 
- 	  If unsure, say N.
+@@ -652,4 +652,16 @@ config DM_AUDIT
+ 	  Enables audit logging of several security relevant events in the
+ 	  particular device-mapper targets, especially the integrity target.
  
 +config DM_BOW
 +	tristate "Backup block device"
