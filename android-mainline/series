@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream fc661f2dcb7e4 Linux v5.15-13082-gfc661f2dcb7e4
-# Matches android-mainline fcd62521793f9 ("Revert "ANDROID: GKI: update Kconfig options for CONFIG_PREEMPT"")
+# Applies onto upstream 6ea45c57dc176 Linux v5.15-13112-g6ea45c57dc176
+# Matches android-mainline 552f552b625fb ("Merge 6ea45c57dc17 ("Merge tag 'for-linus' of git://git.armlinux.org.uk/~rmk/linux-arm") into android-mainline")
 # Status: Tested
 #
 ANDROID-Revert-Enable-Werror-by-default-for-all-kernel-builds.patch
