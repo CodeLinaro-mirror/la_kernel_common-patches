@@ -39,10 +39,10 @@ diff --git a/drivers/scsi/ufs/ufshcd-crypto.c b/drivers/scsi/ufs/ufshcd-crypto.c
 diff --git a/drivers/scsi/ufs/ufshcd.h b/drivers/scsi/ufs/ufshcd.h
 --- a/drivers/scsi/ufs/ufshcd.h
 +++ b/drivers/scsi/ufs/ufshcd.h
-@@ -589,6 +589,13 @@ enum ufshcd_quirks {
- 	 * This quirk allows only sg entries aligned with page size.
+@@ -601,6 +601,13 @@ enum ufshcd_quirks {
+ 	 * support physical host configuration.
  	 */
- 	UFSHCD_QUIRK_ALIGN_SG_WITH_PAGE_SIZE		= 1 << 14,
+ 	UFSHCD_QUIRK_SKIP_PH_CONFIGURATION		= 1 << 16,
 +
 +	/*
 +	 * This quirk needs to be enabled if the host controller supports inline
