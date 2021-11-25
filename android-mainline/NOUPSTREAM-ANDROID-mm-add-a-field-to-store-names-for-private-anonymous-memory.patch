@@ -602,7 +602,7 @@ diff --git a/mm/mmap.c b/mm/mmap.c
  		if (prev && addr < prev->vm_end)	/* case 4 */
  			err = __vma_adjust(prev, prev->vm_start,
  					 addr, prev->vm_pgoff, NULL, next);
-@@ -1755,7 +1764,7 @@ unsigned long mmap_region(struct file *file, unsigned long addr,
+@@ -1754,7 +1763,7 @@ unsigned long mmap_region(struct file *file, unsigned long addr,
  	 * Can we just expand an old mapping?
  	 */
  	vma = vma_merge(mm, prev, addr, addr + len, vm_flags,
@@ -611,7 +611,7 @@ diff --git a/mm/mmap.c b/mm/mmap.c
  	if (vma)
  		goto out;
  
-@@ -1804,7 +1813,8 @@ unsigned long mmap_region(struct file *file, unsigned long addr,
+@@ -1803,7 +1812,8 @@ unsigned long mmap_region(struct file *file, unsigned long addr,
  		 */
  		if (unlikely(vm_flags != vma->vm_flags && prev)) {
  			merge = vma_merge(mm, prev, vma->vm_start, vma->vm_end, vma->vm_flags,
@@ -621,7 +621,7 @@ diff --git a/mm/mmap.c b/mm/mmap.c
  			if (merge) {
  				/* ->mmap() can change vma->vm_file and fput the original file. So
  				 * fput the vma->vm_file here or we would add an extra fput for file
-@@ -3057,7 +3067,7 @@ static int do_brk_flags(unsigned long addr, unsigned long len, unsigned long fla
+@@ -3056,7 +3066,7 @@ static int do_brk_flags(unsigned long addr, unsigned long len, unsigned long fla
  
  	/* Can we just expand an old private anonymous mapping? */
  	vma = vma_merge(mm, prev, addr, addr + len, flags,
@@ -630,7 +630,7 @@ diff --git a/mm/mmap.c b/mm/mmap.c
  	if (vma)
  		goto out;
  
-@@ -3250,7 +3260,7 @@ struct vm_area_struct *copy_vma(struct vm_area_struct **vmap,
+@@ -3249,7 +3259,7 @@ struct vm_area_struct *copy_vma(struct vm_area_struct **vmap,
  		return NULL;	/* should never get here */
  	new_vma = vma_merge(mm, prev, addr, addr + len, vma->vm_flags,
  			    vma->anon_vma, vma->vm_file, pgoff, vma_policy(vma),

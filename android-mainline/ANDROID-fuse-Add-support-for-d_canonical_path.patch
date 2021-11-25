@@ -35,7 +35,7 @@ diff --git a/fs/fuse/dev.c b/fs/fuse/dev.c
  #include <linux/pagemap.h>
  #include <linux/file.h>
  #include <linux/slab.h>
-@@ -1914,6 +1915,14 @@ static ssize_t fuse_dev_do_write(struct fuse_dev *fud,
+@@ -1920,6 +1921,14 @@ static ssize_t fuse_dev_do_write(struct fuse_dev *fud,
  		err = copy_out_args(cs, req->args, nbytes);
  	fuse_copy_finish(cs);
  
@@ -50,7 +50,7 @@ diff --git a/fs/fuse/dev.c b/fs/fuse/dev.c
  	spin_lock(&fpq->lock);
  	clear_bit(FR_LOCKED, &req->flags);
  	if (!fpq->connected)
-@@ -2242,7 +2251,6 @@ static long fuse_dev_ioctl(struct file *file, unsigned int cmd,
+@@ -2252,7 +2261,6 @@ static long fuse_dev_ioctl(struct file *file, unsigned int cmd,
  	int res;
  	int oldfd;
  	struct fuse_dev *fud = NULL;
@@ -128,7 +128,7 @@ diff --git a/fs/fuse/fuse_i.h b/fs/fuse/fuse_i.h
  };
  
  struct fuse_args_pages {
-@@ -1303,8 +1306,7 @@ void fuse_file_release(struct inode *inode, struct fuse_file *ff,
+@@ -1314,8 +1317,7 @@ void fuse_file_release(struct inode *inode, struct fuse_file *ff,
  		       unsigned int open_flags, fl_owner_t id, bool isdir);
  
  /* passthrough.c */
@@ -167,7 +167,7 @@ diff --git a/fs/fuse/passthrough.c b/fs/fuse/passthrough.c
 diff --git a/include/uapi/linux/fuse.h b/include/uapi/linux/fuse.h
 --- a/include/uapi/linux/fuse.h
 +++ b/include/uapi/linux/fuse.h
-@@ -514,6 +514,7 @@ enum fuse_opcode {
+@@ -519,6 +519,7 @@ enum fuse_opcode {
  	FUSE_SETUPMAPPING	= 48,
  	FUSE_REMOVEMAPPING	= 49,
  	FUSE_SYNCFS		= 50,
@@ -175,7 +175,7 @@ diff --git a/include/uapi/linux/fuse.h b/include/uapi/linux/fuse.h
  
  	/* CUSE specific operations */
  	CUSE_INIT		= 4096,
-@@ -847,14 +848,6 @@ struct fuse_in_header {
+@@ -852,14 +853,6 @@ struct fuse_in_header {
  	uint32_t	padding;
  };
  
@@ -190,7 +190,7 @@ diff --git a/include/uapi/linux/fuse.h b/include/uapi/linux/fuse.h
  struct fuse_out_header {
  	uint32_t	len;
  	int32_t		error;
-@@ -932,8 +925,9 @@ struct fuse_notify_retrieve_in {
+@@ -937,8 +930,9 @@ struct fuse_notify_retrieve_in {
  /* Device ioctls: */
  #define FUSE_DEV_IOC_MAGIC		229
  #define FUSE_DEV_IOC_CLONE		_IOR(FUSE_DEV_IOC_MAGIC, 0, uint32_t)

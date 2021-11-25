@@ -220,7 +220,7 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
 diff --git a/include/linux/rwsem.h b/include/linux/rwsem.h
 --- a/include/linux/rwsem.h
 +++ b/include/linux/rwsem.h
-@@ -32,6 +32,7 @@
+@@ -31,6 +31,7 @@
  #ifdef CONFIG_RWSEM_SPIN_ON_OWNER
  #include <linux/osq_lock.h>
  #endif
@@ -228,7 +228,7 @@ diff --git a/include/linux/rwsem.h b/include/linux/rwsem.h
  
  /*
   * For an uncontended rwsem, count and owner are the only fields a task
-@@ -64,6 +65,7 @@ struct rw_semaphore {
+@@ -63,6 +64,7 @@ struct rw_semaphore {
  #ifdef CONFIG_DEBUG_LOCK_ALLOC
  	struct lockdep_map	dep_map;
  #endif
