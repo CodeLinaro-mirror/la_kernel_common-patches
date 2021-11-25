@@ -2,15 +2,13 @@
 # android-mainline patches
 #
 # Applies onto upstream f78e9de80f5ad Linux v5.15-12566-gf78e9de80f5ad
-# Matches android-mainline 64d2f9bc975f0 ("Merge f78e9de80f5a ("Merge branch 'for-linus' of git://git.kernel.org/pub/scm/linux/kernel/git/dtor/input") into android-mainline")
+# Matches android-mainline bd12cf5f2c282 ("Revert "Revert "drm/virtio: implement context init: advertise feature to userspace""")
 # Status: Tested
 #
 ANDROID-Revert-Enable-Werror-by-default-for-all-kernel-builds.patch
 ANDROID-fix-build-error-in-arch-arm64-include-asm-arch_timer.h.patch
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch
-Revert-drm-virtio-implement-context-init-advertise-feature-to-userspace.patch
-Revert-drm-virtio-implement-context-init-add-virtio_gpu_fence_event.patch
 Revert-of-unittest-Disable-new-dtc-node_name_vs_property_name-and-interrupt_map-warnings.patch
 Revert-kbuild-Enable-DT-schema-checks-for-.dtb-targets.patch
 Revert-virtio-scsi-don-t-let-virtio-core-to-validate-used-buffer-length.patch
