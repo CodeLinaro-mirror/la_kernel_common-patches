@@ -2,8 +2,8 @@
 # android-mainline patches
 #
 # Applies onto upstream fe91c4725aeed Linux v5.15-10643-gfe91c4725aeed
-# Matches android-mainline 8b7cd8f566ef9 ("Merge fe91c4725aee ("Merge tag 'scsi-misc' of git://git.kernel.org/pub/scm/linux/kernel/git/jejb/scsi") into android-mainline")
-# Status: Tested
+# Matches android-mainline aec61197c524e ("ANDROID: db845c_gki.fragment:  Remove CONFIG_LEDS_CLASS_MULTICOLOR as its in gki_defconfig now")
+# Status: Untested
 #
 ANDROID-Revert-Enable-Werror-by-default-for-all-kernel-builds.patch
 ANDROID-fix-build-error-in-arch-arm64-include-asm-arch_timer.h.patch
