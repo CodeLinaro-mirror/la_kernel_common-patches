@@ -35,7 +35,7 @@ Signed-off-by: Eric Biggers <ebiggers@google.com>
 diff --git a/fs/f2fs/f2fs.h b/fs/f2fs/f2fs.h
 --- a/fs/f2fs/f2fs.h
 +++ b/fs/f2fs/f2fs.h
-@@ -4308,7 +4308,11 @@ static inline bool f2fs_force_buffered_io(struct inode *inode,
+@@ -4346,7 +4346,11 @@ static inline bool f2fs_force_buffered_io(struct inode *inode,
  	struct f2fs_sb_info *sbi = F2FS_I_SB(inode);
  	int rw = iov_iter_rw(iter);
  
@@ -46,5 +46,5 @@ diff --git a/fs/f2fs/f2fs.h b/fs/f2fs/f2fs.h
 +		return true;
 +	if (f2fs_compressed_file(inode))
  		return true;
- 	if (f2fs_is_multi_device(sbi))
- 		return true;
+ 
+ 	/* disallow direct IO if any of devices has unaligned blksize */
