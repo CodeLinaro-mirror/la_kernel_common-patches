@@ -66,7 +66,7 @@ diff --git a/Makefile b/Makefile
  
  CFLAGS_GCOV	:= -fprofile-arcs -ftest-coverage
  ifdef CONFIG_CC_IS_GCC
-@@ -1221,8 +1237,10 @@ cmd_link-vmlinux =                                                 \
+@@ -1236,8 +1252,10 @@ cmd_link-vmlinux =                                                 \
  	$(CONFIG_SHELL) $< "$(LD)" "$(KBUILD_LDFLAGS)" "$(LDFLAGS_vmlinux)";    \
  	$(if $(ARCH_POSTLINK), $(MAKE) -f $(ARCH_POSTLINK) $@, true)
  
@@ -77,7 +77,7 @@ diff --git a/Makefile b/Makefile
  
  targets := vmlinux
  
-@@ -1473,7 +1491,9 @@ endif
+@@ -1488,7 +1506,9 @@ endif
  # using awk while concatenating to the final file.
  
  PHONY += modules
@@ -88,7 +88,7 @@ diff --git a/Makefile b/Makefile
  
  cmd_modules_order = $(AWK) '!x[$$0]++' $(real-prereqs) > $@
  
-@@ -1518,8 +1538,8 @@ __modinst_pre:
+@@ -1533,8 +1553,8 @@ __modinst_pre:
  		ln -s $(CURDIR) $(MODLIB)/build ; \
  	fi
  	@sed 's:^:kernel/:' modules.order > $(MODLIB)/modules.order
@@ -99,7 +99,7 @@ diff --git a/Makefile b/Makefile
  
  endif # CONFIG_MODULES
  
-@@ -1806,7 +1826,7 @@ modules_check: $(MODORDER)
+@@ -1821,7 +1841,7 @@ modules_check: $(MODORDER)
  
  quiet_cmd_depmod = DEPMOD  $(MODLIB)
        cmd_depmod = $(CONFIG_SHELL) $(srctree)/scripts/depmod.sh $(DEPMOD) \
@@ -108,7 +108,7 @@ diff --git a/Makefile b/Makefile
  
  modules_install:
  	$(Q)$(MAKE) -f $(srctree)/scripts/Makefile.modinst
-@@ -1885,7 +1905,7 @@ descend: $(build-dirs)
+@@ -1900,7 +1920,7 @@ descend: $(build-dirs)
  $(build-dirs): prepare
  	$(Q)$(MAKE) $(build)=$@ \
  	single-build=$(if $(filter-out $@/, $(filter $@/%, $(KBUILD_SINGLE_TARGETS))),1) \

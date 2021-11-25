@@ -51,9 +51,9 @@ diff --git a/mm/cma.c b/mm/cma.c
  }
 +EXPORT_SYMBOL_GPL(cma_alloc);
  
- /**
-  * cma_release() - release allocated pages
-@@ -581,6 +584,7 @@ bool cma_release(struct cma *cma, const struct page *pages,
+ bool cma_pages_valid(struct cma *cma, const struct page *pages,
+ 		     unsigned long count)
+@@ -597,6 +600,7 @@ bool cma_release(struct cma *cma, const struct page *pages,
  
  	return true;
  }
@@ -61,7 +61,7 @@ diff --git a/mm/cma.c b/mm/cma.c
  
  int cma_for_each_area(int (*it)(struct cma *cma, void *data), void *data)
  {
-@@ -595,3 +599,4 @@ int cma_for_each_area(int (*it)(struct cma *cma, void *data), void *data)
+@@ -611,3 +615,4 @@ int cma_for_each_area(int (*it)(struct cma *cma, void *data), void *data)
  
  	return 0;
  }
@@ -69,7 +69,7 @@ diff --git a/mm/cma.c b/mm/cma.c
 diff --git a/mm/memblock.c b/mm/memblock.c
 --- a/mm/memblock.c
 +++ b/mm/memblock.c
-@@ -1640,6 +1640,7 @@ phys_addr_t __init_memblock memblock_end_of_DRAM(void)
+@@ -1645,6 +1645,7 @@ phys_addr_t __init_memblock memblock_end_of_DRAM(void)
  
  	return (memblock.memory.regions[idx].base + memblock.memory.regions[idx].size);
  }

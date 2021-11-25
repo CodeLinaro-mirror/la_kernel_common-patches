@@ -1,9 +1,9 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream fe91c4725aeed Linux v5.15-10643-gfe91c4725aeed
-# Matches android-mainline aec61197c524e ("ANDROID: db845c_gki.fragment:  Remove CONFIG_LEDS_CLASS_MULTICOLOR as its in gki_defconfig now")
-# Status: Untested
+# Applies onto upstream 512b7931ad056 Linux v5.15-10901-g512b7931ad056
+# Matches android-mainline 53f805b2f1ec5 ("Merge 512b7931ad05 ("Merge branch 'akpm' (patches from Andrew)") into android-mainline")
+# Status: Tested
 #
 ANDROID-Revert-Enable-Werror-by-default-for-all-kernel-builds.patch
 ANDROID-fix-build-error-in-arch-arm64-include-asm-arch_timer.h.patch
@@ -213,3 +213,4 @@ NOUPSTREAM-ANDROID-gki_defconfigs.patch
 _____ANNOTATION-remove-ANNOTATIONS-file_____.patch
 DROP-ME-Nintendo.patch
 DROP-ME-HID.patch
+DROP-ME-MM-reverts.patch

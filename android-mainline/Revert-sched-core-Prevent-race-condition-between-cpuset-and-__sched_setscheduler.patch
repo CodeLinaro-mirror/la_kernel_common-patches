@@ -36,7 +36,7 @@ Signed-off-by: Todd Kjos <tkjos@google.com>
 diff --git a/include/linux/cpuset.h b/include/linux/cpuset.h
 --- a/include/linux/cpuset.h
 +++ b/include/linux/cpuset.h
-@@ -56,8 +56,6 @@ extern void cpuset_init_smp(void);
+@@ -71,8 +71,6 @@ extern void cpuset_init_smp(void);
  extern void cpuset_force_rebuild(void);
  extern void cpuset_update_active_cpus(void);
  extern void cpuset_wait_for_hotplug(void);
@@ -45,7 +45,7 @@ diff --git a/include/linux/cpuset.h b/include/linux/cpuset.h
  extern void cpuset_cpus_allowed(struct task_struct *p, struct cpumask *mask);
  extern bool cpuset_cpus_allowed_fallback(struct task_struct *p);
  extern nodemask_t cpuset_mems_allowed(struct task_struct *p);
-@@ -179,9 +177,6 @@ static inline void cpuset_update_active_cpus(void)
+@@ -196,9 +194,6 @@ static inline void cpuset_update_active_cpus(void)
  
  static inline void cpuset_wait_for_hotplug(void) { }
  
@@ -58,7 +58,7 @@ diff --git a/include/linux/cpuset.h b/include/linux/cpuset.h
 diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
 --- a/kernel/cgroup/cpuset.c
 +++ b/kernel/cgroup/cpuset.c
-@@ -349,17 +349,6 @@ static struct cpuset top_cpuset = {
+@@ -356,17 +356,6 @@ static struct cpuset top_cpuset = {
   */
  
  DEFINE_STATIC_PERCPU_RWSEM(cpuset_rwsem);

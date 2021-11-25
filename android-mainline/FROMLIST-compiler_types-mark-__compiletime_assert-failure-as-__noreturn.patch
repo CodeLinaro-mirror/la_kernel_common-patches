@@ -31,7 +31,7 @@ Signed-off-by: Greg Kroah-Hartman <gregkh@google.com>
 diff --git a/include/linux/compiler_types.h b/include/linux/compiler_types.h
 --- a/include/linux/compiler_types.h
 +++ b/include/linux/compiler_types.h
-@@ -293,7 +293,13 @@ struct ftrace_likely_data {
+@@ -305,7 +305,13 @@ struct ftrace_likely_data {
  #ifdef __OPTIMIZE__
  # define __compiletime_assert(condition, msg, prefix, suffix)		\
  	do {								\
