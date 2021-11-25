@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 512b7931ad056 Linux v5.15-10901-g512b7931ad056
-# Matches android-mainline 53f805b2f1ec5 ("Merge 512b7931ad05 ("Merge branch 'akpm' (patches from Andrew)") into android-mainline")
+# Matches android-mainline baabe599de8c3 ("ANDROID: GKI: remove CONFIG_HARDENED_USERCOPY_FALLBACK from gki defconfig")
 # Status: Tested
 #
 ANDROID-Revert-Enable-Werror-by-default-for-all-kernel-builds.patch
