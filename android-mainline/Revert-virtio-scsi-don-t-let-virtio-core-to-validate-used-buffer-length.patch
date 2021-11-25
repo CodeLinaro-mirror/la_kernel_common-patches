@@ -15,7 +15,7 @@ Change-Id: I4a65b7a1126126cffa1e50ace4f1c77a05a23f55
 diff --git a/drivers/scsi/virtio_scsi.c b/drivers/scsi/virtio_scsi.c
 --- a/drivers/scsi/virtio_scsi.c
 +++ b/drivers/scsi/virtio_scsi.c
-@@ -978,7 +978,6 @@ static unsigned int features[] = {
+@@ -977,7 +977,6 @@ static unsigned int features[] = {
  static struct virtio_driver virtio_scsi_driver = {
  	.feature_table = features,
  	.feature_table_size = ARRAY_SIZE(features),
