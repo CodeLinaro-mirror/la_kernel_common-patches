@@ -275,6 +275,7 @@ function process_merge_commit()
 {
     local commit=${1}
 
+    # Here ${commit} is the Android merge commit and ${parent_commit} is the upstream one
     parent_commit=$(git show --no-patch --format="%p" ${commit} | awk '{print $2}')
     parent_commit_desc=$(git describe $parent_commit)
 
