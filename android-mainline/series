@@ -2,9 +2,50 @@
 # android-mainline patches
 #
 # Applies onto upstream 5a1bcbd965341 Linux v5.15-10311-g5a1bcbd965341
-# Matches android-mainline cbf08185402d7 ("Revert "ANDROID: mm: Throttle rss_stat tracepoint"")
+# Matches android-mainline 8c1e859656c91 ("Revert "Merge 0cc82d617acf ("Merge branch 'for-5.16/nintendo' into for-linus") into android-mainline"")
 # Status: Untested
 #
+HID-multitouch-disable-sticky-fingers-for-UPERFECT-Y.patch
+HID-u2fzero-clarify-error-check-and-length-calculations.patch
+HID-u2fzero-properly-handle-timeouts-in-usb_submit_urb.patch
+HID-amd_sfh-switch-from-pci_-to-dma_-API.patch
+HID-amd_sfh-Use-dma_set_mask_and_coherent.patch
+HID-amd_sfh-switch-from-pci_-to-dev_-API.patch
+HID-amd_sfh-Update-Copyright-details.patch
+HID-apple-Eliminate-obsolete-IR-receiver-quirks.patch
+HID-apple-Rename-MAGIC_KEYBOARD_ANSI-to-MAGIC_KEYBOARD_2015.patch
+HID-apple-Add-support-for-the-2021-Magic-Keyboard.patch
+HID-apple-Bring-back-flag-for-Apple-tilde-key-quirk.patch
+HID-hid-asus.c-Maps-key-0x35-display-off-to-KEY_SCREENLOCK.patch
+HID-core-add-TransducerSerialNumber2.patch
+HID-hid-debug-clean-up-snprintf-checks-in-hid_resolv_usage.patch
+HID-cougar-Make-use-of-the-helper-function-devm_add_action_or_reset.patch
+HID-playstation-expose-DualSense-lightbar-through-a-multi-color-LED.patch
+leds-add-new-LED_FUNCTION_PLAYER-for-player-LEDs-for-game-controllers.patch
+HID-playstation-expose-DualSense-player-LEDs-through-LED-class.patch
+HID-playstation-fix-return-from-dualsense_player_led_set_brightness.patch
+HID-playstation-require-multicolor-LED-functionality.patch
+HID-nintendo-add-nintendo-switch-controller-driver.patch
+HID-nintendo-add-player-led-support.patch
+HID-nintendo-add-power-supply-support.patch
+HID-nintendo-add-home-led-support.patch
+HID-nintendo-add-rumble-support.patch
+HID-nintendo-improve-subcommand-reliability.patch
+HID-nintendo-send-subcommands-after-receiving-input-report.patch
+HID-nintendo-patch-hw-version-for-userspace-HID-mappings.patch
+HID-nintendo-reduce-device-removal-subcommand-errors.patch
+HID-nintendo-set-controller-uniq-to-MAC.patch
+HID-nintendo-add-support-for-charging-grip.patch
+HID-nintendo-add-support-for-reading-user-calibration.patch
+HID-nintendo-add-IMU-support.patch
+HID-nintendo-improve-rumble-performance-and-stability.patch
+HID-nintendo-ratelimit-subcommands-and-rumble.patch
+HID-nintendo-prevent-needless-queueing-of-the-rumble-worker.patch
+HID-nintendo-fix-Werror-build.patch
+HID-u2fzero-Support-NitroKey-U2F-revision-of-the-device.patch
+HID-wacom-Shrink-critical-section-in-wacom_add_shared_data.patch
+HID-wacom-Make-use-of-the-helper-function-devm_add_action_or_reset.patch
+HID-Add-support-for-side-buttons-of-Xiaomi-Mi-Dual-Mode-Wireless-Mouse-Silent.patch
 ANDROID-Revert-Enable-Werror-by-default-for-all-kernel-builds.patch
 ANDROID-fix-build-error-in-arch-arm64-include-asm-arch_timer.h.patch
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -30,7 +71,6 @@ FROMLIST-fuse-Introduce-passthrough-for-mmap.patch
 FROMLIST-fuse-Allocate-unlikely-used-ioctl-number-for-passthrough-V1.patch
 ONHOLD-FROMLIST-dma-buf-dma-heap-Keep-track-of-the-heap-device-struct.patch
 ONHOLD-FROMLIST-dma-buf-system_heap-Add-a-system-uncached-heap-re-using-the-system-heap.patch
-FROMLIST-HID-nintendo-add-nintendo-switch-controller-driver.patch
 FROMLIST-sign-file-Use-OpenSSL-provided-define-to-compile-out-deprecated-APIs.patch
 FROMLIST-compiler_types-mark-__compiletime_assert-failure-as-__noreturn.patch
 UPSTREAM-arm64-cpufeature-Export-this_cpu_has_cap-helper.patch
