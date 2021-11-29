@@ -597,7 +597,7 @@ diff --git a/kernel/locking/rwsem.c b/kernel/locking/rwsem.c
  
  /*
   * The least significant 2 bits of the owner value has the following
-@@ -979,6 +980,7 @@ rwsem_down_read_slowpath(struct rw_semaphore *sem, long count, unsigned int stat
+@@ -1024,6 +1025,7 @@ rwsem_down_read_slowpath(struct rw_semaphore *sem, long count, unsigned int stat
  	wake_up_q(&wake_q);
  
  	/* wait to be given the lock */
@@ -605,7 +605,7 @@ diff --git a/kernel/locking/rwsem.c b/kernel/locking/rwsem.c
  	for (;;) {
  		set_current_state(state);
  		if (!smp_load_acquire(&waiter.task)) {
-@@ -998,6 +1000,7 @@ rwsem_down_read_slowpath(struct rw_semaphore *sem, long count, unsigned int stat
+@@ -1043,6 +1045,7 @@ rwsem_down_read_slowpath(struct rw_semaphore *sem, long count, unsigned int stat
  	}
  
  	__set_current_state(TASK_RUNNING);
@@ -613,38 +613,37 @@ diff --git a/kernel/locking/rwsem.c b/kernel/locking/rwsem.c
  	lockevent_inc(rwsem_rlock);
  	return sem;
  
-@@ -1009,6 +1012,7 @@ rwsem_down_read_slowpath(struct rw_semaphore *sem, long count, unsigned int stat
- 	}
+@@ -1050,6 +1053,7 @@ rwsem_down_read_slowpath(struct rw_semaphore *sem, long count, unsigned int stat
+ 	rwsem_del_waiter(sem, &waiter);
  	raw_spin_unlock_irq(&sem->wait_lock);
  	__set_current_state(TASK_RUNNING);
 +	trace_android_vh_rwsem_read_wait_finish(sem);
  	lockevent_inc(rwsem_rlock_fail);
  	return ERR_PTR(-EINTR);
  }
-@@ -1081,6 +1085,7 @@ rwsem_down_write_slowpath(struct rw_semaphore *sem, int state)
+@@ -1117,6 +1121,7 @@ rwsem_down_write_slowpath(struct rw_semaphore *sem, int state)
  
  wait:
  	/* wait until we successfully acquire the lock */
 +	trace_android_vh_rwsem_write_wait_start(sem);
  	set_current_state(state);
  	for (;;) {
- 		if (rwsem_try_write_lock(sem, wstate)) {
-@@ -1147,6 +1152,7 @@ rwsem_down_write_slowpath(struct rw_semaphore *sem, int state)
+ 		if (rwsem_try_write_lock(sem, &waiter)) {
+@@ -1155,12 +1160,14 @@ rwsem_down_write_slowpath(struct rw_semaphore *sem, int state)
  		raw_spin_lock_irq(&sem->wait_lock);
  	}
  	__set_current_state(TASK_RUNNING);
 +	trace_android_vh_rwsem_write_wait_finish(sem);
- 	list_del(&waiter.list);
  	raw_spin_unlock_irq(&sem->wait_lock);
  	lockevent_inc(rwsem_wlock);
-@@ -1155,6 +1161,7 @@ rwsem_down_write_slowpath(struct rw_semaphore *sem, int state)
+ 	return sem;
  
  out_nolock:
  	__set_current_state(TASK_RUNNING);
 +	trace_android_vh_rwsem_write_wait_finish(sem);
  	raw_spin_lock_irq(&sem->wait_lock);
- 	list_del(&waiter.list);
- 
+ 	rwsem_del_waiter(sem, &waiter);
+ 	if (!list_empty(&sem->wait_list))
 diff --git a/kernel/sched/core.c b/kernel/sched/core.c
 --- a/kernel/sched/core.c
 +++ b/kernel/sched/core.c
@@ -907,7 +906,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  	show_stack(p, NULL, KERN_INFO);
  	put_task_stack(p);
  }
-@@ -9113,6 +9173,7 @@ int sched_cpu_starting(unsigned int cpu)
+@@ -9109,6 +9169,7 @@ int sched_cpu_starting(unsigned int cpu)
  	sched_core_cpu_starting(cpu);
  	sched_rq_cpu_starting(cpu);
  	sched_tick_start(cpu);
@@ -915,7 +914,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  	return 0;
  }
  
-@@ -9186,6 +9247,8 @@ int sched_cpu_dying(unsigned int cpu)
+@@ -9182,6 +9243,8 @@ int sched_cpu_dying(unsigned int cpu)
  	}
  	rq_unlock_irqrestore(rq, &rf);
  
@@ -924,7 +923,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  	calc_load_migrate(rq);
  	update_max_interval();
  	hrtick_clear(rq);
-@@ -9531,6 +9594,8 @@ void __might_resched(const char *file, int line, unsigned int offsets)
+@@ -9527,6 +9590,8 @@ void __might_resched(const char *file, int line, unsigned int offsets)
  	print_preempt_disable_ip(offsets & MIGHT_RESCHED_PREEMPT_MASK,
  				 preempt_disable_ip);
  
@@ -933,7 +932,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  	dump_stack();
  	add_taint(TAINT_WARN, LOCKDEP_STILL_OK);
  }
-@@ -9910,6 +9975,7 @@ static int cpu_cgroup_css_online(struct cgroup_subsys_state *css)
+@@ -9906,6 +9971,7 @@ static int cpu_cgroup_css_online(struct cgroup_subsys_state *css)
  	mutex_unlock(&uclamp_mutex);
  #endif
  
@@ -941,7 +940,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  	return 0;
  }
  
-@@ -9975,6 +10041,9 @@ static int cpu_cgroup_can_attach(struct cgroup_taskset *tset)
+@@ -9971,6 +10037,9 @@ static int cpu_cgroup_can_attach(struct cgroup_taskset *tset)
  		if (ret)
  			break;
  	}
@@ -951,7 +950,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  	return ret;
  }
  
-@@ -9985,6 +10054,8 @@ static void cpu_cgroup_attach(struct cgroup_taskset *tset)
+@@ -9981,6 +10050,8 @@ static void cpu_cgroup_attach(struct cgroup_taskset *tset)
  
  	cgroup_taskset_for_each(task, css, tset)
  		sched_move_task(task);

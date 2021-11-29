@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 3498e7f2bb415 Linux v5.16-rc2-400-g3498e7f2bb415
-# Matches android-mainline 396a501b17436 ("Revert "ANDROID: rwsem: Add vendor hook to the rw-semaphore"")
+# Applies onto upstream d58071a8a76d7 Linux v5.16-rc3
+# Matches android-mainline b9afdfa1e93a7 ("Merge tag 'v5.16-rc3' into android-mainline")
 # Status: Tested
 #
 ANDROID-Revert-Enable-Werror-by-default-for-all-kernel-builds.patch
@@ -11,11 +11,6 @@ Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch
 Revert-of-unittest-Disable-new-dtc-node_name_vs_property_name-and-interrupt_map-warnings.patch
 Revert-kbuild-Enable-DT-schema-checks-for-.dtb-targets.patch
-Revert-virtio-scsi-don-t-let-virtio-core-to-validate-used-buffer-length.patch
-Revert-virtio-blk-don-t-let-virtio-core-to-validate-used-length.patch
-Revert-virtio-net-don-t-let-virtio-core-to-validate-used-length.patch
-Revert-virtio_ring-validate-used-buffer-length.patch
-Revert-vsock-virtio-suppress-used-length-validation.patch
 Revert-scsi-ufs-core-Add-a-compile-time-structure-size-check.patch
 Revert-Merge-0cc82d617acf-Merge-branch-for-5.16-nintendo-into-for-linus-into-android-mainline.patch
 _____ANNOTATION-pending-upstream_____.patch
