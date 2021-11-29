@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 5f53fa508db09 Linux v5.16-rc2-82-g5f53fa508db09
-# Matches android-mainline 01566e583b4a5 ("ANDROID: usb: gadget: f_accessory: Mitgate handling of non-existent USB request")
+# Applies onto upstream a4849f6000e29 Linux v5.16-rc2-162-ga4849f6000e29
+# Matches android-mainline 49224f4b62e93 ("Merge a4849f6000e2 ("Merge tag 'drm-fixes-2021-11-26' of git://anongit.freedesktop.org/drm/drm") into android-mainline")
 # Status: Tested
 #
 ANDROID-Revert-Enable-Werror-by-default-for-all-kernel-builds.patch
