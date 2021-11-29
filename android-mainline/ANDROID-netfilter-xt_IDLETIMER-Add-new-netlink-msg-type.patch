@@ -31,8 +31,8 @@ Signed-off-by: Alistair Delva <adelva@google.com>
 Signed-off-by: Matthias Maennich <maennich@google.com>
 ---
  include/uapi/linux/netfilter/xt_IDLETIMER.h |   2 +-
- net/netfilter/xt_IDLETIMER.c                | 303 ++++++++++++++++++--
- 2 files changed, 279 insertions(+), 26 deletions(-)
+ net/netfilter/xt_IDLETIMER.c                | 299 ++++++++++++++++++--
+ 2 files changed, 277 insertions(+), 24 deletions(-)
 
 diff --git a/include/uapi/linux/netfilter/xt_IDLETIMER.h b/include/uapi/linux/netfilter/xt_IDLETIMER.h
 --- a/include/uapi/linux/netfilter/xt_IDLETIMER.h
@@ -182,7 +182,7 @@ diff --git a/net/netfilter/xt_IDLETIMER.c b/net/netfilter/xt_IDLETIMER.c
  
  	mutex_lock(&list_mutex);
  
-@@ -78,16 +181,20 @@ static ssize_t idletimer_tg_show(struct device *dev,
+@@ -78,15 +181,19 @@ static ssize_t idletimer_tg_show(struct device *dev,
  			time_diff = ktimespec.tv_sec;
  		} else {
  			expires = timer->timer.expires;
@@ -194,19 +194,16 @@ diff --git a/net/netfilter/xt_IDLETIMER.c b/net/netfilter/xt_IDLETIMER.c
  	mutex_unlock(&list_mutex);
  
 -	if (time_after(expires, jiffies) || ktimespec.tv_sec > 0)
--		return snprintf(buf, PAGE_SIZE, "%ld\n", time_diff);
 +	if (time_after(expires, now) || ktimespec.tv_sec > 0)
-+		return scnprintf(buf, PAGE_SIZE, "%ld\n", time_diff);
+ 		return sysfs_emit(buf, "%ld\n", time_diff);
  
--	return snprintf(buf, PAGE_SIZE, "0\n");
 +	if (timer->send_nl_msg)
-+		return scnprintf(buf, PAGE_SIZE, "0 %d\n",
-+				 jiffies_to_msecs(now - expires) / 1000);
++		return sysfs_emit(buf, "0 %d\n",
++				  jiffies_to_msecs(now - expires) / 1000);
 +
-+	return scnprintf(buf, PAGE_SIZE, "0\n");
+ 	return sysfs_emit(buf, "0\n");
  }
  
- static void idletimer_tg_work(struct work_struct *work)
 @@ -96,6 +203,9 @@ static void idletimer_tg_work(struct work_struct *work)
  						  work);
  
