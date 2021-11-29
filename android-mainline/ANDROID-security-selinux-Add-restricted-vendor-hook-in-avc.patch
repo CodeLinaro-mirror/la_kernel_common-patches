@@ -27,7 +27,7 @@ Change-Id: Idbebeca926c2cb407264f2872b032e1f18462697
 diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
 --- a/drivers/android/vendor_hooks.c
 +++ b/drivers/android/vendor_hooks.c
-@@ -36,9 +36,11 @@
+@@ -35,9 +35,11 @@
  #include <trace/hooks/pm_domain.h>
  #include <trace/hooks/cpuidle_psci.h>
  #include <trace/hooks/vmscan.h>
@@ -39,7 +39,7 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
  #include <trace/hooks/syscall_check.h>
  
  /*
-@@ -176,6 +178,10 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_dequeue_entity);
+@@ -167,6 +169,10 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_dequeue_entity);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_entity_tick);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_enqueue_task_fair);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_dequeue_task_fair);
@@ -50,7 +50,7 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_commit_creds);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_exit_creds);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_override_creds);
-@@ -184,5 +190,6 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_set_memory_nx);
+@@ -175,5 +181,6 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_set_memory_nx);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_set_memory_rw);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_set_module_permit_before_init);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_set_module_permit_after_init);
