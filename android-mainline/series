@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream c5c17547b7789 Linux v5.16-rc2-344-gc5c17547b7789
-# Matches android-mainline 93c3c45e5af61 ("Revert "vsock/virtio: suppress used length validation"")
+# Applies onto upstream 3498e7f2bb415 Linux v5.16-rc2-400-g3498e7f2bb415
+# Matches android-mainline d6700f3d1c76e ("Merge 3498e7f2bb41 ("Merge tag '5.16-rc2-ksmbd-fixes' of git://git.samba.org/ksmbd") into android-mainline")
 # Status: Tested
 #
 ANDROID-Revert-Enable-Werror-by-default-for-all-kernel-builds.patch
