@@ -22,7 +22,8 @@ Change-Id: I2f06b2b79dbcbf197cb23d68b3c2f6786191e19d
 Signed-off-by: Matthias Maennich <maennich@google.com>
 ---
  BUILD.bazel | 22 ++++++++++++++++++++++
- 1 file changed, 22 insertions(+)
+ Makefile    |  4 ++++
+ 2 files changed, 26 insertions(+)
  create mode 100644 BUILD.bazel
 
 diff --git a/BUILD.bazel b/BUILD.bazel
@@ -52,3 +53,17 @@ new file mode 100644
 +load("//build/kleaf:common_kernels.bzl", "define_common_kernels")
 +
 +define_common_kernels()
+diff --git a/Makefile b/Makefile
+--- a/Makefile
++++ b/Makefile
+@@ -149,6 +149,10 @@ endif
+ 
+ mixed-build-prefix = $(if $(KBUILD_MIXED_TREE),$(KBUILD_MIXED_TREE)/)
+ export KBUILD_MIXED_TREE
++# This is a hack for kleaf to set mixed-build-prefix within the execution of a make rule, e.g.
++# within __modinst_pre.
++# TODO(b/205893923): Revert this hack once it is properly handled.
++export mixed-build-prefix
+ 
+ # Kbuild will save output files in the current working directory.
+ # This does not need to match to the root of the kernel source tree.
