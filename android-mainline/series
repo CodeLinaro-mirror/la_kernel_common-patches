@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream d58071a8a76d7 Linux v5.16-rc3
-# Matches android-mainline e80a44109f3f1 ("ANDROID: Kleaf: Fix build by exporting mixed-build-prefix")
+# Applies onto upstream 5f58da2befa58 Linux v5.16-rc3-227-g5f58da2befa58
+# Matches android-mainline 364e52ade6429 ("Merge 5f58da2befa5 ("Merge tag 'drm-fixes-2021-12-03-1' of git://anongit.freedesktop.org/drm/drm") into android-mainline")
 # Status: Tested
 #
 ANDROID-Revert-Enable-Werror-by-default-for-all-kernel-builds.patch
