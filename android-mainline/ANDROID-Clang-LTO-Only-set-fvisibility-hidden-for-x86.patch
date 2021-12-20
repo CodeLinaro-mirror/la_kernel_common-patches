@@ -19,7 +19,7 @@ Change-Id: If6011ad739ecccd23a92cfa2f9fd43084f9a0b4f
 diff --git a/Makefile b/Makefile
 --- a/Makefile
 +++ b/Makefile
-@@ -900,7 +900,13 @@ KBUILD_LDFLAGS	+= --thinlto-cache-dir=$(extmod_prefix).thinlto-cache
+@@ -899,7 +899,13 @@ KBUILD_LDFLAGS	+= --thinlto-cache-dir=$(extmod_prefix).thinlto-cache
  else
  CC_FLAGS_LTO	:= -flto
  endif
