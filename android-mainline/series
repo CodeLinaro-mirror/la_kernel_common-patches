@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 79a72162048e4 Linux v5.16-rc3-277-g79a72162048e4
-# Matches android-mainline 16fb106305abb ("Merge 79a72162048e ("Merge tag 'xfs-5.16-fixes-2' of git://git.kernel.org/pub/scm/fs/xfs/xfs-linux") into android-mainline")
+# Matches android-mainline 3231c334dde8d ("Revert "ANDROID: usb: typec: tcpm: Add chip level callback to check for contaminant"")
 # Status: Tested
 #
 ANDROID-Revert-Enable-Werror-by-default-for-all-kernel-builds.patch
@@ -105,7 +105,6 @@ NOUPSTREAM-ANDROID-usb-gadget-configfs-Add-Uevent-to-notify-userspace.patch
 NOUPSTREAM-ANDROID-usb-gadget-f_accessory-Add-Android-Accessory-function.patch
 NOUPSTREAM-ANDROID-usb-gadget-f_midi-create-F_midi-device.patch
 NOUPSTREAM-ANDROID-usb-gadget-f_audio_source-New-gadget-driver-for-audio-output.patch
-NOUPSTREAM-ANDROID-usb-typec-tcpm-Add-chip-level-callback-to-check-for-contaminant.patch
 _____ANNOTATION-graphics-changes_____.patch
 ANDROID-Allow-DRM_IOCTL_MODE_-_DUMB-for-render-clients.patch
 NOUPSTREAM-ANDROID-include-drm-increase-DRM-max-property-count-to-64.patch
