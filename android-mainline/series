@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 5f58da2befa58 Linux v5.16-rc3-227-g5f58da2befa58
-# Matches android-mainline 0bb784e62322f ("ANDROID: sched: Make uclamp changes depend on CAP_SYS_NICE")
+# Applies onto upstream 12119cfa1052d Linux v5.16-rc3-258-g12119cfa1052d
+# Matches android-mainline d317f599f1794 ("Merge 12119cfa1052 ("Merge tag 'vfio-v5.16-rc4' of git://github.com/awilliam/linux-vfio") into android-mainline")
 # Status: Tested
 #
 ANDROID-Revert-Enable-Werror-by-default-for-all-kernel-builds.patch
