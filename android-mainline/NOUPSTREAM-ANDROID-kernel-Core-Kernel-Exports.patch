@@ -426,7 +426,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  /**
   * available_idle_cpu - is a given CPU idle for enqueuing work.
-@@ -7548,11 +7565,13 @@ int sched_setscheduler(struct task_struct *p, int policy,
+@@ -7552,11 +7569,13 @@ int sched_setscheduler(struct task_struct *p, int policy,
  {
  	return _sched_setscheduler(p, policy, param, true);
  }
@@ -440,7 +440,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  int sched_setattr_nocheck(struct task_struct *p, const struct sched_attr *attr)
  {
-@@ -7578,6 +7597,7 @@ int sched_setscheduler_nocheck(struct task_struct *p, int policy,
+@@ -7582,6 +7601,7 @@ int sched_setscheduler_nocheck(struct task_struct *p, int policy,
  {
  	return _sched_setscheduler(p, policy, param, false);
  }
@@ -448,7 +448,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  /*
   * SCHED_FIFO is a broken scheduler model; that is, it is fundamentally
-@@ -9305,7 +9325,9 @@ int in_sched_functions(unsigned long addr)
+@@ -9309,7 +9329,9 @@ int in_sched_functions(unsigned long addr)
   * Every task in system belongs to this group at bootup.
   */
  struct task_group root_task_group;

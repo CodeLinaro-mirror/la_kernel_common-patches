@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 5f58da2befa58 Linux v5.16-rc3-227-g5f58da2befa58
-# Matches android-mainline 364e52ade6429 ("Merge 5f58da2befa5 ("Merge tag 'drm-fixes-2021-12-03-1' of git://anongit.freedesktop.org/drm/drm") into android-mainline")
+# Matches android-mainline 0bb784e62322f ("ANDROID: sched: Make uclamp changes depend on CAP_SYS_NICE")
 # Status: Tested
 #
 ANDROID-Revert-Enable-Werror-by-default-for-all-kernel-builds.patch
@@ -56,6 +56,7 @@ _____ANNOTATION-scheduler-changes_____.patch
 NOUPSTREAM-ANDROID-sched-Unconditionally-honor-sync-flag-for-energy-aware-wakeups.patch
 NOUPSTREAM-ANDROID-sched-core-Add-a-latency-sensitive-flag-to-uclamp.patch
 NOUPSTREAM-ANDROID-sched-Introduce-uclamp-latency-and-boost-wrapper.patch
+ANDROID-sched-Make-uclamp-changes-depend-on-CAP_SYS_NICE.patch
 NOUPSTREAM-ANDROID-sched-fair-Bias-EAS-placement-for-latency.patch
 NOUPSTREAM-ANDROID-sched-Allow-EAS-without-schedutil.patch
 NOUPSTREAM-ANDROID-trace-sched-add-sched-blocked-tracepoint-which-dumps-out-context-of-sleep.patch
