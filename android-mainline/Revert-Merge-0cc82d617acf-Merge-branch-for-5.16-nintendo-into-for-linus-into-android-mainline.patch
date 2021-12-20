@@ -11,11 +11,8 @@ Change-Id: I796a9631d7b7a279b059e8c4093b2083812fc556
  drivers/hid/hid-ids.h      |    1 -
  drivers/hid/hid-nintendo.c | 1846 ++++--------------------------------
  drivers/input/joydev.c     |   10 -
- include/linux/gfp.h        |    4 +-
- include/linux/percpu.h     |    6 +-
- include/linux/slab.h       |   77 +-
- include/linux/vmalloc.h    |   22 +-
- 8 files changed, 223 insertions(+), 1756 deletions(-)
+ include/linux/slab.h       |   61 +-
+ 5 files changed, 199 insertions(+), 1732 deletions(-)
 
 diff --git a/drivers/hid/Kconfig b/drivers/hid/Kconfig
 --- a/drivers/hid/Kconfig
@@ -2351,44 +2348,6 @@ diff --git a/drivers/input/joydev.c b/drivers/input/joydev.c
  	{ /* sentinel */ }
  };
  
-diff --git a/include/linux/gfp.h b/include/linux/gfp.h
---- a/include/linux/gfp.h
-+++ b/include/linux/gfp.h
-@@ -622,9 +622,9 @@ static inline struct folio *folio_alloc(gfp_t gfp, unsigned int order)
- extern unsigned long __get_free_pages(gfp_t gfp_mask, unsigned int order);
- extern unsigned long get_zeroed_page(gfp_t gfp_mask);
- 
--void *alloc_pages_exact(size_t size, gfp_t gfp_mask) __alloc_size(1);
-+void *alloc_pages_exact(size_t size, gfp_t gfp_mask);
- void free_pages_exact(void *virt, size_t size);
--__meminit void *alloc_pages_exact_nid(int nid, size_t size, gfp_t gfp_mask) __alloc_size(1);
-+void * __meminit alloc_pages_exact_nid(int nid, size_t size, gfp_t gfp_mask);
- 
- #define __get_free_page(gfp_mask) \
- 		__get_free_pages((gfp_mask), 0)
-diff --git a/include/linux/percpu.h b/include/linux/percpu.h
---- a/include/linux/percpu.h
-+++ b/include/linux/percpu.h
-@@ -122,7 +122,7 @@ extern int __init pcpu_page_first_chunk(size_t reserved_size,
- 				pcpu_fc_populate_pte_fn_t populate_pte_fn);
- #endif
- 
--extern void __percpu *__alloc_reserved_percpu(size_t size, size_t align) __alloc_size(1);
-+extern void __percpu *__alloc_reserved_percpu(size_t size, size_t align);
- extern bool __is_kernel_percpu_address(unsigned long addr, unsigned long *can_addr);
- extern bool is_kernel_percpu_address(unsigned long addr);
- 
-@@ -130,8 +130,8 @@ extern bool is_kernel_percpu_address(unsigned long addr);
- extern void __init setup_per_cpu_areas(void);
- #endif
- 
--extern void __percpu *__alloc_percpu_gfp(size_t size, size_t align, gfp_t gfp) __alloc_size(1);
--extern void __percpu *__alloc_percpu(size_t size, size_t align) __alloc_size(1);
-+extern void __percpu *__alloc_percpu_gfp(size_t size, size_t align, gfp_t gfp);
-+extern void __percpu *__alloc_percpu(size_t size, size_t align);
- extern void free_percpu(void __percpu *__pdata);
- extern phys_addr_t per_cpu_ptr_to_phys(void *addr);
- 
 diff --git a/include/linux/slab.h b/include/linux/slab.h
 --- a/include/linux/slab.h
 +++ b/include/linux/slab.h
@@ -2574,7 +2533,7 @@ diff --git a/include/linux/slab.h b/include/linux/slab.h
  {
  	return kmalloc(size, flags | __GFP_ZERO);
  }
-@@ -730,26 +725,26 @@ static inline __alloc_size(1) void *kzalloc(size_t size, gfp_t flags)
+@@ -730,7 +725,7 @@ static inline __alloc_size(1) void *kzalloc(size_t size, gfp_t flags)
   * @flags: the type of memory to allocate (see kmalloc).
   * @node: memory node from which to allocate
   */
@@ -2583,80 +2542,3 @@ diff --git a/include/linux/slab.h b/include/linux/slab.h
  {
  	return kmalloc_node(size, flags | __GFP_ZERO, node);
  }
- 
--extern void *kvmalloc_node(size_t size, gfp_t flags, int node) __alloc_size(1);
--static inline __alloc_size(1) void *kvmalloc(size_t size, gfp_t flags)
-+extern void *kvmalloc_node(size_t size, gfp_t flags, int node);
-+static inline void *kvmalloc(size_t size, gfp_t flags)
- {
- 	return kvmalloc_node(size, flags, NUMA_NO_NODE);
- }
--static inline __alloc_size(1) void *kvzalloc_node(size_t size, gfp_t flags, int node)
-+static inline void *kvzalloc_node(size_t size, gfp_t flags, int node)
- {
- 	return kvmalloc_node(size, flags | __GFP_ZERO, node);
- }
--static inline __alloc_size(1) void *kvzalloc(size_t size, gfp_t flags)
-+static inline void *kvzalloc(size_t size, gfp_t flags)
- {
- 	return kvmalloc(size, flags | __GFP_ZERO);
- }
- 
--static inline __alloc_size(1, 2) void *kvmalloc_array(size_t n, size_t size, gfp_t flags)
-+static inline void *kvmalloc_array(size_t n, size_t size, gfp_t flags)
- {
- 	size_t bytes;
- 
-@@ -759,13 +754,13 @@ static inline __alloc_size(1, 2) void *kvmalloc_array(size_t n, size_t size, gfp
- 	return kvmalloc(bytes, flags);
- }
- 
--static inline __alloc_size(1, 2) void *kvcalloc(size_t n, size_t size, gfp_t flags)
-+static inline void *kvcalloc(size_t n, size_t size, gfp_t flags)
- {
- 	return kvmalloc_array(n, size, flags | __GFP_ZERO);
- }
- 
--extern void *kvrealloc(const void *p, size_t oldsize, size_t newsize, gfp_t flags)
--		      __alloc_size(3);
-+extern void *kvrealloc(const void *p, size_t oldsize, size_t newsize,
-+		gfp_t flags);
- extern void kvfree(const void *addr);
- extern void kvfree_sensitive(const void *addr, size_t len);
- 
-diff --git a/include/linux/vmalloc.h b/include/linux/vmalloc.h
---- a/include/linux/vmalloc.h
-+++ b/include/linux/vmalloc.h
-@@ -136,21 +136,21 @@ static inline void vmalloc_init(void)
- static inline unsigned long vmalloc_nr_pages(void) { return 0; }
- #endif
- 
--extern void *vmalloc(unsigned long size) __alloc_size(1);
--extern void *vzalloc(unsigned long size) __alloc_size(1);
--extern void *vmalloc_user(unsigned long size) __alloc_size(1);
--extern void *vmalloc_node(unsigned long size, int node) __alloc_size(1);
--extern void *vzalloc_node(unsigned long size, int node) __alloc_size(1);
--extern void *vmalloc_32(unsigned long size) __alloc_size(1);
--extern void *vmalloc_32_user(unsigned long size) __alloc_size(1);
--extern void *__vmalloc(unsigned long size, gfp_t gfp_mask) __alloc_size(1);
-+extern void *vmalloc(unsigned long size);
-+extern void *vzalloc(unsigned long size);
-+extern void *vmalloc_user(unsigned long size);
-+extern void *vmalloc_node(unsigned long size, int node);
-+extern void *vzalloc_node(unsigned long size, int node);
-+extern void *vmalloc_32(unsigned long size);
-+extern void *vmalloc_32_user(unsigned long size);
-+extern void *__vmalloc(unsigned long size, gfp_t gfp_mask);
- extern void *__vmalloc_node_range(unsigned long size, unsigned long align,
- 			unsigned long start, unsigned long end, gfp_t gfp_mask,
- 			pgprot_t prot, unsigned long vm_flags, int node,
--			const void *caller) __alloc_size(1);
-+			const void *caller);
- void *__vmalloc_node(unsigned long size, unsigned long align, gfp_t gfp_mask,
--		int node, const void *caller) __alloc_size(1);
--void *vmalloc_no_huge(unsigned long size) __alloc_size(1);
-+		int node, const void *caller);
-+void *vmalloc_no_huge(unsigned long size);
- 
- extern void vfree(const void *addr);
- extern void vfree_atomic(const void *addr);

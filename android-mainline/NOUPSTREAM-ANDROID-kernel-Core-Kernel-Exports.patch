@@ -97,17 +97,19 @@ Signed-off-by: Shaleen Agrawal <shalagra@codeaurora.org>
  kernel/reboot.c             |  1 +
  kernel/sched/core.c         | 26 ++++++++++++++++++++++++--
  kernel/sched/cpufreq.c      |  1 +
+ kernel/sched/cpupri.c       |  1 +
  kernel/sched/cputime.c      |  4 ++++
  kernel/sched/debug.c        |  4 +++-
  kernel/sched/fair.c         |  9 ++++++---
  kernel/sched/pelt.c         |  1 +
+ kernel/sched/rt.c           |  1 +
  kernel/sched/sched.h        |  8 ++++++--
  kernel/softirq.c            |  3 +++
  kernel/stop_machine.c       |  1 +
  kernel/time/tick-sched.c    |  2 ++
  kernel/time/time.c          |  1 +
  kernel/trace/power-traces.c |  4 +++-
- 23 files changed, 72 insertions(+), 13 deletions(-)
+ 25 files changed, 74 insertions(+), 13 deletions(-)
 
 diff --git a/include/trace/hooks/sched.h b/include/trace/hooks/sched.h
 --- a/include/trace/hooks/sched.h
@@ -418,14 +420,14 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  static inline struct callback_head *splice_balance_callbacks(struct rq *rq)
  {
-@@ -7051,6 +7067,7 @@ int idle_cpu(int cpu)
+@@ -7068,6 +7084,7 @@ int available_idle_cpu(int cpu)
  
  	return 1;
  }
-+EXPORT_SYMBOL_GPL(idle_cpu);
++EXPORT_SYMBOL_GPL(available_idle_cpu);
  
  /**
-  * available_idle_cpu - is a given CPU idle for enqueuing work.
+  * idle_task - return the idle task for a given CPU.
 @@ -7552,11 +7569,13 @@ int sched_setscheduler(struct task_struct *p, int policy,
  {
  	return _sched_setscheduler(p, policy, param, true);
@@ -466,6 +468,17 @@ diff --git a/kernel/sched/cpufreq.c b/kernel/sched/cpufreq.c
  		 rcu_dereference_sched(*this_cpu_ptr(&cpufreq_update_util_data)));
  }
 +EXPORT_SYMBOL_GPL(cpufreq_this_cpu_can_update);
+diff --git a/kernel/sched/cpupri.c b/kernel/sched/cpupri.c
+--- a/kernel/sched/cpupri.c
++++ b/kernel/sched/cpupri.c
+@@ -237,6 +237,7 @@ int cpupri_find_fitness(struct cpupri *cp, struct task_struct *p,
+ 
+ 	return 0;
+ }
++EXPORT_SYMBOL_GPL(cpupri_find_fitness);
+ 
+ /**
+  * cpupri_set - update the CPU priority setting
 diff --git a/kernel/sched/cputime.c b/kernel/sched/cputime.c
 --- a/kernel/sched/cputime.c
 +++ b/kernel/sched/cputime.c
@@ -575,6 +588,17 @@ diff --git a/kernel/sched/pelt.c b/kernel/sched/pelt.c
  
  int __update_load_avg_se(u64 now, struct cfs_rq *cfs_rq, struct sched_entity *se)
  {
+diff --git a/kernel/sched/rt.c b/kernel/sched/rt.c
+--- a/kernel/sched/rt.c
++++ b/kernel/sched/rt.c
+@@ -1577,6 +1577,7 @@ task_may_not_preempt(struct task_struct *task, int cpu)
+ 		(task == cpu_ksoftirqd ||
+ 		 task_thread_info(task)->preempt_count & SOFTIRQ_MASK));
+ }
++EXPORT_SYMBOL_GPL(task_may_not_preempt);
+ #endif /* CONFIG_RT_SOFTINT_OPTIMIZATION */
+ 
+ static int
 diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
 --- a/kernel/sched/sched.h
 +++ b/kernel/sched/sched.h

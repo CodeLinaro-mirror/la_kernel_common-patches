@@ -16,11 +16,11 @@ Bug: 200103201
 Signed-off-by: JianMin Liu <jian-min.liu@mediatek.com>
 Change-Id: If60870623ce2669200238172737dd8455ac34b02
 ---
- drivers/android/binder.c          |  9 +++++++++
+ drivers/android/binder.c          | 11 +++++++++
  drivers/android/binder_internal.h |  1 +
- drivers/android/vendor_hooks.c    |  5 +++++
- include/trace/hooks/binder.h      | 30 ++++++++++++++++++++++++++++++
- 4 files changed, 45 insertions(+)
+ drivers/android/vendor_hooks.c    |  7 ++++++
+ include/trace/hooks/binder.h      | 38 +++++++++++++++++++++++++++++++
+ 4 files changed, 57 insertions(+)
  create mode 100644 include/trace/hooks/binder.h
 
 diff --git a/drivers/android/binder.c b/drivers/android/binder.c
@@ -46,7 +46,7 @@ diff --git a/drivers/android/binder.c b/drivers/android/binder.c
  		thread = rb_entry(n, struct binder_thread, rb_node);
  		if (thread->looper & BINDER_LOOPER_STATE_POLL &&
  		    binder_available_for_proc_work_ilocked(thread)) {
-+			trace_android_vh_binder_wakeup_ilocked(thread->task);
++			trace_android_vh_binder_wakeup_ilocked(thread->task, sync, proc);
  			if (sync)
  				wake_up_interruptible_sync(&thread->wait);
  			else
@@ -54,7 +54,7 @@ diff --git a/drivers/android/binder.c b/drivers/android/binder.c
  	assert_spin_locked(&proc->inner_lock);
  
  	if (thread) {
-+		trace_android_vh_binder_wakeup_ilocked(thread->task);
++		trace_android_vh_binder_wakeup_ilocked(thread->task, sync, proc);
  		if (sync)
  			wake_up_interruptible_sync(&thread->wait);
  		else
@@ -90,7 +90,15 @@ diff --git a/drivers/android/binder.c b/drivers/android/binder.c
  		binder_restore_priority(current, in_reply_to->saved_priority);
  		thread->return_error.cmd = BR_TRANSACTION_COMPLETE;
  		binder_enqueue_thread_work(thread, &thread->return_error.work);
-@@ -3984,6 +3992,7 @@ static int binder_thread_read(struct binder_proc *proc,
+@@ -3867,6 +3875,7 @@ static int binder_wait_for_work(struct binder_thread *thread,
+ 		if (do_proc_work)
+ 			list_add(&thread->waiting_thread_node,
+ 				 &proc->waiting_threads);
++		trace_android_vh_binder_wait_for_work(do_proc_work, thread, proc);
+ 		binder_inner_proc_unlock(proc);
+ 		schedule();
+ 		binder_inner_proc_lock(proc);
+@@ -3984,6 +3993,7 @@ static int binder_thread_read(struct binder_proc *proc,
  			wait_event_interruptible(binder_user_error_wait,
  						 binder_stop_on_user_error < 2);
  		}
@@ -98,6 +106,14 @@ diff --git a/drivers/android/binder.c b/drivers/android/binder.c
  		binder_restore_priority(current, proc->default_priority);
  	}
  
+@@ -4236,6 +4246,7 @@ static int binder_thread_read(struct binder_proc *proc,
+ 			trd->sender_pid =
+ 				task_tgid_nr_ns(sender,
+ 						task_active_pid_ns(current));
++			trace_android_vh_sync_txn_recvd(thread->task, t_from->task);
+ 		} else {
+ 			trd->sender_pid = 0;
+ 		}
 diff --git a/drivers/android/binder_internal.h b/drivers/android/binder_internal.h
 --- a/drivers/android/binder_internal.h
 +++ b/drivers/android/binder_internal.h
@@ -131,11 +147,20 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_sched_show_task);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_cpu_idle_enter);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_cpu_idle_exit);
+@@ -126,6 +131,8 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_cgroup_force_kthread_migration);
+ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_check_preempt_tick);
+ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_check_preempt_wakeup_ignore);
+ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_replace_next_task_fair);
++EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_binder_wait_for_work);
++EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_sync_txn_recvd);
+ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_build_sched_domains);
+ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_update_topology_flags_workfn);
+ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_sched_balance_rt);
 diff --git a/include/trace/hooks/binder.h b/include/trace/hooks/binder.h
 new file mode 100644
 --- /dev/null
 +++ b/include/trace/hooks/binder.h
-@@ -0,0 +1,30 @@
+@@ -0,0 +1,38 @@
 +/* SPDX-License-Identifier: GPL-2.0 */
 +#undef TRACE_SYSTEM
 +#define TRACE_SYSTEM binder
@@ -160,9 +185,17 @@ new file mode 100644
 +DECLARE_HOOK(android_vh_binder_restore_priority,
 +	TP_PROTO(struct binder_transaction *t, struct task_struct *task),
 +	TP_ARGS(t, task));
++struct binder_proc;
++struct binder_thread;
 +DECLARE_HOOK(android_vh_binder_wakeup_ilocked,
-+	TP_PROTO(struct task_struct *task),
-+	TP_ARGS(task));
++	TP_PROTO(struct task_struct *task, bool sync, struct binder_proc *proc),
++	TP_ARGS(task, sync, proc));
++DECLARE_HOOK(android_vh_binder_wait_for_work,
++	TP_PROTO(bool do_proc_work, struct binder_thread *tsk, struct binder_proc *proc),
++	TP_ARGS(do_proc_work, tsk, proc));
++DECLARE_HOOK(android_vh_sync_txn_recvd,
++	TP_PROTO(struct task_struct *tsk, struct task_struct *from),
++	TP_ARGS(tsk, from));
 +#endif /* _TRACE_HOOK_BINDER_H */
 +/* This part must be outside protection */
 +#include <trace/define_trace.h>
