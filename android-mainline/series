@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 2585cf9dfaadd Linux v5.16-rc5
-# Matches android-mainline 7ca50f6aa26ba ("Revert "ANDROID: fix build error in arch/arm64/include/asm/arch_timer.h"")
+# Applies onto upstream 6441998e2e371 Linux v5.16-rc5-171-g6441998e2e371
+# Matches android-mainline 461a5ea6caf3b ("Merge 6441998e2e37 ("Merge tag 'audit-pr-20211216' of git://git.kernel.org/pub/scm/linux/kernel/git/pcmoore/audit") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
