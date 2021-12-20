@@ -2,10 +2,9 @@
 # android-mainline patches
 #
 # Applies onto upstream 2585cf9dfaadd Linux v5.16-rc5
-# Matches android-mainline 544330b7a30c8 ("Merge tag 'v5.16-rc5' into android-mainline")
+# Matches android-mainline 7ca50f6aa26ba ("Revert "ANDROID: fix build error in arch/arm64/include/asm/arch_timer.h"")
 # Status: Tested
 #
-ANDROID-fix-build-error-in-arch-arm64-include-asm-arch_timer.h.patch
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch
 Revert-of-unittest-Disable-new-dtc-node_name_vs_property_name-and-interrupt_map-warnings.patch

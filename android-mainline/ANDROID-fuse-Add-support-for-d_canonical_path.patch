@@ -141,7 +141,7 @@ diff --git a/fs/fuse/fuse_i.h b/fs/fuse/fuse_i.h
 diff --git a/fs/fuse/passthrough.c b/fs/fuse/passthrough.c
 --- a/fs/fuse/passthrough.c
 +++ b/fs/fuse/passthrough.c
-@@ -179,8 +179,7 @@ ssize_t fuse_passthrough_mmap(struct file *file, struct vm_area_struct *vma)
+@@ -180,8 +180,7 @@ ssize_t fuse_passthrough_mmap(struct file *file, struct vm_area_struct *vma)
  	return ret;
  }
  
@@ -151,7 +151,7 @@ diff --git a/fs/fuse/passthrough.c b/fs/fuse/passthrough.c
  {
  	int res;
  	struct file *passthrough_filp;
-@@ -192,11 +191,7 @@ int fuse_passthrough_open(struct fuse_dev *fud,
+@@ -193,11 +192,7 @@ int fuse_passthrough_open(struct fuse_dev *fud,
  	if (!fc->passthrough)
  		return -EPERM;
  

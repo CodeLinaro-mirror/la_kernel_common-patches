@@ -45,8 +45,8 @@ Change-Id: I4d8290012302fb4547bce9bb261a03cc4f66b5aa
 Signed-off-by: Alessio Balsini <balsini@google.com>
 ---
  fs/fuse/inode.c       |  5 +++
- fs/fuse/passthrough.c | 87 ++++++++++++++++++++++++++++++++++++++++++-
- 2 files changed, 90 insertions(+), 2 deletions(-)
+ fs/fuse/passthrough.c | 88 ++++++++++++++++++++++++++++++++++++++++++-
+ 2 files changed, 91 insertions(+), 2 deletions(-)
 
 diff --git a/fs/fuse/inode.c b/fs/fuse/inode.c
 --- a/fs/fuse/inode.c
@@ -66,9 +66,11 @@ diff --git a/fs/fuse/inode.c b/fs/fuse/inode.c
 diff --git a/fs/fuse/passthrough.c b/fs/fuse/passthrough.c
 --- a/fs/fuse/passthrough.c
 +++ b/fs/fuse/passthrough.c
-@@ -3,19 +3,102 @@
+@@ -2,20 +2,104 @@
+ 
  #include "fuse_i.h"
  
++#include <linux/file.h>
  #include <linux/fuse.h>
 +#include <linux/idr.h>
  

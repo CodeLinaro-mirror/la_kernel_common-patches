@@ -29,7 +29,7 @@ Signed-off-by: Alessio Balsini <balsini@google.com>
 diff --git a/fs/fuse/passthrough.c b/fs/fuse/passthrough.c
 --- a/fs/fuse/passthrough.c
 +++ b/fs/fuse/passthrough.c
-@@ -9,6 +9,11 @@
+@@ -10,6 +10,11 @@
  #define PASSTHROUGH_IOCB_MASK                                                  \
  	(IOCB_APPEND | IOCB_DSYNC | IOCB_HIPRI | IOCB_NOWAIT | IOCB_SYNC)
  
@@ -41,7 +41,7 @@ diff --git a/fs/fuse/passthrough.c b/fs/fuse/passthrough.c
  static void fuse_copyattr(struct file *dst_file, struct file *src_file)
  {
  	struct inode *dst = file_inode(dst_file);
-@@ -17,6 +22,32 @@ static void fuse_copyattr(struct file *dst_file, struct file *src_file)
+@@ -18,6 +23,32 @@ static void fuse_copyattr(struct file *dst_file, struct file *src_file)
  	i_size_write(dst, i_size_read(src));
  }
  
@@ -74,7 +74,7 @@ diff --git a/fs/fuse/passthrough.c b/fs/fuse/passthrough.c
  ssize_t fuse_passthrough_read_iter(struct kiocb *iocb_fuse,
  				   struct iov_iter *iter)
  {
-@@ -28,9 +59,24 @@ ssize_t fuse_passthrough_read_iter(struct kiocb *iocb_fuse,
+@@ -29,9 +60,24 @@ ssize_t fuse_passthrough_read_iter(struct kiocb *iocb_fuse,
  	if (!iov_iter_count(iter))
  		return 0;
  
@@ -102,7 +102,7 @@ diff --git a/fs/fuse/passthrough.c b/fs/fuse/passthrough.c
  
  	return ret;
  }
-@@ -43,20 +89,41 @@ ssize_t fuse_passthrough_write_iter(struct kiocb *iocb_fuse,
+@@ -44,20 +90,41 @@ ssize_t fuse_passthrough_write_iter(struct kiocb *iocb_fuse,
  	struct fuse_file *ff = fuse_filp->private_data;
  	struct inode *fuse_inode = file_inode(fuse_filp);
  	struct file *passthrough_filp = ff->passthrough.filp;
