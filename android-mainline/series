@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream a763d5a5abd65 Linux v5.16-rc4-338-ga763d5a5abd65
-# Matches android-mainline 3eba5ed860a74 ("Merge a763d5a5abd6 ("Merge tag 'scsi-fixes' of git://git.kernel.org/pub/scm/linux/kernel/git/jejb/scsi") into android-mainline")
+# Matches android-mainline f7815add51f10 ("Revert "ANDROID: Disable BT UART on rockpi4."")
 # Status: Tested
 #
 ANDROID-fix-build-error-in-arch-arm64-include-asm-arch_timer.h.patch
@@ -95,7 +95,6 @@ NOUPSTREAM-ANDROID-clk-qcom-Add-sync_state-clk_sync_state-for-db845c-clock-provi
 NOUPSTREAM-ANDROID-clk-Enable-writable-debugfs-files.patch
 ANDROID-staging-add-debug-kinfo-driver.patch
 SUBMIT-ANDROID-Make-vsock-virtio-packet-buff-size-configurable.patch
-ANDROID-Disable-BT-UART-on-rockpi4.patch
 _____ANNOTATION-tty-changes_____.patch
 ANDROID-tty-hvc_dcc-Add-parameter-to-enable-DCC.patch
 ANDROID-Add-more-hvc-devices-for-virtio-console.patch
@@ -192,6 +191,8 @@ REVISIT-ANDROID-Revert-Revert-tty-serial-samsung_tty-build-it-for-any-platform.p
 NOUPSTREAM-ANDROID-Re-enable-menus-hidden-by-disabling-MEDIA_SUPPORT_FILTER.patch
 NOUPSTREAM-ANDROID-init-GKI-add-GKI_HACKS_TO_FIX.patch
 NOUPSTREAM-ANDROID-kbuild-Copy-out-of-tree-kernel-headers-to-INSTALL_HDR_PATH.patch
+ANDROID-kbuild-add-Kconfig-support-for-external-modules.patch
+ANDROID-kbuild-add-support-for-compiling-external-device-trees.patch
 REVISIT-ANDROID-extract-cert-omit-PKCS-11-support-if-building-against-BoringSSL.patch
 NOUPSTREAM-ANDROID-GKI-amlogic-add-DTB-overlays.patch
 NOUPSTREAM-ANDROID-GKI-Supply-Amlogic-SoCs-Config-Fragment-everything-as-modules.patch

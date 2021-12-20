@@ -19,7 +19,8 @@ Change-Id: I273c3968b70daaf60fd01106fb388475a8645c97
  build.config.allmodconfig.x86_64  |  4 ++++
  build.config.amlogic              | 34 +++++++++++++++++++++++++++++++
  build.config.arm                  | 11 ++++++++++
- build.config.common               | 15 ++++++++++++++
+ build.config.common               | 17 ++++++++++++++++
+ build.config.constants            |  1 +
  build.config.db845c               | 20 ++++++++++++++++++
  build.config.gki                  |  6 ++++++
  build.config.gki-debug.aarch64    |  3 +++
@@ -33,9 +34,9 @@ Change-Id: I273c3968b70daaf60fd01106fb388475a8645c97
  build.config.gki_kprobes.aarch64  |  4 ++++
  build.config.gki_kprobes.x86_64   |  4 ++++
  build.config.khwasan              | 17 ++++++++++++++++
- build.config.rockpi4              | 19 +++++++++++++++++
+ build.config.rockpi4              | 21 +++++++++++++++++++
  build.config.x86_64               | 14 +++++++++++++
- 23 files changed, 251 insertions(+)
+ 24 files changed, 256 insertions(+)
  create mode 100644 build.config.aarch64
  create mode 100644 build.config.allmodconfig
  create mode 100644 build.config.allmodconfig.aarch64
@@ -44,6 +45,7 @@ Change-Id: I273c3968b70daaf60fd01106fb388475a8645c97
  create mode 100644 build.config.amlogic
  create mode 100644 build.config.arm
  create mode 100644 build.config.common
+ create mode 100644 build.config.constants
  create mode 100644 build.config.db845c
  create mode 100644 build.config.gki
  create mode 100644 build.config.gki-debug.aarch64
@@ -181,13 +183,15 @@ diff --git a/build.config.common b/build.config.common
 new file mode 100644
 --- /dev/null
 +++ b/build.config.common
-@@ -0,0 +1,15 @@
+@@ -0,0 +1,17 @@
++. ${ROOT_DIR}/${KERNEL_DIR}/build.config.constants
++
 +BRANCH=android-mainline
 +KMI_GENERATION=0
 +
 +LLVM=1
 +DEPMOD=depmod
-+CLANG_PREBUILT_BIN=prebuilts/clang/host/linux-x86/clang-r437112/bin
++CLANG_PREBUILT_BIN=prebuilts/clang/host/linux-x86/clang-${CLANG_VERSION}/bin
 +BUILDTOOLS_PREBUILT_BIN=build/build-tools/path/linux-x86
 +DTC=${ROOT_DIR}/${BUILDTOOLS_PREBUILT_BIN}/dtc
 +
@@ -197,6 +201,12 @@ new file mode 100644
 +DO_NOT_STRIP_MODULES=1
 +
 +HERMETIC_TOOLCHAIN=${HERMETIC_TOOLCHAIN:-1}
+diff --git a/build.config.constants b/build.config.constants
+new file mode 100644
+--- /dev/null
++++ b/build.config.constants
+@@ -0,0 +1 @@
++CLANG_VERSION=r437112
 diff --git a/build.config.db845c b/build.config.db845c
 new file mode 100644
 --- /dev/null
@@ -387,7 +397,7 @@ diff --git a/build.config.rockpi4 b/build.config.rockpi4
 new file mode 100644
 --- /dev/null
 +++ b/build.config.rockpi4
-@@ -0,0 +1,19 @@
+@@ -0,0 +1,21 @@
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.common
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.aarch64
 +TRIM_NONLISTED_KMI=""
@@ -400,12 +410,14 @@ new file mode 100644
 +PRE_DEFCONFIG_CMDS="KCONFIG_CONFIG=${ROOT_DIR}/${KERNEL_DIR}/arch/arm64/configs/${DEFCONFIG} ${ROOT_DIR}/${KERNEL_DIR}/scripts/kconfig/merge_config.sh -m -r ${ROOT_DIR}/${KERNEL_DIR}/arch/arm64/configs/gki_defconfig ${ROOT_DIR}/${FRAGMENT_CONFIG}"
 +POST_DEFCONFIG_CMDS="rm ${ROOT_DIR}/${KERNEL_DIR}/arch/arm64/configs/${DEFCONFIG}"
 +
++DTS_EXT_DIR=common-modules/virtual-device
++DTC_INCLUDE=${ROOT_DIR}/${KERNEL_DIR}/arch/arm64/boot/dts/rockchip
 +MAKE_GOALS="${MAKE_GOALS}
-+rockchip/rk3399-rock-pi-4b.dtb
++rk3399-rock-pi-4b.dtb
 +"
 +
 +FILES="${FILES}
-+arch/arm64/boot/dts/rockchip/rk3399-rock-pi-4b.dtb
++../common-modules/virtual-device/rk3399-rock-pi-4b.dtb
 +"
 diff --git a/build.config.x86_64 b/build.config.x86_64
 new file mode 100644
