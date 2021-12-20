@@ -351,7 +351,7 @@ diff --git a/drivers/android/binder.c b/drivers/android/binder.c
  	kfree(thread);
  }
  
-@@ -5050,7 +5196,14 @@ static int binder_open(struct inode *nodp, struct file *filp)
+@@ -5047,7 +5193,14 @@ static int binder_open(struct inode *nodp, struct file *filp)
  	proc->cred = get_cred(filp->f_cred);
  	INIT_LIST_HEAD(&proc->todo);
  	init_waitqueue_head(&proc->freeze_wait);
@@ -367,7 +367,7 @@ diff --git a/drivers/android/binder.c b/drivers/android/binder.c
  	/* binderfs stashes devices in i_private */
  	if (is_binderfs_device(nodp)) {
  		binder_dev = nodp->i_private;
-@@ -5375,13 +5528,14 @@ static void print_binder_transaction_ilocked(struct seq_file *m,
+@@ -5372,13 +5525,14 @@ static void print_binder_transaction_ilocked(struct seq_file *m,
  	spin_lock(&t->lock);
  	to_proc = t->to_proc;
  	seq_printf(m,
@@ -384,7 +384,7 @@ diff --git a/drivers/android/binder.c b/drivers/android/binder.c
  	spin_unlock(&t->lock);
  
  	if (proc != to_proc) {
-@@ -5499,8 +5653,9 @@ static void print_binder_node_nilocked(struct seq_file *m,
+@@ -5496,8 +5650,9 @@ static void print_binder_node_nilocked(struct seq_file *m,
  	hlist_for_each_entry(ref, &node->refs, node_entry)
  		count++;
  

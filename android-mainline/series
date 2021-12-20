@@ -1,15 +1,14 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream c741e49150dbb Linux v5.16-rc4-163-gc741e49150dbb
-# Matches android-mainline 61bb376162203 ("ANDROID: clang: update to 14.0.0")
+# Applies onto upstream a763d5a5abd65 Linux v5.16-rc4-338-ga763d5a5abd65
+# Matches android-mainline 3eba5ed860a74 ("Merge a763d5a5abd6 ("Merge tag 'scsi-fixes' of git://git.kernel.org/pub/scm/linux/kernel/git/jejb/scsi") into android-mainline")
 # Status: Tested
 #
 ANDROID-fix-build-error-in-arch-arm64-include-asm-arch_timer.h.patch
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch
 Revert-of-unittest-Disable-new-dtc-node_name_vs_property_name-and-interrupt_map-warnings.patch
-Revert-kbuild-Enable-DT-schema-checks-for-.dtb-targets.patch
 Revert-scsi-ufs-core-Add-a-compile-time-structure-size-check.patch
 Revert-Merge-0cc82d617acf-Merge-branch-for-5.16-nintendo-into-for-linus-into-android-mainline.patch
 _____ANNOTATION-pending-upstream_____.patch
