@@ -2,10 +2,9 @@
 # android-mainline patches
 #
 # Applies onto upstream 2a987e65025e2 Linux v5.16-rc4-31-g2a987e65025e2
-# Matches android-mainline 20fe6aa18ce99 ("Merge 2a987e65025e ("Merge tag 'perf-tools-fixes-for-v5.16-2021-12-07' of git://git.kernel.org/pub/scm/linux/kernel/git/acme/linux") into android-mainline")
+# Matches android-mainline be019497bdd89 ("UPSTREAM: slab: add __alloc_size attributes for better bounds checking")
 # Status: Tested
 #
-ANDROID-Revert-Enable-Werror-by-default-for-all-kernel-builds.patch
 ANDROID-fix-build-error-in-arch-arm64-include-asm-arch_timer.h.patch
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch

@@ -12,13 +12,13 @@ They are not going upstream so history is unimportant in 'common-patches' contex
 Signed-off-by: Lee Jones <lee.jones@linaro.org>
 Change-Id: I273c3968b70daaf60fd01106fb388475a8645c97
 ---
- build.config.aarch64              | 20 ++++++++++++++++++
- build.config.allmodconfig         | 10 +++++++++
+ build.config.aarch64              | 14 +++++++++++++
+ build.config.allmodconfig         | 11 ++++++++++
  build.config.allmodconfig.aarch64 |  4 ++++
  build.config.allmodconfig.arm     |  4 ++++
  build.config.allmodconfig.x86_64  |  4 ++++
  build.config.amlogic              | 34 +++++++++++++++++++++++++++++++
- build.config.arm                  | 16 +++++++++++++++
+ build.config.arm                  | 11 ++++++++++
  build.config.common               | 15 ++++++++++++++
  build.config.db845c               | 20 ++++++++++++++++++
  build.config.gki                  |  6 ++++++
@@ -34,8 +34,8 @@ Change-Id: I273c3968b70daaf60fd01106fb388475a8645c97
  build.config.gki_kprobes.x86_64   |  4 ++++
  build.config.khwasan              | 17 ++++++++++++++++
  build.config.rockpi4              | 19 +++++++++++++++++
- build.config.x86_64               | 19 +++++++++++++++++
- 23 files changed, 266 insertions(+)
+ build.config.x86_64               | 14 +++++++++++++
+ 23 files changed, 251 insertions(+)
  create mode 100644 build.config.aarch64
  create mode 100644 build.config.allmodconfig
  create mode 100644 build.config.allmodconfig.aarch64
@@ -64,14 +64,8 @@ diff --git a/build.config.aarch64 b/build.config.aarch64
 new file mode 100644
 --- /dev/null
 +++ b/build.config.aarch64
-@@ -0,0 +1,20 @@
+@@ -0,0 +1,14 @@
 +ARCH=arm64
-+
-+LLVM_IAS=1
-+CROSS_COMPILE=aarch64-linux-gnu-
-+CROSS_COMPILE_COMPAT=arm-linux-gnueabi-
-+LINUX_GCC_CROSS_COMPILE_PREBUILTS_BIN=prebuilts/gas/linux-x86
-+
 +MAKE_GOALS="
 +Image
 +modules
@@ -89,13 +83,14 @@ diff --git a/build.config.allmodconfig b/build.config.allmodconfig
 new file mode 100644
 --- /dev/null
 +++ b/build.config.allmodconfig
-@@ -0,0 +1,10 @@
+@@ -0,0 +1,11 @@
 +DEFCONFIG=allmodconfig
 +
 +POST_DEFCONFIG_CMDS="update_config"
 +function update_config() {
 +    ${KERNEL_DIR}/scripts/config --file ${OUT_DIR}/.config \
 +         -e UNWINDER_FRAME_POINTER \
++         -d WERROR \
 +
 +    (cd ${OUT_DIR} && \
 +     make O=${OUT_DIR} $archsubarch CROSS_COMPILE=${CROSS_COMPILE} ${TOOL_ARGS} ${MAKE_ARGS} olddefconfig)
@@ -170,13 +165,8 @@ diff --git a/build.config.arm b/build.config.arm
 new file mode 100644
 --- /dev/null
 +++ b/build.config.arm
-@@ -0,0 +1,16 @@
+@@ -0,0 +1,11 @@
 +ARCH=arm
-+
-+LLVM_IAS=1
-+CROSS_COMPILE=arm-linux-gnueabi-
-+LINUX_GCC_CROSS_COMPILE_PREBUILTS_BIN=prebuilts/gas/linux-x86
-+
 +MAKE_GOALS="
 +zImage
 +modules
@@ -421,13 +411,8 @@ diff --git a/build.config.x86_64 b/build.config.x86_64
 new file mode 100644
 --- /dev/null
 +++ b/build.config.x86_64
-@@ -0,0 +1,19 @@
+@@ -0,0 +1,14 @@
 +ARCH=x86_64
-+
-+LLVM_IAS=1
-+CROSS_COMPILE=x86_64-linux-gnu-
-+LINUX_GCC_CROSS_COMPILE_PREBUILTS_BIN=prebuilts/gas/linux-x86
-+
 +MAKE_GOALS="
 +bzImage
 +modules
