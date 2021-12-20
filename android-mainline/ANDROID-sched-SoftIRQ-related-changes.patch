@@ -313,7 +313,7 @@ diff --git a/kernel/softirq.c b/kernel/softirq.c
  
  	account_softirq_exit(current);
  	lockdep_softirq_end(in_hardirq);
-@@ -779,10 +786,15 @@ static void tasklet_action_common(struct softirq_action *a,
+@@ -780,10 +787,15 @@ static void tasklet_action_common(struct softirq_action *a,
  		if (tasklet_trylock(t)) {
  			if (!atomic_read(&t->count)) {
  				if (tasklet_clear_sched(t)) {
