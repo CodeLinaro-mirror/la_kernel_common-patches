@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream f80ef9e49fdfb Linux v5.16-rc4-11-gf80ef9e49fdfb
-# Matches android-mainline 3d45550802629 ("Merge f80ef9e49fdf ("Merge tag 'docs-5.16-3' of git://git.lwn.net/linux") into android-mainline")
+# Matches android-mainline 6e7a51a7ec901 ("UPSTREAM: slab: add __alloc_size attributes for better bounds checking")
 # Status: Tested
 #
 ANDROID-Revert-Enable-Werror-by-default-for-all-kernel-builds.patch
@@ -27,6 +27,7 @@ FROMLIST-fuse-Allocate-unlikely-used-ioctl-number-for-passthrough-V1.patch
 ONHOLD-FROMLIST-dma-buf-dma-heap-Keep-track-of-the-heap-device-struct.patch
 ONHOLD-FROMLIST-dma-buf-system_heap-Add-a-system-uncached-heap-re-using-the-system-heap.patch
 FROMLIST-sign-file-Use-OpenSSL-provided-define-to-compile-out-deprecated-APIs.patch
+UPSTREAM-slab-add-__alloc_size-attributes-for-better-bounds-checking.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 _____ANNOTATION-kbuild-changes_____.patch
