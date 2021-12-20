@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 2a987e65025e2 Linux v5.16-rc4-31-g2a987e65025e2
-# Matches android-mainline be019497bdd89 ("UPSTREAM: slab: add __alloc_size attributes for better bounds checking")
+# Applies onto upstream c741e49150dbb Linux v5.16-rc4-163-gc741e49150dbb
+# Matches android-mainline fd14a928f8e4f ("Merge c741e49150db ("Merge tag 'for-linus' of git://git.kernel.org/pub/scm/linux/kernel/git/rdma/rdma") into android-mainline")
 # Status: Tested
 #
 ANDROID-fix-build-error-in-arch-arm64-include-asm-arch_timer.h.patch
@@ -205,3 +205,4 @@ NOUPSTREAM-ANDROID-Kleaf-Bazel-based-GKI-kernel-build.patch
 NOUPSTREAM-ANDROID-build.config.-file-hierarchy.patch
 NOUPSTREAM-ANDROID-gki_defconfigs.patch
 _____ANNOTATION-remove-ANNOTATIONS-file_____.patch
+FIXME-Reapply-commit-kbuild-Only-default-to-Werror-if-COMPILE_TEST.patch
