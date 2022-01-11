@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream fc74e0a40e4f9 Linux v5.16-rc7
-# Matches android-mainline 77cbbcd16fab0 ("FROMLIST: kbuild: install the modules.order for external modules")
+# Applies onto upstream e7c124bd04631 Linux v5.16-rc7-9-ge7c124bd04631
+# Matches android-mainline 78e416458225b ("Merge e7c124bd0463 ("Merge tag 'selinux-pr-20211228' of git://git.kernel.org/pub/scm/linux/kernel/git/pcmoore/selinux") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
