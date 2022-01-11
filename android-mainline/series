@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream c9e6606c7fe92 Linux v5.16-rc8
-# Matches android-mainline 5e1f58c7646c8 ("Revert "ANDROID: GKI: Add module load time protected symbol lookup"")
+# Applies onto upstream ddec8ed2d4905 Linux v5.16-rc8-57-gddec8ed2d4905
+# Matches android-mainline 882cea69cee5a ("Merge ddec8ed2d490 ("Merge tag 'for-linus' of git://git.kernel.org/pub/scm/linux/kernel/git/rdma/rdma") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
