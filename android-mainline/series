@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream c9e6606c7fe92 Linux v5.16-rc8
-# Matches android-mainline 711329c3fab0f ("Merge tag 'v5.16-rc8' into android-mainline")
+# Matches android-mainline 5e1f58c7646c8 ("Revert "ANDROID: GKI: Add module load time protected symbol lookup"")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -40,6 +40,7 @@ NOUPSTREAM-ANDROID-modpost-Forbid-double-exports.patch
 NOUPSTREAM-ANDROID-modules-introduce-the-MODULE_SCMVERSION-config.patch
 NOUPSTREAM-ANDROID-modpost-Support-relative-paths-for-module_srcpath.patch
 NOUPSTREAM-ANDROID-Kbuild-Add-support-for-KBUILD_MIXED_TREE.patch
+ANDROID-GKI-Add-script-to-generate-symbol-protection-headers.patch
 _____ANNOTATION-arm-and-arm64-changes_____.patch
 ANDROID-Support-CONFIG_CMDLINE_EXTEND.patch
 _____ANNOTATION-core-kernel-changes_____.patch
