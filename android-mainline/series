@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 9eaa88c7036ed Linux v5.16-rc5-224-g9eaa88c7036ed
-# Matches android-mainline 7910467ff5615 ("Merge 9eaa88c7036e ("Merge tag 'libata-5.16-rc6' of git://git.kernel.org/pub/scm/linux/kernel/git/dlemoal/libata") into android-mainline")
+# Applies onto upstream a7904a538933c Linux v5.16-rc6
+# Matches android-mainline 38ae78ab6e775 ("Merge tag 'v5.16-rc6' into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
