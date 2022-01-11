@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 4f3d93c6eaff6 Linux v5.16-rc7-99-g4f3d93c6eaff6
-# Matches android-mainline aed1dab884d79 ("Merge 4f3d93c6eaff ("Merge tag 'drm-fixes-2021-12-31' of git://anongit.freedesktop.org/drm/drm") into android-mainline")
+# Applies onto upstream c9e6606c7fe92 Linux v5.16-rc8
+# Matches android-mainline 711329c3fab0f ("Merge tag 'v5.16-rc8' into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
