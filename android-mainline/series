@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream fc74e0a40e4f9 Linux v5.16-rc7
-# Matches android-mainline 613e534358a98 ("Merge tag 'v5.16-rc7' into android-mainline")
+# Matches android-mainline 77cbbcd16fab0 ("FROMLIST: kbuild: install the modules.order for external modules")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -24,6 +24,7 @@ FROMLIST-fuse-Allocate-unlikely-used-ioctl-number-for-passthrough-V1.patch
 ONHOLD-FROMLIST-dma-buf-dma-heap-Keep-track-of-the-heap-device-struct.patch
 ONHOLD-FROMLIST-dma-buf-system_heap-Add-a-system-uncached-heap-re-using-the-system-heap.patch
 FROMLIST-sign-file-Use-OpenSSL-provided-define-to-compile-out-deprecated-APIs.patch
+FROMLIST-kbuild-install-the-modules.order-for-external-modules.patch
 UPSTREAM-slab-add-__alloc_size-attributes-for-better-bounds-checking.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
