@@ -760,7 +760,7 @@ diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
  DEFINE_STATIC_KEY_FALSE(cpusets_pre_enable_key);
  DEFINE_STATIC_KEY_FALSE(cpusets_enabled_key);
  
-@@ -1090,6 +1092,18 @@ void rebuild_sched_domains(void)
+@@ -1082,6 +1084,18 @@ void rebuild_sched_domains(void)
  	cpus_read_unlock();
  }
  
@@ -779,7 +779,7 @@ diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
  /**
   * update_tasks_cpumask - Update the cpumasks of tasks in the cpuset.
   * @cs: the cpuset in which each task's cpus_allowed mask needs to be changed
-@@ -1105,7 +1119,7 @@ static void update_tasks_cpumask(struct cpuset *cs)
+@@ -1097,7 +1111,7 @@ static void update_tasks_cpumask(struct cpuset *cs)
  
  	css_task_iter_start(&cs->css, 0, &it);
  	while ((task = css_task_iter_next(&it)))
@@ -788,7 +788,7 @@ diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
  	css_task_iter_end(&it);
  }
  
-@@ -2272,7 +2286,7 @@ static void cpuset_attach(struct cgroup_taskset *tset)
+@@ -2264,7 +2278,7 @@ static void cpuset_attach(struct cgroup_taskset *tset)
  		 * can_attach beforehand should guarantee that this doesn't
  		 * fail.  TODO: have a better way to handle failure here
  		 */
@@ -985,7 +985,7 @@ diff --git a/kernel/printk/printk.c b/kernel/printk/printk.c
  
  #include "printk_ringbuffer.h"
  #include "console_cmdline.h"
-@@ -2501,6 +2503,12 @@ void resume_console(void)
+@@ -2500,6 +2502,12 @@ void resume_console(void)
   */
  static int console_cpu_notify(unsigned int cpu)
  {
@@ -1352,7 +1352,7 @@ diff --git a/kernel/workqueue.c b/kernel/workqueue.c
  enum {
  	/*
  	 * worker_pool flags
-@@ -5890,6 +5894,7 @@ static void wq_watchdog_timer_fn(struct timer_list *unused)
+@@ -5879,6 +5883,7 @@ static void wq_watchdog_timer_fn(struct timer_list *unused)
  			pr_cont_pool_info(pool);
  			pr_cont(" stuck for %us!\n",
  				jiffies_to_msecs(now - pool_ts) / 1000);

@@ -77,7 +77,7 @@ diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
  	cpumask_copy(trial->effective_cpus, cs->effective_cpus);
  	return trial;
  }
-@@ -633,7 +641,7 @@ static int validate_change(struct cpuset *cur, struct cpuset *trial)
+@@ -625,7 +633,7 @@ static int validate_change(struct cpuset *cur, struct cpuset *trial)
  	cpuset_for_each_child(c, css, par) {
  		if ((is_cpu_exclusive(trial) || is_cpu_exclusive(c)) &&
  		    c != cur &&
@@ -86,7 +86,7 @@ diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
  			goto out;
  		if ((is_mem_exclusive(trial) || is_mem_exclusive(c)) &&
  		    c != cur &&
-@@ -1118,10 +1126,10 @@ static void compute_effective_cpumask(struct cpumask *new_cpus,
+@@ -1110,10 +1118,10 @@ static void compute_effective_cpumask(struct cpumask *new_cpus,
  	if (parent->nr_subparts_cpus) {
  		cpumask_or(new_cpus, parent->effective_cpus,
  			   parent->subparts_cpus);
@@ -99,7 +99,7 @@ diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
  	}
  }
  
-@@ -1553,25 +1561,26 @@ static int update_cpumask(struct cpuset *cs, struct cpuset *trialcs,
+@@ -1545,25 +1553,26 @@ static int update_cpumask(struct cpuset *cs, struct cpuset *trialcs,
  		return -EACCES;
  
  	/*
@@ -134,7 +134,7 @@ diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
  		return 0;
  
  	retval = validate_change(cs, trialcs);
-@@ -1599,6 +1608,7 @@ static int update_cpumask(struct cpuset *cs, struct cpuset *trialcs,
+@@ -1591,6 +1600,7 @@ static int update_cpumask(struct cpuset *cs, struct cpuset *trialcs,
  
  	spin_lock_irq(&callback_lock);
  	cpumask_copy(cs->cpus_allowed, trialcs->cpus_allowed);
@@ -142,7 +142,7 @@ diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
  
  	/*
  	 * Make sure that subparts_cpus is a subset of cpus_allowed.
-@@ -2486,7 +2496,7 @@ static int cpuset_common_seq_show(struct seq_file *sf, void *v)
+@@ -2478,7 +2488,7 @@ static int cpuset_common_seq_show(struct seq_file *sf, void *v)
  
  	switch (type) {
  	case FILE_CPULIST:
@@ -151,7 +151,7 @@ diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
  		break;
  	case FILE_MEMLIST:
  		seq_printf(sf, "%*pbl\n", nodemask_pr_args(&cs->mems_allowed));
-@@ -2860,6 +2870,7 @@ static int cpuset_css_online(struct cgroup_subsys_state *css)
+@@ -2852,6 +2862,7 @@ static int cpuset_css_online(struct cgroup_subsys_state *css)
  	cs->mems_allowed = parent->mems_allowed;
  	cs->effective_mems = parent->mems_allowed;
  	cpumask_copy(cs->cpus_allowed, parent->cpus_allowed);
@@ -159,7 +159,7 @@ diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
  	cpumask_copy(cs->effective_cpus, parent->cpus_allowed);
  	spin_unlock_irq(&callback_lock);
  out_unlock:
-@@ -2976,8 +2987,10 @@ int __init cpuset_init(void)
+@@ -2968,8 +2979,10 @@ int __init cpuset_init(void)
  	BUG_ON(!alloc_cpumask_var(&top_cpuset.cpus_allowed, GFP_KERNEL));
  	BUG_ON(!alloc_cpumask_var(&top_cpuset.effective_cpus, GFP_KERNEL));
  	BUG_ON(!zalloc_cpumask_var(&top_cpuset.subparts_cpus, GFP_KERNEL));
