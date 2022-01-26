@@ -25,14 +25,14 @@ Signed-off-by: Will McVicker <willmcvicker@google.com>
 diff --git a/drivers/base/arch_topology.c b/drivers/base/arch_topology.c
 --- a/drivers/base/arch_topology.c
 +++ b/drivers/base/arch_topology.c
-@@ -157,6 +157,7 @@ void topology_set_cpu_scale(unsigned int cpu, unsigned long capacity)
+@@ -158,6 +158,7 @@ void topology_set_cpu_scale(unsigned int cpu, unsigned long capacity)
  }
  
  DEFINE_PER_CPU(unsigned long, thermal_pressure);
 +EXPORT_PER_CPU_SYMBOL_GPL(thermal_pressure);
  
- void topology_set_thermal_pressure(const struct cpumask *cpus,
- 			       unsigned long th_pressure)
+ /**
+  * topology_update_thermal_pressure() - Update thermal pressure for CPUs
 diff --git a/drivers/base/power/qos.c b/drivers/base/power/qos.c
 --- a/drivers/base/power/qos.c
 +++ b/drivers/base/power/qos.c

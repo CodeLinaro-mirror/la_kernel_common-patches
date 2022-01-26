@@ -16,7 +16,7 @@ Signed-off-by: Pavankumar Kondeti <quic_pkondeti@quicinc.com>
 diff --git a/drivers/cpufreq/cpufreq.c b/drivers/cpufreq/cpufreq.c
 --- a/drivers/cpufreq/cpufreq.c
 +++ b/drivers/cpufreq/cpufreq.c
-@@ -2606,6 +2606,7 @@ static int cpufreq_set_policy(struct cpufreq_policy *policy,
+@@ -2607,6 +2607,7 @@ static int cpufreq_set_policy(struct cpufreq_policy *policy,
  
  	return ret;
  }
