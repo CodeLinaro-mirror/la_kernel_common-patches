@@ -70,11 +70,13 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_free_task);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_after_enqueue_task);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_after_dequeue_task);
-@@ -94,3 +101,4 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_enqueue_task_fair);
+@@ -92,5 +99,6 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_dequeue_entity);
+ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_entity_tick);
+ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_enqueue_task_fair);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_dequeue_task_fair);
++EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_check_mmap_file);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_post_init_entity_util_avg);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_find_new_ilb);
-+EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_check_mmap_file);
 diff --git a/include/linux/gfp.h b/include/linux/gfp.h
 --- a/include/linux/gfp.h
 +++ b/include/linux/gfp.h

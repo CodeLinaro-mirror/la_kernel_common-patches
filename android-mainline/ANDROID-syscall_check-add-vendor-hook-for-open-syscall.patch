@@ -21,12 +21,14 @@ Change-Id: Ia644ceb02dbc230ee1d25cad3630c2c3f908e41a
 diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
 --- a/drivers/android/vendor_hooks.c
 +++ b/drivers/android/vendor_hooks.c
-@@ -188,4 +188,5 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_set_module_permit_before_init);
+@@ -186,6 +186,7 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_set_module_permit_before_init);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_set_module_permit_after_init);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_selinux_is_initialized);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_check_mmap_file);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_check_file_open);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_check_bpf_syscall);
+ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_post_init_entity_util_avg);
+ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_find_new_ilb);
 diff --git a/fs/open.c b/fs/open.c
 --- a/fs/open.c
 +++ b/fs/open.c

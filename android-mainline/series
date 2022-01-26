@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream df0cc57e057f1 Linux v5.16
-# Matches android-mainline 54f48f7c5beb3 ("ANDROID: sched: export task_rq_lock")
+# Applies onto upstream a7ac314061375 Linux v5.16-789-ga7ac314061375
+# Matches android-mainline 19659cd1371e9 ("Merge a7ac31406137 ("Merge tag 'asm-generic-5.17' of git://git.kernel.org/pub/scm/linux/kernel/git/arnd/asm-generic") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch

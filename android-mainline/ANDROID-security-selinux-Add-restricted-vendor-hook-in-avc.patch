@@ -39,10 +39,10 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
  #include <trace/hooks/syscall_check.h>
  
  /*
-@@ -172,6 +174,10 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_enqueue_task_fair);
+@@ -170,6 +172,10 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_dequeue_entity);
+ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_entity_tick);
+ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_enqueue_task_fair);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_dequeue_task_fair);
- EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_post_init_entity_util_avg);
- EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_find_new_ilb);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_selinux_avc_insert);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_selinux_avc_node_delete);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_selinux_avc_node_replace);
@@ -50,13 +50,14 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_commit_creds);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_exit_creds);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_override_creds);
-@@ -180,5 +186,6 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_set_memory_nx);
+@@ -178,6 +184,7 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_set_memory_nx);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_set_memory_rw);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_set_module_permit_before_init);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_set_module_permit_after_init);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_selinux_is_initialized);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_check_mmap_file);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_check_bpf_syscall);
+ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_post_init_entity_util_avg);
 diff --git a/include/trace/hooks/avc.h b/include/trace/hooks/avc.h
 new file mode 100644
 --- /dev/null
