@@ -64,17 +64,17 @@ diff --git a/arch/arm64/include/asm/processor.h b/arch/arm64/include/asm/process
 diff --git a/arch/arm64/kernel/process.c b/arch/arm64/kernel/process.c
 --- a/arch/arm64/kernel/process.c
 +++ b/arch/arm64/kernel/process.c
-@@ -40,6 +40,8 @@
- #include <linux/percpu.h>
+@@ -41,6 +41,8 @@
  #include <linux/thread_info.h>
  #include <linux/prctl.h>
+ #include <linux/stacktrace.h>
 +#include <trace/hooks/fpsimd.h>
 +#include <trace/hooks/mpam.h>
  
  #include <asm/alternative.h>
  #include <asm/compat.h>
-@@ -504,6 +506,12 @@ __notrace_funcgraph struct task_struct *__switch_to(struct task_struct *prev,
- 	erratum_1418040_thread_switch(prev, next);
+@@ -498,6 +500,12 @@ struct task_struct *__switch_to(struct task_struct *prev,
+ 	erratum_1418040_thread_switch(next);
  	ptrauth_thread_switch_user(next);
  
 +	/*
@@ -86,7 +86,7 @@ diff --git a/arch/arm64/kernel/process.c b/arch/arm64/kernel/process.c
  	/*
  	 * Complete any pending TLB or cache maintenance on this CPU in case
  	 * the thread migrates to a different CPU.
-@@ -522,6 +530,8 @@ __notrace_funcgraph struct task_struct *__switch_to(struct task_struct *prev,
+@@ -516,6 +524,8 @@ struct task_struct *__switch_to(struct task_struct *prev,
  	if (prev->thread.sctlr_user != next->thread.sctlr_user)
  		update_sctlr_el1(next->thread.sctlr_user);
  

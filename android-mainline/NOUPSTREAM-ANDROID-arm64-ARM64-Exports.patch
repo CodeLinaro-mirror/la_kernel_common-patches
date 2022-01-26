@@ -75,7 +75,7 @@ diff --git a/arch/arm64/kernel/debug-monitors.c b/arch/arm64/kernel/debug-monito
 diff --git a/arch/arm64/kernel/process.c b/arch/arm64/kernel/process.c
 --- a/arch/arm64/kernel/process.c
 +++ b/arch/arm64/kernel/process.c
-@@ -247,6 +247,7 @@ void show_regs(struct pt_regs *regs)
+@@ -248,6 +248,7 @@ void show_regs(struct pt_regs *regs)
  	__show_regs(regs);
  	dump_backtrace(regs, NULL, KERN_DEFAULT);
  }
@@ -115,7 +115,7 @@ diff --git a/arch/arm64/kernel/smp.c b/arch/arm64/kernel/smp.c
 diff --git a/arch/arm64/kernel/stacktrace.c b/arch/arm64/kernel/stacktrace.c
 --- a/arch/arm64/kernel/stacktrace.c
 +++ b/arch/arm64/kernel/stacktrace.c
-@@ -214,6 +214,7 @@ void dump_backtrace(struct pt_regs *regs, struct task_struct *tsk,
+@@ -184,6 +184,7 @@ void dump_backtrace(struct pt_regs *regs, struct task_struct *tsk,
  
  	put_task_stack(tsk);
  }
