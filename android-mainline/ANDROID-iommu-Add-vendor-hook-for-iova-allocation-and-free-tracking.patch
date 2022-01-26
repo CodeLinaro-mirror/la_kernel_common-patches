@@ -27,8 +27,8 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_iommu_iovad_alloc_iova);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_iommu_iovad_free_iova);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_ptype_head);
- EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_kfree_skb);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_timer_calc_index);
+ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_allow_domain_state);
 diff --git a/drivers/iommu/dma-iommu.c b/drivers/iommu/dma-iommu.c
 --- a/drivers/iommu/dma-iommu.c
 +++ b/drivers/iommu/dma-iommu.c

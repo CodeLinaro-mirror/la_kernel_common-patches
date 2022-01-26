@@ -67,7 +67,7 @@ Signed-off-by: Kuan-Ying Lee <Kuan-Ying.Lee@mediatek.com>
 Change-Id: Ie4ed8df7ad66df2486fc7e52a26d9191fc0c176e
 (cherry picked from commit 38abaebab795d87a4e5bbf2ce00e7e37a3db3847)
 ---
- drivers/android/vendor_hooks.c      | 48 ++++++++++++++++++++++++---
+ drivers/android/vendor_hooks.c      | 47 ++++++++++++++++++++++++---
  include/trace/hooks/cgroup.h        | 26 +++++++++++++++
  include/trace/hooks/creds.h         | 34 ++++++++++++++++++++
  include/trace/hooks/dtask.h         | 14 --------
@@ -99,7 +99,7 @@ Change-Id: Ie4ed8df7ad66df2486fc7e52a26d9191fc0c176e
  kernel/trace/trace.c                | 37 +++++++++++++++++++--
  kernel/trace/trace_preemptirq.c     | 40 ++++++++++++++++++-----
  kernel/workqueue.c                  |  5 +++
- 32 files changed, 511 insertions(+), 43 deletions(-)
+ 32 files changed, 510 insertions(+), 43 deletions(-)
  create mode 100644 include/trace/hooks/cgroup.h
  create mode 100644 include/trace/hooks/creds.h
  create mode 100644 include/trace/hooks/epoch.h
@@ -174,7 +174,7 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_set_task_cpu);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_try_to_wake_up);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_try_to_wake_up_success);
-@@ -82,7 +101,19 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_schedule_bug);
+@@ -82,7 +101,18 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_schedule_bug);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_sched_exec);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_map_util_freq);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_em_cpu_energy);
@@ -188,13 +188,12 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_cgroup_attach);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_iommu_setup_dma_ops);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_ptype_head);
-+EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_kfree_skb);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_timer_calc_index);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_cgroup_force_kthread_migration);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_check_preempt_tick);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_check_preempt_wakeup_ignore);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_replace_next_task_fair);
-@@ -99,6 +130,15 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_dequeue_entity);
+@@ -99,6 +129,15 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_dequeue_entity);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_entity_tick);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_enqueue_task_fair);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_dequeue_task_fair);

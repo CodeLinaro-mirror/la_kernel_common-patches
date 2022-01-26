@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 9b9e211360044 Linux v5.16-879-g9b9e211360044
-# Matches android-mainline 267e37791dbca ("Merge 9b9e21136004 ("Merge tag 'arm64-upstream' of git://git.kernel.org/pub/scm/linux/kernel/git/arm64/linux") into android-mainline")
+# Matches android-mainline c1e292ea7c7c3 ("ANDROID: remove the android_vh_kfree_skb tracehook")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
