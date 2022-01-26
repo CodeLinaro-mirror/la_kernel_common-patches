@@ -101,4 +101,4 @@ diff --git a/drivers/media/Kconfig b/drivers/media/Kconfig
 +	bool "Test drivers"
  	default y if !MEDIA_SUPPORT_FILTER
  	help
- 	  Those drivers should not be used on production Kernels, but
+ 	  These drivers should not be used on production kernels, but

@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 8d0749b4f83bf Linux v5.16-2416-g8d0749b4f83bf
-# Matches android-mainline edf8b2a0c150a ("ANDROID: Kconfig.gki: fix up GKI_HIDDEN_DRM_CONFIGS entry")
+# Applies onto upstream 9bcbf894b6872 Linux v5.16-2817-g9bcbf894b6872
+# Matches android-mainline 281788a1268c4 ("Merge 9bcbf894b687 ("Merge tag 'media/v5.17-1' of git://git.kernel.org/pub/scm/linux/kernel/git/mchehab/linux-media") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
