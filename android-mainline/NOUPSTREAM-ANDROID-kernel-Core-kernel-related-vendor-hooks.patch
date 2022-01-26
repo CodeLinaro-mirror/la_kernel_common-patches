@@ -158,8 +158,8 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_show_resume_epoch_val);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_sched_newidle_balance);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_sched_nohz_balancer_kick);
- EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_find_busiest_queue);
-@@ -53,9 +67,14 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_set_sugov_sched_attr);
+ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_sched_rebalance_domains);
+@@ -54,9 +68,14 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_set_sugov_sched_attr);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_set_iowait);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_set_sugov_update);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_sched_setaffinity);
@@ -174,7 +174,7 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_set_task_cpu);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_try_to_wake_up);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_try_to_wake_up_success);
-@@ -81,7 +100,19 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_schedule_bug);
+@@ -82,7 +101,19 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_schedule_bug);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_sched_exec);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_map_util_freq);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_em_cpu_energy);
@@ -194,10 +194,10 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_check_preempt_tick);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_check_preempt_wakeup_ignore);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_replace_next_task_fair);
-@@ -98,4 +129,13 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_dequeue_entity);
- EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_entity_tick);
- EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_enqueue_task_fair);
+@@ -101,4 +132,13 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_enqueue_task_fair);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_dequeue_task_fair);
+ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_post_init_entity_util_avg);
+ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_find_new_ilb);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_commit_creds);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_exit_creds);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_override_creds);
@@ -519,7 +519,7 @@ diff --git a/include/trace/hooks/sched.h b/include/trace/hooks/sched.h
  struct rq_flags;
  DECLARE_RESTRICTED_HOOK(android_rvh_sched_newidle_balance,
  	TP_PROTO(struct rq *this_rq, struct rq_flags *rf,
-@@ -115,6 +119,11 @@ DECLARE_RESTRICTED_HOOK(android_rvh_sched_setaffinity,
+@@ -119,6 +123,11 @@ DECLARE_RESTRICTED_HOOK(android_rvh_sched_setaffinity,
  	TP_PROTO(struct task_struct *p, const struct cpumask *in_mask, int *retval),
  	TP_ARGS(p, in_mask, retval), 1);
  

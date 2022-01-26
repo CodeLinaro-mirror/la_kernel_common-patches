@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream df0cc57e057f1 Linux v5.16
-# Matches android-mainline 15cc1a6f991db ("ANDROID: kleaf: drop toolchain_version = CLANG_VERSION")
+# Matches android-mainline 54f48f7c5beb3 ("ANDROID: sched: export task_rq_lock")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch

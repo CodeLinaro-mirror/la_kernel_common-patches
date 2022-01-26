@@ -52,7 +52,7 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
  
  /*
   * Export tracepoints that act as a bare tracehook (ie: have no trace event
-@@ -50,6 +53,9 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_set_sugov_sched_attr);
+@@ -51,6 +54,9 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_set_sugov_sched_attr);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_set_iowait);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_set_sugov_update);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_sched_setaffinity);
@@ -62,7 +62,7 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_set_task_cpu);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_try_to_wake_up);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_try_to_wake_up_success);
-@@ -83,6 +89,7 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_build_sched_domains);
+@@ -84,6 +90,7 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_build_sched_domains);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_sched_balance_rt);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_pick_next_entity);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_check_preempt_wakeup);
@@ -70,10 +70,10 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_free_task);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_after_enqueue_task);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_after_dequeue_task);
-@@ -91,3 +98,4 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_dequeue_entity);
- EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_entity_tick);
- EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_enqueue_task_fair);
+@@ -94,3 +101,4 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_enqueue_task_fair);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_dequeue_task_fair);
+ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_post_init_entity_util_avg);
+ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_find_new_ilb);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_check_mmap_file);
 diff --git a/include/linux/gfp.h b/include/linux/gfp.h
 --- a/include/linux/gfp.h
