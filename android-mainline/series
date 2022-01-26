@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 9b9e211360044 Linux v5.16-879-g9b9e211360044
-# Matches android-mainline c1e292ea7c7c3 ("ANDROID: remove the android_vh_kfree_skb tracehook")
+# Applies onto upstream bf4eebf8cfa2c Linux v5.16-1140-gbf4eebf8cfa2c
+# Matches android-mainline 75f0f48b26aae ("Merge bf4eebf8cfa2 ("Merge tag 'linux-kselftest-kunit-5.17-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/shuah/linux-kselftest") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
