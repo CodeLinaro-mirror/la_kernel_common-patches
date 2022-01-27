@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream daadb3bd0e8d3 Linux v5.16-6518-gdaadb3bd0e8d3
-# Matches android-mainline 4ba142927039c ("ANDROID: GKI: defconfig: enable BTF debug info")
+# Applies onto upstream 42a7b4ed45e76 Linux v5.16-6563-g42a7b4ed45e76
+# Matches android-mainline cd0c00f9e23f6 ("Merge 42a7b4ed45e7 ("Merge tag 'for-5.17/io_uring-2022-01-11' of git://git.kernel.dk/linux-block") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
