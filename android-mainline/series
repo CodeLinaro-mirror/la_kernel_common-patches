@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream f079ab01b5609 Linux v5.16-7522-gf079ab01b5609
-# Matches android-mainline 3877717bd70fd ("ANDROID: disable PINCTRL_THUNDERBAY from allmodconfig builds")
+# Applies onto upstream 3d3d6733065c9 Linux v5.16-7534-g3d3d6733065c9
+# Matches android-mainline 8c21838cda1e8 ("Merge 3d3d6733065c ("Merge tag 'fsnotify_for_v5.17-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/jack/linux-fs") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
