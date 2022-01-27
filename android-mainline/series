@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream daadb3bd0e8d3 Linux v5.16-6518-gdaadb3bd0e8d3
-# Matches android-mainline 2c9f5bc8ed076 ("Merge daadb3bd0e8d ("Merge tag 'locking_core_for_v5.17_rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip") into android-mainline")
+# Matches android-mainline 4ba142927039c ("ANDROID: GKI: defconfig: enable BTF debug info")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -26,6 +26,7 @@ ONHOLD-FROMLIST-dma-buf-system_heap-Add-a-system-uncached-heap-re-using-the-syst
 FROMLIST-sign-file-Use-OpenSSL-provided-define-to-compile-out-deprecated-APIs.patch
 FROMLIST-kbuild-install-the-modules.order-for-external-modules.patch
 UPSTREAM-slab-add-__alloc_size-attributes-for-better-bounds-checking.patch
+FROMGIT-tools-resolve_btfids-Build-with-host-flags.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 _____ANNOTATION-kbuild-changes_____.patch
@@ -207,3 +208,4 @@ NOUPSTREAM-ANDROID-build.config.-file-hierarchy.patch
 NOUPSTREAM-ANDROID-gki_defconfigs.patch
 _____ANNOTATION-remove-ANNOTATIONS-file_____.patch
 FIXME-Reapply-commit-kbuild-Only-default-to-Werror-if-COMPILE_TEST.patch
+SPLITME-Revert-Revert-ANDROID-GKI-Add-module-load-time-protected-symbol-lookup.patch

@@ -12,6 +12,7 @@ They are not going upstream so history is unimportant in 'common-patches' contex
 Signed-off-by: Lee Jones <lee.jones@linaro.org>
 Change-Id: I273c3968b70daaf60fd01106fb388475a8645c97
 ---
+ android/gki_system_dlkm_modules   |  0
  build.config.aarch64              | 14 +++++++++++++
  build.config.allmodconfig         | 11 ++++++++++
  build.config.allmodconfig.aarch64 |  4 ++++
@@ -25,8 +26,8 @@ Change-Id: I273c3968b70daaf60fd01106fb388475a8645c97
  build.config.gki                  |  6 ++++++
  build.config.gki-debug.aarch64    |  3 +++
  build.config.gki-debug.x86_64     |  3 +++
- build.config.gki.aarch64          | 11 ++++++++++
- build.config.gki.x86_64           |  4 ++++
+ build.config.gki.aarch64          | 14 +++++++++++++
+ build.config.gki.x86_64           |  6 ++++++
  build.config.gki_kasan            | 22 ++++++++++++++++++++
  build.config.gki_kasan.aarch64    |  3 +++
  build.config.gki_kasan.x86_64     |  4 ++++
@@ -36,7 +37,8 @@ Change-Id: I273c3968b70daaf60fd01106fb388475a8645c97
  build.config.khwasan              | 17 ++++++++++++++++
  build.config.rockpi4              | 21 +++++++++++++++++++
  build.config.x86_64               | 14 +++++++++++++
- 24 files changed, 256 insertions(+)
+ 25 files changed, 261 insertions(+)
+ create mode 100644 android/gki_system_dlkm_modules
  create mode 100644 build.config.aarch64
  create mode 100644 build.config.allmodconfig
  create mode 100644 build.config.allmodconfig.aarch64
@@ -62,6 +64,8 @@ Change-Id: I273c3968b70daaf60fd01106fb388475a8645c97
  create mode 100644 build.config.rockpi4
  create mode 100644 build.config.x86_64
 
+diff --git a/android/gki_system_dlkm_modules b/android/gki_system_dlkm_modules
+new file mode 100644
 diff --git a/build.config.aarch64 b/build.config.aarch64
 new file mode 100644
 --- /dev/null
@@ -263,7 +267,7 @@ diff --git a/build.config.gki.aarch64 b/build.config.gki.aarch64
 new file mode 100644
 --- /dev/null
 +++ b/build.config.gki.aarch64
-@@ -0,0 +1,11 @@
+@@ -0,0 +1,14 @@
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.common
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.aarch64
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.gki
@@ -275,15 +279,20 @@ new file mode 100644
 +FILES="${FILES}
 +arch/arm64/boot/Image.lz4
 +"
++
++BUILD_SYSTEM_DLKM=1
++MODULES_LIST=${ROOT_DIR}/${KERNEL_DIR}/android/gki_system_dlkm_modules
 diff --git a/build.config.gki.x86_64 b/build.config.gki.x86_64
 new file mode 100644
 --- /dev/null
 +++ b/build.config.gki.x86_64
-@@ -0,0 +1,4 @@
+@@ -0,0 +1,6 @@
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.common
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.x86_64
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.gki
 +
++BUILD_SYSTEM_DLKM=1
++MODULES_LIST=${ROOT_DIR}/${KERNEL_DIR}/android/gki_system_dlkm_modules
 diff --git a/build.config.gki_kasan b/build.config.gki_kasan
 new file mode 100644
 --- /dev/null
