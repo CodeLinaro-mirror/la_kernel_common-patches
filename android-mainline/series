@@ -196,6 +196,7 @@ NOUPSTREAM-ANDROID-kbuild-Copy-out-of-tree-kernel-headers-to-INSTALL_HDR_PATH.pa
 ANDROID-kbuild-add-Kconfig-support-for-external-modules.patch
 ANDROID-kbuild-add-support-for-compiling-external-device-trees.patch
 REVISIT-ANDROID-extract-cert-omit-PKCS-11-support-if-building-against-BoringSSL.patch
+ANDROID-GKI-Add-module-load-time-protected-symbol-lookup.patch
 NOUPSTREAM-ANDROID-GKI-amlogic-add-DTB-overlays.patch
 NOUPSTREAM-ANDROID-GKI-Supply-Amlogic-SoCs-Config-Fragment-everything-as-modules.patch
 NOUPSTREAM-ANDROID-GKI-Supply-Qualcomm-DragonBoard-845c-Config-Fragment.patch
@@ -208,4 +209,3 @@ NOUPSTREAM-ANDROID-build.config.-file-hierarchy.patch
 NOUPSTREAM-ANDROID-gki_defconfigs.patch
 _____ANNOTATION-remove-ANNOTATIONS-file_____.patch
 FIXME-Reapply-commit-kbuild-Only-default-to-Werror-if-COMPILE_TEST.patch
-SPLITME-Revert-Revert-ANDROID-GKI-Add-module-load-time-protected-symbol-lookup.patch
