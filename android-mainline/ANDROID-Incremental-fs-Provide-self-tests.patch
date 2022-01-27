@@ -14,10 +14,10 @@ Change-Id: I8310228739e6619c2566b2f967ae8bf88a7670e0
  .../selftests/filesystems/incfs/Makefile      |   11 +
  .../selftests/filesystems/incfs/incfs_perf.c  |  717 +++
  .../filesystems/incfs/incfs_stress.c          |  322 ++
- .../selftests/filesystems/incfs/incfs_test.c  | 4751 +++++++++++++++++
+ .../selftests/filesystems/incfs/incfs_test.c  | 4752 +++++++++++++++++
  .../selftests/filesystems/incfs/utils.c       |  378 ++
  .../selftests/filesystems/incfs/utils.h       |   69 +
- 7 files changed, 6251 insertions(+)
+ 7 files changed, 6252 insertions(+)
  create mode 100644 tools/testing/selftests/filesystems/incfs/.gitignore
  create mode 100644 tools/testing/selftests/filesystems/incfs/Makefile
  create mode 100644 tools/testing/selftests/filesystems/incfs/incfs_perf.c
@@ -1103,7 +1103,7 @@ diff --git a/tools/testing/selftests/filesystems/incfs/incfs_test.c b/tools/test
 new file mode 100644
 --- /dev/null
 +++ b/tools/testing/selftests/filesystems/incfs/incfs_test.c
-@@ -0,0 +1,4751 @@
+@@ -0,0 +1,4752 @@
 +// SPDX-License-Identifier: GPL-2.0
 +/*
 + * Copyright 2018 Google LLC
@@ -5515,6 +5515,7 @@ new file mode 100644
 +	int fd = -1;
 +	int pid = -1;
 +	char buffer[32];
++	char *null_buf = NULL;
 +	int status;
 +	struct incfs_per_uid_read_timeouts purt_set[] = {
 +		{
@@ -5543,13 +5544,13 @@ new file mode 100644
 +	TEST(fd = open(filename, O_RDONLY | O_CLOEXEC), fd != -1);
 +	TESTEQUAL(ioctl_test_last_error(cmd_fd, NULL, 0, 0), 0);
 +	TESTEQUAL(sysfs_test_value("reads_failed_timed_out", 0), 0);
-+	TEST(read(fd, NULL, 1), -1);
++	TESTEQUAL(read(fd, null_buf, 1), -1);
 +	TESTEQUAL(ioctl_test_last_error(cmd_fd, &file.id, 0, -ETIME), 0);
 +	TESTEQUAL(sysfs_test_value("reads_failed_timed_out", 2), 0);
 +
 +	TESTEQUAL(emit_test_file_data(mount_dir, &file), 0);
 +	TESTEQUAL(sysfs_test_value("reads_failed_hash_verification", 0), 0);
-+	TESTEQUAL(read(fd, NULL, 1), -1);
++	TESTEQUAL(read(fd, null_buf, 1), -1);
 +	TESTEQUAL(sysfs_test_value("reads_failed_hash_verification", 1), 0);
 +	TESTSYSCALL(close(fd));
 +	fd = -1;

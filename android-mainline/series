@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 1fb38c934c6e6 Linux v5.16-7537-g1fb38c934c6e6
-# Matches android-mainline 0b70181a03cd5 ("Merge 1fb38c934c6e ("Merge tag 'fs_for_v5.17-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/jack/linux-fs") into android-mainline")
+# Matches android-mainline d497887b00ac3 ("ANDROID: Re-apply vendor hooks for rt_mutex information of blocked tasks")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch

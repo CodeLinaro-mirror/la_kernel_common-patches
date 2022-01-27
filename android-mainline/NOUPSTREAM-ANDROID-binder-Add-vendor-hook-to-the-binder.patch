@@ -144,10 +144,10 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_binder_set_priority);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_binder_restore_priority);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_binder_wakeup_ilocked);
- EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_sched_show_task);
- EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_cpu_idle_enter);
- EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_cpu_idle_exit);
-@@ -126,6 +131,8 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_cgroup_force_kthread_migration);
+ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_mutex_wait_start);
+ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_mutex_wait_finish);
+ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_rtmutex_wait_start);
+@@ -134,6 +139,8 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_cgroup_force_kthread_migration);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_check_preempt_tick);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_check_preempt_wakeup_ignore);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_replace_next_task_fair);
