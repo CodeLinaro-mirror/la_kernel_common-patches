@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream e7d38f16c20bf Linux v5.16-5343-ge7d38f16c20bf
-# Matches android-mainline ba843537cbe6f ("Merge e7d38f16c20b ("Merge tag 'rcu.2022.01.09a' of git://git.kernel.org/pub/scm/linux/kernel/git/paulmck/linux-rcu") into android-mainline")
+# Matches android-mainline 4f64777ff63aa ("ANDROID: GKI: remove CONFIG_RCU_FAST_NO_HZ from gki_defconfig")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
