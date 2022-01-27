@@ -852,7 +852,7 @@ diff --git a/kernel/locking/rwsem.c b/kernel/locking/rwsem.c
  
  /*
   * The least significant 2 bits of the owner value has the following
-@@ -1025,7 +1024,6 @@ rwsem_down_read_slowpath(struct rw_semaphore *sem, long count, unsigned int stat
+@@ -1016,7 +1015,6 @@ rwsem_down_read_slowpath(struct rw_semaphore *sem, long count, unsigned int stat
  	wake_up_q(&wake_q);
  
  	/* wait to be given the lock */
@@ -860,7 +860,7 @@ diff --git a/kernel/locking/rwsem.c b/kernel/locking/rwsem.c
  	for (;;) {
  		set_current_state(state);
  		if (!smp_load_acquire(&waiter.task)) {
-@@ -1045,7 +1043,6 @@ rwsem_down_read_slowpath(struct rw_semaphore *sem, long count, unsigned int stat
+@@ -1036,7 +1034,6 @@ rwsem_down_read_slowpath(struct rw_semaphore *sem, long count, unsigned int stat
  	}
  
  	__set_current_state(TASK_RUNNING);
@@ -868,7 +868,7 @@ diff --git a/kernel/locking/rwsem.c b/kernel/locking/rwsem.c
  	lockevent_inc(rwsem_rlock);
  	return sem;
  
-@@ -1053,7 +1050,6 @@ rwsem_down_read_slowpath(struct rw_semaphore *sem, long count, unsigned int stat
+@@ -1044,7 +1041,6 @@ rwsem_down_read_slowpath(struct rw_semaphore *sem, long count, unsigned int stat
  	rwsem_del_waiter(sem, &waiter);
  	raw_spin_unlock_irq(&sem->wait_lock);
  	__set_current_state(TASK_RUNNING);
@@ -876,7 +876,7 @@ diff --git a/kernel/locking/rwsem.c b/kernel/locking/rwsem.c
  	lockevent_inc(rwsem_rlock_fail);
  	return ERR_PTR(-EINTR);
  }
-@@ -1121,7 +1117,6 @@ rwsem_down_write_slowpath(struct rw_semaphore *sem, int state)
+@@ -1112,7 +1108,6 @@ rwsem_down_write_slowpath(struct rw_semaphore *sem, int state)
  
  wait:
  	/* wait until we successfully acquire the lock */
@@ -884,7 +884,7 @@ diff --git a/kernel/locking/rwsem.c b/kernel/locking/rwsem.c
  	set_current_state(state);
  	for (;;) {
  		if (rwsem_try_write_lock(sem, &waiter)) {
-@@ -1160,14 +1155,12 @@ rwsem_down_write_slowpath(struct rw_semaphore *sem, int state)
+@@ -1151,14 +1146,12 @@ rwsem_down_write_slowpath(struct rw_semaphore *sem, int state)
  		raw_spin_lock_irq(&sem->wait_lock);
  	}
  	__set_current_state(TASK_RUNNING);

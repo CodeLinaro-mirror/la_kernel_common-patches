@@ -89,7 +89,7 @@ diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
  
  static __u32 ext4_inode_csum(struct inode *inode, struct ext4_inode *raw,
  			      struct ext4_inode_info *ei)
-@@ -1144,6 +1145,16 @@ static int ext4_write_begin(struct file *file, struct address_space *mapping,
+@@ -1145,6 +1146,16 @@ static int ext4_write_begin(struct file *file, struct address_space *mapping,
  	if (unlikely(ext4_forced_shutdown(EXT4_SB(inode->i_sb))))
  		return -EIO;
  
@@ -106,7 +106,7 @@ diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
  	trace_ext4_write_begin(inode, pos, len, flags);
  	/*
  	 * Reserve one block more for addition to orphan list in case
-@@ -1286,6 +1297,7 @@ static int ext4_write_end(struct file *file,
+@@ -1287,6 +1298,7 @@ static int ext4_write_end(struct file *file,
  	int i_size_changed = 0;
  	bool verity = ext4_verity_in_progress(inode);
  
@@ -114,7 +114,7 @@ diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
  	trace_ext4_write_end(inode, pos, len, copied);
  
  	if (ext4_has_inline_data(inode))
-@@ -1389,6 +1401,7 @@ static int ext4_journalled_write_end(struct file *file,
+@@ -1390,6 +1402,7 @@ static int ext4_journalled_write_end(struct file *file,
  	int size_changed = 0;
  	bool verity = ext4_verity_in_progress(inode);
  
@@ -122,7 +122,7 @@ diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
  	trace_ext4_journalled_write_end(inode, pos, len, copied);
  	from = pos & (PAGE_SIZE - 1);
  	to = from + len;
-@@ -2942,6 +2955,16 @@ static int ext4_da_write_begin(struct file *file, struct address_space *mapping,
+@@ -2924,6 +2937,16 @@ static int ext4_da_write_begin(struct file *file, struct address_space *mapping,
  					len, flags, pagep, fsdata);
  	}
  	*fsdata = (void *)0;
@@ -139,7 +139,7 @@ diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
  	trace_ext4_da_write_begin(inode, pos, len, flags);
  
  	if (ext4_test_inode_state(inode, EXT4_STATE_MAY_INLINE_DATA)) {
-@@ -3026,6 +3049,7 @@ static int ext4_da_write_end(struct file *file,
+@@ -3008,6 +3031,7 @@ static int ext4_da_write_end(struct file *file,
  		return ext4_write_end(file, mapping, pos,
  				      len, copied, page, fsdata);
  

@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream e7d38f16c20bf Linux v5.16-5343-ge7d38f16c20bf
-# Matches android-mainline 4f64777ff63aa ("ANDROID: GKI: remove CONFIG_RCU_FAST_NO_HZ from gki_defconfig")
+# Applies onto upstream daadb3bd0e8d3 Linux v5.16-6518-gdaadb3bd0e8d3
+# Matches android-mainline 2c9f5bc8ed076 ("Merge daadb3bd0e8d ("Merge tag 'locking_core_for_v5.17_rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch

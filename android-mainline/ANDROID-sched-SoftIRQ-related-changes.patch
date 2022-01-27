@@ -57,7 +57,7 @@ diff --git a/include/linux/interrupt.h b/include/linux/interrupt.h
 diff --git a/include/linux/sched.h b/include/linux/sched.h
 --- a/include/linux/sched.h
 +++ b/include/linux/sched.h
-@@ -1790,6 +1790,16 @@ current_restore_flags(unsigned long orig_flags, unsigned long flags)
+@@ -1797,6 +1797,16 @@ current_restore_flags(unsigned long orig_flags, unsigned long flags)
  
  extern int cpuset_cpumask_can_shrink(const struct cpumask *cur, const struct cpumask *trial);
  extern int task_can_attach(struct task_struct *p, const struct cpumask *cs_cpus_allowed);
@@ -152,7 +152,7 @@ diff --git a/kernel/sched/cpupri.c b/kernel/sched/cpupri.c
 diff --git a/kernel/sched/rt.c b/kernel/sched/rt.c
 --- a/kernel/sched/rt.c
 +++ b/kernel/sched/rt.c
-@@ -1553,15 +1553,20 @@ static int find_lowest_rq(struct task_struct *task);
+@@ -1562,15 +1562,20 @@ static int find_lowest_rq(struct task_struct *task);
  #ifdef CONFIG_RT_SOFTINT_OPTIMIZATION
  /*
   * Return whether the task on the given cpu is currently non-preemptible

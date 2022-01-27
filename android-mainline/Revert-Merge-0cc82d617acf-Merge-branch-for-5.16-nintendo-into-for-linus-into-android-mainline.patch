@@ -17,7 +17,7 @@ Change-Id: I796a9631d7b7a279b059e8c4093b2083812fc556
 diff --git a/drivers/hid/Kconfig b/drivers/hid/Kconfig
 --- a/drivers/hid/Kconfig
 +++ b/drivers/hid/Kconfig
-@@ -741,9 +741,6 @@ config HID_MULTITOUCH
+@@ -755,9 +755,6 @@ config HID_MULTITOUCH
  config HID_NINTENDO
  	tristate "Nintendo Joy-Con and Pro Controller support"
  	depends on HID
@@ -27,7 +27,7 @@ diff --git a/drivers/hid/Kconfig b/drivers/hid/Kconfig
  	help
  	Adds support for the Nintendo Switch Joy-Cons and Pro Controller.
  	All controllers support bluetooth, and the Pro Controller also supports
-@@ -752,16 +749,6 @@ config HID_NINTENDO
+@@ -766,16 +763,6 @@ config HID_NINTENDO
  	To compile this driver as a module, choose M here: the
  	module will be called hid-nintendo.
  
@@ -47,7 +47,7 @@ diff --git a/drivers/hid/Kconfig b/drivers/hid/Kconfig
 diff --git a/drivers/hid/hid-ids.h b/drivers/hid/hid-ids.h
 --- a/drivers/hid/hid-ids.h
 +++ b/drivers/hid/hid-ids.h
-@@ -928,7 +928,6 @@
+@@ -933,7 +933,6 @@
  #define USB_DEVICE_ID_NINTENDO_JOYCONL	0x2006
  #define USB_DEVICE_ID_NINTENDO_JOYCONR	0x2007
  #define USB_DEVICE_ID_NINTENDO_PROCON	0x2009

@@ -50,7 +50,7 @@ diff --git a/include/linux/arch_topology.h b/include/linux/arch_topology.h
 diff --git a/include/linux/sched.h b/include/linux/sched.h
 --- a/include/linux/sched.h
 +++ b/include/linux/sched.h
-@@ -1469,6 +1469,8 @@ struct task_struct {
+@@ -1476,6 +1476,8 @@ struct task_struct {
  	struct callback_head		mce_kill_me;
  	int				mce_count;
  #endif
@@ -108,9 +108,9 @@ diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
  };
  
  extern void init_defrootdomain(void);
-@@ -1116,6 +1121,8 @@ struct rq {
- 	unsigned char		core_forceidle;
- 	unsigned int		core_forceidle_seq;
+@@ -1118,6 +1123,8 @@ struct rq {
+ 	unsigned int		core_forceidle_occupation;
+ 	u64			core_forceidle_start;
  #endif
 +
 +	ANDROID_VENDOR_DATA_ARRAY(1, 96);
