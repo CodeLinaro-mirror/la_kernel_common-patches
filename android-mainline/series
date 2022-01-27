@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream f079ab01b5609 Linux v5.16-7522-gf079ab01b5609
-# Matches android-mainline f1d158e581057 ("Merge f079ab01b560 ("Merge tag 'iomap-5.17' of git://git.infradead.org/users/willy/linux") into android-mainline")
+# Matches android-mainline 3877717bd70fd ("ANDROID: disable PINCTRL_THUNDERBAY from allmodconfig builds")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
