@@ -32,15 +32,15 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
 diff --git a/drivers/iommu/dma-iommu.c b/drivers/iommu/dma-iommu.c
 --- a/drivers/iommu/dma-iommu.c
 +++ b/drivers/iommu/dma-iommu.c
-@@ -25,6 +25,7 @@
+@@ -27,6 +27,7 @@
+ #include <linux/spinlock.h>
+ #include <linux/swiotlb.h>
  #include <linux/vmalloc.h>
- #include <linux/crash_dump.h>
- #include <linux/dma-direct.h>
 +#include <trace/hooks/iommu.h>
  
  struct iommu_dma_msi_page {
  	struct list_head	list;
-@@ -465,6 +466,8 @@ static dma_addr_t iommu_dma_alloc_iova(struct iommu_domain *domain,
+@@ -625,6 +626,8 @@ static dma_addr_t iommu_dma_alloc_iova(struct iommu_domain *domain,
  		iova = alloc_iova_fast(iovad, iova_len, dma_limit >> shift,
  				       true);
  
@@ -49,7 +49,7 @@ diff --git a/drivers/iommu/dma-iommu.c b/drivers/iommu/dma-iommu.c
  	return (dma_addr_t)iova << shift;
  }
  
-@@ -483,6 +486,8 @@ static void iommu_dma_free_iova(struct iommu_dma_cookie *cookie,
+@@ -643,6 +646,8 @@ static void iommu_dma_free_iova(struct iommu_dma_cookie *cookie,
  	else
  		free_iova_fast(iovad, iova_pfn(iovad, iova),
  				size >> iova_shift(iovad));
