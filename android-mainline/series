@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream ce990f1de0bc6 Linux v5.16-7771-gce990f1de0bc6
-# Matches android-mainline 9c84d144c9128 ("Merge ce990f1de0bc ("Merge tag 'for-linus-5.17-rc1-tag' of git://git.kernel.org/pub/scm/linux/kernel/git/xen/tip") into android-mainline")
+# Matches android-mainline 68cf9989a1fff ("Revert "ANDROID: Support CONFIG_CMDLINE_EXTEND"")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -43,8 +43,6 @@ NOUPSTREAM-ANDROID-modules-introduce-the-MODULE_SCMVERSION-config.patch
 NOUPSTREAM-ANDROID-modpost-Support-relative-paths-for-module_srcpath.patch
 NOUPSTREAM-ANDROID-Kbuild-Add-support-for-KBUILD_MIXED_TREE.patch
 ANDROID-GKI-Add-script-to-generate-symbol-protection-headers.patch
-_____ANNOTATION-arm-and-arm64-changes_____.patch
-ANDROID-Support-CONFIG_CMDLINE_EXTEND.patch
 _____ANNOTATION-core-kernel-changes_____.patch
 CHROMIUM-cgroups-relax-permissions-on-moving-tasks-between-cgroups.patch
 NOUPSTREAM-ANDROID-export-Disable-symbol-trimming-on-modules.patch
