@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 3acbdbf42e943 Linux v5.16-7655-g3acbdbf42e943
-# Matches android-mainline bc3b118590700 ("Merge 3acbdbf42e94 ("Merge tag 'libnvdimm-for-5.17' of git://git.kernel.org/pub/scm/linux/kernel/git/nvdimm/nvdimm") into android-mainline")
+# Applies onto upstream 362f533a2a109 Linux v5.16-7670-g362f533a2a109
+# Matches android-mainline 57a366526bd19 ("Merge 362f533a2a10 ("Merge tag 'cxl-for-5.17' of git://git.kernel.org/pub/scm/linux/kernel/git/cxl/cxl") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
