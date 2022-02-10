@@ -81,7 +81,7 @@ diff --git a/fs/ext4/inline.c b/fs/ext4/inline.c
 diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
 --- a/fs/ext4/inode.c
 +++ b/fs/ext4/inode.c
-@@ -48,6 +48,7 @@
+@@ -49,6 +49,7 @@
  #include "truncate.h"
  
  #include <trace/events/ext4.h>
@@ -89,7 +89,7 @@ diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
  
  static __u32 ext4_inode_csum(struct inode *inode, struct ext4_inode *raw,
  			      struct ext4_inode_info *ei)
-@@ -1145,6 +1146,16 @@ static int ext4_write_begin(struct file *file, struct address_space *mapping,
+@@ -1146,6 +1147,16 @@ static int ext4_write_begin(struct file *file, struct address_space *mapping,
  	if (unlikely(ext4_forced_shutdown(EXT4_SB(inode->i_sb))))
  		return -EIO;
  
@@ -106,7 +106,7 @@ diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
  	trace_ext4_write_begin(inode, pos, len, flags);
  	/*
  	 * Reserve one block more for addition to orphan list in case
-@@ -1287,6 +1298,7 @@ static int ext4_write_end(struct file *file,
+@@ -1288,6 +1299,7 @@ static int ext4_write_end(struct file *file,
  	int i_size_changed = 0;
  	bool verity = ext4_verity_in_progress(inode);
  
@@ -114,7 +114,7 @@ diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
  	trace_ext4_write_end(inode, pos, len, copied);
  
  	if (ext4_has_inline_data(inode))
-@@ -1390,6 +1402,7 @@ static int ext4_journalled_write_end(struct file *file,
+@@ -1391,6 +1403,7 @@ static int ext4_journalled_write_end(struct file *file,
  	int size_changed = 0;
  	bool verity = ext4_verity_in_progress(inode);
  
@@ -122,7 +122,7 @@ diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
  	trace_ext4_journalled_write_end(inode, pos, len, copied);
  	from = pos & (PAGE_SIZE - 1);
  	to = from + len;
-@@ -2924,6 +2937,16 @@ static int ext4_da_write_begin(struct file *file, struct address_space *mapping,
+@@ -2925,6 +2938,16 @@ static int ext4_da_write_begin(struct file *file, struct address_space *mapping,
  					len, flags, pagep, fsdata);
  	}
  	*fsdata = (void *)0;
@@ -139,7 +139,7 @@ diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
  	trace_ext4_da_write_begin(inode, pos, len, flags);
  
  	if (ext4_test_inode_state(inode, EXT4_STATE_MAY_INLINE_DATA)) {
-@@ -3008,6 +3031,7 @@ static int ext4_da_write_end(struct file *file,
+@@ -3009,6 +3032,7 @@ static int ext4_da_write_end(struct file *file,
  		return ext4_write_end(file, mapping, pos,
  				      len, copied, page, fsdata);
  
