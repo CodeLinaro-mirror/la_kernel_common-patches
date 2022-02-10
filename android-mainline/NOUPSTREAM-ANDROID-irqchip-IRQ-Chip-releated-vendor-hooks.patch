@@ -93,7 +93,7 @@ diff --git a/drivers/irqchip/irq-gic-v3.c b/drivers/irqchip/irq-gic-v3.c
  }
  
  static int gic_iterate_rdists(int (*fn)(struct redist_region *, void __iomem *))
-@@ -1263,6 +1271,7 @@ static int gic_set_affinity(struct irq_data *d, const struct cpumask *mask_val,
+@@ -1279,6 +1287,7 @@ static int gic_set_affinity(struct irq_data *d, const struct cpumask *mask_val,
  	reg = gic_dist_base(d) + offset + (index * 8);
  	val = gic_mpidr_to_affinity(cpu_logical_map(cpu));
  
@@ -101,7 +101,7 @@ diff --git a/drivers/irqchip/irq-gic-v3.c b/drivers/irqchip/irq-gic-v3.c
  	gic_write_irouter(val, reg);
  
  	/*
-@@ -1317,6 +1326,26 @@ static void gic_cpu_pm_init(void)
+@@ -1333,6 +1342,26 @@ static void gic_cpu_pm_init(void)
  static inline void gic_cpu_pm_init(void) { }
  #endif /* CONFIG_CPU_PM */
  
@@ -128,7 +128,7 @@ diff --git a/drivers/irqchip/irq-gic-v3.c b/drivers/irqchip/irq-gic-v3.c
  static struct irq_chip gic_chip = {
  	.name			= "GICv3",
  	.irq_mask		= gic_mask_irq,
-@@ -1801,6 +1830,7 @@ static int __init gic_init_bases(void __iomem *dist_base,
+@@ -1817,6 +1846,7 @@ static int __init gic_init_bases(void __iomem *dist_base,
  	gic_cpu_init();
  	gic_smp_init();
  	gic_cpu_pm_init();

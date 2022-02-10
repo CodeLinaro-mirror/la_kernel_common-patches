@@ -33,7 +33,7 @@ Signed-off-by: Shaleen Agrawal <shalagra@codeaurora.org>
 diff --git a/include/linux/interrupt.h b/include/linux/interrupt.h
 --- a/include/linux/interrupt.h
 +++ b/include/linux/interrupt.h
-@@ -529,6 +529,12 @@ enum
+@@ -580,6 +580,12 @@ enum
  };
  
  #define SOFTIRQ_STOP_IDLE_MASK (~(1 << RCU_SOFTIRQ))
@@ -46,7 +46,7 @@ diff --git a/include/linux/interrupt.h b/include/linux/interrupt.h
  
  /* map softirq index to softirq name. update 'softirq_to_name' in
   * kernel/softirq.c when adding a new softirq.
-@@ -555,6 +561,7 @@ extern void raise_softirq_irqoff(unsigned int nr);
+@@ -606,6 +612,7 @@ extern void raise_softirq_irqoff(unsigned int nr);
  extern void raise_softirq(unsigned int nr);
  
  DECLARE_PER_CPU(struct task_struct *, ksoftirqd);

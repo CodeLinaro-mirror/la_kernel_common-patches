@@ -34,7 +34,7 @@ diff --git a/drivers/clk/clk.c b/drivers/clk/clk.c
  	unsigned int		enable_count;
  	unsigned int		prepare_count;
  	unsigned int		protect_count;
-@@ -1319,6 +1321,38 @@ static int __init clk_disable_unused(void)
+@@ -1320,6 +1322,38 @@ static int __init clk_disable_unused(void)
  }
  late_initcall_sync(clk_disable_unused);
  
@@ -73,7 +73,7 @@ diff --git a/drivers/clk/clk.c b/drivers/clk/clk.c
  static int clk_core_determine_round_nolock(struct clk_core *core,
  					   struct clk_rate_request *req)
  {
-@@ -1725,6 +1759,33 @@ int clk_hw_get_parent_index(struct clk_hw *hw)
+@@ -1726,6 +1760,33 @@ int clk_hw_get_parent_index(struct clk_hw *hw)
  }
  EXPORT_SYMBOL_GPL(clk_hw_get_parent_index);
  
@@ -107,7 +107,7 @@ diff --git a/drivers/clk/clk.c b/drivers/clk/clk.c
  /*
   * Update the orphan status of @core and all its children.
   */
-@@ -3405,6 +3466,7 @@ static void clk_core_reparent_orphans_nolock(void)
+@@ -3466,6 +3527,7 @@ static void clk_core_reparent_orphans_nolock(void)
  			__clk_set_parent_after(orphan, parent, NULL);
  			__clk_recalc_accuracies(orphan);
  			__clk_recalc_rates(orphan, 0);
@@ -115,7 +115,7 @@ diff --git a/drivers/clk/clk.c b/drivers/clk/clk.c
  		}
  	}
  }
-@@ -3571,6 +3633,8 @@ static int __clk_core_init(struct clk_core *core)
+@@ -3629,6 +3691,8 @@ static int __clk_core_init(struct clk_core *core)
  		rate = 0;
  	core->rate = core->req_rate = rate;
  
@@ -124,7 +124,7 @@ diff --git a/drivers/clk/clk.c b/drivers/clk/clk.c
  	/*
  	 * Enable CLK_IS_CRITICAL clocks so newly added critical clocks
  	 * don't get accidentally disabled when walking the orphan tree and
-@@ -3593,6 +3657,7 @@ static int __clk_core_init(struct clk_core *core)
+@@ -3651,6 +3715,7 @@ static int __clk_core_init(struct clk_core *core)
  		}
  	}
  
@@ -143,7 +143,7 @@ diff --git a/include/linux/clk-provider.h b/include/linux/clk-provider.h
  
  struct clk;
  struct clk_hw;
-@@ -1167,6 +1168,7 @@ void devm_clk_unregister(struct device *dev, struct clk *clk);
+@@ -1190,6 +1191,7 @@ void devm_clk_unregister(struct device *dev, struct clk *clk);
  
  void clk_hw_unregister(struct clk_hw *hw);
  void devm_clk_hw_unregister(struct device *dev, struct clk_hw *hw);

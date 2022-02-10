@@ -25,7 +25,7 @@ Signed-off-by: Maulik Shah <mkshah@codeaurora.org>
 diff --git a/drivers/irqchip/irq-gic-v3.c b/drivers/irqchip/irq-gic-v3.c
 --- a/drivers/irqchip/irq-gic-v3.c
 +++ b/drivers/irqchip/irq-gic-v3.c
-@@ -1327,10 +1327,11 @@ static inline void gic_cpu_pm_init(void) { }
+@@ -1343,10 +1343,11 @@ static inline void gic_cpu_pm_init(void) { }
  #endif /* CONFIG_CPU_PM */
  
  #ifdef CONFIG_PM
@@ -38,7 +38,7 @@ diff --git a/drivers/irqchip/irq-gic-v3.c b/drivers/irqchip/irq-gic-v3.c
  
  static struct syscore_ops gic_syscore_ops = {
  	.resume = gic_resume,
-@@ -1343,6 +1344,7 @@ static void gic_syscore_init(void)
+@@ -1359,6 +1360,7 @@ static void gic_syscore_init(void)
  
  #else
  static inline void gic_syscore_init(void) { }
@@ -49,7 +49,7 @@ diff --git a/drivers/irqchip/irq-gic-v3.c b/drivers/irqchip/irq-gic-v3.c
 diff --git a/include/linux/irqchip/arm-gic-v3.h b/include/linux/irqchip/arm-gic-v3.h
 --- a/include/linux/irqchip/arm-gic-v3.h
 +++ b/include/linux/irqchip/arm-gic-v3.h
-@@ -652,6 +652,8 @@ static inline bool gic_enable_sre(void)
+@@ -654,6 +654,8 @@ static inline bool gic_enable_sre(void)
  	return !!(val & ICC_SRE_EL1_SRE);
  }
  
