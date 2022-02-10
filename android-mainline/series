@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream a33f5c380c4bd Linux v5.16-9673-ga33f5c380c4bd
-# Matches android-mainline 0d33650c096e1 ("Merge a33f5c380c4b ("Merge tag 'xfs-5.17-merge-3' of git://git.kernel.org/pub/scm/fs/xfs/xfs-linux") into android-mainline")
+# Matches android-mainline 8a78c18a93f2a ("Revert "clk: Emit a stern warning with writable debugfs enabled"")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -10,6 +10,7 @@ Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch
 Revert-of-unittest-Disable-new-dtc-node_name_vs_property_name-and-interrupt_map-warnings.patch
 Revert-scsi-ufs-core-Add-a-compile-time-structure-size-check.patch
 Revert-Merge-0cc82d617acf-Merge-branch-for-5.16-nintendo-into-for-linus-into-android-mainline.patch
+ANDROID-Revert-perf-core-Use-static_call-to-optimize-perf_guest_info_callbacks.patch
 _____ANNOTATION-pending-upstream_____.patch
 FROMLIST-fs-Generic-function-to-convert-iocb-to-rw-flags.patch
 UPSTREAM-fuse-fix-matching-of-FUSE_DEV_IOC_CLONE-command.patch
@@ -28,6 +29,7 @@ FROMLIST-sign-file-Use-OpenSSL-provided-define-to-compile-out-deprecated-APIs.pa
 FROMLIST-kbuild-install-the-modules.order-for-external-modules.patch
 UPSTREAM-slab-add-__alloc_size-attributes-for-better-bounds-checking.patch
 FROMGIT-tools-resolve_btfids-Build-with-host-flags.patch
+UPSTREAM-lib-crypto-blake2s-avoid-indirect-calls-to-compression-function-for-Clang-CFI.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 _____ANNOTATION-kbuild-changes_____.patch
@@ -89,6 +91,7 @@ ANDROID-dma-heap-Rework-allocation-calls-to-return-struct-dma_buf-instead-of-fd.
 ANDROID-add-dma-buf-namespace-to-system_heap.c-cma_heap.c.patch
 ANDROID-virtio-disable-virtio_dma_buf-callback-checks-with-CFI.patch
 _____ANNOTATION-driver-framework-and-misc-driver-changes_____.patch
+Revert-clk-Emit-a-stern-warning-with-writable-debugfs-enabled.patch
 ANDROID-clk-add-pre-and-post-change-rate-callbacks.patch
 ANDROID-GKI-clk-Add-support-for-clock-providers-with-sync-state.patch
 ANDROID-GKI-clk-Don-t-disable-unused-clocks-with-sync-state-support.patch
