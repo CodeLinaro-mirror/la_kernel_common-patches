@@ -58,18 +58,18 @@ diff --git a/drivers/scsi/ufs/ufshcd-crypto.h b/drivers/scsi/ufs/ufshcd-crypto.h
 diff --git a/drivers/scsi/ufs/ufshcd.c b/drivers/scsi/ufs/ufshcd.c
 --- a/drivers/scsi/ufs/ufshcd.c
 +++ b/drivers/scsi/ufs/ufshcd.c
-@@ -5282,6 +5282,7 @@ static void __ufshcd_transfer_req_compl(struct ufs_hba *hba,
- 			result = ufshcd_transfer_rsp_status(hba, lrbp);
- 			scsi_dma_unmap(cmd);
- 			cmd->result = result;
+@@ -5306,6 +5306,7 @@ static void __ufshcd_transfer_req_compl(struct ufs_hba *hba,
+ 			ufshcd_add_command_trace(hba, index, UFS_CMD_COMP);
+ 			cmd->result = ufshcd_transfer_rsp_status(hba, lrbp);
+ 			ufshcd_release_scsi_cmd(hba, lrbp);
 +			ufshcd_crypto_clear_prdt(hba, lrbp);
- 			/* Mark completed command as NULL in LRB */
- 			lrbp->cmd = NULL;
  			/* Do not touch lrbp after scsi done */
+ 			scsi_done(cmd);
+ 		} else if (lrbp->command_type == UTP_CMD_TYPE_DEV_MANAGE ||
 diff --git a/drivers/scsi/ufs/ufshcd.h b/drivers/scsi/ufs/ufshcd.h
 --- a/drivers/scsi/ufs/ufshcd.h
 +++ b/drivers/scsi/ufs/ufshcd.h
-@@ -608,6 +608,13 @@ enum ufshcd_quirks {
+@@ -609,6 +609,13 @@ enum ufshcd_quirks {
  	 * breaks the HCE sequence if used.
  	 */
  	UFSHCD_QUIRK_BROKEN_CRYPTO_ENABLE		= 1 << 21,
