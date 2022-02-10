@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 1fb38c934c6e6 Linux v5.16-7537-g1fb38c934c6e6
-# Matches android-mainline cffa61e7b4a1d ("ANDROID: fs/fuse: Use extended init flags for FUSE_PASSTHROUGH")
+# Applies onto upstream 8975f8974888b Linux v5.16-7548-g8975f8974888b
+# Matches android-mainline 6c8323d62035f ("Merge 8975f8974888 ("Merge tag 'fuse-update-5.17' of git://git.kernel.org/pub/scm/linux/kernel/git/mszeredi/fuse") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch

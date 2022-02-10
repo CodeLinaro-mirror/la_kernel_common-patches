@@ -61,7 +61,7 @@ diff --git a/fs/fuse/dev.c b/fs/fuse/dev.c
 diff --git a/fs/fuse/dir.c b/fs/fuse/dir.c
 --- a/fs/fuse/dir.c
 +++ b/fs/fuse/dir.c
-@@ -328,6 +328,45 @@ static struct vfsmount *fuse_dentry_automount(struct path *path)
+@@ -331,6 +331,45 @@ static struct vfsmount *fuse_dentry_automount(struct path *path)
  	return mnt;
  }
  
@@ -107,7 +107,7 @@ diff --git a/fs/fuse/dir.c b/fs/fuse/dir.c
  const struct dentry_operations fuse_dentry_operations = {
  	.d_revalidate	= fuse_dentry_revalidate,
  	.d_delete	= fuse_dentry_delete,
-@@ -336,6 +375,7 @@ const struct dentry_operations fuse_dentry_operations = {
+@@ -339,6 +378,7 @@ const struct dentry_operations fuse_dentry_operations = {
  	.d_release	= fuse_dentry_release,
  #endif
  	.d_automount	= fuse_dentry_automount,
@@ -128,7 +128,7 @@ diff --git a/fs/fuse/fuse_i.h b/fs/fuse/fuse_i.h
  };
  
  struct fuse_args_pages {
-@@ -1314,8 +1317,7 @@ void fuse_file_release(struct inode *inode, struct fuse_file *ff,
+@@ -1337,8 +1340,7 @@ void fuse_file_release(struct inode *inode, struct fuse_file *ff,
  		       unsigned int open_flags, fl_owner_t id, bool isdir);
  
  /* passthrough.c */
@@ -167,7 +167,7 @@ diff --git a/fs/fuse/passthrough.c b/fs/fuse/passthrough.c
 diff --git a/include/uapi/linux/fuse.h b/include/uapi/linux/fuse.h
 --- a/include/uapi/linux/fuse.h
 +++ b/include/uapi/linux/fuse.h
-@@ -530,6 +530,7 @@ enum fuse_opcode {
+@@ -549,6 +549,7 @@ enum fuse_opcode {
  	FUSE_SETUPMAPPING	= 48,
  	FUSE_REMOVEMAPPING	= 49,
  	FUSE_SYNCFS		= 50,
@@ -175,7 +175,7 @@ diff --git a/include/uapi/linux/fuse.h b/include/uapi/linux/fuse.h
  
  	/* CUSE specific operations */
  	CUSE_INIT		= 4096,
-@@ -863,14 +864,6 @@ struct fuse_in_header {
+@@ -885,14 +886,6 @@ struct fuse_in_header {
  	uint32_t	padding;
  };
  
@@ -190,7 +190,7 @@ diff --git a/include/uapi/linux/fuse.h b/include/uapi/linux/fuse.h
  struct fuse_out_header {
  	uint32_t	len;
  	int32_t		error;
-@@ -948,8 +941,9 @@ struct fuse_notify_retrieve_in {
+@@ -973,8 +966,9 @@ struct fuse_notify_retrieve_in {
  /* Device ioctls: */
  #define FUSE_DEV_IOC_MAGIC		229
  #define FUSE_DEV_IOC_CLONE		_IOR(FUSE_DEV_IOC_MAGIC, 0, uint32_t)

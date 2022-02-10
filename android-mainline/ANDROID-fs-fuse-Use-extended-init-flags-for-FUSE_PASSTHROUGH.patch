@@ -24,39 +24,29 @@ Bug: 215310351
 Signed-off-by: Alessio Balsini <balsini@google.com>
 Change-Id: I85d7582008b8c093b3172b3f41c6cdf09863dd45
 ---
- fs/fuse/inode.c           |  3 ++-
- include/uapi/linux/fuse.h | 13 ++++++++++++-
- 2 files changed, 14 insertions(+), 2 deletions(-)
+ fs/fuse/inode.c           |  2 ++
+ include/uapi/linux/fuse.h | 12 ++++++++++++
+ 2 files changed, 14 insertions(+)
 
 diff --git a/fs/fuse/inode.c b/fs/fuse/inode.c
 --- a/fs/fuse/inode.c
 +++ b/fs/fuse/inode.c
-@@ -1227,7 +1227,6 @@ void fuse_send_init(struct fuse_mount *fm)
- 		FUSE_PARALLEL_DIROPS | FUSE_HANDLE_KILLPRIV | FUSE_POSIX_ACL |
- 		FUSE_ABORT_ERROR | FUSE_MAX_PAGES | FUSE_CACHE_SYMLINKS |
- 		FUSE_NO_OPENDIR_SUPPORT | FUSE_EXPLICIT_INVAL_DATA |
--		FUSE_PASSTHROUGH |
- 		FUSE_HANDLE_KILLPRIV_V2 | FUSE_SETXATTR_EXT;
- #ifdef CONFIG_FUSE_DAX
- 	if (fm->fc->dax)
-@@ -1236,6 +1235,8 @@ void fuse_send_init(struct fuse_mount *fm)
+@@ -1253,6 +1253,8 @@ void fuse_send_init(struct fuse_mount *fm)
  	if (fm->fc->auto_submounts)
- 		ia->in.flags |= FUSE_SUBMOUNTS;
+ 		flags |= FUSE_SUBMOUNTS;
  
-+	ia->in.flags |= FUSE_PASSTHROUGH;
++	flags |= FUSE_PASSTHROUGH;
 +
- 	ia->args.opcode = FUSE_INIT;
- 	ia->args.in_numargs = 1;
- 	ia->args.in_args[0].size = sizeof(ia->in);
+ 	ia->in.flags = flags;
+ 	ia->in.flags2 = flags >> 32;
+ 
 diff --git a/include/uapi/linux/fuse.h b/include/uapi/linux/fuse.h
 --- a/include/uapi/linux/fuse.h
 +++ b/include/uapi/linux/fuse.h
-@@ -372,7 +372,18 @@ struct fuse_file_lock {
- #define FUSE_SUBMOUNTS		(1 << 27)
- #define FUSE_HANDLE_KILLPRIV_V2	(1 << 28)
- #define FUSE_SETXATTR_EXT	(1 << 29)
--#define FUSE_PASSTHROUGH	(1 << 31)
-+
+@@ -390,6 +390,18 @@ struct fuse_file_lock {
+ #define FUSE_SECURITY_CTX	(1ULL << 32)
+ #define FUSE_HAS_INODE_DAX	(1ULL << 33)
+ 
 +/*
 + * For FUSE < 7.36 FUSE_PASSTHROUGH has value (1 << 31).
 + * This condition check is not really required, but would prevent having a
@@ -68,6 +58,7 @@ diff --git a/include/uapi/linux/fuse.h b/include/uapi/linux/fuse.h
 +#else
 +#define FUSE_PASSTHROUGH (1 << 31)
 +#endif
- 
++
  /**
   * CUSE INIT request/reply flags
+  *
