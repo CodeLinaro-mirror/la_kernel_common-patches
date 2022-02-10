@@ -2,8 +2,8 @@
 # android-mainline patches
 #
 # Applies onto upstream a33f5c380c4bd Linux v5.16-9673-ga33f5c380c4bd
-# Matches android-mainline 8a78c18a93f2a ("Revert "clk: Emit a stern warning with writable debugfs enabled"")
-# Status: Tested
+# Matches android-mainline 0c071460d9ad4 ("Revert "ANDROID: GKI: defconfig: enable BTF debug info"")
+# Status: Untested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch
