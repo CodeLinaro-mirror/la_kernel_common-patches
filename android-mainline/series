@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 1fb38c934c6e6 Linux v5.16-7537-g1fb38c934c6e6
-# Matches android-mainline d497887b00ac3 ("ANDROID: Re-apply vendor hooks for rt_mutex information of blocked tasks")
+# Matches android-mainline cffa61e7b4a1d ("ANDROID: fs/fuse: Use extended init flags for FUSE_PASSTHROUGH")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -21,6 +21,7 @@ FROMLIST-fuse-Handle-asynchronous-read-and-write-in-passthrough.patch
 FROMLIST-fuse-Use-daemon-creds-in-passthrough-mode.patch
 FROMLIST-fuse-Introduce-passthrough-for-mmap.patch
 FROMLIST-fuse-Allocate-unlikely-used-ioctl-number-for-passthrough-V1.patch
+ANDROID-fs-fuse-Use-extended-init-flags-for-FUSE_PASSTHROUGH.patch
 ONHOLD-FROMLIST-dma-buf-dma-heap-Keep-track-of-the-heap-device-struct.patch
 ONHOLD-FROMLIST-dma-buf-system_heap-Add-a-system-uncached-heap-re-using-the-system-heap.patch
 FROMLIST-sign-file-Use-OpenSSL-provided-define-to-compile-out-deprecated-APIs.patch
