@@ -34,7 +34,7 @@ Signed-off-by: Lee Jones <lee.jones@linaro.org>
 ---
  .../ABI/testing/sysfs-kernel-wakeup_reasons   |  16 +
  drivers/base/power/main.c                     |  11 +
- drivers/base/power/wakeup.c                   |  51 ++
+ drivers/base/power/wakeup.c                   |  54 ++-
  drivers/base/syscore.c                        |   5 +-
  drivers/irqchip/irq-gic-v3.c                  |   3 +
  include/linux/suspend.h                       |   1 +
@@ -44,7 +44,7 @@ Signed-off-by: Lee Jones <lee.jones@linaro.org>
  kernel/power/process.c                        |  13 +-
  kernel/power/suspend.c                        |  19 +-
  kernel/power/wakeup_reason.c                  | 438 ++++++++++++++++++
- 12 files changed, 603 insertions(+), 9 deletions(-)
+ 12 files changed, 605 insertions(+), 10 deletions(-)
  create mode 100644 Documentation/ABI/testing/sysfs-kernel-wakeup_reasons
  create mode 100644 include/linux/wakeup_reason.h
  create mode 100644 kernel/power/wakeup_reason.c
@@ -133,7 +133,7 @@ diff --git a/drivers/base/power/wakeup.c b/drivers/base/power/wakeup.c
  #include <trace/events/power.h>
  
  #include "power.h"
-@@ -873,6 +876,37 @@ void pm_wakeup_dev_event(struct device *dev, unsigned int msec, bool hard)
+@@ -874,6 +877,37 @@ void pm_wakeup_dev_event(struct device *dev, unsigned int msec, bool hard)
  }
  EXPORT_SYMBOL_GPL(pm_wakeup_dev_event);
  
@@ -171,7 +171,7 @@ diff --git a/drivers/base/power/wakeup.c b/drivers/base/power/wakeup.c
  void pm_print_active_wakeup_sources(void)
  {
  	struct wakeup_source *ws;
-@@ -911,6 +945,7 @@ bool pm_wakeup_pending(void)
+@@ -912,6 +946,7 @@ bool pm_wakeup_pending(void)
  {
  	unsigned long flags;
  	bool ret = false;
@@ -179,7 +179,7 @@ diff --git a/drivers/base/power/wakeup.c b/drivers/base/power/wakeup.c
  
  	raw_spin_lock_irqsave(&events_lock, flags);
  	if (events_check_enabled) {
-@@ -925,6 +960,10 @@ bool pm_wakeup_pending(void)
+@@ -926,6 +961,10 @@ bool pm_wakeup_pending(void)
  	if (ret) {
  		pm_pr_dbg("Wakeup pending, aborting suspend\n");
  		pm_print_active_wakeup_sources();
@@ -190,10 +190,12 @@ diff --git a/drivers/base/power/wakeup.c b/drivers/base/power/wakeup.c
  	}
  
  	return ret || atomic_read(&pm_abort_suspend) > 0;
-@@ -952,6 +991,18 @@ void pm_wakeup_clear(bool reset)
- void pm_system_irq_wakeup(unsigned int irq_number)
- {
- 	if (pm_wakeup_irq == 0) {
+@@ -975,8 +1014,21 @@ void pm_system_irq_wakeup(unsigned int irq_number)
+ 
+ 	raw_spin_unlock_irqrestore(&wakeup_irq_lock, flags);
+ 
+-	if (irq_number)
++	if (irq_number) {
 +		struct irq_desc *desc;
 +		const char *name = "null";
 +
@@ -206,9 +208,11 @@ diff --git a/drivers/base/power/wakeup.c b/drivers/base/power/wakeup.c
 +		log_irq_wakeup_reason(irq_number);
 +		pr_warn("%s: %d triggered %s\n", __func__, irq_number, name);
 +
- 		pm_wakeup_irq = irq_number;
  		pm_system_wakeup();
- 	}
++	}
+ }
+ 
+ unsigned int pm_wakeup_irq(void)
 diff --git a/drivers/base/syscore.c b/drivers/base/syscore.c
 --- a/drivers/base/syscore.c
 +++ b/drivers/base/syscore.c
@@ -389,15 +393,15 @@ diff --git a/kernel/power/suspend.c b/kernel/power/suspend.c
  
  #include "power.h"
  
-@@ -137,6 +138,7 @@ static void s2idle_loop(void)
+@@ -136,6 +137,7 @@ static void s2idle_loop(void)
+ 			break;
  		}
  
- 		pm_wakeup_clear(false);
 +		clear_wakeup_reasons();
- 
  		s2idle_enter();
  	}
-@@ -361,6 +363,7 @@ static int suspend_prepare(suspend_state_t state)
+ 
+@@ -359,6 +361,7 @@ static int suspend_prepare(suspend_state_t state)
  	if (!error)
  		return 0;
  
@@ -405,7 +409,7 @@ diff --git a/kernel/power/suspend.c b/kernel/power/suspend.c
  	suspend_stats.failed_freeze++;
  	dpm_save_failed_step(SUSPEND_FREEZE);
  	pm_notifier_call_chain(PM_POST_SUSPEND);
-@@ -390,7 +393,7 @@ void __weak arch_suspend_enable_irqs(void)
+@@ -388,7 +391,7 @@ void __weak arch_suspend_enable_irqs(void)
   */
  static int suspend_enter(suspend_state_t state, bool *wakeup)
  {
@@ -414,7 +418,7 @@ diff --git a/kernel/power/suspend.c b/kernel/power/suspend.c
  
  	error = platform_suspend_prepare(state);
  	if (error)
-@@ -398,7 +401,11 @@ static int suspend_enter(suspend_state_t state, bool *wakeup)
+@@ -396,7 +399,11 @@ static int suspend_enter(suspend_state_t state, bool *wakeup)
  
  	error = dpm_suspend_late(PMSG_SUSPEND);
  	if (error) {
@@ -426,7 +430,7 @@ diff --git a/kernel/power/suspend.c b/kernel/power/suspend.c
  		goto Platform_finish;
  	}
  	error = platform_suspend_prepare_late(state);
-@@ -407,7 +414,11 @@ static int suspend_enter(suspend_state_t state, bool *wakeup)
+@@ -405,7 +412,11 @@ static int suspend_enter(suspend_state_t state, bool *wakeup)
  
  	error = dpm_suspend_noirq(PMSG_SUSPEND);
  	if (error) {
@@ -438,7 +442,7 @@ diff --git a/kernel/power/suspend.c b/kernel/power/suspend.c
  		goto Platform_early_resume;
  	}
  	error = platform_suspend_prepare_noirq(state);
-@@ -423,8 +434,10 @@ static int suspend_enter(suspend_state_t state, bool *wakeup)
+@@ -421,8 +432,10 @@ static int suspend_enter(suspend_state_t state, bool *wakeup)
  	}
  
  	error = pm_sleep_disable_secondary_cpus();
@@ -450,7 +454,7 @@ diff --git a/kernel/power/suspend.c b/kernel/power/suspend.c
  
  	arch_suspend_disable_irqs();
  	BUG_ON(!irqs_disabled());
-@@ -495,6 +508,8 @@ int suspend_devices_and_enter(suspend_state_t state)
+@@ -493,6 +506,8 @@ int suspend_devices_and_enter(suspend_state_t state)
  	error = dpm_suspend_start(PMSG_SUSPEND);
  	if (error) {
  		pr_err("Some devices failed to suspend, or early wake event detected\n");

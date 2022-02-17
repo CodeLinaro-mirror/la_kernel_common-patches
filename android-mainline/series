@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 8ce964b520ad0 Linux v5.17-rc3-171-g8ce964b520ad0
-# Matches android-mainline eb8cf9d1ba378 ("Merge 8ce964b520ad ("Merge tag 'gfs2-v5.16-rc3-fixes2' of git://git.kernel.org/pub/scm/linux/kernel/git/gfs2/linux-gfs2") into android-mainline")
+# Applies onto upstream 883fd0aba1ae5 Linux v5.17-rc3-177-g883fd0aba1ae5
+# Matches android-mainline 02eca6c60ee4e ("Merge 883fd0aba1ae ("Merge tag 'acpi-5.17-rc4' of git://git.kernel.org/pub/scm/linux/kernel/git/rafael/linux-pm") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
