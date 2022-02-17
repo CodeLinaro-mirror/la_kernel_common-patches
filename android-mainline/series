@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 35ce8ae9ae2e4 Linux v5.16-10543-g35ce8ae9ae2e4
-# Matches android-mainline dd3b78e3c8126 ("Merge 35ce8ae9ae2e ("Merge branch 'signal-for-v5.17' of git://git.kernel.org/pub/scm/linux/kernel/git/ebiederm/user-namespace") into android-mainline")
+# Applies onto upstream 763978ca67a3d Linux v5.16-10552-g763978ca67a3d
+# Matches android-mainline 0b2ea04b86fe6 ("Merge 763978ca67a3 ("Merge branch 'modules-next' of git://git.kernel.org/pub/scm/linux/kernel/git/mcgrof/linux") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
