@@ -21,7 +21,7 @@ Change-Id: I44ab12ad16439c7e518b878af03153822447a4b2
 diff --git a/scripts/setlocalversion b/scripts/setlocalversion
 --- a/scripts/setlocalversion
 +++ b/scripts/setlocalversion
-@@ -166,4 +166,9 @@ elif [ "${LOCALVERSION+set}" != "set" ]; then
+@@ -165,4 +165,9 @@ elif [ "${LOCALVERSION+set}" != "set" ]; then
  	res="$res${scm:++}"
  fi
  

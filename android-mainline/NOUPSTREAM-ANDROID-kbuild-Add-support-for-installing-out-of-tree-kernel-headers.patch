@@ -135,10 +135,10 @@ diff --git a/Makefile b/Makefile
 -	$(Q)$(MAKE) $(hdr-inst)=include/uapi
 -	$(Q)$(MAKE) $(hdr-inst)=arch/$(SRCARCH)/include/uapi
 -
- # Deprecated. It is no-op now.
- PHONY += headers_check
- headers_check:
-@@ -1736,6 +1744,8 @@ help:
+ ifdef CONFIG_HEADERS_INSTALL
+ prepare: headers
+ endif
+@@ -1727,6 +1735,8 @@ help:
  	@echo  ''
  	@echo  '  modules         - default target, build the module(s)'
  	@echo  '  modules_install - install the module'

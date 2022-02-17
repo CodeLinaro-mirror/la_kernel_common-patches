@@ -78,7 +78,7 @@ diff --git a/Makefile b/Makefile
  
  targets := vmlinux
  
-@@ -1444,7 +1462,9 @@ endif
+@@ -1435,7 +1453,9 @@ endif
  # using awk while concatenating to the final file.
  
  PHONY += modules
@@ -89,7 +89,7 @@ diff --git a/Makefile b/Makefile
  
  cmd_modules_order = $(AWK) '!x[$$0]++' $(real-prereqs) > $@
  
-@@ -1489,8 +1509,8 @@ __modinst_pre:
+@@ -1480,8 +1500,8 @@ __modinst_pre:
  		ln -s $(CURDIR) $(MODLIB)/build ; \
  	fi
  	@sed 's:^:kernel/:' modules.order > $(MODLIB)/modules.order
@@ -100,7 +100,7 @@ diff --git a/Makefile b/Makefile
  
  endif # CONFIG_MODULES
  
-@@ -1777,7 +1797,7 @@ modules_check: $(MODORDER)
+@@ -1768,7 +1788,7 @@ modules_check: $(MODORDER)
  
  quiet_cmd_depmod = DEPMOD  $(MODLIB)
        cmd_depmod = $(CONFIG_SHELL) $(srctree)/scripts/depmod.sh $(DEPMOD) \
@@ -109,7 +109,7 @@ diff --git a/Makefile b/Makefile
  
  modules_install:
  	$(Q)$(MAKE) -f $(srctree)/scripts/Makefile.modinst
-@@ -1856,7 +1876,7 @@ descend: $(build-dirs)
+@@ -1847,7 +1867,7 @@ descend: $(build-dirs)
  $(build-dirs): prepare
  	$(Q)$(MAKE) $(build)=$@ \
  	single-build=$(if $(filter-out $@/, $(filter $@/%, $(KBUILD_SINGLE_TARGETS))),1) \

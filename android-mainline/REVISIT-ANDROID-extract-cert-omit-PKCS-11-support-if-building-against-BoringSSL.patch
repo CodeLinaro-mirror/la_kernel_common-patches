@@ -15,12 +15,12 @@ Bug: 135570712
 Signed-off-by: Matthias Maennich <maennich@google.com>
 Change-Id: I84af6633dd470083497087c7dd1a2734480e2b0e
 ---
- scripts/extract-cert.c | 7 +++++++
+ certs/extract-cert.c | 7 +++++++
  1 file changed, 7 insertions(+)
 
-diff --git a/scripts/extract-cert.c b/scripts/extract-cert.c
---- a/scripts/extract-cert.c
-+++ b/scripts/extract-cert.c
+diff --git a/certs/extract-cert.c b/certs/extract-cert.c
+--- a/certs/extract-cert.c
++++ b/certs/extract-cert.c
 @@ -49,6 +49,7 @@ static void display_openssl_errors(int l)
  	}
  }

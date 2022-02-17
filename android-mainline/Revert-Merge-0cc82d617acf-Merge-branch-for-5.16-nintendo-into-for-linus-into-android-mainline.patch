@@ -2360,7 +2360,7 @@ diff --git a/include/linux/slab.h b/include/linux/slab.h
  void kfree(const void *objp);
  void kfree_sensitive(const void *objp);
  size_t __ksize(const void *objp);
-@@ -415,7 +415,7 @@ static __always_inline unsigned int __kmalloc_index(size_t size,
+@@ -414,7 +414,7 @@ static __always_inline unsigned int __kmalloc_index(size_t size,
  #define kmalloc_index(s) __kmalloc_index(s, true)
  #endif /* !CONFIG_SLOB */
  
@@ -2369,7 +2369,7 @@ diff --git a/include/linux/slab.h b/include/linux/slab.h
  void *kmem_cache_alloc(struct kmem_cache *s, gfp_t flags) __assume_slab_alignment __malloc;
  void kmem_cache_free(struct kmem_cache *s, void *objp);
  
-@@ -439,12 +439,11 @@ static __always_inline void kfree_bulk(size_t size, void **p)
+@@ -438,12 +438,11 @@ static __always_inline void kfree_bulk(size_t size, void **p)
  }
  
  #ifdef CONFIG_NUMA
@@ -2384,7 +2384,7 @@ diff --git a/include/linux/slab.h b/include/linux/slab.h
  {
  	return __kmalloc(size, flags);
  }
-@@ -457,23 +456,23 @@ static __always_inline void *kmem_cache_alloc_node(struct kmem_cache *s, gfp_t f
+@@ -456,23 +455,23 @@ static __always_inline void *kmem_cache_alloc_node(struct kmem_cache *s, gfp_t f
  
  #ifdef CONFIG_TRACING
  extern void *kmem_cache_alloc_trace(struct kmem_cache *s, gfp_t flags, size_t size)
@@ -2415,7 +2415,7 @@ diff --git a/include/linux/slab.h b/include/linux/slab.h
  {
  	void *ret = kmem_cache_alloc(s, flags);
  
-@@ -492,20 +491,19 @@ static __always_inline void *kmem_cache_alloc_node_trace(struct kmem_cache *s, g
+@@ -491,20 +490,19 @@ static __always_inline void *kmem_cache_alloc_node_trace(struct kmem_cache *s, g
  #endif /* CONFIG_TRACING */
  
  extern void *kmalloc_order(size_t size, gfp_t flags, unsigned int order) __assume_page_alignment
@@ -2440,7 +2440,7 @@ diff --git a/include/linux/slab.h b/include/linux/slab.h
  {
  	unsigned int order = get_order(size);
  	return kmalloc_order_trace(size, flags, order);
-@@ -565,7 +563,7 @@ static __always_inline __alloc_size(1) void *kmalloc_large(size_t size, gfp_t fl
+@@ -564,7 +562,7 @@ static __always_inline __alloc_size(1) void *kmalloc_large(size_t size, gfp_t fl
   *	Try really hard to succeed the allocation but fail
   *	eventually.
   */
@@ -2449,7 +2449,7 @@ diff --git a/include/linux/slab.h b/include/linux/slab.h
  {
  	if (__builtin_constant_p(size)) {
  #ifndef CONFIG_SLOB
-@@ -587,7 +585,7 @@ static __always_inline __alloc_size(1) void *kmalloc(size_t size, gfp_t flags)
+@@ -586,7 +584,7 @@ static __always_inline __alloc_size(1) void *kmalloc(size_t size, gfp_t flags)
  	return __kmalloc(size, flags);
  }
  
@@ -2458,7 +2458,7 @@ diff --git a/include/linux/slab.h b/include/linux/slab.h
  {
  #ifndef CONFIG_SLOB
  	if (__builtin_constant_p(size) &&
-@@ -611,7 +609,7 @@ static __always_inline __alloc_size(1) void *kmalloc_node(size_t size, gfp_t fla
+@@ -610,7 +608,7 @@ static __always_inline __alloc_size(1) void *kmalloc_node(size_t size, gfp_t fla
   * @size: element size.
   * @flags: the type of memory to allocate (see kmalloc).
   */
@@ -2467,7 +2467,7 @@ diff --git a/include/linux/slab.h b/include/linux/slab.h
  {
  	size_t bytes;
  
-@@ -629,10 +627,8 @@ static inline __alloc_size(1, 2) void *kmalloc_array(size_t n, size_t size, gfp_
+@@ -628,10 +626,8 @@ static inline __alloc_size(1, 2) void *kmalloc_array(size_t n, size_t size, gfp_
   * @new_size: new size of a single member of the array
   * @flags: the type of memory to allocate (see kmalloc)
   */
@@ -2480,7 +2480,7 @@ diff --git a/include/linux/slab.h b/include/linux/slab.h
  {
  	size_t bytes;
  
-@@ -648,7 +644,7 @@ static inline __alloc_size(2, 3) void * __must_check krealloc_array(void *p,
+@@ -647,7 +643,7 @@ static inline __alloc_size(2, 3) void * __must_check krealloc_array(void *p,
   * @size: element size.
   * @flags: the type of memory to allocate (see kmalloc).
   */
@@ -2489,7 +2489,7 @@ diff --git a/include/linux/slab.h b/include/linux/slab.h
  {
  	return kmalloc_array(n, size, flags | __GFP_ZERO);
  }
-@@ -661,13 +657,12 @@ static inline __alloc_size(1, 2) void *kcalloc(size_t n, size_t size, gfp_t flag
+@@ -660,13 +656,12 @@ static inline __alloc_size(1, 2) void *kcalloc(size_t n, size_t size, gfp_t flag
   * allocator where we care about the real place the memory allocation
   * request comes from.
   */
@@ -2506,7 +2506,7 @@ diff --git a/include/linux/slab.h b/include/linux/slab.h
  {
  	size_t bytes;
  
-@@ -678,7 +673,7 @@ static inline __alloc_size(1, 2) void *kmalloc_array_node(size_t n, size_t size,
+@@ -677,7 +672,7 @@ static inline __alloc_size(1, 2) void *kmalloc_array_node(size_t n, size_t size,
  	return __kmalloc_node(bytes, flags, node);
  }
  
@@ -2515,7 +2515,7 @@ diff --git a/include/linux/slab.h b/include/linux/slab.h
  {
  	return kmalloc_array_node(n, size, flags | __GFP_ZERO, node);
  }
-@@ -686,7 +681,7 @@ static inline __alloc_size(1, 2) void *kcalloc_node(size_t n, size_t size, gfp_t
+@@ -685,7 +680,7 @@ static inline __alloc_size(1, 2) void *kcalloc_node(size_t n, size_t size, gfp_t
  
  #ifdef CONFIG_NUMA
  extern void *__kmalloc_node_track_caller(size_t size, gfp_t flags, int node,
@@ -2524,7 +2524,7 @@ diff --git a/include/linux/slab.h b/include/linux/slab.h
  #define kmalloc_node_track_caller(size, flags, node) \
  	__kmalloc_node_track_caller(size, flags, node, \
  			_RET_IP_)
-@@ -711,7 +706,7 @@ static inline void *kmem_cache_zalloc(struct kmem_cache *k, gfp_t flags)
+@@ -710,7 +705,7 @@ static inline void *kmem_cache_zalloc(struct kmem_cache *k, gfp_t flags)
   * @size: how many bytes of memory are required.
   * @flags: the type of memory to allocate (see kmalloc).
   */
@@ -2533,7 +2533,7 @@ diff --git a/include/linux/slab.h b/include/linux/slab.h
  {
  	return kmalloc(size, flags | __GFP_ZERO);
  }
-@@ -722,7 +717,7 @@ static inline __alloc_size(1) void *kzalloc(size_t size, gfp_t flags)
+@@ -721,7 +716,7 @@ static inline __alloc_size(1) void *kzalloc(size_t size, gfp_t flags)
   * @flags: the type of memory to allocate (see kmalloc).
   * @node: memory node from which to allocate
   */
