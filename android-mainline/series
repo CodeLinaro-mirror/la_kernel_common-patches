@@ -2,8 +2,8 @@
 # android-mainline patches
 #
 # Applies onto upstream 8205ae327e396 Linux v5.16-11699-g8205ae327e396
-# Matches android-mainline ba7ae4d79ae73 ("Merge 8205ae327e39 ("Merge tag '5.17-rc-part2-smb3-fixes' of git://git.samba.org/sfrench/cifs-2.6") into android-mainline")
-# Status: Tested
+# Matches android-mainline 9b5f1c910c598 ("ANDROID: Replace "PDE_DATA" with "pde_data"")
+# Status: Untested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch
