@@ -229,7 +229,7 @@ diff --git a/kernel/irq_work.c b/kernel/irq_work.c
 diff --git a/kernel/kthread.c b/kernel/kthread.c
 --- a/kernel/kthread.c
 +++ b/kernel/kthread.c
-@@ -482,6 +482,7 @@ void kthread_bind_mask(struct task_struct *p, const struct cpumask *mask)
+@@ -514,6 +514,7 @@ void kthread_bind_mask(struct task_struct *p, const struct cpumask *mask)
  {
  	__kthread_bind_mask(p, mask, TASK_UNINTERRUPTIBLE);
  }
@@ -453,7 +453,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  /*
   * SCHED_FIFO is a broken scheduler model; that is, it is fundamentally
-@@ -9352,7 +9373,9 @@ int in_sched_functions(unsigned long addr)
+@@ -9344,7 +9365,9 @@ int in_sched_functions(unsigned long addr)
   * Every task in system belongs to this group at bootup.
   */
  struct task_group root_task_group;
