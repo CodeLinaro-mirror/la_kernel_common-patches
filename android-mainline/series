@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream f4484d138b31e Linux v5.16-11256-gf4484d138b31e
-# Matches android-mainline 341a788ad8141 ("ANDROID: gki_defconfig: remove CONFIG_UBSAN_OBJECT_SIZE")
+# Applies onto upstream 85e67d56ebdec Linux v5.16-11424-g85e67d56ebdec
+# Matches android-mainline 339ee464f69d2 ("Merge 85e67d56ebde ("Merge tag 's390-5.17-2' of git://git.kernel.org/pub/scm/linux/kernel/git/s390/linux") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
