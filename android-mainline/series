@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream e9f5cbc0c851c Linux v5.16-11170-ge9f5cbc0c851c
-# Matches android-mainline d682e433f8ece ("Merge e9f5cbc0c851 ("Merge tag 'trace-v5.17-2' of git://git.kernel.org/pub/scm/linux/kernel/git/rostedt/linux-trace") into android-mainline")
+# Applies onto upstream 1d1df41c5a333 Linux v5.16-11200-g1d1df41c5a333
+# Matches android-mainline 9ab35b9e143cf ("Merge 1d1df41c5a33 ("Merge tag 'f2fs-for-5.17-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/jaegeuk/f2fs") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -134,7 +134,6 @@ ANDROID-fuse-Add-support-for-d_canonical_path.patch
 ANDROID-fs-fuse-Keep-FUSE-file-times-consistent-with-lower-file.patch
 NOUPSTREAM-ANDROID-fs-verity-Export-function-to-check-signatures.patch
 ANDROID-fscrypt-Add-functions-for-direct-I-O-support.patch
-ANDROID-direct-io-add-support-for-fscrypt-using-blk-crypto.patch
 ANDROID-iomap-support-direct-I-O-with-fscrypt-using-blk-crypto.patch
 ANDROID-ext4-support-direct-I-O-with-fscrypt-using-blk-crypto.patch
 ANDROID-f2fs-support-direct-I-O-with-fscrypt-using-blk-crypto.patch
