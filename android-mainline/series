@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 754e0b0e35608 Linux v5.17-rc4
-# Matches android-mainline c2262202bfb91 ("Merge tag 'v5.17-rc4' into android-mainline")
+# Applies onto upstream f71077a4d84bb Linux v5.17-rc4-54-gf71077a4d84bb
+# Matches android-mainline fb30cbed2c661 ("Merge f71077a4d84b ("Merge tag 'mmc-v5.17-rc1-2' of git://git.kernel.org/pub/scm/linux/kernel/git/ulfh/mmc") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
