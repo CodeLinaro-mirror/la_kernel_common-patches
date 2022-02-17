@@ -35,7 +35,7 @@ Signed-off-by: Matthias Maennich <maennich@google.com>
 diff --git a/fs/notify/inotify/inotify_user.c b/fs/notify/inotify/inotify_user.c
 --- a/fs/notify/inotify/inotify_user.c
 +++ b/fs/notify/inotify/inotify_user.c
-@@ -712,6 +712,8 @@ SYSCALL_DEFINE3(inotify_add_watch, int, fd, const char __user *, pathname,
+@@ -720,6 +720,8 @@ SYSCALL_DEFINE3(inotify_add_watch, int, fd, const char __user *, pathname,
  	struct fsnotify_group *group;
  	struct inode *inode;
  	struct path path;
@@ -44,7 +44,7 @@ diff --git a/fs/notify/inotify/inotify_user.c b/fs/notify/inotify/inotify_user.c
  	struct fd f;
  	int ret;
  	unsigned flags = 0;
-@@ -758,13 +760,23 @@ SYSCALL_DEFINE3(inotify_add_watch, int, fd, const char __user *, pathname,
+@@ -766,13 +768,23 @@ SYSCALL_DEFINE3(inotify_add_watch, int, fd, const char __user *, pathname,
  	if (ret)
  		goto fput_and_out;
  
@@ -73,7 +73,7 @@ diff --git a/fs/notify/inotify/inotify_user.c b/fs/notify/inotify/inotify_user.c
 diff --git a/include/linux/dcache.h b/include/linux/dcache.h
 --- a/include/linux/dcache.h
 +++ b/include/linux/dcache.h
-@@ -149,6 +149,7 @@ struct dentry_operations {
+@@ -139,6 +139,7 @@ struct dentry_operations {
  	struct vfsmount *(*d_automount)(struct path *);
  	int (*d_manage)(const struct path *, bool);
  	struct dentry *(*d_real)(struct dentry *, const struct inode *);

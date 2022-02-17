@@ -151,15 +151,15 @@ diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
 diff --git a/fs/ext4/readpage.c b/fs/ext4/readpage.c
 --- a/fs/ext4/readpage.c
 +++ b/fs/ext4/readpage.c
-@@ -46,6 +46,7 @@
- #include <linux/cleancache.h>
+@@ -45,6 +45,7 @@
+ #include <linux/pagevec.h>
  
  #include "ext4.h"
 +#include <trace/events/android_fs.h>
  
  #define NUM_PREALLOC_POST_READ_CTXS	128
  
-@@ -159,6 +160,17 @@ static bool bio_post_read_required(struct bio *bio)
+@@ -158,6 +159,17 @@ static bool bio_post_read_required(struct bio *bio)
  	return bio->bi_private && !bio->bi_status;
  }
  
@@ -177,7 +177,7 @@ diff --git a/fs/ext4/readpage.c b/fs/ext4/readpage.c
  /*
   * I/O completion handler for multipage BIOs.
   *
-@@ -173,6 +185,9 @@ static bool bio_post_read_required(struct bio *bio)
+@@ -172,6 +184,9 @@ static bool bio_post_read_required(struct bio *bio)
   */
  static void mpage_end_io(struct bio *bio)
  {
@@ -187,7 +187,7 @@ diff --git a/fs/ext4/readpage.c b/fs/ext4/readpage.c
  	if (bio_post_read_required(bio)) {
  		struct bio_post_read_ctx *ctx = bio->bi_private;
  
-@@ -221,6 +236,30 @@ static inline loff_t ext4_readpage_limit(struct inode *inode)
+@@ -220,6 +235,30 @@ static inline loff_t ext4_readpage_limit(struct inode *inode)
  	return i_size_read(inode);
  }
  
@@ -218,7 +218,7 @@ diff --git a/fs/ext4/readpage.c b/fs/ext4/readpage.c
  int ext4_mpage_readpages(struct inode *inode,
  		struct readahead_control *rac, struct page *page)
  {
-@@ -363,7 +402,7 @@ int ext4_mpage_readpages(struct inode *inode,
+@@ -357,7 +396,7 @@ int ext4_mpage_readpages(struct inode *inode,
  		if (bio && (last_block_in_bio != blocks[0] - 1 ||
  			    !fscrypt_mergeable_bio(bio, inode, next_block))) {
  		submit_and_realloc:
@@ -227,7 +227,7 @@ diff --git a/fs/ext4/readpage.c b/fs/ext4/readpage.c
  			bio = NULL;
  		}
  		if (bio == NULL) {
-@@ -389,14 +428,14 @@ int ext4_mpage_readpages(struct inode *inode,
+@@ -383,14 +422,14 @@ int ext4_mpage_readpages(struct inode *inode,
  		if (((map.m_flags & EXT4_MAP_BOUNDARY) &&
  		     (relative_block == map.m_len)) ||
  		    (first_hole != blocks_per_page)) {
@@ -244,7 +244,7 @@ diff --git a/fs/ext4/readpage.c b/fs/ext4/readpage.c
  			bio = NULL;
  		}
  		if (!PageUptodate(page))
-@@ -408,7 +447,7 @@ int ext4_mpage_readpages(struct inode *inode,
+@@ -402,7 +441,7 @@ int ext4_mpage_readpages(struct inode *inode,
  			put_page(page);
  	}
  	if (bio)
@@ -256,7 +256,7 @@ diff --git a/fs/ext4/readpage.c b/fs/ext4/readpage.c
 diff --git a/fs/f2fs/data.c b/fs/f2fs/data.c
 --- a/fs/f2fs/data.c
 +++ b/fs/f2fs/data.c
-@@ -28,6 +28,7 @@
+@@ -27,6 +27,7 @@
  #include "segment.h"
  #include "iostat.h"
  #include <trace/events/f2fs.h>
@@ -264,7 +264,7 @@ diff --git a/fs/f2fs/data.c b/fs/f2fs/data.c
  
  #define NUM_PREALLOC_POST_READ_CTXS	128
  
-@@ -3338,6 +3339,22 @@ static int f2fs_write_begin(struct file *file, struct address_space *mapping,
+@@ -3325,6 +3326,22 @@ static int f2fs_write_begin(struct file *file, struct address_space *mapping,
  	block_t blkaddr = NULL_ADDR;
  	int err = 0;
  
@@ -287,7 +287,7 @@ diff --git a/fs/f2fs/data.c b/fs/f2fs/data.c
  	trace_f2fs_write_begin(inode, pos, len, flags);
  
  	if (!f2fs_is_checkpoint_ready(sbi)) {
-@@ -3468,6 +3485,7 @@ static int f2fs_write_end(struct file *file,
+@@ -3455,6 +3472,7 @@ static int f2fs_write_end(struct file *file,
  {
  	struct inode *inode = page->mapping->host;
  
@@ -295,7 +295,7 @@ diff --git a/fs/f2fs/data.c b/fs/f2fs/data.c
  	trace_f2fs_write_end(inode, pos, len, copied);
  
  	/*
-@@ -4061,6 +4079,13 @@ static int f2fs_iomap_begin(struct inode *inode, loff_t offset, loff_t length,
+@@ -4048,6 +4066,13 @@ static int f2fs_iomap_begin(struct inode *inode, loff_t offset, loff_t length,
  
  	iomap->offset = blks_to_bytes(inode, map.m_lblk);
  
@@ -425,8 +425,8 @@ diff --git a/fs/f2fs/inline.c b/fs/f2fs/inline.c
 diff --git a/fs/mpage.c b/fs/mpage.c
 --- a/fs/mpage.c
 +++ b/fs/mpage.c
-@@ -32,6 +32,14 @@
- #include <linux/cleancache.h>
+@@ -31,6 +31,14 @@
+ #include <linux/pagevec.h>
  #include "internal.h"
  
 +#define CREATE_TRACE_POINTS
@@ -440,7 +440,7 @@ diff --git a/fs/mpage.c b/fs/mpage.c
  /*
   * I/O completion handler for multipage BIOs.
   *
-@@ -49,6 +57,16 @@ static void mpage_end_io(struct bio *bio)
+@@ -48,6 +56,16 @@ static void mpage_end_io(struct bio *bio)
  	struct bio_vec *bv;
  	struct bvec_iter_all iter_all;
  
@@ -457,7 +457,7 @@ diff --git a/fs/mpage.c b/fs/mpage.c
  	bio_for_each_segment_all(bv, bio, iter_all) {
  		struct page *page = bv->bv_page;
  		page_endio(page, bio_op(bio),
-@@ -60,6 +78,24 @@ static void mpage_end_io(struct bio *bio)
+@@ -59,6 +77,24 @@ static void mpage_end_io(struct bio *bio)
  
  static struct bio *mpage_bio_submit(int op, int op_flags, struct bio *bio)
  {

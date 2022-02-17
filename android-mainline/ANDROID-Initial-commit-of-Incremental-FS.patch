@@ -220,7 +220,7 @@ new file mode 100644
 diff --git a/MAINTAINERS b/MAINTAINERS
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
-@@ -9398,6 +9398,13 @@ F:	Documentation/hwmon/ina2xx.rst
+@@ -9391,6 +9391,13 @@ F:	Documentation/hwmon/ina2xx.rst
  F:	drivers/hwmon/ina2xx.c
  F:	include/linux/platform_data/ina2xx.h
  
@@ -248,7 +248,7 @@ diff --git a/fs/Kconfig b/fs/Kconfig
 diff --git a/fs/Makefile b/fs/Makefile
 --- a/fs/Makefile
 +++ b/fs/Makefile
-@@ -115,6 +115,7 @@ obj-$(CONFIG_ADFS_FS)		+= adfs/
+@@ -117,6 +117,7 @@ obj-$(CONFIG_ADFS_FS)		+= adfs/
  obj-$(CONFIG_FUSE_FS)		+= fuse/
  obj-$(CONFIG_OVERLAY_FS)	+= overlayfs/
  obj-$(CONFIG_ORANGEFS_FS)       += orangefs/

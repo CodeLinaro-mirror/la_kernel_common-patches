@@ -1,9 +1,9 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 8205ae327e396 Linux v5.16-11699-g8205ae327e396
-# Matches android-mainline e4058ca11dc31 ("ANDROID: gki_defconfig: remove CONFIG_CLEANCACHE from gki_defconfig")
-# Status: Untested
+# Applies onto upstream 1c52283265a46 Linux v5.16-11769-g1c52283265a46
+# Matches android-mainline 20f48a2ca0345 ("Merge 1c52283265a4 ("Merge branch 'akpm' (patches from Andrew)") into android-mainline")
+# Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch

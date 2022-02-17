@@ -42,7 +42,7 @@ diff --git a/fs/eventpoll.c b/fs/eventpoll.c
  #include <linux/uaccess.h>
  #include <asm/io.h>
  #include <asm/mman.h>
-@@ -1846,8 +1847,8 @@ static int ep_poll(struct eventpoll *ep, struct epoll_event __user *events,
+@@ -1853,8 +1854,8 @@ static int ep_poll(struct eventpoll *ep, struct epoll_event __user *events,
  		write_unlock_irq(&ep->lock);
  
  		if (!eavail)
