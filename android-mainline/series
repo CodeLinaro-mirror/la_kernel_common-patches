@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream f4484d138b31e Linux v5.16-11256-gf4484d138b31e
-# Matches android-mainline 0f08996b8442c ("Merge f4484d138b31 ("Merge branch 'akpm' (patches from Andrew)") into android-mainline")
+# Matches android-mainline 341a788ad8141 ("ANDROID: gki_defconfig: remove CONFIG_UBSAN_OBJECT_SIZE")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
