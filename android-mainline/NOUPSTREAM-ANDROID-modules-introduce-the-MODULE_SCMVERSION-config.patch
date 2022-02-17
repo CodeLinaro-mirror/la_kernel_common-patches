@@ -168,7 +168,7 @@ diff --git a/scripts/mod/modpost.c b/scripts/mod/modpost.c
  /* Only warn about unresolved symbols */
  static int warn_unresolved = 0;
  /* How a symbol is exported */
-@@ -2233,6 +2235,20 @@ static void add_intree_flag(struct buffer *b, int is_intree)
+@@ -2248,6 +2250,20 @@ static void add_intree_flag(struct buffer *b, int is_intree)
  		buf_printf(b, "\nMODULE_INFO(intree, \"Y\");\n");
  }
  
@@ -189,7 +189,7 @@ diff --git a/scripts/mod/modpost.c b/scripts/mod/modpost.c
  /* Cannot check for assembler */
  static void add_retpoline(struct buffer *b)
  {
-@@ -2502,7 +2518,7 @@ int main(int argc, char **argv)
+@@ -2517,7 +2533,7 @@ int main(int argc, char **argv)
  	struct dump_list *dump_read_start = NULL;
  	struct dump_list **dump_read_iter = &dump_read_start;
  
@@ -198,7 +198,7 @@ diff --git a/scripts/mod/modpost.c b/scripts/mod/modpost.c
  		switch (opt) {
  		case 'e':
  			external_module = 1;
-@@ -2540,6 +2556,9 @@ int main(int argc, char **argv)
+@@ -2555,6 +2571,9 @@ int main(int argc, char **argv)
  		case 'd':
  			missing_namespace_deps = optarg;
  			break;
@@ -208,7 +208,7 @@ diff --git a/scripts/mod/modpost.c b/scripts/mod/modpost.c
  		default:
  			exit(1);
  		}
-@@ -2579,6 +2598,7 @@ int main(int argc, char **argv)
+@@ -2594,6 +2613,7 @@ int main(int argc, char **argv)
  		add_depends(&buf, mod);
  		add_moddevtable(&buf, mod);
  		add_srcversion(&buf, mod);
