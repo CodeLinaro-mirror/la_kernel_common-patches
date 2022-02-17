@@ -20,7 +20,7 @@ Change-Id: Ib69062d41c426844f82667a51d75f0c35bad2bdf
 diff --git a/drivers/dma-buf/heaps/cma_heap.c b/drivers/dma-buf/heaps/cma_heap.c
 --- a/drivers/dma-buf/heaps/cma_heap.c
 +++ b/drivers/dma-buf/heaps/cma_heap.c
-@@ -403,3 +403,4 @@ static int add_default_cma_heap(void)
+@@ -405,3 +405,4 @@ static int add_default_cma_heap(void)
  module_init(add_default_cma_heap);
  MODULE_DESCRIPTION("DMA-BUF CMA Heap");
  MODULE_LICENSE("GPL v2");
