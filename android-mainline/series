@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream a33f5c380c4bd Linux v5.16-9673-ga33f5c380c4bd
-# Matches android-mainline a41bb72f85fe4 ("Revert "ANDROID: mm: add a field to store names for private anonymous memory"")
+# Matches android-mainline 3d71d8e2c2512 ("ANDROID: GKI: enable CONFIG_ANON_VMA_NAME to support anonymous vma names")
 # Status: Untested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
