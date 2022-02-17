@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 1c52283265a46 Linux v5.16-11769-g1c52283265a46
-# Matches android-mainline 20f48a2ca0345 ("Merge 1c52283265a4 ("Merge branch 'akpm' (patches from Andrew)") into android-mainline")
+# Applies onto upstream e783362eb54cd Linux v5.17-rc1
+# Matches android-mainline 992cacc6936a7 ("Merge tag 'v5.17-rc1' into 'android-mainline'")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
