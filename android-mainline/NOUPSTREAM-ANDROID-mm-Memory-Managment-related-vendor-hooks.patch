@@ -80,7 +80,7 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
 diff --git a/include/linux/gfp.h b/include/linux/gfp.h
 --- a/include/linux/gfp.h
 +++ b/include/linux/gfp.h
-@@ -473,16 +473,7 @@ static inline bool gfpflags_normal_context(const gfp_t gfp_flags)
+@@ -475,16 +475,7 @@ static inline bool gfpflags_normal_context(const gfp_t gfp_flags)
  	| 1 << (___GFP_MOVABLE | ___GFP_DMA32 | ___GFP_DMA | ___GFP_HIGHMEM)  \
  )
  
@@ -199,7 +199,7 @@ new file mode 100644
 diff --git a/mm/memory.c b/mm/memory.c
 --- a/mm/memory.c
 +++ b/mm/memory.c
-@@ -73,6 +73,7 @@
+@@ -74,6 +74,7 @@
  #include <linux/perf_event.h>
  #include <linux/ptrace.h>
  #include <linux/vmalloc.h>
@@ -207,7 +207,7 @@ diff --git a/mm/memory.c b/mm/memory.c
  
  #include <trace/events/kmem.h>
  
-@@ -3536,8 +3537,10 @@ vm_fault_t do_swap_page(struct vm_fault *vmf)
+@@ -3537,8 +3538,10 @@ vm_fault_t do_swap_page(struct vm_fault *vmf)
  		if (data_race(si->flags & SWP_SYNCHRONOUS_IO) &&
  		    __swap_count(entry) == 1) {
  			/* skip swapcache */

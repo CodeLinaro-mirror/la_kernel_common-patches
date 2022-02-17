@@ -587,7 +587,7 @@ diff --git a/include/trace/hooks/vendor_hooks.h b/include/trace/hooks/vendor_hoo
 diff --git a/kernel/fork.c b/kernel/fork.c
 --- a/kernel/fork.c
 +++ b/kernel/fork.c
-@@ -109,6 +109,8 @@
+@@ -110,6 +110,8 @@
  #define CREATE_TRACE_POINTS
  #include <trace/events/task.h>
  
@@ -596,7 +596,7 @@ diff --git a/kernel/fork.c b/kernel/fork.c
  /*
   * Minimum number of threads to boot the kernel
   */
-@@ -450,6 +452,7 @@ void free_task(struct task_struct *tsk)
+@@ -453,6 +455,7 @@ void free_task(struct task_struct *tsk)
  	release_user_cpus_ptr(tsk);
  	scs_release(tsk);
  
