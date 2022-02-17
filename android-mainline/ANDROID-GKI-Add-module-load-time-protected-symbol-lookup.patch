@@ -221,7 +221,7 @@ diff --git a/kernel/module.c b/kernel/module.c
  }
  #else /* !CONFIG_MODULE_SIG */
  static int module_sig_check(struct load_info *info, int flags)
-@@ -4063,6 +4086,8 @@ static int load_module(struct load_info *info, const char __user *uargs,
+@@ -4048,6 +4071,8 @@ static int load_module(struct load_info *info, const char __user *uargs,
  			       "kernel\n", mod->name);
  		add_taint_module(mod, TAINT_UNSIGNED_MODULE, LOCKDEP_STILL_OK);
  	}

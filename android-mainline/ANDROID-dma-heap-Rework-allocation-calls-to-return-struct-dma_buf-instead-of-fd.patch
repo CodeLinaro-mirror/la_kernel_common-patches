@@ -22,7 +22,7 @@ Bug: 154341375
 diff --git a/drivers/dma-buf/dma-heap.c b/drivers/dma-buf/dma-heap.c
 --- a/drivers/dma-buf/dma-heap.c
 +++ b/drivers/dma-buf/dma-heap.c
-@@ -67,24 +67,40 @@ static struct dma_heap *dma_heap_find(const char *name)
+@@ -68,24 +68,40 @@ static struct dma_heap *dma_heap_find(const char *name)
  	return NULL;
  }
  
@@ -70,7 +70,7 @@ diff --git a/drivers/dma-buf/dma-heap.c b/drivers/dma-buf/dma-heap.c
  	if (IS_ERR(dmabuf))
  		return PTR_ERR(dmabuf);
  
-@@ -94,6 +110,7 @@ static int dma_heap_buffer_alloc(struct dma_heap *heap, size_t len,
+@@ -95,6 +111,7 @@ static int dma_heap_buffer_alloc(struct dma_heap *heap, size_t len,
  		/* just return, as put will call release and that will free */
  	}
  	return fd;
@@ -78,7 +78,7 @@ diff --git a/drivers/dma-buf/dma-heap.c b/drivers/dma-buf/dma-heap.c
  }
  
  static int dma_heap_open(struct inode *inode, struct file *file)
-@@ -122,9 +139,9 @@ static long dma_heap_ioctl_allocate(struct file *file, void *data)
+@@ -123,9 +140,9 @@ static long dma_heap_ioctl_allocate(struct file *file, void *data)
  	if (heap_allocation->fd)
  		return -EINVAL;
  

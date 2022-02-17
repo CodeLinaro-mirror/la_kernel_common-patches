@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 26291c54e111f Linux v5.17-rc2
-# Matches android-mainline 006df01738216 ("Merge tag 'v5.17-rc2' into android-mainline")
+# Applies onto upstream dfd42facf1e4a Linux v5.17-rc3
+# Matches android-mainline 0e7f33e32c7da ("Merge tag 'v5.17-rc3' into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -29,7 +29,6 @@ FROMLIST-sign-file-Use-OpenSSL-provided-define-to-compile-out-deprecated-APIs.pa
 FROMLIST-kbuild-install-the-modules.order-for-external-modules.patch
 UPSTREAM-slab-add-__alloc_size-attributes-for-better-bounds-checking.patch
 FROMGIT-tools-resolve_btfids-Build-with-host-flags.patch
-UPSTREAM-lib-crypto-blake2s-avoid-indirect-calls-to-compression-function-for-Clang-CFI.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 _____ANNOTATION-kbuild-changes_____.patch
