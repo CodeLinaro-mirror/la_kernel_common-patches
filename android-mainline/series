@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream a33f5c380c4bd Linux v5.16-9673-ga33f5c380c4bd
-# Matches android-mainline 88c967910aa0a ("ANDROID: GKI: enable hung task detector")
+# Matches android-mainline a41bb72f85fe4 ("Revert "ANDROID: mm: add a field to store names for private anonymous memory"")
 # Status: Untested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -75,7 +75,6 @@ _____ANNOTATION-cpufreq-changes_____.patch
 ANDROID-cpufreq-track-per-task-time-in-state.patch
 ANDROID-cpufreq-create-dummy-cpufreq-driver.patch
 _____ANNOTATION-mm-memory-management-changes_____.patch
-NOUPSTREAM-ANDROID-mm-add-a-field-to-store-names-for-private-anonymous-memory.patch
 NOUPSTREAM-ANDROID-GKI-Don-t-compact-data-structures-when-CONFIG_ZSMALLOC-n.patch
 ANDROID-mm-cma-retry-allocations-in-cma_alloc.patch
 _____ANNOTATION-security-changes_____.patch
