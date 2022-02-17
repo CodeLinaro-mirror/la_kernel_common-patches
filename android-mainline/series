@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream a33f5c380c4bd Linux v5.16-9673-ga33f5c380c4bd
-# Matches android-mainline 0c071460d9ad4 ("Revert "ANDROID: GKI: defconfig: enable BTF debug info"")
+# Matches android-mainline 88c967910aa0a ("ANDROID: GKI: enable hung task detector")
 # Status: Untested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
