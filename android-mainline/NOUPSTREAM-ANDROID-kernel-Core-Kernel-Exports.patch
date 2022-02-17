@@ -139,7 +139,7 @@ diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
  
  /**
   * cgroup_migrate_execute - migrate a taskset
-@@ -4358,6 +4360,7 @@ struct cgroup_subsys_state *css_next_child(struct cgroup_subsys_state *pos,
+@@ -4363,6 +4365,7 @@ struct cgroup_subsys_state *css_next_child(struct cgroup_subsys_state *pos,
  		return next;
  	return NULL;
  }
@@ -161,7 +161,7 @@ diff --git a/kernel/dma/contiguous.c b/kernel/dma/contiguous.c
 diff --git a/kernel/events/core.c b/kernel/events/core.c
 --- a/kernel/events/core.c
 +++ b/kernel/events/core.c
-@@ -4491,6 +4491,7 @@ int perf_event_read_local(struct perf_event *event, u64 *value,
+@@ -4557,6 +4557,7 @@ int perf_event_read_local(struct perf_event *event, u64 *value,
  
  	return ret;
  }
@@ -423,7 +423,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  static inline struct callback_head *splice_balance_callbacks(struct rq *rq)
  {
-@@ -7111,6 +7128,7 @@ int available_idle_cpu(int cpu)
+@@ -7110,6 +7127,7 @@ int available_idle_cpu(int cpu)
  
  	return 1;
  }
@@ -431,7 +431,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  /**
   * idle_task - return the idle task for a given CPU.
-@@ -7595,11 +7613,13 @@ int sched_setscheduler(struct task_struct *p, int policy,
+@@ -7594,11 +7612,13 @@ int sched_setscheduler(struct task_struct *p, int policy,
  {
  	return _sched_setscheduler(p, policy, param, true);
  }
@@ -445,7 +445,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  int sched_setattr_nocheck(struct task_struct *p, const struct sched_attr *attr)
  {
-@@ -7625,6 +7645,7 @@ int sched_setscheduler_nocheck(struct task_struct *p, int policy,
+@@ -7624,6 +7644,7 @@ int sched_setscheduler_nocheck(struct task_struct *p, int policy,
  {
  	return _sched_setscheduler(p, policy, param, false);
  }
@@ -453,7 +453,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  /*
   * SCHED_FIFO is a broken scheduler model; that is, it is fundamentally
-@@ -9344,7 +9365,9 @@ int in_sched_functions(unsigned long addr)
+@@ -9337,7 +9358,9 @@ int in_sched_functions(unsigned long addr)
   * Every task in system belongs to this group at bootup.
   */
  struct task_group root_task_group;
@@ -544,7 +544,7 @@ diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
  static unsigned int normalized_sysctl_sched_latency	= 6000000ULL;
  
  /*
-@@ -4435,7 +4436,7 @@ check_preempt_tick(struct cfs_rq *cfs_rq, struct sched_entity *curr)
+@@ -4469,7 +4470,7 @@ check_preempt_tick(struct cfs_rq *cfs_rq, struct sched_entity *curr)
  		resched_curr(rq_of(cfs_rq));
  }
  
@@ -553,7 +553,7 @@ diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
  {
  	clear_buddies(cfs_rq, se);
  
-@@ -4471,6 +4472,7 @@ static void set_next_entity(struct cfs_rq *cfs_rq, struct sched_entity *se)
+@@ -4505,6 +4506,7 @@ static void set_next_entity(struct cfs_rq *cfs_rq, struct sched_entity *se)
  
  	se->prev_sum_exec_runtime = se->sum_exec_runtime;
  }
@@ -561,7 +561,7 @@ diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
  
  static int
  wakeup_preempt_entity(struct sched_entity *curr, struct sched_entity *se);
-@@ -5598,7 +5600,7 @@ enqueue_task_fair(struct rq *rq, struct task_struct *p, int flags)
+@@ -5632,7 +5634,7 @@ enqueue_task_fair(struct rq *rq, struct task_struct *p, int flags)
  	 * passed.
  	 */
  	should_iowait_boost = p->in_iowait;
@@ -570,7 +570,7 @@ diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
  	if (should_iowait_boost)
  		cpufreq_update_util(rq, SCHED_CPUFREQ_IOWAIT);
  
-@@ -7613,7 +7615,8 @@ static bool yield_to_task_fair(struct rq *rq, struct task_struct *p)
+@@ -7647,7 +7649,8 @@ static bool yield_to_task_fair(struct rq *rq, struct task_struct *p)
   *      rewrite all of this once again.]
   */
  

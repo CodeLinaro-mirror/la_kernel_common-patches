@@ -20,7 +20,7 @@ Change-Id: I8ad94a4c50d9d28fb21ce691dd6cb34090668b03
 diff --git a/drivers/scsi/ufs/ufshcd.c b/drivers/scsi/ufs/ufshcd.c
 --- a/drivers/scsi/ufs/ufshcd.c
 +++ b/drivers/scsi/ufs/ufshcd.c
-@@ -9859,11 +9859,6 @@ static int __init ufshcd_core_init(void)
+@@ -9862,11 +9862,6 @@ static int __init ufshcd_core_init(void)
  {
  	int ret;
  

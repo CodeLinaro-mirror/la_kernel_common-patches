@@ -131,7 +131,7 @@ diff --git a/drivers/scsi/ufs/ufshcd.c b/drivers/scsi/ufs/ufshcd.c
  	cmd_desc_dma_addr = hba->ucdl_dma_addr;
  
  	for (i = 0; i < hba->nutrs; i++) {
-@@ -9481,6 +9482,7 @@ int ufshcd_alloc_host(struct device *dev, struct ufs_hba **hba_handle)
+@@ -9484,6 +9485,7 @@ int ufshcd_alloc_host(struct device *dev, struct ufs_hba **hba_handle)
  	hba->dev = dev;
  	hba->dev_ref_clk_freq = REF_CLK_FREQ_INVAL;
  	hba->nop_out_timeout = NOP_OUT_TIMEOUT;
@@ -161,7 +161,7 @@ diff --git a/drivers/scsi/ufs/ufshcd.h b/drivers/scsi/ufs/ufshcd.h
 diff --git a/drivers/scsi/ufs/ufshci.h b/drivers/scsi/ufs/ufshci.h
 --- a/drivers/scsi/ufs/ufshci.h
 +++ b/drivers/scsi/ufs/ufshci.h
-@@ -423,20 +423,28 @@ struct ufshcd_sg_entry {
+@@ -424,20 +424,28 @@ struct ufshcd_sg_entry {
  	__le64    addr;
  	__le32    reserved;
  	__le32    size;
