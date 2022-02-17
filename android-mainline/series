@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 8205ae327e396 Linux v5.16-11699-g8205ae327e396
-# Matches android-mainline 9b5f1c910c598 ("ANDROID: Replace "PDE_DATA" with "pde_data"")
+# Matches android-mainline e4058ca11dc31 ("ANDROID: gki_defconfig: remove CONFIG_CLEANCACHE from gki_defconfig")
 # Status: Untested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch

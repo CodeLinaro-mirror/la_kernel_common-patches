@@ -21,9 +21,9 @@ Signed-off-by: Matthias Maennich <maennich@google.com>
 Signed-off-by: Lee Jones <lee.jones@linaro.org>
 ---
  arch/arm64/configs/db845c_gki.fragment |   3 +-
- arch/arm64/configs/gki_defconfig       | 680 +++++++++++++++++++++++++
- arch/x86/configs/gki_defconfig         | 617 ++++++++++++++++++++++
- 3 files changed, 1299 insertions(+), 1 deletion(-)
+ arch/arm64/configs/gki_defconfig       | 679 +++++++++++++++++++++++++
+ arch/x86/configs/gki_defconfig         | 616 ++++++++++++++++++++++
+ 3 files changed, 1297 insertions(+), 1 deletion(-)
  create mode 100644 arch/arm64/configs/gki_defconfig
  create mode 100644 arch/x86/configs/gki_defconfig
 
@@ -48,7 +48,7 @@ diff --git a/arch/arm64/configs/gki_defconfig b/arch/arm64/configs/gki_defconfig
 new file mode 100644
 --- /dev/null
 +++ b/arch/arm64/configs/gki_defconfig
-@@ -0,0 +1,680 @@
+@@ -0,0 +1,679 @@
 +CONFIG_LOCALVERSION="-mainline"
 +CONFIG_AUDIT=y
 +CONFIG_NO_HZ=y
@@ -158,7 +158,6 @@ new file mode 100644
 +CONFIG_DEFAULT_MMAP_MIN_ADDR=32768
 +CONFIG_TRANSPARENT_HUGEPAGE=y
 +CONFIG_TRANSPARENT_HUGEPAGE_MADVISE=y
-+CONFIG_CLEANCACHE=y
 +CONFIG_CMA=y
 +CONFIG_CMA_DEBUGFS=y
 +CONFIG_CMA_AREAS=16
@@ -733,7 +732,7 @@ diff --git a/arch/x86/configs/gki_defconfig b/arch/x86/configs/gki_defconfig
 new file mode 100644
 --- /dev/null
 +++ b/arch/x86/configs/gki_defconfig
-@@ -0,0 +1,617 @@
+@@ -0,0 +1,616 @@
 +CONFIG_LOCALVERSION="-mainline"
 +CONFIG_KERNEL_LZ4=y
 +# CONFIG_USELIB is not set
@@ -826,7 +825,6 @@ new file mode 100644
 +CONFIG_DEFAULT_MMAP_MIN_ADDR=32768
 +CONFIG_TRANSPARENT_HUGEPAGE=y
 +CONFIG_TRANSPARENT_HUGEPAGE_MADVISE=y
-+CONFIG_CLEANCACHE=y
 +CONFIG_CMA=y
 +CONFIG_CMA_DEBUGFS=y
 +CONFIG_CMA_AREAS=16
