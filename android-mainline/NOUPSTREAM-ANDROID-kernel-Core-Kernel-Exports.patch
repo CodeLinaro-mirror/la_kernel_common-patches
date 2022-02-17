@@ -348,7 +348,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  void resched_cpu(int cpu)
  {
-@@ -1304,6 +1314,7 @@ static struct uclamp_se uclamp_default[UCLAMP_CNT];
+@@ -1305,6 +1315,7 @@ static struct uclamp_se uclamp_default[UCLAMP_CNT];
   *   * An admin modifying the cgroup cpu.uclamp.{min, max}
   */
  DEFINE_STATIC_KEY_FALSE(sched_uclamp_used);
@@ -356,7 +356,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  /* Integer rounded range for each bucket */
  #define UCLAMP_BUCKET_DELTA DIV_ROUND_CLOSEST(SCHED_CAPACITY_SCALE, UCLAMP_BUCKETS)
-@@ -1497,6 +1508,7 @@ unsigned long uclamp_eff_value(struct task_struct *p, enum uclamp_id clamp_id)
+@@ -1498,6 +1509,7 @@ unsigned long uclamp_eff_value(struct task_struct *p, enum uclamp_id clamp_id)
  
  	return (unsigned long)uc_eff.value;
  }
@@ -364,7 +364,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  /*
   * When a task is enqueued on a rq, the clamp bucket currently defined by the
-@@ -2046,6 +2058,7 @@ void activate_task(struct rq *rq, struct task_struct *p, int flags)
+@@ -2047,6 +2059,7 @@ void activate_task(struct rq *rq, struct task_struct *p, int flags)
  
  	p->on_rq = TASK_ON_RQ_QUEUED;
  }
@@ -372,7 +372,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  void deactivate_task(struct rq *rq, struct task_struct *p, int flags)
  {
-@@ -2053,6 +2066,7 @@ void deactivate_task(struct rq *rq, struct task_struct *p, int flags)
+@@ -2054,6 +2067,7 @@ void deactivate_task(struct rq *rq, struct task_struct *p, int flags)
  
  	dequeue_task(rq, p, flags);
  }
@@ -380,7 +380,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  static inline int __normal_prio(int policy, int rt_prio, int nice)
  {
-@@ -2145,6 +2159,7 @@ void check_preempt_curr(struct rq *rq, struct task_struct *p, int flags)
+@@ -2146,6 +2160,7 @@ void check_preempt_curr(struct rq *rq, struct task_struct *p, int flags)
  	if (task_on_rq_queued(rq->curr) && test_tsk_need_resched(rq->curr))
  		rq_clock_skip_update(rq);
  }
@@ -388,7 +388,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  #ifdef CONFIG_SMP
  
-@@ -3100,8 +3115,8 @@ void set_task_cpu(struct task_struct *p, unsigned int new_cpu)
+@@ -3101,8 +3116,8 @@ void set_task_cpu(struct task_struct *p, unsigned int new_cpu)
  
  	__set_task_cpu(p, new_cpu);
  }
@@ -398,7 +398,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  static void __migrate_swap_task(struct task_struct *p, int cpu)
  {
  	if (task_on_rq_queued(p)) {
-@@ -3216,7 +3231,7 @@ int migrate_swap(struct task_struct *cur, struct task_struct *p,
+@@ -3217,7 +3232,7 @@ int migrate_swap(struct task_struct *cur, struct task_struct *p,
  out:
  	return ret;
  }
@@ -407,7 +407,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  /*
   * wait_task_inactive - wait for a thread to unschedule.
-@@ -3764,6 +3779,7 @@ void wake_up_if_idle(int cpu)
+@@ -3765,6 +3780,7 @@ void wake_up_if_idle(int cpu)
  out:
  	rcu_read_unlock();
  }
@@ -415,7 +415,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  bool cpus_share_cache(int this_cpu, int that_cpu)
  {
-@@ -4720,6 +4736,7 @@ struct callback_head balance_push_callback = {
+@@ -4721,6 +4737,7 @@ struct callback_head balance_push_callback = {
  	.next = NULL,
  	.func = (void (*)(struct callback_head *))balance_push,
  };
@@ -423,7 +423,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  static inline struct callback_head *splice_balance_callbacks(struct rq *rq)
  {
-@@ -7110,6 +7127,7 @@ int available_idle_cpu(int cpu)
+@@ -7111,6 +7128,7 @@ int available_idle_cpu(int cpu)
  
  	return 1;
  }
@@ -431,7 +431,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  /**
   * idle_task - return the idle task for a given CPU.
-@@ -7594,11 +7612,13 @@ int sched_setscheduler(struct task_struct *p, int policy,
+@@ -7595,11 +7613,13 @@ int sched_setscheduler(struct task_struct *p, int policy,
  {
  	return _sched_setscheduler(p, policy, param, true);
  }
@@ -445,7 +445,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  int sched_setattr_nocheck(struct task_struct *p, const struct sched_attr *attr)
  {
-@@ -7624,6 +7644,7 @@ int sched_setscheduler_nocheck(struct task_struct *p, int policy,
+@@ -7625,6 +7645,7 @@ int sched_setscheduler_nocheck(struct task_struct *p, int policy,
  {
  	return _sched_setscheduler(p, policy, param, false);
  }
@@ -453,7 +453,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  /*
   * SCHED_FIFO is a broken scheduler model; that is, it is fundamentally
-@@ -9337,7 +9358,9 @@ int in_sched_functions(unsigned long addr)
+@@ -9338,7 +9359,9 @@ int in_sched_functions(unsigned long addr)
   * Every task in system belongs to this group at bootup.
   */
  struct task_group root_task_group;
