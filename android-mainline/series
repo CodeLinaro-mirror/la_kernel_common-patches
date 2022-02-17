@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream dfd42facf1e4a Linux v5.17-rc3
-# Matches android-mainline 0e7f33e32c7da ("Merge tag 'v5.17-rc3' into android-mainline")
+# Applies onto upstream 16f7432c884bb Linux v5.17-rc3-55-g16f7432c884bb
+# Matches android-mainline 19a0990b69daf ("Merge 16f7432c884b ("Merge tag 'linux-kselftest-fixes-5.17-rc4' of git://git.kernel.org/pub/scm/linux/kernel/git/shuah/linux-kselftest") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
