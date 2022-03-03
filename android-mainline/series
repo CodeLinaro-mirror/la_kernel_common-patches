@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 9137eda53752e Linux v5.17-rc5-272-g9137eda53752e
-# Matches android-mainline cac397a83e922 ("Merge 9137eda53752 ("Merge tag 'configfs-5.17-2022-02-25' of git://git.infradead.org/users/hch/configfs") into android-mainline")
+# Matches android-mainline 97fcbfc0c6864 ("ANDROID: gki_defconfig: Ensure KVM is configured in "protected" mode")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
