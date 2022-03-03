@@ -2,14 +2,13 @@
 # android-mainline patches
 #
 # Applies onto upstream f71077a4d84bb Linux v5.17-rc4-54-gf71077a4d84bb
-# Matches android-mainline fb30cbed2c661 ("Merge f71077a4d84b ("Merge tag 'mmc-v5.17-rc1-2' of git://git.kernel.org/pub/scm/linux/kernel/git/ulfh/mmc") into android-mainline")
+# Matches android-mainline 952bcb0e68b7e ("ANDROID: Revert switch mainline driver update revert")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch
 Revert-of-unittest-Disable-new-dtc-node_name_vs_property_name-and-interrupt_map-warnings.patch
 Revert-scsi-ufs-core-Add-a-compile-time-structure-size-check.patch
-Revert-Merge-0cc82d617acf-Merge-branch-for-5.16-nintendo-into-for-linus-into-android-mainline.patch
 ANDROID-Revert-perf-core-Use-static_call-to-optimize-perf_guest_info_callbacks.patch
 _____ANNOTATION-pending-upstream_____.patch
 FROMLIST-fs-Generic-function-to-convert-iocb-to-rw-flags.patch
@@ -27,7 +26,6 @@ ONHOLD-FROMLIST-dma-buf-dma-heap-Keep-track-of-the-heap-device-struct.patch
 ONHOLD-FROMLIST-dma-buf-system_heap-Add-a-system-uncached-heap-re-using-the-system-heap.patch
 FROMLIST-sign-file-Use-OpenSSL-provided-define-to-compile-out-deprecated-APIs.patch
 FROMLIST-kbuild-install-the-modules.order-for-external-modules.patch
-UPSTREAM-slab-add-__alloc_size-attributes-for-better-bounds-checking.patch
 FROMGIT-tools-resolve_btfids-Build-with-host-flags.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
