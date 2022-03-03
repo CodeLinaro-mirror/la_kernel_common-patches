@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 9137eda53752e Linux v5.17-rc5-272-g9137eda53752e
-# Matches android-mainline 97fcbfc0c6864 ("ANDROID: gki_defconfig: Ensure KVM is configured in "protected" mode")
+# Applies onto upstream 7e57714cd0ad2 Linux v5.17-rc6
+# Matches android-mainline 501f4066d8d90 ("Merge tag 'v5.17-rc6' into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
