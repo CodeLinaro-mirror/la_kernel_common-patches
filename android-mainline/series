@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream f71077a4d84bb Linux v5.17-rc4-54-gf71077a4d84bb
-# Matches android-mainline 952bcb0e68b7e ("ANDROID: Revert switch mainline driver update revert")
+# Applies onto upstream 9195e5e0adbb8 Linux v5.17-rc4-162-g9195e5e0adbb8
+# Matches android-mainline 06c2a9bc6fa60 ("Merge 9195e5e0adbb ("Merge tag 'linux-kselftest-fixes-5.17-rc5' of git://git.kernel.org/pub/scm/linux/kernel/git/shuah/linux-kselftest") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -207,3 +207,4 @@ NOUPSTREAM-ANDROID-build.config.-file-hierarchy.patch
 NOUPSTREAM-ANDROID-gki_defconfigs.patch
 _____ANNOTATION-remove-ANNOTATIONS-file_____.patch
 FIXME-Reapply-commit-kbuild-Only-default-to-Werror-if-COMPILE_TEST.patch
+FIXME-include-slab-__kmalloc_track_caller.patch
