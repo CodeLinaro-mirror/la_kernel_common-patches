@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 5c1ee569660d4 Linux v5.17-rc5-11-g5c1ee569660d4
-# Matches android-mainline da8143d0fedba ("ANDROID: dm-bow: remove dm-bow")
+# Applies onto upstream 23d04328444a8 Linux v5.17-rc5-21-g23d04328444a8
+# Matches android-mainline 12d0c565d6a64 ("Merge 23d04328444a ("Merge tag 'for-5.17/parisc-4' of git://git.kernel.org/pub/scm/linux/kernel/git/deller/parisc-linux") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -206,4 +206,3 @@ NOUPSTREAM-ANDROID-build.config.-file-hierarchy.patch
 NOUPSTREAM-ANDROID-gki_defconfigs.patch
 _____ANNOTATION-remove-ANNOTATIONS-file_____.patch
 FIXME-Reapply-commit-kbuild-Only-default-to-Werror-if-COMPILE_TEST.patch
-FIXME-include-slab-__kmalloc_track_caller.patch
