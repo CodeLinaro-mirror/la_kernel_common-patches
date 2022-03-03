@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 7e57714cd0ad2 Linux v5.17-rc6
-# Matches android-mainline 501f4066d8d90 ("Merge tag 'v5.17-rc6' into android-mainline")
+# Matches android-mainline e260bb27a67b9 ("ANDROID: Kconfig: break UAPI_HEADER_TEST dependency on CC_CAN_LINK")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -189,6 +189,7 @@ ANDROID-disble-the-UID_SYS_STATS-driver.patch
 REVISIT-ANDROID-Revert-Revert-tty-serial-samsung_tty-build-it-for-any-platform.patch
 NOUPSTREAM-ANDROID-Re-enable-menus-hidden-by-disabling-MEDIA_SUPPORT_FILTER.patch
 NOUPSTREAM-ANDROID-init-GKI-add-GKI_HACKS_TO_FIX.patch
+ANDROID-Kconfig-break-UAPI_HEADER_TEST-dependency-on-CC_CAN_LINK.patch
 NOUPSTREAM-ANDROID-kbuild-Copy-out-of-tree-kernel-headers-to-INSTALL_HDR_PATH.patch
 ANDROID-kbuild-add-Kconfig-support-for-external-modules.patch
 ANDROID-kbuild-add-support-for-compiling-external-device-trees.patch
