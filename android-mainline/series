@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 5c1ee569660d4 Linux v5.17-rc5-11-g5c1ee569660d4
-# Matches android-mainline cef6807fdf544 ("Merge 5c1ee569660d ("Merge branch 'for-5.17-fixes' of git://git.kernel.org/pub/scm/linux/kernel/git/tj/cgroup") into android-mainline")
+# Matches android-mainline da8143d0fedba ("ANDROID: dm-bow: remove dm-bow")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -117,7 +117,6 @@ _____ANNOTATION-block-changes_____.patch
 ANDROID-block-add-basic-hardware-wrapped-key-support.patch
 ANDROID-fscrypt-add-support-for-hardware-wrapped-keys.patch
 _____ANNOTATION-device-mapper-changes_____.patch
-ANDROID-dm-bow-Add-dm-bow-feature.patch
 ANDROID-dm-add-dm-default-key-target-for-metadata-encryption.patch
 ANDROID-dm-dm-user-New-target-that-proxies-BIOs-to-userspace.patch
 ANDROID-dm-Add-wrapped-key-support-in-dm-default-key.patch
