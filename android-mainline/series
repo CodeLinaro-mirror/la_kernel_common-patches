@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 4f12b742eb2b3 Linux v5.17-rc4-229-g4f12b742eb2b3
-# Matches android-mainline 242644b44b4f9 ("Merge 4f12b742eb2b ("Merge tag 'nfs-for-5.17-3' of git://git.linux-nfs.org/projects/anna/linux-nfs") into android-mainline")
+# Matches android-mainline 9494d8ce1b971 ("ANDROID: gki_defconfig: Enable CONFIG_RANDOM_TRUST_CPU=y")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
