@@ -780,7 +780,7 @@ diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
  	css_task_iter_end(&it);
  }
  
-@@ -2301,7 +2315,7 @@ static void cpuset_attach(struct cgroup_taskset *tset)
+@@ -2302,7 +2316,7 @@ static void cpuset_attach(struct cgroup_taskset *tset)
  		 * can_attach beforehand should guarantee that this doesn't
  		 * fail.  TODO: have a better way to handle failure here
  		 */

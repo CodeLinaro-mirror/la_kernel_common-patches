@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 038101e6b2cd5 Linux v5.17-rc5-4-g038101e6b2cd5
-# Matches android-mainline d6638af14427e ("Merge 038101e6b2cd ("Merge tag 'platform-drivers-x86-v5.17-3' of git://git.kernel.org/pub/scm/linux/kernel/git/pdx86/platform-drivers-x86") into android-mainline")
+# Applies onto upstream 5c1ee569660d4 Linux v5.17-rc5-11-g5c1ee569660d4
+# Matches android-mainline cef6807fdf544 ("Merge 5c1ee569660d ("Merge branch 'for-5.17-fixes' of git://git.kernel.org/pub/scm/linux/kernel/git/tj/cgroup") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
