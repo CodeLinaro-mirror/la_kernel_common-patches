@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream ffb217a13a2ea Linux v5.17-rc7
-# Matches android-mainline 09c53920b0a3d ("Merge tag 'v5.17-rc7' into android-mainline")
+# Applies onto upstream 06be3029703fe Linux v5.17-rc7-18-g06be3029703fe
+# Matches android-mainline 7b04173768723 ("Merge 06be3029703f ("Merge tag 'for_linus' of git://git.kernel.org/pub/scm/linux/kernel/git/mst/vhost") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -207,3 +207,4 @@ NOUPSTREAM-ANDROID-build.config.-file-hierarchy.patch
 NOUPSTREAM-ANDROID-gki_defconfigs.patch
 _____ANNOTATION-remove-ANNOTATIONS-file_____.patch
 FIXME-Reapply-commit-kbuild-Only-default-to-Werror-if-COMPILE_TEST.patch
+FIXME-x86-gki_defconfig-Unaccounted-for-diff.patch
