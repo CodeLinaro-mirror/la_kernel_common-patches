@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream ea4424be16887 Linux v5.17-rc7-20-gea4424be16887
-# Matches android-mainline 2990c5ea7d001 ("Merge ea4424be1688 ("Merge tag 'mtd/fixes-for-5.17-rc8' of git://git.kernel.org/pub/scm/linux/kernel/git/mtd/linux") into android-mainline")
+# Applies onto upstream 4a01e748a51cd Linux v5.17-rc7-29-g4a01e748a51cd
+# Matches android-mainline 4429151d285e4 ("Merge 4a01e748a51c ("Merge tag 'x86_bugs_for_v5.17' of git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
