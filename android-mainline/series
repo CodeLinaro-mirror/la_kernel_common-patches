@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 7e57714cd0ad2 Linux v5.17-rc6
-# Matches android-mainline e260bb27a67b9 ("ANDROID: Kconfig: break UAPI_HEADER_TEST dependency on CC_CAN_LINK")
+# Applies onto upstream 5859a2b199110 Linux v5.17-rc6-66-g5859a2b199110
+# Matches android-mainline e23d59d22bc07 ("Merge 5859a2b19911 ("Merge branch 'ucount-rlimit-fixes-for-v5.17' of git://git.kernel.org/pub/scm/linux/kernel/git/ebiederm/user-namespace") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
