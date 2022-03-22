@@ -100,11 +100,12 @@ Signed-off-by: Lee Jones <lee.jones@linaro.org>
  kernel/sched/rt.c           |  1 +
  kernel/sched/sched.h        |  8 ++++++--
  kernel/softirq.c            |  3 +++
+ kernel/stacktrace.c         |  2 ++
  kernel/stop_machine.c       |  1 +
  kernel/time/tick-sched.c    |  2 ++
  kernel/time/time.c          |  1 +
  kernel/trace/power-traces.c |  4 +++-
- 25 files changed, 75 insertions(+), 13 deletions(-)
+ 26 files changed, 77 insertions(+), 13 deletions(-)
 
 diff --git a/include/trace/hooks/sched.h b/include/trace/hooks/sched.h
 --- a/include/trace/hooks/sched.h
@@ -423,7 +424,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  static inline struct callback_head *splice_balance_callbacks(struct rq *rq)
  {
-@@ -7127,6 +7144,7 @@ int available_idle_cpu(int cpu)
+@@ -7128,6 +7145,7 @@ int available_idle_cpu(int cpu)
  
  	return 1;
  }
@@ -431,7 +432,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  /**
   * idle_task - return the idle task for a given CPU.
-@@ -7611,11 +7629,13 @@ int sched_setscheduler(struct task_struct *p, int policy,
+@@ -7612,11 +7630,13 @@ int sched_setscheduler(struct task_struct *p, int policy,
  {
  	return _sched_setscheduler(p, policy, param, true);
  }
@@ -445,7 +446,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  int sched_setattr_nocheck(struct task_struct *p, const struct sched_attr *attr)
  {
-@@ -7641,6 +7661,7 @@ int sched_setscheduler_nocheck(struct task_struct *p, int policy,
+@@ -7642,6 +7662,7 @@ int sched_setscheduler_nocheck(struct task_struct *p, int policy,
  {
  	return _sched_setscheduler(p, policy, param, false);
  }
@@ -453,7 +454,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  /*
   * SCHED_FIFO is a broken scheduler model; that is, it is fundamentally
-@@ -9354,7 +9375,9 @@ int in_sched_functions(unsigned long addr)
+@@ -9355,7 +9376,9 @@ int in_sched_functions(unsigned long addr)
   * Every task in system belongs to this group at bootup.
   */
  struct task_group root_task_group;
@@ -661,6 +662,25 @@ diff --git a/kernel/softirq.c b/kernel/softirq.c
  
  /*
   * active_softirqs -- per cpu, a mask of softirqs that are being handled,
+diff --git a/kernel/stacktrace.c b/kernel/stacktrace.c
+--- a/kernel/stacktrace.c
++++ b/kernel/stacktrace.c
+@@ -151,6 +151,7 @@ unsigned int stack_trace_save_tsk(struct task_struct *tsk, unsigned long *store,
+ 	put_task_stack(tsk);
+ 	return c.len;
+ }
++EXPORT_SYMBOL_GPL(stack_trace_save_tsk);
+ 
+ /**
+  * stack_trace_save_regs - Save a stack trace based on pt_regs into a storage array
+@@ -174,6 +175,7 @@ unsigned int stack_trace_save_regs(struct pt_regs *regs, unsigned long *store,
+ 	arch_stack_walk(consume_entry, &c, current, regs);
+ 	return c.len;
+ }
++EXPORT_SYMBOL_GPL(stack_trace_save_regs);
+ 
+ #ifdef CONFIG_HAVE_RELIABLE_STACKTRACE
+ /**
 diff --git a/kernel/stop_machine.c b/kernel/stop_machine.c
 --- a/kernel/stop_machine.c
 +++ b/kernel/stop_machine.c

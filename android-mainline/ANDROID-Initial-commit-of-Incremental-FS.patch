@@ -35,10 +35,10 @@ Change-Id: I02cce0b654d0ef74de0a190d30907410b23ab160
  fs/incfs/sysfs.h                         |   22 +
  fs/incfs/verity.c                        |  851 ++++++++++
  fs/incfs/verity.h                        |   49 +
- fs/incfs/vfs.c                           | 1944 ++++++++++++++++++++++
- fs/incfs/vfs.h                           |   32 +
+ fs/incfs/vfs.c                           | 1916 ++++++++++++++++++++++
+ fs/incfs/vfs.h                           |   33 +
  include/uapi/linux/incrementalfs.h       |  590 +++++++
- 24 files changed, 9238 insertions(+)
+ 24 files changed, 9211 insertions(+)
  create mode 100644 Documentation/ABI/testing/sysfs-fs-incfs
  create mode 100644 Documentation/filesystems/incfs.rst
  create mode 100644 fs/incfs/Kconfig
@@ -6857,7 +6857,7 @@ diff --git a/fs/incfs/vfs.c b/fs/incfs/vfs.c
 new file mode 100644
 --- /dev/null
 +++ b/fs/incfs/vfs.c
-@@ -0,0 +1,1944 @@
+@@ -0,0 +1,1916 @@
 +// SPDX-License-Identifier: GPL-2.0
 +/*
 + * Copyright 2018 Google LLC
@@ -7258,7 +7258,7 @@ new file mode 100644
 +	struct mount_info *mi = get_mount_info(file_superblock(file));
 +	bool root;
 +
-+	if (!dir || !mi) {
++	if (!dir) {
 +		error = -EBADF;
 +		goto out;
 +	}
@@ -8202,9 +8202,6 @@ new file mode 100644
 +	struct renamedata rd = {};
 +	int error = 0;
 +
-+	if (!mi)
-+		return -EBADF;
-+
 +	error = mutex_lock_interruptible(&mi->mi_dir_struct_mutex);
 +	if (error)
 +		return error;
@@ -8536,9 +8533,6 @@ new file mode 100644
 +	size_t stored_size;
 +	int i;
 +
-+	if (!mi)
-+		return -EBADF;
-+
 +	if (di && di->backing_path.dentry)
 +		return vfs_getxattr(&init_user_ns, di->backing_path.dentry, name, value, size);
 +
@@ -8573,9 +8567,6 @@ new file mode 100644
 +	u8 **stored_value;
 +	size_t *stored_size;
 +	int i;
-+
-+	if (!mi)
-+		return -EBADF;
 +
 +	if (di && di->backing_path.dentry)
 +		return vfs_setxattr(ns, di->backing_path.dentry, name, value,
@@ -8615,11 +8606,6 @@ new file mode 100644
 +	return vfs_listxattr(di->backing_path.dentry, list, size);
 +}
 +
-+static int incfs_test_super(struct super_block *s, void *p)
-+{
-+	return s->s_fs_info != NULL;
-+}
-+
 +struct dentry *incfs_mount_fs(struct file_system_type *type, int flags,
 +			      const char *dev_name, void *data)
 +{
@@ -8630,8 +8616,7 @@ new file mode 100644
 +	struct dentry *incomplete_dir = NULL;
 +	struct super_block *src_fs_sb = NULL;
 +	struct inode *root_inode = NULL;
-+	struct super_block *sb = sget(type, incfs_test_super, set_anon_super,
-+				      flags, NULL);
++	struct super_block *sb = sget(type, NULL, set_anon_super, flags, NULL);
 +	int error = 0;
 +
 +	if (IS_ERR(sb))
@@ -8672,18 +8657,13 @@ new file mode 100644
 +	src_fs_sb = backing_dir_path.dentry->d_sb;
 +	sb->s_maxbytes = src_fs_sb->s_maxbytes;
 +
-+	if (!sb->s_fs_info) {
-+		mi = incfs_alloc_mount_info(sb, &options, &backing_dir_path);
++	mi = incfs_alloc_mount_info(sb, &options, &backing_dir_path);
 +
-+		if (IS_ERR_OR_NULL(mi)) {
-+			error = PTR_ERR(mi);
-+			pr_err("incfs: Error allocating mount info. %d\n", error);
-+			mi = NULL;
-+			goto err;
-+		}
-+		sb->s_fs_info = mi;
-+	} else {
-+		mi = sb->s_fs_info;
++	if (IS_ERR_OR_NULL(mi)) {
++		error = PTR_ERR(mi);
++		pr_err("incfs: Error allocating mount info. %d\n", error);
++		mi = NULL;
++		goto err;
 +	}
 +
 +	index_dir = open_or_create_special_dir(backing_dir_path.dentry,
@@ -8708,22 +8688,21 @@ new file mode 100644
 +	}
 +	mi->mi_incomplete_dir = incomplete_dir;
 +
++	sb->s_fs_info = mi;
 +	root_inode = fetch_regular_inode(sb, backing_dir_path.dentry);
 +	if (IS_ERR(root_inode)) {
 +		error = PTR_ERR(root_inode);
 +		goto err;
 +	}
 +
++	sb->s_root = d_make_root(root_inode);
 +	if (!sb->s_root) {
-+		sb->s_root = d_make_root(root_inode);
-+		if (!sb->s_root) {
-+			error = -ENOMEM;
-+			goto err;
-+		}
-+		error = incfs_init_dentry(sb->s_root, &backing_dir_path);
-+		if (error)
-+			goto err;
++		error = -ENOMEM;
++		goto err;
 +	}
++	error = incfs_init_dentry(sb->s_root, &backing_dir_path);
++	if (error)
++		goto err;
 +
 +	path_put(&backing_dir_path);
 +	sb->s_flags |= SB_ACTIVE;
@@ -8744,9 +8723,6 @@ new file mode 100644
 +	struct mount_options options;
 +	struct mount_info *mi = get_mount_info(sb);
 +	int err = 0;
-+
-+	if (!mi)
-+		return err;
 +
 +	sync_filesystem(sb);
 +	err = parse_options(&options, (char *)data);
@@ -8777,15 +8753,11 @@ new file mode 100644
 +	pr_debug("incfs: unmount\n");
 +	generic_shutdown_super(sb);
 +	incfs_free_mount_info(mi);
-+	sb->s_fs_info = NULL;
 +}
 +
 +static int show_options(struct seq_file *m, struct dentry *root)
 +{
 +	struct mount_info *mi = get_mount_info(root->d_sb);
-+
-+	if (!mi)
-+		return -EBADF;
 +
 +	seq_printf(m, ",read_timeout_ms=%u", mi->mi_options.read_timeout_ms);
 +	seq_printf(m, ",readahead=%u", mi->mi_options.readahead_pages);
@@ -8806,7 +8778,7 @@ diff --git a/fs/incfs/vfs.h b/fs/incfs/vfs.h
 new file mode 100644
 --- /dev/null
 +++ b/fs/incfs/vfs.h
-@@ -0,0 +1,32 @@
+@@ -0,0 +1,33 @@
 +/* SPDX-License-Identifier: GPL-2.0 */
 +/*
 + * Copyright 2018 Google LLC
@@ -8828,6 +8800,7 @@ new file mode 100644
 +{
 +	struct mount_info *result = sb->s_fs_info;
 +
++	WARN_ON(!result);
 +	return result;
 +}
 +

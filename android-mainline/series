@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 09688c0166e76 Linux v5.17-rc8
-# Matches android-mainline 7a8ea9ee5ff17 ("Merge tag 'v5.17-rc8' into android-mainline")
+# Matches android-mainline a4aa38731edb2 ("ANDROID: sched/core: Optimize vendor hook placement")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -153,6 +153,7 @@ _____ANNOTATION-Android-vendor-hooks_____.patch
 NOUPSTREAM-ANDROID-GKI-add-android_vendor.h.patch
 NOUPSTREAM-ANDROID-add-support-for-vendor-hooks.patch
 NOUPSTREAM-ANDROID-arm64-ARM64-related-vendor-hooks.patch
+ANDROID-iommu-Use-restricted-vendor-hook-for-dma-ops.patch
 NOUPSTREAM-ANDROID-Add-vendor-hooks-to-the-scheduler.patch
 NOUPSTREAM-ANDROID-mm-Memory-Managment-related-vendor-hooks.patch
 NOUPSTREAM-ANDROID-kernel-Core-kernel-related-vendor-hooks.patch

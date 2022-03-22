@@ -71,7 +71,7 @@ diff --git a/fs/incfs/vfs.c b/fs/incfs/vfs.c
  {
  	struct mount_info *mi = get_mount_info(old_dir->i_sb);
  	struct dentry *backing_old_dentry;
-@@ -1388,6 +1390,11 @@ static int dir_rename(struct inode *old_dir, struct dentry *old_dentry,
+@@ -1385,6 +1387,11 @@ static int dir_rename(struct inode *old_dir, struct dentry *old_dentry,
  	rd.old_dentry	= backing_old_dentry;
  	rd.new_dir	= d_inode(backing_new_dir_dentry);
  	rd.new_dentry	= backing_new_dentry;
@@ -83,9 +83,9 @@ diff --git a/fs/incfs/vfs.c b/fs/incfs/vfs.c
  	error = vfs_rename(&rd);
  	if (error)
  		goto unlock_out;
-@@ -1865,10 +1872,11 @@ struct dentry *incfs_mount_fs(struct file_system_type *type, int flags,
- 			goto err;
- 	}
+@@ -1844,10 +1851,11 @@ struct dentry *incfs_mount_fs(struct file_system_type *type, int flags,
+ 	if (error)
+ 		goto err;
  
 -	path_put(&backing_dir_path);
 +	mi->mi_backing_dir_path = backing_dir_path;
@@ -96,7 +96,7 @@ diff --git a/fs/incfs/vfs.c b/fs/incfs/vfs.c
  	return dget(sb->s_root);
  err:
  	sb->s_fs_info = NULL;
-@@ -1915,7 +1923,12 @@ void incfs_kill_sb(struct super_block *sb)
+@@ -1891,7 +1899,12 @@ void incfs_kill_sb(struct super_block *sb)
  	struct mount_info *mi = sb->s_fs_info;
  
  	pr_debug("incfs: unmount\n");
@@ -108,8 +108,8 @@ diff --git a/fs/incfs/vfs.c b/fs/incfs/vfs.c
 +
 +	kill_anon_super(sb);
  	incfs_free_mount_info(mi);
- 	sb->s_fs_info = NULL;
  }
+ 
 diff --git a/tools/testing/selftests/filesystems/incfs/.gitignore b/tools/testing/selftests/filesystems/incfs/.gitignore
 new file mode 100644
 --- /dev/null

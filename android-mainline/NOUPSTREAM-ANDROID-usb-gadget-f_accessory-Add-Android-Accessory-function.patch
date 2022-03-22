@@ -17,6 +17,7 @@ to the USB bus, and enumerates connected devices.
 
 Bug: 63740241
 Bug: 120441124
+Bug: 223101878
 Change-Id: I67964b50d278f3c0471d47efbb7b0973a3502681
 [badhri: f_accessory is being migrated to userspace.]
 Signed-off-by: Mike Lockwood <lockwood@android.com>
@@ -44,13 +45,14 @@ Signed-off-by: Matthias Maennich <maennich@google.com>
 [ebiggers: Folded in the following commit:
            fd734b5e295a ("ANDROID: USB: f_accessory: Check dev pointer before decoding ctrl request")]
 Signed-off-by: Eric Biggers <ebiggers@google.com>
+         ANDROID: usb: gadget: f_accessory: add compat_ioctl support
 ---
  drivers/usb/gadget/Kconfig                |   11 +
  drivers/usb/gadget/function/Makefile      |    2 +
- drivers/usb/gadget/function/f_accessory.c | 1543 +++++++++++++++++++++
+ drivers/usb/gadget/function/f_accessory.c | 1544 +++++++++++++++++++++
  include/linux/usb/f_accessory.h           |   23 +
  include/uapi/linux/usb/f_accessory.h      |  146 ++
- 5 files changed, 1725 insertions(+)
+ 5 files changed, 1726 insertions(+)
  create mode 100644 drivers/usb/gadget/function/f_accessory.c
  create mode 100644 include/linux/usb/f_accessory.h
  create mode 100644 include/uapi/linux/usb/f_accessory.h
@@ -96,7 +98,7 @@ diff --git a/drivers/usb/gadget/function/f_accessory.c b/drivers/usb/gadget/func
 new file mode 100644
 --- /dev/null
 +++ b/drivers/usb/gadget/function/f_accessory.c
-@@ -0,0 +1,1543 @@
+@@ -0,0 +1,1544 @@
 +// SPDX-License-Identifier: GPL-2.0
 +/*
 + * Gadget Function Driver for Android USB accessories
@@ -1030,6 +1032,7 @@ new file mode 100644
 +	.read = acc_read,
 +	.write = acc_write,
 +	.unlocked_ioctl = acc_ioctl,
++	.compat_ioctl = acc_ioctl,
 +	.open = acc_open,
 +	.release = acc_release,
 +};
