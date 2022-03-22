@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 5859a2b199110 Linux v5.17-rc6-66-g5859a2b199110
-# Matches android-mainline e23d59d22bc07 ("Merge 5859a2b19911 ("Merge branch 'ucount-rlimit-fixes-for-v5.17' of git://git.kernel.org/pub/scm/linux/kernel/git/ebiederm/user-namespace") into android-mainline")
+# Applies onto upstream ac84e82f78cb5 Linux v5.17-rc6-228-gac84e82f78cb5
+# Matches android-mainline af87a2d65aa1d ("Merge ac84e82f78cb ("Merge tag 'block-5.17-2022-03-04' of git://git.kernel.dk/linux-block") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
