@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 14702b3b2438e Linux v5.17-rc8-77-g14702b3b2438e
-# Matches android-mainline 2100777d6988f ("Merge 14702b3b2438 ("Merge tag 'soc-fixes-5.17-4' of git://git.kernel.org/pub/scm/linux/kernel/git/soc/soc") into android-mainline")
+# Applies onto upstream f443e374ae131 Linux v5.17
+# Matches android-mainline f63f2a5a63c0d ("Merge tag 'v5.17' into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
