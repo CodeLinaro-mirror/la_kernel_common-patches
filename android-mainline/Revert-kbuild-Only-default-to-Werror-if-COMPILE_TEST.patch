@@ -1,8 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Marco Elver <elver@google.com>
 Date: Tue, 7 Sep 2021 23:12:08 +0200
-Subject: FIXME: Reapply commit "kbuild: Only default to -Werror if
- COMPILE_TEST"
+Subject: Revert: "kbuild: Only default to -Werror if COMPILE_TEST"
 
 Change-Id: I36357133a96e2bd2ce051016f9470305b5168d31
 Signed-off-by: Lee Jones <lee.jones@linaro.org>
