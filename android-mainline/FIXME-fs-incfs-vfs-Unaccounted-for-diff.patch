@@ -1,0 +1,41 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Lee Jones <lee.jones@linaro.org>
+Date: Wed, 23 Mar 2022 12:15:51 +0000
+Subject: FIXME: fs: incfs: vfs: Unaccounted for diff
+
+Signed-off-by: Lee Jones <lee.jones@linaro.org>
+Change-Id: Ia2ad31a0ba99a9b2a2948da7c96202a44e17aa59
+---
+ fs/incfs/vfs.c | 10 ++--------
+ 1 file changed, 2 insertions(+), 8 deletions(-)
+
+diff --git a/fs/incfs/vfs.c b/fs/incfs/vfs.c
+--- a/fs/incfs/vfs.c
++++ b/fs/incfs/vfs.c
+@@ -1851,11 +1851,10 @@ struct dentry *incfs_mount_fs(struct file_system_type *type, int flags,
+ 	if (error)
+ 		goto err;
+ 
+-	mi->mi_backing_dir_path = backing_dir_path;
++	path_put(&backing_dir_path);
+ 	sb->s_flags |= SB_ACTIVE;
+ 
+ 	pr_debug("incfs: mount\n");
+-	free_options(&options);
+ 	return dget(sb->s_root);
+ err:
+ 	sb->s_fs_info = NULL;
+@@ -1899,12 +1898,7 @@ void incfs_kill_sb(struct super_block *sb)
+ 	struct mount_info *mi = sb->s_fs_info;
+ 
+ 	pr_debug("incfs: unmount\n");
+-	vfs_rmdir(&init_user_ns, d_inode(mi->mi_backing_dir_path.dentry),
+-		  mi->mi_index_dir);
+-	vfs_rmdir(&init_user_ns, d_inode(mi->mi_backing_dir_path.dentry),
+-		  mi->mi_incomplete_dir);
+-
+-	kill_anon_super(sb);
++	generic_shutdown_super(sb);
+ 	incfs_free_mount_info(mi);
+ }
+ 
