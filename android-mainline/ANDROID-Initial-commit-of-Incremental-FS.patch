@@ -21,7 +21,7 @@ Change-Id: I02cce0b654d0ef74de0a190d30907410b23ab160
  fs/Makefile                              |    1 +
  fs/incfs/Kconfig                         |   13 +
  fs/incfs/Makefile                        |   13 +
- fs/incfs/data_mgmt.c                     | 1891 +++++++++++++++++++++
+ fs/incfs/data_mgmt.c                     | 1890 +++++++++++++++++++++
  fs/incfs/data_mgmt.h                     |  543 ++++++
  fs/incfs/format.c                        |  752 +++++++++
  fs/incfs/format.h                        |  407 +++++
@@ -35,10 +35,10 @@ Change-Id: I02cce0b654d0ef74de0a190d30907410b23ab160
  fs/incfs/sysfs.h                         |   22 +
  fs/incfs/verity.c                        |  851 ++++++++++
  fs/incfs/verity.h                        |   49 +
- fs/incfs/vfs.c                           | 1916 ++++++++++++++++++++++
+ fs/incfs/vfs.c                           | 1929 ++++++++++++++++++++++
  fs/incfs/vfs.h                           |   33 +
  include/uapi/linux/incrementalfs.h       |  590 +++++++
- 24 files changed, 9211 insertions(+)
+ 24 files changed, 9223 insertions(+)
  create mode 100644 Documentation/ABI/testing/sysfs-fs-incfs
  create mode 100644 Documentation/filesystems/incfs.rst
  create mode 100644 fs/incfs/Kconfig
@@ -296,7 +296,7 @@ diff --git a/fs/incfs/data_mgmt.c b/fs/incfs/data_mgmt.c
 new file mode 100644
 --- /dev/null
 +++ b/fs/incfs/data_mgmt.c
-@@ -0,0 +1,1891 @@
+@@ -0,0 +1,1890 @@
 +// SPDX-License-Identifier: GPL-2.0
 +/*
 + * Copyright 2019 Google LLC
@@ -474,7 +474,6 @@ new file mode 100644
 +		kfree(mi->pseudo_file_xattr[i].data);
 +	kfree(mi->mi_per_uid_read_timeouts);
 +	incfs_free_sysfs_node(mi->mi_sysfs_node);
-+	kfree(mi->mi_options.sysfs_name);
 +	kfree(mi);
 +}
 +
@@ -6857,7 +6856,7 @@ diff --git a/fs/incfs/vfs.c b/fs/incfs/vfs.c
 new file mode 100644
 --- /dev/null
 +++ b/fs/incfs/vfs.c
-@@ -0,0 +1,1916 @@
+@@ -0,0 +1,1929 @@
 +// SPDX-License-Identifier: GPL-2.0
 +/*
 + * Copyright 2018 Google LLC
@@ -6903,7 +6902,8 @@ new file mode 100644
 +			 struct dentry *new_dentry);
 +static int dir_rmdir(struct inode *dir, struct dentry *dentry);
 +static int dir_rename(struct inode *old_dir, struct dentry *old_dentry,
-+		struct inode *new_dir, struct dentry *new_dentry);
++		struct inode *new_dir, struct dentry *new_dentry,
++		unsigned int flags);
 +
 +static int file_open(struct inode *inode, struct file *file);
 +static int file_release(struct inode *inode, struct file *file);
@@ -6946,7 +6946,7 @@ new file mode 100644
 +			   struct dentry *old_dentry, struct inode *new_dir,
 +			   struct dentry *new_dentry, unsigned int flags)
 +{
-+	return dir_rename(old_dir, old_dentry, new_dir, new_dentry);
++	return dir_rename(old_dir, old_dentry, new_dir, new_dentry, flags);
 +}
 +
 +static const struct inode_operations incfs_dir_inode_ops = {
@@ -8190,7 +8190,8 @@ new file mode 100644
 +}
 +
 +static int dir_rename(struct inode *old_dir, struct dentry *old_dentry,
-+		struct inode *new_dir, struct dentry *new_dentry)
++		struct inode *new_dir, struct dentry *new_dentry,
++		unsigned int flags)
 +{
 +	struct mount_info *mi = get_mount_info(old_dir->i_sb);
 +	struct dentry *backing_old_dentry;
@@ -8245,6 +8246,11 @@ new file mode 100644
 +	rd.old_dentry	= backing_old_dentry;
 +	rd.new_dir	= d_inode(backing_new_dir_dentry);
 +	rd.new_dentry	= backing_new_dentry;
++	rd.flags	= flags;
++	rd.old_mnt_userns = &init_user_ns;
++	rd.new_mnt_userns = &init_user_ns;
++	rd.delegated_inode = NULL;
++
 +	error = vfs_rename(&rd);
 +	if (error)
 +		goto unlock_out;
@@ -8704,10 +8710,11 @@ new file mode 100644
 +	if (error)
 +		goto err;
 +
-+	path_put(&backing_dir_path);
++	mi->mi_backing_dir_path = backing_dir_path;
 +	sb->s_flags |= SB_ACTIVE;
 +
 +	pr_debug("incfs: mount\n");
++	free_options(&options);
 +	return dget(sb->s_root);
 +err:
 +	sb->s_fs_info = NULL;
@@ -8751,7 +8758,12 @@ new file mode 100644
 +	struct mount_info *mi = sb->s_fs_info;
 +
 +	pr_debug("incfs: unmount\n");
-+	generic_shutdown_super(sb);
++	vfs_rmdir(&init_user_ns, d_inode(mi->mi_backing_dir_path.dentry),
++		  mi->mi_index_dir);
++	vfs_rmdir(&init_user_ns, d_inode(mi->mi_backing_dir_path.dentry),
++		  mi->mi_incomplete_dir);
++
++	kill_anon_super(sb);
 +	incfs_free_mount_info(mi);
 +}
 +
