@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 5e8919170ad68 Linux v5.17-152-g5e8919170ad68
-# Matches android-mainline a663c0c70d8a2 ("ANDROID: clang: update to 14.0.3")
+# Applies onto upstream eaa54b1458ca8 Linux v5.17-192-geaa54b1458ca8
+# Matches android-mainline 50bd100145761 ("Merge eaa54b1458ca ("Merge tag 'x86_cleanups_for_v5.18_rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
