@@ -35,10 +35,10 @@ Change-Id: I02cce0b654d0ef74de0a190d30907410b23ab160
  fs/incfs/sysfs.h                         |   22 +
  fs/incfs/verity.c                        |  851 ++++++++++
  fs/incfs/verity.h                        |   49 +
- fs/incfs/vfs.c                           | 1929 ++++++++++++++++++++++
+ fs/incfs/vfs.c                           | 1923 ++++++++++++++++++++++
  fs/incfs/vfs.h                           |   33 +
  include/uapi/linux/incrementalfs.h       |  590 +++++++
- 24 files changed, 9223 insertions(+)
+ 24 files changed, 9217 insertions(+)
  create mode 100644 Documentation/ABI/testing/sysfs-fs-incfs
  create mode 100644 Documentation/filesystems/incfs.rst
  create mode 100644 fs/incfs/Kconfig
@@ -6856,7 +6856,7 @@ diff --git a/fs/incfs/vfs.c b/fs/incfs/vfs.c
 new file mode 100644
 --- /dev/null
 +++ b/fs/incfs/vfs.c
-@@ -0,0 +1,1929 @@
+@@ -0,0 +1,1923 @@
 +// SPDX-License-Identifier: GPL-2.0
 +/*
 + * Copyright 2018 Google LLC
@@ -8710,11 +8710,10 @@ new file mode 100644
 +	if (error)
 +		goto err;
 +
-+	mi->mi_backing_dir_path = backing_dir_path;
++	path_put(&backing_dir_path);
 +	sb->s_flags |= SB_ACTIVE;
 +
 +	pr_debug("incfs: mount\n");
-+	free_options(&options);
 +	return dget(sb->s_root);
 +err:
 +	sb->s_fs_info = NULL;
@@ -8758,12 +8757,7 @@ new file mode 100644
 +	struct mount_info *mi = sb->s_fs_info;
 +
 +	pr_debug("incfs: unmount\n");
-+	vfs_rmdir(&init_user_ns, d_inode(mi->mi_backing_dir_path.dentry),
-+		  mi->mi_index_dir);
-+	vfs_rmdir(&init_user_ns, d_inode(mi->mi_backing_dir_path.dentry),
-+		  mi->mi_incomplete_dir);
-+
-+	kill_anon_super(sb);
++	generic_shutdown_super(sb);
 +	incfs_free_mount_info(mi);
 +}
 +

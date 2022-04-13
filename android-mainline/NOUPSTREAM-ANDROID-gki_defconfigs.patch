@@ -22,8 +22,8 @@ Signed-off-by: Lee Jones <lee.jones@linaro.org>
 ---
  arch/arm64/configs/db845c_gki.fragment |   3 +-
  arch/arm64/configs/gki_defconfig       | 681 +++++++++++++++++++++++++
- arch/x86/configs/gki_defconfig         | 617 ++++++++++++++++++++++
- 3 files changed, 1300 insertions(+), 1 deletion(-)
+ arch/x86/configs/gki_defconfig         | 618 ++++++++++++++++++++++
+ 3 files changed, 1301 insertions(+), 1 deletion(-)
  create mode 100644 arch/arm64/configs/gki_defconfig
  create mode 100644 arch/x86/configs/gki_defconfig
 
@@ -104,7 +104,7 @@ new file mode 100644
 +CONFIG_ARCH_QCOM=y
 +CONFIG_SCHED_MC=y
 +CONFIG_NR_CPUS=32
-+CONFIG_PARAVIRT=y
++CONFIG_PARAVIRT_TIME_ACCOUNTING=y
 +CONFIG_ARM64_SW_TTBR0_PAN=y
 +CONFIG_COMPAT=y
 +CONFIG_ARMV8_DEPRECATED=y
@@ -734,7 +734,7 @@ diff --git a/arch/x86/configs/gki_defconfig b/arch/x86/configs/gki_defconfig
 new file mode 100644
 --- /dev/null
 +++ b/arch/x86/configs/gki_defconfig
-@@ -0,0 +1,617 @@
+@@ -0,0 +1,618 @@
 +CONFIG_UAPI_HEADER_TEST=y
 +CONFIG_LOCALVERSION="-mainline"
 +CONFIG_KERNEL_LZ4=y
@@ -791,6 +791,7 @@ new file mode 100644
 +CONFIG_X86_X2APIC=y
 +CONFIG_HYPERVISOR_GUEST=y
 +CONFIG_PARAVIRT=y
++CONFIG_PARAVIRT_TIME_ACCOUNTING=y
 +CONFIG_NR_CPUS=32
 +# CONFIG_X86_MCE is not set
 +CONFIG_EFI=y
