@@ -44,7 +44,7 @@ Change-Id: I853e1b6a9a51e24f770423bbc39fdd84265d78fc
 diff --git a/arch/arm64/include/asm/processor.h b/arch/arm64/include/asm/processor.h
 --- a/arch/arm64/include/asm/processor.h
 +++ b/arch/arm64/include/asm/processor.h
-@@ -30,6 +30,7 @@
+@@ -31,6 +31,7 @@
  #include <linux/stddef.h>
  #include <linux/string.h>
  #include <linux/thread_info.h>
@@ -52,7 +52,7 @@ diff --git a/arch/arm64/include/asm/processor.h b/arch/arm64/include/asm/process
  
  #include <vdso/processor.h>
  
-@@ -150,6 +151,8 @@ struct thread_struct {
+@@ -151,6 +152,8 @@ struct thread_struct {
  		struct user_fpsimd_state fpsimd_state;
  	} uw;
  

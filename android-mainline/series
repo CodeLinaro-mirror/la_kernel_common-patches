@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream f443e374ae131 Linux v5.17
-# Matches android-mainline 7a55c18353526 ("ANDROID: GKI: Enable PARAVIRT_TIME_ACCOUNTING config")
+# Applies onto upstream 5e8919170ad68 Linux v5.17-152-g5e8919170ad68
+# Matches android-mainline 19e2af8d70c53 ("Merge 5e8919170ad6 ("Merge tag 'edac_updates_for_v5.18_rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/ras/ras") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
