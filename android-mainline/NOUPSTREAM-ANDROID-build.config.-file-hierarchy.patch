@@ -211,7 +211,7 @@ new file mode 100644
 --- /dev/null
 +++ b/build.config.constants
 @@ -0,0 +1 @@
-+CLANG_VERSION=r445002
++CLANG_VERSION=r450784
 diff --git a/build.config.db845c b/build.config.db845c
 new file mode 100644
 --- /dev/null
@@ -302,6 +302,8 @@ new file mode 100644
 +DEFCONFIG=gki_defconfig
 +POST_DEFCONFIG_CMDS="check_defconfig && update_kasan_config"
 +KERNEL_DIR=common
++LTO=none
++
 +function update_kasan_config() {
 +    ${KERNEL_DIR}/scripts/config --file ${OUT_DIR}/.config \
 +         -e CONFIG_KASAN \
@@ -311,8 +313,6 @@ new file mode 100644
 +         -d CONFIG_RANDOMIZE_BASE \
 +         -d CONFIG_KASAN_OUTLINE \
 +         --set-val CONFIG_FRAME_WARN 0 \
-+         -d LTO \
-+         -d LTO_CLANG \
 +         -d CFI \
 +         -d CFI_PERMISSIVE \
 +         -d CFI_CLANG \
