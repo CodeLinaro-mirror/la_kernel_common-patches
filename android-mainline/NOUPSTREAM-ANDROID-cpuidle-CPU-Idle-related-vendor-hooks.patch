@@ -23,27 +23,28 @@ Bug: 190353898
 Change-Id: I9c2491d524722042e881864488f7b3cf7e903d1e
 Signed-off-by: Park Bumgyu <bumgyu.park@samsung.com>
 ---
- drivers/android/vendor_hooks.c     |  8 ++++++++
+ drivers/android/vendor_hooks.c     |  9 +++++++++
  drivers/cpuidle/cpuidle-psci.c     |  5 +++++
  drivers/cpuidle/cpuidle.c          | 17 +++++++++++++++--
  include/trace/hooks/cpuidle.h      | 25 +++++++++++++++++++++++++
  include/trace/hooks/cpuidle_psci.h | 25 +++++++++++++++++++++++++
- 5 files changed, 78 insertions(+), 2 deletions(-)
+ 5 files changed, 79 insertions(+), 2 deletions(-)
  create mode 100644 include/trace/hooks/cpuidle.h
  create mode 100644 include/trace/hooks/cpuidle_psci.h
 
 diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
 --- a/drivers/android/vendor_hooks.c
 +++ b/drivers/android/vendor_hooks.c
-@@ -11,6 +11,7 @@
+@@ -10,6 +10,8 @@
+ #include <trace/hooks/vendor_hooks.h>
  #include <trace/hooks/sched.h>
  #include <trace/hooks/fpsimd.h>
- #include <trace/hooks/dtask.h>
++#include <trace/hooks/dtask.h>
 +#include <trace/hooks/cpuidle.h>
  #include <trace/hooks/mpam.h>
  #include <trace/hooks/wqlockup.h>
  #include <trace/hooks/debug.h>
-@@ -24,6 +25,8 @@
+@@ -23,6 +25,8 @@
  #include <trace/hooks/iommu.h>
  #include <trace/hooks/net.h>
  #include <trace/hooks/timer.h>
@@ -52,16 +53,16 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
  #include <trace/hooks/vmscan.h>
  #include <trace/hooks/creds.h>
  #include <trace/hooks/memory.h>
-@@ -57,6 +60,8 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_rwsem_read_wait_finish);
- EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_rwsem_write_wait_start);
- EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_rwsem_write_wait_finish);
- EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_sched_show_task);
+@@ -51,6 +55,8 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_mutex_wait_start);
+ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_mutex_wait_finish);
+ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_rtmutex_wait_start);
+ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_rtmutex_wait_finish);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_cpu_idle_enter);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_cpu_idle_exit);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_mpam_set);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_find_busiest_group);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_wq_lockup_pool);
-@@ -121,6 +126,9 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_cgroup_attach);
+@@ -95,6 +101,9 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_cgroup_attach);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_iommu_setup_dma_ops);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_ptype_head);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_timer_calc_index);

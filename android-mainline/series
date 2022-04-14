@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream ebd326ce724d5 Linux v5.17-1690-gebd326ce724d5
-# Matches android-mainline ffb4b41965f8b ("Merge ebd326ce724d ("Merge tag 'locking-core-2022-03-21' of git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip") into android-mainline")
+# Matches android-mainline f4b102e1e4886 ("Revert "ANDROID: sched: Add vendor hooks for override sugov behavior"")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -27,6 +27,7 @@ ONHOLD-FROMLIST-dma-buf-system_heap-Add-a-system-uncached-heap-re-using-the-syst
 FROMLIST-sign-file-Use-OpenSSL-provided-define-to-compile-out-deprecated-APIs.patch
 FROMLIST-kbuild-install-the-modules.order-for-external-modules.patch
 FROMGIT-tools-resolve_btfids-Build-with-host-flags.patch
+UPSTREAM-mm-page_alloc-mark-pagesets-as-__maybe_unused.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 _____ANNOTATION-kbuild-changes_____.patch
@@ -54,16 +55,14 @@ NOUPSTREAM-ANDROID-power_supply-Add-POWER_SUPPLY_CHARGE_TYPE_TAPER.patch
 _____ANNOTATION-scheduler-changes_____.patch
 NOUPSTREAM-ANDROID-sched-Unconditionally-honor-sync-flag-for-energy-aware-wakeups.patch
 NOUPSTREAM-ANDROID-sched-core-Add-a-latency-sensitive-flag-to-uclamp.patch
-NOUPSTREAM-ANDROID-sched-Introduce-uclamp-latency-and-boost-wrapper.patch
 ANDROID-sched-Make-uclamp-changes-depend-on-CAP_SYS_NICE.patch
-NOUPSTREAM-ANDROID-sched-fair-Bias-EAS-placement-for-latency.patch
 NOUPSTREAM-ANDROID-sched-Allow-EAS-without-schedutil.patch
 NOUPSTREAM-ANDROID-trace-sched-add-sched-blocked-tracepoint-which-dumps-out-context-of-sleep.patch
 NOUPSTREAM-ANDROID-cpu-hotplug-Always-use-real-time-scheduling-when-hotplugging-a-CPU.patch
 NOUPSTREAM-ANDROID-sched-gki-add-padding-to-some-structs-to-support-WALT.patch
-NOUPSTREAM-ANDROID-sched-avoid-placing-RT-threads-on-cores-handling-softirqs.patch
 NOUPSTREAM-ANDROID-cpuset-Make-cpusets-restore-on-hotplug.patch
 NOUPSTREAM-ANDROID-sched-Track-wake_q-length.patch
+ANDROID-add-kernel-sched-android.h.patch
 _____ANNOTATION-uid_sys_stats-support_____.patch
 ANDROID-uid_cputime-Adds-accounting-for-the-cputimes-per-uid.patch
 ANDROID-taskstats-track-fsync-syscalls.patch
@@ -162,6 +161,7 @@ NOUPSTREAM-ANDROID-scsi-SCSI-related-vendor-hooks.patch
 ANDROID-iommu-Add-vendor-hook-for-iova-allocation-and-free-tracking.patch
 ANDROID-security-selinux-Add-restricted-vendor-hook-in-avc.patch
 ANDROID-syscall_check-add-vendor-hook-for-open-syscall.patch
+REVISIT-ANDROID-vendor_hooks-Reduce-pointless-modversions-CRC-churn.patch
 _____ANNOTATION-Android-exports_____.patch
 NOUPSTREAM-ANDROID-scsi-SCSI-UFS-Exports.patch
 NOUPSTREAM-ANDROID-arm64-ARM64-Exports.patch
