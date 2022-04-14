@@ -1072,7 +1072,7 @@ diff --git a/kernel/time/tick-sched.c b/kernel/time/tick-sched.c
  
  #include <asm/irq_regs.h>
  
-@@ -193,8 +194,10 @@ static void tick_sched_do_timer(struct tick_sched *ts, ktime_t now)
+@@ -195,8 +196,10 @@ static void tick_sched_do_timer(struct tick_sched *ts, ktime_t now)
  #endif
  
  	/* Check, if the jiffies need an update */
@@ -1082,8 +1082,8 @@ diff --git a/kernel/time/tick-sched.c b/kernel/time/tick-sched.c
 +		trace_android_vh_jiffies_update(NULL);
 +	}
  
- 	if (ts->inidle)
- 		ts->got_idle_tick = 1;
+ 	/*
+ 	 * If jiffies update stalled for too long (timekeeper in stop_machine()
 diff --git a/kernel/time/timer.c b/kernel/time/timer.c
 --- a/kernel/time/timer.c
 +++ b/kernel/time/timer.c

@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream bba90e096468a Linux v5.17-214-gbba90e096468a
-# Matches android-mainline a8bd3167d2438 ("Revert "ANDROID: sched: SoftIRQ related changes"")
+# Applies onto upstream 84c2e17951fee Linux v5.17-241-g84c2e17951fee
+# Matches android-mainline ce603af3daf5d ("Merge 84c2e17951fe ("Merge tag 'timers-core-2022-03-21' of git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
