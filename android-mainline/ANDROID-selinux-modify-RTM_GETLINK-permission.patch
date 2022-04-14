@@ -62,13 +62,13 @@ diff --git a/security/selinux/include/security.h b/security/selinux/include/secu
 @@ -97,6 +97,7 @@ struct selinux_state {
  	bool checkreqprot;
  	bool initialized;
- 	bool policycap[__POLICYDB_CAPABILITY_MAX];
+ 	bool policycap[__POLICYDB_CAP_MAX];
 +	bool android_netlink_route;
  
  	struct page *status_page;
  	struct mutex status_lock;
-@@ -219,6 +220,13 @@ static inline bool selinux_policycap_genfs_seclabel_symlinks(void)
- 	return READ_ONCE(state->policycap[POLICYDB_CAPABILITY_GENFS_SECLABEL_SYMLINKS]);
+@@ -226,6 +227,13 @@ static inline bool selinux_policycap_ioctl_skip_cloexec(void)
+ 	return READ_ONCE(state->policycap[POLICYDB_CAP_IOCTL_SKIP_CLOEXEC]);
  }
  
 +static inline bool selinux_android_nlroute_getlink(void)
@@ -81,7 +81,7 @@ diff --git a/security/selinux/include/security.h b/security/selinux/include/secu
  struct selinux_policy_convert_data;
  
  struct selinux_load_state {
-@@ -452,5 +460,6 @@ extern void avtab_cache_init(void);
+@@ -459,5 +467,6 @@ extern void avtab_cache_init(void);
  extern void ebitmap_cache_init(void);
  extern void hashtab_cache_init(void);
  extern int security_sidtab_hash_stats(struct selinux_state *state, char *page);
@@ -131,7 +131,7 @@ diff --git a/security/selinux/nlmsgtab.c b/security/selinux/nlmsgtab.c
 diff --git a/security/selinux/ss/policydb.c b/security/selinux/ss/policydb.c
 --- a/security/selinux/ss/policydb.c
 +++ b/security/selinux/ss/policydb.c
-@@ -2491,6 +2491,10 @@ int policydb_read(struct policydb *p, void *fp)
+@@ -2489,6 +2489,10 @@ int policydb_read(struct policydb *p, void *fp)
  	p->reject_unknown = !!(le32_to_cpu(buf[1]) & REJECT_UNKNOWN);
  	p->allow_unknown = !!(le32_to_cpu(buf[1]) & ALLOW_UNKNOWN);
  
@@ -164,7 +164,7 @@ diff --git a/security/selinux/ss/policydb.h b/security/selinux/ss/policydb.h
 diff --git a/security/selinux/ss/services.c b/security/selinux/ss/services.c
 --- a/security/selinux/ss/services.c
 +++ b/security/selinux/ss/services.c
-@@ -2167,6 +2167,9 @@ static void security_load_policycaps(struct selinux_state *state,
+@@ -2165,6 +2165,9 @@ static void security_load_policycaps(struct selinux_state *state,
  			pr_info("SELinux:  unknown policy capability %u\n",
  				i);
  	}

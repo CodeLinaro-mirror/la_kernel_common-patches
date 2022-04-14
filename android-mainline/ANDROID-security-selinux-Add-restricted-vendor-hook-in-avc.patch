@@ -183,7 +183,7 @@ diff --git a/security/selinux/ss/services.c b/security/selinux/ss/services.c
  struct convert_context_args {
  	struct selinux_state *state;
  	struct policydb *oldp;
-@@ -2264,6 +2266,7 @@ void selinux_policy_commit(struct selinux_state *state,
+@@ -2262,6 +2264,7 @@ void selinux_policy_commit(struct selinux_state *state,
  		 */
  		selinux_mark_initialized(state);
  		selinux_complete_init();
