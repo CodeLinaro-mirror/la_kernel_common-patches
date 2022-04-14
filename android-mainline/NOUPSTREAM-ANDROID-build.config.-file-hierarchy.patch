@@ -26,8 +26,8 @@ Change-Id: I273c3968b70daaf60fd01106fb388475a8645c97
  build.config.gki                  |  6 ++++++
  build.config.gki-debug.aarch64    |  3 +++
  build.config.gki-debug.x86_64     |  3 +++
- build.config.gki.aarch64          | 14 +++++++++++++
- build.config.gki.x86_64           |  6 ++++++
+ build.config.gki.aarch64          | 16 +++++++++++++++
+ build.config.gki.x86_64           |  8 ++++++++
  build.config.gki_kasan            | 22 ++++++++++++++++++++
  build.config.gki_kasan.aarch64    |  3 +++
  build.config.gki_kasan.x86_64     |  4 ++++
@@ -37,7 +37,7 @@ Change-Id: I273c3968b70daaf60fd01106fb388475a8645c97
  build.config.khwasan              | 17 ++++++++++++++++
  build.config.rockpi4              | 21 +++++++++++++++++++
  build.config.x86_64               | 14 +++++++++++++
- 25 files changed, 262 insertions(+)
+ 25 files changed, 266 insertions(+)
  create mode 100644 android/gki_system_dlkm_modules
  create mode 100644 build.config.aarch64
  create mode 100644 build.config.allmodconfig
@@ -268,7 +268,7 @@ diff --git a/build.config.gki.aarch64 b/build.config.gki.aarch64
 new file mode 100644
 --- /dev/null
 +++ b/build.config.gki.aarch64
-@@ -0,0 +1,14 @@
+@@ -0,0 +1,16 @@
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.common
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.aarch64
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.gki
@@ -283,17 +283,21 @@ new file mode 100644
 +
 +BUILD_SYSTEM_DLKM=1
 +MODULES_LIST=${ROOT_DIR}/${KERNEL_DIR}/android/gki_system_dlkm_modules
++
++BUILD_GKI_CERTIFICATION_TOOLS=1
 diff --git a/build.config.gki.x86_64 b/build.config.gki.x86_64
 new file mode 100644
 --- /dev/null
 +++ b/build.config.gki.x86_64
-@@ -0,0 +1,6 @@
+@@ -0,0 +1,8 @@
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.common
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.x86_64
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.gki
 +
 +BUILD_SYSTEM_DLKM=1
 +MODULES_LIST=${ROOT_DIR}/${KERNEL_DIR}/android/gki_system_dlkm_modules
++
++BUILD_GKI_CERTIFICATION_TOOLS=1
 diff --git a/build.config.gki_kasan b/build.config.gki_kasan
 new file mode 100644
 --- /dev/null
