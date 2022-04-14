@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 93e220a62da36 Linux v5.17-831-g93e220a62da36
-# Matches android-mainline a00f0af4bea6a ("ANDROID: remove CONFIG_HW_RANDOM_CAVIUM from arm64 gki_defconfig")
+# Applies onto upstream af472a9efdf65 Linux v5.17-874-gaf472a9efdf65
+# Matches android-mainline a433584a038cc ("Merge af472a9efdf6 ("Merge tag 'for-5.18/io_uring-2022-03-18' of git://git.kernel.dk/linux-block") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
