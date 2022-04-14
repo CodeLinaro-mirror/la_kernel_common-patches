@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream ebd326ce724d5 Linux v5.17-1690-gebd326ce724d5
-# Matches android-mainline f4b102e1e4886 ("Revert "ANDROID: sched: Add vendor hooks for override sugov behavior"")
+# Applies onto upstream 3fe2f7446f1e0 Linux v5.17-1775-g3fe2f7446f1e0
+# Matches android-mainline 12283eb030b04 ("Merge 3fe2f7446f1e ("Merge tag 'sched-core-2022-03-22' of git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch

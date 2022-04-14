@@ -51,10 +51,9 @@ Bug: 216016261
 Signed-off-by: JianMin Liu <jian-min.liu@mediatek.com>
 Change-Id: I007a5e26f3db2adaeaf4e5ccea414ce7abfa83b8
 ---
- drivers/android/vendor_hooks.c      | 47 +++++++++++++++++++++++++++
+ drivers/android/vendor_hooks.c      | 43 +++++++++++++++++++++++++
  include/trace/hooks/cgroup.h        | 26 +++++++++++++++
  include/trace/hooks/creds.h         | 34 ++++++++++++++++++++
- include/trace/hooks/dtask.h         | 32 ++++++++++++++++++
  include/trace/hooks/epoch.h         | 23 +++++++++++++
  include/trace/hooks/ftrace_dump.h   | 50 +++++++++++++++++++++++++++++
  include/trace/hooks/memory.h        | 24 ++++++++++++++
@@ -72,8 +71,6 @@ Change-Id: I007a5e26f3db2adaeaf4e5ccea414ce7abfa83b8
  kernel/cgroup/cgroup.c              | 15 +++++++--
  kernel/cgroup/cpuset.c              | 18 +++++++++--
  kernel/cred.c                       |  6 ++++
- kernel/locking/mutex.c              |  5 +++
- kernel/locking/rtmutex.c            |  3 ++
  kernel/module.c                     | 26 +++++++++++++++
  kernel/printk/printk.c              |  8 +++++
  kernel/sys.c                        |  3 ++
@@ -84,10 +81,9 @@ Change-Id: I007a5e26f3db2adaeaf4e5ccea414ce7abfa83b8
  kernel/trace/trace.c                | 37 +++++++++++++++++++--
  kernel/trace/trace_preemptirq.c     | 40 ++++++++++++++++++-----
  kernel/workqueue.c                  |  5 +++
- 33 files changed, 554 insertions(+), 18 deletions(-)
+ 30 files changed, 510 insertions(+), 18 deletions(-)
  create mode 100644 include/trace/hooks/cgroup.h
  create mode 100644 include/trace/hooks/creds.h
- create mode 100644 include/trace/hooks/dtask.h
  create mode 100644 include/trace/hooks/epoch.h
  create mode 100644 include/trace/hooks/ftrace_dump.h
  create mode 100644 include/trace/hooks/memory.h
@@ -124,14 +120,9 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
  #include <trace/hooks/syscall_check.h>
  
  /*
-@@ -35,9 +47,19 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_finish_prio_fork);
- EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_set_user_nice);
+@@ -36,8 +48,14 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_set_user_nice);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_setscheduler);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_is_fpsimd_save);
-+EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_mutex_wait_start);
-+EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_mutex_wait_finish);
-+EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_rtmutex_wait_start);
-+EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_rtmutex_wait_finish);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_mpam_set);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_find_busiest_group);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_wq_lockup_pool);
@@ -144,7 +135,7 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_sched_newidle_balance);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_sched_nohz_balancer_kick);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_sched_rebalance_domains);
-@@ -46,9 +68,14 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_migrate_queued_task);
+@@ -46,9 +64,14 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_migrate_queued_task);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_find_energy_efficient_cpu);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_cpu_overutilized);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_sched_setaffinity);
@@ -159,7 +150,7 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_cpu_cgroup_attach);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_cpu_cgroup_can_attach);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_cpu_cgroup_online);
-@@ -57,7 +84,18 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_ttwu_cond);
+@@ -57,7 +80,18 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_ttwu_cond);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_schedule_bug);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_sched_exec);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_em_cpu_energy);
@@ -178,7 +169,7 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_check_preempt_tick);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_check_preempt_wakeup_ignore);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_replace_next_task_fair);
-@@ -74,7 +112,16 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_dequeue_entity);
+@@ -74,7 +108,16 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_dequeue_entity);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_entity_tick);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_enqueue_task_fair);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_dequeue_task_fair);
@@ -263,43 +254,6 @@ new file mode 100644
 +	TP_ARGS(task, old), 1);
 +
 +#endif /* _TRACE_HOOK_CREDS_H */
-+/* This part must be outside protection */
-+#include <trace/define_trace.h>
-diff --git a/include/trace/hooks/dtask.h b/include/trace/hooks/dtask.h
-new file mode 100644
---- /dev/null
-+++ b/include/trace/hooks/dtask.h
-@@ -0,0 +1,32 @@
-+/* SPDX-License-Identifier: GPL-2.0 */
-+#undef TRACE_SYSTEM
-+#define TRACE_SYSTEM dtask
-+#define TRACE_INCLUDE_PATH trace/hooks
-+
-+#if !defined(_TRACE_HOOK_DTASK_H) || defined(TRACE_HEADER_MULTI_READ)
-+#define _TRACE_HOOK_DTASK_H
-+#include <linux/tracepoint.h>
-+#include <trace/hooks/vendor_hooks.h>
-+/*
-+ * Following tracepoints are not exported in tracefs and provide a
-+ * mechanism for vendor modules to hook and extend functionality
-+ */
-+struct mutex;
-+DECLARE_HOOK(android_vh_mutex_wait_start,
-+	TP_PROTO(struct mutex *lock),
-+	TP_ARGS(lock));
-+DECLARE_HOOK(android_vh_mutex_wait_finish,
-+	TP_PROTO(struct mutex *lock),
-+	TP_ARGS(lock));
-+
-+struct rt_mutex_base;
-+DECLARE_HOOK(android_vh_rtmutex_wait_start,
-+	TP_PROTO(struct rt_mutex_base *lock),
-+	TP_ARGS(lock));
-+DECLARE_HOOK(android_vh_rtmutex_wait_finish,
-+	TP_PROTO(struct rt_mutex_base *lock),
-+	TP_ARGS(lock));
-+
-+#endif /* _TRACE_HOOK_DTASK_H */
 +/* This part must be outside protection */
 +#include <trace/define_trace.h>
 diff --git a/include/trace/hooks/epoch.h b/include/trace/hooks/epoch.h
@@ -839,69 +793,6 @@ diff --git a/kernel/cred.c b/kernel/cred.c
 +	trace_android_rvh_revert_creds(current, old);
  	alter_cred_subscribers(override, -1);
  	put_cred(override);
- }
-diff --git a/kernel/locking/mutex.c b/kernel/locking/mutex.c
---- a/kernel/locking/mutex.c
-+++ b/kernel/locking/mutex.c
-@@ -39,6 +39,8 @@
- # define MUTEX_WARN_ON(cond)
- #endif
- 
-+#include <trace/hooks/dtask.h>
-+
- void
- __mutex_init(struct mutex *lock, const char *name, struct lock_class_key *key)
- {
-@@ -640,6 +642,7 @@ __mutex_lock_common(struct mutex *lock, unsigned int state, unsigned int subclas
- 			goto err_early_kill;
- 	}
- 
-+	trace_android_vh_mutex_wait_start(lock);
- 	set_current_state(state);
- 	for (;;) {
- 		bool first;
-@@ -689,6 +692,7 @@ __mutex_lock_common(struct mutex *lock, unsigned int state, unsigned int subclas
- 	raw_spin_lock(&lock->wait_lock);
- acquired:
- 	__set_current_state(TASK_RUNNING);
-+	trace_android_vh_mutex_wait_finish(lock);
- 
- 	if (ww_ctx) {
- 		/*
-@@ -717,6 +721,7 @@ __mutex_lock_common(struct mutex *lock, unsigned int state, unsigned int subclas
- 
- err:
- 	__set_current_state(TASK_RUNNING);
-+	trace_android_vh_mutex_wait_finish(lock);
- 	__mutex_remove_waiter(lock, &waiter);
- err_early_kill:
- 	raw_spin_unlock(&lock->wait_lock);
-diff --git a/kernel/locking/rtmutex.c b/kernel/locking/rtmutex.c
---- a/kernel/locking/rtmutex.c
-+++ b/kernel/locking/rtmutex.c
-@@ -23,6 +23,7 @@
- #include <linux/sched/rt.h>
- #include <linux/sched/wake_q.h>
- #include <linux/ww_mutex.h>
-+#include <trace/hooks/dtask.h>
- 
- #include "rtmutex_common.h"
- 
-@@ -1488,6 +1489,7 @@ static int __sched rt_mutex_slowlock_block(struct rt_mutex_base *lock,
- 	struct task_struct *owner;
- 	int ret = 0;
- 
-+	trace_android_vh_rtmutex_wait_start(lock);
- 	for (;;) {
- 		/* Try to acquire the lock: */
- 		if (try_to_take_rt_mutex(lock, current, waiter))
-@@ -1521,6 +1523,7 @@ static int __sched rt_mutex_slowlock_block(struct rt_mutex_base *lock,
- 		set_current_state(state);
- 	}
- 
-+	trace_android_vh_rtmutex_wait_finish(lock);
- 	__set_current_state(TASK_RUNNING);
- 	return ret;
  }
 diff --git a/kernel/module.c b/kernel/module.c
 --- a/kernel/module.c

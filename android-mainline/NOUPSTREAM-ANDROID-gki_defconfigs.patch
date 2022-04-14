@@ -21,9 +21,9 @@ Signed-off-by: Matthias Maennich <maennich@google.com>
 Signed-off-by: Lee Jones <lee.jones@linaro.org>
 ---
  arch/arm64/configs/db845c_gki.fragment |   3 +-
- arch/arm64/configs/gki_defconfig       | 680 +++++++++++++++++++++++++
+ arch/arm64/configs/gki_defconfig       | 679 +++++++++++++++++++++++++
  arch/x86/configs/gki_defconfig         | 618 ++++++++++++++++++++++
- 3 files changed, 1300 insertions(+), 1 deletion(-)
+ 3 files changed, 1299 insertions(+), 1 deletion(-)
  create mode 100644 arch/arm64/configs/gki_defconfig
  create mode 100644 arch/x86/configs/gki_defconfig
 
@@ -48,7 +48,7 @@ diff --git a/arch/arm64/configs/gki_defconfig b/arch/arm64/configs/gki_defconfig
 new file mode 100644
 --- /dev/null
 +++ b/arch/arm64/configs/gki_defconfig
-@@ -0,0 +1,680 @@
+@@ -0,0 +1,679 @@
 +CONFIG_UAPI_HEADER_TEST=y
 +CONFIG_LOCALVERSION="-mainline"
 +CONFIG_AUDIT=y
@@ -81,7 +81,6 @@ new file mode 100644
 +CONFIG_CGROUP_BPF=y
 +CONFIG_NAMESPACES=y
 +# CONFIG_PID_NS is not set
-+CONFIG_RT_SOFTINT_OPTIMIZATION=y
 +# CONFIG_RD_BZIP2 is not set
 +# CONFIG_RD_LZMA is not set
 +# CONFIG_RD_XZ is not set
