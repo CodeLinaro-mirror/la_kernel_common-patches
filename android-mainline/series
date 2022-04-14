@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream b080cee72ef35 Linux v5.17-876-gb080cee72ef35
-# Matches android-mainline 4ccafe1990bb2 ("Merge b080cee72ef3 ("Merge tag 'for-5.18/io_uring-statx-2022-03-18' of git://git.kernel.dk/linux-block") into android-mainline")
+# Matches android-mainline e0c2b406206ca ("UPSTREAM: Revert "random: block in /dev/urandom"")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -27,6 +27,7 @@ ONHOLD-FROMLIST-dma-buf-system_heap-Add-a-system-uncached-heap-re-using-the-syst
 FROMLIST-sign-file-Use-OpenSSL-provided-define-to-compile-out-deprecated-APIs.patch
 FROMLIST-kbuild-install-the-modules.order-for-external-modules.patch
 FROMGIT-tools-resolve_btfids-Build-with-host-flags.patch
+UPSTREAM-Revert-random-block-in-dev-urandom.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 _____ANNOTATION-kbuild-changes_____.patch
