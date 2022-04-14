@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream ad9c6ee642a61 Linux v5.17-1354-gad9c6ee642a61
-# Matches android-mainline 03de68c593822 ("Merge ad9c6ee642a6 ("Merge tag 'spi-v5.18' of git://git.kernel.org/pub/scm/linux/kernel/git/broonie/spi") into android-mainline")
+# Applies onto upstream 2142b7f0c6bbe Linux v5.17-1388-g2142b7f0c6bbe
+# Matches android-mainline 3cc26086f7274 ("Merge 2142b7f0c6bb ("Merge tag 'hardening-v5.18-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/kees/linux") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
