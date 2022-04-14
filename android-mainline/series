@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream b47d5a4f6b8d4 Linux v5.17-1442-gb47d5a4f6b8d4
-# Matches android-mainline 2c7316efff781 ("Merge b47d5a4f6b8d ("Merge tag 'audit-pr-20220321' of git://git.kernel.org/pub/scm/linux/kernel/git/pcmoore/audit") into android-mainline")
+# Applies onto upstream 881b568756ae5 Linux v5.17-1449-g881b568756ae5
+# Matches android-mainline bc3c078603749 ("Merge 881b568756ae ("Merge tag 'fscrypt-for-linus' of git://git.kernel.org/pub/scm/fs/fscrypt/fscrypt") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -27,7 +27,6 @@ ONHOLD-FROMLIST-dma-buf-system_heap-Add-a-system-uncached-heap-re-using-the-syst
 FROMLIST-sign-file-Use-OpenSSL-provided-define-to-compile-out-deprecated-APIs.patch
 FROMLIST-kbuild-install-the-modules.order-for-external-modules.patch
 FROMGIT-tools-resolve_btfids-Build-with-host-flags.patch
-UPSTREAM-Revert-random-block-in-dev-urandom.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 _____ANNOTATION-kbuild-changes_____.patch
@@ -128,10 +127,6 @@ ANDROID-vfs-d_canonical_path-for-stacked-FS.patch
 ANDROID-fuse-Add-support-for-d_canonical_path.patch
 ANDROID-fs-fuse-Keep-FUSE-file-times-consistent-with-lower-file.patch
 NOUPSTREAM-ANDROID-fs-verity-Export-function-to-check-signatures.patch
-ANDROID-fscrypt-Add-functions-for-direct-I-O-support.patch
-ANDROID-iomap-support-direct-I-O-with-fscrypt-using-blk-crypto.patch
-ANDROID-ext4-support-direct-I-O-with-fscrypt-using-blk-crypto.patch
-ANDROID-f2fs-support-direct-I-O-with-fscrypt-using-blk-crypto.patch
 _____ANNOTATION-Incremental-filesystem_____.patch
 ANDROID-Initial-commit-of-Incremental-FS.patch
 ANDROID-Incremental-fs-Provide-self-tests.patch
@@ -207,4 +202,3 @@ NOUPSTREAM-ANDROID-Kleaf-Bazel-based-GKI-kernel-build.patch
 NOUPSTREAM-ANDROID-build.config.-file-hierarchy.patch
 NOUPSTREAM-ANDROID-gki_defconfigs.patch
 _____ANNOTATION-remove-ANNOTATIONS-file_____.patch
-FIXME-f2fs-post-merge-diff.patch

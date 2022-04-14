@@ -215,7 +215,7 @@ diff --git a/fs/crypto/inline_crypt.c b/fs/crypto/inline_crypt.c
  #include <linux/blkdev.h>
  #include <linux/buffer_head.h>
  #include <linux/sched/mm.h>
-@@ -64,7 +65,8 @@ static unsigned int fscrypt_get_dun_bytes(const struct fscrypt_info *ci)
+@@ -65,7 +66,8 @@ static unsigned int fscrypt_get_dun_bytes(const struct fscrypt_info *ci)
  }
  
  /* Enable inline encryption for this file if supported. */
@@ -225,7 +225,7 @@ diff --git a/fs/crypto/inline_crypt.c b/fs/crypto/inline_crypt.c
  {
  	const struct inode *inode = ci->ci_inode;
  	struct super_block *sb = inode->i_sb;
-@@ -105,7 +107,9 @@ int fscrypt_select_encryption_impl(struct fscrypt_info *ci)
+@@ -106,7 +108,9 @@ int fscrypt_select_encryption_impl(struct fscrypt_info *ci)
  	crypto_cfg.crypto_mode = ci->ci_mode->blk_crypto_mode;
  	crypto_cfg.data_unit_size = sb->s_blocksize;
  	crypto_cfg.dun_bytes = fscrypt_get_dun_bytes(ci);
@@ -236,7 +236,7 @@ diff --git a/fs/crypto/inline_crypt.c b/fs/crypto/inline_crypt.c
  	num_devs = fscrypt_get_num_devices(sb);
  	devs = kmalloc_array(num_devs, sizeof(*devs), GFP_KERNEL);
  	if (!devs)
-@@ -126,11 +130,15 @@ int fscrypt_select_encryption_impl(struct fscrypt_info *ci)
+@@ -127,11 +131,15 @@ int fscrypt_select_encryption_impl(struct fscrypt_info *ci)
  
  int fscrypt_prepare_inline_crypt_key(struct fscrypt_prepared_key *prep_key,
  				     const u8 *raw_key,
@@ -252,7 +252,7 @@ diff --git a/fs/crypto/inline_crypt.c b/fs/crypto/inline_crypt.c
  	int num_devs = fscrypt_get_num_devices(sb);
  	int queue_refs = 0;
  	struct fscrypt_blk_crypto_key *blk_key;
-@@ -144,8 +152,8 @@ int fscrypt_prepare_inline_crypt_key(struct fscrypt_prepared_key *prep_key,
+@@ -145,8 +153,8 @@ int fscrypt_prepare_inline_crypt_key(struct fscrypt_prepared_key *prep_key,
  	blk_key->num_devs = num_devs;
  	fscrypt_get_devices(sb, num_devs, blk_key->devs);
  
@@ -263,7 +263,7 @@ diff --git a/fs/crypto/inline_crypt.c b/fs/crypto/inline_crypt.c
  				  fscrypt_get_dun_bytes(ci), sb->s_blocksize);
  	if (err) {
  		fscrypt_err(inode, "error %d initializing blk-crypto key", err);
-@@ -205,6 +213,55 @@ void fscrypt_destroy_inline_crypt_key(struct fscrypt_prepared_key *prep_key)
+@@ -206,6 +214,55 @@ void fscrypt_destroy_inline_crypt_key(struct fscrypt_prepared_key *prep_key)
  	}
  }
  
