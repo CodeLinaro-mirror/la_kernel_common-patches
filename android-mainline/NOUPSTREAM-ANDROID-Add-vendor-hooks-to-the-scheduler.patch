@@ -648,7 +648,7 @@ diff --git a/kernel/fork.c b/kernel/fork.c
  /*
   * Minimum number of threads to boot the kernel
   */
-@@ -454,6 +456,7 @@ void free_task(struct task_struct *tsk)
+@@ -539,6 +541,7 @@ void free_task(struct task_struct *tsk)
  	release_user_cpus_ptr(tsk);
  	scs_release(tsk);
  
