@@ -102,7 +102,7 @@ diff --git a/include/linux/gfp.h b/include/linux/gfp.h
 diff --git a/include/linux/pagemap.h b/include/linux/pagemap.h
 --- a/include/linux/pagemap.h
 +++ b/include/linux/pagemap.h
-@@ -378,10 +378,7 @@ static inline struct page *page_cache_alloc(struct address_space *x)
+@@ -487,10 +487,7 @@ static inline struct page *page_cache_alloc(struct address_space *x)
  	return __page_cache_alloc(mapping_gfp_mask(x));
  }
  
@@ -208,7 +208,7 @@ diff --git a/mm/memory.c b/mm/memory.c
  
  #include <trace/events/kmem.h>
  
-@@ -3542,8 +3543,10 @@ vm_fault_t do_swap_page(struct vm_fault *vmf)
+@@ -3528,8 +3529,10 @@ vm_fault_t do_swap_page(struct vm_fault *vmf)
  		if (data_race(si->flags & SWP_SYNCHRONOUS_IO) &&
  		    __swap_count(entry) == 1) {
  			/* skip swapcache */
@@ -232,7 +232,7 @@ diff --git a/mm/mmzone.c b/mm/mmzone.c
  
  struct pglist_data *first_online_pgdat(void)
  {
-@@ -101,3 +102,19 @@ int page_cpupid_xchg_last(struct page *page, int cpupid)
+@@ -108,3 +109,19 @@ int page_cpupid_xchg_last(struct page *page, int cpupid)
  	return last_cpupid;
  }
  #endif
@@ -313,7 +313,7 @@ diff --git a/mm/vmscan.c b/mm/vmscan.c
  struct scan_control {
  	/* How many pages shrink_list() should reclaim */
  	unsigned long nr_to_reclaim;
-@@ -2658,6 +2661,7 @@ static void get_scan_count(struct lruvec *lruvec, struct scan_control *sc,
+@@ -2665,6 +2668,7 @@ static void get_scan_count(struct lruvec *lruvec, struct scan_control *sc,
  	enum scan_balance scan_balance;
  	unsigned long ap, fp;
  	enum lru_list lru;
@@ -321,7 +321,7 @@ diff --git a/mm/vmscan.c b/mm/vmscan.c
  
  	/* If we have no swap space, do not bother scanning anon pages. */
  	if (!sc->may_swap || !can_reclaim_anon_pages(memcg, pgdat->node_id, sc)) {
-@@ -2695,11 +2699,15 @@ static void get_scan_count(struct lruvec *lruvec, struct scan_control *sc,
+@@ -2702,11 +2706,15 @@ static void get_scan_count(struct lruvec *lruvec, struct scan_control *sc,
  		goto out;
  	}
  
