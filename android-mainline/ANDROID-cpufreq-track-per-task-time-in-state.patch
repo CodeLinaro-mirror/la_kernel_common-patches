@@ -391,7 +391,7 @@ new file mode 100644
 diff --git a/include/linux/sched.h b/include/linux/sched.h
 --- a/include/linux/sched.h
 +++ b/include/linux/sched.h
-@@ -1002,6 +1002,10 @@ struct task_struct {
+@@ -1005,6 +1005,10 @@ struct task_struct {
  	u64				stimescaled;
  #endif
  	u64				gtime;
@@ -405,15 +405,15 @@ diff --git a/include/linux/sched.h b/include/linux/sched.h
 diff --git a/kernel/fork.c b/kernel/fork.c
 --- a/kernel/fork.c
 +++ b/kernel/fork.c
-@@ -97,6 +97,7 @@
- #include <linux/scs.h>
+@@ -98,6 +98,7 @@
  #include <linux/io_uring.h>
  #include <linux/bpf.h>
+ #include <linux/sched/mm.h>
 +#include <linux/cpufreq_times.h>
  
  #include <asm/pgalloc.h>
  #include <linux/uaccess.h>
-@@ -448,6 +449,7 @@ void put_task_stack(struct task_struct *tsk)
+@@ -449,6 +450,7 @@ void put_task_stack(struct task_struct *tsk)
  
  void free_task(struct task_struct *tsk)
  {
@@ -421,7 +421,7 @@ diff --git a/kernel/fork.c b/kernel/fork.c
  	release_user_cpus_ptr(tsk);
  	scs_release(tsk);
  
-@@ -2007,6 +2009,8 @@ static __latent_entropy struct task_struct *copy_process(
+@@ -2006,6 +2008,8 @@ static __latent_entropy struct task_struct *copy_process(
  		siginitsetinv(&p->blocked, sigmask(SIGKILL)|sigmask(SIGSTOP));
  	}
  
@@ -430,7 +430,7 @@ diff --git a/kernel/fork.c b/kernel/fork.c
  	p->set_child_tid = (clone_flags & CLONE_CHILD_SETTID) ? args->child_tid : NULL;
  	/*
  	 * Clear TID on mm_release()?
-@@ -2568,6 +2572,8 @@ pid_t kernel_clone(struct kernel_clone_args *args)
+@@ -2567,6 +2571,8 @@ pid_t kernel_clone(struct kernel_clone_args *args)
  	if (IS_ERR(p))
  		return PTR_ERR(p);
  

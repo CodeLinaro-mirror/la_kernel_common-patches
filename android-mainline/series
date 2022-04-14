@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream eaa54b1458ca8 Linux v5.17-192-geaa54b1458ca8
-# Matches android-mainline 50bd100145761 ("Merge eaa54b1458ca ("Merge tag 'x86_cleanups_for_v5.18_rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip") into android-mainline")
+# Applies onto upstream 3fd33273a4675 Linux v5.17-204-g3fd33273a4675
+# Matches android-mainline bebbb786caeae ("Merge 3fd33273a467 ("Merge tag 'x86-pasid-2022-03-21' of git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
