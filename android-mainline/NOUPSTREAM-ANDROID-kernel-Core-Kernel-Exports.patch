@@ -595,9 +595,9 @@ diff --git a/kernel/sched/pelt.c b/kernel/sched/pelt.c
 diff --git a/kernel/sched/rt.c b/kernel/sched/rt.c
 --- a/kernel/sched/rt.c
 +++ b/kernel/sched/rt.c
-@@ -1586,6 +1586,7 @@ task_may_not_preempt(struct task_struct *task, int cpu)
- 		(task == cpu_ksoftirqd ||
- 		 task_thread_info(task)->preempt_count & SOFTIRQ_MASK));
+@@ -1581,6 +1581,7 @@ task_may_not_preempt(struct task_struct *task, int cpu)
+ 	return (task_thread_info(task)->preempt_count & SOFTIRQ_MASK) ||
+ 	       task == cpu_ksoftirqd;
  }
 +EXPORT_SYMBOL_GPL(task_may_not_preempt);
  #endif /* CONFIG_RT_SOFTINT_OPTIMIZATION */
@@ -660,8 +660,8 @@ diff --git a/kernel/softirq.c b/kernel/softirq.c
  DEFINE_PER_CPU(struct task_struct *, ksoftirqd);
 +EXPORT_PER_CPU_SYMBOL_GPL(ksoftirqd);
  
- /*
-  * active_softirqs -- per cpu, a mask of softirqs that are being handled,
+ const char * const softirq_to_name[NR_SOFTIRQS] = {
+ 	"HI", "TIMER", "NET_TX", "NET_RX", "BLOCK", "IRQ_POLL",
 diff --git a/kernel/stacktrace.c b/kernel/stacktrace.c
 --- a/kernel/stacktrace.c
 +++ b/kernel/stacktrace.c

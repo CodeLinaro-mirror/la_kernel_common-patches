@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream bba90e096468a Linux v5.17-214-gbba90e096468a
-# Matches android-mainline 4330afef201e8 ("Merge bba90e096468 ("Merge tag 'core-core-2022-03-21' of git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip") into android-mainline")
+# Matches android-mainline a8bd3167d2438 ("Revert "ANDROID: sched: SoftIRQ related changes"")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -64,7 +64,6 @@ NOUPSTREAM-ANDROID-sched-gki-add-padding-to-some-structs-to-support-WALT.patch
 NOUPSTREAM-ANDROID-sched-avoid-placing-RT-threads-on-cores-handling-softirqs.patch
 NOUPSTREAM-ANDROID-cpuset-Make-cpusets-restore-on-hotplug.patch
 NOUPSTREAM-ANDROID-sched-Track-wake_q-length.patch
-ANDROID-sched-SoftIRQ-related-changes.patch
 _____ANNOTATION-uid_sys_stats-support_____.patch
 ANDROID-uid_cputime-Adds-accounting-for-the-cputimes-per-uid.patch
 ANDROID-taskstats-track-fsync-syscalls.patch
