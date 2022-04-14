@@ -60,7 +60,7 @@ diff --git a/mm/cma.c b/mm/cma.c
  #include <trace/events/cma.h>
  
  #include "cma.h"
-@@ -433,6 +435,8 @@ struct page *cma_alloc(struct cma *cma, unsigned long count,
+@@ -430,6 +432,8 @@ struct page *cma_alloc(struct cma *cma, unsigned long count,
  	unsigned long i;
  	struct page *page = NULL;
  	int ret = -ENOMEM;
@@ -69,7 +69,7 @@ diff --git a/mm/cma.c b/mm/cma.c
  
  	if (!cma || !cma->count || !cma->bitmap)
  		goto out;
-@@ -459,8 +463,28 @@ struct page *cma_alloc(struct cma *cma, unsigned long count,
+@@ -456,8 +460,28 @@ struct page *cma_alloc(struct cma *cma, unsigned long count,
  				bitmap_maxno, start, bitmap_count, mask,
  				offset);
  		if (bitmap_no >= bitmap_maxno) {

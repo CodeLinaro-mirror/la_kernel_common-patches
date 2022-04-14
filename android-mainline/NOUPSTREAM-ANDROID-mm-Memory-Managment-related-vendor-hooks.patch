@@ -208,7 +208,7 @@ diff --git a/mm/memory.c b/mm/memory.c
  
  #include <trace/events/kmem.h>
  
-@@ -3536,8 +3537,10 @@ vm_fault_t do_swap_page(struct vm_fault *vmf)
+@@ -3542,8 +3543,10 @@ vm_fault_t do_swap_page(struct vm_fault *vmf)
  		if (data_race(si->flags & SWP_SYNCHRONOUS_IO) &&
  		    __swap_count(entry) == 1) {
  			/* skip swapcache */
@@ -232,7 +232,7 @@ diff --git a/mm/mmzone.c b/mm/mmzone.c
  
  struct pglist_data *first_online_pgdat(void)
  {
-@@ -100,3 +101,19 @@ int page_cpupid_xchg_last(struct page *page, int cpupid)
+@@ -101,3 +102,19 @@ int page_cpupid_xchg_last(struct page *page, int cpupid)
  	return last_cpupid;
  }
  #endif
@@ -255,7 +255,7 @@ diff --git a/mm/mmzone.c b/mm/mmzone.c
 diff --git a/mm/readahead.c b/mm/readahead.c
 --- a/mm/readahead.c
 +++ b/mm/readahead.c
-@@ -22,6 +22,7 @@
+@@ -127,6 +127,7 @@
  #include <linux/blk-cgroup.h>
  #include <linux/fadvise.h>
  #include <linux/sched/mm.h>
@@ -263,7 +263,7 @@ diff --git a/mm/readahead.c b/mm/readahead.c
  
  #include "internal.h"
  
-@@ -113,6 +114,15 @@ int read_cache_pages(struct address_space *mapping, struct list_head *pages,
+@@ -218,6 +219,15 @@ int read_cache_pages(struct address_space *mapping, struct list_head *pages,
  
  EXPORT_SYMBOL(read_cache_pages);
  
@@ -303,7 +303,7 @@ diff --git a/mm/util.c b/mm/util.c
 diff --git a/mm/vmscan.c b/mm/vmscan.c
 --- a/mm/vmscan.c
 +++ b/mm/vmscan.c
-@@ -62,6 +62,9 @@
+@@ -63,6 +63,9 @@
  #define CREATE_TRACE_POINTS
  #include <trace/events/vmscan.h>
  
@@ -313,7 +313,7 @@ diff --git a/mm/vmscan.c b/mm/vmscan.c
  struct scan_control {
  	/* How many pages shrink_list() should reclaim */
  	unsigned long nr_to_reclaim;
-@@ -2739,6 +2742,7 @@ static void get_scan_count(struct lruvec *lruvec, struct scan_control *sc,
+@@ -2658,6 +2661,7 @@ static void get_scan_count(struct lruvec *lruvec, struct scan_control *sc,
  	enum scan_balance scan_balance;
  	unsigned long ap, fp;
  	enum lru_list lru;
@@ -321,7 +321,7 @@ diff --git a/mm/vmscan.c b/mm/vmscan.c
  
  	/* If we have no swap space, do not bother scanning anon pages. */
  	if (!sc->may_swap || !can_reclaim_anon_pages(memcg, pgdat->node_id, sc)) {
-@@ -2776,11 +2780,15 @@ static void get_scan_count(struct lruvec *lruvec, struct scan_control *sc,
+@@ -2695,11 +2699,15 @@ static void get_scan_count(struct lruvec *lruvec, struct scan_control *sc,
  		goto out;
  	}
  

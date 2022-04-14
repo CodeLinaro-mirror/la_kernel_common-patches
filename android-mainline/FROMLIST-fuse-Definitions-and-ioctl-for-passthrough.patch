@@ -50,7 +50,7 @@ diff --git a/fs/fuse/Makefile b/fs/fuse/Makefile
 diff --git a/fs/fuse/dev.c b/fs/fuse/dev.c
 --- a/fs/fuse/dev.c
 +++ b/fs/fuse/dev.c
-@@ -2262,6 +2262,7 @@ static long fuse_dev_ioctl(struct file *file, unsigned int cmd,
+@@ -2254,6 +2254,7 @@ static long fuse_dev_ioctl(struct file *file, unsigned int cmd,
  	int res;
  	int oldfd;
  	struct fuse_dev *fud = NULL;

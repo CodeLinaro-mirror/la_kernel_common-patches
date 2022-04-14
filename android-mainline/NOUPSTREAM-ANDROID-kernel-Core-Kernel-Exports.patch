@@ -400,7 +400,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  bool cpus_share_cache(int this_cpu, int that_cpu)
  {
-@@ -4791,6 +4807,7 @@ struct callback_head balance_push_callback = {
+@@ -4804,6 +4820,7 @@ struct callback_head balance_push_callback = {
  	.next = NULL,
  	.func = (void (*)(struct callback_head *))balance_push,
  };
@@ -408,7 +408,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  static inline struct callback_head *splice_balance_callbacks(struct rq *rq)
  {
-@@ -7071,6 +7088,7 @@ int available_idle_cpu(int cpu)
+@@ -7084,6 +7101,7 @@ int available_idle_cpu(int cpu)
  
  	return 1;
  }
@@ -416,7 +416,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  /**
   * idle_task - return the idle task for a given CPU.
-@@ -7555,11 +7573,13 @@ int sched_setscheduler(struct task_struct *p, int policy,
+@@ -7568,11 +7586,13 @@ int sched_setscheduler(struct task_struct *p, int policy,
  {
  	return _sched_setscheduler(p, policy, param, true);
  }
@@ -430,7 +430,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  int sched_setattr_nocheck(struct task_struct *p, const struct sched_attr *attr)
  {
-@@ -7585,6 +7605,7 @@ int sched_setscheduler_nocheck(struct task_struct *p, int policy,
+@@ -7598,6 +7618,7 @@ int sched_setscheduler_nocheck(struct task_struct *p, int policy,
  {
  	return _sched_setscheduler(p, policy, param, false);
  }
@@ -438,7 +438,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  /*
   * SCHED_FIFO is a broken scheduler model; that is, it is fundamentally
-@@ -9472,7 +9493,9 @@ int in_sched_functions(unsigned long addr)
+@@ -9485,7 +9506,9 @@ int in_sched_functions(unsigned long addr)
   * Every task in system belongs to this group at bootup.
   */
  struct task_group root_task_group;

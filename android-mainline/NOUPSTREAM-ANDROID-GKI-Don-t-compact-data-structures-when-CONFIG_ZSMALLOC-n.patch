@@ -22,7 +22,7 @@ Signed-off-by: Kalesh Singh <kaleshsingh@google.com>
 diff --git a/include/linux/mmzone.h b/include/linux/mmzone.h
 --- a/include/linux/mmzone.h
 +++ b/include/linux/mmzone.h
-@@ -154,9 +154,7 @@ enum zone_stat_item {
+@@ -165,9 +165,7 @@ enum zone_stat_item {
  	NR_MLOCK,		/* mlock()ed pages found and moved off LRU */
  	/* Second 128 byte cacheline */
  	NR_BOUNCE,
@@ -35,7 +35,7 @@ diff --git a/include/linux/mmzone.h b/include/linux/mmzone.h
 diff --git a/mm/vmstat.c b/mm/vmstat.c
 --- a/mm/vmstat.c
 +++ b/mm/vmstat.c
-@@ -1181,9 +1181,7 @@ const char * const vmstat_text[] = {
+@@ -1182,9 +1182,7 @@ const char * const vmstat_text[] = {
  	"nr_zone_write_pending",
  	"nr_mlock",
  	"nr_bounce",

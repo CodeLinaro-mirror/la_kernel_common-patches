@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 3fe2f7446f1e0 Linux v5.17-1775-g3fe2f7446f1e0
-# Matches android-mainline 12283eb030b04 ("Merge 3fe2f7446f1e ("Merge tag 'sched-core-2022-03-22' of git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip") into android-mainline")
+# Applies onto upstream 3bf03b9a0839c Linux v5.17-2003-g3bf03b9a0839c
+# Matches android-mainline 951c4cf25f1a0 ("Merge 3bf03b9a0839 ("Merge branch 'akpm' (patches from Andrew)") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -27,7 +27,6 @@ ONHOLD-FROMLIST-dma-buf-system_heap-Add-a-system-uncached-heap-re-using-the-syst
 FROMLIST-sign-file-Use-OpenSSL-provided-define-to-compile-out-deprecated-APIs.patch
 FROMLIST-kbuild-install-the-modules.order-for-external-modules.patch
 FROMGIT-tools-resolve_btfids-Build-with-host-flags.patch
-UPSTREAM-mm-page_alloc-mark-pagesets-as-__maybe_unused.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 _____ANNOTATION-kbuild-changes_____.patch
