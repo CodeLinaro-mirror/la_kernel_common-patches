@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream b080cee72ef35 Linux v5.17-876-gb080cee72ef35
-# Matches android-mainline e0c2b406206ca ("UPSTREAM: Revert "random: block in /dev/urandom"")
+# Applies onto upstream 616355cc818c6 Linux v5.17-1004-g616355cc818c6
+# Matches android-mainline 79e8be5726705 ("Merge 616355cc818c ("Merge tag 'for-5.18/block-2022-03-18' of git://git.kernel.dk/linux-block") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch

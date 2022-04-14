@@ -35,7 +35,7 @@ Signed-off-by: Lee Jones <lee.jones@linaro.org>
 diff --git a/drivers/md/Kconfig b/drivers/md/Kconfig
 --- a/drivers/md/Kconfig
 +++ b/drivers/md/Kconfig
-@@ -673,4 +673,18 @@ config DM_AUDIT
+@@ -674,4 +674,18 @@ config DM_AUDIT
  	  Enables audit logging of several security relevant events in the
  	  particular device-mapper targets, especially the integrity target.
  
