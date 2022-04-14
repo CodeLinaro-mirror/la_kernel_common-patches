@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 5628b8de12284 Linux v5.17-693-g5628b8de12284
-# Matches android-mainline b81b813161907 ("ANDROID: GKI: Enable BUILD_GKI_CERTIFICATION_TOOLS")
+# Applies onto upstream 93e220a62da36 Linux v5.17-831-g93e220a62da36
+# Matches android-mainline 17e4b7765d071 ("Merge 93e220a62da3 ("Merge branch 'linus' of git://git.kernel.org/pub/scm/linux/kernel/git/herbert/crypto-2.6") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
