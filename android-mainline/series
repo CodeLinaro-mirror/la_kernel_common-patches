@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream f400bea2d44be Linux v5.17-632-gf400bea2d44be
-# Matches android-mainline a11514341cb3b ("Merge f400bea2d44b ("Merge tag 'pnp-5.18-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/rafael/linux-pm") into android-mainline")
+# Applies onto upstream 5628b8de12284 Linux v5.17-693-g5628b8de12284
+# Matches android-mainline df2e0e7aaa023 ("Merge 5628b8de1228 ("Merge tag 'random-5.18-rc1-for-linus' of git://git.kernel.org/pub/scm/linux/kernel/git/crng/random") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch

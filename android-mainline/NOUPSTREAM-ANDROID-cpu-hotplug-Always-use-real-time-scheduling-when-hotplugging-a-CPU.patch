@@ -40,15 +40,15 @@ Signed-off-by: Prasad Sodagudi <psodagud@codeaurora.org>
 diff --git a/kernel/cpu.c b/kernel/cpu.c
 --- a/kernel/cpu.c
 +++ b/kernel/cpu.c
-@@ -34,6 +34,7 @@
- #include <linux/scs.h>
+@@ -35,6 +35,7 @@
  #include <linux/percpu-rwsem.h>
  #include <linux/cpuset.h>
+ #include <linux/random.h>
 +#include <uapi/linux/sched/types.h>
  
  #include <trace/events/power.h>
  #define CREATE_TRACE_POINTS
-@@ -1319,6 +1320,25 @@ void cpuhp_online_idle(enum cpuhp_state state)
+@@ -1320,6 +1321,25 @@ void cpuhp_online_idle(enum cpuhp_state state)
  	complete_ap_thread(st, true);
  }
  
@@ -74,7 +74,7 @@ diff --git a/kernel/cpu.c b/kernel/cpu.c
  /* Requires cpu_add_remove_lock to be held */
  static int _cpu_up(unsigned int cpu, int tasks_frozen, enum cpuhp_state target)
  {
-@@ -1383,6 +1403,7 @@ static int _cpu_up(unsigned int cpu, int tasks_frozen, enum cpuhp_state target)
+@@ -1384,6 +1404,7 @@ static int _cpu_up(unsigned int cpu, int tasks_frozen, enum cpuhp_state target)
  static int cpu_up(unsigned int cpu, enum cpuhp_state target)
  {
  	int err = 0;
@@ -82,7 +82,7 @@ diff --git a/kernel/cpu.c b/kernel/cpu.c
  
  	if (!cpu_possible(cpu)) {
  		pr_err("can't online cpu %d because it is not configured as may-hotadd at boot time\n",
-@@ -1393,9 +1414,21 @@ static int cpu_up(unsigned int cpu, enum cpuhp_state target)
+@@ -1394,9 +1415,21 @@ static int cpu_up(unsigned int cpu, enum cpuhp_state target)
  		return -EINVAL;
  	}
  
@@ -105,7 +105,7 @@ diff --git a/kernel/cpu.c b/kernel/cpu.c
  
  	cpu_maps_update_begin();
  
-@@ -1411,6 +1444,14 @@ static int cpu_up(unsigned int cpu, enum cpuhp_state target)
+@@ -1412,6 +1445,14 @@ static int cpu_up(unsigned int cpu, enum cpuhp_state target)
  	err = _cpu_up(cpu, 0, target);
  out:
  	cpu_maps_update_done();
