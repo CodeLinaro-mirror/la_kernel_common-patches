@@ -123,7 +123,7 @@ diff --git a/drivers/scsi/ufs/ufshcd.c b/drivers/scsi/ufs/ufshcd.c
  #define UFSHCD_ENABLE_INTRS	(UTP_TRANSFER_REQ_COMPL |\
  				 UTP_TASK_REQ_COMPL |\
  				 UFSHCD_ERROR_MASK)
-@@ -329,6 +332,8 @@ static void ufshcd_add_tm_upiu_trace(struct ufs_hba *hba, unsigned int tag,
+@@ -327,6 +330,8 @@ static void ufshcd_add_tm_upiu_trace(struct ufs_hba *hba, unsigned int tag,
  {
  	struct utp_task_req_desc *descp = &hba->utmrdl_base_addr[tag];
  
@@ -132,7 +132,7 @@ diff --git a/drivers/scsi/ufs/ufshcd.c b/drivers/scsi/ufs/ufshcd.c
  	if (!trace_ufshcd_upiu_enabled())
  		return;
  
-@@ -350,6 +355,8 @@ static void ufshcd_add_uic_command_trace(struct ufs_hba *hba,
+@@ -348,6 +353,8 @@ static void ufshcd_add_uic_command_trace(struct ufs_hba *hba,
  {
  	u32 cmd;
  
@@ -141,7 +141,7 @@ diff --git a/drivers/scsi/ufs/ufshcd.c b/drivers/scsi/ufs/ufshcd.c
  	if (!trace_ufshcd_uic_command_enabled())
  		return;
  
-@@ -2105,6 +2112,7 @@ void ufshcd_send_command(struct ufs_hba *hba, unsigned int task_tag)
+@@ -2109,6 +2116,7 @@ void ufshcd_send_command(struct ufs_hba *hba, unsigned int task_tag)
  
  	lrbp->issue_time_stamp = ktime_get();
  	lrbp->compl_time_stamp = ktime_set(0, 0);
@@ -149,7 +149,7 @@ diff --git a/drivers/scsi/ufs/ufshcd.c b/drivers/scsi/ufs/ufshcd.c
  	ufshcd_add_command_trace(hba, task_tag, UFS_CMD_SEND);
  	ufshcd_clk_scaling_start_busy(hba);
  	if (unlikely(ufshcd_should_inform_monitor(hba, lrbp)))
-@@ -2370,6 +2378,7 @@ static int ufshcd_map_sg(struct ufs_hba *hba, struct ufshcd_lrb *lrbp)
+@@ -2374,6 +2382,7 @@ static int ufshcd_map_sg(struct ufs_hba *hba, struct ufshcd_lrb *lrbp)
  	struct scsi_cmnd *cmd;
  	int sg_segments;
  	int i;
@@ -157,7 +157,7 @@ diff --git a/drivers/scsi/ufs/ufshcd.c b/drivers/scsi/ufs/ufshcd.c
  
  	cmd = lrbp->cmd;
  	sg_segments = scsi_dma_map(cmd);
-@@ -2408,7 +2417,9 @@ static int ufshcd_map_sg(struct ufs_hba *hba, struct ufshcd_lrb *lrbp)
+@@ -2412,7 +2421,9 @@ static int ufshcd_map_sg(struct ufs_hba *hba, struct ufshcd_lrb *lrbp)
  		lrbp->utr_descriptor_ptr->prd_table_length = 0;
  	}
  
@@ -168,7 +168,7 @@ diff --git a/drivers/scsi/ufs/ufshcd.c b/drivers/scsi/ufs/ufshcd.c
  }
  
  /**
-@@ -2801,6 +2812,14 @@ static int ufshcd_queuecommand(struct Scsi_Host *host, struct scsi_cmnd *cmd)
+@@ -2805,6 +2816,14 @@ static int ufshcd_queuecommand(struct Scsi_Host *host, struct scsi_cmnd *cmd)
  
  	ufshcd_prepare_lrbp_crypto(scsi_cmd_to_rq(cmd), lrbp);
  
@@ -183,7 +183,7 @@ diff --git a/drivers/scsi/ufs/ufshcd.c b/drivers/scsi/ufs/ufshcd.c
  	lrbp->req_abort_skip = false;
  
  	ufshpb_prep(hba, lrbp);
-@@ -5301,6 +5320,7 @@ static void __ufshcd_transfer_req_compl(struct ufs_hba *hba,
+@@ -5311,6 +5330,7 @@ static void __ufshcd_transfer_req_compl(struct ufs_hba *hba,
  		lrbp->compl_time_stamp = ktime_get();
  		cmd = lrbp->cmd;
  		if (cmd) {
@@ -191,7 +191,7 @@ diff --git a/drivers/scsi/ufs/ufshcd.c b/drivers/scsi/ufs/ufshcd.c
  			if (unlikely(ufshcd_should_inform_monitor(hba, lrbp)))
  				ufshcd_update_monitor(hba, lrbp);
  			ufshcd_add_command_trace(hba, index, UFS_CMD_COMP);
-@@ -5312,6 +5332,7 @@ static void __ufshcd_transfer_req_compl(struct ufs_hba *hba,
+@@ -5322,6 +5342,7 @@ static void __ufshcd_transfer_req_compl(struct ufs_hba *hba,
  		} else if (lrbp->command_type == UTP_CMD_TYPE_DEV_MANAGE ||
  			lrbp->command_type == UTP_CMD_TYPE_UFS_STORAGE) {
  			if (hba->dev_cmd.complete) {
@@ -199,7 +199,7 @@ diff --git a/drivers/scsi/ufs/ufshcd.c b/drivers/scsi/ufs/ufshcd.c
  				ufshcd_add_command_trace(hba, index,
  							 UFS_DEV_COMP);
  				complete(hba->dev_cmd.complete);
-@@ -6437,6 +6458,8 @@ static irqreturn_t ufshcd_check_errors(struct ufs_hba *hba, u32 intr_status)
+@@ -6494,6 +6515,8 @@ static irqreturn_t ufshcd_check_errors(struct ufs_hba *hba, u32 intr_status)
  		queue_eh_work = true;
  	}
  
@@ -208,7 +208,7 @@ diff --git a/drivers/scsi/ufs/ufshcd.c b/drivers/scsi/ufs/ufshcd.c
  	if (queue_eh_work) {
  		/*
  		 * update the transfer error masks to sticky bits, let's do this
-@@ -9709,7 +9732,7 @@ int ufshcd_init(struct ufs_hba *hba, void __iomem *mmio_base, unsigned int irq)
+@@ -9777,7 +9800,7 @@ int ufshcd_init(struct ufs_hba *hba, void __iomem *mmio_base, unsigned int irq)
  	ufshcd_set_ufs_dev_active(hba);
  
  	async_schedule(ufshcd_async_scan, hba);
