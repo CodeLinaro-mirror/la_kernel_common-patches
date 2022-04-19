@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 1ebdbeb03efe8 Linux v5.17-4723-g1ebdbeb03efe8
-# Matches android-mainline cedf52d103042 ("UPSTREAM: KVM: x86: Fix clang -Wimplicit-fallthrough in do_host_cpuid()")
+# Applies onto upstream 7403e6d826393 Linux v5.17-4765-g7403e6d826393
+# Matches android-mainline 7301998164500 ("Merge 7403e6d82639 ("Merge tag 'vfio-v5.18-rc1' of https://github.com/awilliam/linux-vfio") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
