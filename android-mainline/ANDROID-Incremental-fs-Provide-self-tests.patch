@@ -14,10 +14,10 @@ Change-Id: I8310228739e6619c2566b2f967ae8bf88a7670e0
  .../selftests/filesystems/incfs/Makefile      |   11 +
  .../selftests/filesystems/incfs/incfs_perf.c  |  717 +++
  .../filesystems/incfs/incfs_stress.c          |  322 ++
- .../selftests/filesystems/incfs/incfs_test.c  | 4752 +++++++++++++++++
- .../selftests/filesystems/incfs/utils.c       |  378 ++
- .../selftests/filesystems/incfs/utils.h       |   69 +
- 7 files changed, 6252 insertions(+)
+ .../selftests/filesystems/incfs/incfs_test.c  | 4803 +++++++++++++++++
+ .../selftests/filesystems/incfs/utils.c       |  391 ++
+ .../selftests/filesystems/incfs/utils.h       |   71 +
+ 7 files changed, 6318 insertions(+)
  create mode 100644 tools/testing/selftests/filesystems/incfs/.gitignore
  create mode 100644 tools/testing/selftests/filesystems/incfs/Makefile
  create mode 100644 tools/testing/selftests/filesystems/incfs/incfs_perf.c
@@ -40,8 +40,8 @@ new file mode 100644
 +++ b/tools/testing/selftests/filesystems/incfs/Makefile
 @@ -0,0 +1,11 @@
 +# SPDX-License-Identifier: GPL-2.0
-+CFLAGS += -D_FILE_OFFSET_BITS=64 -Wall -Werror -I../.. -I../../../../..
-+LDLIBS := -llz4 -lzstd -lcrypto -lpthread
++CFLAGS += -D_FILE_OFFSET_BITS=64 -Wall -Werror -I../.. -I../../../../.. -fno-omit-frame-pointer -fsanitize=address -g
++LDLIBS := -llz4 -lzstd -lcrypto -lpthread -fsanitize=address
 +TEST_GEN_PROGS := incfs_test incfs_stress incfs_perf
 +
 +include ../../lib.mk
@@ -1103,7 +1103,7 @@ diff --git a/tools/testing/selftests/filesystems/incfs/incfs_test.c b/tools/test
 new file mode 100644
 --- /dev/null
 +++ b/tools/testing/selftests/filesystems/incfs/incfs_test.c
-@@ -0,0 +1,4752 @@
+@@ -0,0 +1,4803 @@
 +// SPDX-License-Identifier: GPL-2.0
 +/*
 + * Copyright 2018 Google LLC
@@ -1132,6 +1132,7 @@ new file mode 100644
 +#include <sys/types.h>
 +#include <sys/wait.h>
 +#include <sys/xattr.h>
++#include <sys/statvfs.h>
 +
 +#include <linux/random.h>
 +#include <linux/stat.h>
@@ -1149,6 +1150,7 @@ new file mode 100644
 +#define	FS_IOC_GETFLAGS			_IOR('f', 1, long)
 +#define FS_VERITY_FL			0x00100000 /* Verity protected inode */
 +
++#define TEST_SKIP 2
 +#define TEST_FAILURE 1
 +#define TEST_SUCCESS 0
 +
@@ -3899,14 +3901,16 @@ new file mode 100644
 +	return TEST_FAILURE;
 +}
 +
++#define THREE_GB (3LL * 1024 * 1024 * 1024)
++#define FOUR_GB (4LL * 1024 * 1024 * 1024) /* Have 1GB of margin */
 +static int large_file_test(const char *mount_dir)
 +{
 +	char *backing_dir;
 +	int cmd_fd = -1;
 +	int i;
-+	int result = TEST_FAILURE;
++	int result = TEST_FAILURE, ret;
 +	uint8_t data[INCFS_DATA_FILE_BLOCK_SIZE] = {};
-+	int block_count = 3LL * 1024 * 1024 * 1024 / INCFS_DATA_FILE_BLOCK_SIZE;
++	int block_count = THREE_GB / INCFS_DATA_FILE_BLOCK_SIZE;
 +	struct incfs_fill_block *block_buf =
 +		calloc(block_count, sizeof(struct incfs_fill_block));
 +	struct incfs_fill_blocks fill_blocks = {
@@ -3915,6 +3919,22 @@ new file mode 100644
 +	};
 +	incfs_uuid_t id;
 +	int fd = -1;
++	struct statvfs svfs;
++	unsigned long long free_disksz;
++
++	ret = statvfs(mount_dir, &svfs);
++	if (ret) {
++		ksft_print_msg("Can't get disk size. Skipping %s...\n", __func__);
++		return TEST_SKIP;
++	}
++
++	free_disksz = (unsigned long long)svfs.f_bavail * svfs.f_bsize;
++
++	if (FOUR_GB > free_disksz) {
++		ksft_print_msg("Not enough free disk space (%lldMB). Skipping %s...\n",
++				free_disksz >> 20, __func__);
++		return TEST_SKIP;
++	}
 +
 +	backing_dir = create_backing_dir(mount_dir);
 +	if (!backing_dir)
@@ -3955,6 +3975,7 @@ new file mode 100644
 +failure:
 +	close(fd);
 +	close(cmd_fd);
++	unlink("very_large_file");
 +	umount(mount_dir);
 +	free(backing_dir);
 +	return result;
@@ -5716,6 +5737,29 @@ new file mode 100644
 +	return result;
 +}
 +
++static int stacked_mount_test(const char *mount_dir)
++{
++	int result = TEST_FAILURE;
++	char *backing_dir = NULL;
++
++	/* Mount with no node */
++	TEST(backing_dir = create_backing_dir(mount_dir), backing_dir);
++	TESTEQUAL(mount_fs(mount_dir, backing_dir, 0), 0);
++	/* Try mounting another instance with same name */
++	TESTEQUAL(mount_fs(mount_dir, backing_dir, 0), 0);
++	/* Try unmounting the first instance */
++	TESTEQUAL(umount_fs(mount_dir), 0);
++	/* Try unmounting the second instance */
++	TESTEQUAL(umount_fs(mount_dir), 0);
++	result = TEST_SUCCESS;
++out:
++	/* Cleanup */
++	rmdir(mount_dir);
++	rmdir(backing_dir);
++	free(backing_dir);
++	return result;
++}
++
 +static char *setup_mount_dir()
 +{
 +	struct stat st;
@@ -5771,9 +5815,15 @@ new file mode 100644
 +
 +void run_one_test(const char *mount_dir, struct test_case *test_case)
 +{
++	int ret;
++
 +	ksft_print_msg("Running %s\n", test_case->name);
-+	if (test_case->pfunc(mount_dir) == TEST_SUCCESS)
++	ret = test_case->pfunc(mount_dir);
++
++	if (ret == TEST_SUCCESS)
 +		ksft_test_result_pass("%s\n", test_case->name);
++	else if (ret == TEST_SKIP)
++		ksft_test_result_skip("%s\n", test_case->name);
 +	else
 +		ksft_test_result_fail("%s\n", test_case->name);
 +}
@@ -5837,6 +5887,7 @@ new file mode 100644
 +		MAKE_TEST(stat_test),
 +		MAKE_TEST(sysfs_test),
 +		MAKE_TEST(sysfs_rename_test),
++		MAKE_TEST(stacked_mount_test),
 +	};
 +#undef MAKE_TEST
 +
@@ -5860,7 +5911,7 @@ diff --git a/tools/testing/selftests/filesystems/incfs/utils.c b/tools/testing/s
 new file mode 100644
 --- /dev/null
 +++ b/tools/testing/selftests/filesystems/incfs/utils.c
-@@ -0,0 +1,378 @@
+@@ -0,0 +1,391 @@
 +// SPDX-License-Identifier: GPL-2.0
 +/*
 + * Copyright 2018 Google LLC
@@ -5944,6 +5995,16 @@ new file mode 100644
 +	return result;
 +}
 +
++int umount_fs(const char *mount_dir)
++{
++	int result;
++
++	result = umount(mount_dir);
++	if (result != 0)
++		perror("Error unmounting fs.");
++	return result;
++}
++
 +int mount_fs_opt(const char *mount_dir, const char *backing_dir,
 +		 const char *opt, bool remount)
 +{
@@ -5979,6 +6040,9 @@ new file mode 100644
 +	size_t size = sizeof(struct signature_blob) + strlen(add_data) + 1;
 +	struct signature_blob *sb = malloc(size);
 +
++	if (!sb)
++		return 0;
++
 +	*sb = (struct signature_blob){
 +		.version = INCFS_SIGNATURE_VERSION,
 +		.hash_section_size = sizeof(struct hash_section),
@@ -5989,7 +6053,7 @@ new file mode 100644
 +				.salt_size = 0,
 +				.hash_size = SHA256_DIGEST_SIZE,
 +			},
-+		.signing_section_size = sizeof(uint32_t) + strlen(add_data) + 1,
++		.signing_section_size = strlen(add_data) + 1,
 +	};
 +
 +	memcpy(sb->hash_section.hash, root_hash, SHA256_DIGEST_SIZE);
@@ -6243,7 +6307,7 @@ diff --git a/tools/testing/selftests/filesystems/incfs/utils.h b/tools/testing/s
 new file mode 100644
 --- /dev/null
 +++ b/tools/testing/selftests/filesystems/incfs/utils.h
-@@ -0,0 +1,69 @@
+@@ -0,0 +1,71 @@
 +/* SPDX-License-Identifier: GPL-2.0 */
 +/*
 + * Copyright 2019 Google LLC
@@ -6274,6 +6338,8 @@ new file mode 100644
 +
 +int mount_fs(const char *mount_dir, const char *backing_dir,
 +	     int read_timeout_ms);
++
++int umount_fs(const char *mount_dir);
 +
 +int mount_fs_opt(const char *mount_dir, const char *backing_dir,
 +		 const char *opt, bool remount);

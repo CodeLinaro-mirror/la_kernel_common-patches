@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 169e77764adc0 Linux v5.17-7551-g169e77764adc0
-# Matches android-mainline ec013e8e3d384 ("Merge 169e77764adc ("Merge tag 'net-next-5.18' of git://git.kernel.org/pub/scm/linux/kernel/git/netdev/net-next") into android-mainline")
+# Matches android-mainline eff6c81fe8d66 ("Revert "ANDROID: disable PINCTRL_THUNDERBAY from allmodconfig builds"")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
