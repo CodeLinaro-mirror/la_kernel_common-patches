@@ -20,7 +20,7 @@ Signed-off-by: Lee Jones <lee.jones@linaro.org>
 diff --git a/drivers/gpu/drm/drm_modes.c b/drivers/gpu/drm/drm_modes.c
 --- a/drivers/gpu/drm/drm_modes.c
 +++ b/drivers/gpu/drm/drm_modes.c
-@@ -1938,6 +1938,7 @@ void drm_mode_convert_to_umode(struct drm_mode_modeinfo *out,
+@@ -1987,6 +1987,7 @@ void drm_mode_convert_to_umode(struct drm_mode_modeinfo *out,
  	strncpy(out->name, in->name, DRM_DISPLAY_MODE_LEN);
  	out->name[DRM_DISPLAY_MODE_LEN-1] = 0;
  }
@@ -28,7 +28,7 @@ diff --git a/drivers/gpu/drm/drm_modes.c b/drivers/gpu/drm/drm_modes.c
  
  /**
   * drm_mode_convert_umode - convert a modeinfo into a drm_display_mode
-@@ -2014,6 +2015,7 @@ int drm_mode_convert_umode(struct drm_device *dev,
+@@ -2063,6 +2064,7 @@ int drm_mode_convert_umode(struct drm_device *dev,
  
  	return 0;
  }
