@@ -80,7 +80,7 @@ diff --git a/security/selinux/include/security.h b/security/selinux/include/secu
 diff --git a/security/selinux/nlmsgtab.c b/security/selinux/nlmsgtab.c
 --- a/security/selinux/nlmsgtab.c
 +++ b/security/selinux/nlmsgtab.c
-@@ -217,12 +217,12 @@ int selinux_nlmsg_lookup(u16 sclass, u16 nlmsg_type, u32 *perm)
+@@ -221,12 +221,12 @@ int selinux_nlmsg_lookup(u16 sclass, u16 nlmsg_type, u32 *perm)
  	return err;
  }
  
@@ -95,7 +95,7 @@ diff --git a/security/selinux/nlmsgtab.c b/security/selinux/nlmsgtab.c
  			nlmsg_route_perms[i].perm = perm;
  			break;
  		}
-@@ -232,11 +232,27 @@ static void nlmsg_set_getlink_perm(u32 perm)
+@@ -236,11 +236,27 @@ static void nlmsg_set_getlink_perm(u32 perm)
  /**
   * Use nlmsg_readpriv as the permission for RTM_GETLINK messages if the
   * netlink_route_getlink policy capability is set. Otherwise use nlmsg_read.

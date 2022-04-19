@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 7403e6d826393 Linux v5.17-4765-g7403e6d826393
-# Matches android-mainline 2b8366b4a134c ("Partial Revert "ANDROID: Kconfig: break UAPI_HEADER_TEST dependency on CC_CAN_LINK"")
+# Applies onto upstream 169e77764adc0 Linux v5.17-7551-g169e77764adc0
+# Matches android-mainline ec013e8e3d384 ("Merge 169e77764adc ("Merge tag 'net-next-5.18' of git://git.kernel.org/pub/scm/linux/kernel/git/netdev/net-next") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -27,7 +27,6 @@ ONHOLD-FROMLIST-dma-buf-system_heap-Add-a-system-uncached-heap-re-using-the-syst
 FROMLIST-sign-file-Use-OpenSSL-provided-define-to-compile-out-deprecated-APIs.patch
 FROMLIST-kbuild-install-the-modules.order-for-external-modules.patch
 FROMLIST-fuse-give-wakeup-hints-to-the-scheduler.patch
-FROMGIT-tools-resolve_btfids-Build-with-host-flags.patch
 FROMGIT-kbuild-Add-environment-variables-for-userprogs-flags.patch
 FROMGIT-kbuild-add-target-to-correctly-cross-compile-UAPI-headers-with-Clang.patch
 UPSTREAM-KVM-x86-Fix-clang-Wimplicit-fallthrough-in-do_host_cpuid.patch

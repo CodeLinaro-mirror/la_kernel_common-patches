@@ -68,7 +68,7 @@ diff --git a/include/linux/ipv6.h b/include/linux/ipv6.h
 diff --git a/include/net/addrconf.h b/include/net/addrconf.h
 --- a/include/net/addrconf.h
 +++ b/include/net/addrconf.h
-@@ -269,6 +269,18 @@ static inline bool ipv6_is_mld(struct sk_buff *skb, int nexthdr, int offset)
+@@ -271,6 +271,18 @@ static inline bool ipv6_is_mld(struct sk_buff *skb, int nexthdr, int offset)
  void addrconf_prefix_rcv(struct net_device *dev,
  			 u8 *opt, int len, bool sllao);
  
@@ -90,7 +90,7 @@ diff --git a/include/net/addrconf.h b/include/net/addrconf.h
 diff --git a/net/ipv6/addrconf.c b/net/ipv6/addrconf.c
 --- a/net/ipv6/addrconf.c
 +++ b/net/ipv6/addrconf.c
-@@ -218,6 +218,7 @@ static struct ipv6_devconf ipv6_devconf __read_mostly = {
+@@ -211,6 +211,7 @@ static struct ipv6_devconf ipv6_devconf __read_mostly = {
  	.accept_ra_rt_info_max_plen = 0,
  #endif
  #endif
@@ -98,7 +98,7 @@ diff --git a/net/ipv6/addrconf.c b/net/ipv6/addrconf.c
  	.proxy_ndp		= 0,
  	.accept_source_route	= 0,	/* we do not accept RH0 by default. */
  	.disable_ipv6		= 0,
-@@ -278,6 +279,7 @@ static struct ipv6_devconf ipv6_devconf_dflt __read_mostly = {
+@@ -271,6 +272,7 @@ static struct ipv6_devconf ipv6_devconf_dflt __read_mostly = {
  	.accept_ra_rt_info_max_plen = 0,
  #endif
  #endif
@@ -106,7 +106,7 @@ diff --git a/net/ipv6/addrconf.c b/net/ipv6/addrconf.c
  	.proxy_ndp		= 0,
  	.accept_source_route	= 0,	/* we do not accept RH0 by default. */
  	.disable_ipv6		= 0,
-@@ -2389,6 +2391,26 @@ static void ipv6_gen_rnd_iid(struct in6_addr *addr)
+@@ -2383,6 +2385,26 @@ static void ipv6_gen_rnd_iid(struct in6_addr *addr)
  		goto regen;
  }
  
@@ -133,7 +133,7 @@ diff --git a/net/ipv6/addrconf.c b/net/ipv6/addrconf.c
  /*
   *	Add prefix route.
   */
-@@ -2399,7 +2421,7 @@ addrconf_prefix_route(struct in6_addr *pfx, int plen, u32 metric,
+@@ -2393,7 +2415,7 @@ addrconf_prefix_route(struct in6_addr *pfx, int plen, u32 metric,
  		      u32 flags, gfp_t gfp_flags)
  {
  	struct fib6_config cfg = {
@@ -142,7 +142,7 @@ diff --git a/net/ipv6/addrconf.c b/net/ipv6/addrconf.c
  		.fc_metric = metric ? : IP6_RT_PRIO_ADDRCONF,
  		.fc_ifindex = dev->ifindex,
  		.fc_expires = expires,
-@@ -2434,7 +2456,7 @@ static struct fib6_info *addrconf_get_prefix_route(const struct in6_addr *pfx,
+@@ -2428,7 +2450,7 @@ static struct fib6_info *addrconf_get_prefix_route(const struct in6_addr *pfx,
  	struct fib6_node *fn;
  	struct fib6_info *rt = NULL;
  	struct fib6_table *table;
@@ -151,7 +151,7 @@ diff --git a/net/ipv6/addrconf.c b/net/ipv6/addrconf.c
  
  	table = fib6_get_table(dev_net(dev), tb_id);
  	if (!table)
-@@ -6799,6 +6821,13 @@ static const struct ctl_table addrconf_sysctl[] = {
+@@ -6801,6 +6823,13 @@ static const struct ctl_table addrconf_sysctl[] = {
  	},
  #endif
  #endif
@@ -168,7 +168,7 @@ diff --git a/net/ipv6/addrconf.c b/net/ipv6/addrconf.c
 diff --git a/net/ipv6/route.c b/net/ipv6/route.c
 --- a/net/ipv6/route.c
 +++ b/net/ipv6/route.c
-@@ -4261,7 +4261,7 @@ static struct fib6_info *rt6_get_route_info(struct net *net,
+@@ -4250,7 +4250,7 @@ static struct fib6_info *rt6_get_route_info(struct net *net,
  					   const struct in6_addr *gwaddr,
  					   struct net_device *dev)
  {
@@ -177,7 +177,7 @@ diff --git a/net/ipv6/route.c b/net/ipv6/route.c
  	int ifindex = dev->ifindex;
  	struct fib6_node *fn;
  	struct fib6_info *rt = NULL;
-@@ -4315,7 +4315,7 @@ static struct fib6_info *rt6_add_route_info(struct net *net,
+@@ -4304,7 +4304,7 @@ static struct fib6_info *rt6_add_route_info(struct net *net,
  		.fc_nlinfo.nl_net = net,
  	};
  
@@ -186,7 +186,7 @@ diff --git a/net/ipv6/route.c b/net/ipv6/route.c
  	cfg.fc_dst = *prefix;
  	cfg.fc_gateway = *gwaddr;
  
-@@ -4333,7 +4333,7 @@ struct fib6_info *rt6_get_dflt_router(struct net *net,
+@@ -4322,7 +4322,7 @@ struct fib6_info *rt6_get_dflt_router(struct net *net,
  				     const struct in6_addr *addr,
  				     struct net_device *dev)
  {
@@ -195,7 +195,7 @@ diff --git a/net/ipv6/route.c b/net/ipv6/route.c
  	struct fib6_info *rt;
  	struct fib6_table *table;
  
-@@ -4368,7 +4368,7 @@ struct fib6_info *rt6_add_dflt_router(struct net *net,
+@@ -4357,7 +4357,7 @@ struct fib6_info *rt6_add_dflt_router(struct net *net,
  				     u32 defrtr_usr_metric)
  {
  	struct fib6_config cfg = {
@@ -204,7 +204,7 @@ diff --git a/net/ipv6/route.c b/net/ipv6/route.c
  		.fc_metric	= defrtr_usr_metric,
  		.fc_ifindex	= dev->ifindex,
  		.fc_flags	= RTF_GATEWAY | RTF_ADDRCONF | RTF_DEFAULT |
-@@ -4393,47 +4393,24 @@ struct fib6_info *rt6_add_dflt_router(struct net *net,
+@@ -4382,47 +4382,24 @@ struct fib6_info *rt6_add_dflt_router(struct net *net,
  	return rt6_get_dflt_router(net, gwaddr, dev);
  }
  
