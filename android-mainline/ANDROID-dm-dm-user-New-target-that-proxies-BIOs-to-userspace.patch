@@ -26,9 +26,9 @@ Signed-off-by: Lee Jones <lee.jones@linaro.org>
 ---
  drivers/md/Kconfig           |   14 +
  drivers/md/Makefile          |    1 +
- drivers/md/dm-user.c         | 1293 ++++++++++++++++++++++++++++++++++
+ drivers/md/dm-user.c         | 1289 ++++++++++++++++++++++++++++++++++
  include/uapi/linux/dm-user.h |   68 ++
- 4 files changed, 1376 insertions(+)
+ 4 files changed, 1372 insertions(+)
  create mode 100644 drivers/md/dm-user.c
  create mode 100644 include/uapi/linux/dm-user.h
 
@@ -69,7 +69,7 @@ diff --git a/drivers/md/dm-user.c b/drivers/md/dm-user.c
 new file mode 100644
 --- /dev/null
 +++ b/drivers/md/dm-user.c
-@@ -0,0 +1,1293 @@
+@@ -0,0 +1,1289 @@
 +// SPDX-License-Identifier: GPL-2.0+
 +/*
 + * Copyright (C) 2020 Google, Inc
@@ -385,7 +385,6 @@ new file mode 100644
 +	case REQ_OP_FLUSH:
 +	case REQ_OP_DISCARD:
 +	case REQ_OP_SECURE_ERASE:
-+	case REQ_OP_WRITE_SAME:
 +	case REQ_OP_WRITE_ZEROES:
 +		return sizeof(struct dm_user_message);
 +
@@ -407,7 +406,6 @@ new file mode 100644
 +	case REQ_OP_FLUSH:
 +	case REQ_OP_DISCARD:
 +	case REQ_OP_SECURE_ERASE:
-+	case REQ_OP_WRITE_SAME:
 +	case REQ_OP_WRITE_ZEROES:
 +		return sizeof(struct dm_user_message);
 +
@@ -433,8 +431,6 @@ new file mode 100644
 +		return DM_USER_REQ_MAP_DISCARD;
 +	case REQ_OP_SECURE_ERASE:
 +		return DM_USER_REQ_MAP_SECURE_ERASE;
-+	case REQ_OP_WRITE_SAME:
-+		return DM_USER_REQ_MAP_WRITE_SAME;
 +	case REQ_OP_WRITE_ZEROES:
 +		return DM_USER_REQ_MAP_WRITE_ZEROES;
 +

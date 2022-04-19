@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 6f2689a766280 Linux v5.17-9676-g6f2689a766280
-# Matches android-mainline 26539e2f09159 ("Merge 6f2689a76628 ("Merge tag 'scsi-misc' of git://git.kernel.org/pub/scm/linux/kernel/git/jejb/scsi") into android-mainline")
+# Matches android-mainline d5da625ac4449 ("ANDROID: dm-user: remove REQ_OP_WRITE_SAME")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
