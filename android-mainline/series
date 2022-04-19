@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 169e77764adc0 Linux v5.17-7551-g169e77764adc0
-# Matches android-mainline eff6c81fe8d66 ("Revert "ANDROID: disable PINCTRL_THUNDERBAY from allmodconfig builds"")
+# Applies onto upstream 52deda9551a01 Linux v5.17-7593-g52deda9551a01
+# Matches android-mainline 1556a8754f3ea ("Merge 52deda9551a0 ("Merge branch 'akpm' (patches from Andrew)") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
