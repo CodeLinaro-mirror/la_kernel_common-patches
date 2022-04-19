@@ -29,10 +29,10 @@ Change-Id: If4220e236b1c45b486d5a9701258c9b4cd21574b
 ---
  Documentation/kbuild/kbuild.rst    | 11 +++++++++++
  Documentation/kbuild/makefiles.rst |  2 ++
- Makefile                           | 10 ++++++----
+ Makefile                           | 12 +++++++-----
  init/Kconfig                       |  8 ++++----
  usr/include/Makefile               |  3 +++
- 5 files changed, 26 insertions(+), 8 deletions(-)
+ 5 files changed, 27 insertions(+), 9 deletions(-)
 
 diff --git a/Documentation/kbuild/kbuild.rst b/Documentation/kbuild/kbuild.rst
 --- a/Documentation/kbuild/kbuild.rst
@@ -70,15 +70,17 @@ diff --git a/Documentation/kbuild/makefiles.rst b/Documentation/kbuild/makefiles
 diff --git a/Makefile b/Makefile
 --- a/Makefile
 +++ b/Makefile
-@@ -431,11 +431,12 @@ HOSTCC	= gcc
+@@ -431,12 +431,13 @@ HOSTCC	= gcc
  HOSTCXX	= g++
  endif
  
 -export KBUILD_USERCFLAGS := -Wall -Wmissing-prototypes -Wstrict-prototypes \
--			      -O2 -fomit-frame-pointer -std=gnu89
+-			      -O2 -fomit-frame-pointer -std=gnu11 \
+-			      -Wdeclaration-after-statement
 -export KBUILD_USERLDFLAGS :=
 +KBUILD_USERHOSTCFLAGS := -Wall -Wmissing-prototypes -Wstrict-prototypes \
-+			 -O2 -fomit-frame-pointer -std=gnu89
++			 -O2 -fomit-frame-pointer -std=gnu11 \
++			 -Wdeclaration-after-statement
 +KBUILD_USERCFLAGS  := $(KBUILD_USERHOSTCFLAGS) $(USERCFLAGS)
 +KBUILD_USERLDFLAGS := $(USERLDFLAGS)
  
@@ -87,7 +89,7 @@ diff --git a/Makefile b/Makefile
  KBUILD_HOSTCXXFLAGS := -Wall -O2 $(HOST_LFS_CFLAGS) $(HOSTCXXFLAGS)
  KBUILD_HOSTLDFLAGS  := $(HOST_LFS_LDFLAGS) $(HOSTLDFLAGS)
  KBUILD_HOSTLDLIBS   := $(HOST_LFS_LIBS) $(HOSTLDLIBS)
-@@ -530,6 +531,7 @@ export CPP AR NM STRIP OBJCOPY OBJDUMP READELF PAHOLE RESOLVE_BTFIDS LEX YACC AW
+@@ -531,6 +532,7 @@ export CPP AR NM STRIP OBJCOPY OBJDUMP READELF PAHOLE RESOLVE_BTFIDS LEX YACC AW
  export PERL PYTHON3 CHECK CHECKFLAGS MAKE UTS_MACHINE HOSTCXX
  export KGZIP KBZIP2 KLZOP LZMA LZ4 XZ ZSTD
  export KBUILD_HOSTCXXFLAGS KBUILD_HOSTLDFLAGS KBUILD_HOSTLDLIBS LDFLAGS_MODULE
