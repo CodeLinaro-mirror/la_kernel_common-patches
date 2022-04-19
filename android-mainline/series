@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream c5c009e2503d4 Linux v5.17-2248-gc5c009e2503d4
-# Matches android-mainline b2c024c2bae2b ("Merge c5c009e2503d ("Merge tag 'slab-for-5.18' of git://git.kernel.org/pub/scm/linux/kernel/git/vbabka/slab") into android-mainline")
+# Matches android-mainline 2a9a204359624 ("Revert "ANDROID: GKI: amlogic: add DTB overlays"")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -26,6 +26,7 @@ ONHOLD-FROMLIST-dma-buf-dma-heap-Keep-track-of-the-heap-device-struct.patch
 ONHOLD-FROMLIST-dma-buf-system_heap-Add-a-system-uncached-heap-re-using-the-system-heap.patch
 FROMLIST-sign-file-Use-OpenSSL-provided-define-to-compile-out-deprecated-APIs.patch
 FROMLIST-kbuild-install-the-modules.order-for-external-modules.patch
+FROMLIST-fuse-give-wakeup-hints-to-the-scheduler.patch
 FROMGIT-tools-resolve_btfids-Build-with-host-flags.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
@@ -190,7 +191,6 @@ ANDROID-kbuild-add-support-for-compiling-external-device-trees.patch
 REVISIT-ANDROID-extract-cert-omit-PKCS-11-support-if-building-against-BoringSSL.patch
 Revert-kbuild-Only-default-to-Werror-if-COMPILE_TEST.patch
 ANDROID-GKI-Add-module-load-time-protected-symbol-lookup.patch
-NOUPSTREAM-ANDROID-GKI-amlogic-add-DTB-overlays.patch
 NOUPSTREAM-ANDROID-GKI-Supply-Amlogic-SoCs-Config-Fragment-everything-as-modules.patch
 NOUPSTREAM-ANDROID-GKI-Supply-Qualcomm-DragonBoard-845c-Config-Fragment.patch
 NOUPSTREAM-ANDROID-GKI-Supply-RockPi-4-Config-Fragment.patch
