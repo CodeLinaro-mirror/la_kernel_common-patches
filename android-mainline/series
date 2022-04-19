@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 50560ce6a0bda Linux v5.17-10192-g50560ce6a0bda
-# Matches android-mainline cb1184933980a ("Merge 50560ce6a0bd ("Merge tag 'kbuild-gnu11-v5.18' of git://git.kernel.org/pub/scm/linux/kernel/git/masahiroy/linux-kbuild") into android-mainline")
+# Applies onto upstream 636f64db07f33 Linux v5.17-10345-g636f64db07f33
+# Matches android-mainline 0960189029803 ("Merge 636f64db07f3 ("Merge tag 'ras_core_for_v5.18_rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
