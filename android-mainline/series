@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 6f2689a766280 Linux v5.17-9676-g6f2689a766280
-# Matches android-mainline d5da625ac4449 ("ANDROID: dm-user: remove REQ_OP_WRITE_SAME")
+# Applies onto upstream aa5b537b0ecc1 Linux v5.17-10073-gaa5b537b0ecc1
+# Matches android-mainline b91849a8da387 ("Merge aa5b537b0ecc ("Merge tag 'riscv-for-linus-5.18-mw0' of git://git.kernel.org/pub/scm/linux/kernel/git/riscv/linux") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
