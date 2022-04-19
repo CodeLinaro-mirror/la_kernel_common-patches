@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 52deda9551a01 Linux v5.17-7593-g52deda9551a01
-# Matches android-mainline 1556a8754f3ea ("Merge 52deda9551a0 ("Merge branch 'akpm' (patches from Andrew)") into android-mainline")
+# Matches android-mainline fb1e5deaa1e0c ("ANDROID: remove CONFIG_DEBUG_INFO from gki_defconfig files")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
