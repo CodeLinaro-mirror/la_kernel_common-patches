@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 148a650476955 Linux v5.17-10460-g148a650476955
-# Matches android-mainline f5e944d29fb0e ("ANDROID: arm64 gki_defconfig fixup")
+# Applies onto upstream 8eb48fc7c54ed Linux v5.17-10556-g8eb48fc7c54ed
+# Matches android-mainline 3d16825c1acbc ("Merge 8eb48fc7c54e ("Merge tag 'for-v5.18' of git://git.kernel.org/pub/scm/linux/kernel/git/sre/linux-power-supply") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch

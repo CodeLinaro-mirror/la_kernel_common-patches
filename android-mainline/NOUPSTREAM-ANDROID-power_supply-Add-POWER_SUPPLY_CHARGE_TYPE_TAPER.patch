@@ -21,10 +21,10 @@ Change-Id: I49d3033eec671156ffd113d8d0e3972d2cdad982
 diff --git a/drivers/power/supply/power_supply_sysfs.c b/drivers/power/supply/power_supply_sysfs.c
 --- a/drivers/power/supply/power_supply_sysfs.c
 +++ b/drivers/power/supply/power_supply_sysfs.c
-@@ -89,6 +89,7 @@ static const char * const POWER_SUPPLY_CHARGE_TYPE_TEXT[] = {
- 	[POWER_SUPPLY_CHARGE_TYPE_ADAPTIVE]	= "Adaptive",
+@@ -90,6 +90,7 @@ static const char * const POWER_SUPPLY_CHARGE_TYPE_TEXT[] = {
  	[POWER_SUPPLY_CHARGE_TYPE_CUSTOM]	= "Custom",
  	[POWER_SUPPLY_CHARGE_TYPE_LONGLIFE]	= "Long Life",
+ 	[POWER_SUPPLY_CHARGE_TYPE_BYPASS]	= "Bypass",
 +	[POWER_SUPPLY_CHARGE_TYPE_TAPER_EXT]	= "Taper",
  };
  
@@ -32,10 +32,10 @@ diff --git a/drivers/power/supply/power_supply_sysfs.c b/drivers/power/supply/po
 diff --git a/include/linux/power_supply.h b/include/linux/power_supply.h
 --- a/include/linux/power_supply.h
 +++ b/include/linux/power_supply.h
-@@ -49,6 +49,12 @@ enum {
- 	POWER_SUPPLY_CHARGE_TYPE_ADAPTIVE,	/* dynamically adjusted speed */
+@@ -50,6 +50,12 @@ enum {
  	POWER_SUPPLY_CHARGE_TYPE_CUSTOM,	/* use CHARGE_CONTROL_* props */
  	POWER_SUPPLY_CHARGE_TYPE_LONGLIFE,	/* slow speed, longer life */
+ 	POWER_SUPPLY_CHARGE_TYPE_BYPASS,	/* bypassing the charger */
 +
 +	/*
 +	 * force to 50 to minimize the chances of userspace binary
