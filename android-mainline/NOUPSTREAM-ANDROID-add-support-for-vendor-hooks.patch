@@ -113,17 +113,18 @@ diff --git a/drivers/android/Kconfig b/drivers/android/Kconfig
 +	  Allow vendor modules to attach to tracepoint "hooks" defined via
 +	  DECLARE_HOOK or DECLARE_RESTRICTED_HOOK.
 +
- endif # if ANDROID
- 
- endmenu
+ config ANDROID_DEBUG_KINFO
+ 	bool "Android Debug Kernel Information Support"
+ 	depends on KALLSYMS
 diff --git a/drivers/android/Makefile b/drivers/android/Makefile
 --- a/drivers/android/Makefile
 +++ b/drivers/android/Makefile
-@@ -4,3 +4,4 @@ ccflags-y += -I$(src)			# needed for trace events
+@@ -4,4 +4,5 @@ ccflags-y += -I$(src)			# needed for trace events
  obj-$(CONFIG_ANDROID_BINDERFS)		+= binderfs.o
  obj-$(CONFIG_ANDROID_BINDER_IPC)	+= binder.o binder_alloc.o
  obj-$(CONFIG_ANDROID_BINDER_IPC_SELFTEST) += binder_alloc_selftest.o
 +obj-$(CONFIG_ANDROID_VENDOR_HOOKS) += vendor_hooks.o
+ obj-$(CONFIG_ANDROID_DEBUG_KINFO)	+= debug_kinfo.o
 diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
 new file mode 100644
 --- /dev/null
