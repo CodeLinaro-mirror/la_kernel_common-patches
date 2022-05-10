@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream ce522ba9ef7e2 Linux v5.18-rc2
-# Matches android-mainline 6e014d00acfa9 ("ANDROID: GKI: disable rndis USB gadget driver")
+# Applies onto upstream 028192fea1de0 Linux v5.18-rc2-219-g028192fea1de0
+# Matches android-mainline 9466228563061 ("Merge 028192fea1de ("Merge tag 'drm-fixes-2022-04-15' of git://anongit.freedesktop.org/drm/drm") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
