@@ -32,7 +32,7 @@ Change-Id: Ibf05544ee8250a68b882328817a267518ae478b5
 diff --git a/Makefile b/Makefile
 --- a/Makefile
 +++ b/Makefile
-@@ -1394,7 +1394,9 @@ kselftest-merge:
+@@ -1390,7 +1390,9 @@ kselftest-merge:
  # Devicetree files
  
  ifneq ($(wildcard $(srctree)/arch/$(SRCARCH)/boot/dts/),)

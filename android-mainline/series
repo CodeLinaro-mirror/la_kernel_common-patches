@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream cda4351252e71 Linux v5.17-13890-gcda4351252e71
-# Matches android-mainline 5f270dfe069fe ("Merge cda4351252e7 ("Merge tag 'folio-5.18d' of git://git.infradead.org/users/willy/pagecache") into android-mainline")
+# Applies onto upstream 3123109284176 Linux v5.18-rc1
+# Matches android-mainline 2088a5798b5d0 ("Merge 'v5.18-rc1' into `android-mainline`")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -29,7 +29,6 @@ FROMLIST-sign-file-Use-OpenSSL-provided-define-to-compile-out-deprecated-APIs.pa
 FROMLIST-kbuild-install-the-modules.order-for-external-modules.patch
 FROMLIST-fuse-give-wakeup-hints-to-the-scheduler.patch
 FROMGIT-kbuild-Add-environment-variables-for-userprogs-flags.patch
-UPSTREAM-KVM-x86-Fix-clang-Wimplicit-fallthrough-in-do_host_cpuid.patch
 FROMLIST-net-uapi-remove-inclusion-of-arpa-inet.h.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
