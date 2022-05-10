@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 5627ecb8374a0 Linux v5.17-10957-g5627ecb8374a0
-# Matches android-mainline fd3d3e76516f0 ("ANDROID: clang: update to 14.0.4")
+# Applies onto upstream ff61bc81b3fee Linux v5.17-11601-gff61bc81b3fee
+# Matches android-mainline dbf75dad1fab8 ("Merge ff61bc81b3fe ("Merge tag 'pinctrl-v5.18-1' of git://git.kernel.org/pub/scm/linux/kernel/git/linusw/linux-pinctrl") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
