@@ -22,18 +22,13 @@ Bug: 191291287
 Change-Id: I4a4f0b724267ee120a1e5661f6da5d43d7ef6fc6
 Signed-off-by: Chris Goldsworthy <cgoldswo@codeaurora.org>
 ---
- drivers/android/vendor_hooks.c      |  8 ++++++++
- include/linux/gfp.h                 | 11 +----------
- include/linux/pagemap.h             |  5 +----
- include/trace/hooks/mm.h            | 28 ++++++++++++++++++++++++++++
- include/trace/hooks/syscall_check.h | 22 ++++++++++++++++++++++
- include/trace/hooks/vmscan.h        | 18 ++++++++++++++++++
- mm/memory.c                         |  7 +++++--
- mm/mmzone.c                         | 17 +++++++++++++++++
- mm/readahead.c                      | 10 ++++++++++
+ drivers/android/vendor_hooks.c      |  4 ++++
+ include/trace/hooks/mm.h            | 30 +++++++++++++++++++++++++++++
+ include/trace/hooks/syscall_check.h | 22 +++++++++++++++++++++
+ include/trace/hooks/vmscan.h        | 18 +++++++++++++++++
  mm/util.c                           |  4 ++++
  mm/vmscan.c                         | 12 ++++++++++--
- 11 files changed, 124 insertions(+), 18 deletions(-)
+ 6 files changed, 88 insertions(+), 2 deletions(-)
  create mode 100644 include/trace/hooks/mm.h
  create mode 100644 include/trace/hooks/syscall_check.h
  create mode 100644 include/trace/hooks/vmscan.h
@@ -41,28 +36,16 @@ Signed-off-by: Chris Goldsworthy <cgoldswo@codeaurora.org>
 diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
 --- a/drivers/android/vendor_hooks.c
 +++ b/drivers/android/vendor_hooks.c
-@@ -12,7 +12,10 @@
- #include <trace/hooks/fpsimd.h>
+@@ -13,6 +13,8 @@
  #include <trace/hooks/mpam.h>
  #include <trace/hooks/debug.h>
-+#include <trace/hooks/mm.h>
  #include <trace/hooks/iommu.h>
 +#include <trace/hooks/vmscan.h>
 +#include <trace/hooks/syscall_check.h>
  
  /*
   * Export tracepoints that act as a bare tracehook (ie: have no trace event
-@@ -43,6 +46,9 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_migrate_queued_task);
- EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_find_energy_efficient_cpu);
- EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_cpu_overutilized);
- EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_sched_setaffinity);
-+EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_set_skip_swapcache_flags);
-+EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_set_gfp_zone_flags);
-+EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_set_readahead_gfp_mask);
- EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_cpu_cgroup_attach);
- EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_cpu_cgroup_can_attach);
- EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_cpu_cgroup_online);
-@@ -59,6 +65,7 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_build_sched_domains);
+@@ -59,6 +61,7 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_build_sched_domains);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_sched_balance_rt);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_pick_next_entity);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_check_preempt_wakeup);
@@ -70,7 +53,7 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_free_task);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_after_enqueue_task);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_after_dequeue_task);
-@@ -67,6 +74,7 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_dequeue_entity);
+@@ -67,6 +70,7 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_dequeue_entity);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_entity_tick);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_enqueue_task_fair);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_dequeue_task_fair);
@@ -78,47 +61,11 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_post_init_entity_util_avg);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_uclamp_eff_get);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_util_est_update);
-diff --git a/include/linux/gfp.h b/include/linux/gfp.h
---- a/include/linux/gfp.h
-+++ b/include/linux/gfp.h
-@@ -492,16 +492,7 @@ static inline bool gfpflags_normal_context(const gfp_t gfp_flags)
- 	| 1 << (___GFP_MOVABLE | ___GFP_DMA32 | ___GFP_DMA | ___GFP_HIGHMEM)  \
- )
- 
--static inline enum zone_type gfp_zone(gfp_t flags)
--{
--	enum zone_type z;
--	int bit = (__force int) (flags & GFP_ZONEMASK);
--
--	z = (GFP_ZONE_TABLE >> (bit * GFP_ZONES_SHIFT)) &
--					 ((1 << GFP_ZONES_SHIFT) - 1);
--	VM_BUG_ON((GFP_ZONE_BAD >> bit) & 1);
--	return z;
--}
-+enum zone_type gfp_zone(gfp_t flags);
- 
- /*
-  * There is only one page-allocator function, and two main namespaces to
-diff --git a/include/linux/pagemap.h b/include/linux/pagemap.h
---- a/include/linux/pagemap.h
-+++ b/include/linux/pagemap.h
-@@ -487,10 +487,7 @@ static inline struct page *page_cache_alloc(struct address_space *x)
- 	return __page_cache_alloc(mapping_gfp_mask(x));
- }
- 
--static inline gfp_t readahead_gfp_mask(struct address_space *x)
--{
--	return mapping_gfp_mask(x) | __GFP_NORETRY | __GFP_NOWARN;
--}
-+gfp_t readahead_gfp_mask(struct address_space *x);
- 
- typedef int filler_t(void *, struct page *);
- 
 diff --git a/include/trace/hooks/mm.h b/include/trace/hooks/mm.h
 new file mode 100644
 --- /dev/null
 +++ b/include/trace/hooks/mm.h
-@@ -0,0 +1,28 @@
+@@ -0,0 +1,30 @@
 +/* SPDX-License-Identifier: GPL-2.0 */
 +#undef TRACE_SYSTEM
 +#define TRACE_SYSTEM mm
@@ -132,6 +79,7 @@ new file mode 100644
 +
 +#include <linux/tracepoint.h>
 +#include <trace/hooks/vendor_hooks.h>
++/*
 +
 +DECLARE_RESTRICTED_HOOK(android_rvh_set_skip_swapcache_flags,
 +			TP_PROTO(gfp_t *flags),
@@ -143,6 +91,7 @@ new file mode 100644
 +			TP_PROTO(gfp_t *flags),
 +			TP_ARGS(flags), 1);
 +
++*/
 +#endif /* _TRACE_HOOK_MM_H */
 +
 +/* This part must be outside protection */
@@ -197,88 +146,6 @@ new file mode 100644
 +#endif /* _TRACE_HOOK_VMSCAN_H */
 +/* This part must be outside protection */
 +#include <trace/define_trace.h>
-diff --git a/mm/memory.c b/mm/memory.c
---- a/mm/memory.c
-+++ b/mm/memory.c
-@@ -74,6 +74,7 @@
- #include <linux/perf_event.h>
- #include <linux/ptrace.h>
- #include <linux/vmalloc.h>
-+#include <trace/hooks/mm.h>
- 
- #include <trace/events/kmem.h>
- 
-@@ -3563,8 +3564,10 @@ vm_fault_t do_swap_page(struct vm_fault *vmf)
- 		if (data_race(si->flags & SWP_SYNCHRONOUS_IO) &&
- 		    __swap_count(entry) == 1) {
- 			/* skip swapcache */
--			page = alloc_page_vma(GFP_HIGHUSER_MOVABLE, vma,
--							vmf->address);
-+			gfp_t flags = GFP_HIGHUSER_MOVABLE;
-+
-+			trace_android_rvh_set_skip_swapcache_flags(&flags);
-+			page = alloc_page_vma(flags, vma, vmf->address);
- 			if (page) {
- 				__SetPageLocked(page);
- 				__SetPageSwapBacked(page);
-diff --git a/mm/mmzone.c b/mm/mmzone.c
---- a/mm/mmzone.c
-+++ b/mm/mmzone.c
-@@ -9,6 +9,7 @@
- #include <linux/stddef.h>
- #include <linux/mm.h>
- #include <linux/mmzone.h>
-+#include <trace/hooks/mm.h>
- 
- struct pglist_data *first_online_pgdat(void)
- {
-@@ -108,3 +109,19 @@ int page_cpupid_xchg_last(struct page *page, int cpupid)
- 	return last_cpupid;
- }
- #endif
-+
-+enum zone_type gfp_zone(gfp_t flags)
-+{
-+	enum zone_type z;
-+	gfp_t local_flags = flags;
-+	int bit;
-+
-+	trace_android_rvh_set_gfp_zone_flags(&local_flags);
-+
-+	bit = (__force int) ((local_flags) & GFP_ZONEMASK);
-+
-+	z = (GFP_ZONE_TABLE >> (bit * GFP_ZONES_SHIFT)) &
-+					 ((1 << GFP_ZONES_SHIFT) - 1);
-+	VM_BUG_ON((GFP_ZONE_BAD >> bit) & 1);
-+	return z;
-+}
-diff --git a/mm/readahead.c b/mm/readahead.c
---- a/mm/readahead.c
-+++ b/mm/readahead.c
-@@ -127,6 +127,7 @@
- #include <linux/blk-cgroup.h>
- #include <linux/fadvise.h>
- #include <linux/sched/mm.h>
-+#include <trace/hooks/mm.h>
- 
- #include "internal.h"
- 
-@@ -218,6 +219,15 @@ int read_cache_pages(struct address_space *mapping, struct list_head *pages,
- 
- EXPORT_SYMBOL(read_cache_pages);
- 
-+gfp_t readahead_gfp_mask(struct address_space *x)
-+{
-+	gfp_t mask = mapping_gfp_mask(x) | __GFP_NORETRY | __GFP_NOWARN;
-+
-+	trace_android_rvh_set_readahead_gfp_mask(&mask);
-+	return mask;
-+}
-+EXPORT_SYMBOL_GPL(readahead_gfp_mask);
-+
- static void read_pages(struct readahead_control *rac, struct list_head *pages,
- 		bool skip_page)
- {
 diff --git a/mm/util.c b/mm/util.c
 --- a/mm/util.c
 +++ b/mm/util.c

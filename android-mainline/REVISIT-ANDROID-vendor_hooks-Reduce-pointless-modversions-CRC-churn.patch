@@ -249,8 +249,8 @@ diff --git a/include/trace/hooks/mm.h b/include/trace/hooks/mm.h
  
 -#include <linux/tracepoint.h>
  #include <trace/hooks/vendor_hooks.h>
+ /*
  
- DECLARE_RESTRICTED_HOOK(android_rvh_set_skip_swapcache_flags,
 diff --git a/include/trace/hooks/module.h b/include/trace/hooks/module.h
 --- a/include/trace/hooks/module.h
 +++ b/include/trace/hooks/module.h
