@@ -105,7 +105,7 @@ diff --git a/include/linux/perf_event.h b/include/linux/perf_event.h
 diff --git a/kernel/events/core.c b/kernel/events/core.c
 --- a/kernel/events/core.c
 +++ b/kernel/events/core.c
-@@ -6605,23 +6605,12 @@ static void perf_pending_event(struct irq_work *entry)
+@@ -6500,23 +6500,12 @@ static void perf_pending_event(struct irq_work *entry)
  #ifdef CONFIG_GUEST_PERF_EVENTS
  struct perf_guest_info_callbacks __rcu *perf_guest_cbs;
  
@@ -129,7 +129,7 @@ diff --git a/kernel/events/core.c b/kernel/events/core.c
  }
  EXPORT_SYMBOL_GPL(perf_register_guest_info_callbacks);
  
-@@ -6631,10 +6620,6 @@ void perf_unregister_guest_info_callbacks(struct perf_guest_info_callbacks *cbs)
+@@ -6526,10 +6515,6 @@ void perf_unregister_guest_info_callbacks(struct perf_guest_info_callbacks *cbs)
  		return;
  
  	rcu_assign_pointer(perf_guest_cbs, NULL);

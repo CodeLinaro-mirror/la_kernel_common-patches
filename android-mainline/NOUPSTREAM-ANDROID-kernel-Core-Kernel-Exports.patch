@@ -146,7 +146,7 @@ diff --git a/kernel/dma/contiguous.c b/kernel/dma/contiguous.c
 diff --git a/kernel/events/core.c b/kernel/events/core.c
 --- a/kernel/events/core.c
 +++ b/kernel/events/core.c
-@@ -4573,6 +4573,7 @@ int perf_event_read_local(struct perf_event *event, u64 *value,
+@@ -4468,6 +4468,7 @@ int perf_event_read_local(struct perf_event *event, u64 *value,
  
  	return ret;
  }
@@ -408,7 +408,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  static inline struct callback_head *splice_balance_callbacks(struct rq *rq)
  {
-@@ -7084,6 +7101,7 @@ int available_idle_cpu(int cpu)
+@@ -7090,6 +7107,7 @@ int available_idle_cpu(int cpu)
  
  	return 1;
  }
@@ -416,7 +416,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  /**
   * idle_task - return the idle task for a given CPU.
-@@ -7568,11 +7586,13 @@ int sched_setscheduler(struct task_struct *p, int policy,
+@@ -7574,11 +7592,13 @@ int sched_setscheduler(struct task_struct *p, int policy,
  {
  	return _sched_setscheduler(p, policy, param, true);
  }
@@ -430,7 +430,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  int sched_setattr_nocheck(struct task_struct *p, const struct sched_attr *attr)
  {
-@@ -7598,6 +7618,7 @@ int sched_setscheduler_nocheck(struct task_struct *p, int policy,
+@@ -7604,6 +7624,7 @@ int sched_setscheduler_nocheck(struct task_struct *p, int policy,
  {
  	return _sched_setscheduler(p, policy, param, false);
  }
@@ -438,7 +438,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  /*
   * SCHED_FIFO is a broken scheduler model; that is, it is fundamentally
-@@ -9485,7 +9506,9 @@ int in_sched_functions(unsigned long addr)
+@@ -9491,7 +9512,9 @@ int in_sched_functions(unsigned long addr)
   * Every task in system belongs to this group at bootup.
   */
  struct task_group root_task_group;
@@ -570,7 +570,7 @@ diff --git a/kernel/sched/pelt.c b/kernel/sched/pelt.c
 diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
 --- a/kernel/sched/sched.h
 +++ b/kernel/sched/sched.h
-@@ -1684,8 +1684,6 @@ enum numa_faults_stats {
+@@ -1678,8 +1678,6 @@ enum numa_faults_stats {
  };
  extern void sched_setnuma(struct task_struct *p, int node);
  extern int migrate_task_to(struct task_struct *p, int cpu);
@@ -579,7 +579,7 @@ diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
  extern void init_numa_balancing(unsigned long clone_flags, struct task_struct *p);
  #else
  static inline void
-@@ -1696,6 +1694,9 @@ init_numa_balancing(unsigned long clone_flags, struct task_struct *p)
+@@ -1690,6 +1688,9 @@ init_numa_balancing(unsigned long clone_flags, struct task_struct *p)
  
  #ifdef CONFIG_SMP
  
@@ -589,7 +589,7 @@ diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
  static inline void
  queue_balance_callback(struct rq *rq,
  		       struct callback_head *head,
-@@ -1981,6 +1982,8 @@ static __always_inline bool static_branch_##name(struct static_key *key) \
+@@ -1975,6 +1976,8 @@ static __always_inline bool static_branch_##name(struct static_key *key) \
  #undef SCHED_FEAT
  
  extern struct static_key sched_feat_keys[__SCHED_FEAT_NR];
@@ -598,7 +598,7 @@ diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
  #define sched_feat(x) (static_branch_##x(&sched_feat_keys[__SCHED_FEAT_##x]))
  
  #else /* !CONFIG_JUMP_LABEL */
-@@ -2282,6 +2285,7 @@ static inline struct task_struct *get_push_task(struct rq *rq)
+@@ -2276,6 +2279,7 @@ static inline struct task_struct *get_push_task(struct rq *rq)
  
  extern int push_cpu_stop(void *arg);
  

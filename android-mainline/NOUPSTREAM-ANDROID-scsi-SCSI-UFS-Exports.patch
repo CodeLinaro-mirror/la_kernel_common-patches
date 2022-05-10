@@ -104,7 +104,7 @@ diff --git a/drivers/scsi/ufs/ufshcd.c b/drivers/scsi/ufs/ufshcd.c
 diff --git a/drivers/scsi/ufs/ufshcd.h b/drivers/scsi/ufs/ufshcd.h
 --- a/drivers/scsi/ufs/ufshcd.h
 +++ b/drivers/scsi/ufs/ufshcd.h
-@@ -1206,8 +1206,14 @@ int ufshcd_query_attr_retry(struct ufs_hba *hba, enum query_opcode opcode,
+@@ -1204,8 +1204,14 @@ int ufshcd_query_attr_retry(struct ufs_hba *hba, enum query_opcode opcode,
  			    u32 *attr_val);
  int ufshcd_query_attr(struct ufs_hba *hba, enum query_opcode opcode,
  		      enum attr_idn idn, u8 index, u8 selector, u32 *attr_val);
