@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream ee96dd9614f1c Linux v5.17-13049-gee96dd9614f1c
-# Matches android-mainline 3b9aa20661908 ("ANDROID: gki_defconfig: remove CONFIG_ND_BLK")
+# Applies onto upstream 95124339875c8 Linux v5.17-13291-g95124339875c8
+# Matches android-mainline 18b67a06b43a4 ("Merge 95124339875c ("Merge tag 'clk-for-linus' of git://git.kernel.org/pub/scm/linux/kernel/git/clk/linux") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
