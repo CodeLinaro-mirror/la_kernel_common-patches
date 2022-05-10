@@ -21,9 +21,9 @@ Signed-off-by: Matthias Maennich <maennich@google.com>
 Signed-off-by: Lee Jones <lee.jones@linaro.org>
 ---
  arch/arm64/configs/db845c_gki.fragment |   3 +-
- arch/arm64/configs/gki_defconfig       | 676 +++++++++++++++++++++++++
- arch/x86/configs/gki_defconfig         | 615 ++++++++++++++++++++++
- 3 files changed, 1293 insertions(+), 1 deletion(-)
+ arch/arm64/configs/gki_defconfig       | 680 +++++++++++++++++++++++++
+ arch/x86/configs/gki_defconfig         | 619 ++++++++++++++++++++++
+ 3 files changed, 1301 insertions(+), 1 deletion(-)
  create mode 100644 arch/arm64/configs/gki_defconfig
  create mode 100644 arch/x86/configs/gki_defconfig
 
@@ -48,7 +48,7 @@ diff --git a/arch/arm64/configs/gki_defconfig b/arch/arm64/configs/gki_defconfig
 new file mode 100644
 --- /dev/null
 +++ b/arch/arm64/configs/gki_defconfig
-@@ -0,0 +1,676 @@
+@@ -0,0 +1,680 @@
 +CONFIG_UAPI_HEADER_TEST=y
 +CONFIG_LOCALVERSION="-mainline"
 +CONFIG_AUDIT=y
@@ -440,6 +440,7 @@ new file mode 100644
 +# CONFIG_I2C_HELPER_AUTO is not set
 +CONFIG_I3C=y
 +CONFIG_SPI=y
++CONFIG_SPI_MEM=y
 +CONFIG_SPMI=y
 +# CONFIG_SPMI_MSM_PMIC_ARB is not set
 +# CONFIG_PINCTRL_SUN8I_H3_R is not set
@@ -523,6 +524,7 @@ new file mode 100644
 +CONFIG_USB_OTG=y
 +CONFIG_USB_XHCI_HCD=y
 +CONFIG_USB_EHCI_HCD=y
++CONFIG_USB_EHCI_ROOT_HUB_TT=y
 +CONFIG_USB_EHCI_HCD_PLATFORM=y
 +CONFIG_USB_ACM=y
 +CONFIG_USB_STORAGE=y
@@ -676,6 +678,7 @@ new file mode 100644
 +CONFIG_SECURITYFS=y
 +CONFIG_SECURITY_NETWORK=y
 +CONFIG_HARDENED_USERCOPY=y
++CONFIG_FORTIFY_SOURCE=y
 +CONFIG_STATIC_USERMODEHELPER=y
 +CONFIG_STATIC_USERMODEHELPER_PATH=""
 +CONFIG_SECURITY_SELINUX=y
@@ -685,6 +688,7 @@ new file mode 100644
 +CONFIG_CRYPTO_XCBC=y
 +CONFIG_CRYPTO_BLAKE2B=y
 +CONFIG_CRYPTO_MD5=y
++CONFIG_CRYPTO_DES=y
 +CONFIG_CRYPTO_LZO=y
 +CONFIG_CRYPTO_LZ4=y
 +CONFIG_CRYPTO_ZSTD=y
@@ -729,7 +733,7 @@ diff --git a/arch/x86/configs/gki_defconfig b/arch/x86/configs/gki_defconfig
 new file mode 100644
 --- /dev/null
 +++ b/arch/x86/configs/gki_defconfig
-@@ -0,0 +1,615 @@
+@@ -0,0 +1,619 @@
 +CONFIG_UAPI_HEADER_TEST=y
 +CONFIG_LOCALVERSION="-mainline"
 +CONFIG_KERNEL_LZ4=y
@@ -1088,6 +1092,7 @@ new file mode 100644
 +# CONFIG_I2C_HELPER_AUTO is not set
 +CONFIG_I3C=y
 +CONFIG_SPI=y
++CONFIG_SPI_MEM=y
 +CONFIG_GPIOLIB=y
 +CONFIG_GPIO_GENERIC_PLATFORM=y
 +# CONFIG_HWMON is not set
@@ -1160,6 +1165,7 @@ new file mode 100644
 +CONFIG_USB_ANNOUNCE_NEW_DEVICES=y
 +CONFIG_USB_XHCI_HCD=y
 +CONFIG_USB_EHCI_HCD=y
++CONFIG_USB_EHCI_ROOT_HUB_TT=y
 +CONFIG_USB_EHCI_HCD_PLATFORM=y
 +CONFIG_USB_ACM=y
 +CONFIG_USB_STORAGE=y
@@ -1297,6 +1303,7 @@ new file mode 100644
 +CONFIG_SECURITYFS=y
 +CONFIG_SECURITY_NETWORK=y
 +CONFIG_HARDENED_USERCOPY=y
++CONFIG_FORTIFY_SOURCE=y
 +CONFIG_STATIC_USERMODEHELPER=y
 +CONFIG_STATIC_USERMODEHELPER_PATH=""
 +CONFIG_SECURITY_SELINUX=y
@@ -1309,6 +1316,7 @@ new file mode 100644
 +CONFIG_CRYPTO_SHA256_SSSE3=y
 +CONFIG_CRYPTO_SHA512_SSSE3=y
 +CONFIG_CRYPTO_AES_NI_INTEL=y
++CONFIG_CRYPTO_DES=y
 +CONFIG_CRYPTO_LZO=y
 +CONFIG_CRYPTO_LZ4=y
 +CONFIG_CRYPTO_ZSTD=y

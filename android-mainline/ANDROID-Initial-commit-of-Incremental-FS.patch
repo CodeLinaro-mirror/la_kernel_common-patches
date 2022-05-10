@@ -21,7 +21,7 @@ Change-Id: I02cce0b654d0ef74de0a190d30907410b23ab160
  fs/Makefile                              |    1 +
  fs/incfs/Kconfig                         |   13 +
  fs/incfs/Makefile                        |   13 +
- fs/incfs/data_mgmt.c                     | 1890 +++++++++++++++++++++
+ fs/incfs/data_mgmt.c                     | 1892 +++++++++++++++++++++
  fs/incfs/data_mgmt.h                     |  549 ++++++
  fs/incfs/format.c                        |  752 +++++++++
  fs/incfs/format.h                        |  407 +++++
@@ -38,7 +38,7 @@ Change-Id: I02cce0b654d0ef74de0a190d30907410b23ab160
  fs/incfs/vfs.c                           | 1962 ++++++++++++++++++++++
  fs/incfs/vfs.h                           |   33 +
  include/uapi/linux/incrementalfs.h       |  590 +++++++
- 24 files changed, 9262 insertions(+)
+ 24 files changed, 9264 insertions(+)
  create mode 100644 Documentation/ABI/testing/sysfs-fs-incfs
  create mode 100644 Documentation/filesystems/incfs.rst
  create mode 100644 fs/incfs/Kconfig
@@ -296,7 +296,7 @@ diff --git a/fs/incfs/data_mgmt.c b/fs/incfs/data_mgmt.c
 new file mode 100644
 --- /dev/null
 +++ b/fs/incfs/data_mgmt.c
-@@ -0,0 +1,1890 @@
+@@ -0,0 +1,1892 @@
 +// SPDX-License-Identifier: GPL-2.0
 +/*
 + * Copyright 2019 Google LLC
@@ -1018,6 +1018,7 @@ new file mode 100644
 +
 +			memcpy(stored_digest, addr + hash_offset_in_block[lvl],
 +			       digest_size);
++
 +			kunmap_atomic(addr);
 +			put_page(page);
 +			continue;
@@ -1065,6 +1066,7 @@ new file mode 100644
 +			memcpy(addr, buf, INCFS_DATA_FILE_BLOCK_SIZE);
 +			kunmap_atomic(addr);
 +			SetPageChecked(page);
++			SetPageUptodate(page);
 +			unlock_page(page);
 +			put_page(page);
 +		}
