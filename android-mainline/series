@@ -2,13 +2,14 @@
 # android-mainline patches
 #
 # Applies onto upstream dfdc1de64248b Linux v5.17-12686-gdfdc1de64248b
-# Matches android-mainline 0d9670519c6b8 ("Merge dfdc1de64248 ("Merge tag 'staging-5.18-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/gregkh/staging") into android-mainline")
+# Matches android-mainline 4f49a861af661 ("FROMLIST: staging: android: ashmem: remove usage of list iterator after the loop body")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch
 Revert-of-unittest-Disable-new-dtc-node_name_vs_property_name-and-interrupt_map-warnings.patch
 Revert-scsi-ufs-core-Add-a-compile-time-structure-size-check.patch
+Revert-staging-remove-ashmem.patch
 ANDROID-Revert-perf-core-Use-static_call-to-optimize-perf_guest_info_callbacks.patch
 _____ANNOTATION-pending-upstream_____.patch
 FROMLIST-fs-Generic-function-to-convert-iocb-to-rw-flags.patch
