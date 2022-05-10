@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream dfdc1de64248b Linux v5.17-12686-gdfdc1de64248b
-# Matches android-mainline 4f49a861af661 ("FROMLIST: staging: android: ashmem: remove usage of list iterator after the loop body")
+# Applies onto upstream 7203062171db6 Linux v5.17-12794-g7203062171db6
+# Matches android-mainline 7e9c0ae634860 ("Merge 7203062171db ("Merge tag 'tty-5.18-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/gregkh/tty") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
