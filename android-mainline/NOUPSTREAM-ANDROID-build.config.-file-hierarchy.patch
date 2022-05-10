@@ -20,8 +20,8 @@ Change-Id: I273c3968b70daaf60fd01106fb388475a8645c97
  build.config.allmodconfig.x86_64  |  4 ++++
  build.config.amlogic              | 34 +++++++++++++++++++++++++++++++
  build.config.arm                  | 13 ++++++++++++
- build.config.common               | 17 ++++++++++++++++
- build.config.constants            |  1 +
+ build.config.common               | 16 +++++++++++++++
+ build.config.constants            |  2 ++
  build.config.db845c               | 20 ++++++++++++++++++
  build.config.gki                  |  6 ++++++
  build.config.gki-debug.aarch64    |  3 +++
@@ -193,10 +193,9 @@ diff --git a/build.config.common b/build.config.common
 new file mode 100644
 --- /dev/null
 +++ b/build.config.common
-@@ -0,0 +1,17 @@
+@@ -0,0 +1,16 @@
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.constants
 +
-+BRANCH=android-mainline
 +KMI_GENERATION=0
 +
 +LLVM=1
@@ -215,7 +214,8 @@ diff --git a/build.config.constants b/build.config.constants
 new file mode 100644
 --- /dev/null
 +++ b/build.config.constants
-@@ -0,0 +1 @@
+@@ -0,0 +1,2 @@
++BRANCH=android-mainline
 +CLANG_VERSION=r450784b
 diff --git a/build.config.db845c b/build.config.db845c
 new file mode 100644
