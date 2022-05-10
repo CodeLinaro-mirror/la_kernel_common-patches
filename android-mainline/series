@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream d0d642a5d365b Linux v5.17-13788-gd0d642a5d365b
-# Matches android-mainline 9b516bbc18e9b ("Revert "ANDROID: mm: Create vendor hooks to control ZONE_MOVABLE allocations"")
+# Applies onto upstream cda4351252e71 Linux v5.17-13890-gcda4351252e71
+# Matches android-mainline 5f270dfe069fe ("Merge cda4351252e7 ("Merge tag 'folio-5.18d' of git://git.infradead.org/users/willy/pagecache") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
