@@ -53,7 +53,7 @@ diff --git a/Makefile b/Makefile
  # Kbuild will save output files in the current working directory.
  # This does not need to match to the root of the kernel source tree.
  #
-@@ -674,11 +688,13 @@ drivers-y	+= virt/
+@@ -680,11 +694,13 @@ drivers-y	+= virt/
  libs-y		:= lib/
  endif # KBUILD_EXTMOD
  
@@ -67,7 +67,7 @@ diff --git a/Makefile b/Makefile
  
  CFLAGS_GCOV	:= -fprofile-arcs -ftest-coverage
  ifdef CONFIG_CC_IS_GCC
-@@ -1193,8 +1209,10 @@ cmd_link-vmlinux =                                                 \
+@@ -1199,8 +1215,10 @@ cmd_link-vmlinux =                                                 \
  	$(CONFIG_SHELL) $< "$(LD)" "$(KBUILD_LDFLAGS)" "$(LDFLAGS_vmlinux)";    \
  	$(if $(ARCH_POSTLINK), $(MAKE) -f $(ARCH_POSTLINK) $@, true)
  
@@ -78,7 +78,7 @@ diff --git a/Makefile b/Makefile
  
  targets := vmlinux
  
-@@ -1436,7 +1454,9 @@ endif
+@@ -1442,7 +1460,9 @@ endif
  # using awk while concatenating to the final file.
  
  PHONY += modules
@@ -89,7 +89,7 @@ diff --git a/Makefile b/Makefile
  
  cmd_modules_order = $(AWK) '!x[$$0]++' $(real-prereqs) > $@
  
-@@ -1481,8 +1501,8 @@ __modinst_pre:
+@@ -1487,8 +1507,8 @@ __modinst_pre:
  		ln -s $(CURDIR) $(MODLIB)/build ; \
  	fi
  	@sed 's:^:kernel/:' modules.order > $(MODLIB)/modules.order
@@ -100,7 +100,7 @@ diff --git a/Makefile b/Makefile
  
  endif # CONFIG_MODULES
  
-@@ -1769,7 +1789,7 @@ modules_check: $(MODORDER)
+@@ -1775,7 +1795,7 @@ modules_check: $(MODORDER)
  
  quiet_cmd_depmod = DEPMOD  $(MODLIB)
        cmd_depmod = $(CONFIG_SHELL) $(srctree)/scripts/depmod.sh $(DEPMOD) \
@@ -109,7 +109,7 @@ diff --git a/Makefile b/Makefile
  
  modules_install:
  	$(Q)$(MAKE) -f $(srctree)/scripts/Makefile.modinst
-@@ -1848,7 +1868,7 @@ descend: $(build-dirs)
+@@ -1854,7 +1874,7 @@ descend: $(build-dirs)
  $(build-dirs): prepare
  	$(Q)$(MAKE) $(build)=$@ \
  	single-build=$(if $(filter-out $@/, $(filter $@/%, $(KBUILD_SINGLE_TARGETS))),1) \
