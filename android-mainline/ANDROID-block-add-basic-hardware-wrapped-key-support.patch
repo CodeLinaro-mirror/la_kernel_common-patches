@@ -294,7 +294,7 @@ diff --git a/block/blk-crypto-fallback.c b/block/blk-crypto-fallback.c
  
  static void blk_crypto_fallback_evict_keyslot(unsigned int slot)
  {
-@@ -538,7 +538,7 @@ static int blk_crypto_fallback_init(void)
+@@ -539,7 +539,7 @@ static int blk_crypto_fallback_init(void)
  	if (blk_crypto_fallback_inited)
  		return 0;
  
@@ -303,7 +303,7 @@ diff --git a/block/blk-crypto-fallback.c b/block/blk-crypto-fallback.c
  
  	err = bioset_init(&crypto_bio_split, 64, 0, 0);
  	if (err)
-@@ -551,6 +551,7 @@ static int blk_crypto_fallback_init(void)
+@@ -552,6 +552,7 @@ static int blk_crypto_fallback_init(void)
  
  	profile->ll_ops = blk_crypto_fallback_ll_ops;
  	profile->max_dun_bytes_supported = BLK_CRYPTO_MAX_IV_SIZE;
