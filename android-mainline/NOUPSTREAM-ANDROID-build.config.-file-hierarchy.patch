@@ -27,7 +27,7 @@ Change-Id: I273c3968b70daaf60fd01106fb388475a8645c97
  build.config.gki                  |  6 ++++++
  build.config.gki-debug.aarch64    |  3 +++
  build.config.gki-debug.x86_64     |  3 +++
- build.config.gki.aarch64          | 16 +++++++++++++++
+ build.config.gki.aarch64          | 20 ++++++++++++++++++
  build.config.gki.x86_64           |  8 ++++++++
  build.config.gki_kasan            | 22 ++++++++++++++++++++
  build.config.gki_kasan.aarch64    |  3 +++
@@ -38,7 +38,7 @@ Change-Id: I273c3968b70daaf60fd01106fb388475a8645c97
  build.config.khwasan              | 17 ++++++++++++++++
  build.config.rockpi4              | 21 +++++++++++++++++++
  build.config.x86_64               | 16 +++++++++++++++
- 26 files changed, 274 insertions(+), 1 deletion(-)
+ 26 files changed, 278 insertions(+), 1 deletion(-)
  create mode 100644 android/gki_system_dlkm_modules
  create mode 100644 build.config.aarch64
  create mode 100644 build.config.allmodconfig
@@ -286,7 +286,7 @@ diff --git a/build.config.gki.aarch64 b/build.config.gki.aarch64
 new file mode 100644
 --- /dev/null
 +++ b/build.config.gki.aarch64
-@@ -0,0 +1,16 @@
+@@ -0,0 +1,20 @@
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.common
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.aarch64
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.gki
@@ -303,6 +303,10 @@ new file mode 100644
 +MODULES_LIST=${ROOT_DIR}/${KERNEL_DIR}/android/gki_system_dlkm_modules
 +
 +BUILD_GKI_CERTIFICATION_TOOLS=1
++
++BUILD_GKI_ARTIFACTS=1
++BUILD_GKI_BOOT_IMG_SIZE=67108864
++BUILD_GKI_BOOT_IMG_LZ4_SIZE=53477376
 diff --git a/build.config.gki.x86_64 b/build.config.gki.x86_64
 new file mode 100644
 --- /dev/null
