@@ -24,8 +24,8 @@ Signed-off-by: Chris Redpath <chris.redpath@arm.com>
   sysctl knob ]
 Signed-off-by: Quentin Perret <quentin.perret@arm.com>
 ---
- kernel/sched/fair.c | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+ kernel/sched/fair.c | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
 diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
 --- a/kernel/sched/fair.c
@@ -39,13 +39,14 @@ diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
  {
  	unsigned long prev_delta = ULONG_MAX, best_delta = ULONG_MAX;
  	struct root_domain *rd = cpu_rq(smp_processor_id())->rd;
-@@ -6796,6 +6796,13 @@ static int find_energy_efficient_cpu(struct task_struct *p, int prev_cpu)
+@@ -6796,6 +6796,14 @@ static int find_energy_efficient_cpu(struct task_struct *p, int prev_cpu)
  	if (!pd || READ_ONCE(rd->overutilized))
  		goto unlock;
  
 +	cpu = smp_processor_id();
 +	if (sync && cpu_rq(cpu)->nr_running == 1 &&
-+	    cpumask_test_cpu(cpu, p->cpus_ptr)) {
++	    cpumask_test_cpu(cpu, p->cpus_ptr) &&
++	    task_fits_capacity(p, capacity_of(cpu))) {
 +		rcu_read_unlock();
 +		return cpu;
 +	}
@@ -53,7 +54,7 @@ diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
  	/*
  	 * Energy-aware wake-up happens on the lowest sched_domain starting
  	 * from sd_asym_cpucapacity spanning over this_cpu and prev_cpu.
-@@ -6926,7 +6933,7 @@ select_task_rq_fair(struct task_struct *p, int prev_cpu, int wake_flags)
+@@ -6926,7 +6934,7 @@ select_task_rq_fair(struct task_struct *p, int prev_cpu, int wake_flags)
  		record_wakee(p);
  
  		if (sched_energy_enabled()) {

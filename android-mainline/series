@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 5b828263b180c Linux v5.18-678-g5b828263b180c
-# Matches android-mainline b53bc74c6c1b6 ("Revert "ANDROID: cpu-hotplug: Always use real time scheduling when hotplugging a CPU"")
+# Applies onto upstream 3a755ebcc2557 Linux v5.18-713-g3a755ebcc2557
+# Matches android-mainline ff07771b52670 ("Merge 3a755ebcc255 ("Merge tag 'x86_tdx_for_v5.19_rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
