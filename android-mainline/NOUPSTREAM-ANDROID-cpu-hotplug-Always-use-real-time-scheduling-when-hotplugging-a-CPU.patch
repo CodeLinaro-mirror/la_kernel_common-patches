@@ -48,7 +48,7 @@ diff --git a/kernel/cpu.c b/kernel/cpu.c
  
  #include <trace/events/power.h>
  #define CREATE_TRACE_POINTS
-@@ -1320,6 +1321,25 @@ void cpuhp_online_idle(enum cpuhp_state state)
+@@ -1324,6 +1325,25 @@ void cpuhp_online_idle(enum cpuhp_state state)
  	complete_ap_thread(st, true);
  }
  
@@ -74,7 +74,7 @@ diff --git a/kernel/cpu.c b/kernel/cpu.c
  /* Requires cpu_add_remove_lock to be held */
  static int _cpu_up(unsigned int cpu, int tasks_frozen, enum cpuhp_state target)
  {
-@@ -1384,6 +1404,7 @@ static int _cpu_up(unsigned int cpu, int tasks_frozen, enum cpuhp_state target)
+@@ -1388,6 +1408,7 @@ static int _cpu_up(unsigned int cpu, int tasks_frozen, enum cpuhp_state target)
  static int cpu_up(unsigned int cpu, enum cpuhp_state target)
  {
  	int err = 0;
@@ -82,7 +82,7 @@ diff --git a/kernel/cpu.c b/kernel/cpu.c
  
  	if (!cpu_possible(cpu)) {
  		pr_err("can't online cpu %d because it is not configured as may-hotadd at boot time\n",
-@@ -1394,9 +1415,21 @@ static int cpu_up(unsigned int cpu, enum cpuhp_state target)
+@@ -1398,9 +1419,21 @@ static int cpu_up(unsigned int cpu, enum cpuhp_state target)
  		return -EINVAL;
  	}
  
@@ -105,7 +105,7 @@ diff --git a/kernel/cpu.c b/kernel/cpu.c
  
  	cpu_maps_update_begin();
  
-@@ -1412,6 +1445,14 @@ static int cpu_up(unsigned int cpu, enum cpuhp_state target)
+@@ -1416,6 +1449,14 @@ static int cpu_up(unsigned int cpu, enum cpuhp_state target)
  	err = _cpu_up(cpu, 0, target);
  out:
  	cpu_maps_update_done();
