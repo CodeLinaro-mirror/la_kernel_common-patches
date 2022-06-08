@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 28c8f9fe94c4e Linux v5.18-520-g28c8f9fe94c4e
-# Matches android-mainline a91662ffdcc3b ("Merge 28c8f9fe94c4 ("Merge tag 'smp-core-2022-05-23' of git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip") into android-mainline")
+# Matches android-mainline 3d41a21a35d3d ("ANDROID: irq-gic-v3: remove all out-of-tree changes")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -179,7 +179,6 @@ NOUPSTREAM-ANDROID-arm-allow-hooks-into-ipi.patch
 NOUPSTREAM-ANDROID-base-Drivers-Base-related-exports.patch
 NOUPSTREAM-ANDROID-cpuidle-governor-export-cpuidle-governor-functions.patch
 NOUPSTREAM-ANDROID-pcie-dwc-driver-export-dw_handle_msi_irq.patch
-NOUPSTREAM-ANDROID-gic-v3-Export-gic_resume-for-vendor-GIC-enhancements.patch
 NOUPSTREAM-ANDROID-block-export-symbols-needed-for-modules-to-use-inline-crypto.patch
 ANDROID-binder-Export-binder_transaction_received-trace-point.patch
 ANDROID-cpufreq-Export-cpu_frequency_limits-tracepoint.patch

@@ -40,8 +40,6 @@ Change-Id: Ia88e6af11dd94fe475c464eb30a6e5e1e24c938b
  include/trace/hooks/epoch.h         | 1 -
  include/trace/hooks/fpsimd.h        | 1 -
  include/trace/hooks/ftrace_dump.h   | 1 -
- include/trace/hooks/gic.h           | 1 -
- include/trace/hooks/gic_v3.h        | 1 -
  include/trace/hooks/iommu.h         | 1 -
  include/trace/hooks/memory.h        | 1 -
  include/trace/hooks/mm.h            | 1 -
@@ -62,7 +60,7 @@ Change-Id: Ia88e6af11dd94fe475c464eb30a6e5e1e24c938b
  include/trace/hooks/vendor_hooks.h  | 2 ++
  include/trace/hooks/vmscan.h        | 1 -
  include/trace/hooks/wqlockup.h      | 1 -
- 34 files changed, 3 insertions(+), 32 deletions(-)
+ 32 files changed, 3 insertions(+), 30 deletions(-)
 
 diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
 --- a/drivers/android/vendor_hooks.c
@@ -196,28 +194,6 @@ diff --git a/include/trace/hooks/ftrace_dump.h b/include/trace/hooks/ftrace_dump
  #include <trace/hooks/vendor_hooks.h>
  
  #if defined(CONFIG_TRACEPOINTS) && defined(CONFIG_ANDROID_VENDOR_HOOKS)
-diff --git a/include/trace/hooks/gic.h b/include/trace/hooks/gic.h
---- a/include/trace/hooks/gic.h
-+++ b/include/trace/hooks/gic.h
-@@ -9,7 +9,6 @@
- 
- #include <linux/irqdomain.h>
- 
--#include <linux/tracepoint.h>
- #include <trace/hooks/vendor_hooks.h>
- 
- DECLARE_HOOK(android_vh_gic_resume,
-diff --git a/include/trace/hooks/gic_v3.h b/include/trace/hooks/gic_v3.h
---- a/include/trace/hooks/gic_v3.h
-+++ b/include/trace/hooks/gic_v3.h
-@@ -4,7 +4,6 @@
- #define TRACE_INCLUDE_PATH trace/hooks
- #if !defined(_TRACE_HOOK_GIC_V3_H) || defined(TRACE_HEADER_MULTI_READ)
- #define _TRACE_HOOK_GIC_V3_H
--#include <linux/tracepoint.h>
- #include <trace/hooks/vendor_hooks.h>
- /*
-  * Following tracepoints are not exported in tracefs and provide a
 diff --git a/include/trace/hooks/iommu.h b/include/trace/hooks/iommu.h
 --- a/include/trace/hooks/iommu.h
 +++ b/include/trace/hooks/iommu.h

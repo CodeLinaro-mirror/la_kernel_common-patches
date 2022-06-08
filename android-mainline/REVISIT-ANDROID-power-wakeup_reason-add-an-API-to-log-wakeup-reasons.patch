@@ -36,7 +36,6 @@ Signed-off-by: Lee Jones <lee.jones@linaro.org>
  drivers/base/power/main.c                     |  11 +
  drivers/base/power/wakeup.c                   |  54 ++-
  drivers/base/syscore.c                        |   5 +-
- drivers/irqchip/irq-gic-v3.c                  |   3 +
  include/linux/suspend.h                       |   1 +
  include/linux/wakeup_reason.h                 |  37 ++
  kernel/irq/chip.c                             |  17 +-
@@ -44,7 +43,7 @@ Signed-off-by: Lee Jones <lee.jones@linaro.org>
  kernel/power/process.c                        |  13 +-
  kernel/power/suspend.c                        |  19 +-
  kernel/power/wakeup_reason.c                  | 438 ++++++++++++++++++
- 12 files changed, 605 insertions(+), 10 deletions(-)
+ 11 files changed, 602 insertions(+), 10 deletions(-)
  create mode 100644 Documentation/ABI/testing/sysfs-kernel-wakeup_reasons
  create mode 100644 include/linux/wakeup_reason.h
  create mode 100644 kernel/power/wakeup_reason.c
@@ -235,26 +234,6 @@ diff --git a/drivers/base/syscore.c b/drivers/base/syscore.c
  
  	list_for_each_entry_continue(ops, &syscore_ops_list, node)
  		if (ops->resume)
-diff --git a/drivers/irqchip/irq-gic-v3.c b/drivers/irqchip/irq-gic-v3.c
---- a/drivers/irqchip/irq-gic-v3.c
-+++ b/drivers/irqchip/irq-gic-v3.c
-@@ -18,6 +18,8 @@
- #include <linux/percpu.h>
- #include <linux/refcount.h>
- #include <linux/slab.h>
-+#include <linux/wakeup_reason.h>
-+
- 
- #include <linux/irqchip.h>
- #include <linux/irqchip/arm-gic-common.h>
-@@ -730,6 +732,7 @@ static asmlinkage void __exception_irq_entry gic_handle_irq(struct pt_regs *regs
- 
- 	if (generic_handle_domain_irq(gic_data.domain, irqnr)) {
- 		WARN_ONCE(true, "Unexpected interrupt received!\n");
-+		log_abnormal_wakeup_reason("unexpected HW IRQ %u", irqnr);
- 		gic_deactivate_unhandled(irqnr);
- 	}
- }
 diff --git a/include/linux/suspend.h b/include/linux/suspend.h
 --- a/include/linux/suspend.h
 +++ b/include/linux/suspend.h
