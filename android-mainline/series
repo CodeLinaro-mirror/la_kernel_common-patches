@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream c5eb0a61238dd Linux v5.18-rc6
-# Matches android-mainline 03ca2deb910c6 ("ANDROID: GKI: Document GKI KUnit differences")
+# Applies onto upstream feb9c5e19e913 Linux v5.18-rc6-9-gfeb9c5e19e913
+# Matches android-mainline 25eb77e14a2b8 ("Merge feb9c5e19e91 ("Merge tag 'for_linus' of git://git.kernel.org/pub/scm/linux/kernel/git/mst/vhost") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
