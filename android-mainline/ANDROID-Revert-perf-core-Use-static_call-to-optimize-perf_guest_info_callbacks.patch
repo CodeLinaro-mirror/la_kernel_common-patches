@@ -53,7 +53,7 @@ Change-Id: I2951676ca4cce5e55461a71a670b35f9af41ba4e
 diff --git a/include/linux/perf_event.h b/include/linux/perf_event.h
 --- a/include/linux/perf_event.h
 +++ b/include/linux/perf_event.h
-@@ -1246,22 +1246,40 @@ extern void perf_event_bpf_event(struct bpf_prog *prog,
+@@ -1262,22 +1262,40 @@ extern void perf_event_bpf_event(struct bpf_prog *prog,
  
  #ifdef CONFIG_GUEST_PERF_EVENTS
  extern struct perf_guest_info_callbacks __rcu *perf_guest_cbs;
