@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream af2d861d4cd2a Linux v5.18-rc4
-# Matches android-mainline e27e73a48bc60 ("Merge 5.18-rc4 into android-mainline")
+# Matches android-mainline 9aba4987efeda ("ANDROID: fix KCFLAGS override by __ANDROID_COMMON_KERNEL__")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -63,6 +63,7 @@ NOUPSTREAM-ANDROID-cpu-hotplug-Always-use-real-time-scheduling-when-hotplugging-
 NOUPSTREAM-ANDROID-sched-gki-add-padding-to-some-structs-to-support-WALT.patch
 NOUPSTREAM-ANDROID-cpuset-Make-cpusets-restore-on-hotplug.patch
 NOUPSTREAM-ANDROID-sched-Track-wake_q-length.patch
+ANDROID-sched-rt-Add-support-for-rt-sync-wakeups.patch
 ANDROID-add-kernel-sched-android.h.patch
 _____ANNOTATION-uid_sys_stats-support_____.patch
 ANDROID-uid_cputime-Adds-accounting-for-the-cputimes-per-uid.patch

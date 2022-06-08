@@ -9,9 +9,11 @@ Add vendor hook for gic-v3 resume to allow vendor GIC enhancement.
 
 Squash
   NOUPSTREAM: ANDROID: gic-v3: Add vendor hook to GIC v3
+  ANDROID: gic-v3: Update vendor hook to set affinity in GIC v3
 
 Bug: 168730134
 Bug: 172637074
+Bug: 180471389
 Change-Id: Id3298715355c8f592f58393db6aa903b18dd812c
 Signed-off-by: Elliot Berman <eberman@codeaurora.org>
 ---
@@ -97,7 +99,7 @@ diff --git a/drivers/irqchip/irq-gic-v3.c b/drivers/irqchip/irq-gic-v3.c
  	reg = gic_dist_base(d) + offset + (index * 8);
  	val = gic_mpidr_to_affinity(cpu_logical_map(cpu));
  
-+	trace_android_vh_gic_v3_set_affinity(d, mask_val, &val);
++	trace_android_vh_gic_v3_set_affinity(d, mask_val, &val, force, gic_dist_base(d));
  	gic_write_irouter(val, reg);
  
  	/*
@@ -186,8 +188,8 @@ new file mode 100644
 +	TP_ARGS(irq, offset, affinity));
 +DECLARE_HOOK(android_vh_gic_v3_set_affinity,
 +	TP_PROTO(struct irq_data *d, const struct cpumask *mask_val,
-+		 u64 *affinity),
-+	TP_ARGS(d, mask_val, affinity));
++		 u64 *affinity, bool force, void __iomem *base),
++	TP_ARGS(d, mask_val, affinity, force, base));
 +
 +#endif /* _TRACE_HOOK_GIC_V3_H */
 +/* This part must be outside protection */
