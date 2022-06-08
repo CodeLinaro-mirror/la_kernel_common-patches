@@ -1,0 +1,39 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Will McVicker <willmcvicker@google.com>
+Date: Fri, 27 May 2022 15:12:50 -0700
+Subject: ANDROID: PCI: dwc: revert dwc 32-bit DMA mask for MSI address
+ requirement
+
+This reverts commit 99e629f14b47 ("PCI: dwc: Fix inverted condition of
+DMA mask setup warning") and commit 660c486590aa ("PCI: dwc: Set 32-bit
+DMA mask for MSI target address allocation") in order to fix DW PCIe
+host init issues on devices that support greater than 32-bit MSI target
+address allocations. The bug was reported in [1] and the fix is
+currently under review [2]. This change should be reverted once the
+proper fix has merged upstream.
+
+[1] https://lore.kernel.org/all/Yo0soniFborDl7+C@google.com/
+[2] https://lore.kernel.org/all/20220525223316.388490-1-willmcvicker@google.com/
+
+Bug: 232293973
+Signed-off-by: Will McVicker <willmcvicker@google.com>
+Change-Id: I2820743bbcbc09bfe4e12832b155e86997ef5cae
+(cherry picked from commit e43c6c73302b4217e1df36d660c4f8af05b66551)
+---
+ drivers/pci/controller/dwc/pcie-designware-host.c | 4 ----
+ 1 file changed, 4 deletions(-)
+
+diff --git a/drivers/pci/controller/dwc/pcie-designware-host.c b/drivers/pci/controller/dwc/pcie-designware-host.c
+--- a/drivers/pci/controller/dwc/pcie-designware-host.c
++++ b/drivers/pci/controller/dwc/pcie-designware-host.c
+@@ -388,10 +388,6 @@ int dw_pcie_host_init(struct pcie_port *pp)
+ 							    dw_chained_msi_isr,
+ 							    pp);
+ 
+-			ret = dma_set_mask(pci->dev, DMA_BIT_MASK(32));
+-			if (ret)
+-				dev_warn(pci->dev, "Failed to set DMA mask to 32-bit. Devices with only 32-bit MSI support may not work properly\n");
+-
+ 			pp->msi_data = dma_map_single_attrs(pci->dev, &pp->msi_msg,
+ 						      sizeof(pp->msi_msg),
+ 						      DMA_FROM_DEVICE,

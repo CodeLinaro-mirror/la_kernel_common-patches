@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 1e57930e9f408 Linux v5.18-161-g1e57930e9f408
-# Matches android-mainline b2cbe64589e25 ("Merge 1e57930e9f40 ("Merge tag 'rcu.2022.05.19a' of git://git.kernel.org/pub/scm/linux/kernel/git/paulmck/linux-rcu") into android-mainline")
+# Matches android-mainline a2f67957845c5 ("ANDROID: init_task: Init android vendor and oem data")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -29,6 +29,7 @@ FROMLIST-sign-file-Use-OpenSSL-provided-define-to-compile-out-deprecated-APIs.pa
 FROMLIST-kbuild-install-the-modules.order-for-external-modules.patch
 FROMLIST-fuse-give-wakeup-hints-to-the-scheduler.patch
 FROMLIST-net-uapi-remove-inclusion-of-arpa-inet.h.patch
+ANDROID-PCI-dwc-revert-dwc-32-bit-DMA-mask-for-MSI-address-requirement.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 _____ANNOTATION-kbuild-changes_____.patch
@@ -145,6 +146,7 @@ ANDROID-virt_wifi-Add-data-ops-for-scan-data-simulation.patch
 NOUPSTREAM-ANDROID-Unconditionally-create-bridge-tracepoints.patch
 ANDROID-Temporarily-disable-XFRM_USER_COMPAT-filtering.patch
 ANDROID-netfilter-xt_IDLETIMER-Add-new-netlink-msg-type.patch
+ANDROID-uapi-icmp-Bionic-compat-with-__unused.patch
 _____ANNOTATION-hardware-wrapped-key-support_____.patch
 _____ANNOTATION-Android-vendor-hooks_____.patch
 NOUPSTREAM-ANDROID-GKI-add-android_vendor.h.patch

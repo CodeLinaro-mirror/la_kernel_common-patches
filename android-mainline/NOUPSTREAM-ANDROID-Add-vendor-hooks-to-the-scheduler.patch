@@ -44,6 +44,7 @@ Bug: 170507972
 Bug: 180859906
 Bug: 170508405
 Bug: 191973176
+Bug: 207739506
 
 Change-Id: I926458b0a911d564e5932e200125b12406c2deee
 Signed-off-by: Park Bumgyu <bumgyu.park@samsung.com>
@@ -75,6 +76,7 @@ Signed-off-by: Park Bumgyu <bumgyu.park@samsung.com>
     ANDROID: sched: Add vendor hook for uclamp_eff_get
     ANDROID: sched: Add vendor hook for util_est_update
     ANDROID: sched: Add trace for __setscheduler_uclamp
+    ANDROID: init_task: Init android vendor and oem data
 Signed-off-by: Lee Jones <lee.jones@linaro.org>
 ---
  drivers/android/vendor_hooks.c     |  50 ++++++
@@ -82,13 +84,14 @@ Signed-off-by: Lee Jones <lee.jones@linaro.org>
  include/linux/sched.h              |   1 +
  include/trace/hooks/sched.h        | 247 +++++++++++++++++++++++++++++
  include/trace/hooks/vendor_hooks.h |   9 ++
- kernel/fork.c                      |   3 +
+ init/init_task.c                   |   2 +
+ kernel/fork.c                      |   5 +
  kernel/sched/core.c                |  71 ++++++++-
  kernel/sched/fair.c                | 128 +++++++++++++--
  kernel/sched/rt.c                  |  32 +++-
  kernel/sched/sched.h               |   1 +
  kernel/sched/topology.c            |  11 +-
- 11 files changed, 541 insertions(+), 20 deletions(-)
+ 12 files changed, 545 insertions(+), 20 deletions(-)
  create mode 100644 include/trace/hooks/sched.h
 
 diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
@@ -463,6 +466,18 @@ diff --git a/include/trace/hooks/vendor_hooks.h b/include/trace/hooks/vendor_hoo
 +#define DECLARE_RESTRICTED_HOOK(name, proto, args, cond)		\
 +	DECLARE_EVENT_NOP(name, PARAMS(proto), PARAMS(args))
 +#endif
+diff --git a/init/init_task.c b/init/init_task.c
+--- a/init/init_task.c
++++ b/init/init_task.c
+@@ -209,6 +209,8 @@ struct task_struct init_task
+ #ifdef CONFIG_SECCOMP_FILTER
+ 	.seccomp	= { .filter_count = ATOMIC_INIT(0) },
+ #endif
++	.android_vendor_data1 = {0, },
++	.android_oem_data1 = {0, },
+ };
+ EXPORT_SYMBOL(init_task);
+ 
 diff --git a/kernel/fork.c b/kernel/fork.c
 --- a/kernel/fork.c
 +++ b/kernel/fork.c
@@ -483,6 +498,15 @@ diff --git a/kernel/fork.c b/kernel/fork.c
  #ifndef CONFIG_THREAD_INFO_IN_TASK
  	/*
  	 * The task is finally done with both the stack and thread_info,
+@@ -1048,6 +1051,8 @@ static struct task_struct *dup_task_struct(struct task_struct *orig, int node)
+ #ifdef CONFIG_MEMCG
+ 	tsk->active_memcg = NULL;
+ #endif
++	memset(&tsk->android_vendor_data1, 0, sizeof(tsk->android_vendor_data1));
++	memset(&tsk->android_oem_data1, 0, sizeof(tsk->android_oem_data1));
+ 	return tsk;
+ 
+ free_stack:
 diff --git a/kernel/sched/core.c b/kernel/sched/core.c
 --- a/kernel/sched/core.c
 +++ b/kernel/sched/core.c
