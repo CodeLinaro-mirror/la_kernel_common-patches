@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 28c8f9fe94c4e Linux v5.18-520-g28c8f9fe94c4e
-# Matches android-mainline 3d41a21a35d3d ("ANDROID: irq-gic-v3: remove all out-of-tree changes")
+# Applies onto upstream fcfde8a7cf6d5 Linux v5.18-565-gfcfde8a7cf6d5
+# Matches android-mainline bf3b3ff13c7b4 ("Merge fcfde8a7cf6d ("Merge tag 'irq-core-2022-05-23' of git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
