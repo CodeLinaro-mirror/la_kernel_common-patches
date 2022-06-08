@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 42226c989789d Linux v5.18-rc7
-# Matches android-mainline c0c8e7cc91600 ("Merge tag 'v5.18-rc7' into android-mainline")
+# Matches android-mainline ff10ffd961b32 ("ANDROID: kernel: fix debug_kinfo set twice crash issue")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch

@@ -23,9 +23,9 @@ Signed-off-by: Lee Jones <lee.jones@linaro.org>
 ---
  drivers/android/Kconfig       |  11 ++
  drivers/android/Makefile      |   1 +
- drivers/android/debug_kinfo.c | 199 ++++++++++++++++++++++++++++++++++
+ drivers/android/debug_kinfo.c | 198 ++++++++++++++++++++++++++++++++++
  drivers/android/debug_kinfo.h |  71 ++++++++++++
- 4 files changed, 282 insertions(+)
+ 4 files changed, 281 insertions(+)
  create mode 100644 drivers/android/debug_kinfo.c
  create mode 100644 drivers/android/debug_kinfo.h
 
@@ -62,7 +62,7 @@ diff --git a/drivers/android/debug_kinfo.c b/drivers/android/debug_kinfo.c
 new file mode 100644
 --- /dev/null
 +++ b/drivers/android/debug_kinfo.c
-@@ -0,0 +1,199 @@
+@@ -0,0 +1,198 @@
 +// SPDX-License-Identifier: GPL-2.0
 +/*
 + * debug_kinfo.c - backup kernel information for bootloader usage
@@ -146,7 +146,6 @@ new file mode 100644
 +	}
 +
 +Exit:
-+	vunmap(all_info_addr);
 +	return ret;
 +}
 +
