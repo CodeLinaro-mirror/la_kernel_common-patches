@@ -22,7 +22,7 @@ Signed-off-by: Stephen Dickey <quic_dickey@quicinc.com>
 diff --git a/kernel/sched/core.c b/kernel/sched/core.c
 --- a/kernel/sched/core.c
 +++ b/kernel/sched/core.c
-@@ -3664,6 +3664,9 @@ ttwu_do_activate(struct rq *rq, struct task_struct *p, int wake_flags,
+@@ -3667,6 +3667,9 @@ ttwu_do_activate(struct rq *rq, struct task_struct *p, int wake_flags,
  {
  	int en_flags = ENQUEUE_WAKEUP | ENQUEUE_NOCLOCK;
  
@@ -35,7 +35,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
 diff --git a/kernel/sched/rt.c b/kernel/sched/rt.c
 --- a/kernel/sched/rt.c
 +++ b/kernel/sched/rt.c
-@@ -1478,6 +1478,27 @@ static void dequeue_rt_entity(struct sched_rt_entity *rt_se, unsigned int flags)
+@@ -1479,6 +1479,27 @@ static void dequeue_rt_entity(struct sched_rt_entity *rt_se, unsigned int flags)
  	enqueue_top_rt_rq(&rq->rt);
  }
  
@@ -63,7 +63,7 @@ diff --git a/kernel/sched/rt.c b/kernel/sched/rt.c
  /*
   * Adding/removing a task to/from a priority array:
   */
-@@ -1485,6 +1506,7 @@ static void
+@@ -1486,6 +1507,7 @@ static void
  enqueue_task_rt(struct rq *rq, struct task_struct *p, int flags)
  {
  	struct sched_rt_entity *rt_se = &p->rt;
@@ -71,7 +71,7 @@ diff --git a/kernel/sched/rt.c b/kernel/sched/rt.c
  
  	if (flags & ENQUEUE_WAKEUP)
  		rt_se->timeout = 0;
-@@ -1494,7 +1516,8 @@ enqueue_task_rt(struct rq *rq, struct task_struct *p, int flags)
+@@ -1495,7 +1517,8 @@ enqueue_task_rt(struct rq *rq, struct task_struct *p, int flags)
  
  	enqueue_rt_entity(rt_se, flags);
  
@@ -81,7 +81,7 @@ diff --git a/kernel/sched/rt.c b/kernel/sched/rt.c
  		enqueue_pushable_task(rq, p);
  }
  
-@@ -1550,7 +1573,10 @@ select_task_rq_rt(struct task_struct *p, int cpu, int flags)
+@@ -1551,7 +1574,10 @@ select_task_rq_rt(struct task_struct *p, int cpu, int flags)
  {
  	struct task_struct *curr;
  	struct rq *rq;
@@ -92,7 +92,7 @@ diff --git a/kernel/sched/rt.c b/kernel/sched/rt.c
  
  	/* For anything but wake ups, just return the task_cpu */
  	if (!(flags & (WF_TTWU | WF_FORK)))
-@@ -1560,6 +1586,8 @@ select_task_rq_rt(struct task_struct *p, int cpu, int flags)
+@@ -1561,6 +1587,8 @@ select_task_rq_rt(struct task_struct *p, int cpu, int flags)
  
  	rcu_read_lock();
  	curr = READ_ONCE(rq->curr); /* unlocked access */
@@ -101,7 +101,7 @@ diff --git a/kernel/sched/rt.c b/kernel/sched/rt.c
  
  	/*
  	 * If the current task on @p's runqueue is an RT task, then
-@@ -1591,6 +1619,15 @@ select_task_rq_rt(struct task_struct *p, int cpu, int flags)
+@@ -1592,6 +1620,15 @@ select_task_rq_rt(struct task_struct *p, int cpu, int flags)
  	       unlikely(rt_task(curr)) &&
  	       (curr->nr_cpus_allowed < 2 || curr->prio <= p->prio);
  
@@ -120,7 +120,7 @@ diff --git a/kernel/sched/rt.c b/kernel/sched/rt.c
 diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
 --- a/kernel/sched/sched.h
 +++ b/kernel/sched/sched.h
-@@ -2106,6 +2106,8 @@ extern const u32		sched_prio_to_wmult[40];
+@@ -2101,6 +2101,8 @@ extern const u32		sched_prio_to_wmult[40];
  #define ENQUEUE_MIGRATED	0x00
  #endif
  
