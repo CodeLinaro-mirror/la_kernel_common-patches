@@ -54,13 +54,12 @@ Change-Id: Ia88e6af11dd94fe475c464eb30a6e5e1e24c938b
  include/trace/hooks/sys.h           | 1 -
  include/trace/hooks/syscall_check.h | 1 -
  include/trace/hooks/sysrqcrash.h    | 1 -
- include/trace/hooks/timer.h         | 1 -
  include/trace/hooks/topology.h      | 1 -
  include/trace/hooks/ufshcd.h        | 1 -
  include/trace/hooks/vendor_hooks.h  | 2 ++
  include/trace/hooks/vmscan.h        | 1 -
  include/trace/hooks/wqlockup.h      | 1 -
- 32 files changed, 3 insertions(+), 30 deletions(-)
+ 31 files changed, 3 insertions(+), 29 deletions(-)
 
 diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
 --- a/drivers/android/vendor_hooks.c
@@ -348,17 +347,6 @@ diff --git a/include/trace/hooks/sysrqcrash.h b/include/trace/hooks/sysrqcrash.h
  #include <trace/hooks/vendor_hooks.h>
  /*
   * Following tracepoints are not exported in tracefs and provide a
-diff --git a/include/trace/hooks/timer.h b/include/trace/hooks/timer.h
---- a/include/trace/hooks/timer.h
-+++ b/include/trace/hooks/timer.h
-@@ -7,7 +7,6 @@
- #if !defined(_TRACE_HOOK_TIMER_H) || defined(TRACE_HEADER_MULTI_READ)
- #define _TRACE_HOOK_TIMER_H
- 
--#include <linux/tracepoint.h>
- #include <trace/hooks/vendor_hooks.h>
- 
- DECLARE_HOOK(android_vh_timer_calc_index,
 diff --git a/include/trace/hooks/topology.h b/include/trace/hooks/topology.h
 --- a/include/trace/hooks/topology.h
 +++ b/include/trace/hooks/topology.h

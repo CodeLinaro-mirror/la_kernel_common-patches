@@ -30,6 +30,7 @@ Squash:
   ANDROID: syscall_check: add vendor hook for bpf syscall
   ANDROID: Re-apply vendor hooks for information of blocked tasks
   ANDROID: Re-apply vendor hooks for rt_mutex information of blocked tasks
+  Revert "ANDROID: timer: Add vendor hook for timer calc index"
 
 Bug: 161400830
 Bug: 169374262
@@ -51,7 +52,7 @@ Bug: 216016261
 Signed-off-by: JianMin Liu <jian-min.liu@mediatek.com>
 Change-Id: I007a5e26f3db2adaeaf4e5ccea414ce7abfa83b8
 ---
- drivers/android/vendor_hooks.c      | 43 +++++++++++++++++++++++++
+ drivers/android/vendor_hooks.c      | 41 +++++++++++++++++++++++
  include/trace/hooks/cgroup.h        | 26 +++++++++++++++
  include/trace/hooks/creds.h         | 34 ++++++++++++++++++++
  include/trace/hooks/epoch.h         | 23 +++++++++++++
@@ -63,7 +64,6 @@ Change-Id: I007a5e26f3db2adaeaf4e5ccea414ce7abfa83b8
  include/trace/hooks/sched.h         |  9 ++++++
  include/trace/hooks/sys.h           | 17 ++++++++++
  include/trace/hooks/syscall_check.h |  5 +++
- include/trace/hooks/timer.h         | 19 +++++++++++
  include/trace/hooks/wqlockup.h      | 20 ++++++++++++
  kernel/bpf/syscall.c                |  4 +++
  kernel/cgroup/cgroup-internal.h     |  3 +-
@@ -77,11 +77,10 @@ Change-Id: I007a5e26f3db2adaeaf4e5ccea414ce7abfa83b8
  kernel/time/sched_clock.c           |  3 ++
  kernel/time/tick-common.c           |  2 ++
  kernel/time/tick-sched.c            |  5 ++-
- kernel/time/timer.c                 |  3 ++
  kernel/trace/trace.c                | 37 +++++++++++++++++++--
  kernel/trace/trace_preemptirq.c     | 40 ++++++++++++++++++-----
  kernel/workqueue.c                  |  5 +++
- 30 files changed, 510 insertions(+), 18 deletions(-)
+ 28 files changed, 486 insertions(+), 18 deletions(-)
  create mode 100644 include/trace/hooks/cgroup.h
  create mode 100644 include/trace/hooks/creds.h
  create mode 100644 include/trace/hooks/epoch.h
@@ -91,13 +90,12 @@ Change-Id: I007a5e26f3db2adaeaf4e5ccea414ce7abfa83b8
  create mode 100644 include/trace/hooks/preemptirq.h
  create mode 100644 include/trace/hooks/printk.h
  create mode 100644 include/trace/hooks/sys.h
- create mode 100644 include/trace/hooks/timer.h
  create mode 100644 include/trace/hooks/wqlockup.h
 
 diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
 --- a/drivers/android/vendor_hooks.c
 +++ b/drivers/android/vendor_hooks.c
-@@ -11,9 +11,21 @@
+@@ -11,9 +11,20 @@
  #include <trace/hooks/sched.h>
  #include <trace/hooks/fpsimd.h>
  #include <trace/hooks/mpam.h>
@@ -111,7 +109,6 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
 +#include <trace/hooks/sys.h>
  #include <trace/hooks/iommu.h>
 +#include <trace/hooks/net.h>
-+#include <trace/hooks/timer.h>
  #include <trace/hooks/vmscan.h>
 +#include <trace/hooks/creds.h>
 +#include <trace/hooks/memory.h>
@@ -119,7 +116,7 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
  #include <trace/hooks/syscall_check.h>
  
  /*
-@@ -35,8 +47,14 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_set_user_nice);
+@@ -35,8 +46,14 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_set_user_nice);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_setscheduler);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_is_fpsimd_save);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_mpam_set);
@@ -134,7 +131,7 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_sched_newidle_balance);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_sched_nohz_balancer_kick);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_sched_rebalance_domains);
-@@ -45,6 +63,11 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_migrate_queued_task);
+@@ -45,6 +62,11 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_migrate_queued_task);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_find_energy_efficient_cpu);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_cpu_overutilized);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_sched_setaffinity);
@@ -146,7 +143,7 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_cpu_cgroup_attach);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_cpu_cgroup_can_attach);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_cpu_cgroup_online);
-@@ -53,7 +76,18 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_ttwu_cond);
+@@ -53,7 +75,17 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_ttwu_cond);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_schedule_bug);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_sched_exec);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_em_cpu_energy);
@@ -160,12 +157,11 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_cgroup_attach);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_iommu_setup_dma_ops);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_ptype_head);
-+EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_timer_calc_index);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_cgroup_force_kthread_migration);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_check_preempt_tick);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_check_preempt_wakeup_ignore);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_replace_next_task_fair);
-@@ -70,7 +104,16 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_dequeue_entity);
+@@ -70,7 +102,16 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_dequeue_entity);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_entity_tick);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_enqueue_task_fair);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_dequeue_task_fair);
@@ -523,30 +519,6 @@ diff --git a/include/trace/hooks/syscall_check.h b/include/trace/hooks/syscall_c
  #endif /* _TRACE_HOOK_SYSCALL_CHECK_H */
  /* This part must be outside protection */
  #include <trace/define_trace.h>
-diff --git a/include/trace/hooks/timer.h b/include/trace/hooks/timer.h
-new file mode 100644
---- /dev/null
-+++ b/include/trace/hooks/timer.h
-@@ -0,0 +1,19 @@
-+/* SPDX-License-Identifier: GPL-2.0 */
-+#undef TRACE_SYSTEM
-+#define TRACE_SYSTEM timer
-+
-+#define TRACE_INCLUDE_PATH trace/hooks
-+
-+#if !defined(_TRACE_HOOK_TIMER_H) || defined(TRACE_HEADER_MULTI_READ)
-+#define _TRACE_HOOK_TIMER_H
-+
-+#include <linux/tracepoint.h>
-+#include <trace/hooks/vendor_hooks.h>
-+
-+DECLARE_HOOK(android_vh_timer_calc_index,
-+	TP_PROTO(unsigned int lvl, unsigned long *expires),
-+	TP_ARGS(lvl, expires));
-+
-+#endif /* _TRACE_HOOK_TIMER_H */
-+/* This part must be outside protection */
-+#include <trace/define_trace.h>
 diff --git a/include/trace/hooks/wqlockup.h b/include/trace/hooks/wqlockup.h
 new file mode 100644
 --- /dev/null
@@ -978,26 +950,6 @@ diff --git a/kernel/time/tick-sched.c b/kernel/time/tick-sched.c
  
  	/*
  	 * If jiffies update stalled for too long (timekeeper in stop_machine()
-diff --git a/kernel/time/timer.c b/kernel/time/timer.c
---- a/kernel/time/timer.c
-+++ b/kernel/time/timer.c
-@@ -55,6 +55,8 @@
- 
- #define CREATE_TRACE_POINTS
- #include <trace/events/timer.h>
-+#undef CREATE_TRACE_POINTS
-+#include <trace/hooks/timer.h>
- 
- __visible u64 jiffies_64 __cacheline_aligned_in_smp = INITIAL_JIFFIES;
- 
-@@ -503,6 +505,7 @@ static inline unsigned calc_index(unsigned long expires, unsigned lvl,
- 	 * Round up with level granularity to prevent this.
- 	 */
- 	expires = (expires + LVL_GRAN(lvl)) >> LVL_SHIFT(lvl);
-+	trace_android_vh_timer_calc_index(lvl, &expires);
- 	*bucket_expiry = expires << LVL_SHIFT(lvl);
- 	return LVL_OFFS(lvl) + (expires & LVL_MASK);
- }
 diff --git a/kernel/trace/trace.c b/kernel/trace/trace.c
 --- a/kernel/trace/trace.c
 +++ b/kernel/trace/trace.c
