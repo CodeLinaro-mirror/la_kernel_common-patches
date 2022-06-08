@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream af2d861d4cd2a Linux v5.18-rc4
-# Matches android-mainline 9aba4987efeda ("ANDROID: fix KCFLAGS override by __ANDROID_COMMON_KERNEL__")
+# Applies onto upstream 8013d1d3d2e33 Linux v5.18-rc4-291-g8013d1d3d2e33
+# Matches android-mainline e37ed50e1f50d ("Merge 8013d1d3d2e3 ("Merge tag 'soc-fixes-5.18-3' of git://git.kernel.org/pub/scm/linux/kernel/git/soc/soc") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
