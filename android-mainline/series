@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 672c0c5173427 Linux v5.18-rc5
-# Matches android-mainline 25de28e49ec9a ("ANDROID: GKI: Add ‘kunit.enable’ module parameter")
+# Applies onto upstream c5eb0a61238dd Linux v5.18-rc6
+# Matches android-mainline 7e629d2241d2b ("Merge 5.18-rc6 into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
