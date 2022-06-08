@@ -391,7 +391,7 @@ new file mode 100644
 diff --git a/include/linux/sched.h b/include/linux/sched.h
 --- a/include/linux/sched.h
 +++ b/include/linux/sched.h
-@@ -1005,6 +1005,10 @@ struct task_struct {
+@@ -1008,6 +1008,10 @@ struct task_struct {
  	u64				stimescaled;
  #endif
  	u64				gtime;
@@ -421,7 +421,7 @@ diff --git a/kernel/fork.c b/kernel/fork.c
  	release_user_cpus_ptr(tsk);
  	scs_release(tsk);
  
-@@ -2077,6 +2079,8 @@ static __latent_entropy struct task_struct *copy_process(
+@@ -2082,6 +2084,8 @@ static __latent_entropy struct task_struct *copy_process(
  		siginitsetinv(&p->blocked, sigmask(SIGKILL)|sigmask(SIGSTOP));
  	}
  
@@ -430,7 +430,7 @@ diff --git a/kernel/fork.c b/kernel/fork.c
  	p->set_child_tid = (clone_flags & CLONE_CHILD_SETTID) ? args->child_tid : NULL;
  	/*
  	 * Clear TID on mm_release()?
-@@ -2642,6 +2646,8 @@ pid_t kernel_clone(struct kernel_clone_args *args)
+@@ -2647,6 +2651,8 @@ pid_t kernel_clone(struct kernel_clone_args *args)
  	if (IS_ERR(p))
  		return PTR_ERR(p);
  

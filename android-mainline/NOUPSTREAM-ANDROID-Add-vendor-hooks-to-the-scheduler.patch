@@ -85,13 +85,13 @@ Signed-off-by: Lee Jones <lee.jones@linaro.org>
  include/trace/hooks/sched.h        | 247 +++++++++++++++++++++++++++++
  include/trace/hooks/vendor_hooks.h |   9 ++
  init/init_task.c                   |   2 +
- kernel/fork.c                      |   5 +
+ kernel/fork.c                      |   6 +
  kernel/sched/core.c                |  71 ++++++++-
  kernel/sched/fair.c                | 128 +++++++++++++--
  kernel/sched/rt.c                  |  32 +++-
  kernel/sched/sched.h               |   1 +
  kernel/sched/topology.c            |  11 +-
- 12 files changed, 545 insertions(+), 20 deletions(-)
+ 12 files changed, 546 insertions(+), 20 deletions(-)
  create mode 100644 include/trace/hooks/sched.h
 
 diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
@@ -498,12 +498,13 @@ diff --git a/kernel/fork.c b/kernel/fork.c
  #ifndef CONFIG_THREAD_INFO_IN_TASK
  	/*
  	 * The task is finally done with both the stack and thread_info,
-@@ -1048,6 +1051,8 @@ static struct task_struct *dup_task_struct(struct task_struct *orig, int node)
- #ifdef CONFIG_MEMCG
- 	tsk->active_memcg = NULL;
+@@ -1053,6 +1056,9 @@ static struct task_struct *dup_task_struct(struct task_struct *orig, int node)
+ 	tsk->reported_split_lock = 0;
  #endif
+ 
 +	memset(&tsk->android_vendor_data1, 0, sizeof(tsk->android_vendor_data1));
 +	memset(&tsk->android_oem_data1, 0, sizeof(tsk->android_oem_data1));
++
  	return tsk;
  
  free_stack:
