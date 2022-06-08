@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 5b828263b180c Linux v5.18-678-g5b828263b180c
-# Matches android-mainline fbab598aa0a79 ("Merge 5b828263b180 ("Merge tag 'ras_core_for_v5.19_rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip") into android-mainline")
+# Matches android-mainline b53bc74c6c1b6 ("Revert "ANDROID: cpu-hotplug: Always use real time scheduling when hotplugging a CPU"")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -60,7 +60,6 @@ NOUPSTREAM-ANDROID-sched-core-Add-a-latency-sensitive-flag-to-uclamp.patch
 ANDROID-sched-Make-uclamp-changes-depend-on-CAP_SYS_NICE.patch
 NOUPSTREAM-ANDROID-sched-Allow-EAS-without-schedutil.patch
 NOUPSTREAM-ANDROID-trace-sched-add-sched-blocked-tracepoint-which-dumps-out-context-of-sleep.patch
-NOUPSTREAM-ANDROID-cpu-hotplug-Always-use-real-time-scheduling-when-hotplugging-a-CPU.patch
 NOUPSTREAM-ANDROID-sched-gki-add-padding-to-some-structs-to-support-WALT.patch
 NOUPSTREAM-ANDROID-cpuset-Make-cpusets-restore-on-hotplug.patch
 NOUPSTREAM-ANDROID-sched-Track-wake_q-length.patch

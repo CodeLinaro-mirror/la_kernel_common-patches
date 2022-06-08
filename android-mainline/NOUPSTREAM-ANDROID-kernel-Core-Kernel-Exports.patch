@@ -546,7 +546,7 @@ diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
  
  static int
  wakeup_preempt_entity(struct sched_entity *curr, struct sched_entity *se);
-@@ -7669,7 +7671,8 @@ static bool yield_to_task_fair(struct rq *rq, struct task_struct *p)
+@@ -7668,7 +7670,8 @@ static bool yield_to_task_fair(struct rq *rq, struct task_struct *p)
   *      rewrite all of this once again.]
   */
  
