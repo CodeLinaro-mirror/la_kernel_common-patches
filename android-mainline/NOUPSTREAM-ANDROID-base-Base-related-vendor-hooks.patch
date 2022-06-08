@@ -115,7 +115,7 @@ diff --git a/drivers/base/power/domain_governor.c b/drivers/base/power/domain_go
  static int dev_update_qos_constraint(struct device *dev, void *data)
  {
  	s64 *constraint_ns_p = data;
-@@ -174,6 +176,11 @@ static bool __default_power_down_ok(struct dev_pm_domain *pd,
+@@ -179,6 +181,11 @@ static bool __default_power_down_ok(struct dev_pm_domain *pd,
  	struct pm_domain_data *pdd;
  	s64 min_off_time_ns;
  	s64 off_on_time_ns;

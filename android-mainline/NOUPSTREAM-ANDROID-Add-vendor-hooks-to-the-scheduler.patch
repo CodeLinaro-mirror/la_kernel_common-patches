@@ -165,7 +165,7 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
 diff --git a/drivers/cpufreq/cpufreq.c b/drivers/cpufreq/cpufreq.c
 --- a/drivers/cpufreq/cpufreq.c
 +++ b/drivers/cpufreq/cpufreq.c
-@@ -690,6 +690,14 @@ static ssize_t show_##file_name				\
+@@ -691,6 +691,14 @@ static ssize_t show_##file_name				\
  	return sprintf(buf, "%u\n", policy->object);	\
  }
  

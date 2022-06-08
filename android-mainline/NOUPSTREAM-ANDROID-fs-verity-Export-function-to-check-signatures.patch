@@ -88,7 +88,7 @@ diff --git a/fs/verity/signature.c b/fs/verity/signature.c
 diff --git a/include/linux/fsverity.h b/include/linux/fsverity.h
 --- a/include/linux/fsverity.h
 +++ b/include/linux/fsverity.h
-@@ -233,4 +233,18 @@ static inline bool fsverity_active(const struct inode *inode)
+@@ -251,4 +251,18 @@ static inline bool fsverity_active(const struct inode *inode)
  	return fsverity_get_info(inode) != NULL;
  }
  

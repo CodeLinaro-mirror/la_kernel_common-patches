@@ -74,15 +74,15 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
 diff --git a/drivers/cpuidle/cpuidle-psci.c b/drivers/cpuidle/cpuidle-psci.c
 --- a/drivers/cpuidle/cpuidle-psci.c
 +++ b/drivers/cpuidle/cpuidle-psci.c
-@@ -25,6 +25,7 @@
- #include <linux/string.h>
+@@ -26,6 +26,7 @@
+ #include <linux/syscore_ops.h>
  
  #include <asm/cpuidle.h>
 +#include <trace/hooks/cpuidle_psci.h>
  
  #include "cpuidle-psci.h"
  #include "dt_idle_states.h"
-@@ -67,6 +68,8 @@ static int __psci_enter_domain_idle_state(struct cpuidle_device *dev,
+@@ -68,6 +69,8 @@ static int __psci_enter_domain_idle_state(struct cpuidle_device *dev,
  	if (ret)
  		return -1;
  
@@ -91,7 +91,7 @@ diff --git a/drivers/cpuidle/cpuidle-psci.c b/drivers/cpuidle/cpuidle-psci.c
  	/* Do runtime PM to manage a hierarchical CPU toplogy. */
  	rcu_irq_enter_irqson();
  	if (s2idle)
-@@ -88,6 +91,8 @@ static int __psci_enter_domain_idle_state(struct cpuidle_device *dev,
+@@ -89,6 +92,8 @@ static int __psci_enter_domain_idle_state(struct cpuidle_device *dev,
  		pm_runtime_get_sync(pd_dev);
  	rcu_irq_exit_irqson();
  

@@ -325,7 +325,7 @@ diff --git a/kernel/irq/chip.c b/kernel/irq/chip.c
 diff --git a/kernel/power/Makefile b/kernel/power/Makefile
 --- a/kernel/power/Makefile
 +++ b/kernel/power/Makefile
-@@ -17,4 +17,5 @@ obj-$(CONFIG_PM_WAKELOCKS)	+= wakelock.o
+@@ -21,4 +21,5 @@ obj-$(CONFIG_PM_WAKELOCKS)	+= wakelock.o
  
  obj-$(CONFIG_MAGIC_SYSRQ)	+= poweroff.o
  
@@ -334,7 +334,7 @@ diff --git a/kernel/power/Makefile b/kernel/power/Makefile
 diff --git a/kernel/power/process.c b/kernel/power/process.c
 --- a/kernel/power/process.c
 +++ b/kernel/power/process.c
-@@ -85,18 +85,21 @@ static int try_to_freeze_tasks(bool user_only)
+@@ -82,18 +82,21 @@ static int try_to_freeze_tasks(bool user_only)
  	elapsed = ktime_sub(end, start);
  	elapsed_msecs = ktime_to_ms(elapsed);
  

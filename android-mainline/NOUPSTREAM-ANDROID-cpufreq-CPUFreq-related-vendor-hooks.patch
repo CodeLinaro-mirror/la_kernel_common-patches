@@ -55,15 +55,15 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
 diff --git a/drivers/cpufreq/cpufreq.c b/drivers/cpufreq/cpufreq.c
 --- a/drivers/cpufreq/cpufreq.c
 +++ b/drivers/cpufreq/cpufreq.c
-@@ -30,6 +30,7 @@
- #include <linux/syscore_ops.h>
+@@ -31,6 +31,7 @@
  #include <linux/tick.h>
+ #include <linux/units.h>
  #include <trace/events/power.h>
 +#include <trace/hooks/cpufreq.h>
  
  static LIST_HEAD(cpufreq_policy_list);
  
-@@ -389,6 +390,7 @@ static void cpufreq_notify_transition(struct cpufreq_policy *policy,
+@@ -390,6 +391,7 @@ static void cpufreq_notify_transition(struct cpufreq_policy *policy,
  		cpufreq_stats_record_transition(policy, freqs->new);
  		cpufreq_times_record_transition(policy, freqs->new);
  		policy->cur = freqs->new;
@@ -71,7 +71,7 @@ diff --git a/drivers/cpufreq/cpufreq.c b/drivers/cpufreq/cpufreq.c
  	}
  }
  
-@@ -694,12 +696,11 @@ static ssize_t show_cpuinfo_max_freq(struct cpufreq_policy *policy, char *buf)
+@@ -695,12 +697,11 @@ static ssize_t show_cpuinfo_max_freq(struct cpufreq_policy *policy, char *buf)
  {
  	unsigned int max_freq = policy->cpuinfo.max_freq;
  
@@ -85,7 +85,7 @@ diff --git a/drivers/cpufreq/cpufreq.c b/drivers/cpufreq/cpufreq.c
  show_one(cpuinfo_transition_latency, cpuinfo.transition_latency);
  show_one(scaling_min_freq, min);
  show_one(scaling_max_freq, max);
-@@ -2116,6 +2117,7 @@ unsigned int cpufreq_driver_fast_switch(struct cpufreq_policy *policy,
+@@ -2142,6 +2143,7 @@ unsigned int cpufreq_driver_fast_switch(struct cpufreq_policy *policy,
  	arch_set_freq_scale(policy->related_cpus, freq,
  			    policy->cpuinfo.max_freq);
  	cpufreq_stats_record_transition(policy, freq);
