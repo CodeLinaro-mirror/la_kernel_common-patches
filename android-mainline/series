@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 1de564b8c1a6f Linux v5.18-740-g1de564b8c1a6f
-# Matches android-mainline 7a4e825684f50 ("Merge 1de564b8c1a6 ("Merge tag 'x86_build_for_v5.19_rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip") into android-mainline")
+# Applies onto upstream a13dc4d409387 Linux v5.18-762-ga13dc4d409387
+# Matches android-mainline ca08cc4419ba8 ("Merge a13dc4d40938 ("Merge tag 'x86_cleanups_for_v5.19_rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
