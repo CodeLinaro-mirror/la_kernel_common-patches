@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 672c0c5173427 Linux v5.18-rc5
-# Matches android-mainline ee29559d9af63 ("Merge tag 'v5.18-rc5' into android-mainline")
+# Matches android-mainline 25de28e49ec9a ("ANDROID: GKI: Add ‘kunit.enable’ module parameter")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -96,6 +96,7 @@ NOUPSTREAM-ANDROID-clk-Enable-writable-debugfs-files.patch
 ANDROID-staging-add-debug-kinfo-driver.patch
 ANDROID-media-increase-video-max-frame-number.patch
 SUBMIT-ANDROID-Make-vsock-virtio-packet-buff-size-configurable.patch
+ANDROID-GKI-Disable-KUnit-built-in-testing.patch
 _____ANNOTATION-tty-changes_____.patch
 ANDROID-tty-hvc_dcc-Add-parameter-to-enable-DCC.patch
 ANDROID-Add-more-hvc-devices-for-virtio-console.patch

@@ -1,0 +1,83 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Joe Fradley <joefradley@google.com>
+Date: Wed, 4 May 2022 23:00:45 +0000
+Subject: ANDROID: GKI: Disable KUnit built-in testing
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Permanently disable running built-in KUnit tests.
+
+Squash:
+  ANDROID: GKI: Add ‘kunit.enable’ module parameter
+
+Bug: 231160059
+Bug: 231160619
+Signed-off-by: Joe Fradley <joefradley@google.com>
+Change-Id: Ic0610b14b8b84fbedbe5ae813555f0856941e1a3
+---
+ init/main.c      |  4 ----
+ lib/kunit/test.c | 16 ++++++++++++++++
+ 2 files changed, 16 insertions(+), 4 deletions(-)
+
+diff --git a/init/main.c b/init/main.c
+--- a/init/main.c
++++ b/init/main.c
+@@ -110,8 +110,6 @@
+ #define CREATE_TRACE_POINTS
+ #include <trace/events/initcall.h>
+ 
+-#include <kunit/test.h>
+-
+ static int kernel_init(void *);
+ 
+ extern void init_IRQ(void);
+@@ -1612,8 +1610,6 @@ static noinline void __init kernel_init_freeable(void)
+ 
+ 	do_basic_setup();
+ 
+-	kunit_run_all_tests();
+-
+ 	wait_for_initramfs();
+ 	console_on_rootfs();
+ 
+diff --git a/lib/kunit/test.c b/lib/kunit/test.c
+--- a/lib/kunit/test.c
++++ b/lib/kunit/test.c
+@@ -52,6 +52,13 @@ void __kunit_fail_current_test(const char *file, int line, const char *fmt, ...)
+ EXPORT_SYMBOL_GPL(__kunit_fail_current_test);
+ #endif
+ 
++/*
++ * Enable KUnit tests to run.
++ */
++static bool enable_param;
++module_param_named(enable, enable_param, bool, 0);
++MODULE_PARM_DESC(enable, "Enable KUnit tests to run");
++
+ /*
+  * KUnit statistic mode:
+  * 0 - disabled
+@@ -568,6 +575,12 @@ int __kunit_test_suites_init(struct kunit_suite * const * const suites)
+ {
+ 	unsigned int i;
+ 
++	if (!enable_param) {
++		pr_info("kunit: deactivated, cannot load %s\n",
++				suites != NULL ? suites[0]->name : "NULL");
++		return -1;
++	}
++
+ 	for (i = 0; suites[i] != NULL; i++) {
+ 		kunit_init_suite(suites[i]);
+ 		kunit_run_tests(suites[i]);
+@@ -585,6 +598,9 @@ void __kunit_test_suites_exit(struct kunit_suite **suites)
+ {
+ 	unsigned int i;
+ 
++	if (!enable_param)
++		return;
++
+ 	for (i = 0; suites[i] != NULL; i++)
+ 		kunit_exit_suite(suites[i]);
+ 
