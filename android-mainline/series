@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream c1f4cfdbef409 Linux v5.18-1311-gc1f4cfdbef409
-# Matches android-mainline 80e50a8d5b350 ("Merge c1f4cfdbef40 ("Merge tag 'fscrypt-for-linus' of git://git.kernel.org/pub/scm/fs/fscrypt/fscrypt") into android-mainline")
+# Applies onto upstream a6b450573b912 Linux v5.18-1362-ga6b450573b912
+# Matches android-mainline 62a6f0d915b16 ("Merge a6b450573b91 ("Merge tag 'execve-v5.19-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/kees/linux") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
