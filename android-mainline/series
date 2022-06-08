@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream fcfde8a7cf6d5 Linux v5.18-565-gfcfde8a7cf6d5
-# Matches android-mainline ab2ca64e06972 ("Revert "ANDROID: timer: Add vendor hook for timer calc index"")
+# Applies onto upstream 6e01f86fb2025 Linux v5.18-581-g6e01f86fb2025
+# Matches android-mainline e878d948dd4e7 ("Merge 6e01f86fb202 ("Merge tag 'timers-core-2022-05-23' of git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
