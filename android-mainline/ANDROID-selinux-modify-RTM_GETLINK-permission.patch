@@ -47,7 +47,7 @@ Signed-off-by: Jeff Vander Stoep <jeffv@google.com>
 diff --git a/security/selinux/include/classmap.h b/security/selinux/include/classmap.h
 --- a/security/selinux/include/classmap.h
 +++ b/security/selinux/include/classmap.h
-@@ -117,7 +117,7 @@ struct security_class_mapping secclass_map[] = {
+@@ -117,7 +117,7 @@ const struct security_class_mapping secclass_map[] = {
  	  { COMMON_IPC_PERMS, NULL } },
  	{ "netlink_route_socket",
  	  { COMMON_SOCK_PERMS,
@@ -59,7 +59,7 @@ diff --git a/security/selinux/include/classmap.h b/security/selinux/include/clas
 diff --git a/security/selinux/include/security.h b/security/selinux/include/security.h
 --- a/security/selinux/include/security.h
 +++ b/security/selinux/include/security.h
-@@ -97,6 +97,7 @@ struct selinux_state {
+@@ -99,6 +99,7 @@ struct selinux_state {
  	bool checkreqprot;
  	bool initialized;
  	bool policycap[__POLICYDB_CAP_MAX];
@@ -67,7 +67,7 @@ diff --git a/security/selinux/include/security.h b/security/selinux/include/secu
  
  	struct page *status_page;
  	struct mutex status_lock;
-@@ -226,6 +227,13 @@ static inline bool selinux_policycap_ioctl_skip_cloexec(void)
+@@ -230,6 +231,13 @@ static inline bool selinux_policycap_ioctl_skip_cloexec(void)
  	return READ_ONCE(state->policycap[POLICYDB_CAP_IOCTL_SKIP_CLOEXEC]);
  }
  
@@ -81,7 +81,7 @@ diff --git a/security/selinux/include/security.h b/security/selinux/include/secu
  struct selinux_policy_convert_data;
  
  struct selinux_load_state {
-@@ -459,5 +467,6 @@ extern void avtab_cache_init(void);
+@@ -463,5 +471,6 @@ extern void avtab_cache_init(void);
  extern void ebitmap_cache_init(void);
  extern void hashtab_cache_init(void);
  extern int security_sidtab_hash_stats(struct selinux_state *state, char *page);
@@ -95,12 +95,12 @@ diff --git a/security/selinux/nlmsgtab.c b/security/selinux/nlmsgtab.c
  	u32	perm;
  };
  
--static const struct nlmsg_perm nlmsg_route_perms[] =
-+static struct nlmsg_perm nlmsg_route_perms[] =
- {
+-static const struct nlmsg_perm nlmsg_route_perms[] = {
++static struct nlmsg_perm nlmsg_route_perms[] = {
  	{ RTM_NEWLINK,		NETLINK_ROUTE_SOCKET__NLMSG_WRITE },
  	{ RTM_DELLINK,		NETLINK_ROUTE_SOCKET__NLMSG_WRITE },
-@@ -220,3 +220,27 @@ int selinux_nlmsg_lookup(u16 sclass, u16 nlmsg_type, u32 *perm)
+ 	{ RTM_GETLINK,		NETLINK_ROUTE_SOCKET__NLMSG_READ  },
+@@ -216,3 +216,27 @@ int selinux_nlmsg_lookup(u16 sclass, u16 nlmsg_type, u32 *perm)
  
  	return err;
  }
@@ -131,7 +131,7 @@ diff --git a/security/selinux/nlmsgtab.c b/security/selinux/nlmsgtab.c
 diff --git a/security/selinux/ss/policydb.c b/security/selinux/ss/policydb.c
 --- a/security/selinux/ss/policydb.c
 +++ b/security/selinux/ss/policydb.c
-@@ -2489,6 +2489,10 @@ int policydb_read(struct policydb *p, void *fp)
+@@ -2485,6 +2485,10 @@ int policydb_read(struct policydb *p, void *fp)
  	p->reject_unknown = !!(le32_to_cpu(buf[1]) & REJECT_UNKNOWN);
  	p->allow_unknown = !!(le32_to_cpu(buf[1]) & ALLOW_UNKNOWN);
  

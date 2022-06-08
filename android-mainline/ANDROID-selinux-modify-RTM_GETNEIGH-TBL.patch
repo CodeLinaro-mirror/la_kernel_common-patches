@@ -42,7 +42,7 @@ Signed-off-by: Bram Bonné <brambonne@google.com>
 diff --git a/security/selinux/include/classmap.h b/security/selinux/include/classmap.h
 --- a/security/selinux/include/classmap.h
 +++ b/security/selinux/include/classmap.h
-@@ -117,7 +117,8 @@ struct security_class_mapping secclass_map[] = {
+@@ -117,7 +117,8 @@ const struct security_class_mapping secclass_map[] = {
  	  { COMMON_IPC_PERMS, NULL } },
  	{ "netlink_route_socket",
  	  { COMMON_SOCK_PERMS,
@@ -55,7 +55,7 @@ diff --git a/security/selinux/include/classmap.h b/security/selinux/include/clas
 diff --git a/security/selinux/include/security.h b/security/selinux/include/security.h
 --- a/security/selinux/include/security.h
 +++ b/security/selinux/include/security.h
-@@ -98,6 +98,7 @@ struct selinux_state {
+@@ -100,6 +100,7 @@ struct selinux_state {
  	bool initialized;
  	bool policycap[__POLICYDB_CAP_MAX];
  	bool android_netlink_route;
@@ -63,7 +63,7 @@ diff --git a/security/selinux/include/security.h b/security/selinux/include/secu
  
  	struct page *status_page;
  	struct mutex status_lock;
-@@ -234,6 +235,13 @@ static inline bool selinux_android_nlroute_getlink(void)
+@@ -238,6 +239,13 @@ static inline bool selinux_android_nlroute_getlink(void)
  	return state->android_netlink_route;
  }
  
@@ -80,7 +80,7 @@ diff --git a/security/selinux/include/security.h b/security/selinux/include/secu
 diff --git a/security/selinux/nlmsgtab.c b/security/selinux/nlmsgtab.c
 --- a/security/selinux/nlmsgtab.c
 +++ b/security/selinux/nlmsgtab.c
-@@ -221,12 +221,12 @@ int selinux_nlmsg_lookup(u16 sclass, u16 nlmsg_type, u32 *perm)
+@@ -217,12 +217,12 @@ int selinux_nlmsg_lookup(u16 sclass, u16 nlmsg_type, u32 *perm)
  	return err;
  }
  
@@ -95,7 +95,7 @@ diff --git a/security/selinux/nlmsgtab.c b/security/selinux/nlmsgtab.c
  			nlmsg_route_perms[i].perm = perm;
  			break;
  		}
-@@ -236,11 +236,27 @@ static void nlmsg_set_getlink_perm(u32 perm)
+@@ -232,11 +232,27 @@ static void nlmsg_set_getlink_perm(u32 perm)
  /**
   * Use nlmsg_readpriv as the permission for RTM_GETLINK messages if the
   * netlink_route_getlink policy capability is set. Otherwise use nlmsg_read.
@@ -128,7 +128,7 @@ diff --git a/security/selinux/nlmsgtab.c b/security/selinux/nlmsgtab.c
 diff --git a/security/selinux/ss/policydb.c b/security/selinux/ss/policydb.c
 --- a/security/selinux/ss/policydb.c
 +++ b/security/selinux/ss/policydb.c
-@@ -2493,6 +2493,10 @@ int policydb_read(struct policydb *p, void *fp)
+@@ -2489,6 +2489,10 @@ int policydb_read(struct policydb *p, void *fp)
  		p->android_netlink_route = 1;
  	}
  

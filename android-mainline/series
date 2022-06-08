@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream a6b450573b912 Linux v5.18-1362-ga6b450573b912
-# Matches android-mainline 62a6f0d915b16 ("Merge a6b450573b91 ("Merge tag 'execve-v5.19-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/kees/linux") into android-mainline")
+# Applies onto upstream efd1df1982e92 Linux v5.18-1375-gefd1df1982e92
+# Matches android-mainline a28c367546418 ("Merge efd1df1982e9 ("Merge tag 'selinux-pr-20220523' of git://git.kernel.org/pub/scm/linux/kernel/git/pcmoore/selinux") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
