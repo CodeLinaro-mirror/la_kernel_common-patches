@@ -692,7 +692,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  out_put_task:
  	put_task_struct(p);
  	return retval;
-@@ -9735,6 +9788,8 @@ void __might_resched(const char *file, int line, unsigned int offsets)
+@@ -9747,6 +9800,8 @@ void __might_resched(const char *file, int line, unsigned int offsets)
  	print_preempt_disable_ip(offsets & MIGHT_RESCHED_PREEMPT_MASK,
  				 preempt_disable_ip);
  
@@ -701,7 +701,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  	dump_stack();
  	add_taint(TAINT_WARN, LOCKDEP_STILL_OK);
  }
-@@ -10114,6 +10169,7 @@ static int cpu_cgroup_css_online(struct cgroup_subsys_state *css)
+@@ -10126,6 +10181,7 @@ static int cpu_cgroup_css_online(struct cgroup_subsys_state *css)
  	mutex_unlock(&uclamp_mutex);
  #endif
  
@@ -709,7 +709,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  	return 0;
  }
  
-@@ -10179,6 +10235,9 @@ static int cpu_cgroup_can_attach(struct cgroup_taskset *tset)
+@@ -10191,6 +10247,9 @@ static int cpu_cgroup_can_attach(struct cgroup_taskset *tset)
  		if (ret)
  			break;
  	}
@@ -719,7 +719,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  	return ret;
  }
  
-@@ -10189,6 +10248,8 @@ static void cpu_cgroup_attach(struct cgroup_taskset *tset)
+@@ -10201,6 +10260,8 @@ static void cpu_cgroup_attach(struct cgroup_taskset *tset)
  
  	cgroup_taskset_for_each(task, css, tset)
  		sched_move_task(task);

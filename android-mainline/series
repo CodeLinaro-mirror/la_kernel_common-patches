@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 4b0986a3613c9 Linux v5.18
-# Matches android-mainline a80c9ffa86c59 ("ANDROID: Creating boot.img for x86_64 GKI")
+# Applies onto upstream 1e57930e9f408 Linux v5.18-161-g1e57930e9f408
+# Matches android-mainline b2cbe64589e25 ("Merge 1e57930e9f40 ("Merge tag 'rcu.2022.05.19a' of git://git.kernel.org/pub/scm/linux/kernel/git/paulmck/linux-rcu") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
