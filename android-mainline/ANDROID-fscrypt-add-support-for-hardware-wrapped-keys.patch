@@ -37,12 +37,12 @@ Signed-off-by: Eric Biggers <ebiggers@google.com>
 ---
  fs/crypto/fscrypt_private.h  | 73 +++++++++++++++++++++++++++++----
  fs/crypto/hkdf.c             |  4 +-
- fs/crypto/inline_crypt.c     | 65 ++++++++++++++++++++++++++++--
+ fs/crypto/inline_crypt.c     | 64 +++++++++++++++++++++++++++--
  fs/crypto/keyring.c          | 69 ++++++++++++++++++++++---------
  fs/crypto/keysetup.c         | 78 +++++++++++++++++++++++++++++++-----
  fs/crypto/keysetup_v1.c      |  5 ++-
  include/uapi/linux/fscrypt.h |  5 ++-
- 7 files changed, 254 insertions(+), 45 deletions(-)
+ 7 files changed, 253 insertions(+), 45 deletions(-)
 
 diff --git a/fs/crypto/fscrypt_private.h b/fs/crypto/fscrypt_private.h
 --- a/fs/crypto/fscrypt_private.h
@@ -207,15 +207,7 @@ diff --git a/fs/crypto/hkdf.c b/fs/crypto/hkdf.c
 diff --git a/fs/crypto/inline_crypt.c b/fs/crypto/inline_crypt.c
 --- a/fs/crypto/inline_crypt.c
 +++ b/fs/crypto/inline_crypt.c
-@@ -13,6 +13,7 @@
-  */
- 
- #include <linux/blk-crypto.h>
-+#include <linux/blk-crypto-profile.h>
- #include <linux/blkdev.h>
- #include <linux/buffer_head.h>
- #include <linux/sched/mm.h>
-@@ -65,7 +66,8 @@ static unsigned int fscrypt_get_dun_bytes(const struct fscrypt_info *ci)
+@@ -94,7 +94,8 @@ static void fscrypt_log_blk_crypto_impl(struct fscrypt_mode *mode,
  }
  
  /* Enable inline encryption for this file if supported. */
@@ -225,7 +217,7 @@ diff --git a/fs/crypto/inline_crypt.c b/fs/crypto/inline_crypt.c
  {
  	const struct inode *inode = ci->ci_inode;
  	struct super_block *sb = inode->i_sb;
-@@ -106,7 +108,9 @@ int fscrypt_select_encryption_impl(struct fscrypt_info *ci)
+@@ -135,7 +136,9 @@ int fscrypt_select_encryption_impl(struct fscrypt_info *ci)
  	crypto_cfg.crypto_mode = ci->ci_mode->blk_crypto_mode;
  	crypto_cfg.data_unit_size = sb->s_blocksize;
  	crypto_cfg.dun_bytes = fscrypt_get_dun_bytes(ci);
@@ -236,7 +228,7 @@ diff --git a/fs/crypto/inline_crypt.c b/fs/crypto/inline_crypt.c
  	num_devs = fscrypt_get_num_devices(sb);
  	devs = kmalloc_array(num_devs, sizeof(*devs), GFP_KERNEL);
  	if (!devs)
-@@ -127,11 +131,15 @@ int fscrypt_select_encryption_impl(struct fscrypt_info *ci)
+@@ -158,11 +161,15 @@ int fscrypt_select_encryption_impl(struct fscrypt_info *ci)
  
  int fscrypt_prepare_inline_crypt_key(struct fscrypt_prepared_key *prep_key,
  				     const u8 *raw_key,
@@ -252,7 +244,7 @@ diff --git a/fs/crypto/inline_crypt.c b/fs/crypto/inline_crypt.c
  	int num_devs = fscrypt_get_num_devices(sb);
  	int queue_refs = 0;
  	struct fscrypt_blk_crypto_key *blk_key;
-@@ -145,8 +153,8 @@ int fscrypt_prepare_inline_crypt_key(struct fscrypt_prepared_key *prep_key,
+@@ -176,8 +183,8 @@ int fscrypt_prepare_inline_crypt_key(struct fscrypt_prepared_key *prep_key,
  	blk_key->num_devs = num_devs;
  	fscrypt_get_devices(sb, num_devs, blk_key->devs);
  
@@ -263,7 +255,7 @@ diff --git a/fs/crypto/inline_crypt.c b/fs/crypto/inline_crypt.c
  				  fscrypt_get_dun_bytes(ci), sb->s_blocksize);
  	if (err) {
  		fscrypt_err(inode, "error %d initializing blk-crypto key", err);
-@@ -206,6 +214,55 @@ void fscrypt_destroy_inline_crypt_key(struct fscrypt_prepared_key *prep_key)
+@@ -237,6 +244,55 @@ void fscrypt_destroy_inline_crypt_key(struct fscrypt_prepared_key *prep_key)
  	}
  }
  
@@ -425,26 +417,24 @@ diff --git a/fs/crypto/keyring.c b/fs/crypto/keyring.c
  			return -EINVAL;
  		secret.size = arg.raw_size;
  		err = -EFAULT;
-@@ -696,15 +727,15 @@ EXPORT_SYMBOL_GPL(fscrypt_ioctl_add_key);
- int fscrypt_add_test_dummy_key(struct super_block *sb,
- 			       struct fscrypt_key_specifier *key_spec)
+@@ -691,13 +722,13 @@ EXPORT_SYMBOL_GPL(fscrypt_ioctl_add_key);
+ static void
+ fscrypt_get_test_dummy_secret(struct fscrypt_master_key_secret *secret)
  {
 -	static u8 test_key[FSCRYPT_MAX_KEY_SIZE];
 +	static u8 test_key[FSCRYPT_MAX_STANDARD_KEY_SIZE];
- 	struct fscrypt_master_key_secret secret;
- 	int err;
  
 -	get_random_once(test_key, FSCRYPT_MAX_KEY_SIZE);
 +	get_random_once(test_key, FSCRYPT_MAX_STANDARD_KEY_SIZE);
  
- 	memset(&secret, 0, sizeof(secret));
--	secret.size = FSCRYPT_MAX_KEY_SIZE;
--	memcpy(secret.raw, test_key, FSCRYPT_MAX_KEY_SIZE);
-+	secret.size = FSCRYPT_MAX_STANDARD_KEY_SIZE;
-+	memcpy(secret.raw, test_key, FSCRYPT_MAX_STANDARD_KEY_SIZE);
+ 	memset(secret, 0, sizeof(*secret));
+-	secret->size = FSCRYPT_MAX_KEY_SIZE;
+-	memcpy(secret->raw, test_key, FSCRYPT_MAX_KEY_SIZE);
++	secret->size = FSCRYPT_MAX_STANDARD_KEY_SIZE;
++	memcpy(secret->raw, test_key, FSCRYPT_MAX_STANDARD_KEY_SIZE);
+ }
  
- 	err = add_master_key(sb, &secret, key_spec);
- 	wipe_master_key_secret(&secret);
+ int fscrypt_get_test_dummy_key_identifier(
 diff --git a/fs/crypto/keysetup.c b/fs/crypto/keysetup.c
 --- a/fs/crypto/keysetup.c
 +++ b/fs/crypto/keysetup.c
@@ -568,10 +558,10 @@ diff --git a/fs/crypto/keysetup.c b/fs/crypto/keysetup.c
 -	if (err)
 -		return err;
 -
- 	switch (ci->ci_policy.version) {
- 	case FSCRYPT_POLICY_V1:
- 		mk_spec.type = FSCRYPT_KEY_SPEC_TYPE_DESCRIPTOR;
-@@ -449,6 +491,10 @@ static int setup_file_encryption_key(struct fscrypt_info *ci,
+ 	err = fscrypt_policy_to_key_spec(&ci->ci_policy, &mk_spec);
+ 	if (err)
+ 		return err;
+@@ -435,6 +477,10 @@ static int setup_file_encryption_key(struct fscrypt_info *ci,
  		    ci->ci_policy.version != FSCRYPT_POLICY_V1)
  			return PTR_ERR(key);
  
@@ -582,7 +572,7 @@ diff --git a/fs/crypto/keysetup.c b/fs/crypto/keysetup.c
  		/*
  		 * As a legacy fallback for v1 policies, search for the key in
  		 * the current task's subscribed keyrings too.  Don't move this
-@@ -472,8 +518,20 @@ static int setup_file_encryption_key(struct fscrypt_info *ci,
+@@ -458,8 +504,20 @@ static int setup_file_encryption_key(struct fscrypt_info *ci,
  		goto out_release_key;
  	}
  
