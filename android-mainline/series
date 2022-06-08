@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 1e57930e9f408 Linux v5.18-161-g1e57930e9f408
-# Matches android-mainline a2f67957845c5 ("ANDROID: init_task: Init android vendor and oem data")
+# Applies onto upstream 9836e93c0a7e0 Linux v5.18-317-g9836e93c0a7e0
+# Matches android-mainline 4d47114c71999 ("Merge 9836e93c0a7e ("Merge tag 'for-5.19/io_uring-passthrough-2022-05-22' of git://git.kernel.dk/linux-block") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
