@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 42226c989789d Linux v5.18-rc7
-# Matches android-mainline ff10ffd961b32 ("ANDROID: kernel: fix debug_kinfo set twice crash issue")
+# Applies onto upstream 210e04ff76814 Linux v5.18-rc7-6-g210e04ff76814
+# Matches android-mainline b7aacfc4dd875 ("Merge 210e04ff7681 ("Merge tag 'pci-v5.18-fixes-1' of git://git.kernel.org/pub/scm/linux/kernel/git/helgaas/pci") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
