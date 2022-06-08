@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 8013d1d3d2e33 Linux v5.18-rc4-291-g8013d1d3d2e33
-# Matches android-mainline e37ed50e1f50d ("Merge 8013d1d3d2e3 ("Merge tag 'soc-fixes-5.18-3' of git://git.kernel.org/pub/scm/linux/kernel/git/soc/soc") into android-mainline")
+# Applies onto upstream 57ae8a4921169 Linux v5.18-rc4-396-g57ae8a4921169
+# Matches android-mainline 36296b52be69e ("Merge 57ae8a492116 ("Merge tag 'driver-core-5.18-rc5' of git://git.kernel.org/pub/scm/linux/kernel/git/gregkh/driver-core") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
