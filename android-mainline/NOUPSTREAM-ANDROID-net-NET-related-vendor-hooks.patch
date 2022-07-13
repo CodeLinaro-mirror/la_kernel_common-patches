@@ -61,9 +61,9 @@ diff --git a/net/core/dev.c b/net/core/dev.c
  #include <linux/once_lite.h>
 +#include <trace/hooks/net.h>
  
+ #include "dev.h"
  #include "net-sysfs.h"
- 
-@@ -532,6 +533,12 @@ static inline void netdev_set_addr_lockdep_class(struct net_device *dev)
+@@ -533,6 +534,12 @@ static inline void netdev_set_addr_lockdep_class(struct net_device *dev)
  
  static inline struct list_head *ptype_head(const struct packet_type *pt)
  {
@@ -85,7 +85,7 @@ diff --git a/net/core/skbuff.c b/net/core/skbuff.c
  #include <linux/indirect_call_wrapper.h>
 +#include <trace/hooks/net.h>
  
- #include "datagram.h"
+ #include "dev.h"
  #include "sock_destructor.h"
 diff --git a/net/ipv4/tcp_input.c b/net/ipv4/tcp_input.c
 --- a/net/ipv4/tcp_input.c

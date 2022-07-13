@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream fdaf9a5840aca Linux v5.18-2752-gfdaf9a5840aca
-# Matches android-mainline 080d4caf553c9 ("ANDROID: incremental-fs: convert to read_folio")
+# Applies onto upstream 86c87bea6b421 Linux v5.18-5169-g86c87bea6b421
+# Matches android-mainline c7cdbb44e3a49 ("Merge 86c87bea6b42 ("Merge tag 'devicetree-for-5.19' of git://git.kernel.org/pub/scm/linux/kernel/git/robh/linux") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -28,7 +28,6 @@ ONHOLD-FROMLIST-dma-buf-system_heap-Add-a-system-uncached-heap-re-using-the-syst
 FROMLIST-sign-file-Use-OpenSSL-provided-define-to-compile-out-deprecated-APIs.patch
 FROMLIST-kbuild-install-the-modules.order-for-external-modules.patch
 FROMLIST-fuse-give-wakeup-hints-to-the-scheduler.patch
-FROMLIST-net-uapi-remove-inclusion-of-arpa-inet.h.patch
 ANDROID-PCI-dwc-revert-dwc-32-bit-DMA-mask-for-MSI-address-requirement.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch

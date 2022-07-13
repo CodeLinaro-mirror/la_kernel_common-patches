@@ -20,7 +20,7 @@ Change-Id: Ia90d9a1d73604f7f1cace2397fc97e3e35ce5b1c
 diff --git a/drivers/of/unittest-data/Makefile b/drivers/of/unittest-data/Makefile
 --- a/drivers/of/unittest-data/Makefile
 +++ b/drivers/of/unittest-data/Makefile
-@@ -37,9 +37,7 @@ DTC_FLAGS_overlay_base += -@
+@@ -42,9 +42,7 @@ DTC_FLAGS_overlay_base += -@
  DTC_FLAGS_testcases += -@
  
  # suppress warnings about intentional errors
@@ -31,7 +31,7 @@ diff --git a/drivers/of/unittest-data/Makefile b/drivers/of/unittest-data/Makefi
  
  # Apply overlays statically with fdtoverlay.  This is a build time test that
  # the overlays can be applied successfully by fdtoverlay.  This does not
-@@ -84,10 +82,6 @@ apply_static_overlay_1 := overlay_0.dtbo \
+@@ -94,10 +92,6 @@ apply_static_overlay_1 := overlay_0.dtbo \
  
  apply_static_overlay_2 := overlay.dtbo
  
