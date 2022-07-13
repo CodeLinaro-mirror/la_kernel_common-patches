@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream fdaf9a5840aca Linux v5.18-2752-gfdaf9a5840aca
-# Matches android-mainline de168222239c2 ("Merge fdaf9a5840ac ("Merge tag 'folio-5.19' of git://git.infradead.org/users/willy/pagecache") into android-mainline")
+# Matches android-mainline 080d4caf553c9 ("ANDROID: incremental-fs: convert to read_folio")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -158,7 +158,6 @@ NOUPSTREAM-ANDROID-kernel-Core-kernel-related-vendor-hooks.patch
 NOUPSTREAM-ANDROID-cpuidle-CPU-Idle-related-vendor-hooks.patch
 NOUPSTREAM-ANDROID-base-Base-related-vendor-hooks.patch
 NOUPSTREAM-ANDROID-binder-Add-vendor-hook-to-the-binder.patch
-NOUPSTREAM-ANDROID-irqchip-IRQ-Chip-releated-vendor-hooks.patch
 NOUPSTREAM-ANDROID-cpufreq-CPUFreq-related-vendor-hooks.patch
 NOUPSTREAM-ANDROID-sysrq-add-vendor-hook-for-sysrq-crash-information.patch
 NOUPSTREAM-ANDROID-net-NET-related-vendor-hooks.patch
