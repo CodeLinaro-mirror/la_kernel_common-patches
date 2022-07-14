@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 7e284070abe53 Linux v5.18-10037-g7e284070abe53
-# Matches android-mainline cc910b9eaac9f ("Merge 7e284070abe5 ("Merge tag 'for-5.19/dm-changes' of git://git.kernel.org/pub/scm/linux/kernel/git/device-mapper/linux-dm") into android-mainline")
+# Applies onto upstream 6f664045c8688 Linux v5.18-10106-g6f664045c8688
+# Matches android-mainline 3b390fba1d071 ("Merge 6f664045c868 ("Merge tag 'mm-nonmm-stable-2022-05-26' of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -30,7 +30,6 @@ FROMLIST-kbuild-install-the-modules.order-for-external-modules.patch
 FROMLIST-fuse-give-wakeup-hints-to-the-scheduler.patch
 ANDROID-PCI-dwc-revert-dwc-32-bit-DMA-mask-for-MSI-address-requirement.patch
 UPSTREAM-Revert-net-af_key-add-check-for-pfkey_broadcast-in-function-pfkey_process.patch
-UPSTREAM-arm64-hugetlb-Fix-building-errors-in-huge_ptep_clear_flush.patch
 UPSTREAM-ipv4-ping-fix-bind-address-validity-check.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
