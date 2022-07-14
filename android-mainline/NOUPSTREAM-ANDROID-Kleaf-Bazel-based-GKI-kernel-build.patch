@@ -21,16 +21,16 @@ Bug: 192655270
 Change-Id: I2f06b2b79dbcbf197cb23d68b3c2f6786191e19d
 Signed-off-by: Matthias Maennich <maennich@google.com>
 ---
- BUILD.bazel | 224 ++++++++++++++++++++++++++++++++++++++++++++++++++++
+ BUILD.bazel | 225 ++++++++++++++++++++++++++++++++++++++++++++++++++++
  Makefile    |   4 +
- 2 files changed, 228 insertions(+)
+ 2 files changed, 229 insertions(+)
  create mode 100644 BUILD.bazel
 
 diff --git a/BUILD.bazel b/BUILD.bazel
 new file mode 100644
 --- /dev/null
 +++ b/BUILD.bazel
-@@ -0,0 +1,224 @@
+@@ -0,0 +1,225 @@
 +# Copyright (C) 2021 The Android Open Source Project
 +#
 +# Licensed under the Apache License, Version 2.0 (the "License");
@@ -105,7 +105,8 @@ new file mode 100644
 +        "drivers/gpu/drm/bridge/display-connector.ko",
 +        "drivers/gpu/drm/bridge/lontium-lt9611.ko",
 +        "drivers/gpu/drm/bridge/lontium-lt9611uxc.ko",
-+        "drivers/gpu/drm/dp/drm_dp_helper.ko",
++        "drivers/gpu/drm/display/drm_display_helper.ko",
++        "drivers/gpu/drm/display/drm_dp_aux_bus.ko",
 +        "drivers/gpu/drm/msm/msm.ko",
 +        "drivers/gpu/drm/scheduler/gpu-sched.ko",
 +        "drivers/hwspinlock/qcom_hwspinlock.ko",
