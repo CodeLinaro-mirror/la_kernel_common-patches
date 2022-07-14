@@ -380,7 +380,7 @@ diff --git a/kernel/power/suspend.c b/kernel/power/suspend.c
  		s2idle_enter();
  	}
  
-@@ -359,6 +361,7 @@ static int suspend_prepare(suspend_state_t state)
+@@ -360,6 +362,7 @@ static int suspend_prepare(suspend_state_t state)
  	if (!error)
  		return 0;
  
@@ -388,7 +388,7 @@ diff --git a/kernel/power/suspend.c b/kernel/power/suspend.c
  	suspend_stats.failed_freeze++;
  	dpm_save_failed_step(SUSPEND_FREEZE);
  	pm_notifier_call_chain(PM_POST_SUSPEND);
-@@ -388,7 +391,7 @@ void __weak arch_suspend_enable_irqs(void)
+@@ -389,7 +392,7 @@ void __weak arch_suspend_enable_irqs(void)
   */
  static int suspend_enter(suspend_state_t state, bool *wakeup)
  {
@@ -397,7 +397,7 @@ diff --git a/kernel/power/suspend.c b/kernel/power/suspend.c
  
  	error = platform_suspend_prepare(state);
  	if (error)
-@@ -396,7 +399,11 @@ static int suspend_enter(suspend_state_t state, bool *wakeup)
+@@ -397,7 +400,11 @@ static int suspend_enter(suspend_state_t state, bool *wakeup)
  
  	error = dpm_suspend_late(PMSG_SUSPEND);
  	if (error) {
@@ -409,7 +409,7 @@ diff --git a/kernel/power/suspend.c b/kernel/power/suspend.c
  		goto Platform_finish;
  	}
  	error = platform_suspend_prepare_late(state);
-@@ -405,7 +412,11 @@ static int suspend_enter(suspend_state_t state, bool *wakeup)
+@@ -406,7 +413,11 @@ static int suspend_enter(suspend_state_t state, bool *wakeup)
  
  	error = dpm_suspend_noirq(PMSG_SUSPEND);
  	if (error) {
@@ -421,7 +421,7 @@ diff --git a/kernel/power/suspend.c b/kernel/power/suspend.c
  		goto Platform_early_resume;
  	}
  	error = platform_suspend_prepare_noirq(state);
-@@ -421,8 +432,10 @@ static int suspend_enter(suspend_state_t state, bool *wakeup)
+@@ -422,8 +433,10 @@ static int suspend_enter(suspend_state_t state, bool *wakeup)
  	}
  
  	error = pm_sleep_disable_secondary_cpus();
@@ -433,7 +433,7 @@ diff --git a/kernel/power/suspend.c b/kernel/power/suspend.c
  
  	arch_suspend_disable_irqs();
  	BUG_ON(!irqs_disabled());
-@@ -493,6 +506,8 @@ int suspend_devices_and_enter(suspend_state_t state)
+@@ -494,6 +507,8 @@ int suspend_devices_and_enter(suspend_state_t state)
  	error = dpm_suspend_start(PMSG_SUSPEND);
  	if (error) {
  		pr_err("Some devices failed to suspend, or early wake event detected\n");

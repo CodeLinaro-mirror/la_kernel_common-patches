@@ -817,7 +817,7 @@ diff --git a/kernel/trace/trace.c b/kernel/trace/trace.c
  
  #include "trace.h"
  #include "trace_output.h"
-@@ -9764,8 +9765,17 @@ fs_initcall(tracer_init_tracefs);
+@@ -9782,8 +9783,17 @@ fs_initcall(tracer_init_tracefs);
  static int trace_panic_handler(struct notifier_block *this,
  			       unsigned long event, void *unused)
  {
@@ -835,7 +835,7 @@ diff --git a/kernel/trace/trace.c b/kernel/trace/trace.c
  	return NOTIFY_OK;
  }
  
-@@ -9779,6 +9789,13 @@ static int trace_die_handler(struct notifier_block *self,
+@@ -9797,6 +9807,13 @@ static int trace_die_handler(struct notifier_block *self,
  			     unsigned long val,
  			     void *data)
  {
@@ -849,7 +849,7 @@ diff --git a/kernel/trace/trace.c b/kernel/trace/trace.c
  	switch (val) {
  	case DIE_OOPS:
  		if (ftrace_dump_on_oops)
-@@ -9787,6 +9804,8 @@ static int trace_die_handler(struct notifier_block *self,
+@@ -9805,6 +9822,8 @@ static int trace_die_handler(struct notifier_block *self,
  	default:
  		break;
  	}
@@ -858,7 +858,7 @@ diff --git a/kernel/trace/trace.c b/kernel/trace/trace.c
  	return NOTIFY_OK;
  }
  
-@@ -9811,6 +9830,8 @@ static struct notifier_block trace_die_notifier = {
+@@ -9829,6 +9848,8 @@ static struct notifier_block trace_die_notifier = {
  void
  trace_printk_seq(struct trace_seq *s)
  {
@@ -867,7 +867,7 @@ diff --git a/kernel/trace/trace.c b/kernel/trace/trace.c
  	/* Probably should print a warning here. */
  	if (s->seq.len >= TRACE_MAX_PRINT)
  		s->seq.len = TRACE_MAX_PRINT;
-@@ -9826,7 +9847,9 @@ trace_printk_seq(struct trace_seq *s)
+@@ -9844,7 +9865,9 @@ trace_printk_seq(struct trace_seq *s)
  	/* should be zero ended, but we are paranoid. */
  	s->buffer[s->seq.len] = 0;
  
@@ -878,7 +878,7 @@ diff --git a/kernel/trace/trace.c b/kernel/trace/trace.c
  
  	trace_seq_init(s);
  }
-@@ -9859,6 +9882,8 @@ void ftrace_dump(enum ftrace_dump_mode oops_dump_mode)
+@@ -9877,6 +9900,8 @@ void ftrace_dump(enum ftrace_dump_mode oops_dump_mode)
  	unsigned int old_userobj;
  	unsigned long flags;
  	int cnt = 0, cpu;
@@ -887,7 +887,7 @@ diff --git a/kernel/trace/trace.c b/kernel/trace/trace.c
  
  	/* Only allow one dump user at a time. */
  	if (atomic_inc_return(&dump_running) != 1) {
-@@ -9888,6 +9913,8 @@ void ftrace_dump(enum ftrace_dump_mode oops_dump_mode)
+@@ -9906,6 +9931,8 @@ void ftrace_dump(enum ftrace_dump_mode oops_dump_mode)
  
  	for_each_tracing_cpu(cpu) {
  		atomic_inc(&per_cpu_ptr(iter.array_buffer->data, cpu)->disabled);
@@ -896,7 +896,7 @@ diff --git a/kernel/trace/trace.c b/kernel/trace/trace.c
  	}
  
  	old_userobj = tr->trace_flags & TRACE_ITER_SYM_USEROBJ;
-@@ -9895,6 +9922,9 @@ void ftrace_dump(enum ftrace_dump_mode oops_dump_mode)
+@@ -9913,6 +9940,9 @@ void ftrace_dump(enum ftrace_dump_mode oops_dump_mode)
  	/* don't look at user memory in panic mode */
  	tr->trace_flags &= ~TRACE_ITER_SYM_USEROBJ;
  
@@ -906,7 +906,7 @@ diff --git a/kernel/trace/trace.c b/kernel/trace/trace.c
  	switch (oops_dump_mode) {
  	case DUMP_ALL:
  		iter.cpu_file = RING_BUFFER_ALL_CPUS;
-@@ -9925,6 +9955,7 @@ void ftrace_dump(enum ftrace_dump_mode oops_dump_mode)
+@@ -9943,6 +9973,7 @@ void ftrace_dump(enum ftrace_dump_mode oops_dump_mode)
  	 */
  
  	while (!trace_empty(&iter)) {
@@ -914,7 +914,7 @@ diff --git a/kernel/trace/trace.c b/kernel/trace/trace.c
  
  		if (!cnt)
  			printk(KERN_TRACE "---------------------------------\n");
-@@ -9932,7 +9963,9 @@ void ftrace_dump(enum ftrace_dump_mode oops_dump_mode)
+@@ -9950,7 +9981,9 @@ void ftrace_dump(enum ftrace_dump_mode oops_dump_mode)
  		cnt++;
  
  		trace_iterator_reset(&iter);
