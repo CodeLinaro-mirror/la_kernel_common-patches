@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 09a018176ba24 Linux v5.18-12223-g09a018176ba24
-# Matches android-mainline 88b166cbf2535 ("ANDROID: gki_defconfig: enable IPV6_MROUTE")
+# Applies onto upstream baf86ac1c9ccb Linux v5.18-12228-gbaf86ac1c9ccb
+# Matches android-mainline 1ac03d89540f4 ("Merge baf86ac1c9cc ("Merge tag 'asm-generic-fixes-5.19' of git://git.kernel.org/pub/scm/linux/kernel/git/arnd/asm-generic") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
