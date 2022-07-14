@@ -1,0 +1,29 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Deming Wang <wangdeming@inspur.com>
+Date: Wed, 22 Jun 2022 15:23:06 -0400
+Subject: UPSTREAM: virtio_ring: make vring_create_virtqueue_split prettier
+
+Add some spaces to vring_alloc_queue(make it look prettier).
+
+Signed-off-by: Deming Wang <wangdeming@inspur.com>
+Message-Id: <20220622192306.4371-1-wangdeming@inspur.com>
+Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
+(cherry picked from commit c7cc29aaebf9eaa543b4c70801e0ecef1101b3c8)
+Signed-off-by: Greg Kroah-Hartman <gregkh@google.com>
+Change-Id: I13a21cf962980ae6cdb84f5564c43b2506448baf
+---
+ drivers/virtio/virtio_ring.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/virtio/virtio_ring.c b/drivers/virtio/virtio_ring.c
+--- a/drivers/virtio/virtio_ring.c
++++ b/drivers/virtio/virtio_ring.c
+@@ -935,7 +935,7 @@ static struct virtqueue *vring_create_virtqueue_split(
+ 	for (; num && vring_size(num, vring_align) > PAGE_SIZE; num /= 2) {
+ 		queue = vring_alloc_queue(vdev, vring_size(num, vring_align),
+ 					  &dma_addr,
+-					  GFP_KERNEL|__GFP_NOWARN|__GFP_ZERO);
++					  GFP_KERNEL | __GFP_NOWARN | __GFP_ZERO);
+ 		if (queue)
+ 			break;
+ 		if (!may_reduce_num)

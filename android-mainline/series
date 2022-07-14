@@ -2,8 +2,8 @@
 # android-mainline patches
 #
 # Applies onto upstream 6f6ebb9899861 Linux v5.18-12315-g6f6ebb9899861
-# Matches android-mainline 547d254a9d51f ("Merge 6f6ebb989986 ("Merge tag 'sound-fix-5.19-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/tiwai/sound") into android-mainline")
-# Status: Tested
+# Matches android-mainline d712ca5a16634 ("UPSTREAM: virtio_ring: make vring_create_virtqueue_split prettier")
+# Status: Untested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch
@@ -206,3 +206,18 @@ NOUPSTREAM-ANDROID-Kleaf-Bazel-based-GKI-kernel-build.patch
 NOUPSTREAM-ANDROID-build.config.-file-hierarchy.patch
 NOUPSTREAM-ANDROID-gki_defconfigs.patch
 _____ANNOTATION-remove-ANNOTATIONS-file_____.patch
+UPSTREAM-um-virt-pci-set-device-ready-in-probe.patch
+UPSTREAM-virtio-rng-make-device-ready-before-making-request.patch
+UPSTREAM-vdpa-mlx5-Fix-syntax-errors-in-comments.patch
+UPSTREAM-virtio-mmio-fix-missing-put_device-when-vm_cmdline_parent-registration-failed.patch
+UPSTREAM-vringh-Fix-loop-descriptors-check-in-the-indirect-cases.patch
+UPSTREAM-vduse-Fix-NULL-pointer-dereference-on-sysfs-access.patch
+UPSTREAM-vdpa-mlx5-Update-Control-VQ-callback-information.patch
+UPSTREAM-vdpa-mlx5-Initialize-CVQ-vringh-only-once.patch
+UPSTREAM-vduse-Tie-vduse-mgmtdev-and-its-device.patch
+UPSTREAM-virtio-Remove-unnecessary-variable-assignments.patch
+UPSTREAM-virtio-net-fix-race-between-ndo_open-and-virtio_device_ready.patch
+UPSTREAM-caif_virtio-fix-race-between-virtio_device_ready-and-ndo_open.patch
+UPSTREAM-virtio_mmio-Add-missing-PM-calls-to-freeze-restore.patch
+UPSTREAM-virtio_mmio-Restore-guest-page-size-on-resume.patch
+UPSTREAM-virtio_ring-make-vring_create_virtqueue_split-prettier.patch
