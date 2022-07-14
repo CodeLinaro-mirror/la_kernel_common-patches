@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 6f664045c8688 Linux v5.18-10106-g6f664045c8688
-# Matches android-mainline ddb98226ac41b ("ANDROID: remove CONFIG_USELIB from x86 gki_defconfig")
+# Applies onto upstream 77fb622de1393 Linux v5.18-10113-g77fb622de1393
+# Matches android-mainline 8fd8d8e717cc7 ("Merge 77fb622de139 ("Merge tag 'mm-hotfixes-stable-2022-05-27' of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
