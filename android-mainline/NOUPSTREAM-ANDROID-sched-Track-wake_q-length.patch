@@ -61,7 +61,7 @@ diff --git a/include/linux/sched/wake_q.h b/include/linux/sched/wake_q.h
 diff --git a/kernel/sched/core.c b/kernel/sched/core.c
 --- a/kernel/sched/core.c
 +++ b/kernel/sched/core.c
-@@ -969,6 +969,7 @@ static bool __wake_q_add(struct wake_q_head *head, struct task_struct *task)
+@@ -956,6 +956,7 @@ static bool __wake_q_add(struct wake_q_head *head, struct task_struct *task)
  	 */
  	*head->lastp = node;
  	head->lastp = &node->next;
@@ -69,7 +69,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  	return true;
  }
  
-@@ -1024,12 +1025,14 @@ void wake_up_q(struct wake_q_head *head)
+@@ -1011,12 +1012,14 @@ void wake_up_q(struct wake_q_head *head)
  		/* Task can safely be re-inserted now: */
  		node = node->next;
  		task->wake_q.next = NULL;

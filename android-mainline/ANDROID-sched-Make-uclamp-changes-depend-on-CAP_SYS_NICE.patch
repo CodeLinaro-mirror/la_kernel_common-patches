@@ -29,7 +29,7 @@ Change-Id: I749312a77306460318ac5374cf243d00b78120dd
 diff --git a/kernel/sched/core.c b/kernel/sched/core.c
 --- a/kernel/sched/core.c
 +++ b/kernel/sched/core.c
-@@ -7310,6 +7310,10 @@ static int __sched_setscheduler(struct task_struct *p,
+@@ -7350,6 +7350,10 @@ static int __sched_setscheduler(struct task_struct *p,
  		/* Normal users shall not reset the sched_reset_on_fork flag: */
  		if (p->sched_reset_on_fork && !reset_on_fork)
  			return -EPERM;

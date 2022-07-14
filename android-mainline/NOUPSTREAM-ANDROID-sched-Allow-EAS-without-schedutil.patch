@@ -104,7 +104,7 @@ diff --git a/kernel/sched/cpufreq_schedutil.c b/kernel/sched/cpufreq_schedutil.c
 diff --git a/kernel/sched/topology.c b/kernel/sched/topology.c
 --- a/kernel/sched/topology.c
 +++ b/kernel/sched/topology.c
-@@ -326,8 +326,7 @@ static void sched_energy_set(bool has_eas)
+@@ -347,8 +347,7 @@ static void sched_energy_set(bool has_eas)
   *    2. the SD_ASYM_CPUCAPACITY flag is set in the sched_domain hierarchy.
   *    3. no SMT is detected.
   *    4. the EM complexity is low enough to keep scheduling overheads low;
@@ -114,7 +114,7 @@ diff --git a/kernel/sched/topology.c b/kernel/sched/topology.c
   *
   * The complexity of the Energy Model is defined as:
   *
-@@ -347,15 +346,12 @@ static void sched_energy_set(bool has_eas)
+@@ -368,15 +367,12 @@ static void sched_energy_set(bool has_eas)
   */
  #define EM_MAX_COMPLEXITY 2048
  
@@ -130,7 +130,7 @@ diff --git a/kernel/sched/topology.c b/kernel/sched/topology.c
  
  	if (!sysctl_sched_energy_aware)
  		goto free;
-@@ -389,19 +385,6 @@ static bool build_perf_domains(const struct cpumask *cpu_map)
+@@ -410,19 +406,6 @@ static bool build_perf_domains(const struct cpumask *cpu_map)
  		if (find_pd(pd, i))
  			continue;
  

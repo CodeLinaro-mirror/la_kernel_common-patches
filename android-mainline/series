@@ -1,9 +1,9 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream df202b452fe6c Linux v5.18-9118-gdf202b452fe6c
-# Matches android-mainline 7c7c59ca51b5e ("UPSTREAM: arm64/hugetlb: Fix building errors in huge_ptep_clear_flush()")
-# Status: Untested
+# Applies onto upstream 44d35720c9a66 Linux v5.18-9844-g44d35720c9a66
+# Matches android-mainline 593e016519b79 ("Merge 44d35720c9a6 ("Merge tag 'sysctl-5.19-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/mcgrof/linux") into android-mainline")
+# Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch

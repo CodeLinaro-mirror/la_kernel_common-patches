@@ -26,9 +26,9 @@ Signed-off-by: Chris Goldsworthy <cgoldswo@codeaurora.org>
  include/trace/hooks/mm.h            | 30 +++++++++++++++++++++++++++++
  include/trace/hooks/syscall_check.h | 22 +++++++++++++++++++++
  include/trace/hooks/vmscan.h        | 18 +++++++++++++++++
- mm/util.c                           |  4 ++++
+ mm/util.c                           |  5 +++++
  mm/vmscan.c                         | 12 ++++++++++--
- 6 files changed, 88 insertions(+), 2 deletions(-)
+ 6 files changed, 89 insertions(+), 2 deletions(-)
  create mode 100644 include/trace/hooks/mm.h
  create mode 100644 include/trace/hooks/syscall_check.h
  create mode 100644 include/trace/hooks/vmscan.h
@@ -149,17 +149,18 @@ new file mode 100644
 diff --git a/mm/util.c b/mm/util.c
 --- a/mm/util.c
 +++ b/mm/util.c
-@@ -27,6 +27,9 @@
- #include <linux/uaccess.h>
- 
+@@ -29,6 +29,10 @@
  #include "internal.h"
+ #include "swap.h"
+ 
 +#ifndef __GENSYMS__
 +#include <trace/hooks/syscall_check.h>
 +#endif
- 
++
  /**
   * kfree_const - conditionally free memory
-@@ -555,6 +558,7 @@ unsigned long vm_mmap_pgoff(struct file *file, unsigned long addr,
+  * @x: pointer to the memory
+@@ -556,6 +560,7 @@ unsigned long vm_mmap_pgoff(struct file *file, unsigned long addr,
  		if (populate)
  			mm_populate(ret, populate);
  	}
@@ -170,7 +171,7 @@ diff --git a/mm/util.c b/mm/util.c
 diff --git a/mm/vmscan.c b/mm/vmscan.c
 --- a/mm/vmscan.c
 +++ b/mm/vmscan.c
-@@ -63,6 +63,9 @@
+@@ -64,6 +64,9 @@
  #define CREATE_TRACE_POINTS
  #include <trace/events/vmscan.h>
  
@@ -180,7 +181,7 @@ diff --git a/mm/vmscan.c b/mm/vmscan.c
  struct scan_control {
  	/* How many pages shrink_list() should reclaim */
  	unsigned long nr_to_reclaim;
-@@ -2665,6 +2668,7 @@ static void get_scan_count(struct lruvec *lruvec, struct scan_control *sc,
+@@ -2689,6 +2692,7 @@ static void get_scan_count(struct lruvec *lruvec, struct scan_control *sc,
  	enum scan_balance scan_balance;
  	unsigned long ap, fp;
  	enum lru_list lru;
@@ -188,7 +189,7 @@ diff --git a/mm/vmscan.c b/mm/vmscan.c
  
  	/* If we have no swap space, do not bother scanning anon pages. */
  	if (!sc->may_swap || !can_reclaim_anon_pages(memcg, pgdat->node_id, sc)) {
-@@ -2702,11 +2706,15 @@ static void get_scan_count(struct lruvec *lruvec, struct scan_control *sc,
+@@ -2726,11 +2730,15 @@ static void get_scan_count(struct lruvec *lruvec, struct scan_control *sc,
  		goto out;
  	}
  
