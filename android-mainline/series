@@ -2,8 +2,8 @@
 # android-mainline patches
 #
 # Applies onto upstream df202b452fe6c Linux v5.18-9118-gdf202b452fe6c
-# Matches android-mainline e0fa54c93ded3 ("UPSTREAM: Revert "net: af_key: add check for pfkey_broadcast in function pfkey_process"")
-# Status: Tested
+# Matches android-mainline 7c7c59ca51b5e ("UPSTREAM: arm64/hugetlb: Fix building errors in huge_ptep_clear_flush()")
+# Status: Untested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch
@@ -30,6 +30,7 @@ FROMLIST-kbuild-install-the-modules.order-for-external-modules.patch
 FROMLIST-fuse-give-wakeup-hints-to-the-scheduler.patch
 ANDROID-PCI-dwc-revert-dwc-32-bit-DMA-mask-for-MSI-address-requirement.patch
 UPSTREAM-Revert-net-af_key-add-check-for-pfkey_broadcast-in-function-pfkey_process.patch
+UPSTREAM-arm64-hugetlb-Fix-building-errors-in-huge_ptep_clear_flush.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 ANDROID-binder-fold-common-setup-of-node_prio.patch

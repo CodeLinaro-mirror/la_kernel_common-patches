@@ -21,9 +21,9 @@ Signed-off-by: Matthias Maennich <maennich@google.com>
 Signed-off-by: Lee Jones <lee.jones@linaro.org>
 ---
  arch/arm64/configs/db845c_gki.fragment |   8 +-
- arch/arm64/configs/gki_defconfig       | 682 +++++++++++++++++++++++++
+ arch/arm64/configs/gki_defconfig       | 681 +++++++++++++++++++++++++
  arch/x86/configs/gki_defconfig         | 620 ++++++++++++++++++++++
- 3 files changed, 1308 insertions(+), 2 deletions(-)
+ 3 files changed, 1307 insertions(+), 2 deletions(-)
  create mode 100644 arch/arm64/configs/gki_defconfig
  create mode 100644 arch/x86/configs/gki_defconfig
 
@@ -60,7 +60,7 @@ diff --git a/arch/arm64/configs/gki_defconfig b/arch/arm64/configs/gki_defconfig
 new file mode 100644
 --- /dev/null
 +++ b/arch/arm64/configs/gki_defconfig
-@@ -0,0 +1,682 @@
+@@ -0,0 +1,681 @@
 +CONFIG_UAPI_HEADER_TEST=y
 +CONFIG_LOCALVERSION="-mainline"
 +CONFIG_AUDIT=y
@@ -101,14 +101,9 @@ new file mode 100644
 +# CONFIG_SYSFS_SYSCALL is not set
 +# CONFIG_FHANDLE is not set
 +CONFIG_KALLSYMS_ALL=y
-+CONFIG_USERFAULTFD=y
 +# CONFIG_RSEQ is not set
 +CONFIG_EMBEDDED=y
 +# CONFIG_COMPAT_BRK is not set
-+# CONFIG_SLAB_MERGE_DEFAULT is not set
-+CONFIG_SLAB_FREELIST_RANDOM=y
-+CONFIG_SLAB_FREELIST_HARDENED=y
-+CONFIG_SHUFFLE_PAGE_ALLOCATOR=y
 +CONFIG_PROFILING=y
 +CONFIG_ARCH_SUNXI=y
 +CONFIG_ARCH_HISI=y
@@ -163,6 +158,10 @@ new file mode 100644
 +CONFIG_GKI_HACKS_TO_FIX=y
 +# CONFIG_CORE_DUMP_DEFAULT_ELF_HEADERS is not set
 +CONFIG_BINFMT_MISC=y
++# CONFIG_SLAB_MERGE_DEFAULT is not set
++CONFIG_SLAB_FREELIST_RANDOM=y
++CONFIG_SLAB_FREELIST_HARDENED=y
++CONFIG_SHUFFLE_PAGE_ALLOCATOR=y
 +CONFIG_MEMORY_HOTPLUG=y
 +CONFIG_MEMORY_HOTREMOVE=y
 +CONFIG_DEFAULT_MMAP_MIN_ADDR=32768
@@ -171,9 +170,9 @@ new file mode 100644
 +CONFIG_CMA=y
 +CONFIG_CMA_DEBUGFS=y
 +CONFIG_CMA_AREAS=16
-+CONFIG_ZSMALLOC=m
 +# CONFIG_ZONE_DMA is not set
 +CONFIG_ANON_VMA_NAME=y
++CONFIG_USERFAULTFD=y
 +CONFIG_NET=y
 +CONFIG_PACKET=y
 +CONFIG_UNIX=y
@@ -791,14 +790,9 @@ new file mode 100644
 +# CONFIG_SYSFS_SYSCALL is not set
 +# CONFIG_FHANDLE is not set
 +CONFIG_KALLSYMS_ALL=y
-+CONFIG_USERFAULTFD=y
 +# CONFIG_RSEQ is not set
 +CONFIG_EMBEDDED=y
 +# CONFIG_COMPAT_BRK is not set
-+# CONFIG_SLAB_MERGE_DEFAULT is not set
-+CONFIG_SLAB_FREELIST_RANDOM=y
-+CONFIG_SLAB_FREELIST_HARDENED=y
-+CONFIG_SHUFFLE_PAGE_ALLOCATOR=y
 +CONFIG_PROFILING=y
 +CONFIG_SMP=y
 +CONFIG_X86_X2APIC=y
@@ -836,6 +830,10 @@ new file mode 100644
 +CONFIG_GKI_HACKS_TO_FIX=y
 +# CONFIG_CORE_DUMP_DEFAULT_ELF_HEADERS is not set
 +CONFIG_BINFMT_MISC=y
++# CONFIG_SLAB_MERGE_DEFAULT is not set
++CONFIG_SLAB_FREELIST_RANDOM=y
++CONFIG_SLAB_FREELIST_HARDENED=y
++CONFIG_SHUFFLE_PAGE_ALLOCATOR=y
 +CONFIG_MEMORY_HOTPLUG=y
 +CONFIG_MEMORY_HOTREMOVE=y
 +CONFIG_DEFAULT_MMAP_MIN_ADDR=32768
@@ -846,6 +844,7 @@ new file mode 100644
 +CONFIG_CMA_AREAS=16
 +# CONFIG_ZONE_DMA is not set
 +CONFIG_ANON_VMA_NAME=y
++CONFIG_USERFAULTFD=y
 +CONFIG_NET=y
 +CONFIG_PACKET=y
 +CONFIG_UNIX=y
