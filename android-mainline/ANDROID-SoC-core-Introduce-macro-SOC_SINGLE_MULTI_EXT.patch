@@ -21,7 +21,7 @@ Signed-off-by: Meng Wang <mwang@codeaurora.org>
 diff --git a/include/sound/soc.h b/include/sound/soc.h
 --- a/include/sound/soc.h
 +++ b/include/sound/soc.h
-@@ -239,6 +239,14 @@
+@@ -241,6 +241,14 @@
  	.get = xhandler_get, .put = xhandler_put, \
  	.private_value = SOC_DOUBLE_R_VALUE(reg_left, reg_right, xshift, \
  					    xmax, xinvert) }
@@ -36,7 +36,7 @@ diff --git a/include/sound/soc.h b/include/sound/soc.h
  #define SOC_SINGLE_EXT_TLV(xname, xreg, xshift, xmax, xinvert,\
  	 xhandler_get, xhandler_put, tlv_array) \
  {	.iface = SNDRV_CTL_ELEM_IFACE_MIXER, .name = xname, \
-@@ -575,6 +583,8 @@ int snd_soc_get_strobe(struct snd_kcontrol *kcontrol,
+@@ -596,6 +604,8 @@ int snd_soc_get_strobe(struct snd_kcontrol *kcontrol,
  	struct snd_ctl_elem_value *ucontrol);
  int snd_soc_put_strobe(struct snd_kcontrol *kcontrol,
  	struct snd_ctl_elem_value *ucontrol);
@@ -45,7 +45,7 @@ diff --git a/include/sound/soc.h b/include/sound/soc.h
  
  /* SoC PCM stream information */
  struct snd_soc_pcm_stream {
-@@ -1137,6 +1147,11 @@ struct soc_mreg_control {
+@@ -1158,6 +1168,11 @@ struct soc_mreg_control {
  	unsigned int regbase, regcount, nbits, invert;
  };
  

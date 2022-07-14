@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 2518f226c60d8 Linux v5.18-6942-g2518f226c60d8
-# Matches android-mainline 7d10ec0559d79 ("ANDROID: BUILD.bazel: db845c: Fix up modules_out for drm_dp_helper -> drm_display_helper change")
+# Applies onto upstream d7227785e384d Linux v5.18-7496-gd7227785e384d
+# Matches android-mainline 77dd9060b548a ("Merge d7227785e384 ("Merge tag 'sound-5.19-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/tiwai/sound") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
