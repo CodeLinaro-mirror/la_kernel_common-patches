@@ -27,7 +27,7 @@ Change-Id: I2513d85c46eefc62c59883b724b6153dd27b3671
 diff --git a/include/linux/export.h b/include/linux/export.h
 --- a/include/linux/export.h
 +++ b/include/linux/export.h
-@@ -118,7 +118,7 @@ struct kernel_symbol {
+@@ -104,7 +104,7 @@ struct kernel_symbol {
   */
  #define __EXPORT_SYMBOL(sym, sec, ns)
  

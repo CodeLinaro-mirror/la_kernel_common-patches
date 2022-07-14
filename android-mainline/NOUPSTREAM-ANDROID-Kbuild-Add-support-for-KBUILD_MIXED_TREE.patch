@@ -57,7 +57,7 @@ diff --git a/Makefile b/Makefile
  # Kbuild will save output files in the current working directory.
  # This does not need to match to the root of the kernel source tree.
  #
-@@ -680,11 +694,13 @@ drivers-y	+= virt/
+@@ -681,11 +695,13 @@ drivers-y	+= virt/
  libs-y		:= lib/
  endif # KBUILD_EXTMOD
  
@@ -71,7 +71,7 @@ diff --git a/Makefile b/Makefile
  
  CFLAGS_GCOV	:= -fprofile-arcs -ftest-coverage
  ifdef CONFIG_CC_IS_GCC
-@@ -1196,8 +1212,10 @@ cmd_link-vmlinux =                                                 \
+@@ -1197,8 +1213,10 @@ cmd_link-vmlinux =                                                 \
  	$(CONFIG_SHELL) $< "$(LD)" "$(KBUILD_LDFLAGS)" "$(LDFLAGS_vmlinux)";    \
  	$(if $(ARCH_POSTLINK), $(MAKE) -f $(ARCH_POSTLINK) $@, true)
  
@@ -82,7 +82,7 @@ diff --git a/Makefile b/Makefile
  
  targets := vmlinux
  
-@@ -1439,7 +1457,9 @@ endif
+@@ -1441,7 +1459,9 @@ endif
  # using awk while concatenating to the final file.
  
  PHONY += modules
@@ -93,7 +93,7 @@ diff --git a/Makefile b/Makefile
  
  cmd_modules_order = $(AWK) '!x[$$0]++' $(real-prereqs) > $@
  
-@@ -1484,8 +1504,8 @@ __modinst_pre:
+@@ -1486,8 +1506,8 @@ __modinst_pre:
  		ln -s $(CURDIR) $(MODLIB)/build ; \
  	fi
  	@sed 's:^:kernel/:' modules.order > $(MODLIB)/modules.order
@@ -104,7 +104,7 @@ diff --git a/Makefile b/Makefile
  
  endif # CONFIG_MODULES
  
-@@ -1772,7 +1792,7 @@ modules_check: $(MODORDER)
+@@ -1775,7 +1795,7 @@ modules_check: $(MODORDER)
  
  quiet_cmd_depmod = DEPMOD  $(MODLIB)
        cmd_depmod = $(CONFIG_SHELL) $(srctree)/scripts/depmod.sh $(DEPMOD) \
@@ -113,7 +113,7 @@ diff --git a/Makefile b/Makefile
  
  modules_install:
  	$(Q)$(MAKE) -f $(srctree)/scripts/Makefile.modinst
-@@ -1851,7 +1871,7 @@ descend: $(build-dirs)
+@@ -1855,7 +1875,7 @@ descend: $(build-dirs)
  $(build-dirs): prepare
  	$(Q)$(MAKE) $(build)=$@ \
  	single-build=$(if $(filter-out $@/, $(filter $@/%, $(KBUILD_SINGLE_TARGETS))),1) \
@@ -122,7 +122,7 @@ diff --git a/Makefile b/Makefile
  
  clean-dirs := $(addprefix _clean_, $(clean-dirs))
  PHONY += $(clean-dirs) clean
-@@ -1899,7 +1919,7 @@ quiet_cmd_gen_compile_commands = GEN     $@
+@@ -1903,7 +1923,7 @@ quiet_cmd_gen_compile_commands = GEN     $@
        cmd_gen_compile_commands = $(PYTHON3) $< -a $(AR) -o $@ $(filter-out $<, $(real-prereqs))
  
  $(extmod_prefix)compile_commands.json: scripts/clang-tools/gen_compile_commands.py \

@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 16477cdfefdb4 Linux v5.18-9061-g16477cdfefdb4
-# Matches android-mainline 0670db0f727f0 ("ANDROID: add smuckle to OWNERS")
+# Applies onto upstream df202b452fe6c Linux v5.18-9118-gdf202b452fe6c
+# Matches android-mainline b620c494249c1 ("Merge df202b452fe6 ("Merge tag 'kbuild-v5.19' of git://git.kernel.org/pub/scm/linux/kernel/git/masahiroy/linux-kbuild") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -43,7 +43,6 @@ NOUPSTREAM-ANDROID-Append-BUILD_NUMBER-to-KERNELRELEASE.patch
 ANDROID-setlocalversion-make-KMI_GENERATION-optional.patch
 ANDROID-GKI-scripts-Makefile-update-the-lz4-command.patch
 ANDROID-Clang-LTO-Only-set-fvisibility-hidden-for-x86.patch
-NOUPSTREAM-ANDROID-modpost-Support-relative-paths-for-module_srcpath.patch
 NOUPSTREAM-ANDROID-Kbuild-Add-support-for-KBUILD_MIXED_TREE.patch
 ANDROID-GKI-Add-script-to-generate-symbol-protection-headers.patch
 _____ANNOTATION-core-kernel-changes_____.patch
