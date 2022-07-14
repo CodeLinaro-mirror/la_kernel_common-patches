@@ -41,7 +41,7 @@ diff --git a/include/net/xfrm.h b/include/net/xfrm.h
 diff --git a/net/xfrm/xfrm_output.c b/net/xfrm/xfrm_output.c
 --- a/net/xfrm/xfrm_output.c
 +++ b/net/xfrm/xfrm_output.c
-@@ -479,13 +479,11 @@ static int xfrm_outer_mode_output(struct xfrm_state *x, struct sk_buff *skb)
+@@ -480,13 +480,11 @@ static int xfrm_outer_mode_output(struct xfrm_state *x, struct sk_buff *skb)
  	return -EOPNOTSUPP;
  }
  

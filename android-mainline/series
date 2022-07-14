@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream c399c85d60a42 Linux v5.18-12014-gc399c85d60a42
-# Matches android-mainline 2f6007384829e ("Merge c399c85d60a4 ("Merge tag 'pci-v5.19-fixes-1' of git://git.kernel.org/pub/scm/linux/kernel/git/helgaas/pci") into android-mainline")
+# Applies onto upstream 58f9d52ff689a Linux v5.18-12108-g58f9d52ff689a
+# Matches android-mainline 606ba5ace084d ("Merge 58f9d52ff689 ("Merge tag 'net-5.19-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/netdev/net") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -29,7 +29,6 @@ FROMLIST-sign-file-Use-OpenSSL-provided-define-to-compile-out-deprecated-APIs.pa
 FROMLIST-kbuild-install-the-modules.order-for-external-modules.patch
 FROMLIST-fuse-give-wakeup-hints-to-the-scheduler.patch
 ANDROID-PCI-dwc-revert-dwc-32-bit-DMA-mask-for-MSI-address-requirement.patch
-UPSTREAM-Revert-net-af_key-add-check-for-pfkey_broadcast-in-function-pfkey_process.patch
 UPSTREAM-ipv4-ping-fix-bind-address-validity-check.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
