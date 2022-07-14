@@ -57,7 +57,7 @@ diff --git a/drivers/scsi/ufs/ufshcd-crypto.c b/drivers/scsi/ufs/ufshcd-crypto.c
 diff --git a/drivers/scsi/ufs/ufshcd.h b/drivers/scsi/ufs/ufshcd.h
 --- a/drivers/scsi/ufs/ufshcd.h
 +++ b/drivers/scsi/ufs/ufshcd.h
-@@ -602,6 +602,14 @@ enum ufshcd_quirks {
+@@ -577,6 +577,14 @@ enum ufshcd_quirks {
  	 * support physical host configuration.
  	 */
  	UFSHCD_QUIRK_SKIP_PH_CONFIGURATION		= 1 << 16,

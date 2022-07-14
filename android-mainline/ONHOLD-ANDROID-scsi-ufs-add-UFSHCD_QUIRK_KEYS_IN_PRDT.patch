@@ -25,7 +25,7 @@ Signed-off-by: Eric Biggers <ebiggers@google.com>
 diff --git a/drivers/scsi/ufs/ufshcd-crypto.h b/drivers/scsi/ufs/ufshcd-crypto.h
 --- a/drivers/scsi/ufs/ufshcd-crypto.h
 +++ b/drivers/scsi/ufs/ufshcd-crypto.h
-@@ -34,6 +34,19 @@ ufshcd_prepare_req_desc_hdr_crypto(struct ufshcd_lrb *lrbp, u32 *dword_0,
+@@ -37,6 +37,19 @@ ufshcd_prepare_req_desc_hdr_crypto(struct ufshcd_lrb *lrbp, u32 *dword_0,
  	}
  }
  
@@ -45,7 +45,7 @@ diff --git a/drivers/scsi/ufs/ufshcd-crypto.h b/drivers/scsi/ufs/ufshcd-crypto.h
  bool ufshcd_crypto_enable(struct ufs_hba *hba);
  
  int ufshcd_hba_init_crypto_capabilities(struct ufs_hba *hba);
-@@ -51,6 +64,9 @@ static inline void
+@@ -54,6 +67,9 @@ static inline void
  ufshcd_prepare_req_desc_hdr_crypto(struct ufshcd_lrb *lrbp, u32 *dword_0,
  				   u32 *dword_1, u32 *dword_3) { }
  
@@ -58,7 +58,7 @@ diff --git a/drivers/scsi/ufs/ufshcd-crypto.h b/drivers/scsi/ufs/ufshcd-crypto.h
 diff --git a/drivers/scsi/ufs/ufshcd.c b/drivers/scsi/ufs/ufshcd.c
 --- a/drivers/scsi/ufs/ufshcd.c
 +++ b/drivers/scsi/ufs/ufshcd.c
-@@ -5316,6 +5316,7 @@ static void __ufshcd_transfer_req_compl(struct ufs_hba *hba,
+@@ -5327,6 +5327,7 @@ static void __ufshcd_transfer_req_compl(struct ufs_hba *hba,
  			ufshcd_add_command_trace(hba, index, UFS_CMD_COMP);
  			cmd->result = ufshcd_transfer_rsp_status(hba, lrbp);
  			ufshcd_release_scsi_cmd(hba, lrbp);
@@ -69,7 +69,7 @@ diff --git a/drivers/scsi/ufs/ufshcd.c b/drivers/scsi/ufs/ufshcd.c
 diff --git a/drivers/scsi/ufs/ufshcd.h b/drivers/scsi/ufs/ufshcd.h
 --- a/drivers/scsi/ufs/ufshcd.h
 +++ b/drivers/scsi/ufs/ufshcd.h
-@@ -609,6 +609,13 @@ enum ufshcd_quirks {
+@@ -584,6 +584,13 @@ enum ufshcd_quirks {
  	 * breaks the HCE sequence if used.
  	 */
  	UFSHCD_QUIRK_BROKEN_CRYPTO_ENABLE		= 1 << 21,
