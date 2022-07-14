@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 86c87bea6b421 Linux v5.18-5169-g86c87bea6b421
-# Matches android-mainline c7cdbb44e3a49 ("Merge 86c87bea6b42 ("Merge tag 'devicetree-for-5.19' of git://git.kernel.org/pub/scm/linux/kernel/git/robh/linux") into android-mainline")
+# Matches android-mainline cac827f2619b2 ("ANDROID: binder: fix race in priority restore")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -31,6 +31,10 @@ FROMLIST-fuse-give-wakeup-hints-to-the-scheduler.patch
 ANDROID-PCI-dwc-revert-dwc-32-bit-DMA-mask-for-MSI-address-requirement.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
+ANDROID-binder-fold-common-setup-of-node_prio.patch
+ANDROID-binder-pass-desired-priority-by-reference.patch
+ANDROID-binder-switch-task-argument-for-binder_thread.patch
+ANDROID-binder-fix-race-in-priority-restore.patch
 _____ANNOTATION-kbuild-changes_____.patch
 NOUPSTREAM-ANDROID-kbuild-Add-support-for-installing-out-of-tree-kernel-headers.patch
 NOUPSTREAM-ANDROID-update-the-kernel-release-format-for-GKI.patch

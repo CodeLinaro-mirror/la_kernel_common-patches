@@ -13,7 +13,7 @@ Signed-off-by: Lee Jones <lee.jones@linaro.org>
 Change-Id: I273c3968b70daaf60fd01106fb388475a8645c97
 ---
  BUILD.bazel                       |  1 -
- android/gki_system_dlkm_modules   |  0
+ android/gki_system_dlkm_modules   |  2 ++
  build.config.aarch64              | 16 +++++++++++++++
  build.config.allmodconfig         | 13 ++++++++++++
  build.config.allmodconfig.aarch64 |  4 ++++
@@ -38,7 +38,7 @@ Change-Id: I273c3968b70daaf60fd01106fb388475a8645c97
  build.config.khwasan              | 17 ++++++++++++++++
  build.config.rockpi4              | 21 +++++++++++++++++++
  build.config.x86_64               | 16 +++++++++++++++
- 26 files changed, 279 insertions(+), 1 deletion(-)
+ 26 files changed, 281 insertions(+), 1 deletion(-)
  create mode 100644 android/gki_system_dlkm_modules
  create mode 100644 build.config.aarch64
  create mode 100644 build.config.allmodconfig
@@ -68,7 +68,7 @@ Change-Id: I273c3968b70daaf60fd01106fb388475a8645c97
 diff --git a/BUILD.bazel b/BUILD.bazel
 --- a/BUILD.bazel
 +++ b/BUILD.bazel
-@@ -90,7 +90,6 @@ define_db845c(
+@@ -105,7 +105,6 @@ define_db845c(
          "drivers/mmc/host/cqhci.ko",
          "drivers/mmc/host/sdhci-msm.ko",
          "drivers/net/can/spi/mcp251xfd/mcp251xfd.ko",
@@ -78,6 +78,11 @@ diff --git a/BUILD.bazel b/BUILD.bazel
          "drivers/net/wireless/ath/ath10k/ath10k_pci.ko",
 diff --git a/android/gki_system_dlkm_modules b/android/gki_system_dlkm_modules
 new file mode 100644
+--- /dev/null
++++ b/android/gki_system_dlkm_modules
+@@ -0,0 +1,2 @@
++drivers/block/zram/zram.ko
++mm/zsmalloc.ko
 diff --git a/build.config.aarch64 b/build.config.aarch64
 new file mode 100644
 --- /dev/null

@@ -21,16 +21,16 @@ Bug: 192655270
 Change-Id: I2f06b2b79dbcbf197cb23d68b3c2f6786191e19d
 Signed-off-by: Matthias Maennich <maennich@google.com>
 ---
- BUILD.bazel | 207 ++++++++++++++++++++++++++++++++++++++++++++++++++++
+ BUILD.bazel | 224 ++++++++++++++++++++++++++++++++++++++++++++++++++++
  Makefile    |   4 +
- 2 files changed, 211 insertions(+)
+ 2 files changed, 228 insertions(+)
  create mode 100644 BUILD.bazel
 
 diff --git a/BUILD.bazel b/BUILD.bazel
 new file mode 100644
 --- /dev/null
 +++ b/BUILD.bazel
-@@ -0,0 +1,207 @@
+@@ -0,0 +1,224 @@
 +# Copyright (C) 2021 The Android Open Source Project
 +#
 +# Licensed under the Apache License, Version 2.0 (the "License");
@@ -53,7 +53,20 @@ new file mode 100644
 +load("//build/kernel/kleaf:constants.bzl", "aarch64_gz_outs")
 +load("//build/kernel/kleaf:common_kernels.bzl", "define_common_kernels", "define_db845c")
 +
-+define_common_kernels()
++define_common_kernels(target_configs = {
++    "kernel_aarch64": {
++        "module_outs": [
++            "drivers/block/zram/zram.ko",
++            "mm/zsmalloc.ko",
++        ],
++    },
++    "kernel_aarch64_debug": {
++        "module_outs": [
++            "drivers/block/zram/zram.ko",
++            "mm/zsmalloc.ko",
++        ],
++    },
++})
 +
 +# Sync with build.config.db845c
 +define_db845c(
@@ -68,6 +81,8 @@ new file mode 100644
 +        "drivers/base/regmap/regmap-sdw.ko",
 +        "drivers/base/regmap/regmap-slimbus.ko",
 +        "drivers/base/regmap/regmap-spmi.ko",
++        # TODO(b/233404531): Remove zram.ko when db845c is a mixed build
++        "drivers/block/zram/zram.ko",
 +        "drivers/bus/mhi/host/mhi.ko",
 +        "drivers/clk/qcom/clk-qcom.ko",
 +        "drivers/clk/qcom/clk-rpmh.ko",
@@ -203,6 +218,8 @@ new file mode 100644
 +        "drivers/usb/typec/qcom-pmic-typec.ko",
 +        "drivers/watchdog/pm8916_wdt.ko",
 +        "drivers/watchdog/qcom-wdt.ko",
++        # TODO(b/233404531): Remove zsmalloc.ko when db845c is a mixed build
++        "mm/zsmalloc.ko",
 +        "net/qrtr/qrtr.ko",
 +        "net/qrtr/qrtr-mhi.ko",
 +        "net/qrtr/qrtr-smd.ko",
