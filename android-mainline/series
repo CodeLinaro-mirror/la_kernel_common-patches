@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 09a018176ba24 Linux v5.18-12223-g09a018176ba24
-# Matches android-mainline df7fb96b9f109 ("Merge 09a018176ba2 ("Merge tag 'arm-late-5.19' of git://git.kernel.org/pub/scm/linux/kernel/git/soc/soc") into android-mainline")
+# Matches android-mainline 88b166cbf2535 ("ANDROID: gki_defconfig: enable IPV6_MROUTE")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -30,6 +30,7 @@ FROMLIST-kbuild-install-the-modules.order-for-external-modules.patch
 FROMLIST-fuse-give-wakeup-hints-to-the-scheduler.patch
 ANDROID-PCI-dwc-revert-dwc-32-bit-DMA-mask-for-MSI-address-requirement.patch
 UPSTREAM-ipv4-ping-fix-bind-address-validity-check.patch
+UPSTREAM-watchdog-gxp-Add-missing-MODULE_LICENSE.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 ANDROID-binder-fold-common-setup-of-node_prio.patch
