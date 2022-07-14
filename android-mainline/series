@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 86c87bea6b421 Linux v5.18-5169-g86c87bea6b421
-# Matches android-mainline cac827f2619b2 ("ANDROID: binder: fix race in priority restore")
+# Applies onto upstream 2518f226c60d8 Linux v5.18-6942-g2518f226c60d8
+# Matches android-mainline 1e2455d05bc75 ("Merge 2518f226c60d ("Merge tag 'drm-next-2022-05-25' of git://anongit.freedesktop.org/drm/drm") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
