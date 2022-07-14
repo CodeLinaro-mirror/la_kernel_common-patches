@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 8291eaafed36f Linux v5.18-10139-g8291eaafed36f
-# Matches android-mainline e2d2ecb4d6f63 ("Merge 8291eaafed36 ("Merge tag 'mm-stable-2022-05-27' of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm") into android-mainline")
+# Matches android-mainline ddaec487a3509 ("ANDROID: gki_defconfig: reorder some mm config options")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
