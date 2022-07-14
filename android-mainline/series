@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 2a5699b0de4ee Linux v5.18-11650-g2a5699b0de4ee
-# Matches android-mainline 6de0a2769efa2 ("ANDROID: add drivers/leds/rgb/leds-qcom-lpg.ko to db845c module list")
+# Applies onto upstream c399c85d60a42 Linux v5.18-12014-gc399c85d60a42
+# Matches android-mainline 2f6007384829e ("Merge c399c85d60a4 ("Merge tag 'pci-v5.19-fixes-1' of git://git.kernel.org/pub/scm/linux/kernel/git/helgaas/pci") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
