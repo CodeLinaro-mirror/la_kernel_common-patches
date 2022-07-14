@@ -21,16 +21,16 @@ Bug: 192655270
 Change-Id: I2f06b2b79dbcbf197cb23d68b3c2f6786191e19d
 Signed-off-by: Matthias Maennich <maennich@google.com>
 ---
- BUILD.bazel | 229 ++++++++++++++++++++++++++++++++++++++++++++++++++++
+ BUILD.bazel | 230 ++++++++++++++++++++++++++++++++++++++++++++++++++++
  Makefile    |   4 +
- 2 files changed, 233 insertions(+)
+ 2 files changed, 234 insertions(+)
  create mode 100644 BUILD.bazel
 
 diff --git a/BUILD.bazel b/BUILD.bazel
 new file mode 100644
 --- /dev/null
 +++ b/BUILD.bazel
-@@ -0,0 +1,229 @@
+@@ -0,0 +1,230 @@
 +# Copyright (C) 2021 The Android Open Source Project
 +#
 +# Licensed under the Apache License, Version 2.0 (the "License");
@@ -131,6 +131,7 @@ new file mode 100644
 +        "drivers/interconnect/qcom/qnoc-sm8450.ko",
 +        "drivers/iommu/arm/arm-smmu/arm_smmu.ko",
 +        "drivers/irqchip/qcom-pdc.ko",
++        "drivers/leds/rgb/leds-qcom-lpg.ko",
 +        "drivers/mailbox/qcom-apcs-ipc-mailbox.ko",
 +        "drivers/mailbox/qcom-ipcc.ko",
 +        "drivers/media/platform/qcom/venus/venus-core.ko",
