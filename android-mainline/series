@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 16477cdfefdb4 Linux v5.18-9061-g16477cdfefdb4
-# Matches android-mainline bc730a3cd55d8 ("Merge 16477cdfefdb ("Merge tag 'asm-generic-5.19' of git://git.kernel.org/pub/scm/linux/kernel/git/arnd/asm-generic") into android-mainline")
+# Matches android-mainline 0670db0f727f0 ("ANDROID: add smuckle to OWNERS")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -43,8 +43,6 @@ NOUPSTREAM-ANDROID-Append-BUILD_NUMBER-to-KERNELRELEASE.patch
 ANDROID-setlocalversion-make-KMI_GENERATION-optional.patch
 ANDROID-GKI-scripts-Makefile-update-the-lz4-command.patch
 ANDROID-Clang-LTO-Only-set-fvisibility-hidden-for-x86.patch
-NOUPSTREAM-ANDROID-modpost-Forbid-double-exports.patch
-NOUPSTREAM-ANDROID-modules-introduce-the-MODULE_SCMVERSION-config.patch
 NOUPSTREAM-ANDROID-modpost-Support-relative-paths-for-module_srcpath.patch
 NOUPSTREAM-ANDROID-Kbuild-Add-support-for-KBUILD_MIXED_TREE.patch
 ANDROID-GKI-Add-script-to-generate-symbol-protection-headers.patch
@@ -126,6 +124,7 @@ ANDROID-dm-add-dm-default-key-target-for-metadata-encryption.patch
 ANDROID-dm-dm-user-New-target-that-proxies-BIOs-to-userspace.patch
 ANDROID-dm-Add-wrapped-key-support-in-dm-default-key.patch
 ANDROID-dm-add-support-for-passing-through-derive_sw_secret.patch
+ANDROID-dm-default-key-support-report_zones.patch
 _____ANNOTATION-filesystem-changes_____.patch
 ANDROID-fs-epoll-use-freezable-blocking-call.patch
 NOUPSTREAM-ANDROID-GKI-Don-t-compact-fuse_req-when-CONFIG_VIRTIO_FS-n.patch

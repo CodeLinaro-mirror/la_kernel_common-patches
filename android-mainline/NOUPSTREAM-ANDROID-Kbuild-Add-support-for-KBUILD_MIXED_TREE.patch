@@ -17,17 +17,21 @@ kernel should skip compilation of built-in files.
 
 [CPNOTE: 03/06/21] Lee: Not suitable for Mainline
 
+Squash:
+  ANDROID: Add clang-tidy/clang-analyzer support for mixed build environment
+
 Bug: 178469391
+Bug: 233781076
 Change-Id: I614f3e87519236c4e2c5da74937cb0ecd98a278a
 Signed-off-by: Elliot Berman <eberman@codeaurora.org>
 ---
- Makefile                  | 30 +++++++++++++++++++++++++-----
+ Makefile                  | 32 ++++++++++++++++++++++++++------
  arch/arm64/Makefile       |  3 +++
  arch/x86/Makefile         |  3 +++
  scripts/Makefile.modfinal | 14 ++++++++------
  scripts/Makefile.modpost  |  8 +++++---
  scripts/depmod.sh         |  9 +++++----
- 6 files changed, 49 insertions(+), 18 deletions(-)
+ 6 files changed, 50 insertions(+), 19 deletions(-)
 
 diff --git a/Makefile b/Makefile
 --- a/Makefile
@@ -118,6 +122,15 @@ diff --git a/Makefile b/Makefile
  
  clean-dirs := $(addprefix _clean_, $(clean-dirs))
  PHONY += $(clean-dirs) clean
+@@ -1899,7 +1919,7 @@ quiet_cmd_gen_compile_commands = GEN     $@
+       cmd_gen_compile_commands = $(PYTHON3) $< -a $(AR) -o $@ $(filter-out $<, $(real-prereqs))
+ 
+ $(extmod_prefix)compile_commands.json: scripts/clang-tools/gen_compile_commands.py \
+-	$(if $(KBUILD_EXTMOD),,$(KBUILD_VMLINUX_OBJS) $(KBUILD_VMLINUX_LIBS)) \
++	$(if $(KBUILD_EXTMOD)$(KBUILD_MIXED_TREE),,$(KBUILD_VMLINUX_OBJS) $(KBUILD_VMLINUX_LIBS)) \
+ 	$(if $(CONFIG_MODULES), $(MODORDER)) FORCE
+ 	$(call if_changed,gen_compile_commands)
+ 
 diff --git a/arch/arm64/Makefile b/arch/arm64/Makefile
 --- a/arch/arm64/Makefile
 +++ b/arch/arm64/Makefile
@@ -198,14 +211,13 @@ diff --git a/scripts/Makefile.modpost b/scripts/Makefile.modpost
  MODPOST = scripts/mod/modpost								\
  	$(if $(CONFIG_MODVERSIONS),-m)							\
  	$(if $(CONFIG_MODULE_SRCVERSION_ALL),-a)					\
-@@ -64,17 +66,17 @@ else
+@@ -64,16 +66,16 @@ else
  
  ifeq ($(KBUILD_EXTMOD),)
  
 -input-symdump := vmlinux.symvers
 +input-symdump := $(mixed-build-prefix)vmlinux.symvers
  output-symdump := modules-only.symvers
- module_srcpath := $(srctree)
  
  quiet_cmd_cat = GEN     $@
        cmd_cat = cat $(real-prereqs) > $@

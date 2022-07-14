@@ -25,7 +25,7 @@ Change-Id: I02a6563e4dd63842af37c50f7180bf38e9b9b4be
 ---
  Documentation/ABI/testing/OWNERS              |  1 +
  Documentation/filesystems/OWNERS              |  1 +
- OWNERS                                        | 12 ++++++++++
+ OWNERS                                        | 13 +++++++++++
  OWNERS_DrNo                                   | 23 +++++++++++++++++++
  arch/arm/OWNERS                               |  1 +
  arch/arm64/OWNERS                             |  4 ++++
@@ -45,7 +45,7 @@ Change-Id: I02a6563e4dd63842af37c50f7180bf38e9b9b4be
  mm/OWNERS                                     |  3 +++
  net/OWNERS                                    |  2 ++
  .../selftests/filesystems/incfs/OWNERS        |  1 +
- 22 files changed, 78 insertions(+)
+ 22 files changed, 79 insertions(+)
  create mode 100644 Documentation/ABI/testing/OWNERS
  create mode 100644 Documentation/filesystems/OWNERS
  create mode 100644 OWNERS
@@ -85,7 +85,7 @@ diff --git a/OWNERS b/OWNERS
 new file mode 100644
 --- /dev/null
 +++ b/OWNERS
-@@ -0,0 +1,12 @@
+@@ -0,0 +1,13 @@
 +# The full list of approvers is defined in
 +# https://android.googlesource.com/kernel/common/+/refs/meta/config/OWNERS
 +
@@ -96,6 +96,7 @@ new file mode 100644
 +gregkh@google.com
 +maennich@google.com
 +saravanak@google.com
++smuckle@google.com
 +surenb@google.com
 +tkjos@google.com
 diff --git a/OWNERS_DrNo b/OWNERS_DrNo

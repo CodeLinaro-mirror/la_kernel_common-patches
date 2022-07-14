@@ -17,15 +17,15 @@ Change-Id: Ibcc6e6fe0ad6c7850d48f7c0a283c7f9b06e4456
 (cherry picked from commit 23cd26aab14d813fd73eced18988bae06d5b9334)
 (cherry picked from commit 31d5735baf0b20dd6a90bd8fcd1fa73a6531a62b)
 ---
- scripts/gen_gki_modules_headers.sh | 96 ++++++++++++++++++++++++++++++
- 1 file changed, 96 insertions(+)
+ scripts/gen_gki_modules_headers.sh | 101 +++++++++++++++++++++++++++++
+ 1 file changed, 101 insertions(+)
  create mode 100755 scripts/gen_gki_modules_headers.sh
 
 diff --git a/scripts/gen_gki_modules_headers.sh b/scripts/gen_gki_modules_headers.sh
 new file mode 100755
 --- /dev/null
 +++ b/scripts/gen_gki_modules_headers.sh
-@@ -0,0 +1,96 @@
+@@ -0,0 +1,101 @@
 +#!/bin/bash
 +# SPDX-License-Identifier: GPL-2.0-only
 +#
@@ -54,6 +54,12 @@ new file mode 100755
 +#
 +# Common Definitions
 +#
++# Use "make V=1" to debug this script.
++case "$KBUILD_VERBOSE" in
++*1*)
++	set -x
++	;;
++esac
 +
 +#
 +# generate_header():
@@ -66,7 +72,6 @@ new file mode 100755
 +	local symbol_file=$2
 +	local symbol_type=$3
 +
-+	echo "  GEN     ${header_file}"
 +	if [ -f "${header_file}" ]; then
 +		rm -f -- "${header_file}"
 +	fi

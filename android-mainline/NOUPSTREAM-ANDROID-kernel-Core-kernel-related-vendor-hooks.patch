@@ -776,7 +776,7 @@ diff --git a/kernel/module.c b/kernel/module.c
  #ifndef ARCH_SHF_SMALL
  #define ARCH_SHF_SMALL 0
  #endif
-@@ -2201,6 +2205,10 @@ static void free_module(struct module *mod)
+@@ -2199,6 +2203,10 @@ static void free_module(struct module *mod)
  
  	/* This may be empty, but that's OK */
  	module_arch_freeing_init(mod);
@@ -787,7 +787,7 @@ diff --git a/kernel/module.c b/kernel/module.c
  	module_memfree(mod->init_layout.base);
  	kfree(mod->args);
  	percpu_modfree(mod);
-@@ -2209,6 +2217,10 @@ static void free_module(struct module *mod)
+@@ -2207,6 +2215,10 @@ static void free_module(struct module *mod)
  	lockdep_free_key_range(mod->core_layout.base, mod->core_layout.size);
  
  	/* Finally, free the core (containing the module structure) */
@@ -798,7 +798,7 @@ diff --git a/kernel/module.c b/kernel/module.c
  	module_memfree(mod->core_layout.base);
  }
  
-@@ -3629,7 +3641,15 @@ static void module_deallocate(struct module *mod, struct load_info *info)
+@@ -3627,7 +3639,15 @@ static void module_deallocate(struct module *mod, struct load_info *info)
  {
  	percpu_modfree(mod);
  	module_arch_freeing_init(mod);
@@ -814,7 +814,7 @@ diff --git a/kernel/module.c b/kernel/module.c
  	module_memfree(mod->core_layout.base);
  }
  
-@@ -3772,8 +3792,13 @@ static noinline int do_init_module(struct module *mod)
+@@ -3770,8 +3790,13 @@ static noinline int do_init_module(struct module *mod)
  	rcu_assign_pointer(mod->kallsyms, &mod->core_kallsyms);
  #endif
  	module_enable_ro(mod, true);
@@ -828,7 +828,7 @@ diff --git a/kernel/module.c b/kernel/module.c
  	mod->init_layout.base = NULL;
  	mod->init_layout.size = 0;
  	mod->init_layout.ro_size = 0;
-@@ -3884,6 +3909,7 @@ static int complete_formation(struct module *mod, struct load_info *info)
+@@ -3882,6 +3907,7 @@ static int complete_formation(struct module *mod, struct load_info *info)
  	module_enable_ro(mod, false);
  	module_enable_nx(mod);
  	module_enable_x(mod);

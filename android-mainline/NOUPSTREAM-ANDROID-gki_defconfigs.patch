@@ -20,10 +20,10 @@ Signed-off-by: Matthias Maennich <maennich@google.com>
 [joneslee: Squash latest config changes]
 Signed-off-by: Lee Jones <lee.jones@linaro.org>
 ---
- arch/arm64/configs/db845c_gki.fragment |   4 +-
- arch/arm64/configs/gki_defconfig       | 684 +++++++++++++++++++++++++
- arch/x86/configs/gki_defconfig         | 621 ++++++++++++++++++++++
- 3 files changed, 1307 insertions(+), 2 deletions(-)
+ arch/arm64/configs/db845c_gki.fragment |   8 +-
+ arch/arm64/configs/gki_defconfig       | 685 +++++++++++++++++++++++++
+ arch/x86/configs/gki_defconfig         | 622 ++++++++++++++++++++++
+ 3 files changed, 1313 insertions(+), 2 deletions(-)
  create mode 100644 arch/arm64/configs/gki_defconfig
  create mode 100644 arch/x86/configs/gki_defconfig
 
@@ -46,17 +46,21 @@ diff --git a/arch/arm64/configs/db845c_gki.fragment b/arch/arm64/configs/db845c_
  CONFIG_LEDS_QCOM_LPG=m
  CONFIG_SM_GPUCC_8250=m
  CONFIG_SM_DISPCC_8250=m
-@@ -301,3 +299,5 @@ CONFIG_CLK_GFM_LPASS_SM8250=m
+@@ -301,3 +299,9 @@ CONFIG_CLK_GFM_LPASS_SM8250=m
  CONFIG_PHY_QCOM_USB_SNPS_FEMTO_V2=m
  CONFIG_INTERCONNECT_QCOM_SM8250=m
  CONFIG_CRYPTO_MICHAEL_MIC=m
 +CONFIG_QCOM_CPR=m
 +CONFIG_QCOM_SPM=m
++# XXX SM8450 bits start here
++CONFIG_PINCTRL_SM8450=m
++CONFIG_SM_GCC_8450=m
++CONFIG_INTERCONNECT_QCOM_SM8450=m
 diff --git a/arch/arm64/configs/gki_defconfig b/arch/arm64/configs/gki_defconfig
 new file mode 100644
 --- /dev/null
 +++ b/arch/arm64/configs/gki_defconfig
-@@ -0,0 +1,684 @@
+@@ -0,0 +1,685 @@
 +CONFIG_UAPI_HEADER_TEST=y
 +CONFIG_LOCALVERSION="-mainline"
 +CONFIG_AUDIT=y
@@ -154,6 +158,7 @@ new file mode 100644
 +CONFIG_MODULE_SCMVERSION=y
 +CONFIG_MODULE_SIG=y
 +CONFIG_MODULE_SIG_PROTECT=y
++CONFIG_BLK_DEV_ZONED=y
 +CONFIG_BLK_INLINE_ENCRYPTION=y
 +CONFIG_BLK_INLINE_ENCRYPTION_FALLBACK=y
 +CONFIG_IOSCHED_BFQ=y
@@ -745,7 +750,7 @@ diff --git a/arch/x86/configs/gki_defconfig b/arch/x86/configs/gki_defconfig
 new file mode 100644
 --- /dev/null
 +++ b/arch/x86/configs/gki_defconfig
-@@ -0,0 +1,621 @@
+@@ -0,0 +1,622 @@
 +CONFIG_UAPI_HEADER_TEST=y
 +CONFIG_LOCALVERSION="-mainline"
 +CONFIG_KERNEL_LZ4=y
@@ -828,6 +833,7 @@ new file mode 100644
 +CONFIG_MODULE_SCMVERSION=y
 +CONFIG_MODULE_SIG=y
 +CONFIG_MODULE_SIG_PROTECT=y
++CONFIG_BLK_DEV_ZONED=y
 +CONFIG_BLK_INLINE_ENCRYPTION=y
 +CONFIG_BLK_INLINE_ENCRYPTION_FALLBACK=y
 +CONFIG_IOSCHED_BFQ=y

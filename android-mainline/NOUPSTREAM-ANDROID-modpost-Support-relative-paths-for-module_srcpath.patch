@@ -16,18 +16,16 @@ Bug: 180027765
 Signed-off-by: Will McVicker <willmcvicker@google.com>
 Change-Id: I17065f2dc7d5c3297f88500390a6f45aceea7229
 ---
- scripts/Makefile.modpost | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+ scripts/Makefile.modpost | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
 diff --git a/scripts/Makefile.modpost b/scripts/Makefile.modpost
 --- a/scripts/Makefile.modpost
 +++ b/scripts/Makefile.modpost
-@@ -96,7 +96,17 @@ MODPOST += -e
- 
+@@ -96,6 +96,17 @@ MODPOST += -e
  input-symdump := Module.symvers $(KBUILD_EXTRA_SYMBOLS)
  output-symdump := $(KBUILD_EXTMOD)/Module.symvers
--module_srcpath := $(KBUILD_EXTMOD)
-+
+ 
 +# Get the external module's source path. KBUILD_EXTMOD could either be an
 +# absolute path or relative path from $(srctree). This makes sure that we
 +# aren't using a relative path from a separate working directory (O= or
@@ -38,6 +36,7 @@ diff --git a/scripts/Makefile.modpost b/scripts/Makefile.modpost
 +else
 +	module_srcpath := $(KBUILD_EXTMOD)
 +endif
- 
++
  endif
  
+ existing-input-symdump := $(wildcard $(input-symdump))

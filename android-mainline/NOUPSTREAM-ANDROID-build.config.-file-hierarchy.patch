@@ -23,11 +23,11 @@ Change-Id: I273c3968b70daaf60fd01106fb388475a8645c97
  build.config.arm                  | 13 ++++++++++++
  build.config.common               | 17 ++++++++++++++++
  build.config.constants            |  2 ++
- build.config.db845c               | 20 ++++++++++++++++++
+ build.config.db845c               | 22 ++++++++++++++++++++
  build.config.gki                  |  6 ++++++
  build.config.gki-debug.aarch64    |  3 +++
  build.config.gki-debug.x86_64     |  3 +++
- build.config.gki.aarch64          | 20 ++++++++++++++++++
+ build.config.gki.aarch64          | 23 +++++++++++++++++++++
  build.config.gki.x86_64           |  9 ++++++++
  build.config.gki_kasan            | 22 ++++++++++++++++++++
  build.config.gki_kasan.aarch64    |  3 +++
@@ -38,7 +38,7 @@ Change-Id: I273c3968b70daaf60fd01106fb388475a8645c97
  build.config.khwasan              | 17 ++++++++++++++++
  build.config.rockpi4              | 21 +++++++++++++++++++
  build.config.x86_64               | 16 +++++++++++++++
- 26 files changed, 281 insertions(+), 1 deletion(-)
+ 26 files changed, 286 insertions(+), 1 deletion(-)
  create mode 100644 android/gki_system_dlkm_modules
  create mode 100644 build.config.aarch64
  create mode 100644 build.config.allmodconfig
@@ -68,7 +68,7 @@ Change-Id: I273c3968b70daaf60fd01106fb388475a8645c97
 diff --git a/BUILD.bazel b/BUILD.bazel
 --- a/BUILD.bazel
 +++ b/BUILD.bazel
-@@ -106,7 +106,6 @@ define_db845c(
+@@ -109,7 +109,6 @@ define_db845c(
          "drivers/mmc/host/cqhci.ko",
          "drivers/mmc/host/sdhci-msm.ko",
          "drivers/net/can/spi/mcp251xfd/mcp251xfd.ko",
@@ -239,7 +239,7 @@ diff --git a/build.config.db845c b/build.config.db845c
 new file mode 100644
 --- /dev/null
 +++ b/build.config.db845c
-@@ -0,0 +1,20 @@
+@@ -0,0 +1,22 @@
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.common
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.aarch64
 +
@@ -252,6 +252,7 @@ new file mode 100644
 +MAKE_GOALS="${MAKE_GOALS}
 +qcom/sdm845-db845c.dtb
 +qcom/qrb5165-rb5.dtb
++qcom/sm8450-qrd.dtb
 +Image.gz
 +"
 +
@@ -259,6 +260,7 @@ new file mode 100644
 +arch/arm64/boot/Image.gz
 +arch/arm64/boot/dts/qcom/sdm845-db845c.dtb
 +arch/arm64/boot/dts/qcom/qrb5165-rb5.dtb
++arch/arm64/boot/dts/qcom/sm8450-qrd.dtb
 +"
 diff --git a/build.config.gki b/build.config.gki
 new file mode 100644
@@ -291,17 +293,19 @@ diff --git a/build.config.gki.aarch64 b/build.config.gki.aarch64
 new file mode 100644
 --- /dev/null
 +++ b/build.config.gki.aarch64
-@@ -0,0 +1,20 @@
+@@ -0,0 +1,23 @@
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.common
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.aarch64
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.gki
 +
 +MAKE_GOALS="${MAKE_GOALS}
 +Image.lz4
++Image.gz
 +"
 +
 +FILES="${FILES}
 +arch/arm64/boot/Image.lz4
++arch/arm64/boot/Image.gz
 +"
 +
 +BUILD_SYSTEM_DLKM=1
@@ -311,6 +315,7 @@ new file mode 100644
 +
 +BUILD_GKI_ARTIFACTS=1
 +BUILD_GKI_BOOT_IMG_SIZE=67108864
++BUILD_GKI_BOOT_IMG_GZ_SIZE=47185920
 +BUILD_GKI_BOOT_IMG_LZ4_SIZE=53477376
 diff --git a/build.config.gki.x86_64 b/build.config.gki.x86_64
 new file mode 100644

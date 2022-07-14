@@ -21,16 +21,16 @@ Bug: 192655270
 Change-Id: I2f06b2b79dbcbf197cb23d68b3c2f6786191e19d
 Signed-off-by: Matthias Maennich <maennich@google.com>
 ---
- BUILD.bazel | 225 ++++++++++++++++++++++++++++++++++++++++++++++++++++
+ BUILD.bazel | 229 ++++++++++++++++++++++++++++++++++++++++++++++++++++
  Makefile    |   4 +
- 2 files changed, 229 insertions(+)
+ 2 files changed, 233 insertions(+)
  create mode 100644 BUILD.bazel
 
 diff --git a/BUILD.bazel b/BUILD.bazel
 new file mode 100644
 --- /dev/null
 +++ b/BUILD.bazel
-@@ -0,0 +1,225 @@
+@@ -0,0 +1,229 @@
 +# Copyright (C) 2021 The Android Open Source Project
 +#
 +# Licensed under the Apache License, Version 2.0 (the "License");
@@ -74,6 +74,7 @@ new file mode 100644
 +    outs = aarch64_gz_outs + [
 +        "arch/arm64/boot/dts/qcom/qrb5165-rb5.dtb",
 +        "arch/arm64/boot/dts/qcom/sdm845-db845c.dtb",
++        "arch/arm64/boot/dts/qcom/sm8450-qrd.dtb",
 +    ],
 +    module_outs = [
 +        # keep sorted
@@ -91,6 +92,7 @@ new file mode 100644
 +        "drivers/clk/qcom/dispcc-sm8250.ko",
 +        "drivers/clk/qcom/gcc-sdm845.ko",
 +        "drivers/clk/qcom/gcc-sm8250.ko",
++        "drivers/clk/qcom/gcc-sm8450.ko",
 +        "drivers/clk/qcom/gpucc-sdm845.ko",
 +        "drivers/clk/qcom/gpucc-sm8250.ko",
 +        "drivers/clk/qcom/lpass-gfm-sm8250.ko",
@@ -126,6 +128,7 @@ new file mode 100644
 +        "drivers/interconnect/qcom/icc-rpmh.ko",
 +        "drivers/interconnect/qcom/qnoc-sdm845.ko",
 +        "drivers/interconnect/qcom/qnoc-sm8250.ko",
++        "drivers/interconnect/qcom/qnoc-sm8450.ko",
 +        "drivers/iommu/arm/arm-smmu/arm_smmu.ko",
 +        "drivers/irqchip/qcom-pdc.ko",
 +        "drivers/mailbox/qcom-apcs-ipc-mailbox.ko",
@@ -156,6 +159,7 @@ new file mode 100644
 +        "drivers/pinctrl/qcom/pinctrl-msm.ko",
 +        "drivers/pinctrl/qcom/pinctrl-sdm845.ko",
 +        "drivers/pinctrl/qcom/pinctrl-sm8250.ko",
++        "drivers/pinctrl/qcom/pinctrl-sm8450.ko",
 +        "drivers/pinctrl/qcom/pinctrl-spmi-gpio.ko",
 +        "drivers/pinctrl/qcom/pinctrl-spmi-mpp.ko",
 +        "drivers/power/reset/qcom-pon.ko",
