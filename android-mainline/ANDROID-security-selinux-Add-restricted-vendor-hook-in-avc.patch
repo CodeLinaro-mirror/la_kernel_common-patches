@@ -15,12 +15,12 @@ Bug: 186363840
 Signed-off-by: Kuan-Ying Lee <Kuan-Ying.Lee@mediatek.com>
 Change-Id: Idbebeca926c2cb407264f2872b032e1f18462697
 ---
- drivers/android/vendor_hooks.c |  3 +++
+ drivers/android/vendor_hooks.c |  9 ++++++++-
  include/trace/hooks/avc.h      | 33 +++++++++++++++++++++++++++++++++
  include/trace/hooks/selinux.h  | 21 +++++++++++++++++++++
  security/selinux/avc.c         | 10 +++++++++-
  security/selinux/ss/services.c |  3 +++
- 5 files changed, 69 insertions(+), 1 deletion(-)
+ 5 files changed, 74 insertions(+), 2 deletions(-)
  create mode 100644 include/trace/hooks/avc.h
  create mode 100644 include/trace/hooks/selinux.h
 
@@ -37,14 +37,26 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
  #include <trace/hooks/syscall_check.h>
  
  /*
-@@ -140,6 +142,7 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_commit_creds);
+@@ -135,13 +137,18 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_dequeue_entity);
+ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_entity_tick);
+ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_enqueue_task_fair);
+ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_dequeue_task_fair);
+-EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_set_cpus_allowed_by_task);
++EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_selinux_avc_insert);
++EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_selinux_avc_node_delete);
++EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_selinux_avc_node_replace);
++EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_selinux_avc_lookup);
+ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_commit_creds);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_exit_creds);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_override_creds);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_revert_creds);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_selinux_is_initialized);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_check_mmap_file);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_check_bpf_syscall);
++EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_set_cpus_allowed_by_task);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_post_init_entity_util_avg);
+ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_uclamp_eff_get);
+ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_util_est_update);
 diff --git a/include/trace/hooks/avc.h b/include/trace/hooks/avc.h
 new file mode 100644
 --- /dev/null

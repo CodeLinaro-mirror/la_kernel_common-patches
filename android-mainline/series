@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 44d35720c9a66 Linux v5.18-9844-g44d35720c9a66
-# Matches android-mainline 090a1da69705a ("Revert "Revert "Revert "ANDROID: GKI: Add module load time protected symbol lookup"""")
+# Applies onto upstream ef98f9cfe20d8 Linux v5.18-9878-gef98f9cfe20d8
+# Matches android-mainline 8246e1a92f7c7 ("Merge ef98f9cfe20d ("Merge tag 'modules-5.19-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/mcgrof/linux") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
