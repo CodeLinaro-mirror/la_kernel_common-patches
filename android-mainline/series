@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream fbe86daca0ba8 Linux v5.18-7675-gfbe86daca0ba8
-# Matches android-mainline f16d89e083fcc ("ANDROID: scsi: ufs: sysfs: fix up scsi/ufs merge problems.")
+# Applies onto upstream 16477cdfefdb4 Linux v5.18-9061-g16477cdfefdb4
+# Matches android-mainline bc730a3cd55d8 ("Merge 16477cdfefdb ("Merge tag 'asm-generic-5.19' of git://git.kernel.org/pub/scm/linux/kernel/git/arnd/asm-generic") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
