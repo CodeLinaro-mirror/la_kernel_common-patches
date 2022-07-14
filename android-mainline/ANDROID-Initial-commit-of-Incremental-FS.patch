@@ -536,7 +536,7 @@ new file mode 100644
 +	if (!index_file_dentry)
 +		return ERR_PTR(-ENOENT);
 +	if (IS_ERR(index_file_dentry))
-+		return (struct data_file *)index_file_dentry;
++		return ERR_CAST(index_file_dentry);
 +	if (!d_really_is_positive(index_file_dentry)) {
 +		result = ERR_PTR(-ENOENT);
 +		goto out;
@@ -553,7 +553,7 @@ new file mode 100644
 +	revert_creds(old_cred);
 +
 +	if (IS_ERR(bf)) {
-+		result = (struct data_file *)bf;
++		result = ERR_CAST(bf);
 +		goto out;
 +	}
 +

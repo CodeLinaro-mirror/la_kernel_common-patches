@@ -15,45 +15,32 @@ Bug: 186363840
 Signed-off-by: Kuan-Ying Lee <Kuan-Ying.Lee@mediatek.com>
 Change-Id: Idbebeca926c2cb407264f2872b032e1f18462697
 ---
- drivers/android/vendor_hooks.c |  7 +++++++
+ drivers/android/vendor_hooks.c |  3 +++
  include/trace/hooks/avc.h      | 33 +++++++++++++++++++++++++++++++++
  include/trace/hooks/selinux.h  | 21 +++++++++++++++++++++
  security/selinux/avc.c         | 10 +++++++++-
  security/selinux/ss/services.c |  3 +++
- 5 files changed, 73 insertions(+), 1 deletion(-)
+ 5 files changed, 69 insertions(+), 1 deletion(-)
  create mode 100644 include/trace/hooks/avc.h
  create mode 100644 include/trace/hooks/selinux.h
 
 diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
 --- a/drivers/android/vendor_hooks.c
 +++ b/drivers/android/vendor_hooks.c
-@@ -30,9 +30,11 @@
+@@ -30,7 +30,9 @@
  #include <trace/hooks/pm_domain.h>
  #include <trace/hooks/cpuidle_psci.h>
  #include <trace/hooks/vmscan.h>
 +#include <trace/hooks/avc.h>
  #include <trace/hooks/creds.h>
- #include <trace/hooks/memory.h>
- #include <trace/hooks/module.h>
 +#include <trace/hooks/selinux.h>
  #include <trace/hooks/syscall_check.h>
  
  /*
-@@ -137,6 +139,10 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_dequeue_entity);
- EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_entity_tick);
- EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_enqueue_task_fair);
- EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_dequeue_task_fair);
-+EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_selinux_avc_insert);
-+EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_selinux_avc_node_delete);
-+EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_selinux_avc_node_replace);
-+EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_selinux_avc_lookup);
- EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_commit_creds);
+@@ -140,6 +142,7 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_commit_creds);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_exit_creds);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_override_creds);
-@@ -145,6 +151,7 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_set_memory_nx);
- EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_set_memory_rw);
- EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_set_module_permit_before_init);
- EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_set_module_permit_after_init);
+ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_revert_creds);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_selinux_is_initialized);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_check_mmap_file);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_check_bpf_syscall);

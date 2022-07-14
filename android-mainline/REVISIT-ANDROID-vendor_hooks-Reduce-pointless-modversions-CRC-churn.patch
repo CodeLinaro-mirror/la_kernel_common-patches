@@ -41,9 +41,7 @@ Change-Id: Ia88e6af11dd94fe475c464eb30a6e5e1e24c938b
  include/trace/hooks/fpsimd.h        | 1 -
  include/trace/hooks/ftrace_dump.h   | 1 -
  include/trace/hooks/iommu.h         | 1 -
- include/trace/hooks/memory.h        | 1 -
  include/trace/hooks/mm.h            | 1 -
- include/trace/hooks/module.h        | 1 -
  include/trace/hooks/mpam.h          | 1 -
  include/trace/hooks/net.h           | 1 -
  include/trace/hooks/pm_domain.h     | 1 -
@@ -59,7 +57,7 @@ Change-Id: Ia88e6af11dd94fe475c464eb30a6e5e1e24c938b
  include/trace/hooks/vendor_hooks.h  | 2 ++
  include/trace/hooks/vmscan.h        | 1 -
  include/trace/hooks/wqlockup.h      | 1 -
- 31 files changed, 3 insertions(+), 29 deletions(-)
+ 29 files changed, 3 insertions(+), 27 deletions(-)
 
 diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
 --- a/drivers/android/vendor_hooks.c
@@ -204,17 +202,6 @@ diff --git a/include/trace/hooks/iommu.h b/include/trace/hooks/iommu.h
  #include <trace/hooks/vendor_hooks.h>
  
  DECLARE_RESTRICTED_HOOK(android_rvh_iommu_setup_dma_ops,
-diff --git a/include/trace/hooks/memory.h b/include/trace/hooks/memory.h
---- a/include/trace/hooks/memory.h
-+++ b/include/trace/hooks/memory.h
-@@ -5,7 +5,6 @@
- #define TRACE_INCLUDE_PATH trace/hooks
- #if !defined(_TRACE_HOOK_MEMORY_H) || defined(TRACE_HEADER_MULTI_READ)
- #define _TRACE_HOOK_MEMORY_H
--#include <linux/tracepoint.h>
- #include <trace/hooks/vendor_hooks.h>
- /*
-  * Following tracepoints are not exported in tracefs and provide a
 diff --git a/include/trace/hooks/mm.h b/include/trace/hooks/mm.h
 --- a/include/trace/hooks/mm.h
 +++ b/include/trace/hooks/mm.h
@@ -226,17 +213,6 @@ diff --git a/include/trace/hooks/mm.h b/include/trace/hooks/mm.h
  #include <trace/hooks/vendor_hooks.h>
  /*
  
-diff --git a/include/trace/hooks/module.h b/include/trace/hooks/module.h
---- a/include/trace/hooks/module.h
-+++ b/include/trace/hooks/module.h
-@@ -5,7 +5,6 @@
- #define TRACE_INCLUDE_PATH trace/hooks
- #if !defined(_TRACE_HOOK_MODULE_H) || defined(TRACE_HEADER_MULTI_READ)
- #define _TRACE_HOOK_MODULE_H
--#include <linux/tracepoint.h>
- #include <trace/hooks/vendor_hooks.h>
- /*
-  * Following tracepoints are not exported in tracefs and provide a
 diff --git a/include/trace/hooks/mpam.h b/include/trace/hooks/mpam.h
 --- a/include/trace/hooks/mpam.h
 +++ b/include/trace/hooks/mpam.h
