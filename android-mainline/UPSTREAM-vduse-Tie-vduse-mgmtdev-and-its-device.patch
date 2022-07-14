@@ -29,7 +29,7 @@ Change-Id: I47bea6b5102209b0f2b32ae3306158330e0047ac
 diff --git a/drivers/vdpa/vdpa_user/vduse_dev.c b/drivers/vdpa/vdpa_user/vduse_dev.c
 --- a/drivers/vdpa/vdpa_user/vduse_dev.c
 +++ b/drivers/vdpa/vdpa_user/vduse_dev.c
-@@ -1475,16 +1475,12 @@ static char *vduse_devnode(struct device *dev, umode_t *mode)
+@@ -1476,16 +1476,12 @@ static char *vduse_devnode(struct device *dev, umode_t *mode)
  	return kasprintf(GFP_KERNEL, "vduse/%s", dev_name(dev));
  }
  
@@ -50,7 +50,7 @@ diff --git a/drivers/vdpa/vdpa_user/vduse_dev.c b/drivers/vdpa/vdpa_user/vduse_d
  
  static int vduse_dev_init_vdpa(struct vduse_dev *dev, const char *name)
  {
-@@ -1509,7 +1505,7 @@ static int vduse_dev_init_vdpa(struct vduse_dev *dev, const char *name)
+@@ -1510,7 +1506,7 @@ static int vduse_dev_init_vdpa(struct vduse_dev *dev, const char *name)
  	}
  	set_dma_ops(&vdev->vdpa.dev, &vduse_dev_dma_ops);
  	vdev->vdpa.dma_dev = &vdev->vdpa.dev;
@@ -59,7 +59,7 @@ diff --git a/drivers/vdpa/vdpa_user/vduse_dev.c b/drivers/vdpa/vdpa_user/vduse_d
  
  	return 0;
  }
-@@ -1555,34 +1551,52 @@ static struct virtio_device_id id_table[] = {
+@@ -1556,34 +1552,52 @@ static struct virtio_device_id id_table[] = {
  	{ 0 },
  };
  

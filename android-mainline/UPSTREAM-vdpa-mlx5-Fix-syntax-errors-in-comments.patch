@@ -19,7 +19,7 @@ Change-Id: I3a2338d51fc8c4b6e710c454c5b788cdc94fdde5
 diff --git a/drivers/vdpa/mlx5/net/mlx5_vnet.c b/drivers/vdpa/mlx5/net/mlx5_vnet.c
 --- a/drivers/vdpa/mlx5/net/mlx5_vnet.c
 +++ b/drivers/vdpa/mlx5/net/mlx5_vnet.c
-@@ -105,7 +105,7 @@ struct mlx5_vdpa_virtqueue {
+@@ -107,7 +107,7 @@ struct mlx5_vdpa_virtqueue {
  
  	/* Resources for implementing the notification channel from the device
  	 * to the driver. fwqp is the firmware end of an RC connection; the

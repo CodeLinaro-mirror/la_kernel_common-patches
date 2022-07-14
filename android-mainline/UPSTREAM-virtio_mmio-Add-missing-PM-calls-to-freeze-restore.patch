@@ -37,8 +37,8 @@ diff --git a/drivers/virtio/virtio_mmio.c b/drivers/virtio/virtio_mmio.c
  #include <linux/slab.h>
  #include <linux/spinlock.h>
  #include <linux/virtio.h>
-@@ -543,6 +544,25 @@ static const struct virtio_config_ops virtio_mmio_config_ops = {
- 	.get_shm_region = vm_get_shm_region,
+@@ -556,6 +557,25 @@ static const struct virtio_config_ops virtio_mmio_config_ops = {
+ 	.synchronize_cbs = vm_synchronize_cbs,
  };
  
 +#ifdef CONFIG_PM_SLEEP
@@ -63,7 +63,7 @@ diff --git a/drivers/virtio/virtio_mmio.c b/drivers/virtio/virtio_mmio.c
  
  static void virtio_mmio_release_dev(struct device *_d)
  {
-@@ -786,6 +806,9 @@ static struct platform_driver virtio_mmio_driver = {
+@@ -799,6 +819,9 @@ static struct platform_driver virtio_mmio_driver = {
  		.name	= "virtio-mmio",
  		.of_match_table	= virtio_mmio_match,
  		.acpi_match_table = ACPI_PTR(virtio_mmio_acpi_match),

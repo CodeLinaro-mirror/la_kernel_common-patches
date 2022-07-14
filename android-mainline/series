@@ -1,9 +1,9 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 6f6ebb9899861 Linux v5.18-12315-g6f6ebb9899861
-# Matches android-mainline d712ca5a16634 ("UPSTREAM: virtio_ring: make vring_create_virtqueue_split prettier")
-# Status: Untested
+# Applies onto upstream 5ac8bdb9ad473 Linux v5.18-12393-g5ac8bdb9ad473
+# Matches android-mainline d1343179cf857 ("Merge 5ac8bdb9ad47 ("Merge tag 'io_uring-5.19-2022-06-02' of git://git.kernel.dk/linux-block") into android-mainline")
+# Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch
@@ -31,6 +31,28 @@ FROMLIST-fuse-give-wakeup-hints-to-the-scheduler.patch
 ANDROID-PCI-dwc-revert-dwc-32-bit-DMA-mask-for-MSI-address-requirement.patch
 UPSTREAM-ipv4-ping-fix-bind-address-validity-check.patch
 UPSTREAM-watchdog-gxp-Add-missing-MODULE_LICENSE.patch
+UPSTREAM-um-virt-pci-set-device-ready-in-probe.patch
+UPSTREAM-virtio-rng-make-device-ready-before-making-request.patch
+UPSTREAM-vdpa-mlx5-Fix-syntax-errors-in-comments.patch
+UPSTREAM-virtio-mmio-fix-missing-put_device-when-vm_cmdline_parent-registration-failed.patch
+UPSTREAM-vringh-Fix-loop-descriptors-check-in-the-indirect-cases.patch
+UPSTREAM-vduse-Fix-NULL-pointer-dereference-on-sysfs-access.patch
+UPSTREAM-vdpa-mlx5-Update-Control-VQ-callback-information.patch
+UPSTREAM-vdpa-mlx5-Initialize-CVQ-vringh-only-once.patch
+UPSTREAM-vduse-Tie-vduse-mgmtdev-and-its-device.patch
+UPSTREAM-virtio-Remove-unnecessary-variable-assignments.patch
+UPSTREAM-virtio-net-fix-race-between-ndo_open-and-virtio_device_ready.patch
+UPSTREAM-caif_virtio-fix-race-between-virtio_device_ready-and-ndo_open.patch
+UPSTREAM-virtio_mmio-Add-missing-PM-calls-to-freeze-restore.patch
+UPSTREAM-virtio_mmio-Restore-guest-page-size-on-resume.patch
+UPSTREAM-virtio_ring-make-vring_create_virtqueue_split-prettier.patch
+UPSTREAM-vdpa-mlx5-fix-error-code-for-deleting-vlan.patch
+UPSTREAM-vdpa-mlx5-clean-up-indenting-in-handle_ctrl_vlan.patch
+UPSTREAM-virtio-Fix-all-occurences-of-the-the-the-typo.patch
+UPSTREAM-vdpa-make-get_vq_group-and-set_group_asid-optional.patch
+UPSTREAM-virtio_ring-keep-used_wrap_counter-in-vq-last_used_idx.patch
+UPSTREAM-virtio-disable-notification-hardening-by-default.patch
+UPSTREAM-vhost-vdpa-call-vhost_vdpa_cleanup-during-the-release.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 ANDROID-binder-fold-common-setup-of-node_prio.patch
@@ -206,18 +228,3 @@ NOUPSTREAM-ANDROID-Kleaf-Bazel-based-GKI-kernel-build.patch
 NOUPSTREAM-ANDROID-build.config.-file-hierarchy.patch
 NOUPSTREAM-ANDROID-gki_defconfigs.patch
 _____ANNOTATION-remove-ANNOTATIONS-file_____.patch
-UPSTREAM-um-virt-pci-set-device-ready-in-probe.patch
-UPSTREAM-virtio-rng-make-device-ready-before-making-request.patch
-UPSTREAM-vdpa-mlx5-Fix-syntax-errors-in-comments.patch
-UPSTREAM-virtio-mmio-fix-missing-put_device-when-vm_cmdline_parent-registration-failed.patch
-UPSTREAM-vringh-Fix-loop-descriptors-check-in-the-indirect-cases.patch
-UPSTREAM-vduse-Fix-NULL-pointer-dereference-on-sysfs-access.patch
-UPSTREAM-vdpa-mlx5-Update-Control-VQ-callback-information.patch
-UPSTREAM-vdpa-mlx5-Initialize-CVQ-vringh-only-once.patch
-UPSTREAM-vduse-Tie-vduse-mgmtdev-and-its-device.patch
-UPSTREAM-virtio-Remove-unnecessary-variable-assignments.patch
-UPSTREAM-virtio-net-fix-race-between-ndo_open-and-virtio_device_ready.patch
-UPSTREAM-caif_virtio-fix-race-between-virtio_device_ready-and-ndo_open.patch
-UPSTREAM-virtio_mmio-Add-missing-PM-calls-to-freeze-restore.patch
-UPSTREAM-virtio_mmio-Restore-guest-page-size-on-resume.patch
-UPSTREAM-virtio_ring-make-vring_create_virtqueue_split-prettier.patch

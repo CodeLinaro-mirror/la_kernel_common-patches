@@ -1,0 +1,44 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Bo Liu <liubo03@inspur.com>
+Date: Wed, 8 Jun 2022 23:11:06 -0400
+Subject: UPSTREAM: virtio: Fix all occurences of the "the the" typo
+
+There are double "the" in message in file virtio_mmio.c
+and virtio_pci_modern_dev.c, fix it.
+
+Signed-off-by: Bo Liu <liubo03@inspur.com>
+Message-Id: <20220609031106.2161-1-liubo03@inspur.com>
+Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
+(cherry picked from commit acb0055e187334554398a381a16de72f1a3d47bb)
+Signed-off-by: Greg Kroah-Hartman <gregkh@google.com>
+Change-Id: I6fdd050cb1e41a7e1b396b3bfbbdcad011cae877
+Signed-off-by: Lee Jones <lee.jones@linaro.org>
+---
+ drivers/virtio/virtio_mmio.c           | 2 +-
+ drivers/virtio/virtio_pci_modern_dev.c | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/virtio/virtio_mmio.c b/drivers/virtio/virtio_mmio.c
+--- a/drivers/virtio/virtio_mmio.c
++++ b/drivers/virtio/virtio_mmio.c
+@@ -256,7 +256,7 @@ static void vm_set_status(struct virtio_device *vdev, u8 status)
+ 
+ 	/*
+ 	 * Per memory-barriers.txt, wmb() is not needed to guarantee
+-	 * that the the cache coherent memory writes have completed
++	 * that the cache coherent memory writes have completed
+ 	 * before writing to the MMIO region.
+ 	 */
+ 	writel(status, vm_dev->base + VIRTIO_MMIO_STATUS);
+diff --git a/drivers/virtio/virtio_pci_modern_dev.c b/drivers/virtio/virtio_pci_modern_dev.c
+--- a/drivers/virtio/virtio_pci_modern_dev.c
++++ b/drivers/virtio/virtio_pci_modern_dev.c
+@@ -467,7 +467,7 @@ void vp_modern_set_status(struct virtio_pci_modern_device *mdev,
+ 
+ 	/*
+ 	 * Per memory-barriers.txt, wmb() is not needed to guarantee
+-	 * that the the cache coherent memory writes have completed
++	 * that the cache coherent memory writes have completed
+ 	 * before writing to the MMIO region.
+ 	 */
+ 	vp_iowrite8(status, &cfg->device_status);

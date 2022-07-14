@@ -21,7 +21,7 @@ Change-Id: I6ccf7cba3458dd3402ce0bb39d2b110a599ad7ee
 diff --git a/drivers/virtio/virtio_mmio.c b/drivers/virtio/virtio_mmio.c
 --- a/drivers/virtio/virtio_mmio.c
 +++ b/drivers/virtio/virtio_mmio.c
-@@ -688,6 +688,7 @@ static int vm_cmdline_set(const char *device,
+@@ -701,6 +701,7 @@ static int vm_cmdline_set(const char *device,
  	if (!vm_cmdline_parent_registered) {
  		err = device_register(&vm_cmdline_parent);
  		if (err) {

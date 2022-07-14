@@ -18,7 +18,7 @@ Change-Id: I13a21cf962980ae6cdb84f5564c43b2506448baf
 diff --git a/drivers/virtio/virtio_ring.c b/drivers/virtio/virtio_ring.c
 --- a/drivers/virtio/virtio_ring.c
 +++ b/drivers/virtio/virtio_ring.c
-@@ -935,7 +935,7 @@ static struct virtqueue *vring_create_virtqueue_split(
+@@ -933,7 +933,7 @@ static struct virtqueue *vring_create_virtqueue_split(
  	for (; num && vring_size(num, vring_align) > PAGE_SIZE; num /= 2) {
  		queue = vring_alloc_queue(vdev, vring_size(num, vring_align),
  					  &dma_addr,

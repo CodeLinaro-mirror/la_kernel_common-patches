@@ -44,7 +44,7 @@ Change-Id: Ib9abf1e60e0dad878ba20f2c2987c443476925e9
 diff --git a/drivers/vdpa/vdpa_user/vduse_dev.c b/drivers/vdpa/vdpa_user/vduse_dev.c
 --- a/drivers/vdpa/vdpa_user/vduse_dev.c
 +++ b/drivers/vdpa/vdpa_user/vduse_dev.c
-@@ -1344,9 +1344,9 @@ static int vduse_create_dev(struct vduse_dev_config *config,
+@@ -1345,9 +1345,9 @@ static int vduse_create_dev(struct vduse_dev_config *config,
  
  	dev->minor = ret;
  	dev->msg_timeout = VDUSE_MSG_DEFAULT_TIMEOUT;
@@ -57,7 +57,7 @@ diff --git a/drivers/vdpa/vdpa_user/vduse_dev.c b/drivers/vdpa/vdpa_user/vduse_d
  	if (IS_ERR(dev->dev)) {
  		ret = PTR_ERR(dev->dev);
  		goto err_dev;
-@@ -1595,7 +1595,6 @@ static int vduse_init(void)
+@@ -1596,7 +1596,6 @@ static int vduse_init(void)
  		return PTR_ERR(vduse_class);
  
  	vduse_class->devnode = vduse_devnode;

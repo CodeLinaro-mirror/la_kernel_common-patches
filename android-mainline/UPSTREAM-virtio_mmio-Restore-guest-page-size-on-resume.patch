@@ -26,7 +26,7 @@ Change-Id: I8dc514a699d9fbc4a209ef9523e3bc25dbe6a3d5
 diff --git a/drivers/virtio/virtio_mmio.c b/drivers/virtio/virtio_mmio.c
 --- a/drivers/virtio/virtio_mmio.c
 +++ b/drivers/virtio/virtio_mmio.c
-@@ -556,6 +556,9 @@ static int virtio_mmio_restore(struct device *dev)
+@@ -569,6 +569,9 @@ static int virtio_mmio_restore(struct device *dev)
  {
  	struct virtio_mmio_device *vm_dev = dev_get_drvdata(dev);
  
