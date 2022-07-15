@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream d0e60d46bc032 Linux v5.18-13818-gd0e60d46bc032
-# Matches android-mainline 9e56acdf25e21 ("Merge d0e60d46bc03 ("Merge tag 'bitmap-for-5.19-rc1' of https://github.com/norov/linux") into android-mainline")
+# Applies onto upstream d66016c5cd3d4 Linux v5.18-13828-gd66016c5cd3d4
+# Matches android-mainline f158dcc418dae ("Merge d66016c5cd3d ("Merge tag '5.19-rc-smb3-client-fixes-part2' of git://git.samba.org/sfrench/cifs-2.6") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
