@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 21873bd66b6e6 Linux v5.18-13652-g21873bd66b6e6
-# Matches android-mainline 0968c481bc92c ("Merge 21873bd66b6e ("Merge tag 'arm64-fixes' of git://git.kernel.org/pub/scm/linux/kernel/git/arm64/linux") into android-mainline")
+# Applies onto upstream c6f2f3e2c80e9 Linux v5.18-13677-gc6f2f3e2c80e9
+# Matches android-mainline af456cd375c09 ("Merge c6f2f3e2c80e ("Merge tag 'loongarch-5.19' of git://git.kernel.org/pub/scm/linux/kernel/git/arnd/asm-generic") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
