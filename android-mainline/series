@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream a01fe7ec42b7f Linux v5.18-13693-ga01fe7ec42b7f
-# Matches android-mainline 8c1b846b44fc5 ("Merge a01fe7ec42b7 ("Merge tag 'devicetree-fixes-for-5.19-1' of git://git.kernel.org/pub/scm/linux/kernel/git/robh/linux") into android-mainline")
+# Applies onto upstream 4e583ff9df912 Linux v5.18-13702-g4e583ff9df912
+# Matches android-mainline a447e4c8ac905 ("Merge 4e583ff9df91 ("Merge tag 'for-linus-5.19-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/rw/uml") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
