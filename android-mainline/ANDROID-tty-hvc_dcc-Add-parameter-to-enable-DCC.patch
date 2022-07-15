@@ -20,7 +20,7 @@ Signed-off-by: Elliot Berman <eberman@codeaurora.org>
 diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
 --- a/Documentation/admin-guide/kernel-parameters.txt
 +++ b/Documentation/admin-guide/kernel-parameters.txt
-@@ -1737,6 +1737,10 @@
+@@ -1742,6 +1742,10 @@
  				If specified, z/VM IUCV HVC accepts connections
  				from listed z/VM user IDs only.
  
@@ -34,15 +34,15 @@ diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/adm
 diff --git a/drivers/tty/hvc/hvc_dcc.c b/drivers/tty/hvc/hvc_dcc.c
 --- a/drivers/tty/hvc/hvc_dcc.c
 +++ b/drivers/tty/hvc/hvc_dcc.c
-@@ -3,6 +3,7 @@
- 
- #include <linux/console.h>
+@@ -6,6 +6,7 @@
+ #include <linux/cpumask.h>
  #include <linux/init.h>
+ #include <linux/kfifo.h>
 +#include <linux/moduleparam.h>
  #include <linux/serial.h>
  #include <linux/serial_core.h>
- 
-@@ -11,6 +12,13 @@
+ #include <linux/smp.h>
+@@ -16,6 +17,13 @@
  
  #include "hvc_console.h"
  
@@ -56,7 +56,7 @@ diff --git a/drivers/tty/hvc/hvc_dcc.c b/drivers/tty/hvc/hvc_dcc.c
  /* DCC Status Bits */
  #define DCC_STATUS_RX		(1 << 30)
  #define DCC_STATUS_TX		(1 << 29)
-@@ -91,7 +99,7 @@ static int __init hvc_dcc_console_init(void)
+@@ -257,7 +265,7 @@ static int __init hvc_dcc_console_init(void)
  {
  	int ret;
  
@@ -65,7 +65,7 @@ diff --git a/drivers/tty/hvc/hvc_dcc.c b/drivers/tty/hvc/hvc_dcc.c
  		return -ENODEV;
  
  	/* Returns -1 if error */
-@@ -105,7 +113,7 @@ static int __init hvc_dcc_init(void)
+@@ -271,7 +279,7 @@ static int __init hvc_dcc_init(void)
  {
  	struct hvc_struct *p;
  
@@ -73,4 +73,4 @@ diff --git a/drivers/tty/hvc/hvc_dcc.c b/drivers/tty/hvc/hvc_dcc.c
 +	if (!enable || !hvc_dcc_check())
  		return -ENODEV;
  
- 	p = hvc_alloc(0, 0, &hvc_dcc_get_put_ops, 128);
+ 	if (IS_ENABLED(CONFIG_HVC_DCC_SERIALIZE_SMP)) {

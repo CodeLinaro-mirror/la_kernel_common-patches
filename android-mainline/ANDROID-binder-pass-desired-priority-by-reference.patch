@@ -19,7 +19,7 @@ Change-Id: I66ff5305296e7b9dba56ed265236f2af518f66e0
 diff --git a/drivers/android/binder.c b/drivers/android/binder.c
 --- a/drivers/android/binder.c
 +++ b/drivers/android/binder.c
-@@ -645,19 +645,19 @@ static int to_kernel_prio(int policy, int user_priority)
+@@ -672,19 +672,19 @@ static int to_kernel_prio(int policy, int user_priority)
  }
  
  static void binder_do_set_priority(struct task_struct *task,
@@ -43,7 +43,7 @@ diff --git a/drivers/android/binder.c b/drivers/android/binder.c
  
  	if (verify && is_rt_policy(policy) && !has_cap_nice) {
  		long max_rtprio = task_rlimit(task, RLIMIT_RTPRIO);
-@@ -682,16 +682,16 @@ static void binder_do_set_priority(struct task_struct *task,
+@@ -709,16 +709,16 @@ static void binder_do_set_priority(struct task_struct *task,
  		}
  	}
  
@@ -64,7 +64,7 @@ diff --git a/drivers/android/binder.c b/drivers/android/binder.c
  
  	/* Set the actual priority */
  	if (task->policy != policy || is_rt_policy(policy)) {
-@@ -708,13 +708,13 @@ static void binder_do_set_priority(struct task_struct *task,
+@@ -735,13 +735,13 @@ static void binder_do_set_priority(struct task_struct *task,
  }
  
  static void binder_set_priority(struct task_struct *task,
@@ -80,7 +80,7 @@ diff --git a/drivers/android/binder.c b/drivers/android/binder.c
  {
  	binder_do_set_priority(task, desired, /* verify = */ false);
  }
-@@ -723,7 +723,7 @@ static void binder_transaction_priority(struct task_struct *task,
+@@ -750,7 +750,7 @@ static void binder_transaction_priority(struct task_struct *task,
  					struct binder_transaction *t,
  					struct binder_node *node)
  {
@@ -89,7 +89,7 @@ diff --git a/drivers/android/binder.c b/drivers/android/binder.c
  	const struct binder_priority node_prio = {
  		.sched_policy = node->sched_policy,
  		.prio = node->min_priority,
-@@ -736,9 +736,9 @@ static void binder_transaction_priority(struct task_struct *task,
+@@ -763,9 +763,9 @@ static void binder_transaction_priority(struct task_struct *task,
  	t->saved_priority.sched_policy = task->policy;
  	t->saved_priority.prio = task->normal_prio;
  
@@ -102,7 +102,7 @@ diff --git a/drivers/android/binder.c b/drivers/android/binder.c
  	}
  
  	if (node_prio.prio < t->priority.prio ||
-@@ -751,10 +751,10 @@ static void binder_transaction_priority(struct task_struct *task,
+@@ -778,10 +778,10 @@ static void binder_transaction_priority(struct task_struct *task,
  		 * SCHED_FIFO, prefer SCHED_FIFO, since it can
  		 * run unbounded, unlike SCHED_RR.
  		 */
@@ -115,7 +115,7 @@ diff --git a/drivers/android/binder.c b/drivers/android/binder.c
  }
  
  static struct binder_node *binder_get_node_ilocked(struct binder_proc *proc,
-@@ -3518,7 +3518,7 @@ static void binder_transaction(struct binder_proc *proc,
+@@ -3605,7 +3605,7 @@ static void binder_transaction(struct binder_proc *proc,
  		target_proc->outstanding_txns++;
  		binder_inner_proc_unlock(target_proc);
  		wake_up_interruptible_sync(&target_thread->wait);
@@ -124,16 +124,16 @@ diff --git a/drivers/android/binder.c b/drivers/android/binder.c
  		binder_free_transaction(in_reply_to);
  	} else if (!(t->flags & TF_ONE_WAY)) {
  		BUG_ON(t->buffer->async_transaction != 0);
-@@ -3634,7 +3634,7 @@ static void binder_transaction(struct binder_proc *proc,
+@@ -3728,7 +3728,7 @@ static void binder_transaction(struct binder_proc *proc,
  
  	BUG_ON(thread->return_error.cmd != BR_OK);
  	if (in_reply_to) {
 -		binder_restore_priority(current, in_reply_to->saved_priority);
 +		binder_restore_priority(current, &in_reply_to->saved_priority);
+ 		binder_set_txn_from_error(in_reply_to, t_debug_id,
+ 				return_error, return_error_param);
  		thread->return_error.cmd = BR_TRANSACTION_COMPLETE;
- 		binder_enqueue_thread_work(thread, &thread->return_error.work);
- 		binder_send_failed_reply(in_reply_to, return_error);
-@@ -4312,7 +4312,7 @@ static int binder_thread_read(struct binder_proc *proc,
+@@ -4401,7 +4401,7 @@ static int binder_thread_read(struct binder_proc *proc,
  			wait_event_interruptible(binder_user_error_wait,
  						 binder_stop_on_user_error < 2);
  		}

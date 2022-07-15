@@ -1,9 +1,9 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 34845d92bca52 Linux v5.18-12404-g34845d92bca52
-# Matches android-mainline 4a77dcca5c536 ("Revert "ANDROID: sched: add vendor hook for correcting cpu capacity"")
-# Status: Untested
+# Applies onto upstream 500a434fc593f Linux v5.18-13599-g500a434fc593f
+# Matches android-mainline e2b708304059e ("Merge 500a434fc593 ("Merge tag 'driver-core-5.19-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/gregkh/driver-core") into android-mainline")
+# Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch
