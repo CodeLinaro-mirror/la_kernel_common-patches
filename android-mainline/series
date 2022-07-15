@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream f66e797b407bc Linux v5.18-13646-gf66e797b407bc
-# Matches android-mainline a69024c967fc8 ("Merge f66e797b407b ("Merge tag 'riscv-for-linus-5.19-mw2' of git://git.kernel.org/pub/scm/linux/kernel/git/riscv/linux") into android-mainline")
+# Applies onto upstream 21873bd66b6e6 Linux v5.18-13652-g21873bd66b6e6
+# Matches android-mainline 0968c481bc92c ("Merge 21873bd66b6e ("Merge tag 'arm64-fixes' of git://git.kernel.org/pub/scm/linux/kernel/git/arm64/linux") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
