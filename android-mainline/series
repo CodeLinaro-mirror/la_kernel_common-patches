@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 45b2e5ad6837d Linux v5.18-13778-g45b2e5ad6837d
-# Matches android-mainline 56241ee9e07c4 ("Merge 45b2e5ad6837 ("Merge tag 'perf-tools-for-v5.19-2022-06-04' of git://git.kernel.org/pub/scm/linux/kernel/git/acme/linux") into android-mainline")
+# Applies onto upstream 4ccbe91de91a8 Linux v5.18-13782-g4ccbe91de91a8
+# Matches android-mainline a9ef02c478965 ("Merge 4ccbe91de91a ("Merge tag 'for-linus-5.19-rc1b-tag' of git://git.kernel.org/pub/scm/linux/kernel/git/xen/tip") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
