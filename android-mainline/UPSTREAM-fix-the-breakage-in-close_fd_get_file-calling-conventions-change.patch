@@ -25,7 +25,7 @@ diff --git a/drivers/android/binder.c b/drivers/android/binder.c
 +++ b/drivers/android/binder.c
 @@ -1886,6 +1886,8 @@ static void binder_deferred_fd_close(int fd)
  	init_task_work(&twcb->twork, binder_do_fd_close);
- 	close_fd_get_file(fd, &twcb->file);
+ 	twcb->file = close_fd_get_file(fd);
  	if (twcb->file) {
 +		// pin it until binder_do_fd_close(); see comments there
 +		get_file(twcb->file);
@@ -35,7 +35,7 @@ diff --git a/drivers/android/binder.c b/drivers/android/binder.c
 diff --git a/fs/file.c b/fs/file.c
 --- a/fs/file.c
 +++ b/fs/file.c
-@@ -819,8 +819,7 @@ int __close_fd_get_file(unsigned int fd, struct file **res)
+@@ -800,8 +800,7 @@ struct file *__close_fd_get_file(unsigned int fd)
  
  /*
   * variant of close_fd that gets a ref on the file for later fput.
@@ -43,7 +43,7 @@ diff --git a/fs/file.c b/fs/file.c
 - * an fput().
 + * The caller must ensure that filp_close() called on the file.
   */
- int close_fd_get_file(unsigned int fd, struct file **res)
+ struct file *close_fd_get_file(unsigned int fd)
  {
 diff --git a/fs/io_uring.c b/fs/io_uring.c
 --- a/fs/io_uring.c
@@ -65,7 +65,7 @@ diff --git a/fs/io_uring.c b/fs/io_uring.c
  		goto err;
  	}
  
-@@ -6052,8 +6051,6 @@ static int io_close(struct io_kiocb *req, unsigned int issue_flags)
+@@ -6049,8 +6048,6 @@ static int io_close(struct io_kiocb *req, unsigned int issue_flags)
  err:
  	if (ret < 0)
  		req_set_fail(req);

@@ -1,9 +1,9 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream d66016c5cd3d4 Linux v5.18-13828-gd66016c5cd3d4
-# Matches android-mainline 2e3a42ca60fd0 ("UPSTREAM: fix the breakage in close_fd_get_file() calling conventions change")
-# Status: Untested
+# Applies onto upstream dbe0ee4661401 Linux v5.18-13832-gdbe0ee4661401
+# Matches android-mainline 67e5e580a8dcc ("Merge dbe0ee466140 ("Merge tag 'pull-18-rc1-work.fd' of git://git.kernel.org/pub/scm/linux/kernel/git/viro/vfs") into android-mainline")
+# Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch
