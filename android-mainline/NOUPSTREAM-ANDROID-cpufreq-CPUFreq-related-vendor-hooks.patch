@@ -26,7 +26,7 @@ Change-Id: Ida11256f399f0730bc1228524b9687df3e7b8bf4
 diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
 --- a/drivers/android/vendor_hooks.c
 +++ b/drivers/android/vendor_hooks.c
-@@ -18,6 +18,7 @@
+@@ -17,6 +17,7 @@
  #include <trace/hooks/debug.h>
  #include <trace/hooks/printk.h>
  #include <trace/hooks/epoch.h>
@@ -34,7 +34,7 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
  #include <trace/hooks/preemptirq.h>
  #include <trace/hooks/ftrace_dump.h>
  #include <trace/hooks/cgroup.h>
-@@ -64,6 +65,7 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_printk_hotplug);
+@@ -62,6 +63,7 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_printk_hotplug);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_jiffies_update);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_show_suspend_epoch_val);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_show_resume_epoch_val);
@@ -42,7 +42,7 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_sched_newidle_balance);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_sched_nohz_balancer_kick);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_sched_rebalance_domains);
-@@ -109,7 +111,9 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_update_topology_flags_workfn);
+@@ -106,7 +108,9 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_build_sched_domains);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_sched_balance_rt);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_pick_next_entity);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_check_preempt_wakeup);

@@ -27,7 +27,7 @@ Change-Id: Idbebeca926c2cb407264f2872b032e1f18462697
 diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
 --- a/drivers/android/vendor_hooks.c
 +++ b/drivers/android/vendor_hooks.c
-@@ -30,7 +30,9 @@
+@@ -29,7 +29,9 @@
  #include <trace/hooks/pm_domain.h>
  #include <trace/hooks/cpuidle_psci.h>
  #include <trace/hooks/vmscan.h>
@@ -37,7 +37,7 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
  #include <trace/hooks/syscall_check.h>
  
  /*
-@@ -135,13 +137,18 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_dequeue_entity);
+@@ -132,13 +134,18 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_dequeue_entity);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_entity_tick);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_enqueue_task_fair);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_dequeue_task_fair);

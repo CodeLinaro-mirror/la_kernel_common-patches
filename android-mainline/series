@@ -2,8 +2,8 @@
 # android-mainline patches
 #
 # Applies onto upstream 34845d92bca52 Linux v5.18-12404-g34845d92bca52
-# Matches android-mainline 2031c74ede8b5 ("Merge 34845d92bca5 ("Merge tag 'for-5.19/block-2022-06-02' of git://git.kernel.dk/linux-block") into android-mainline")
-# Status: Tested
+# Matches android-mainline 4a77dcca5c536 ("Revert "ANDROID: sched: add vendor hook for correcting cpu capacity"")
+# Status: Untested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch

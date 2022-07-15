@@ -24,7 +24,7 @@ Change-Id: Ib8f14eaa639b2ef959e911d611515868ff9f193d
 diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
 --- a/drivers/android/vendor_hooks.c
 +++ b/drivers/android/vendor_hooks.c
-@@ -16,6 +16,7 @@
+@@ -15,6 +15,7 @@
  #include <trace/hooks/mpam.h>
  #include <trace/hooks/wqlockup.h>
  #include <trace/hooks/debug.h>
@@ -32,7 +32,7 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
  #include <trace/hooks/printk.h>
  #include <trace/hooks/epoch.h>
  #include <trace/hooks/cpufreq.h>
-@@ -60,6 +61,7 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_mpam_set);
+@@ -58,6 +59,7 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_mpam_set);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_find_busiest_group);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_wq_lockup_pool);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_ipi_stop);
