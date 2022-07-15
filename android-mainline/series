@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 1888e9b4bb78c Linux v5.18-13718-g1888e9b4bb78c
-# Matches android-mainline 285f9042a7882 ("Merge 1888e9b4bb78 ("Merge tag 'per-namespace-ipc-sysctls-for-v5.19' of git://git.kernel.org/pub/scm/linux/kernel/git/ebiederm/user-namespace") into android-mainline")
+# Applies onto upstream 1ec6574a3c0a2 Linux v5.18-13727-g1ec6574a3c0a2
+# Matches android-mainline eb6d937732227 ("Merge 1ec6574a3c0a ("Merge tag 'kthread-cleanups-for-v5.19' of git://git.kernel.org/pub/scm/linux/kernel/git/ebiederm/user-namespace") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
