@@ -115,7 +115,7 @@ diff --git a/drivers/android/binder.c b/drivers/android/binder.c
  }
  
  static struct binder_node *binder_get_node_ilocked(struct binder_proc *proc,
-@@ -3605,7 +3605,7 @@ static void binder_transaction(struct binder_proc *proc,
+@@ -3607,7 +3607,7 @@ static void binder_transaction(struct binder_proc *proc,
  		target_proc->outstanding_txns++;
  		binder_inner_proc_unlock(target_proc);
  		wake_up_interruptible_sync(&target_thread->wait);
@@ -124,7 +124,7 @@ diff --git a/drivers/android/binder.c b/drivers/android/binder.c
  		binder_free_transaction(in_reply_to);
  	} else if (!(t->flags & TF_ONE_WAY)) {
  		BUG_ON(t->buffer->async_transaction != 0);
-@@ -3728,7 +3728,7 @@ static void binder_transaction(struct binder_proc *proc,
+@@ -3730,7 +3730,7 @@ static void binder_transaction(struct binder_proc *proc,
  
  	BUG_ON(thread->return_error.cmd != BR_OK);
  	if (in_reply_to) {
@@ -133,7 +133,7 @@ diff --git a/drivers/android/binder.c b/drivers/android/binder.c
  		binder_set_txn_from_error(in_reply_to, t_debug_id,
  				return_error, return_error_param);
  		thread->return_error.cmd = BR_TRANSACTION_COMPLETE;
-@@ -4401,7 +4401,7 @@ static int binder_thread_read(struct binder_proc *proc,
+@@ -4403,7 +4403,7 @@ static int binder_thread_read(struct binder_proc *proc,
  			wait_event_interruptible(binder_user_error_wait,
  						 binder_stop_on_user_error < 2);
  		}

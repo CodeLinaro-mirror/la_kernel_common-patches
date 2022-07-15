@@ -44,7 +44,7 @@ diff --git a/drivers/android/binder.c b/drivers/android/binder.c
  		desired_prio.prio = NICE_TO_PRIO(0);
  		desired_prio.sched_policy = SCHED_NORMAL;
  	}
-@@ -2776,14 +2779,11 @@ static int binder_proc_transaction(struct binder_transaction *t,
+@@ -2778,14 +2781,11 @@ static int binder_proc_transaction(struct binder_transaction *t,
  				    struct binder_thread *thread)
  {
  	struct binder_node *node = t->buffer->target_node;
@@ -59,7 +59,7 @@ diff --git a/drivers/android/binder.c b/drivers/android/binder.c
  
  	if (oneway) {
  		BUG_ON(thread);
-@@ -2810,8 +2810,7 @@ static int binder_proc_transaction(struct binder_transaction *t,
+@@ -2812,8 +2812,7 @@ static int binder_proc_transaction(struct binder_transaction *t,
  		thread = binder_select_thread_ilocked(proc);
  
  	if (thread) {
@@ -69,7 +69,7 @@ diff --git a/drivers/android/binder.c b/drivers/android/binder.c
  		binder_enqueue_thread_work_ilocked(thread, &t->work);
  	} else if (!pending_async) {
  		binder_enqueue_work_ilocked(&t->work, &proc->todo);
-@@ -4629,14 +4628,10 @@ static int binder_thread_read(struct binder_proc *proc,
+@@ -4631,14 +4630,10 @@ static int binder_thread_read(struct binder_proc *proc,
  		BUG_ON(t->buffer == NULL);
  		if (t->buffer->target_node) {
  			struct binder_node *target_node = t->buffer->target_node;

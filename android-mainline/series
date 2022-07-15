@@ -2,8 +2,8 @@
 # android-mainline patches
 #
 # Applies onto upstream d66016c5cd3d4 Linux v5.18-13828-gd66016c5cd3d4
-# Matches android-mainline f158dcc418dae ("Merge d66016c5cd3d ("Merge tag '5.19-rc-smb3-client-fixes-part2' of git://git.samba.org/sfrench/cifs-2.6") into android-mainline")
-# Status: Tested
+# Matches android-mainline 2e3a42ca60fd0 ("UPSTREAM: fix the breakage in close_fd_get_file() calling conventions change")
+# Status: Untested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch
@@ -53,6 +53,7 @@ UPSTREAM-vdpa-make-get_vq_group-and-set_group_asid-optional.patch
 UPSTREAM-virtio_ring-keep-used_wrap_counter-in-vq-last_used_idx.patch
 UPSTREAM-virtio-disable-notification-hardening-by-default.patch
 UPSTREAM-vhost-vdpa-call-vhost_vdpa_cleanup-during-the-release.patch
+UPSTREAM-fix-the-breakage-in-close_fd_get_file-calling-conventions-change.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 ANDROID-binder-fold-common-setup-of-node_prio.patch
