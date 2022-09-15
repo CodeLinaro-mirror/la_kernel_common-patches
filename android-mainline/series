@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 71e80720dbf0f Linux v5.18-13868-g71e80720dbf0f
-# Matches android-mainline 6f2d9c9486b6b ("UPSTREAM: scripts/check-local-export: avoid 'wait $!' for process substitution")
+# Applies onto upstream 2981436374177 Linux v5.18-13885-g2981436374177
+# Matches android-mainline 1c962243524b5 ("Merge 298143637417 ("Merge tag 'hte/for-5.19-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/tegra/linux") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
