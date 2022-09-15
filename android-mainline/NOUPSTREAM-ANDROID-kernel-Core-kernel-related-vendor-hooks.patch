@@ -878,7 +878,7 @@ diff --git a/kernel/trace/trace.c b/kernel/trace/trace.c
  
  	trace_seq_init(s);
  }
-@@ -9875,6 +9898,8 @@ void ftrace_dump(enum ftrace_dump_mode oops_dump_mode)
+@@ -9881,6 +9904,8 @@ void ftrace_dump(enum ftrace_dump_mode oops_dump_mode)
  	unsigned int old_userobj;
  	unsigned long flags;
  	int cnt = 0, cpu;
@@ -887,7 +887,7 @@ diff --git a/kernel/trace/trace.c b/kernel/trace/trace.c
  
  	/* Only allow one dump user at a time. */
  	if (atomic_inc_return(&dump_running) != 1) {
-@@ -9904,6 +9929,8 @@ void ftrace_dump(enum ftrace_dump_mode oops_dump_mode)
+@@ -9905,6 +9930,8 @@ void ftrace_dump(enum ftrace_dump_mode oops_dump_mode)
  
  	for_each_tracing_cpu(cpu) {
  		atomic_inc(&per_cpu_ptr(iter.array_buffer->data, cpu)->disabled);
@@ -896,7 +896,7 @@ diff --git a/kernel/trace/trace.c b/kernel/trace/trace.c
  	}
  
  	old_userobj = tr->trace_flags & TRACE_ITER_SYM_USEROBJ;
-@@ -9911,6 +9938,9 @@ void ftrace_dump(enum ftrace_dump_mode oops_dump_mode)
+@@ -9912,6 +9939,9 @@ void ftrace_dump(enum ftrace_dump_mode oops_dump_mode)
  	/* don't look at user memory in panic mode */
  	tr->trace_flags &= ~TRACE_ITER_SYM_USEROBJ;
  
@@ -906,7 +906,7 @@ diff --git a/kernel/trace/trace.c b/kernel/trace/trace.c
  	switch (oops_dump_mode) {
  	case DUMP_ALL:
  		iter.cpu_file = RING_BUFFER_ALL_CPUS;
-@@ -9941,6 +9971,7 @@ void ftrace_dump(enum ftrace_dump_mode oops_dump_mode)
+@@ -9942,6 +9972,7 @@ void ftrace_dump(enum ftrace_dump_mode oops_dump_mode)
  	 */
  
  	while (!trace_empty(&iter)) {
@@ -914,7 +914,7 @@ diff --git a/kernel/trace/trace.c b/kernel/trace/trace.c
  
  		if (!cnt)
  			printk(KERN_TRACE "---------------------------------\n");
-@@ -9948,7 +9979,9 @@ void ftrace_dump(enum ftrace_dump_mode oops_dump_mode)
+@@ -9949,7 +9980,9 @@ void ftrace_dump(enum ftrace_dump_mode oops_dump_mode)
  		cnt++;
  
  		trace_iterator_reset(&iter);
