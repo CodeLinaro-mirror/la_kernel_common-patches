@@ -1,9 +1,9 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream b047602d579b4 Linux v5.19-rc6-111-gb047602d579b4
-# Matches android-mainline 6fe77d3ee3add ("ANDROID: GKI: X86: disable PREEMPT_DYNAMIC")
-# Status: Untested
+# Applies onto upstream ff6992735ade7 Linux v5.19-rc7
+# Matches android-mainline 7d5fc93e8cc46 ("Merge tag 'v5.19-rc7' into android-mainline")
+# Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch
