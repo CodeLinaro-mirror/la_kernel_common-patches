@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 03c765b0e3b4c Linux v5.19-rc4
-# Matches android-mainline f016467391973 ("Merge tag 'v5.19-rc4' into android-mainline")
+# Applies onto upstream 88084a3df1672 Linux v5.19-rc5
+# Matches android-mainline 049dd710d6a8c ("Merge tag 'v5.19-rc5' into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -29,18 +29,6 @@ FROMLIST-sign-file-Use-OpenSSL-provided-define-to-compile-out-deprecated-APIs.pa
 FROMLIST-kbuild-install-the-modules.order-for-external-modules.patch
 FROMLIST-fuse-give-wakeup-hints-to-the-scheduler.patch
 ANDROID-PCI-dwc-revert-dwc-32-bit-DMA-mask-for-MSI-address-requirement.patch
-UPSTREAM-vdpa-mlx5-Update-Control-VQ-callback-information.patch
-UPSTREAM-vdpa-mlx5-Initialize-CVQ-vringh-only-once.patch
-UPSTREAM-vduse-Tie-vduse-mgmtdev-and-its-device.patch
-UPSTREAM-virtio-Remove-unnecessary-variable-assignments.patch
-UPSTREAM-virtio-net-fix-race-between-ndo_open-and-virtio_device_ready.patch
-UPSTREAM-caif_virtio-fix-race-between-virtio_device_ready-and-ndo_open.patch
-UPSTREAM-virtio_mmio-Add-missing-PM-calls-to-freeze-restore.patch
-UPSTREAM-virtio_mmio-Restore-guest-page-size-on-resume.patch
-UPSTREAM-virtio_ring-make-vring_create_virtqueue_split-prettier.patch
-UPSTREAM-virtio_ring-keep-used_wrap_counter-in-vq-last_used_idx.patch
-UPSTREAM-virtio-disable-notification-hardening-by-default.patch
-UPSTREAM-vhost-vdpa-call-vhost_vdpa_cleanup-during-the-release.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 ANDROID-binder-fold-common-setup-of-node_prio.patch
