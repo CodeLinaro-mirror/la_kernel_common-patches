@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream a111daf0c53ae Linux v5.19-rc3
-# Matches android-mainline 1511eb8d2cb95 ("Merge tag 'v5.19-rc3' into android-mainline")
+# Applies onto upstream 03c765b0e3b4c Linux v5.19-rc4
+# Matches android-mainline f016467391973 ("Merge tag 'v5.19-rc4' into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -29,7 +29,6 @@ FROMLIST-sign-file-Use-OpenSSL-provided-define-to-compile-out-deprecated-APIs.pa
 FROMLIST-kbuild-install-the-modules.order-for-external-modules.patch
 FROMLIST-fuse-give-wakeup-hints-to-the-scheduler.patch
 ANDROID-PCI-dwc-revert-dwc-32-bit-DMA-mask-for-MSI-address-requirement.patch
-UPSTREAM-ipv4-ping-fix-bind-address-validity-check.patch
 UPSTREAM-vdpa-mlx5-Update-Control-VQ-callback-information.patch
 UPSTREAM-vdpa-mlx5-Initialize-CVQ-vringh-only-once.patch
 UPSTREAM-vduse-Tie-vduse-mgmtdev-and-its-device.patch
@@ -217,3 +216,4 @@ NOUPSTREAM-ANDROID-Kleaf-Bazel-based-GKI-kernel-build.patch
 NOUPSTREAM-ANDROID-build.config.-file-hierarchy.patch
 NOUPSTREAM-ANDROID-gki_defconfigs.patch
 _____ANNOTATION-remove-ANNOTATIONS-file_____.patch
+FIXME-Transient-diff-in-selftests-fcnal-test.patch

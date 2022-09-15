@@ -28,7 +28,7 @@ Change-Id: Iab222236dcc22d51befa98831c5306264aea09e5
 diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
 --- a/drivers/net/virtio_net.c
 +++ b/drivers/net/virtio_net.c
-@@ -3655,14 +3655,20 @@ static int virtnet_probe(struct virtio_device *vdev)
+@@ -3642,14 +3642,20 @@ static int virtnet_probe(struct virtio_device *vdev)
  	if (vi->has_rss || vi->has_rss_hash_report)
  		virtnet_init_default_rss(vi);
  
