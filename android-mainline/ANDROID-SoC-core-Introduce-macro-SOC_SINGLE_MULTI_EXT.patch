@@ -36,7 +36,7 @@ diff --git a/include/sound/soc.h b/include/sound/soc.h
  #define SOC_SINGLE_EXT_TLV(xname, xreg, xshift, xmax, xinvert,\
  	 xhandler_get, xhandler_put, tlv_array) \
  {	.iface = SNDRV_CTL_ELEM_IFACE_MIXER, .name = xname, \
-@@ -596,6 +604,8 @@ int snd_soc_get_strobe(struct snd_kcontrol *kcontrol,
+@@ -594,6 +602,8 @@ int snd_soc_get_strobe(struct snd_kcontrol *kcontrol,
  	struct snd_ctl_elem_value *ucontrol);
  int snd_soc_put_strobe(struct snd_kcontrol *kcontrol,
  	struct snd_ctl_elem_value *ucontrol);
@@ -45,7 +45,7 @@ diff --git a/include/sound/soc.h b/include/sound/soc.h
  
  /* SoC PCM stream information */
  struct snd_soc_pcm_stream {
-@@ -1158,6 +1168,11 @@ struct soc_mreg_control {
+@@ -1156,6 +1166,11 @@ struct soc_mreg_control {
  	unsigned int regbase, regcount, nbits, invert;
  };
  

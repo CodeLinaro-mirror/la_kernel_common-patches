@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 88084a3df1672 Linux v5.19-rc5
-# Matches android-mainline 049dd710d6a8c ("Merge tag 'v5.19-rc5' into android-mainline")
+# Applies onto upstream e8a4e1c1bb697 Linux v5.19-rc5-187-ge8a4e1c1bb697
+# Matches android-mainline 151ea24eeb3f3 ("Merge e8a4e1c1bb69 ("Merge tag 'loongarch-fixes-5.19-4' of git://git.kernel.org/pub/scm/linux/kernel/git/chenhuacai/linux-loongson") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
