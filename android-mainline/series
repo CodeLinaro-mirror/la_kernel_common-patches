@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream b2c9a83d262a8 Linux v5.18-13910-gb2c9a83d262a8
-# Matches android-mainline d5fe95e161c44 ("ANDROID: BUILD.bazel: the ufs-qcom module moved.")
+# Applies onto upstream f2906aa863381 Linux v5.19-rc1
+# Matches android-mainline d06506058915f ("Merge tag 'v5.19-rc1' into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -53,7 +53,6 @@ UPSTREAM-vdpa-make-get_vq_group-and-set_group_asid-optional.patch
 UPSTREAM-virtio_ring-keep-used_wrap_counter-in-vq-last_used_idx.patch
 UPSTREAM-virtio-disable-notification-hardening-by-default.patch
 UPSTREAM-vhost-vdpa-call-vhost_vdpa_cleanup-during-the-release.patch
-UPSTREAM-fix-the-breakage-in-close_fd_get_file-calling-conventions-change.patch
 UPSTREAM-scripts-check-local-export-avoid-wait-for-process-substitution.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
