@@ -20,10 +20,10 @@ Signed-off-by: Matthias Maennich <maennich@google.com>
 [joneslee: Squash latest config changes]
 Signed-off-by: Lee Jones <lee.jones@linaro.org>
 ---
- arch/arm64/configs/db845c_gki.fragment |   8 +-
+ arch/arm64/configs/db845c_gki.fragment |   9 +-
  arch/arm64/configs/gki_defconfig       | 681 +++++++++++++++++++++++++
  arch/x86/configs/gki_defconfig         | 619 ++++++++++++++++++++++
- 3 files changed, 1306 insertions(+), 2 deletions(-)
+ 3 files changed, 1307 insertions(+), 2 deletions(-)
  create mode 100644 arch/arm64/configs/gki_defconfig
  create mode 100644 arch/x86/configs/gki_defconfig
 
@@ -38,7 +38,15 @@ diff --git a/arch/arm64/configs/db845c_gki.fragment b/arch/arm64/configs/db845c_
  CONFIG_INPUT_PM8941_PWRKEY=m
  CONFIG_SERIAL_MSM=m
  CONFIG_I2C_QCOM_GENI=m
-@@ -292,7 +291,6 @@ CONFIG_SND_SOC_SM8250=m
+@@ -282,6 +281,7 @@ CONFIG_ATH11K=m
+ CONFIG_ATH11K_AHB=m
+ CONFIG_ATH11K_PCI=m
+ CONFIG_PINCTRL_SM8250=m
++CONFIG_PINCTRL_SM8250_LPASS_LPI=m
+ CONFIG_PINCTRL_LPASS_LPI=m
+ CONFIG_QCOM_SPMI_ADC_TM5=m
+ CONFIG_MFD_QCOM_QCA639X=m
+@@ -292,7 +292,6 @@ CONFIG_SND_SOC_SM8250=m
  CONFIG_SND_SOC_LPASS_WSA_MACRO=m
  CONFIG_SND_SOC_LPASS_VA_MACRO=m
  CONFIG_TYPEC_QCOM_PMIC=m
@@ -46,7 +54,7 @@ diff --git a/arch/arm64/configs/db845c_gki.fragment b/arch/arm64/configs/db845c_
  CONFIG_LEDS_QCOM_LPG=m
  CONFIG_SM_GPUCC_8250=m
  CONFIG_SM_DISPCC_8250=m
-@@ -301,3 +299,9 @@ CONFIG_CLK_GFM_LPASS_SM8250=m
+@@ -301,3 +300,9 @@ CONFIG_CLK_GFM_LPASS_SM8250=m
  CONFIG_PHY_QCOM_USB_SNPS_FEMTO_V2=m
  CONFIG_INTERCONNECT_QCOM_SM8250=m
  CONFIG_CRYPTO_MICHAEL_MIC=m

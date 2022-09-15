@@ -21,16 +21,16 @@ Bug: 192655270
 Change-Id: I2f06b2b79dbcbf197cb23d68b3c2f6786191e19d
 Signed-off-by: Matthias Maennich <maennich@google.com>
 ---
- BUILD.bazel | 230 ++++++++++++++++++++++++++++++++++++++++++++++++++++
+ BUILD.bazel | 231 ++++++++++++++++++++++++++++++++++++++++++++++++++++
  Makefile    |   4 +
- 2 files changed, 234 insertions(+)
+ 2 files changed, 235 insertions(+)
  create mode 100644 BUILD.bazel
 
 diff --git a/BUILD.bazel b/BUILD.bazel
 new file mode 100644
 --- /dev/null
 +++ b/BUILD.bazel
-@@ -0,0 +1,230 @@
+@@ -0,0 +1,231 @@
 +# Copyright (C) 2021 The Android Open Source Project
 +#
 +# Licensed under the Apache License, Version 2.0 (the "License");
@@ -160,6 +160,7 @@ new file mode 100644
 +        "drivers/pinctrl/qcom/pinctrl-msm.ko",
 +        "drivers/pinctrl/qcom/pinctrl-sdm845.ko",
 +        "drivers/pinctrl/qcom/pinctrl-sm8250.ko",
++        "drivers/pinctrl/qcom/pinctrl-sm8250-lpass-lpi.ko",
 +        "drivers/pinctrl/qcom/pinctrl-sm8450.ko",
 +        "drivers/pinctrl/qcom/pinctrl-spmi-gpio.ko",
 +        "drivers/pinctrl/qcom/pinctrl-spmi-mpp.ko",
