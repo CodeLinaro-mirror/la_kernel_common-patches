@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream bdfae5ce3820e Linux v5.19-71-gbdfae5ce3820e
-# Matches android-mainline b4286aafc3240 ("Merge bdfae5ce3820 ("Merge tag 'fs.idmapped.vfsuid.v5.20' of git://git.kernel.org/pub/scm/linux/kernel/git/brauner/linux") into android-mainline")
+# Applies onto upstream 0fac198def2b4 Linux v5.19-80-g0fac198def2b4
+# Matches android-mainline 97e751d3933cf ("Merge 0fac198def2b ("Merge tag 'fs.idmapped.overlay.acl.v5.20' of git://git.kernel.org/pub/scm/linux/kernel/git/brauner/linux") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch

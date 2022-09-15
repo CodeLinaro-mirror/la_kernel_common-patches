@@ -362,16 +362,16 @@ diff --git a/fs/overlayfs/inode.c b/fs/overlayfs/inode.c
  	if (res <= 0 || size == 0)
  		return res;
  
-@@ -468,7 +468,7 @@ struct posix_acl *ovl_get_acl(struct inode *inode, int type, bool rcu)
+@@ -514,7 +514,7 @@ struct posix_acl *ovl_get_acl(struct inode *inode, int type, bool rcu)
  
- 	old_cred = ovl_override_creds(inode->i_sb);
- 	acl = get_acl(realinode, type);
--	revert_creds(old_cred);
-+	ovl_revert_creds(inode->i_sb, old_cred);
- 
- 	return acl;
- }
-@@ -502,7 +502,7 @@ static int ovl_fiemap(struct inode *inode, struct fiemap_extent_info *fieinfo,
+ 		old_cred = ovl_override_creds(inode->i_sb);
+ 		acl = get_acl(realinode, type);
+-		revert_creds(old_cred);
++		ovl_revert_creds(inode->i_sb, old_cred);
+ 	}
+ 	/*
+ 	 * If there are no POSIX ACLs, or we encountered an error,
+@@ -573,7 +573,7 @@ static int ovl_fiemap(struct inode *inode, struct fiemap_extent_info *fieinfo,
  
  	old_cred = ovl_override_creds(inode->i_sb);
  	err = realinode->i_op->fiemap(realinode, fieinfo, start, len);
@@ -380,7 +380,7 @@ diff --git a/fs/overlayfs/inode.c b/fs/overlayfs/inode.c
  
  	return err;
  }
-@@ -573,7 +573,7 @@ int ovl_fileattr_set(struct user_namespace *mnt_userns,
+@@ -644,7 +644,7 @@ int ovl_fileattr_set(struct user_namespace *mnt_userns,
  		err = ovl_set_protattr(inode, upperpath.dentry, fa);
  		if (!err)
  			err = ovl_real_fileattr_set(&upperpath, fa);
@@ -389,7 +389,7 @@ diff --git a/fs/overlayfs/inode.c b/fs/overlayfs/inode.c
  
  		/*
  		 * Merge real inode flags with inode flags read from
-@@ -635,7 +635,7 @@ int ovl_fileattr_get(struct dentry *dentry, struct fileattr *fa)
+@@ -706,7 +706,7 @@ int ovl_fileattr_get(struct dentry *dentry, struct fileattr *fa)
  	old_cred = ovl_override_creds(inode->i_sb);
  	err = ovl_real_fileattr_get(&realpath, fa);
  	ovl_fileattr_prot_flags(inode, fa);
@@ -431,7 +431,7 @@ diff --git a/fs/overlayfs/namei.c b/fs/overlayfs/namei.c
 diff --git a/fs/overlayfs/overlayfs.h b/fs/overlayfs/overlayfs.h
 --- a/fs/overlayfs/overlayfs.h
 +++ b/fs/overlayfs/overlayfs.h
-@@ -351,6 +351,7 @@ int ovl_want_write(struct dentry *dentry);
+@@ -352,6 +352,7 @@ int ovl_want_write(struct dentry *dentry);
  void ovl_drop_write(struct dentry *dentry);
  struct dentry *ovl_workdir(struct dentry *dentry);
  const struct cred *ovl_override_creds(struct super_block *sb);
@@ -555,7 +555,7 @@ diff --git a/fs/overlayfs/super.c b/fs/overlayfs/super.c
  		default:
  			pr_err("unrecognized mount option \"%s\" or missing value\n",
  					p);
-@@ -2164,7 +2185,6 @@ static int ovl_fill_super(struct super_block *sb, void *data, int silent)
+@@ -2141,7 +2162,6 @@ static int ovl_fill_super(struct super_block *sb, void *data, int silent)
  	kfree(splitlower);
  
  	sb->s_root = root_dentry;
