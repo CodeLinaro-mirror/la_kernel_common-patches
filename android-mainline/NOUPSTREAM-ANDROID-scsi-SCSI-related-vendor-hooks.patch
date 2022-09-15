@@ -160,7 +160,7 @@ diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
  	lrbp->req_abort_skip = false;
  
  	ufshpb_prep(hba, lrbp);
-@@ -5332,6 +5351,7 @@ static void __ufshcd_transfer_req_compl(struct ufs_hba *hba,
+@@ -5354,6 +5373,7 @@ static void __ufshcd_transfer_req_compl(struct ufs_hba *hba,
  		lrbp->compl_time_stamp = ktime_get();
  		cmd = lrbp->cmd;
  		if (cmd) {
@@ -168,7 +168,7 @@ diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
  			if (unlikely(ufshcd_should_inform_monitor(hba, lrbp)))
  				ufshcd_update_monitor(hba, lrbp);
  			ufshcd_add_command_trace(hba, index, UFS_CMD_COMP);
-@@ -5343,6 +5363,7 @@ static void __ufshcd_transfer_req_compl(struct ufs_hba *hba,
+@@ -5365,6 +5385,7 @@ static void __ufshcd_transfer_req_compl(struct ufs_hba *hba,
  		} else if (lrbp->command_type == UTP_CMD_TYPE_DEV_MANAGE ||
  			lrbp->command_type == UTP_CMD_TYPE_UFS_STORAGE) {
  			if (hba->dev_cmd.complete) {
@@ -176,7 +176,7 @@ diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
  				ufshcd_add_command_trace(hba, index,
  							 UFS_DEV_COMP);
  				complete(hba->dev_cmd.complete);
-@@ -6509,6 +6530,8 @@ static irqreturn_t ufshcd_check_errors(struct ufs_hba *hba, u32 intr_status)
+@@ -6531,6 +6552,8 @@ static irqreturn_t ufshcd_check_errors(struct ufs_hba *hba, u32 intr_status)
  		queue_eh_work = true;
  	}
  
@@ -185,7 +185,7 @@ diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
  	if (queue_eh_work) {
  		/*
  		 * update the transfer error masks to sticky bits, let's do this
-@@ -9780,7 +9803,8 @@ int ufshcd_init(struct ufs_hba *hba, void __iomem *mmio_base, unsigned int irq)
+@@ -9802,7 +9825,8 @@ int ufshcd_init(struct ufs_hba *hba, void __iomem *mmio_base, unsigned int irq)
  	ufshcd_set_ufs_dev_active(hba);
  
  	async_schedule(ufshcd_async_scan, hba);
