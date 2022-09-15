@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream e5524c2a1fc40 Linux v5.19-rc5-228-ge5524c2a1fc40
-# Matches android-mainline b9bc585df0143 ("Merge e5524c2a1fc4 ("Merge tag 'fscache-fixes-20220708' of git://git.kernel.org/pub/scm/linux/kernel/git/dhowells/linux-fs") into android-mainline")
+# Applies onto upstream b1c428b6c3684 Linux v5.19-rc5-233-gb1c428b6c3684
+# Matches android-mainline 66f01f147a05f ("Merge b1c428b6c368 ("Merge tag 'i2c-for-5.19-rc6' of git://git.kernel.org/pub/scm/linux/kernel/git/wsa/linux") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
