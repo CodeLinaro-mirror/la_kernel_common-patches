@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 3cae0d84756ae Linux v5.19-rc1-312-g3cae0d84756ae
-# Matches android-mainline 022e3adfd0e19 ("Merge 3cae0d84756a ("Merge tag 'random-5.19-rc2-for-linus' of git://git.kernel.org/pub/scm/linux/kernel/git/crng/random") into android-mainline")
+# Matches android-mainline 220aa234f64eb ("ANDROID: GKI: remove CONFIG_RANDOM_TRUST_CPU=y from gki_defconfig")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch

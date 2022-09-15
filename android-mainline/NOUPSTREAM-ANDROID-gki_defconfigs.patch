@@ -21,9 +21,9 @@ Signed-off-by: Matthias Maennich <maennich@google.com>
 Signed-off-by: Lee Jones <lee.jones@linaro.org>
 ---
  arch/arm64/configs/db845c_gki.fragment |   8 +-
- arch/arm64/configs/gki_defconfig       | 682 +++++++++++++++++++++++++
- arch/x86/configs/gki_defconfig         | 620 ++++++++++++++++++++++
- 3 files changed, 1308 insertions(+), 2 deletions(-)
+ arch/arm64/configs/gki_defconfig       | 681 +++++++++++++++++++++++++
+ arch/x86/configs/gki_defconfig         | 619 ++++++++++++++++++++++
+ 3 files changed, 1306 insertions(+), 2 deletions(-)
  create mode 100644 arch/arm64/configs/gki_defconfig
  create mode 100644 arch/x86/configs/gki_defconfig
 
@@ -60,7 +60,7 @@ diff --git a/arch/arm64/configs/gki_defconfig b/arch/arm64/configs/gki_defconfig
 new file mode 100644
 --- /dev/null
 +++ b/arch/arm64/configs/gki_defconfig
-@@ -0,0 +1,682 @@
+@@ -0,0 +1,681 @@
 +CONFIG_UAPI_HEADER_TEST=y
 +CONFIG_LOCALVERSION="-mainline"
 +CONFIG_AUDIT=y
@@ -441,7 +441,6 @@ new file mode 100644
 +CONFIG_HW_RANDOM=y
 +# CONFIG_DEVMEM is not set
 +# CONFIG_DEVPORT is not set
-+CONFIG_RANDOM_TRUST_CPU=y
 +# CONFIG_I2C_COMPAT is not set
 +# CONFIG_I2C_HELPER_AUTO is not set
 +CONFIG_I3C=y
@@ -747,7 +746,7 @@ diff --git a/arch/x86/configs/gki_defconfig b/arch/x86/configs/gki_defconfig
 new file mode 100644
 --- /dev/null
 +++ b/arch/x86/configs/gki_defconfig
-@@ -0,0 +1,620 @@
+@@ -0,0 +1,619 @@
 +CONFIG_UAPI_HEADER_TEST=y
 +CONFIG_LOCALVERSION="-mainline"
 +CONFIG_KERNEL_LZ4=y
@@ -1095,7 +1094,6 @@ new file mode 100644
 +# CONFIG_DEVMEM is not set
 +# CONFIG_DEVPORT is not set
 +CONFIG_HPET=y
-+CONFIG_RANDOM_TRUST_CPU=y
 +# CONFIG_I2C_COMPAT is not set
 +# CONFIG_I2C_HELPER_AUTO is not set
 +CONFIG_I3C=y
