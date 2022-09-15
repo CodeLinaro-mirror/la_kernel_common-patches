@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream b1c428b6c3684 Linux v5.19-rc5-233-gb1c428b6c3684
-# Matches android-mainline 66f01f147a05f ("Merge b1c428b6c368 ("Merge tag 'i2c-for-5.19-rc6' of git://git.kernel.org/pub/scm/linux/kernel/git/wsa/linux") into android-mainline")
+# Applies onto upstream 32346491ddf24 Linux v5.19-rc6
+# Matches android-mainline c20d4a4f8c7f5 ("Merge tag 'v5.19-rc6' into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
