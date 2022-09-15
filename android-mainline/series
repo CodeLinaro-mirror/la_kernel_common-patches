@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 7a68065eb9cd1 Linux v5.19-rc1-303-g7a68065eb9cd1
-# Matches android-mainline 19e2bbcb393f8 ("Merge 7a68065eb9cd ("Merge tag 'gpio-fixes-for-v5.19-rc2' of git://git.kernel.org/pub/scm/linux/kernel/git/brgl/linux") into android-mainline")
+# Applies onto upstream 3cae0d84756ae Linux v5.19-rc1-312-g3cae0d84756ae
+# Matches android-mainline 022e3adfd0e19 ("Merge 3cae0d84756a ("Merge tag 'random-5.19-rc2-for-linus' of git://git.kernel.org/pub/scm/linux/kernel/git/crng/random") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
