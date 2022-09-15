@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream e0dccc3b76fb3 Linux v5.19-rc8
-# Matches android-mainline ffaeda21f8988 ("Revert "ANDROID: sched: gki: add padding to some structs to support WALT"")
+# Applies onto upstream 6e7765cb477a9 Linux v5.19-rc8-25-g6e7765cb477a9
+# Matches android-mainline 3903890a3686d ("Merge 6e7765cb477a ("Merge tag 'asm-generic-fixes-5.19-2' of git://git.kernel.org/pub/scm/linux/kernel/git/arnd/asm-generic") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch

@@ -81,7 +81,7 @@ Signed-off-by: Lee Jones <lee.jones@linaro.org>
 ---
  drivers/android/vendor_hooks.c     |  51 ++++++
  drivers/cpufreq/cpufreq.c          |   8 +
- include/linux/sched.h              |   1 +
+ include/linux/sched.h              |   3 +
  include/trace/hooks/sched.h        | 252 +++++++++++++++++++++++++++++
  include/trace/hooks/vendor_hooks.h |   9 ++
  init/init_task.c                   |   2 +
@@ -91,7 +91,7 @@ Signed-off-by: Lee Jones <lee.jones@linaro.org>
  kernel/sched/rt.c                  |  32 +++-
  kernel/sched/sched.h               |   1 +
  kernel/sched/topology.c            |  11 +-
- 12 files changed, 554 insertions(+), 20 deletions(-)
+ 12 files changed, 556 insertions(+), 20 deletions(-)
  create mode 100644 include/trace/hooks/sched.h
 
 diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
@@ -192,6 +192,15 @@ diff --git a/include/linux/sched.h b/include/linux/sched.h
  #include <asm/kmap_size.h>
  
  /* task_struct member predeclarations (sorted alphabetically): */
+@@ -1487,6 +1488,8 @@ struct task_struct {
+ 	struct callback_head		mce_kill_me;
+ 	int				mce_count;
+ #endif
++	ANDROID_VENDOR_DATA_ARRAY(1, 64);
++	ANDROID_OEM_DATA_ARRAY(1, 6);
+ 
+ #ifdef CONFIG_KRETPROBES
+ 	struct llist_head               kretprobe_instances;
 diff --git a/include/trace/hooks/sched.h b/include/trace/hooks/sched.h
 new file mode 100644
 --- /dev/null
@@ -1258,7 +1267,7 @@ diff --git a/kernel/sched/rt.c b/kernel/sched/rt.c
 diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
 --- a/kernel/sched/sched.h
 +++ b/kernel/sched/sched.h
-@@ -865,6 +865,7 @@ extern void sched_put_rd(struct root_domain *rd);
+@@ -866,6 +866,7 @@ extern void sched_put_rd(struct root_domain *rd);
  #ifdef HAVE_RT_PUSH_IPI
  extern void rto_push_irq_work_func(struct irq_work *work);
  #endif
