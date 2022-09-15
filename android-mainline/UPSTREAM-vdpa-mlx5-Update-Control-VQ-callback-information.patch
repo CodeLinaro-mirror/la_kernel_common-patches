@@ -22,7 +22,7 @@ Change-Id: I4ef42d0ff2f8b3e5156b54473ebc5ebb877c22d2
 diff --git a/drivers/vdpa/mlx5/net/mlx5_vnet.c b/drivers/vdpa/mlx5/net/mlx5_vnet.c
 --- a/drivers/vdpa/mlx5/net/mlx5_vnet.c
 +++ b/drivers/vdpa/mlx5/net/mlx5_vnet.c
-@@ -1961,6 +1961,8 @@ static void mlx5_vdpa_set_vq_cb(struct vdpa_device *vdev, u16 idx, struct vdpa_c
+@@ -1962,6 +1962,8 @@ static void mlx5_vdpa_set_vq_cb(struct vdpa_device *vdev, u16 idx, struct vdpa_c
  	struct mlx5_vdpa_net *ndev = to_mlx5_vdpa_ndev(mvdev);
  
  	ndev->event_cbs[idx] = *cb;

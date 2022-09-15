@@ -29,7 +29,7 @@ Change-Id: I03105745cb12c261c49a4fdf4deb87780c035001
 diff --git a/drivers/vdpa/mlx5/net/mlx5_vnet.c b/drivers/vdpa/mlx5/net/mlx5_vnet.c
 --- a/drivers/vdpa/mlx5/net/mlx5_vnet.c
 +++ b/drivers/vdpa/mlx5/net/mlx5_vnet.c
-@@ -2175,7 +2175,6 @@ static int verify_driver_features(struct mlx5_vdpa_dev *mvdev, u64 features)
+@@ -2176,7 +2176,6 @@ static int verify_driver_features(struct mlx5_vdpa_dev *mvdev, u64 features)
  static int setup_virtqueues(struct mlx5_vdpa_dev *mvdev)
  {
  	struct mlx5_vdpa_net *ndev = to_mlx5_vdpa_ndev(mvdev);
@@ -37,7 +37,7 @@ diff --git a/drivers/vdpa/mlx5/net/mlx5_vnet.c b/drivers/vdpa/mlx5/net/mlx5_vnet
  	int err;
  	int i;
  
-@@ -2185,16 +2184,6 @@ static int setup_virtqueues(struct mlx5_vdpa_dev *mvdev)
+@@ -2186,16 +2185,6 @@ static int setup_virtqueues(struct mlx5_vdpa_dev *mvdev)
  			goto err_vq;
  	}
  
@@ -54,7 +54,7 @@ diff --git a/drivers/vdpa/mlx5/net/mlx5_vnet.c b/drivers/vdpa/mlx5/net/mlx5_vnet
  	return 0;
  
  err_vq:
-@@ -2467,6 +2456,21 @@ static void clear_vqs_ready(struct mlx5_vdpa_net *ndev)
+@@ -2468,6 +2457,21 @@ static void clear_vqs_ready(struct mlx5_vdpa_net *ndev)
  	ndev->mvdev.cvq.ready = false;
  }
  
@@ -76,7 +76,7 @@ diff --git a/drivers/vdpa/mlx5/net/mlx5_vnet.c b/drivers/vdpa/mlx5/net/mlx5_vnet
  static void mlx5_vdpa_set_status(struct vdpa_device *vdev, u8 status)
  {
  	struct mlx5_vdpa_dev *mvdev = to_mvdev(vdev);
-@@ -2479,6 +2483,11 @@ static void mlx5_vdpa_set_status(struct vdpa_device *vdev, u8 status)
+@@ -2480,6 +2484,11 @@ static void mlx5_vdpa_set_status(struct vdpa_device *vdev, u8 status)
  
  	if ((status ^ ndev->mvdev.status) & VIRTIO_CONFIG_S_DRIVER_OK) {
  		if (status & VIRTIO_CONFIG_S_DRIVER_OK) {
