@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 6a010258447d3 Linux v5.19-rc8-155-g6a010258447d3
-# Matches android-mainline 359285a1a3ed2 ("Merge 6a010258447d ("Merge tag 'for-linus' of git://git.armlinux.org.uk/~rmk/linux-arm") into android-mainline")
+# Applies onto upstream 3d7cb6b04c3f3 Linux v5.19
+# Matches android-mainline 3b27623096480 ("Merge tag 'v5.19' into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
