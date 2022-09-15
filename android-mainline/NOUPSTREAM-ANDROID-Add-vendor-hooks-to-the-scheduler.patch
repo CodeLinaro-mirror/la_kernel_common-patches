@@ -661,7 +661,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  
  #ifdef CONFIG_SCHED_INFO
-@@ -5237,6 +5278,11 @@ void sched_exec(void)
+@@ -5267,6 +5308,11 @@ void sched_exec(void)
  	struct task_struct *p = current;
  	unsigned long flags;
  	int dest_cpu;
@@ -673,7 +673,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  	raw_spin_lock_irqsave(&p->pi_lock, flags);
  	dest_cpu = p->sched_class->select_task_rq(p, task_cpu(p), WF_EXEC);
-@@ -5391,6 +5437,7 @@ void scheduler_tick(void)
+@@ -5421,6 +5467,7 @@ void scheduler_tick(void)
  	rq_lock(rq, &rf);
  
  	update_rq_clock(rq);
@@ -681,7 +681,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  	thermal_pressure = arch_scale_thermal_pressure(cpu_of(rq));
  	update_thermal_load_avg(rq_clock_thermal(rq), rq, thermal_pressure);
  	curr->sched_class->task_tick(rq, curr, 0);
-@@ -5410,6 +5457,8 @@ void scheduler_tick(void)
+@@ -5440,6 +5487,8 @@ void scheduler_tick(void)
  	rq->idle_balance = idle_cpu(cpu);
  	trigger_load_balance(rq);
  #endif
@@ -690,7 +690,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  }
  
  #ifdef CONFIG_NO_HZ_FULL
-@@ -5666,6 +5715,8 @@ static noinline void __schedule_bug(struct task_struct *prev)
+@@ -5696,6 +5745,8 @@ static noinline void __schedule_bug(struct task_struct *prev)
  	if (panic_on_warn)
  		panic("scheduling while atomic\n");
  
@@ -699,7 +699,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  	dump_stack();
  	add_taint(TAINT_WARN, LOCKDEP_STILL_OK);
  }
-@@ -6806,6 +6857,7 @@ void rt_mutex_setprio(struct task_struct *p, struct task_struct *pi_task)
+@@ -6836,6 +6887,7 @@ void rt_mutex_setprio(struct task_struct *p, struct task_struct *pi_task)
  	struct rq_flags rf;
  	struct rq *rq;
  
@@ -707,7 +707,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  	/* XXX used to be waiter->prio, not waiter->task->prio */
  	prio = __rt_effective_prio(pi_task, p->normal_prio);
  
-@@ -6924,12 +6976,13 @@ static inline int rt_effective_prio(struct task_struct *p, int prio)
+@@ -6954,12 +7006,13 @@ static inline int rt_effective_prio(struct task_struct *p, int prio)
  
  void set_user_nice(struct task_struct *p, long nice)
  {
@@ -723,7 +723,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  		return;
  	/*
  	 * We have to be careful, if called from sys_setpriority(),
-@@ -8057,6 +8110,8 @@ long sched_setaffinity(pid_t pid, const struct cpumask *in_mask)
+@@ -8087,6 +8140,8 @@ long sched_setaffinity(pid_t pid, const struct cpumask *in_mask)
  		goto out_put_task;
  
  	retval = __sched_setaffinity(p, in_mask);
@@ -732,7 +732,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  out_put_task:
  	put_task_struct(p);
  	return retval;
-@@ -9787,6 +9842,8 @@ void __might_resched(const char *file, int line, unsigned int offsets)
+@@ -9817,6 +9872,8 @@ void __might_resched(const char *file, int line, unsigned int offsets)
  	print_preempt_disable_ip(offsets & MIGHT_RESCHED_PREEMPT_MASK,
  				 preempt_disable_ip);
  
@@ -741,7 +741,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  	dump_stack();
  	add_taint(TAINT_WARN, LOCKDEP_STILL_OK);
  }
-@@ -10166,6 +10223,7 @@ static int cpu_cgroup_css_online(struct cgroup_subsys_state *css)
+@@ -10196,6 +10253,7 @@ static int cpu_cgroup_css_online(struct cgroup_subsys_state *css)
  	mutex_unlock(&uclamp_mutex);
  #endif
  
@@ -749,7 +749,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  	return 0;
  }
  
-@@ -10231,6 +10289,9 @@ static int cpu_cgroup_can_attach(struct cgroup_taskset *tset)
+@@ -10261,6 +10319,9 @@ static int cpu_cgroup_can_attach(struct cgroup_taskset *tset)
  		if (ret)
  			break;
  	}
@@ -759,7 +759,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  	return ret;
  }
  
-@@ -10241,6 +10302,8 @@ static void cpu_cgroup_attach(struct cgroup_taskset *tset)
+@@ -10271,6 +10332,8 @@ static void cpu_cgroup_attach(struct cgroup_taskset *tset)
  
  	cgroup_taskset_for_each(task, css, tset)
  		sched_move_task(task);

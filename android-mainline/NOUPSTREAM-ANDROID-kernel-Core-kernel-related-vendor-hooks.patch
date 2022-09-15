@@ -704,7 +704,7 @@ diff --git a/kernel/printk/printk.c b/kernel/printk/printk.c
  
  #include "printk_ringbuffer.h"
  #include "console_cmdline.h"
-@@ -2679,6 +2681,12 @@ void resume_console(void)
+@@ -2682,6 +2684,12 @@ void resume_console(void)
   */
  static int console_cpu_notify(unsigned int cpu)
  {

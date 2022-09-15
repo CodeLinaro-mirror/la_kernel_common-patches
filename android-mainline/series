@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream b13baccc3850c Linux v5.19-rc2
-# Matches android-mainline 5d6fa606394b7 ("Merge tag 'v5.19-rc2' into android-mainline")
+# Applies onto upstream a111daf0c53ae Linux v5.19-rc3
+# Matches android-mainline 1511eb8d2cb95 ("Merge tag 'v5.19-rc3' into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -30,7 +30,6 @@ FROMLIST-kbuild-install-the-modules.order-for-external-modules.patch
 FROMLIST-fuse-give-wakeup-hints-to-the-scheduler.patch
 ANDROID-PCI-dwc-revert-dwc-32-bit-DMA-mask-for-MSI-address-requirement.patch
 UPSTREAM-ipv4-ping-fix-bind-address-validity-check.patch
-UPSTREAM-watchdog-gxp-Add-missing-MODULE_LICENSE.patch
 UPSTREAM-vdpa-mlx5-Update-Control-VQ-callback-information.patch
 UPSTREAM-vdpa-mlx5-Initialize-CVQ-vringh-only-once.patch
 UPSTREAM-vduse-Tie-vduse-mgmtdev-and-its-device.patch
