@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 7d78b7ebdf7da Linux v5.19-rc1-97-g7d78b7ebdf7da
-# Matches android-mainline 469d2d8f59b2a ("Merge 7d78b7ebdf7d ("Merge tag 'mips-fixes_5.19_1' of git://git.kernel.org/pub/scm/linux/kernel/git/mips/linux") into android-mainline")
+# Applies onto upstream f2ecc964b9414 Linux v5.19-rc1-109-gf2ecc964b9414
+# Matches android-mainline ea70ae6ce5ddb ("Merge f2ecc964b941 ("Merge tag 'for-linus-5.19a-rc2-tag' of git://git.kernel.org/pub/scm/linux/kernel/git/xen/tip") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch

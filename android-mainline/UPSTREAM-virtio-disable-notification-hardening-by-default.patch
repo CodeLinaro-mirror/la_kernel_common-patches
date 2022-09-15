@@ -60,7 +60,7 @@ diff --git a/drivers/s390/virtio/virtio_ccw.c b/drivers/s390/virtio/virtio_ccw.c
 diff --git a/drivers/virtio/Kconfig b/drivers/virtio/Kconfig
 --- a/drivers/virtio/Kconfig
 +++ b/drivers/virtio/Kconfig
-@@ -35,6 +35,19 @@ menuconfig VIRTIO_MENU
+@@ -29,6 +29,19 @@ menuconfig VIRTIO_MENU
  
  if VIRTIO_MENU
  
@@ -83,7 +83,7 @@ diff --git a/drivers/virtio/Kconfig b/drivers/virtio/Kconfig
 diff --git a/drivers/virtio/virtio.c b/drivers/virtio/virtio.c
 --- a/drivers/virtio/virtio.c
 +++ b/drivers/virtio/virtio.c
-@@ -220,6 +220,7 @@ static int virtio_features_ok(struct virtio_device *dev)
+@@ -219,6 +219,7 @@ static int virtio_features_ok(struct virtio_device *dev)
   * */
  void virtio_reset_device(struct virtio_device *dev)
  {
@@ -91,7 +91,7 @@ diff --git a/drivers/virtio/virtio.c b/drivers/virtio/virtio.c
  	/*
  	 * The below virtio_synchronize_cbs() guarantees that any
  	 * interrupt for this line arriving after
-@@ -228,6 +229,7 @@ void virtio_reset_device(struct virtio_device *dev)
+@@ -227,6 +228,7 @@ void virtio_reset_device(struct virtio_device *dev)
  	 */
  	virtio_break_device(dev);
  	virtio_synchronize_cbs(dev);
