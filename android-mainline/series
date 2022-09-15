@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream e6a7cf70a3ca9 Linux v5.19-57-ge6a7cf70a3ca9
-# Matches android-mainline ff975b1afc8f0 ("Merge e6a7cf70a3ca ("Merge tag 'filelock-v6.0' of git://git.kernel.org/pub/scm/linux/kernel/git/jlayton/linux") into android-mainline")
+# Applies onto upstream bdfae5ce3820e Linux v5.19-71-gbdfae5ce3820e
+# Matches android-mainline b4286aafc3240 ("Merge bdfae5ce3820 ("Merge tag 'fs.idmapped.vfsuid.v5.20' of git://git.kernel.org/pub/scm/linux/kernel/git/brauner/linux") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
