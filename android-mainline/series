@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream b047602d579b4 Linux v5.19-rc6-111-gb047602d579b4
-# Matches android-mainline ee4200d565d4f ("ANDROID: overlayfs: inode_owner_or_capable called during execv")
+# Matches android-mainline 6fe77d3ee3add ("ANDROID: GKI: X86: disable PREEMPT_DYNAMIC")
 # Status: Untested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch

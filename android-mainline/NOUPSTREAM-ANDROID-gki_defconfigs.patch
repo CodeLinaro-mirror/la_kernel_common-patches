@@ -21,9 +21,9 @@ Signed-off-by: Matthias Maennich <maennich@google.com>
 Signed-off-by: Lee Jones <lee.jones@linaro.org>
 ---
  arch/arm64/configs/db845c_gki.fragment |   9 +-
- arch/arm64/configs/gki_defconfig       | 681 +++++++++++++++++++++++++
- arch/x86/configs/gki_defconfig         | 619 ++++++++++++++++++++++
- 3 files changed, 1307 insertions(+), 2 deletions(-)
+ arch/arm64/configs/gki_defconfig       | 685 +++++++++++++++++++++++++
+ arch/x86/configs/gki_defconfig         | 620 ++++++++++++++++++++++
+ 3 files changed, 1312 insertions(+), 2 deletions(-)
  create mode 100644 arch/arm64/configs/gki_defconfig
  create mode 100644 arch/x86/configs/gki_defconfig
 
@@ -68,7 +68,7 @@ diff --git a/arch/arm64/configs/gki_defconfig b/arch/arm64/configs/gki_defconfig
 new file mode 100644
 --- /dev/null
 +++ b/arch/arm64/configs/gki_defconfig
-@@ -0,0 +1,681 @@
+@@ -0,0 +1,685 @@
 +CONFIG_UAPI_HEADER_TEST=y
 +CONFIG_LOCALVERSION="-mainline"
 +CONFIG_AUDIT=y
@@ -459,9 +459,13 @@ new file mode 100644
 +# CONFIG_PINCTRL_SUN8I_H3_R is not set
 +# CONFIG_PINCTRL_SUN50I_A64 is not set
 +# CONFIG_PINCTRL_SUN50I_A64_R is not set
++# CONFIG_PINCTRL_SUN50I_A100 is not set
++# CONFIG_PINCTRL_SUN50I_A100_R is not set
 +# CONFIG_PINCTRL_SUN50I_H5 is not set
 +# CONFIG_PINCTRL_SUN50I_H6 is not set
 +# CONFIG_PINCTRL_SUN50I_H6_R is not set
++# CONFIG_PINCTRL_SUN50I_H616 is not set
++# CONFIG_PINCTRL_SUN50I_H616_R is not set
 +CONFIG_GPIO_GENERIC_PLATFORM=y
 +CONFIG_POWER_RESET_HISI=y
 +CONFIG_POWER_RESET_SYSCON=y
@@ -754,7 +758,7 @@ diff --git a/arch/x86/configs/gki_defconfig b/arch/x86/configs/gki_defconfig
 new file mode 100644
 --- /dev/null
 +++ b/arch/x86/configs/gki_defconfig
-@@ -0,0 +1,619 @@
+@@ -0,0 +1,620 @@
 +CONFIG_UAPI_HEADER_TEST=y
 +CONFIG_LOCALVERSION="-mainline"
 +CONFIG_KERNEL_LZ4=y
@@ -766,6 +770,7 @@ new file mode 100644
 +CONFIG_BPF_JIT_ALWAYS_ON=y
 +# CONFIG_BPF_UNPRIV_DEFAULT_OFF is not set
 +CONFIG_PREEMPT=y
++# CONFIG_PREEMPT_DYNAMIC is not set
 +CONFIG_IRQ_TIME_ACCOUNTING=y
 +CONFIG_TASKSTATS=y
 +CONFIG_TASK_XACCT=y
