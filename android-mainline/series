@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream f2906aa863381 Linux v5.19-rc1
-# Matches android-mainline d06506058915f ("Merge tag 'v5.19-rc1' into android-mainline")
+# Applies onto upstream e71e60cd74df9 Linux v5.19-rc1-3-ge71e60cd74df9
+# Matches android-mainline 7e41e06e2f5f0 ("Merge e71e60cd74df ("Merge tag 'dma-mapping-5.19-2022-06-06' of git://git.infradead.org/users/hch/dma-mapping") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
