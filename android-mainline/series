@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 3d7cb6b04c3f3 Linux v5.19
-# Matches android-mainline 3b27623096480 ("Merge tag 'v5.19' into android-mainline")
+# Matches android-mainline 72193be6d4bd9 ("ANDROID: binder: fix pending prio state for early exit")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -35,6 +35,7 @@ ANDROID-binder-fold-common-setup-of-node_prio.patch
 ANDROID-binder-pass-desired-priority-by-reference.patch
 ANDROID-binder-switch-task-argument-for-binder_thread.patch
 ANDROID-binder-fix-race-in-priority-restore.patch
+ANDROID-binder-fix-pending-prio-state-for-early-exit.patch
 _____ANNOTATION-kbuild-changes_____.patch
 NOUPSTREAM-ANDROID-kbuild-Add-support-for-installing-out-of-tree-kernel-headers.patch
 NOUPSTREAM-ANDROID-update-the-kernel-release-format-for-GKI.patch
