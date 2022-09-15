@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 3d7cb6b04c3f3 Linux v5.19
-# Matches android-mainline 72193be6d4bd9 ("ANDROID: binder: fix pending prio state for early exit")
+# Applies onto upstream e6a7cf70a3ca9 Linux v5.19-57-ge6a7cf70a3ca9
+# Matches android-mainline ff975b1afc8f0 ("Merge e6a7cf70a3ca ("Merge tag 'filelock-v6.0' of git://git.kernel.org/pub/scm/linux/kernel/git/jlayton/linux") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
