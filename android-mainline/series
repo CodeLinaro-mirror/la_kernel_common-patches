@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 5a29232d870d9 Linux v5.19-rc6-26-g5a29232d870d9
-# Matches android-mainline 689e25d35e472 ("Merge 5a29232d870d ("Merge tag 'for-5.19-rc6-tag' of git://git.kernel.org/pub/scm/linux/kernel/git/kdave/linux") into android-mainline")
+# Applies onto upstream 72a8e05d4f66b Linux v5.19-rc6-104-g72a8e05d4f66b
+# Matches android-mainline a9544c86e32dc ("Merge 72a8e05d4f66 ("Merge tag 'ovl-fixes-5.19-rc7' of git://git.kernel.org/pub/scm/linux/kernel/git/mszeredi/vfs") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
