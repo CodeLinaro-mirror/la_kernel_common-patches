@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream e8a4e1c1bb697 Linux v5.19-rc5-187-ge8a4e1c1bb697
-# Matches android-mainline 151ea24eeb3f3 ("Merge e8a4e1c1bb69 ("Merge tag 'loongarch-fixes-5.19-4' of git://git.kernel.org/pub/scm/linux/kernel/git/chenhuacai/linux-loongson") into android-mainline")
+# Applies onto upstream e5524c2a1fc40 Linux v5.19-rc5-228-ge5524c2a1fc40
+# Matches android-mainline b9bc585df0143 ("Merge e5524c2a1fc4 ("Merge tag 'fscache-fixes-20220708' of git://git.kernel.org/pub/scm/linux/kernel/git/dhowells/linux-fs") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
