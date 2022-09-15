@@ -164,7 +164,7 @@ diff --git a/scripts/Makefile.modfinal b/scripts/Makefile.modfinal
 --- a/scripts/Makefile.modfinal
 +++ b/scripts/Makefile.modfinal
 @@ -12,6 +12,8 @@ include $(srctree)/scripts/Kbuild.include
- # for c_flags and mod-prelink-ext
+ # for c_flags
  include $(srctree)/scripts/Makefile.lib
  
 +mixed-build-prefix = $(if $(KBUILD_MIXED_TREE),$(KBUILD_MIXED_TREE)/)
@@ -188,13 +188,13 @@ diff --git a/scripts/Makefile.modfinal b/scripts/Makefile.modfinal
  	fi;
  
  # Same as newer-prereqs, but allows to exclude specified extra dependencies
-@@ -56,8 +58,8 @@ if_changed_except = $(if $(call newer_prereqs_except,$(2))$(cmd-check),      \
- 
+@@ -55,8 +57,8 @@ if_changed_except = $(if $(call newer_prereqs_except,$(2))$(cmd-check),      \
+ 	printf '%s\n' 'cmd_$@ := $(make-cmd)' > $(dot-target).cmd, @:)
  
  # Re-generate module BTFs if either module's .ko or vmlinux changed
--$(modules): %.ko: %$(mod-prelink-ext).o %.mod.o scripts/module.lds $(if $(KBUILD_BUILTIN),vmlinux) FORCE
+-$(modules): %.ko: %.o %.mod.o scripts/module.lds $(if $(KBUILD_BUILTIN),vmlinux) FORCE
 -	+$(call if_changed_except,ld_ko_o,vmlinux)
-+$(modules): %.ko: %$(mod-prelink-ext).o %.mod.o scripts/module.lds $(if $(KBUILD_BUILTIN),$(mixed-build-prefix)vmlinux) FORCE
++$(modules): %.ko: %.o %.mod.o scripts/module.lds $(if $(KBUILD_BUILTIN),$(mixed-build-prefix)vmlinux) FORCE
 +	+$(call if_changed_except,ld_ko_o,$(mixed-build-prefix)vmlinux)
  ifdef CONFIG_DEBUG_INFO_BTF_MODULES
  	+$(if $(newer-prereqs),$(call cmd,btf_ko))
@@ -202,16 +202,16 @@ diff --git a/scripts/Makefile.modfinal b/scripts/Makefile.modfinal
 diff --git a/scripts/Makefile.modpost b/scripts/Makefile.modpost
 --- a/scripts/Makefile.modpost
 +++ b/scripts/Makefile.modpost
-@@ -44,6 +44,8 @@ include $(srctree)/scripts/Kbuild.include
- # for mod-prelink-ext
- include $(srctree)/scripts/Makefile.lib
+@@ -41,6 +41,8 @@ __modpost:
+ include include/config/auto.conf
+ include $(srctree)/scripts/Kbuild.include
  
 +mixed-build-prefix = $(if $(KBUILD_MIXED_TREE),$(KBUILD_MIXED_TREE)/)
 +
  MODPOST = scripts/mod/modpost								\
  	$(if $(CONFIG_MODVERSIONS),-m)							\
  	$(if $(CONFIG_MODULE_SRCVERSION_ALL),-a)					\
-@@ -64,16 +66,16 @@ else
+@@ -61,16 +63,16 @@ else
  
  ifeq ($(KBUILD_EXTMOD),)
  
