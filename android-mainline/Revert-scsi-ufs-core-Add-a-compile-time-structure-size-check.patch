@@ -14,13 +14,13 @@ Fixes: 9a868c8ad3f4 ("scsi: ufs: core: Add a compile-time structure size check")
 Signed-off-by: Greg Kroah-Hartman <gregkh@google.com>
 Change-Id: I8ad94a4c50d9d28fb21ce691dd6cb34090668b03
 ---
- drivers/scsi/ufs/ufshcd.c | 5 -----
+ drivers/ufs/core/ufshcd.c | 5 -----
  1 file changed, 5 deletions(-)
 
-diff --git a/drivers/scsi/ufs/ufshcd.c b/drivers/scsi/ufs/ufshcd.c
---- a/drivers/scsi/ufs/ufshcd.c
-+++ b/drivers/scsi/ufs/ufshcd.c
-@@ -9916,11 +9916,6 @@ static int __init ufshcd_core_init(void)
+diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
+--- a/drivers/ufs/core/ufshcd.c
++++ b/drivers/ufs/core/ufshcd.c
+@@ -9913,11 +9913,6 @@ static int __init ufshcd_core_init(void)
  {
  	int ret;
  

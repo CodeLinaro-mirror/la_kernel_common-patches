@@ -23,13 +23,13 @@ Bug: 160883801
 Change-Id: I556a68cd2d11bd5a7353fefdc31920475a5e7425
 Signed-off-by: Eric Biggers <ebiggers@google.com>
 ---
- drivers/scsi/ufs/ufshcd-crypto.c | 10 +++++++---
- drivers/scsi/ufs/ufshcd.h        |  8 ++++++++
+ drivers/ufs/core/ufshcd-crypto.c | 10 +++++++---
+ include/ufs/ufshcd.h             |  8 ++++++++
  2 files changed, 15 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/scsi/ufs/ufshcd-crypto.c b/drivers/scsi/ufs/ufshcd-crypto.c
---- a/drivers/scsi/ufs/ufshcd-crypto.c
-+++ b/drivers/scsi/ufs/ufshcd-crypto.c
+diff --git a/drivers/ufs/core/ufshcd-crypto.c b/drivers/ufs/core/ufshcd-crypto.c
+--- a/drivers/ufs/core/ufshcd-crypto.c
++++ b/drivers/ufs/core/ufshcd-crypto.c
 @@ -163,6 +163,9 @@ int ufshcd_hba_init_crypto_capabilities(struct ufs_hba *hba)
  	int err = 0;
  	enum blk_crypto_mode_num blk_mode_num;
@@ -54,9 +54,9 @@ diff --git a/drivers/scsi/ufs/ufshcd-crypto.c b/drivers/scsi/ufs/ufshcd-crypto.c
  }
  
  void ufshcd_crypto_register(struct ufs_hba *hba, struct request_queue *q)
-diff --git a/drivers/scsi/ufs/ufshcd.h b/drivers/scsi/ufs/ufshcd.h
---- a/drivers/scsi/ufs/ufshcd.h
-+++ b/drivers/scsi/ufs/ufshcd.h
+diff --git a/include/ufs/ufshcd.h b/include/ufs/ufshcd.h
+--- a/include/ufs/ufshcd.h
++++ b/include/ufs/ufshcd.h
 @@ -577,6 +577,14 @@ enum ufshcd_quirks {
  	 * support physical host configuration.
  	 */

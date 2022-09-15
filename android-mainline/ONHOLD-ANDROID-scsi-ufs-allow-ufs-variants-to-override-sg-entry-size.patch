@@ -19,14 +19,14 @@ Bug: 162257402
 Change-Id: I6ab9458d5c23331013e6b736d6fea378a6b5b86c
 Signed-off-by: Eric Biggers <ebiggers@google.com>
 ---
- drivers/scsi/ufs/ufshcd.c | 34 ++++++++++++++++++----------------
- drivers/scsi/ufs/ufshcd.h |  2 ++
- drivers/scsi/ufs/ufshci.h | 12 ++++++++++--
+ drivers/ufs/core/ufshcd.c | 34 ++++++++++++++++++----------------
+ include/ufs/ufshcd.h      |  2 ++
+ include/ufs/ufshci.h      | 12 ++++++++++--
  3 files changed, 30 insertions(+), 18 deletions(-)
 
-diff --git a/drivers/scsi/ufs/ufshcd.c b/drivers/scsi/ufs/ufshcd.c
---- a/drivers/scsi/ufs/ufshcd.c
-+++ b/drivers/scsi/ufs/ufshcd.c
+diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
+--- a/drivers/ufs/core/ufshcd.c
++++ b/drivers/ufs/core/ufshcd.c
 @@ -526,7 +526,7 @@ void ufshcd_print_trs(struct ufs_hba *hba, unsigned long bitmap, bool pr_prdt)
  		prdt_length = le16_to_cpu(
  			lrbp->utr_descriptor_ptr->prd_table_length);
@@ -131,7 +131,7 @@ diff --git a/drivers/scsi/ufs/ufshcd.c b/drivers/scsi/ufs/ufshcd.c
  	cmd_desc_dma_addr = hba->ucdl_dma_addr;
  
  	for (i = 0; i < hba->nutrs; i++) {
-@@ -9538,6 +9539,7 @@ int ufshcd_alloc_host(struct device *dev, struct ufs_hba **hba_handle)
+@@ -9535,6 +9536,7 @@ int ufshcd_alloc_host(struct device *dev, struct ufs_hba **hba_handle)
  	hba->dev = dev;
  	hba->dev_ref_clk_freq = REF_CLK_FREQ_INVAL;
  	hba->nop_out_timeout = NOP_OUT_TIMEOUT;
@@ -139,9 +139,9 @@ diff --git a/drivers/scsi/ufs/ufshcd.c b/drivers/scsi/ufs/ufshcd.c
  	INIT_LIST_HEAD(&hba->clk_list_head);
  	spin_lock_init(&hba->outstanding_lock);
  
-diff --git a/drivers/scsi/ufs/ufshcd.h b/drivers/scsi/ufs/ufshcd.h
---- a/drivers/scsi/ufs/ufshcd.h
-+++ b/drivers/scsi/ufs/ufshcd.h
+diff --git a/include/ufs/ufshcd.h b/include/ufs/ufshcd.h
+--- a/include/ufs/ufshcd.h
++++ b/include/ufs/ufshcd.h
 @@ -739,6 +739,7 @@ struct ufs_hba_monitor {
   * @vops: pointer to variant specific operations
   * @vps: pointer to variant specific parameters
@@ -158,9 +158,9 @@ diff --git a/drivers/scsi/ufs/ufshcd.h b/drivers/scsi/ufs/ufshcd.h
  	unsigned int irq;
  	bool is_irq_enabled;
  	enum ufs_ref_clk_freq dev_ref_clk_freq;
-diff --git a/drivers/scsi/ufs/ufshci.h b/drivers/scsi/ufs/ufshci.h
---- a/drivers/scsi/ufs/ufshci.h
-+++ b/drivers/scsi/ufs/ufshci.h
+diff --git a/include/ufs/ufshci.h b/include/ufs/ufshci.h
+--- a/include/ufs/ufshci.h
++++ b/include/ufs/ufshci.h
 @@ -426,20 +426,28 @@ struct ufshcd_sg_entry {
  	__le64    addr;
  	__le32    reserved;

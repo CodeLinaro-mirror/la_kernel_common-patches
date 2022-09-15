@@ -20,13 +20,13 @@ Bug: 158050260
 Change-Id: Ibe3082097554e89e03b33a926ef013503bac0e74
 Signed-off-by: Lee Jones <lee.jones@linaro.org>
 ---
- drivers/scsi/ufs/ufshcd.c | 11 +++++++++--
- drivers/scsi/ufs/ufshcd.h |  6 ++++++
+ drivers/ufs/core/ufshcd.c | 11 +++++++++--
+ include/ufs/ufshcd.h      |  6 ++++++
  2 files changed, 15 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/scsi/ufs/ufshcd.c b/drivers/scsi/ufs/ufshcd.c
---- a/drivers/scsi/ufs/ufshcd.c
-+++ b/drivers/scsi/ufs/ufshcd.c
+diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
+--- a/drivers/ufs/core/ufshcd.c
++++ b/drivers/ufs/core/ufshcd.c
 @@ -3065,7 +3065,7 @@ static inline void ufshcd_init_query(struct ufs_hba *hba,
  	(*request)->upiu_req.selector = selector;
  }
@@ -101,9 +101,9 @@ diff --git a/drivers/scsi/ufs/ufshcd.c b/drivers/scsi/ufs/ufshcd.c
  
  /**
   * ufshcd_urgent_bkops - handle urgent bkops exception event
-diff --git a/drivers/scsi/ufs/ufshcd.h b/drivers/scsi/ufs/ufshcd.h
---- a/drivers/scsi/ufs/ufshcd.h
-+++ b/drivers/scsi/ufs/ufshcd.h
+diff --git a/include/ufs/ufshcd.h b/include/ufs/ufshcd.h
+--- a/include/ufs/ufshcd.h
++++ b/include/ufs/ufshcd.h
 @@ -1188,8 +1188,14 @@ int ufshcd_query_attr_retry(struct ufs_hba *hba, enum query_opcode opcode,
  			    u32 *attr_val);
  int ufshcd_query_attr(struct ufs_hba *hba, enum query_opcode opcode,

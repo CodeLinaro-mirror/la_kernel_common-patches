@@ -17,14 +17,14 @@ Bug: 162257402
 Change-Id: I4855e276f16742aeaf962a2d344a11db6ff2a544
 Signed-off-by: Eric Biggers <ebiggers@google.com>
 ---
- drivers/scsi/ufs/ufshcd-crypto.h | 16 ++++++++++++++++
- drivers/scsi/ufs/ufshcd.c        |  1 +
- drivers/scsi/ufs/ufshcd.h        |  7 +++++++
+ drivers/ufs/core/ufshcd-crypto.h | 16 ++++++++++++++++
+ drivers/ufs/core/ufshcd.c        |  1 +
+ include/ufs/ufshcd.h             |  7 +++++++
  3 files changed, 24 insertions(+)
 
-diff --git a/drivers/scsi/ufs/ufshcd-crypto.h b/drivers/scsi/ufs/ufshcd-crypto.h
---- a/drivers/scsi/ufs/ufshcd-crypto.h
-+++ b/drivers/scsi/ufs/ufshcd-crypto.h
+diff --git a/drivers/ufs/core/ufshcd-crypto.h b/drivers/ufs/core/ufshcd-crypto.h
+--- a/drivers/ufs/core/ufshcd-crypto.h
++++ b/drivers/ufs/core/ufshcd-crypto.h
 @@ -37,6 +37,19 @@ ufshcd_prepare_req_desc_hdr_crypto(struct ufshcd_lrb *lrbp, u32 *dword_0,
  	}
  }
@@ -55,9 +55,9 @@ diff --git a/drivers/scsi/ufs/ufshcd-crypto.h b/drivers/scsi/ufs/ufshcd-crypto.h
  static inline bool ufshcd_crypto_enable(struct ufs_hba *hba)
  {
  	return false;
-diff --git a/drivers/scsi/ufs/ufshcd.c b/drivers/scsi/ufs/ufshcd.c
---- a/drivers/scsi/ufs/ufshcd.c
-+++ b/drivers/scsi/ufs/ufshcd.c
+diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
+--- a/drivers/ufs/core/ufshcd.c
++++ b/drivers/ufs/core/ufshcd.c
 @@ -5327,6 +5327,7 @@ static void __ufshcd_transfer_req_compl(struct ufs_hba *hba,
  			ufshcd_add_command_trace(hba, index, UFS_CMD_COMP);
  			cmd->result = ufshcd_transfer_rsp_status(hba, lrbp);
@@ -66,9 +66,9 @@ diff --git a/drivers/scsi/ufs/ufshcd.c b/drivers/scsi/ufs/ufshcd.c
  			/* Do not touch lrbp after scsi done */
  			scsi_done(cmd);
  		} else if (lrbp->command_type == UTP_CMD_TYPE_DEV_MANAGE ||
-diff --git a/drivers/scsi/ufs/ufshcd.h b/drivers/scsi/ufs/ufshcd.h
---- a/drivers/scsi/ufs/ufshcd.h
-+++ b/drivers/scsi/ufs/ufshcd.h
+diff --git a/include/ufs/ufshcd.h b/include/ufs/ufshcd.h
+--- a/include/ufs/ufshcd.h
++++ b/include/ufs/ufshcd.h
 @@ -584,6 +584,13 @@ enum ufshcd_quirks {
  	 * breaks the HCE sequence if used.
  	 */

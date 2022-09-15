@@ -42,7 +42,7 @@ Signed-off-by: Eric Biggers <ebiggers@google.com>
  block/blk-crypto.c                        |  45 ++++-
  drivers/md/dm-table.c                     |   1 +
  drivers/mmc/host/cqhci-crypto.c           |   2 +
- drivers/scsi/ufs/ufshcd-crypto.c          |   1 +
+ drivers/ufs/core/ufshcd-crypto.c          |   1 +
  fs/crypto/inline_crypt.c                  |   4 +-
  include/linux/blk-crypto-profile.h        |  26 +++
  include/linux/blk-crypto.h                |  70 ++++++-
@@ -548,9 +548,9 @@ diff --git a/drivers/mmc/host/cqhci-crypto.c b/drivers/mmc/host/cqhci-crypto.c
  	/*
  	 * Cache all the crypto capabilities and advertise the supported crypto
  	 * modes and data unit sizes to the block layer.
-diff --git a/drivers/scsi/ufs/ufshcd-crypto.c b/drivers/scsi/ufs/ufshcd-crypto.c
---- a/drivers/scsi/ufs/ufshcd-crypto.c
-+++ b/drivers/scsi/ufs/ufshcd-crypto.c
+diff --git a/drivers/ufs/core/ufshcd-crypto.c b/drivers/ufs/core/ufshcd-crypto.c
+--- a/drivers/ufs/core/ufshcd-crypto.c
++++ b/drivers/ufs/core/ufshcd-crypto.c
 @@ -197,6 +197,7 @@ int ufshcd_hba_init_crypto_capabilities(struct ufs_hba *hba)
  	hba->crypto_profile.ll_ops = ufshcd_crypto_ops;
  	/* UFS only supports 8 bytes for any DUN */

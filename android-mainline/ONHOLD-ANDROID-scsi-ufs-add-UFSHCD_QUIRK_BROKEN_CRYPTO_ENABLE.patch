@@ -18,13 +18,13 @@ Bug: 162257402
 Change-Id: I1757cdc480cc790767396f7cecd97c3b9d632096
 Signed-off-by: Eric Biggers <ebiggers@google.com>
 ---
- drivers/scsi/ufs/ufshcd-crypto.c | 4 ++++
- drivers/scsi/ufs/ufshcd.h        | 7 +++++++
+ drivers/ufs/core/ufshcd-crypto.c | 4 ++++
+ include/ufs/ufshcd.h             | 7 +++++++
  2 files changed, 11 insertions(+)
 
-diff --git a/drivers/scsi/ufs/ufshcd-crypto.c b/drivers/scsi/ufs/ufshcd-crypto.c
---- a/drivers/scsi/ufs/ufshcd-crypto.c
-+++ b/drivers/scsi/ufs/ufshcd-crypto.c
+diff --git a/drivers/ufs/core/ufshcd-crypto.c b/drivers/ufs/core/ufshcd-crypto.c
+--- a/drivers/ufs/core/ufshcd-crypto.c
++++ b/drivers/ufs/core/ufshcd-crypto.c
 @@ -123,6 +123,10 @@ bool ufshcd_crypto_enable(struct ufs_hba *hba)
  
  	/* Reset might clear all keys, so reprogram all the keys. */
@@ -36,9 +36,9 @@ diff --git a/drivers/scsi/ufs/ufshcd-crypto.c b/drivers/scsi/ufs/ufshcd-crypto.c
  	return true;
  }
  
-diff --git a/drivers/scsi/ufs/ufshcd.h b/drivers/scsi/ufs/ufshcd.h
---- a/drivers/scsi/ufs/ufshcd.h
-+++ b/drivers/scsi/ufs/ufshcd.h
+diff --git a/include/ufs/ufshcd.h b/include/ufs/ufshcd.h
+--- a/include/ufs/ufshcd.h
++++ b/include/ufs/ufshcd.h
 @@ -577,6 +577,13 @@ enum ufshcd_quirks {
  	 * support physical host configuration.
  	 */
