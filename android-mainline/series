@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 3cae0d84756ae Linux v5.19-rc1-312-g3cae0d84756ae
-# Matches android-mainline 220aa234f64eb ("ANDROID: GKI: remove CONFIG_RANDOM_TRUST_CPU=y from gki_defconfig")
+# Applies onto upstream b13baccc3850c Linux v5.19-rc2
+# Matches android-mainline 5d6fa606394b7 ("Merge tag 'v5.19-rc2' into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -43,7 +43,6 @@ UPSTREAM-virtio_ring-make-vring_create_virtqueue_split-prettier.patch
 UPSTREAM-virtio_ring-keep-used_wrap_counter-in-vq-last_used_idx.patch
 UPSTREAM-virtio-disable-notification-hardening-by-default.patch
 UPSTREAM-vhost-vdpa-call-vhost_vdpa_cleanup-during-the-release.patch
-UPSTREAM-scripts-check-local-export-avoid-wait-for-process-substitution.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 ANDROID-binder-fold-common-setup-of-node_prio.patch
