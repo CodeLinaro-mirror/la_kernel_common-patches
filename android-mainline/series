@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream e0dccc3b76fb3 Linux v5.19-rc8
-# Matches android-mainline 712152163ae4f ("Merge tag 'v5.19-rc8' into android-mainline")
+# Matches android-mainline ffaeda21f8988 ("Revert "ANDROID: sched: gki: add padding to some structs to support WALT"")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -60,7 +60,6 @@ NOUPSTREAM-ANDROID-sched-core-Add-a-latency-sensitive-flag-to-uclamp.patch
 ANDROID-sched-Make-uclamp-changes-depend-on-CAP_SYS_NICE.patch
 NOUPSTREAM-ANDROID-sched-Allow-EAS-without-schedutil.patch
 NOUPSTREAM-ANDROID-trace-sched-add-sched-blocked-tracepoint-which-dumps-out-context-of-sleep.patch
-NOUPSTREAM-ANDROID-sched-gki-add-padding-to-some-structs-to-support-WALT.patch
 NOUPSTREAM-ANDROID-cpuset-Make-cpusets-restore-on-hotplug.patch
 NOUPSTREAM-ANDROID-sched-Track-wake_q-length.patch
 ANDROID-sched-rt-Add-support-for-rt-sync-wakeups.patch
@@ -168,6 +167,7 @@ ANDROID-iommu-Add-vendor-hook-for-iova-allocation-and-free-tracking.patch
 ANDROID-security-selinux-Add-restricted-vendor-hook-in-avc.patch
 ANDROID-syscall_check-add-vendor-hook-for-open-syscall.patch
 REVISIT-ANDROID-vendor_hooks-Reduce-pointless-modversions-CRC-churn.patch
+ANDROID-rproc-Add-vendor-hook-for-recovery.patch
 _____ANNOTATION-Android-exports_____.patch
 NOUPSTREAM-ANDROID-scsi-SCSI-UFS-Exports.patch
 NOUPSTREAM-ANDROID-arm64-ARM64-Exports.patch
@@ -182,6 +182,7 @@ NOUPSTREAM-ANDROID-pcie-dwc-driver-export-dw_handle_msi_irq.patch
 NOUPSTREAM-ANDROID-block-export-symbols-needed-for-modules-to-use-inline-crypto.patch
 ANDROID-binder-Export-binder_transaction_received-trace-point.patch
 ANDROID-cpufreq-Export-cpu_frequency_limits-tracepoint.patch
+ANDROID-remoteproc-core-Export-the-rproc-coredump-APIs.patch
 _____ANNOTATION-Android-kconfigs-and-build-scripts_____.patch
 ANDROID-GKI-enable-CONFIG_SUN4I_TIMER.patch
 ANDROID-GKI-Unhide-VIRTIO_DMA_SHARED_BUFFER.patch
