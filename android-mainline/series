@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 072c92b1b1ef6 Linux v6.0-rc2-48-g072c92b1b1ef6
-# Matches android-mainline feeb390843941 ("Merge 072c92b1b1ef ("Merge tag 'audit-pr-20220823' of git://git.kernel.org/pub/scm/linux/kernel/git/pcmoore/audit") into android-mainline")
+# Matches android-mainline b0ea1feeefe08 ("Revert "ANDROID: cgroup: Add android_rvh_cgroup_force_kthread_migration"")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch

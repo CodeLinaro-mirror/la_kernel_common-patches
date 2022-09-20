@@ -21,7 +21,7 @@ Change-Id: Ia644ceb02dbc230ee1d25cad3630c2c3f908e41a
 diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
 --- a/drivers/android/vendor_hooks.c
 +++ b/drivers/android/vendor_hooks.c
-@@ -139,6 +139,7 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_override_creds);
+@@ -138,6 +138,7 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_override_creds);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_revert_creds);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_selinux_is_initialized);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_check_mmap_file);
