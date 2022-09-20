@@ -20,8 +20,8 @@ Signed-off-by: Todd Kjos <tkjos@google.com>
 Signed-off-by: Lee Jones <lee.jones@linaro.org>
 ---
  init/Kconfig     |   2 +
- init/Kconfig.gki | 263 +++++++++++++++++++++++++++++++++++++++++++++++
- 2 files changed, 265 insertions(+)
+ init/Kconfig.gki | 264 +++++++++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 266 insertions(+)
  create mode 100644 init/Kconfig.gki
 
 diff --git a/init/Kconfig b/init/Kconfig
@@ -37,7 +37,7 @@ diff --git a/init/Kconfig.gki b/init/Kconfig.gki
 new file mode 100644
 --- /dev/null
 +++ b/init/Kconfig.gki
-@@ -0,0 +1,263 @@
+@@ -0,0 +1,264 @@
 +config GKI_HIDDEN_DRM_CONFIGS
 +	bool "Hidden DRM configs needed for GKI"
 +	select DRM_KMS_HELPER if (HAS_IOMEM && DRM)
@@ -135,6 +135,7 @@ new file mode 100644
 +	select CEC_PIN
 +	select VIDEOBUF2_DMA_CONTIG
 +	select VIDEOBUF2_DMA_SG
++	select VIDEO_V4L2_SUBDEV_API
 +	help
 +	  Dummy config option used to enable hidden media configs.
 +	  These are normally selected implicitly when a module

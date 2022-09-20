@@ -21,9 +21,9 @@ Signed-off-by: Matthias Maennich <maennich@google.com>
 Signed-off-by: Lee Jones <lee.jones@linaro.org>
 ---
  arch/arm64/configs/db845c_gki.fragment |   9 +-
- arch/arm64/configs/gki_defconfig       | 684 +++++++++++++++++++++++++
- arch/x86/configs/gki_defconfig         | 620 ++++++++++++++++++++++
- 3 files changed, 1311 insertions(+), 2 deletions(-)
+ arch/arm64/configs/gki_defconfig       | 683 +++++++++++++++++++++++++
+ arch/x86/configs/gki_defconfig         | 619 ++++++++++++++++++++++
+ 3 files changed, 1309 insertions(+), 2 deletions(-)
  create mode 100644 arch/arm64/configs/gki_defconfig
  create mode 100644 arch/x86/configs/gki_defconfig
 
@@ -68,7 +68,7 @@ diff --git a/arch/arm64/configs/gki_defconfig b/arch/arm64/configs/gki_defconfig
 new file mode 100644
 --- /dev/null
 +++ b/arch/arm64/configs/gki_defconfig
-@@ -0,0 +1,684 @@
+@@ -0,0 +1,683 @@
 +CONFIG_UAPI_HEADER_TEST=y
 +CONFIG_LOCALVERSION="-mainline"
 +CONFIG_AUDIT=y
@@ -496,7 +496,6 @@ new file mode 100644
 +# CONFIG_MEDIA_RADIO_SUPPORT is not set
 +# CONFIG_MEDIA_SDR_SUPPORT is not set
 +# CONFIG_MEDIA_TEST_SUPPORT is not set
-+CONFIG_VIDEO_V4L2_SUBDEV_API=y
 +CONFIG_MEDIA_USB_SUPPORT=y
 +CONFIG_USB_GSPCA=y
 +CONFIG_USB_VIDEO_CLASS=y
@@ -757,7 +756,7 @@ diff --git a/arch/x86/configs/gki_defconfig b/arch/x86/configs/gki_defconfig
 new file mode 100644
 --- /dev/null
 +++ b/arch/x86/configs/gki_defconfig
-@@ -0,0 +1,620 @@
+@@ -0,0 +1,619 @@
 +CONFIG_UAPI_HEADER_TEST=y
 +CONFIG_LOCALVERSION="-mainline"
 +CONFIG_KERNEL_LZ4=y
@@ -1140,7 +1139,6 @@ new file mode 100644
 +# CONFIG_MEDIA_RADIO_SUPPORT is not set
 +# CONFIG_MEDIA_SDR_SUPPORT is not set
 +# CONFIG_MEDIA_TEST_SUPPORT is not set
-+CONFIG_VIDEO_V4L2_SUBDEV_API=y
 +CONFIG_MEDIA_USB_SUPPORT=y
 +CONFIG_USB_GSPCA=y
 +CONFIG_USB_VIDEO_CLASS=y
