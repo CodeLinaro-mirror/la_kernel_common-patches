@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 965a9d75e3d25 Linux v5.19-10447-g965a9d75e3d25
-# Matches android-mainline 52a02aced3500 ("Merge 965a9d75e3d2 ("Merge tag 'trace-v6.0' of git://git.kernel.org/pub/scm/linux/kernel/git/rostedt/linux-trace") into android-mainline")
+# Applies onto upstream 4d1044fcb996e Linux v5.19-12282-g4d1044fcb996e
+# Matches android-mainline a6e77a287c580 ("Merge 4d1044fcb996 ("Merge tag 'riscv-for-linus-5.20-mw0' of git://git.kernel.org/pub/scm/linux/kernel/git/riscv/linux") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
