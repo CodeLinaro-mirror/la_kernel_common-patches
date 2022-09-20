@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 568035b01cfb1 Linux v6.0-rc1
-# Matches android-mainline 17f82ab1d0ad0 ("Merge tag 'v6.0-rc1' into android-mainline")
+# Matches android-mainline 30b1f7bf2be57 ("UPSTREAM: scripts/clang-tools: Remove DeprecatedOrUnsafeBufferHandling check")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -28,6 +28,7 @@ ONHOLD-FROMLIST-dma-buf-system_heap-Add-a-system-uncached-heap-re-using-the-syst
 FROMLIST-sign-file-Use-OpenSSL-provided-define-to-compile-out-deprecated-APIs.patch
 FROMLIST-kbuild-install-the-modules.order-for-external-modules.patch
 FROMLIST-fuse-give-wakeup-hints-to-the-scheduler.patch
+UPSTREAM-scripts-clang-tools-Remove-DeprecatedOrUnsafeBufferHandling-check.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 ANDROID-binder-fold-common-setup-of-node_prio.patch

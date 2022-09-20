@@ -1,0 +1,36 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Guru Das Srinagesh <quic_gurus@quicinc.com>
+Date: Thu, 4 Aug 2022 10:46:14 -0700
+Subject: UPSTREAM: scripts/clang-tools: Remove
+ DeprecatedOrUnsafeBufferHandling check
+
+This `clang-analyzer` check flags the use of memset(), suggesting a more
+secure version of the API, such as memset_s(), which does not exist in
+the kernel:
+
+  warning: Call to function 'memset' is insecure as it does not provide
+  security checks introduced in the C11 standard. Replace with analogous
+  functions that support length arguments or provides boundary checks such
+  as 'memset_s' in case of C11
+  [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+
+Signed-off-by: Guru Das Srinagesh <quic_gurus@quicinc.com>
+Reviewed-by: Nick Desaulniers <ndesaulniers@google.com>
+Signed-off-by: Masahiro Yamada <masahiroy@kernel.org>
+(cherry picked from commit 4be72c1b9f298b4ad42391322eaddef64b282716)
+Change-Id: Idb6c210cb6566044948fe95222ded9aad854fcba
+---
+ scripts/clang-tools/run-clang-tools.py | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/scripts/clang-tools/run-clang-tools.py b/scripts/clang-tools/run-clang-tools.py
+--- a/scripts/clang-tools/run-clang-tools.py
++++ b/scripts/clang-tools/run-clang-tools.py
+@@ -51,6 +51,7 @@ def run_analysis(entry):
+         checks += "linuxkernel-*"
+     else:
+         checks += "clang-analyzer-*"
++        checks += ",-clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling"
+     p = subprocess.run(["clang-tidy", "-p", args.path, checks, entry["file"]],
+                        stdout=subprocess.PIPE,
+                        stderr=subprocess.STDOUT,

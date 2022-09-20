@@ -21,9 +21,9 @@ Signed-off-by: Matthias Maennich <maennich@google.com>
 Signed-off-by: Lee Jones <lee.jones@linaro.org>
 ---
  arch/arm64/configs/db845c_gki.fragment |   9 +-
- arch/arm64/configs/gki_defconfig       | 681 +++++++++++++++++++++++++
- arch/x86/configs/gki_defconfig         | 618 ++++++++++++++++++++++
- 3 files changed, 1306 insertions(+), 2 deletions(-)
+ arch/arm64/configs/gki_defconfig       | 680 +++++++++++++++++++++++++
+ arch/x86/configs/gki_defconfig         | 617 ++++++++++++++++++++++
+ 3 files changed, 1304 insertions(+), 2 deletions(-)
  create mode 100644 arch/arm64/configs/gki_defconfig
  create mode 100644 arch/x86/configs/gki_defconfig
 
@@ -68,7 +68,7 @@ diff --git a/arch/arm64/configs/gki_defconfig b/arch/arm64/configs/gki_defconfig
 new file mode 100644
 --- /dev/null
 +++ b/arch/arm64/configs/gki_defconfig
-@@ -0,0 +1,681 @@
+@@ -0,0 +1,680 @@
 +CONFIG_UAPI_HEADER_TEST=y
 +CONFIG_LOCALVERSION="-mainline"
 +CONFIG_AUDIT=y
@@ -715,7 +715,6 @@ new file mode 100644
 +CONFIG_CRYPTO_ANSI_CPRNG=y
 +CONFIG_XZ_DEC=y
 +CONFIG_DMA_CMA=y
-+CONFIG_STACK_HASH_ORDER=12
 +CONFIG_PRINTK_TIME=y
 +CONFIG_PRINTK_CALLER=y
 +CONFIG_DYNAMIC_DEBUG_CORE=y
@@ -754,7 +753,7 @@ diff --git a/arch/x86/configs/gki_defconfig b/arch/x86/configs/gki_defconfig
 new file mode 100644
 --- /dev/null
 +++ b/arch/x86/configs/gki_defconfig
-@@ -0,0 +1,618 @@
+@@ -0,0 +1,617 @@
 +CONFIG_UAPI_HEADER_TEST=y
 +CONFIG_LOCALVERSION="-mainline"
 +CONFIG_KERNEL_LZ4=y
@@ -1343,7 +1342,6 @@ new file mode 100644
 +CONFIG_CRC8=y
 +CONFIG_XZ_DEC=y
 +CONFIG_DMA_CMA=y
-+CONFIG_STACK_HASH_ORDER=12
 +CONFIG_PRINTK_TIME=y
 +CONFIG_DYNAMIC_DEBUG_CORE=y
 +CONFIG_DEBUG_INFO_DWARF4=y
