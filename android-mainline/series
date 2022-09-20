@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 072c92b1b1ef6 Linux v6.0-rc2-48-g072c92b1b1ef6
-# Matches android-mainline b0ea1feeefe08 ("Revert "ANDROID: cgroup: Add android_rvh_cgroup_force_kthread_migration"")
+# Applies onto upstream c40e8341e3b3b Linux v6.0-rc2-54-gc40e8341e3b3b
+# Matches android-mainline accff3bcf5231 ("Merge c40e8341e3b3 ("Merge tag 'cgroup-for-6.0-rc2-fixes' of git://git.kernel.org/pub/scm/linux/kernel/git/tj/cgroup") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
