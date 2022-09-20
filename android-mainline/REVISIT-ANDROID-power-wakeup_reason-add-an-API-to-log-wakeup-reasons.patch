@@ -298,7 +298,7 @@ diff --git a/kernel/irq/chip.c b/kernel/irq/chip.c
  
  #include <trace/events/irq.h>
  
-@@ -507,8 +508,22 @@ static bool irq_may_run(struct irq_desc *desc)
+@@ -509,8 +510,22 @@ static bool irq_may_run(struct irq_desc *desc)
  	 * If the interrupt is not in progress and is not an armed
  	 * wakeup interrupt, proceed.
  	 */
