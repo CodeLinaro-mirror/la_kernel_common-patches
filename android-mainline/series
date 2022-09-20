@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 8374cfe647a1f Linux v5.19-2445-g8374cfe647a1f
-# Matches android-mainline 07f88d1ace08b ("ANDROID: fix up broken dm-table.c out-of-tree code.")
+# Applies onto upstream ddd1949f585ef Linux v5.19-2448-gddd1949f585ef
+# Matches android-mainline caa58e2b367d9 ("Merge ddd1949f585e ("Merge tag 'pstore-v5.20-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/kees/linux") into android-mainline")
 # Status: Untested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
