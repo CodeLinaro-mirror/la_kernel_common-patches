@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 0cec3f24a7ced Linux v5.19-284-g0cec3f24a7ced
-# Matches android-mainline f70af506f457c ("Merge 0cec3f24a7ce ("Merge tag 'arm64-upstream' of git://git.kernel.org/pub/scm/linux/kernel/git/arm64/linux") into android-mainline")
+# Matches android-mainline bcb361424cbd3 ("ANDROID: GKI: remove CONFIG_ARM_CPUIDLE=y")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
