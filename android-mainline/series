@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream ddd1949f585ef Linux v5.19-2448-gddd1949f585ef
-# Matches android-mainline caa58e2b367d9 ("Merge ddd1949f585e ("Merge tag 'pstore-v5.20-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/kees/linux") into android-mainline")
+# Applies onto upstream d7b767b5088d5 Linux v5.19-2455-gd7b767b5088d5
+# Matches android-mainline eadfb4951a198 ("Merge d7b767b5088d ("Merge tag 'execve-v5.20-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/kees/linux") into android-mainline")
 # Status: Untested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
