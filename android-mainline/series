@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 6991a564f5974 Linux v5.19-2467-g6991a564f5974
-# Matches android-mainline 49b32257475db ("Merge 6991a564f597 ("Merge tag 'hardening-v5.20-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/kees/linux") into android-mainline")
+# Applies onto upstream aad26f55f47a3 Linux v5.19-2801-gaad26f55f47a3
+# Matches android-mainline f8940bd390e77 ("Merge aad26f55f47a ("Merge tag 'docs-6.0' of git://git.lwn.net/linux") into android-mainline")
 # Status: Untested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch

@@ -38,7 +38,7 @@ new file mode 100644
 diff --git a/init/Kconfig b/init/Kconfig
 --- a/init/Kconfig
 +++ b/init/Kconfig
-@@ -2040,6 +2040,19 @@ config MODULE_SIG_FORCE
+@@ -2041,6 +2041,19 @@ config MODULE_SIG_FORCE
  	  Reject unsigned modules or signed modules for which we don't have a
  	  key.  Without this, such modules will simply taint the kernel.
  

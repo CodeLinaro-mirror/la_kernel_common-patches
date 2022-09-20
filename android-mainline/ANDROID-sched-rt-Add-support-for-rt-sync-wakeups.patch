@@ -120,7 +120,7 @@ diff --git a/kernel/sched/rt.c b/kernel/sched/rt.c
 diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
 --- a/kernel/sched/sched.h
 +++ b/kernel/sched/sched.h
-@@ -2145,6 +2145,8 @@ extern const u32		sched_prio_to_wmult[40];
+@@ -2146,6 +2146,8 @@ extern const u32		sched_prio_to_wmult[40];
  #define ENQUEUE_MIGRATED	0x00
  #endif
  

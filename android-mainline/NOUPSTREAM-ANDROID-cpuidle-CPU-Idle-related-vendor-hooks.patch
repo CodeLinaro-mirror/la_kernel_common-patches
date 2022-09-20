@@ -89,11 +89,11 @@ diff --git a/drivers/cpuidle/cpuidle-psci.c b/drivers/cpuidle/cpuidle-psci.c
 +	trace_android_vh_cpuidle_psci_enter(dev, s2idle);
 +
  	/* Do runtime PM to manage a hierarchical CPU toplogy. */
- 	rcu_irq_enter_irqson();
+ 	ct_irq_enter_irqson();
  	if (s2idle)
 @@ -89,6 +92,8 @@ static int __psci_enter_domain_idle_state(struct cpuidle_device *dev,
  		pm_runtime_get_sync(pd_dev);
- 	rcu_irq_exit_irqson();
+ 	ct_irq_exit_irqson();
  
 +	trace_android_vh_cpuidle_psci_exit(dev, s2idle);
 +
@@ -103,15 +103,15 @@ diff --git a/drivers/cpuidle/cpuidle-psci.c b/drivers/cpuidle/cpuidle-psci.c
 diff --git a/drivers/cpuidle/cpuidle.c b/drivers/cpuidle/cpuidle.c
 --- a/drivers/cpuidle/cpuidle.c
 +++ b/drivers/cpuidle/cpuidle.c
-@@ -24,6 +24,7 @@
- #include <linux/tick.h>
+@@ -25,6 +25,7 @@
  #include <linux/mmu_context.h>
+ #include <linux/context_tracking.h>
  #include <trace/events/power.h>
 +#include <trace/hooks/cpuidle.h>
  
  #include "cpuidle.h"
  
-@@ -202,10 +203,21 @@ int cpuidle_enter_state(struct cpuidle_device *dev, struct cpuidle_driver *drv,
+@@ -203,10 +204,21 @@ int cpuidle_enter_state(struct cpuidle_device *dev, struct cpuidle_driver *drv,
  {
  	int entered_state;
  
@@ -135,7 +135,7 @@ diff --git a/drivers/cpuidle/cpuidle.c b/drivers/cpuidle/cpuidle.c
  	/*
  	 * Tell the time framework to switch to a broadcast timer because our
  	 * local timer will be shut down.  If a local timer is used from another
-@@ -242,6 +254,7 @@ int cpuidle_enter_state(struct cpuidle_device *dev, struct cpuidle_driver *drv,
+@@ -243,6 +255,7 @@ int cpuidle_enter_state(struct cpuidle_device *dev, struct cpuidle_driver *drv,
  	sched_clock_idle_wakeup_event();
  	time_end = ns_to_ktime(local_clock());
  	trace_cpu_idle(PWR_EVENT_EXIT, dev->cpu);
