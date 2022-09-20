@@ -31,7 +31,7 @@ Change-Id: Ifbea109070650dfcb4f93a3cc692c18a8d11ab44
 diff --git a/net/xfrm/xfrm_state.c b/net/xfrm/xfrm_state.c
 --- a/net/xfrm/xfrm_state.c
 +++ b/net/xfrm/xfrm_state.c
-@@ -2446,16 +2446,17 @@ int xfrm_user_policy(struct sock *sk, int optname, sockptr_t optval, int optlen)
+@@ -2447,16 +2447,17 @@ int xfrm_user_policy(struct sock *sk, int optname, sockptr_t optval, int optlen)
  		if (in_compat_syscall()) {
  			struct xfrm_translator *xtr = xfrm_get_translator();
  
