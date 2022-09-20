@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 22a39c3d86930 Linux v5.19-330-g22a39c3d86930
-# Matches android-mainline 017f3c6586bef ("ANDROID: sched: Fix deadlock in sched_blocked_reason tracepoint")
+# Applies onto upstream 63e6053add5a6 Linux v5.19-341-g63e6053add5a6
+# Matches android-mainline 550d5224f2b1f ("Merge 63e6053add5a ("Merge tag 'perf-core-2022-08-01' of git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip") into android-mainline")
 # Status: Untested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
