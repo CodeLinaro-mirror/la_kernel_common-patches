@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 530c28df03e70 Linux v5.19-1776-g530c28df03e70
-# Matches android-mainline 8789bde2dc4b0 ("Merge 530c28df03e7 ("Merge tag 'pwm/for-5.20-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/thierry.reding/linux-pwm") into android-mainline")
+# Applies onto upstream 64ae88ff48cb5 Linux v5.19-1862-g64ae88ff48cb5
+# Matches android-mainline 55e35ffaaf94b ("Merge 64ae88ff48cb ("Merge tag 'hwmon-for-v5.20' of git://git.kernel.org/pub/scm/linux/kernel/git/groeck/linux-staging") into android-mainline")
 # Status: Untested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
