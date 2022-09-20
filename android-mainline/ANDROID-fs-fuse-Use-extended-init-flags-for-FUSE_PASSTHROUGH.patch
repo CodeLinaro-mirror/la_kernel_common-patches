@@ -31,7 +31,7 @@ Change-Id: I85d7582008b8c093b3172b3f41c6cdf09863dd45
 diff --git a/fs/fuse/inode.c b/fs/fuse/inode.c
 --- a/fs/fuse/inode.c
 +++ b/fs/fuse/inode.c
-@@ -1252,6 +1252,8 @@ void fuse_send_init(struct fuse_mount *fm)
+@@ -1264,6 +1264,8 @@ void fuse_send_init(struct fuse_mount *fm)
  	if (fm->fc->auto_submounts)
  		flags |= FUSE_SUBMOUNTS;
  

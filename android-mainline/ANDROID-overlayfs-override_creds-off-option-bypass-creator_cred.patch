@@ -362,7 +362,7 @@ diff --git a/fs/overlayfs/inode.c b/fs/overlayfs/inode.c
  	if (res <= 0 || size == 0)
  		return res;
  
-@@ -514,7 +514,7 @@ struct posix_acl *ovl_get_acl(struct inode *inode, int type, bool rcu)
+@@ -515,7 +515,7 @@ struct posix_acl *ovl_get_acl(struct inode *inode, int type, bool rcu)
  
  		old_cred = ovl_override_creds(inode->i_sb);
  		acl = get_acl(realinode, type);
@@ -371,7 +371,7 @@ diff --git a/fs/overlayfs/inode.c b/fs/overlayfs/inode.c
  	}
  	/*
  	 * If there are no POSIX ACLs, or we encountered an error,
-@@ -573,7 +573,7 @@ static int ovl_fiemap(struct inode *inode, struct fiemap_extent_info *fieinfo,
+@@ -575,7 +575,7 @@ static int ovl_fiemap(struct inode *inode, struct fiemap_extent_info *fieinfo,
  
  	old_cred = ovl_override_creds(inode->i_sb);
  	err = realinode->i_op->fiemap(realinode, fieinfo, start, len);
@@ -380,7 +380,7 @@ diff --git a/fs/overlayfs/inode.c b/fs/overlayfs/inode.c
  
  	return err;
  }
-@@ -644,7 +644,7 @@ int ovl_fileattr_set(struct user_namespace *mnt_userns,
+@@ -646,7 +646,7 @@ int ovl_fileattr_set(struct user_namespace *mnt_userns,
  		err = ovl_set_protattr(inode, upperpath.dentry, fa);
  		if (!err)
  			err = ovl_real_fileattr_set(&upperpath, fa);
@@ -389,7 +389,7 @@ diff --git a/fs/overlayfs/inode.c b/fs/overlayfs/inode.c
  
  		/*
  		 * Merge real inode flags with inode flags read from
-@@ -706,7 +706,7 @@ int ovl_fileattr_get(struct dentry *dentry, struct fileattr *fa)
+@@ -708,7 +708,7 @@ int ovl_fileattr_get(struct dentry *dentry, struct fileattr *fa)
  	old_cred = ovl_override_creds(inode->i_sb);
  	err = ovl_real_fileattr_get(&realpath, fa);
  	ovl_fileattr_prot_flags(inode, fa);
@@ -504,7 +504,7 @@ diff --git a/fs/overlayfs/super.c b/fs/overlayfs/super.c
  static void ovl_entry_stack_free(struct ovl_entry *oe)
  {
  	unsigned int i;
-@@ -383,6 +388,9 @@ static int ovl_show_options(struct seq_file *m, struct dentry *dentry)
+@@ -385,6 +390,9 @@ static int ovl_show_options(struct seq_file *m, struct dentry *dentry)
  		seq_puts(m, ",volatile");
  	if (ofs->config.userxattr)
  		seq_puts(m, ",userxattr");
@@ -514,7 +514,7 @@ diff --git a/fs/overlayfs/super.c b/fs/overlayfs/super.c
  	return 0;
  }
  
-@@ -438,6 +446,8 @@ enum {
+@@ -440,6 +448,8 @@ enum {
  	OPT_METACOPY_ON,
  	OPT_METACOPY_OFF,
  	OPT_VOLATILE,
@@ -523,7 +523,7 @@ diff --git a/fs/overlayfs/super.c b/fs/overlayfs/super.c
  	OPT_ERR,
  };
  
-@@ -460,6 +470,8 @@ static const match_table_t ovl_tokens = {
+@@ -462,6 +472,8 @@ static const match_table_t ovl_tokens = {
  	{OPT_METACOPY_ON,		"metacopy=on"},
  	{OPT_METACOPY_OFF,		"metacopy=off"},
  	{OPT_VOLATILE,			"volatile"},
@@ -532,7 +532,7 @@ diff --git a/fs/overlayfs/super.c b/fs/overlayfs/super.c
  	{OPT_ERR,			NULL}
  };
  
-@@ -519,6 +531,7 @@ static int ovl_parse_opt(char *opt, struct ovl_config *config)
+@@ -521,6 +533,7 @@ static int ovl_parse_opt(char *opt, struct ovl_config *config)
  	config->redirect_mode = kstrdup(ovl_redirect_mode_def(), GFP_KERNEL);
  	if (!config->redirect_mode)
  		return -ENOMEM;
@@ -540,7 +540,7 @@ diff --git a/fs/overlayfs/super.c b/fs/overlayfs/super.c
  
  	while ((p = ovl_next_opt(&opt)) != NULL) {
  		int token;
-@@ -620,6 +633,14 @@ static int ovl_parse_opt(char *opt, struct ovl_config *config)
+@@ -622,6 +635,14 @@ static int ovl_parse_opt(char *opt, struct ovl_config *config)
  			config->userxattr = true;
  			break;
  
@@ -555,7 +555,7 @@ diff --git a/fs/overlayfs/super.c b/fs/overlayfs/super.c
  		default:
  			pr_err("unrecognized mount option \"%s\" or missing value\n",
  					p);
-@@ -2141,7 +2162,6 @@ static int ovl_fill_super(struct super_block *sb, void *data, int silent)
+@@ -2146,7 +2167,6 @@ static int ovl_fill_super(struct super_block *sb, void *data, int silent)
  	kfree(splitlower);
  
  	sb->s_root = root_dentry;
