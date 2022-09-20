@@ -52,11 +52,12 @@ Bug: 216016261
 Signed-off-by: JianMin Liu <jian-min.liu@mediatek.com>
 Change-Id: I007a5e26f3db2adaeaf4e5ccea414ce7abfa83b8
 ---
- drivers/android/vendor_hooks.c      | 35 ++++++++++++++++++++
+ drivers/android/vendor_hooks.c      | 38 ++++++++++++++++++++++
  include/trace/hooks/cgroup.h        | 26 +++++++++++++++
  include/trace/hooks/creds.h         | 34 ++++++++++++++++++++
  include/trace/hooks/epoch.h         | 23 +++++++++++++
  include/trace/hooks/ftrace_dump.h   | 50 +++++++++++++++++++++++++++++
+ include/trace/hooks/hung_task.h     | 24 ++++++++++++++
  include/trace/hooks/preemptirq.h    | 32 ++++++++++++++++++
  include/trace/hooks/printk.h        | 19 +++++++++++
  include/trace/hooks/sched.h         |  9 ++++++
@@ -69,6 +70,7 @@ Change-Id: I007a5e26f3db2adaeaf4e5ccea414ce7abfa83b8
  kernel/cgroup/cgroup.c              | 15 +++++++--
  kernel/cgroup/cpuset.c              | 18 +++++++++--
  kernel/cred.c                       |  6 ++++
+ kernel/hung_task.c                  | 12 +++++--
  kernel/printk/printk.c              |  8 +++++
  kernel/sys.c                        |  3 ++
  kernel/time/sched_clock.c           |  3 ++
@@ -77,11 +79,12 @@ Change-Id: I007a5e26f3db2adaeaf4e5ccea414ce7abfa83b8
  kernel/trace/trace.c                | 37 +++++++++++++++++++--
  kernel/trace/trace_preemptirq.c     | 40 ++++++++++++++++++-----
  kernel/workqueue.c                  |  5 +++
- 25 files changed, 405 insertions(+), 18 deletions(-)
+ 27 files changed, 441 insertions(+), 21 deletions(-)
  create mode 100644 include/trace/hooks/cgroup.h
  create mode 100644 include/trace/hooks/creds.h
  create mode 100644 include/trace/hooks/epoch.h
  create mode 100644 include/trace/hooks/ftrace_dump.h
+ create mode 100644 include/trace/hooks/hung_task.h
  create mode 100644 include/trace/hooks/preemptirq.h
  create mode 100644 include/trace/hooks/printk.h
  create mode 100644 include/trace/hooks/sys.h
@@ -90,7 +93,7 @@ Change-Id: I007a5e26f3db2adaeaf4e5ccea414ce7abfa83b8
 diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
 --- a/drivers/android/vendor_hooks.c
 +++ b/drivers/android/vendor_hooks.c
-@@ -11,9 +11,18 @@
+@@ -11,10 +11,20 @@
  #include <trace/hooks/sched.h>
  #include <trace/hooks/fpsimd.h>
  #include <trace/hooks/mpam.h>
@@ -107,9 +110,11 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
  #include <trace/hooks/vmscan.h>
 +#include <trace/hooks/creds.h>
  #include <trace/hooks/syscall_check.h>
++#include <trace/hooks/hung_task.h>
  
  /*
-@@ -35,8 +44,14 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_set_user_nice);
+  * Export tracepoints that act as a bare tracehook (ie: have no trace event
+@@ -35,8 +45,14 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_set_user_nice);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_setscheduler);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_is_fpsimd_save);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_mpam_set);
@@ -124,7 +129,7 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_sched_newidle_balance);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_sched_nohz_balancer_kick);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_sched_rebalance_domains);
-@@ -44,10 +59,25 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_find_busiest_queue);
+@@ -44,10 +60,25 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_find_busiest_queue);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_migrate_queued_task);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_cpu_overutilized);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_sched_setaffinity);
@@ -150,7 +155,7 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_check_preempt_tick);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_check_preempt_wakeup_ignore);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_replace_next_task_fair);
-@@ -65,7 +95,12 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_entity_tick);
+@@ -65,8 +96,15 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_entity_tick);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_enqueue_task_fair);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_dequeue_task_fair);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_set_cpus_allowed_by_task);
@@ -163,6 +168,9 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_post_init_entity_util_avg);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_uclamp_eff_get);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_util_est_update);
+ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_setscheduler_uclamp);
++EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_check_uninterruptible_tasks);
++EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_check_uninterruptible_tasks_dn);
 diff --git a/include/trace/hooks/cgroup.h b/include/trace/hooks/cgroup.h
 new file mode 100644
 --- /dev/null
@@ -314,6 +322,35 @@ new file mode 100644
 +#endif
 +
 +#endif /* _TRACE_HOOK_FTRACE_DUMP_H */
++/* This part must be outside protection */
++#include <trace/define_trace.h>
+diff --git a/include/trace/hooks/hung_task.h b/include/trace/hooks/hung_task.h
+new file mode 100644
+--- /dev/null
++++ b/include/trace/hooks/hung_task.h
+@@ -0,0 +1,24 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++#undef TRACE_SYSTEM
++#define TRACE_SYSTEM hung_task
++
++#define TRACE_INCLUDE_PATH trace/hooks
++
++#if !defined(_TRACE_HOOK_HUNG_TASK_H) || defined(TRACE_HEADER_MULTI_READ)
++#define _TRACE_HOOK_HUNG_TASK_H
++
++#include <linux/tracepoint.h>
++#include <trace/hooks/vendor_hooks.h>
++
++DECLARE_HOOK(android_vh_check_uninterruptible_tasks,
++	TP_PROTO(struct task_struct *t, unsigned long timeout,
++		bool *need_check),
++	TP_ARGS(t, timeout, need_check));
++
++DECLARE_HOOK(android_vh_check_uninterruptible_tasks_dn,
++	TP_PROTO(void *unused),
++	TP_ARGS(unused));
++
++#endif /* _TRACE_HOOK_HUNG_TASK_H */
 +/* This part must be outside protection */
 +#include <trace/define_trace.h>
 diff --git a/include/trace/hooks/preemptirq.h b/include/trace/hooks/preemptirq.h
@@ -688,6 +725,43 @@ diff --git a/kernel/cred.c b/kernel/cred.c
  	alter_cred_subscribers(override, -1);
  	put_cred(override);
  }
+diff --git a/kernel/hung_task.c b/kernel/hung_task.c
+--- a/kernel/hung_task.c
++++ b/kernel/hung_task.c
+@@ -24,6 +24,8 @@
+ #include <linux/sched/sysctl.h>
+ 
+ #include <trace/events/sched.h>
++#undef CREATE_TRACE_POINTS
++#include <trace/hooks/hung_task.h>
+ 
+ /*
+  * The number of tasks checked:
+@@ -180,6 +182,7 @@ static void check_hung_uninterruptible_tasks(unsigned long timeout)
+ 	int max_count = sysctl_hung_task_check_count;
+ 	unsigned long last_break = jiffies;
+ 	struct task_struct *g, *t;
++	bool need_check = true;
+ 
+ 	/*
+ 	 * If the system crashed already then all bets are off,
+@@ -198,10 +201,13 @@ static void check_hung_uninterruptible_tasks(unsigned long timeout)
+ 				goto unlock;
+ 			last_break = jiffies;
+ 		}
+-		/* use "==" to skip the TASK_KILLABLE tasks waiting on NFS */
+-		if (READ_ONCE(t->__state) == TASK_UNINTERRUPTIBLE)
+-			check_hung_task(t, timeout);
++		trace_android_vh_check_uninterruptible_tasks(t, timeout, &need_check);
++		if (need_check)
++			/* use "==" to skip the TASK_KILLABLE tasks waiting on NFS */
++			if (READ_ONCE(t->__state) == TASK_UNINTERRUPTIBLE)
++				check_hung_task(t, timeout);
+ 	}
++	trace_android_vh_check_uninterruptible_tasks_dn(NULL);
+  unlock:
+ 	rcu_read_unlock();
+ 	if (hung_task_show_lock)
 diff --git a/kernel/printk/printk.c b/kernel/printk/printk.c
 --- a/kernel/printk/printk.c
 +++ b/kernel/printk/printk.c

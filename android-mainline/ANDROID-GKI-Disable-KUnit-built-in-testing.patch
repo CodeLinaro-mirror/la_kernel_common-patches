@@ -16,11 +16,10 @@ Bug: 231160619
 Signed-off-by: Joe Fradley <joefradley@google.com>
 Change-Id: Ic0610b14b8b84fbedbe5ae813555f0856941e1a3
 ---
- Documentation/admin-guide/kernel-parameters.txt |  4 ++++
- Documentation/dev-tools/kunit/index.rst         |  9 +++++++++
- init/main.c                                     |  4 ----
- lib/kunit/test.c                                | 16 ++++++++++++++++
- 4 files changed, 29 insertions(+), 4 deletions(-)
+ Documentation/admin-guide/kernel-parameters.txt | 4 ++++
+ Documentation/dev-tools/kunit/index.rst         | 9 +++++++++
+ init/main.c                                     | 4 ----
+ 3 files changed, 13 insertions(+), 4 deletions(-)
 
 diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
 --- a/Documentation/admin-guide/kernel-parameters.txt
@@ -75,44 +74,4 @@ diff --git a/init/main.c b/init/main.c
 -
  	wait_for_initramfs();
  	console_on_rootfs();
- 
-diff --git a/lib/kunit/test.c b/lib/kunit/test.c
---- a/lib/kunit/test.c
-+++ b/lib/kunit/test.c
-@@ -52,6 +52,13 @@ void __kunit_fail_current_test(const char *file, int line, const char *fmt, ...)
- EXPORT_SYMBOL_GPL(__kunit_fail_current_test);
- #endif
- 
-+/*
-+ * Enable KUnit tests to run.
-+ */
-+static bool enable_param;
-+module_param_named(enable, enable_param, bool, 0);
-+MODULE_PARM_DESC(enable, "Enable KUnit tests to run");
-+
- /*
-  * KUnit statistic mode:
-  * 0 - disabled
-@@ -585,6 +592,12 @@ int __kunit_test_suites_init(struct kunit_suite * const * const suites)
- {
- 	unsigned int i;
- 
-+	if (!enable_param) {
-+		pr_info("kunit: deactivated, cannot load %s\n",
-+				suites != NULL ? suites[0]->name : "NULL");
-+		return -EPERM;
-+	}
-+
- 	for (i = 0; suites[i] != NULL; i++) {
- 		kunit_init_suite(suites[i]);
- 		kunit_run_tests(suites[i]);
-@@ -602,6 +615,9 @@ void __kunit_test_suites_exit(struct kunit_suite **suites)
- {
- 	unsigned int i;
- 
-+	if (!enable_param)
-+		return;
-+
- 	for (i = 0; suites[i] != NULL; i++)
- 		kunit_exit_suite(suites[i]);
  

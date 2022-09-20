@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream a771ea6413c00 Linux v5.19-1949-ga771ea6413c00
-# Matches android-mainline b234663682fa6 ("Merge a771ea6413c0 ("Merge tag 'pm-5.20-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/rafael/linux-pm") into android-mainline")
+# Matches android-mainline fd84c02872576 ("ANDROID: hung_task: Add vendor hook for hung task detect")
 # Status: Untested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -179,6 +179,7 @@ NOUPSTREAM-ANDROID-base-Drivers-Base-related-exports.patch
 NOUPSTREAM-ANDROID-cpuidle-governor-export-cpuidle-governor-functions.patch
 NOUPSTREAM-ANDROID-pcie-dwc-driver-export-dw_handle_msi_irq.patch
 NOUPSTREAM-ANDROID-block-export-symbols-needed-for-modules-to-use-inline-crypto.patch
+ANDROID-GKI-export-thermal_cdev_update.patch
 ANDROID-binder-Export-binder_transaction_received-trace-point.patch
 ANDROID-cpufreq-Export-cpu_frequency_limits-tracepoint.patch
 ANDROID-remoteproc-core-Export-the-rproc-coredump-APIs.patch
