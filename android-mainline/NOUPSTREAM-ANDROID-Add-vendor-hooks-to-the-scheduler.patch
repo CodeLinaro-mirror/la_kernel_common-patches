@@ -494,7 +494,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
 --- a/kernel/sched/core.c
 +++ b/kernel/sched/core.c
 @@ -94,6 +94,8 @@
- #include "../../fs/io-wq.h"
+ #include "../../io_uring/io-wq.h"
  #include "../smpboot.h"
  
 +#include <trace/hooks/sched.h>

@@ -528,14 +528,14 @@ diff --git a/block/blk-crypto.c b/block/blk-crypto.c
 diff --git a/drivers/md/dm-table.c b/drivers/md/dm-table.c
 --- a/drivers/md/dm-table.c
 +++ b/drivers/md/dm-table.c
-@@ -1292,6 +1292,7 @@ static int dm_table_construct_crypto_profile(struct dm_table *t)
+@@ -1309,6 +1309,7 @@ static int dm_table_construct_crypto_profile(struct dm_table *t)
  	profile->max_dun_bytes_supported = UINT_MAX;
  	memset(profile->modes_supported, 0xFF,
  	       sizeof(profile->modes_supported));
 +	profile->key_types_supported = ~0;
  
- 	for (i = 0; i < dm_table_get_num_targets(t); i++) {
- 		ti = dm_table_get_target(t, i);
+ 	for (i = 0; i < t->num_targets; i++) {
+ 		struct dm_target *ti = dm_table_get_target(t, i);
 diff --git a/drivers/mmc/host/cqhci-crypto.c b/drivers/mmc/host/cqhci-crypto.c
 --- a/drivers/mmc/host/cqhci-crypto.c
 +++ b/drivers/mmc/host/cqhci-crypto.c

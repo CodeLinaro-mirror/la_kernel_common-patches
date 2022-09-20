@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream a771ea6413c00 Linux v5.19-1949-ga771ea6413c00
-# Matches android-mainline fd84c02872576 ("ANDROID: hung_task: Add vendor hook for hung task detect")
+# Applies onto upstream 8374cfe647a1f Linux v5.19-2445-g8374cfe647a1f
+# Matches android-mainline 00f3e9ab466bb ("Merge 8374cfe647a1 ("Merge tag 'for-6.0/dm-changes' of git://git.kernel.org/pub/scm/linux/kernel/git/device-mapper/linux-dm") into android-mainline")
 # Status: Untested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
