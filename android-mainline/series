@@ -2,8 +2,8 @@
 # android-mainline patches
 #
 # Applies onto upstream b90cb10531903 Linux v6.0-rc3
-# Matches android-mainline d8ecc05191ffb ("Merge tag 'v6.0-rc3' into android-mainline")
-# Status: Tested
+# Matches android-mainline c91e7558fcbd6 ("Revert "ANDROID: virt_wifi: Add data ops for scan data simulation"")
+# Status: Untested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch
@@ -140,7 +140,6 @@ ANDROID-xt_quota2-remove-trailing-junk-which-might-have-a-digit-in-it.patch
 ANDROID-xt_quota2-clear-quota2_log-message-before-sending.patch
 ANDROID-xt_quota2-set-usersize-in-xt_match-registration-object.patch
 ANDROID-net-ipv6-autoconf-routes-into-per-device-tables.patch
-ANDROID-virt_wifi-Add-data-ops-for-scan-data-simulation.patch
 NOUPSTREAM-ANDROID-Unconditionally-create-bridge-tracepoints.patch
 ANDROID-Temporarily-disable-XFRM_USER_COMPAT-filtering.patch
 ANDROID-netfilter-xt_IDLETIMER-Add-new-netlink-msg-type.patch
