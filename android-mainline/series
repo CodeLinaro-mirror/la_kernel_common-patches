@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream d895ec7938c43 Linux v6.0-rc3-299-gd895ec7938c43
-# Matches android-mainline 616cabd6dfe6a ("Merge d895ec7938c4 ("Merge tag 'block-6.0-2022-09-02' of git://git.kernel.dk/linux-block") into android-mainline")
+# Applies onto upstream 7726d4c3e60bf Linux v6.0-rc3-363-g7726d4c3e60bf
+# Matches android-mainline 3597044534abc ("Merge 7726d4c3e60b ("Merge tag 'gpio-fixes-for-v6.0-rc4' of git://git.kernel.org/pub/scm/linux/kernel/git/brgl/linux") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
