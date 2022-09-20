@@ -151,7 +151,7 @@ diff --git a/net/ipv6/addrconf.c b/net/ipv6/addrconf.c
  
  	table = fib6_get_table(dev_net(dev), tb_id);
  	if (!table)
-@@ -6815,6 +6837,13 @@ static const struct ctl_table addrconf_sysctl[] = {
+@@ -6819,6 +6841,13 @@ static const struct ctl_table addrconf_sysctl[] = {
  	},
  #endif
  #endif
