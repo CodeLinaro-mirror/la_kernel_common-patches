@@ -12,10 +12,10 @@ Signed-off-by: Ramji Jiyani <ramjiyani@google.com>
 ---
  android/abi_gki_modules_exports   |  1 +
  android/abi_gki_modules_protected |  1 +
- init/Kconfig                      | 13 ++++++++
  kernel/.gitignore                 |  2 ++
  kernel/Makefile                   | 17 +++++++++++
  kernel/gki_module.c               | 50 +++++++++++++++++++++++++++++++
+ kernel/module/Kconfig             | 13 ++++++++
  kernel/module/internal.h          | 14 +++++++++
  kernel/module/main.c              | 17 +++++++++++
  8 files changed, 115 insertions(+)
@@ -35,29 +35,6 @@ new file mode 100644
 +++ b/android/abi_gki_modules_protected
 @@ -0,0 +1 @@
 +[abi_symbol_list]
-diff --git a/init/Kconfig b/init/Kconfig
---- a/init/Kconfig
-+++ b/init/Kconfig
-@@ -2051,6 +2051,19 @@ config MODULE_SIG_FORCE
- 	  Reject unsigned modules or signed modules for which we don't have a
- 	  key.  Without this, such modules will simply taint the kernel.
- 
-+config MODULE_SIG_PROTECT
-+	bool "Android GKI module protection"
-+	depends on MODULE_SIG && !MODULE_SIG_FORCE
-+	help
-+	  Enables Android GKI symbol and export protection support.
-+
-+	  This modifies the behavior of the MODULE_SIG_FORCE as follows:
-+	  - Allows Android GKI Modules signed using MODULE_SIG_ALL during build.
-+	  - Allows other modules to load if they don't violate the access to
-+	    Android GKI protected symbols and do not export the symbols already
-+	    exported by the Android GKI modules. Loading will fail and return
-+	    -EACCES (Permission denied) if symbol access contidions are not met.
-+
- config MODULE_SIG_ALL
- 	bool "Automatically sign all modules"
- 	default y
 diff --git a/kernel/.gitignore b/kernel/.gitignore
 --- a/kernel/.gitignore
 +++ b/kernel/.gitignore
@@ -153,6 +130,29 @@ new file mode 100644
 +	return bsearch(name, gki_exported_symbols, NO_OF_EXPORTED_SYMBOLS,
 +		       MAX_EXPORTED_NAME_LEN, cmp_name) != NULL;
 +}
+diff --git a/kernel/module/Kconfig b/kernel/module/Kconfig
+--- a/kernel/module/Kconfig
++++ b/kernel/module/Kconfig
+@@ -117,6 +117,19 @@ config MODULE_SIG_FORCE
+ 	  Reject unsigned modules or signed modules for which we don't have a
+ 	  key.  Without this, such modules will simply taint the kernel.
+ 
++config MODULE_SIG_PROTECT
++	bool "Android GKI module protection"
++	depends on MODULE_SIG && !MODULE_SIG_FORCE
++	help
++	  Enables Android GKI symbol and export protection support.
++
++	  This modifies the behavior of the MODULE_SIG_FORCE as follows:
++	  - Allows Android GKI Modules signed using MODULE_SIG_ALL during build.
++	  - Allows other modules to load if they don't violate the access to
++	    Android GKI protected symbols and do not export the symbols already
++	    exported by the Android GKI modules. Loading will fail and return
++	    -EACCES (Permission denied) if symbol access conditions are not met.
++
+ config MODULE_SIG_ALL
+ 	bool "Automatically sign all modules"
+ 	default y
 diff --git a/kernel/module/internal.h b/kernel/module/internal.h
 --- a/kernel/module/internal.h
 +++ b/kernel/module/internal.h
@@ -177,7 +177,7 @@ diff --git a/kernel/module/internal.h b/kernel/module/internal.h
 diff --git a/kernel/module/main.c b/kernel/module/main.c
 --- a/kernel/module/main.c
 +++ b/kernel/module/main.c
-@@ -1246,6 +1246,14 @@ static int verify_exported_symbols(struct module *mod)
+@@ -1251,6 +1251,14 @@ static int verify_exported_symbols(struct module *mod)
  				.name	= kernel_symbol_name(s),
  				.gplok	= true,
  			};
@@ -192,7 +192,7 @@ diff --git a/kernel/module/main.c b/kernel/module/main.c
  			if (find_symbol(&fsa)) {
  				pr_err("%s: exports duplicate symbol %s"
  				       " (owned by %s)\n",
-@@ -1313,6 +1321,13 @@ static int simplify_symbols(struct module *mod, const struct load_info *info)
+@@ -1318,6 +1326,13 @@ static int simplify_symbols(struct module *mod, const struct load_info *info)
  			break;
  
  		case SHN_UNDEF:
@@ -206,7 +206,7 @@ diff --git a/kernel/module/main.c b/kernel/module/main.c
  			ksym = resolve_symbol_wait(mod, info, name);
  			/* Ok if resolved.  */
  			if (ksym && !IS_ERR(ksym)) {
-@@ -2741,6 +2756,8 @@ static int load_module(struct load_info *info, const char __user *uargs,
+@@ -2752,6 +2767,8 @@ static int load_module(struct load_info *info, const char __user *uargs,
  			       "kernel\n", mod->name);
  		add_taint_module(mod, TAINT_UNSIGNED_MODULE, LOCKDEP_STILL_OK);
  	}
