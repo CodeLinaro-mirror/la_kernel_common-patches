@@ -57,7 +57,7 @@ diff --git a/Documentation/dev-tools/kunit/index.rst b/Documentation/dev-tools/k
 diff --git a/init/main.c b/init/main.c
 --- a/init/main.c
 +++ b/init/main.c
-@@ -110,8 +110,6 @@
+@@ -111,8 +111,6 @@
  #define CREATE_TRACE_POINTS
  #include <trace/events/initcall.h>
  
@@ -66,7 +66,7 @@ diff --git a/init/main.c b/init/main.c
  static int kernel_init(void *);
  
  extern void init_IRQ(void);
-@@ -1609,8 +1607,6 @@ static noinline void __init kernel_init_freeable(void)
+@@ -1610,8 +1608,6 @@ static noinline void __init kernel_init_freeable(void)
  
  	do_basic_setup();
  
