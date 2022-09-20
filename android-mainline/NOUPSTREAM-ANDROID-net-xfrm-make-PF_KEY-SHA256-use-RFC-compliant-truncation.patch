@@ -26,8 +26,10 @@ Signed-off-by: Lorenzo Colitti <lorenzo@google.com>
 Signed-off-by: Maciej Żenczykowski <maze@google.com>
 Change-Id: I8ee2ac9bb577b5078e8565a5b1f5fd84c2b3f74f
 ---
- net/xfrm/xfrm_algo.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ net/xfrm/xfrm_algo.c  | 2 +-
+ net/xfrm/xfrm_state.c | 6 ++++--
+ net/xfrm/xfrm_user.c  | 6 ++++--
+ 3 files changed, 9 insertions(+), 5 deletions(-)
 
 diff --git a/net/xfrm/xfrm_algo.c b/net/xfrm/xfrm_algo.c
 --- a/net/xfrm/xfrm_algo.c
@@ -37,7 +39,39 @@ diff --git a/net/xfrm/xfrm_algo.c b/net/xfrm/xfrm_algo.c
  	.uinfo = {
  		.auth = {
 -			.icv_truncbits = 96,
-+			.icv_truncbits = IS_ENABLED(CONFIG_ANDROID) ? 128 : 96,
++			.icv_truncbits = IS_ENABLED(CONFIG_GKI_HACKS_TO_FIX) ? 128 : 96,
  			.icv_fullbits = 256,
  		}
  	},
+diff --git a/net/xfrm/xfrm_state.c b/net/xfrm/xfrm_state.c
+--- a/net/xfrm/xfrm_state.c
++++ b/net/xfrm/xfrm_state.c
+@@ -2441,8 +2441,10 @@ int xfrm_user_policy(struct sock *sk, int optname, sockptr_t optval, int optlen)
+ 	if (IS_ERR(data))
+ 		return PTR_ERR(data);
+ 
+-	if (in_compat_syscall()) {
+-		struct xfrm_translator *xtr = xfrm_get_translator();
++	/* Use the 64-bit / untranslated format on Android, even for compat */
++	if (!IS_ENABLED(CONFIG_GKI_HACKS_TO_FIX) || IS_ENABLED(CONFIG_XFRM_USER_COMPAT)) {
++		if (in_compat_syscall()) {
++			struct xfrm_translator *xtr = xfrm_get_translator();
+ 
+ 		if (!xtr) {
+ 			kfree(data);
+diff --git a/net/xfrm/xfrm_user.c b/net/xfrm/xfrm_user.c
+--- a/net/xfrm/xfrm_user.c
++++ b/net/xfrm/xfrm_user.c
+@@ -2877,8 +2877,10 @@ static int xfrm_user_rcv_msg(struct sk_buff *skb, struct nlmsghdr *nlh,
+ 	if (!netlink_net_capable(skb, CAP_NET_ADMIN))
+ 		return -EPERM;
+ 
+-	if (in_compat_syscall()) {
+-		struct xfrm_translator *xtr = xfrm_get_translator();
++	/* Use the 64-bit / untranslated format on Android, even for compat */
++	if (!IS_ENABLED(CONFIG_GKI_HACKS_TO_FIX) || IS_ENABLED(CONFIG_XFRM_USER_COMPAT)) {
++		if (in_compat_syscall()) {
++			struct xfrm_translator *xtr = xfrm_get_translator();
+ 
+ 		if (!xtr)
+ 			return -EOPNOTSUPP;

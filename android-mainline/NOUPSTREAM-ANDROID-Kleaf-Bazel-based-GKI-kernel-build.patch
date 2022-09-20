@@ -21,16 +21,16 @@ Bug: 192655270
 Change-Id: I2f06b2b79dbcbf197cb23d68b3c2f6786191e19d
 Signed-off-by: Matthias Maennich <maennich@google.com>
 ---
- BUILD.bazel | 231 ++++++++++++++++++++++++++++++++++++++++++++++++++++
+ BUILD.bazel | 235 ++++++++++++++++++++++++++++++++++++++++++++++++++++
  Makefile    |   4 +
- 2 files changed, 235 insertions(+)
+ 2 files changed, 239 insertions(+)
  create mode 100644 BUILD.bazel
 
 diff --git a/BUILD.bazel b/BUILD.bazel
 new file mode 100644
 --- /dev/null
 +++ b/BUILD.bazel
-@@ -0,0 +1,231 @@
+@@ -0,0 +1,235 @@
 +# Copyright (C) 2021 The Android Open Source Project
 +#
 +# Licensed under the Apache License, Version 2.0 (the "License");
@@ -152,7 +152,11 @@ new file mode 100644
 +        "drivers/net/wireless/ath/ath11k/ath11k_ahb.ko",
 +        "drivers/net/wireless/ath/ath11k/ath11k_pci.ko",
 +        "drivers/nvmem/nvmem_qfprom.ko",
-+        "drivers/phy/qualcomm/phy-qcom-qmp.ko",
++        "drivers/phy/qualcomm/phy-qcom-qmp-combo.ko",
++        "drivers/phy/qualcomm/phy-qcom-qmp-pcie.ko",
++        "drivers/phy/qualcomm/phy-qcom-qmp-pcie-msm8996.ko",
++        "drivers/phy/qualcomm/phy-qcom-qmp-ufs.ko",
++        "drivers/phy/qualcomm/phy-qcom-qmp-usb.ko",
 +        "drivers/phy/qualcomm/phy-qcom-qusb2.ko",
 +        "drivers/phy/qualcomm/phy-qcom-snps-femto-v2.ko",
 +        "drivers/phy/qualcomm/phy-qcom-usb-hs.ko",
