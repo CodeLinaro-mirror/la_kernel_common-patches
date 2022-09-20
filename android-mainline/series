@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream f86d1fbbe7858 Linux v5.19-5286-gf86d1fbbe7858
-# Matches android-mainline b83c80e38703c ("Merge f86d1fbbe785 ("Merge tag 'net-next-6.0' of git://git.kernel.org/pub/scm/linux/kernel/git/netdev/net-next") into android-mainline")
+# Applies onto upstream 80dc75932ff23 Linux v5.19-5324-g80dc75932ff23
+# Matches android-mainline cf914356cc038 ("Merge 80dc75932ff2 ("Merge tag 'i2c-for-5.20-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/wsa/linux") into android-mainline")
 # Status: Untested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
