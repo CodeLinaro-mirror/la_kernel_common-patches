@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 0cec3f24a7ced Linux v5.19-284-g0cec3f24a7ced
-# Matches android-mainline bcb361424cbd3 ("ANDROID: GKI: remove CONFIG_ARM_CPUIDLE=y")
+# Applies onto upstream 0dd1cabe8a4a5 Linux v5.19-292-g0dd1cabe8a4a5
+# Matches android-mainline 29d09c895aa5d ("Merge 0dd1cabe8a4a ("Merge tag 'slab-for-5.20_or_6.0' of git://git.kernel.org/pub/scm/linux/kernel/git/vbabka/slab") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
