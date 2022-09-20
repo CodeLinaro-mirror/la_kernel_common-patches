@@ -20,7 +20,7 @@ Signed-off-by: Lee Jones <lee.jones@linaro.org>
 diff --git a/arch/arm64/mm/dma-mapping.c b/arch/arm64/mm/dma-mapping.c
 --- a/arch/arm64/mm/dma-mapping.c
 +++ b/arch/arm64/mm/dma-mapping.c
-@@ -52,7 +52,7 @@ void arch_setup_dma_ops(struct device *dev, u64 dma_base, u64 size,
+@@ -61,7 +61,7 @@ void arch_setup_dma_ops(struct device *dev, u64 dma_base, u64 size,
  	dev->dma_coherent = coherent;
  	if (iommu) {
  		iommu_setup_dma_ops(dev, dma_base, dma_base + size - 1);

@@ -126,7 +126,7 @@ diff --git a/arch/arm64/mm/dma-mapping.c b/arch/arm64/mm/dma-mapping.c
  
  #include <asm/cacheflush.h>
  #include <asm/xen/xen-ops.h>
-@@ -49,8 +50,10 @@ void arch_setup_dma_ops(struct device *dev, u64 dma_base, u64 size,
+@@ -58,8 +59,10 @@ void arch_setup_dma_ops(struct device *dev, u64 dma_base, u64 size,
  		   ARCH_DMA_MINALIGN, cls);
  
  	dev->dma_coherent = coherent;
