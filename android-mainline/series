@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream aad26f55f47a3 Linux v5.19-2801-gaad26f55f47a3
-# Matches android-mainline f8940bd390e77 ("Merge aad26f55f47a ("Merge tag 'docs-6.0' of git://git.lwn.net/linux") into android-mainline")
+# Applies onto upstream 665fe72a7d4f0 Linux v5.19-2831-g665fe72a7d4f0
+# Matches android-mainline 7fac97c6e6a6f ("Merge 665fe72a7d4f ("Merge tag 'linux-kselftest-kunit-5.20-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/shuah/linux-kselftest") into android-mainline")
 # Status: Untested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch

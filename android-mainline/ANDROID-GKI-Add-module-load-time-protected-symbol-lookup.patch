@@ -206,7 +206,7 @@ diff --git a/kernel/module/main.c b/kernel/module/main.c
  			ksym = resolve_symbol_wait(mod, info, name);
  			/* Ok if resolved.  */
  			if (ksym && !IS_ERR(ksym)) {
-@@ -2728,6 +2743,8 @@ static int load_module(struct load_info *info, const char __user *uargs,
+@@ -2741,6 +2756,8 @@ static int load_module(struct load_info *info, const char __user *uargs,
  			       "kernel\n", mod->name);
  		add_taint_module(mod, TAINT_UNSIGNED_MODULE, LOCKDEP_STILL_OK);
  	}
