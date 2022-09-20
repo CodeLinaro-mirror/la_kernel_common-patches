@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 80dc75932ff23 Linux v5.19-5324-g80dc75932ff23
-# Matches android-mainline cf914356cc038 ("Merge 80dc75932ff2 ("Merge tag 'i2c-for-5.20-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/wsa/linux") into android-mainline")
+# Applies onto upstream b44f2fd87919b Linux v5.19-7280-gb44f2fd87919b
+# Matches android-mainline 0148b24eab417 ("Merge b44f2fd87919 ("Merge tag 'drm-next-2022-08-03' of git://anongit.freedesktop.org/drm/drm") into android-mainline")
 # Status: Untested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
