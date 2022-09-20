@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 0dd1cabe8a4a5 Linux v5.19-292-g0dd1cabe8a4a5
-# Matches android-mainline fd1fba66e163f ("Revert "ANDROID: Sched: Add hooks for scheduler"")
+# Applies onto upstream b167fdffe9e73 Linux v5.19-325-gb167fdffe9e73
+# Matches android-mainline b778e8e0b919f ("Merge b167fdffe9e7 ("Merge tag 'sched-core-2022-08-01' of git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
