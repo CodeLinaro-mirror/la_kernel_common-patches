@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 0fac198def2b4 Linux v5.19-80-g0fac198def2b4
-# Matches android-mainline 63fd983e4fbef ("ANDROID: Incremental fs: fix setxattr callbacks due to upstream changes")
+# Applies onto upstream a82c58cf1a556 Linux v5.19-129-ga82c58cf1a556
+# Matches android-mainline 1a2ad2db3923d ("Merge a82c58cf1a55 ("Merge tag 'm68k-for-v5.20-tag1' of git://git.kernel.org/pub/scm/linux/kernel/git/geert/linux-m68k") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
