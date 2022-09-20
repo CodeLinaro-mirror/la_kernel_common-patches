@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 0fac198def2b4 Linux v5.19-80-g0fac198def2b4
-# Matches android-mainline 97e751d3933cf ("Merge 0fac198def2b ("Merge tag 'fs.idmapped.overlay.acl.v5.20' of git://git.kernel.org/pub/scm/linux/kernel/git/brauner/linux") into android-mainline")
+# Matches android-mainline 63fd983e4fbef ("ANDROID: Incremental fs: fix setxattr callbacks due to upstream changes")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
