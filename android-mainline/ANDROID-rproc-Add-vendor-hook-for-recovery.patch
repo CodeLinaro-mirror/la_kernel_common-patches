@@ -30,7 +30,7 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
  
  /*
   * Export tracepoints that act as a bare tracehook (ie: have no trace event
-@@ -152,3 +153,5 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_post_init_entity_util_avg);
+@@ -138,3 +139,5 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_post_init_entity_util_avg);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_uclamp_eff_get);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_util_est_update);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_setscheduler_uclamp);

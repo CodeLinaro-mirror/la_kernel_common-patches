@@ -42,7 +42,7 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_sched_newidle_balance);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_sched_nohz_balancer_kick);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_sched_rebalance_domains);
-@@ -106,7 +108,9 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_build_sched_domains);
+@@ -92,7 +94,9 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_build_sched_domains);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_sched_balance_rt);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_pick_next_entity);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_check_preempt_wakeup);

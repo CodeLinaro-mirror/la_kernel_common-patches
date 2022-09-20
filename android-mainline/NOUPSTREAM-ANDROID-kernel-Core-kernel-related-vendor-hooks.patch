@@ -52,7 +52,7 @@ Bug: 216016261
 Signed-off-by: JianMin Liu <jian-min.liu@mediatek.com>
 Change-Id: I007a5e26f3db2adaeaf4e5ccea414ce7abfa83b8
 ---
- drivers/android/vendor_hooks.c      | 35 ++++++++++++++++++++
+ drivers/android/vendor_hooks.c      | 27 ++++++++++++++++
  include/trace/hooks/cgroup.h        | 26 +++++++++++++++
  include/trace/hooks/creds.h         | 34 ++++++++++++++++++++
  include/trace/hooks/epoch.h         | 23 +++++++++++++
@@ -77,7 +77,7 @@ Change-Id: I007a5e26f3db2adaeaf4e5ccea414ce7abfa83b8
  kernel/trace/trace.c                | 37 +++++++++++++++++++--
  kernel/trace/trace_preemptirq.c     | 40 ++++++++++++++++++-----
  kernel/workqueue.c                  |  5 +++
- 25 files changed, 405 insertions(+), 18 deletions(-)
+ 25 files changed, 397 insertions(+), 18 deletions(-)
  create mode 100644 include/trace/hooks/cgroup.h
  create mode 100644 include/trace/hooks/creds.h
  create mode 100644 include/trace/hooks/epoch.h
@@ -124,8 +124,8 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_sched_newidle_balance);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_sched_nohz_balancer_kick);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_sched_rebalance_domains);
-@@ -45,6 +60,11 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_migrate_queued_task);
- EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_find_energy_efficient_cpu);
+@@ -44,10 +59,17 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_find_busiest_queue);
+ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_migrate_queued_task);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_cpu_overutilized);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_sched_setaffinity);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_update_cpus_allowed);
@@ -136,25 +136,13 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_cpu_cgroup_attach);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_cpu_cgroup_can_attach);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_cpu_cgroup_online);
-@@ -53,7 +73,17 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_ttwu_cond);
- EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_schedule_bug);
- EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_sched_exec);
- EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_em_cpu_energy);
-+EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_ftrace_oops_enter);
-+EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_ftrace_oops_exit);
-+EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_ftrace_size_check);
-+EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_ftrace_format_check);
-+EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_ftrace_dump_buffer);
-+EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_cgroup_set_task);
-+EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_syscall_prctl_finished);
-+EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_cgroup_attach);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_iommu_setup_dma_ops);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_ptype_head);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_cgroup_force_kthread_migration);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_check_preempt_tick);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_check_preempt_wakeup_ignore);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_replace_next_task_fair);
-@@ -71,7 +101,12 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_entity_tick);
+@@ -65,7 +87,12 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_entity_tick);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_enqueue_task_fair);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_dequeue_task_fair);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_set_cpus_allowed_by_task);
@@ -395,7 +383,7 @@ diff --git a/include/trace/hooks/sched.h b/include/trace/hooks/sched.h
  struct rq_flags;
  DECLARE_RESTRICTED_HOOK(android_rvh_sched_newidle_balance,
  	TP_PROTO(struct rq *this_rq, struct rq_flags *rf,
-@@ -113,6 +117,11 @@ DECLARE_RESTRICTED_HOOK(android_rvh_sched_setaffinity,
+@@ -109,6 +113,11 @@ DECLARE_RESTRICTED_HOOK(android_rvh_sched_setaffinity,
  	TP_PROTO(struct task_struct *p, const struct cpumask *in_mask, int *retval),
  	TP_ARGS(p, in_mask, retval), 1);
  

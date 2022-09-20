@@ -44,23 +44,21 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
  #include <trace/hooks/cgroup.h>
  #include <trace/hooks/sys.h>
  #include <trace/hooks/iommu.h>
-@@ -92,8 +93,16 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_ftrace_oops_exit);
- EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_ftrace_size_check);
- EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_ftrace_format_check);
- EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_ftrace_dump_buffer);
+@@ -81,6 +82,14 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_irqs_enable);
+ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_cpu_cgroup_attach);
+ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_cpu_cgroup_can_attach);
+ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_cpu_cgroup_online);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_ufs_fill_prdt);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_ufs_prepare_command);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_ufs_update_sysfs);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_ufs_send_command);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_ufs_compl_command);
- EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_cgroup_set_task);
- EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_syscall_prctl_finished);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_ufs_send_uic_command);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_ufs_send_tm_command);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_ufs_check_int_errors);
- EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_cgroup_attach);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_iommu_setup_dma_ops);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_ptype_head);
+ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_allow_domain_state);
 diff --git a/drivers/ufs/core/ufs-sysfs.c b/drivers/ufs/core/ufs-sysfs.c
 --- a/drivers/ufs/core/ufs-sysfs.c
 +++ b/drivers/ufs/core/ufs-sysfs.c

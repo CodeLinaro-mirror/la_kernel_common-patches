@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 0dd1cabe8a4a5 Linux v5.19-292-g0dd1cabe8a4a5
-# Matches android-mainline 29d09c895aa5d ("Merge 0dd1cabe8a4a ("Merge tag 'slab-for-5.20_or_6.0' of git://git.kernel.org/pub/scm/linux/kernel/git/vbabka/slab") into android-mainline")
+# Matches android-mainline fd1fba66e163f ("Revert "ANDROID: Sched: Add hooks for scheduler"")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -58,7 +58,6 @@ NOUPSTREAM-ANDROID-power_supply-Add-POWER_SUPPLY_CHARGE_TYPE_TAPER.patch
 _____ANNOTATION-scheduler-changes_____.patch
 NOUPSTREAM-ANDROID-sched-Unconditionally-honor-sync-flag-for-energy-aware-wakeups.patch
 NOUPSTREAM-ANDROID-sched-core-Add-a-latency-sensitive-flag-to-uclamp.patch
-ANDROID-sched-Make-uclamp-changes-depend-on-CAP_SYS_NICE.patch
 NOUPSTREAM-ANDROID-sched-Allow-EAS-without-schedutil.patch
 NOUPSTREAM-ANDROID-trace-sched-add-sched-blocked-tracepoint-which-dumps-out-context-of-sleep.patch
 NOUPSTREAM-ANDROID-cpuset-Make-cpusets-restore-on-hotplug.patch
