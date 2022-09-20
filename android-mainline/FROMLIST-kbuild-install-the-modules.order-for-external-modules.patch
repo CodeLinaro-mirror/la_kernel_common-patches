@@ -34,7 +34,7 @@ Change-Id: I3c23098d551ef17427436feee78bfddc9f9d36c6
 diff --git a/scripts/Makefile.modinst b/scripts/Makefile.modinst
 --- a/scripts/Makefile.modinst
 +++ b/scripts/Makefile.modinst
-@@ -24,6 +24,10 @@ suffix-$(CONFIG_MODULE_COMPRESS_XZ)	:= .xz
+@@ -27,6 +27,10 @@ suffix-$(CONFIG_MODULE_COMPRESS_XZ)	:= .xz
  suffix-$(CONFIG_MODULE_COMPRESS_ZSTD)	:= .zst
  
  modules := $(patsubst $(extmod_prefix)%, $(dst)/%$(suffix-y), $(modules))
@@ -45,7 +45,7 @@ diff --git a/scripts/Makefile.modinst b/scripts/Makefile.modinst
  
  __modinst: $(modules)
  	@:
-@@ -79,6 +83,12 @@ $(dst)/%.ko: $(extmod_prefix)%.ko FORCE
+@@ -82,6 +86,12 @@ $(dst)/%.ko: $(extmod_prefix)%.ko FORCE
  	$(call cmd,strip)
  	$(call cmd,sign)
  

@@ -103,7 +103,7 @@ diff --git a/drivers/cpuidle/cpuidle-psci.c b/drivers/cpuidle/cpuidle-psci.c
 diff --git a/drivers/cpuidle/cpuidle.c b/drivers/cpuidle/cpuidle.c
 --- a/drivers/cpuidle/cpuidle.c
 +++ b/drivers/cpuidle/cpuidle.c
-@@ -25,6 +25,7 @@
+@@ -26,6 +26,7 @@
  #include <linux/mmu_context.h>
  #include <linux/context_tracking.h>
  #include <trace/events/power.h>
@@ -111,7 +111,7 @@ diff --git a/drivers/cpuidle/cpuidle.c b/drivers/cpuidle/cpuidle.c
  
  #include "cpuidle.h"
  
-@@ -203,10 +204,21 @@ int cpuidle_enter_state(struct cpuidle_device *dev, struct cpuidle_driver *drv,
+@@ -204,10 +205,21 @@ int cpuidle_enter_state(struct cpuidle_device *dev, struct cpuidle_driver *drv,
  {
  	int entered_state;
  
@@ -135,7 +135,7 @@ diff --git a/drivers/cpuidle/cpuidle.c b/drivers/cpuidle/cpuidle.c
  	/*
  	 * Tell the time framework to switch to a broadcast timer because our
  	 * local timer will be shut down.  If a local timer is used from another
-@@ -243,6 +255,7 @@ int cpuidle_enter_state(struct cpuidle_device *dev, struct cpuidle_driver *drv,
+@@ -244,6 +256,7 @@ int cpuidle_enter_state(struct cpuidle_device *dev, struct cpuidle_driver *drv,
  	sched_clock_idle_wakeup_event();
  	time_end = ns_to_ktime(local_clock());
  	trace_cpu_idle(PWR_EVENT_EXIT, dev->cpu);

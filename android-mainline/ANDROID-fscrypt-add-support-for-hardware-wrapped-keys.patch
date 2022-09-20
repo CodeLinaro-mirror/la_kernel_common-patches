@@ -75,7 +75,7 @@ diff --git a/fs/crypto/fscrypt_private.h b/fs/crypto/fscrypt_private.h
  #define FSCRYPT_CONTEXT_V1	1
  #define FSCRYPT_CONTEXT_V2	2
  
-@@ -335,7 +356,8 @@ void fscrypt_destroy_hkdf(struct fscrypt_hkdf *hkdf);
+@@ -332,7 +353,8 @@ void fscrypt_destroy_hkdf(struct fscrypt_hkdf *hkdf);
  
  /* inline_crypt.c */
  #ifdef CONFIG_FS_ENCRYPTION_INLINE_CRYPT
@@ -85,7 +85,7 @@ diff --git a/fs/crypto/fscrypt_private.h b/fs/crypto/fscrypt_private.h
  
  static inline bool
  fscrypt_using_inline_encryption(const struct fscrypt_info *ci)
-@@ -345,10 +367,16 @@ fscrypt_using_inline_encryption(const struct fscrypt_info *ci)
+@@ -342,10 +364,16 @@ fscrypt_using_inline_encryption(const struct fscrypt_info *ci)
  
  int fscrypt_prepare_inline_crypt_key(struct fscrypt_prepared_key *prep_key,
  				     const u8 *raw_key,
@@ -102,7 +102,7 @@ diff --git a/fs/crypto/fscrypt_private.h b/fs/crypto/fscrypt_private.h
  /*
   * Check whether the crypto transform or blk-crypto key has been allocated in
   * @prep_key, depending on which encryption implementation the file will use.
-@@ -359,7 +387,7 @@ fscrypt_is_key_prepared(struct fscrypt_prepared_key *prep_key,
+@@ -356,7 +384,7 @@ fscrypt_is_key_prepared(struct fscrypt_prepared_key *prep_key,
  {
  	/*
  	 * The two smp_load_acquire()'s here pair with the smp_store_release()'s
@@ -111,7 +111,7 @@ diff --git a/fs/crypto/fscrypt_private.h b/fs/crypto/fscrypt_private.h
  	 * I.e., in some cases (namely, if this prep_key is a per-mode
  	 * encryption key) another task can publish blk_key or tfm concurrently,
  	 * executing a RELEASE barrier.  We need to use smp_load_acquire() here
-@@ -372,7 +400,8 @@ fscrypt_is_key_prepared(struct fscrypt_prepared_key *prep_key,
+@@ -369,7 +397,8 @@ fscrypt_is_key_prepared(struct fscrypt_prepared_key *prep_key,
  
  #else /* CONFIG_FS_ENCRYPTION_INLINE_CRYPT */
  
@@ -121,7 +121,7 @@ diff --git a/fs/crypto/fscrypt_private.h b/fs/crypto/fscrypt_private.h
  {
  	return 0;
  }
-@@ -385,7 +414,8 @@ fscrypt_using_inline_encryption(const struct fscrypt_info *ci)
+@@ -382,7 +411,8 @@ fscrypt_using_inline_encryption(const struct fscrypt_info *ci)
  
  static inline int
  fscrypt_prepare_inline_crypt_key(struct fscrypt_prepared_key *prep_key,
@@ -131,7 +131,7 @@ diff --git a/fs/crypto/fscrypt_private.h b/fs/crypto/fscrypt_private.h
  				 const struct fscrypt_info *ci)
  {
  	WARN_ON(1);
-@@ -397,6 +427,15 @@ fscrypt_destroy_inline_crypt_key(struct fscrypt_prepared_key *prep_key)
+@@ -394,6 +424,15 @@ fscrypt_destroy_inline_crypt_key(struct fscrypt_prepared_key *prep_key)
  {
  }
  
@@ -147,7 +147,7 @@ diff --git a/fs/crypto/fscrypt_private.h b/fs/crypto/fscrypt_private.h
  static inline bool
  fscrypt_is_key_prepared(struct fscrypt_prepared_key *prep_key,
  			const struct fscrypt_info *ci)
-@@ -413,11 +452,23 @@ fscrypt_is_key_prepared(struct fscrypt_prepared_key *prep_key,
+@@ -410,11 +449,23 @@ fscrypt_is_key_prepared(struct fscrypt_prepared_key *prep_key,
  struct fscrypt_master_key_secret {
  
  	/*
@@ -173,7 +173,7 @@ diff --git a/fs/crypto/fscrypt_private.h b/fs/crypto/fscrypt_private.h
  	/*
  	 * Size of the raw key in bytes.  This remains set even if ->raw was
  	 * zeroized due to no longer being needed.  I.e. we still remember the
-@@ -425,8 +476,14 @@ struct fscrypt_master_key_secret {
+@@ -422,8 +473,14 @@ struct fscrypt_master_key_secret {
  	 */
  	u32			size;
  

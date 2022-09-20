@@ -49,7 +49,7 @@ diff --git a/drivers/remoteproc/remoteproc_core.c b/drivers/remoteproc/remotepro
  
  #include "remoteproc_internal.h"
  
-@@ -1966,6 +1967,8 @@ static void rproc_crash_handler_work(struct work_struct *work)
+@@ -1968,6 +1969,8 @@ static void rproc_crash_handler_work(struct work_struct *work)
  	if (!rproc->recovery_disabled)
  		rproc_trigger_recovery(rproc);
  
