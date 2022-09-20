@@ -39,10 +39,10 @@ diff --git a/drivers/ufs/core/ufshcd-crypto.c b/drivers/ufs/core/ufshcd-crypto.c
 diff --git a/include/ufs/ufshcd.h b/include/ufs/ufshcd.h
 --- a/include/ufs/ufshcd.h
 +++ b/include/ufs/ufshcd.h
-@@ -577,6 +577,13 @@ enum ufshcd_quirks {
- 	 * support physical host configuration.
+@@ -589,6 +589,13 @@ enum ufshcd_quirks {
+ 	 * auto-hibernate capability but it's FASTAUTO only.
  	 */
- 	UFSHCD_QUIRK_SKIP_PH_CONFIGURATION		= 1 << 16,
+ 	UFSHCD_QUIRK_HIBERN_FASTAUTO			= 1 << 18,
 +
 +	/*
 +	 * This quirk needs to be enabled if the host controller supports inline

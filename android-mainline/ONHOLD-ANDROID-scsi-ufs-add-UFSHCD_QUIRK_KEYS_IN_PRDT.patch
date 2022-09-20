@@ -58,7 +58,7 @@ diff --git a/drivers/ufs/core/ufshcd-crypto.h b/drivers/ufs/core/ufshcd-crypto.h
 diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
 --- a/drivers/ufs/core/ufshcd.c
 +++ b/drivers/ufs/core/ufshcd.c
-@@ -5359,6 +5359,7 @@ static void __ufshcd_transfer_req_compl(struct ufs_hba *hba,
+@@ -5365,6 +5365,7 @@ static void __ufshcd_transfer_req_compl(struct ufs_hba *hba,
  			ufshcd_add_command_trace(hba, index, UFS_CMD_COMP);
  			cmd->result = ufshcd_transfer_rsp_status(hba, lrbp);
  			ufshcd_release_scsi_cmd(hba, lrbp);
@@ -69,7 +69,7 @@ diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
 diff --git a/include/ufs/ufshcd.h b/include/ufs/ufshcd.h
 --- a/include/ufs/ufshcd.h
 +++ b/include/ufs/ufshcd.h
-@@ -584,6 +584,13 @@ enum ufshcd_quirks {
+@@ -596,6 +596,13 @@ enum ufshcd_quirks {
  	 * breaks the HCE sequence if used.
  	 */
  	UFSHCD_QUIRK_BROKEN_CRYPTO_ENABLE		= 1 << 21,

@@ -27,7 +27,7 @@ Signed-off-by: Eric Biggers <ebiggers@google.com>
 diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
 --- a/drivers/ufs/core/ufshcd.c
 +++ b/drivers/ufs/core/ufshcd.c
-@@ -526,7 +526,7 @@ void ufshcd_print_trs(struct ufs_hba *hba, unsigned long bitmap, bool pr_prdt)
+@@ -523,7 +523,7 @@ void ufshcd_print_trs(struct ufs_hba *hba, unsigned long bitmap, bool pr_prdt)
  		prdt_length = le16_to_cpu(
  			lrbp->utr_descriptor_ptr->prd_table_length);
  		if (hba->quirks & UFSHCD_QUIRK_PRDT_BYTE_GRAN)
@@ -36,7 +36,7 @@ diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
  
  		dev_err(hba->dev,
  			"UPIU[%d] - PRDT - %d entries  phys@0x%llx\n",
-@@ -535,7 +535,7 @@ void ufshcd_print_trs(struct ufs_hba *hba, unsigned long bitmap, bool pr_prdt)
+@@ -532,7 +532,7 @@ void ufshcd_print_trs(struct ufs_hba *hba, unsigned long bitmap, bool pr_prdt)
  
  		if (pr_prdt)
  			ufshcd_hex_dump("UPIU PRDT: ", lrbp->ucd_prdt_ptr,
@@ -131,7 +131,7 @@ diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
  	cmd_desc_dma_addr = hba->ucdl_dma_addr;
  
  	for (i = 0; i < hba->nutrs; i++) {
-@@ -9577,6 +9578,7 @@ int ufshcd_alloc_host(struct device *dev, struct ufs_hba **hba_handle)
+@@ -9601,6 +9602,7 @@ int ufshcd_alloc_host(struct device *dev, struct ufs_hba **hba_handle)
  	hba->dev = dev;
  	hba->dev_ref_clk_freq = REF_CLK_FREQ_INVAL;
  	hba->nop_out_timeout = NOP_OUT_TIMEOUT;
@@ -142,7 +142,7 @@ diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
 diff --git a/include/ufs/ufshcd.h b/include/ufs/ufshcd.h
 --- a/include/ufs/ufshcd.h
 +++ b/include/ufs/ufshcd.h
-@@ -739,6 +739,7 @@ struct ufs_hba_monitor {
+@@ -751,6 +751,7 @@ struct ufs_hba_monitor {
   * @vops: pointer to variant specific operations
   * @vps: pointer to variant specific parameters
   * @priv: pointer to variant specific private data
@@ -150,7 +150,7 @@ diff --git a/include/ufs/ufshcd.h b/include/ufs/ufshcd.h
   * @irq: Irq number of the controller
   * @is_irq_enabled: whether or not the UFS controller interrupt is enabled.
   * @dev_ref_clk_freq: reference clock frequency
-@@ -860,6 +861,7 @@ struct ufs_hba {
+@@ -872,6 +873,7 @@ struct ufs_hba {
  	const struct ufs_hba_variant_ops *vops;
  	struct ufs_hba_variant_params *vps;
  	void *priv;

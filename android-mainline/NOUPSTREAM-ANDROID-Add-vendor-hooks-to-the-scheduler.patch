@@ -178,15 +178,15 @@ diff --git a/drivers/cpufreq/cpufreq.c b/drivers/cpufreq/cpufreq.c
 diff --git a/include/linux/sched.h b/include/linux/sched.h
 --- a/include/linux/sched.h
 +++ b/include/linux/sched.h
-@@ -34,6 +34,7 @@
- #include <linux/rseq.h>
+@@ -35,6 +35,7 @@
  #include <linux/seqlock.h>
  #include <linux/kcsan.h>
+ #include <linux/rv.h>
 +#include <linux/android_vendor.h>
  #include <asm/kmap_size.h>
  
  /* task_struct member predeclarations (sorted alphabetically): */
-@@ -1488,6 +1489,8 @@ struct task_struct {
+@@ -1489,6 +1490,8 @@ struct task_struct {
  	struct callback_head		mce_kill_me;
  	int				mce_count;
  #endif

@@ -28,7 +28,7 @@ Change-Id: I6fec41ae1a1342023f78212ab1f984e26f068221
 diff --git a/drivers/android/binder.c b/drivers/android/binder.c
 --- a/drivers/android/binder.c
 +++ b/drivers/android/binder.c
-@@ -721,6 +721,20 @@ static void binder_do_set_priority(struct binder_thread *thread,
+@@ -745,6 +745,20 @@ static void binder_do_set_priority(struct binder_thread *thread,
  				  to_kernel_prio(policy, priority),
  				  desired->prio);
  
@@ -49,7 +49,7 @@ diff --git a/drivers/android/binder.c b/drivers/android/binder.c
  	/* Set the actual priority */
  	if (task->policy != policy || is_rt_policy(policy)) {
  		struct sched_param params;
-@@ -733,6 +747,9 @@ static void binder_do_set_priority(struct binder_thread *thread,
+@@ -757,6 +771,9 @@ static void binder_do_set_priority(struct binder_thread *thread,
  	}
  	if (is_fair_policy(policy))
  		set_user_nice(task, priority);
@@ -59,7 +59,7 @@ diff --git a/drivers/android/binder.c b/drivers/android/binder.c
  }
  
  static void binder_set_priority(struct binder_thread *thread,
-@@ -762,8 +779,6 @@ static void binder_transaction_priority(struct binder_thread *thread,
+@@ -786,8 +803,6 @@ static void binder_transaction_priority(struct binder_thread *thread,
  		return;
  
  	t->set_priority_called = true;
@@ -68,7 +68,7 @@ diff --git a/drivers/android/binder.c b/drivers/android/binder.c
  
  	if (!node->inherit_rt && is_rt_policy(desired.sched_policy)) {
  		desired.prio = NICE_TO_PRIO(0);
-@@ -783,6 +798,25 @@ static void binder_transaction_priority(struct binder_thread *thread,
+@@ -807,6 +822,25 @@ static void binder_transaction_priority(struct binder_thread *thread,
  		desired = node_prio;
  	}
  
@@ -94,7 +94,7 @@ diff --git a/drivers/android/binder.c b/drivers/android/binder.c
  	binder_set_priority(thread, &desired);
  }
  
-@@ -2924,6 +2958,7 @@ static void binder_transaction(struct binder_proc *proc,
+@@ -3026,6 +3060,7 @@ static void binder_transaction(struct binder_proc *proc,
  	struct list_head pf_head;
  	const void __user *user_buffer = (const void __user *)
  				(uintptr_t)tr->data.ptr.buffer;
@@ -102,7 +102,7 @@ diff --git a/drivers/android/binder.c b/drivers/android/binder.c
  	INIT_LIST_HEAD(&sgc_head);
  	INIT_LIST_HEAD(&pf_head);
  
-@@ -3120,6 +3155,7 @@ static void binder_transaction(struct binder_proc *proc,
+@@ -3222,6 +3257,7 @@ static void binder_transaction(struct binder_proc *proc,
  					atomic_inc(&from->tmp_ref);
  					target_thread = from;
  					spin_unlock(&tmp->lock);
@@ -110,7 +110,7 @@ diff --git a/drivers/android/binder.c b/drivers/android/binder.c
  					break;
  				}
  				spin_unlock(&tmp->lock);
-@@ -3187,6 +3223,7 @@ static void binder_transaction(struct binder_proc *proc,
+@@ -3289,6 +3325,7 @@ static void binder_transaction(struct binder_proc *proc,
  	t->to_thread = target_thread;
  	t->code = tr->code;
  	t->flags = tr->flags;
@@ -118,7 +118,7 @@ diff --git a/drivers/android/binder.c b/drivers/android/binder.c
  	if (!(t->flags & TF_ONE_WAY) &&
  	    binder_supported_policy(current->policy)) {
  		/* Inherit supported policies for synchronous transactions */
-@@ -3608,6 +3645,12 @@ static void binder_transaction(struct binder_proc *proc,
+@@ -3710,6 +3747,12 @@ static void binder_transaction(struct binder_proc *proc,
  		binder_enqueue_thread_work_ilocked(target_thread, &t->work);
  		target_proc->outstanding_txns++;
  		binder_inner_proc_unlock(target_proc);
@@ -131,7 +131,7 @@ diff --git a/drivers/android/binder.c b/drivers/android/binder.c
  		wake_up_interruptible_sync(&target_thread->wait);
  		binder_restore_priority(thread, &in_reply_to->saved_priority);
  		binder_free_transaction(in_reply_to);
-@@ -4865,6 +4908,8 @@ static struct binder_thread *binder_get_thread_ilocked(
+@@ -4967,6 +5010,8 @@ static struct binder_thread *binder_get_thread_ilocked(
  	thread->return_error.cmd = BR_OK;
  	thread->reply_error.work.type = BINDER_WORK_RETURN_ERROR;
  	thread->reply_error.cmd = BR_OK;
@@ -143,7 +143,7 @@ diff --git a/drivers/android/binder.c b/drivers/android/binder.c
 diff --git a/drivers/android/binder_internal.h b/drivers/android/binder_internal.h
 --- a/drivers/android/binder_internal.h
 +++ b/drivers/android/binder_internal.h
-@@ -367,6 +367,12 @@ struct binder_priority {
+@@ -345,6 +345,12 @@ struct binder_priority {
  	int prio;
  };
  
@@ -156,7 +156,7 @@ diff --git a/drivers/android/binder_internal.h b/drivers/android/binder_internal
  /**
   * struct binder_proc - binder process bookkeeping
   * @proc_node:            element for binder_procs list
-@@ -513,6 +519,12 @@ struct binder_proc {
+@@ -491,6 +497,12 @@ struct binder_proc {
   *                        when outstanding transactions are cleaned up
   *                        (protected by @proc->inner_lock)
   * @task:                 struct task_struct for this thread
@@ -169,7 +169,7 @@ diff --git a/drivers/android/binder_internal.h b/drivers/android/binder_internal
   *
   * Bookkeeping structure for binder threads.
   */
-@@ -534,6 +546,9 @@ struct binder_thread {
+@@ -512,6 +524,9 @@ struct binder_thread {
  	atomic_t tmp_ref;
  	bool is_dead;
  	struct task_struct *task;
@@ -179,7 +179,7 @@ diff --git a/drivers/android/binder_internal.h b/drivers/android/binder_internal
  };
  
  /**
-@@ -572,6 +587,7 @@ struct binder_transaction {
+@@ -550,6 +565,7 @@ struct binder_transaction {
  	struct binder_priority priority;
  	struct binder_priority saved_priority;
  	bool set_priority_called;

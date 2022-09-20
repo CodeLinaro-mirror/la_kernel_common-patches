@@ -100,7 +100,7 @@ Signed-off-by: Eric Biggers <ebiggers@google.com>
 diff --git a/drivers/android/Kconfig b/drivers/android/Kconfig
 --- a/drivers/android/Kconfig
 +++ b/drivers/android/Kconfig
-@@ -54,6 +54,15 @@ config ANDROID_BINDER_IPC_SELFTEST
+@@ -47,6 +47,15 @@ config ANDROID_BINDER_IPC_SELFTEST
  	  exhaustively with combinations of various buffer sizes and
  	  alignments.
  

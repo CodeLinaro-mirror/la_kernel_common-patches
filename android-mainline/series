@@ -1,9 +1,9 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream b44f2fd87919b Linux v5.19-7280-gb44f2fd87919b
-# Matches android-mainline ea97a308649c0 ("Revert "ANDROID: Convert db845c to a mixed build."")
-# Status: Untested
+# Applies onto upstream 965a9d75e3d25 Linux v5.19-10447-g965a9d75e3d25
+# Matches android-mainline 52a02aced3500 ("Merge 965a9d75e3d2 ("Merge tag 'trace-v6.0' of git://git.kernel.org/pub/scm/linux/kernel/git/rostedt/linux-trace") into android-mainline")
+# Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch
@@ -49,7 +49,6 @@ _____ANNOTATION-core-kernel-changes_____.patch
 CHROMIUM-cgroups-relax-permissions-on-moving-tasks-between-cgroups.patch
 NOUPSTREAM-ANDROID-export-Disable-symbol-trimming-on-modules.patch
 ANDROID-unconditionally-compile-sig_ok-in-struct-module.patch
-NOUPSTREAM-ANDROID-driver-core-Set-fw_devlink.strict-true-by-default.patch
 _____ANNOTATION-power-management-changes_____.patch
 REVISIT-ANDROID-power-wakeup_reason-add-an-API-to-log-wakeup-reasons.patch
 ANDROID-power_supply-Add-a-helper-function-to-retrieve-psy-array-from-phandle.patch

@@ -19,7 +19,7 @@ Signed-off-by: Alistair Delva <adelva@google.com>
 diff --git a/drivers/virtio/Kconfig b/drivers/virtio/Kconfig
 --- a/drivers/virtio/Kconfig
 +++ b/drivers/virtio/Kconfig
-@@ -160,7 +160,7 @@ config VIRTIO_MMIO_CMDLINE_DEVICES
+@@ -164,7 +164,7 @@ config VIRTIO_MMIO_CMDLINE_DEVICES
  	 If unsure, say 'N'.
  
  config VIRTIO_DMA_SHARED_BUFFER

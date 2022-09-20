@@ -28,9 +28,9 @@ Signed-off-by: Eric Biggers <ebiggers@google.com>
 ---
  drivers/android/vendor_hooks.c |  9 ++++++
  drivers/ufs/core/ufs-sysfs.c   |  6 +++-
- drivers/ufs/core/ufshcd.c      | 28 ++++++++++++++++--
- include/trace/hooks/ufshcd.h   | 54 ++++++++++++++++++++++++++++++++++
- 4 files changed, 94 insertions(+), 3 deletions(-)
+ drivers/ufs/core/ufshcd.c      | 28 +++++++++++++++--
+ include/trace/hooks/ufshcd.h   | 55 ++++++++++++++++++++++++++++++++++
+ 4 files changed, 95 insertions(+), 3 deletions(-)
  create mode 100644 include/trace/hooks/ufshcd.h
 
 diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
@@ -100,7 +100,7 @@ diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
  #define UFSHCD_ENABLE_INTRS	(UTP_TRANSFER_REQ_COMPL |\
  				 UTP_TASK_REQ_COMPL |\
  				 UFSHCD_ERROR_MASK)
-@@ -347,6 +350,8 @@ static void ufshcd_add_tm_upiu_trace(struct ufs_hba *hba, unsigned int tag,
+@@ -344,6 +347,8 @@ static void ufshcd_add_tm_upiu_trace(struct ufs_hba *hba, unsigned int tag,
  {
  	struct utp_task_req_desc *descp = &hba->utmrdl_base_addr[tag];
  
@@ -109,7 +109,7 @@ diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
  	if (!trace_ufshcd_upiu_enabled())
  		return;
  
-@@ -368,6 +373,8 @@ static void ufshcd_add_uic_command_trace(struct ufs_hba *hba,
+@@ -365,6 +370,8 @@ static void ufshcd_add_uic_command_trace(struct ufs_hba *hba,
  {
  	u32 cmd;
  
@@ -118,7 +118,7 @@ diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
  	if (!trace_ufshcd_uic_command_enabled())
  		return;
  
-@@ -2143,6 +2150,7 @@ void ufshcd_send_command(struct ufs_hba *hba, unsigned int task_tag)
+@@ -2141,6 +2148,7 @@ void ufshcd_send_command(struct ufs_hba *hba, unsigned int task_tag)
  
  	lrbp->issue_time_stamp = ktime_get();
  	lrbp->compl_time_stamp = ktime_set(0, 0);
@@ -160,7 +160,7 @@ diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
  	lrbp->req_abort_skip = false;
  
  	ufshpb_prep(hba, lrbp);
-@@ -5354,6 +5373,7 @@ static void __ufshcd_transfer_req_compl(struct ufs_hba *hba,
+@@ -5360,6 +5379,7 @@ static void __ufshcd_transfer_req_compl(struct ufs_hba *hba,
  		lrbp->compl_time_stamp = ktime_get();
  		cmd = lrbp->cmd;
  		if (cmd) {
@@ -168,7 +168,7 @@ diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
  			if (unlikely(ufshcd_should_inform_monitor(hba, lrbp)))
  				ufshcd_update_monitor(hba, lrbp);
  			ufshcd_add_command_trace(hba, index, UFS_CMD_COMP);
-@@ -5365,6 +5385,7 @@ static void __ufshcd_transfer_req_compl(struct ufs_hba *hba,
+@@ -5371,6 +5391,7 @@ static void __ufshcd_transfer_req_compl(struct ufs_hba *hba,
  		} else if (lrbp->command_type == UTP_CMD_TYPE_DEV_MANAGE ||
  			lrbp->command_type == UTP_CMD_TYPE_UFS_STORAGE) {
  			if (hba->dev_cmd.complete) {
@@ -176,7 +176,7 @@ diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
  				ufshcd_add_command_trace(hba, index,
  							 UFS_DEV_COMP);
  				complete(hba->dev_cmd.complete);
-@@ -6531,6 +6552,8 @@ static irqreturn_t ufshcd_check_errors(struct ufs_hba *hba, u32 intr_status)
+@@ -6537,6 +6558,8 @@ static irqreturn_t ufshcd_check_errors(struct ufs_hba *hba, u32 intr_status)
  		queue_eh_work = true;
  	}
  
@@ -185,7 +185,7 @@ diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
  	if (queue_eh_work) {
  		/*
  		 * update the transfer error masks to sticky bits, let's do this
-@@ -9802,7 +9825,8 @@ int ufshcd_init(struct ufs_hba *hba, void __iomem *mmio_base, unsigned int irq)
+@@ -9826,7 +9849,8 @@ int ufshcd_init(struct ufs_hba *hba, void __iomem *mmio_base, unsigned int irq)
  	ufshcd_set_ufs_dev_active(hba);
  
  	async_schedule(ufshcd_async_scan, hba);
@@ -199,7 +199,7 @@ diff --git a/include/trace/hooks/ufshcd.h b/include/trace/hooks/ufshcd.h
 new file mode 100644
 --- /dev/null
 +++ b/include/trace/hooks/ufshcd.h
-@@ -0,0 +1,54 @@
+@@ -0,0 +1,55 @@
 +/* SPDX-License-Identifier: GPL-2.0 */
 +#undef TRACE_SYSTEM
 +#define TRACE_SYSTEM ufshcd
@@ -240,7 +240,8 @@ new file mode 100644
 +
 +struct uic_command;
 +DECLARE_HOOK(android_vh_ufs_send_uic_command,
-+	TP_PROTO(struct ufs_hba *hba, struct uic_command *ucmd, int str_t),
++	TP_PROTO(struct ufs_hba *hba, const struct uic_command *ucmd,
++		 int str_t),
 +	TP_ARGS(hba, ucmd, str_t));
 +
 +DECLARE_HOOK(android_vh_ufs_send_tm_command,

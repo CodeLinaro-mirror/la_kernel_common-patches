@@ -37,7 +37,7 @@ Signed-off-by: Matthias Maennich <maennich@google.com>
 diff --git a/include/uapi/linux/netfilter/xt_IDLETIMER.h b/include/uapi/linux/netfilter/xt_IDLETIMER.h
 --- a/include/uapi/linux/netfilter/xt_IDLETIMER.h
 +++ b/include/uapi/linux/netfilter/xt_IDLETIMER.h
-@@ -48,7 +48,7 @@ struct idletimer_tg_info_v1 {
+@@ -33,7 +33,7 @@ struct idletimer_tg_info_v1 {
  
  	char label[MAX_IDLETIMER_LABEL_SIZE];
  

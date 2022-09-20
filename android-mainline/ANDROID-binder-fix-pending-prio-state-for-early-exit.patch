@@ -21,7 +21,7 @@ Change-Id: I21e906cf4b2ebee908af41fe101ecd458ae1991c
 diff --git a/drivers/android/binder.c b/drivers/android/binder.c
 --- a/drivers/android/binder.c
 +++ b/drivers/android/binder.c
-@@ -680,8 +680,13 @@ static void binder_do_set_priority(struct binder_thread *thread,
+@@ -704,8 +704,13 @@ static void binder_do_set_priority(struct binder_thread *thread,
  	bool has_cap_nice;
  	unsigned int policy = desired->sched_policy;
  
