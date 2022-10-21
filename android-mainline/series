@@ -1,9 +1,9 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 7726d4c3e60bf Linux v6.0-rc3-363-g7726d4c3e60bf
-# Matches android-mainline b5247e9a1174d ("ANDROID: remove inclusions from hook definition headers")
-# Status: Untested
+# Applies onto upstream 506357871c18e Linux v6.0-rc4-137-g506357871c18e
+# Matches android-mainline 8ba64b8f3e4da ("Merge 506357871c18 ("Merge tag 'spi-fix-v6.0-rc4' of git://git.kernel.org/pub/scm/linux/kernel/git/broonie/spi") into android-mainline")
+# Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch
@@ -206,4 +206,3 @@ NOUPSTREAM-ANDROID-build.config.-file-hierarchy.patch
 NOUPSTREAM-ANDROID-gki_defconfigs.patch
 _____ANNOTATION-remove-ANNOTATIONS-file_____.patch
 FIXME-Transient-diff-in-selftests-fcnal-test.patch
-fixup-NOUPSTREAM-ANDROID-rproc-Add-vendor-hook-for-recovery.patch

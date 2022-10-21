@@ -67,9 +67,9 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
  #define CREATE_TRACE_POINTS
  #include <trace/hooks/vendor_hooks.h>
 +#include <linux/tracepoint.h>
+ 
  #include <trace/hooks/fpsimd.h>
  #include <trace/hooks/binder.h>
- #include <trace/hooks/cpuidle.h>
 diff --git a/include/trace/hooks/avc.h b/include/trace/hooks/avc.h
 --- a/include/trace/hooks/avc.h
 +++ b/include/trace/hooks/avc.h

@@ -13,17 +13,17 @@ Signed-off-by: Gokul krishna Krishnakumar <quic_gokukris@quicinc.com>
 Signed-off-by: Guru Das Srinagesh <quic_gurus@quicinc.com>
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
- drivers/android/vendor_hooks.c        |  1 +
+ drivers/android/vendor_hooks.c        |  3 +++
  drivers/remoteproc/remoteproc_core.c  |  3 +++
  drivers/remoteproc/remoteproc_sysfs.c |  3 +++
- include/trace/hooks/remoteproc.h      | 25 +++++++++++++++++++++++++
- 4 files changed, 32 insertions(+)
+ include/trace/hooks/remoteproc.h      | 26 ++++++++++++++++++++++++++
+ 4 files changed, 35 insertions(+)
  create mode 100644 include/trace/hooks/remoteproc.h
 
 diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
 --- a/drivers/android/vendor_hooks.c
 +++ b/drivers/android/vendor_hooks.c
-@@ -33,6 +33,7 @@
+@@ -34,6 +34,7 @@
  #include <trace/hooks/creds.h>
  #include <trace/hooks/selinux.h>
  #include <trace/hooks/syscall_check.h>
@@ -31,6 +31,14 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
  #include <trace/hooks/hung_task.h>
  
  /*
+@@ -102,5 +103,7 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_selinux_is_initialized);
+ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_check_mmap_file);
+ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_check_file_open);
+ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_check_bpf_syscall);
++EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_rproc_recovery);
++EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_rproc_recovery_set);
+ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_check_uninterruptible_tasks);
+ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_check_uninterruptible_tasks_dn);
 diff --git a/drivers/remoteproc/remoteproc_core.c b/drivers/remoteproc/remoteproc_core.c
 --- a/drivers/remoteproc/remoteproc_core.c
 +++ b/drivers/remoteproc/remoteproc_core.c
@@ -78,7 +86,7 @@ diff --git a/include/trace/hooks/remoteproc.h b/include/trace/hooks/remoteproc.h
 new file mode 100644
 --- /dev/null
 +++ b/include/trace/hooks/remoteproc.h
-@@ -0,0 +1,25 @@
+@@ -0,0 +1,26 @@
 +/* SPDX-License-Identifier: GPL-2.0 */
 +#undef TRACE_SYSTEM
 +#define TRACE_SYSTEM remoteproc
@@ -89,7 +97,8 @@ new file mode 100644
 +#define _TRACE_HOOK_RPROC_H
 +
 +#include <trace/hooks/vendor_hooks.h>
-+#include <linux/remoteproc.h>
++
++struct rproc;
 +
 +/* When recovery succeeds */
 +DECLARE_HOOK(android_vh_rproc_recovery,

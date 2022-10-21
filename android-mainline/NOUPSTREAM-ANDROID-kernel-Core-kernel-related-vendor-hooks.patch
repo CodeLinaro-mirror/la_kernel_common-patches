@@ -53,7 +53,7 @@ Signed-off-by: JianMin Liu <jian-min.liu@mediatek.com>
 Change-Id: I007a5e26f3db2adaeaf4e5ccea414ce7abfa83b8
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
- drivers/android/vendor_hooks.c      | 76 +++++++++++++----------------
+ drivers/android/vendor_hooks.c      | 75 +++++++++++++----------------
  include/trace/hooks/cgroup.h        | 41 ++++++++++++++++
  include/trace/hooks/creds.h         | 34 +++++++++++++
  include/trace/hooks/epoch.h         | 23 +++++++++
@@ -61,7 +61,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  include/trace/hooks/hung_task.h     | 25 ++++++++++
  include/trace/hooks/preemptirq.h    | 32 ++++++++++++
  include/trace/hooks/printk.h        | 19 ++++++++
- include/trace/hooks/sched.h         |  4 ++
+ include/trace/hooks/sched.h         |  9 ++++
  include/trace/hooks/sys.h           | 17 +++++++
  include/trace/hooks/syscall_check.h |  5 ++
  include/trace/hooks/wqlockup.h      | 20 ++++++++
@@ -79,7 +79,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  kernel/trace/trace.c                | 37 +++++++++++++-
  kernel/trace/trace_preemptirq.c     | 40 ++++++++++++---
  kernel/workqueue.c                  |  5 ++
- 26 files changed, 424 insertions(+), 58 deletions(-)
+ 26 files changed, 429 insertions(+), 57 deletions(-)
  create mode 100644 include/trace/hooks/cgroup.h
  create mode 100644 include/trace/hooks/creds.h
  create mode 100644 include/trace/hooks/epoch.h
@@ -93,11 +93,8 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
 --- a/drivers/android/vendor_hooks.c
 +++ b/drivers/android/vendor_hooks.c
-@@ -8,65 +8,57 @@
+@@ -11,62 +11,55 @@
  
- #define CREATE_TRACE_POINTS
- #include <trace/hooks/vendor_hooks.h>
--#include <trace/hooks/sched.h>
  #include <trace/hooks/fpsimd.h>
  #include <trace/hooks/mpam.h>
 +#include <trace/hooks/wqlockup.h>
@@ -453,6 +450,18 @@ diff --git a/include/trace/hooks/sched.h b/include/trace/hooks/sched.h
  struct rq_flags;
  DECLARE_RESTRICTED_HOOK(android_rvh_sched_newidle_balance,
  	TP_PROTO(struct rq *this_rq, struct rq_flags *rf,
+@@ -109,6 +113,11 @@ DECLARE_RESTRICTED_HOOK(android_rvh_sched_setaffinity,
+ 	TP_PROTO(struct task_struct *p, const struct cpumask *in_mask, int *retval),
+ 	TP_ARGS(p, in_mask, retval), 1);
+ 
++DECLARE_RESTRICTED_HOOK(android_rvh_update_cpus_allowed,
++	TP_PROTO(struct task_struct *p, cpumask_var_t cpus_requested,
++		 const struct cpumask *new_mask, int *ret),
++	TP_ARGS(p, cpus_requested, new_mask, ret), 1);
++
+ DECLARE_HOOK(android_vh_build_sched_domains,
+ 	TP_PROTO(bool has_asym),
+ 	TP_ARGS(has_asym));
 diff --git a/include/trace/hooks/sys.h b/include/trace/hooks/sys.h
 new file mode 100644
 --- /dev/null
