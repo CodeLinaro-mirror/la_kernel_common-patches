@@ -72,7 +72,7 @@ diff --git a/Makefile b/Makefile
  
  CFLAGS_GCOV	:= -fprofile-arcs -ftest-coverage
  ifdef CONFIG_CC_IS_GCC
-@@ -1206,8 +1222,10 @@ cmd_link-vmlinux =                                                 \
+@@ -1205,8 +1221,10 @@ cmd_link-vmlinux =                                                 \
  	$(CONFIG_SHELL) $< "$(LD)" "$(KBUILD_LDFLAGS)" "$(LDFLAGS_vmlinux)";    \
  	$(if $(ARCH_POSTLINK), $(MAKE) -f $(ARCH_POSTLINK) $@, true)
  
@@ -83,7 +83,7 @@ diff --git a/Makefile b/Makefile
  
  targets := vmlinux
  
-@@ -1455,7 +1473,9 @@ endif
+@@ -1454,7 +1472,9 @@ endif
  # using awk while concatenating to the final file.
  
  PHONY += modules
@@ -94,7 +94,7 @@ diff --git a/Makefile b/Makefile
  
  cmd_modules_order = $(AWK) '!x[$$0]++' $(real-prereqs) > $@
  
-@@ -1500,8 +1520,8 @@ __modinst_pre:
+@@ -1499,8 +1519,8 @@ __modinst_pre:
  		ln -s $(CURDIR) $(MODLIB)/build ; \
  	fi
  	@sed 's:^:kernel/:' modules.order > $(MODLIB)/modules.order
@@ -105,7 +105,7 @@ diff --git a/Makefile b/Makefile
  
  endif # CONFIG_MODULES
  
-@@ -1789,7 +1809,7 @@ modules_check: $(MODORDER)
+@@ -1788,7 +1808,7 @@ modules_check: $(MODORDER)
  
  quiet_cmd_depmod = DEPMOD  $(MODLIB)
        cmd_depmod = $(CONFIG_SHELL) $(srctree)/scripts/depmod.sh $(DEPMOD) \
@@ -114,7 +114,7 @@ diff --git a/Makefile b/Makefile
  
  modules_install:
  	$(Q)$(MAKE) -f $(srctree)/scripts/Makefile.modinst
-@@ -1869,7 +1889,7 @@ descend: $(build-dirs)
+@@ -1868,7 +1888,7 @@ descend: $(build-dirs)
  $(build-dirs): prepare
  	$(Q)$(MAKE) $(build)=$@ \
  	single-build=$(if $(filter-out $@/, $(filter $@/%, $(KBUILD_SINGLE_TARGETS))),1) \
@@ -123,7 +123,7 @@ diff --git a/Makefile b/Makefile
  
  clean-dirs := $(addprefix _clean_, $(clean-dirs))
  PHONY += $(clean-dirs) clean
-@@ -1917,7 +1937,7 @@ quiet_cmd_gen_compile_commands = GEN     $@
+@@ -1916,7 +1936,7 @@ quiet_cmd_gen_compile_commands = GEN     $@
        cmd_gen_compile_commands = $(PYTHON3) $< -a $(AR) -o $@ $(filter-out $<, $(real-prereqs))
  
  $(extmod_prefix)compile_commands.json: scripts/clang-tools/gen_compile_commands.py \

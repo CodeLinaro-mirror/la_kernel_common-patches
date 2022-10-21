@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 087aa69a9f2b2 Linux v6.0-rc4-326-g087aa69a9f2b2
-# Matches android-mainline 498b9a45194f7 ("Merge 087aa69a9f2b ("Merge tag 'arm64-fixes' of git://git.kernel.org/pub/scm/linux/kernel/git/arm64/linux") into android-mainline")
+# Applies onto upstream 4ed9c1e971b1f Linux v6.0-rc4-331-g4ed9c1e971b1f
+# Matches android-mainline 0de8d8e2941f0 ("Merge 4ed9c1e971b1 ("Merge tag 'kbuild-fixes-v6.0-2' of git://git.kernel.org/pub/scm/linux/kernel/git/masahiroy/linux-kbuild") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
