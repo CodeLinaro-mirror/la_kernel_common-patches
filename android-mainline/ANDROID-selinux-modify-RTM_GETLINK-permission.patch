@@ -35,6 +35,7 @@ Test: Call NetworkInterface#getNetworkInterfaces() from within an app.
 
 Change-Id: I7b44ce60ad98f858c412722d41b9842f8577151f
 Signed-off-by: Jeff Vander Stoep <jeffv@google.com>
+Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  security/selinux/include/classmap.h |  2 +-
  security/selinux/include/security.h |  9 +++++++++

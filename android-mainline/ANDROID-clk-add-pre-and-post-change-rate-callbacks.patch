@@ -24,6 +24,7 @@ parent rate changes.
 Bug: 141621388
 Change-Id: I4f8cf9df6fc256d065599de86a34cf99eae4d853
 Signed-off-by: David Dai <daidavid1@codeaurora.org>
+Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  drivers/clk/clk.c            | 10 ++++++++++
  include/linux/clk-provider.h | 13 +++++++++++++

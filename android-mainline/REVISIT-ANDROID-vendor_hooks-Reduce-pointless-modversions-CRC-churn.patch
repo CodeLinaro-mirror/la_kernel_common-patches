@@ -27,6 +27,7 @@ Bug: 227513263
 Bug: 226140073
 Signed-off-by: Saravana Kannan <saravanak@google.com>
 Change-Id: Ia88e6af11dd94fe475c464eb30a6e5e1e24c938b
+Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  drivers/android/vendor_hooks.c      | 1 +
  include/trace/hooks/avc.h           | 1 -
@@ -66,9 +67,9 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
  #define CREATE_TRACE_POINTS
  #include <trace/hooks/vendor_hooks.h>
 +#include <linux/tracepoint.h>
- #include <trace/hooks/sched.h>
  #include <trace/hooks/fpsimd.h>
  #include <trace/hooks/binder.h>
+ #include <trace/hooks/cpuidle.h>
 diff --git a/include/trace/hooks/avc.h b/include/trace/hooks/avc.h
 --- a/include/trace/hooks/avc.h
 +++ b/include/trace/hooks/avc.h
@@ -105,14 +106,14 @@ diff --git a/include/trace/hooks/cgroup.h b/include/trace/hooks/cgroup.h
 diff --git a/include/trace/hooks/cpufreq.h b/include/trace/hooks/cpufreq.h
 --- a/include/trace/hooks/cpufreq.h
 +++ b/include/trace/hooks/cpufreq.h
-@@ -8,7 +8,6 @@
+@@ -7,7 +7,6 @@
+ #if !defined(_TRACE_HOOK_CPUFREQ_H) || defined(TRACE_HEADER_MULTI_READ)
  #define _TRACE_HOOK_CPUFREQ_H
  
- #include <linux/cpufreq.h>
 -#include <linux/tracepoint.h>
  #include <trace/hooks/vendor_hooks.h>
  
- DECLARE_RESTRICTED_HOOK(android_rvh_show_max_freq,
+ struct cpufreq_policy;
 diff --git a/include/trace/hooks/cpuidle.h b/include/trace/hooks/cpuidle.h
 --- a/include/trace/hooks/cpuidle.h
 +++ b/include/trace/hooks/cpuidle.h
@@ -156,7 +157,7 @@ diff --git a/include/trace/hooks/debug.h b/include/trace/hooks/debug.h
 -#include <linux/tracepoint.h>
  #include <trace/hooks/vendor_hooks.h>
  
- #if defined(CONFIG_TRACEPOINTS) && defined(CONFIG_ANDROID_VENDOR_HOOKS)
+ struct pt_regs;
 diff --git a/include/trace/hooks/epoch.h b/include/trace/hooks/epoch.h
 --- a/include/trace/hooks/epoch.h
 +++ b/include/trace/hooks/epoch.h
@@ -182,20 +183,20 @@ diff --git a/include/trace/hooks/fpsimd.h b/include/trace/hooks/fpsimd.h
 diff --git a/include/trace/hooks/ftrace_dump.h b/include/trace/hooks/ftrace_dump.h
 --- a/include/trace/hooks/ftrace_dump.h
 +++ b/include/trace/hooks/ftrace_dump.h
-@@ -10,7 +10,6 @@
- #include <linux/trace_seq.h>
- #include <linux/trace_events.h>
+@@ -7,7 +7,6 @@
+ #if !defined(_TRACE_HOOK_FTRACE_DUMP_H) || defined(TRACE_HEADER_MULTI_READ)
+ #define _TRACE_HOOK_FTRACE_DUMP_H
  
 -#include <linux/tracepoint.h>
  #include <trace/hooks/vendor_hooks.h>
  
- #if defined(CONFIG_TRACEPOINTS) && defined(CONFIG_ANDROID_VENDOR_HOOKS)
+ struct trace_seq;
 diff --git a/include/trace/hooks/iommu.h b/include/trace/hooks/iommu.h
 --- a/include/trace/hooks/iommu.h
 +++ b/include/trace/hooks/iommu.h
-@@ -9,7 +9,6 @@
- 
- #include <linux/types.h>
+@@ -7,7 +7,6 @@
+ #if !defined(_TRACE_HOOK_IOMMU_H) || defined(TRACE_HEADER_MULTI_READ)
+ #define _TRACE_HOOK_IOMMU_H
  
 -#include <linux/tracepoint.h>
  #include <trace/hooks/vendor_hooks.h>
@@ -204,9 +205,9 @@ diff --git a/include/trace/hooks/iommu.h b/include/trace/hooks/iommu.h
 diff --git a/include/trace/hooks/mm.h b/include/trace/hooks/mm.h
 --- a/include/trace/hooks/mm.h
 +++ b/include/trace/hooks/mm.h
-@@ -9,7 +9,6 @@
- 
- #include <linux/types.h>
+@@ -7,7 +7,6 @@
+ #if !defined(_TRACE_HOOK_MM_H) || defined(TRACE_HEADER_MULTI_READ)
+ #define _TRACE_HOOK_MM_H
  
 -#include <linux/tracepoint.h>
  #include <trace/hooks/vendor_hooks.h>

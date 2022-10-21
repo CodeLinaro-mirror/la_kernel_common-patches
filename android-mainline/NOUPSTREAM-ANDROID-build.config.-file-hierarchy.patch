@@ -11,8 +11,9 @@ They are not going upstream so history is unimportant in 'common-patches' contex
 
 Signed-off-by: Lee Jones <lee.jones@linaro.org>
 Change-Id: I273c3968b70daaf60fd01106fb388475a8645c97
+Signed-off-by: Lee Jones <joneslee@google.com>
 ---
- BUILD.bazel                       |  1 -
+ BUILD.bazel                       |  8 +-------
  android/gki_system_dlkm_modules   |  2 ++
  build.config.aarch64              | 16 +++++++++++++++
  build.config.allmodconfig         | 13 ++++++++++++
@@ -23,7 +24,7 @@ Change-Id: I273c3968b70daaf60fd01106fb388475a8645c97
  build.config.arm                  | 13 ++++++++++++
  build.config.common               | 17 ++++++++++++++++
  build.config.constants            |  2 ++
- build.config.db845c               | 22 ++++++++++++++++++++
+ build.config.db845c               | 21 +++++++++++++++++++
  build.config.gki                  |  6 ++++++
  build.config.gki-debug.aarch64    |  3 +++
  build.config.gki-debug.x86_64     |  3 +++
@@ -38,7 +39,7 @@ Change-Id: I273c3968b70daaf60fd01106fb388475a8645c97
  build.config.khwasan              | 17 ++++++++++++++++
  build.config.rockpi4              | 21 +++++++++++++++++++
  build.config.x86_64               | 16 +++++++++++++++
- 26 files changed, 286 insertions(+), 1 deletion(-)
+ 26 files changed, 286 insertions(+), 7 deletions(-)
  create mode 100644 android/gki_system_dlkm_modules
  create mode 100644 build.config.aarch64
  create mode 100644 build.config.allmodconfig
@@ -68,7 +69,33 @@ Change-Id: I273c3968b70daaf60fd01106fb388475a8645c97
 diff --git a/BUILD.bazel b/BUILD.bazel
 --- a/BUILD.bazel
 +++ b/BUILD.bazel
-@@ -110,7 +110,6 @@ define_db845c(
+@@ -17,7 +17,6 @@ package(
+     ],
+ )
+ 
+-load("//build/kernel/kleaf:constants.bzl", "aarch64_gz_outs")
+ load("//build/kernel/kleaf:common_kernels.bzl", "define_common_kernels", "define_db845c")
+ 
+ define_common_kernels(target_configs = {
+@@ -38,7 +37,7 @@ define_common_kernels(target_configs = {
+ # Sync with build.config.db845c
+ define_db845c(
+     name = "db845c",
+-    outs = aarch64_gz_outs + [
++    outs = [
+         "arch/arm64/boot/dts/qcom/qrb5165-rb5.dtb",
+         "arch/arm64/boot/dts/qcom/sdm845-db845c.dtb",
+         "arch/arm64/boot/dts/qcom/sm8450-qrd.dtb",
+@@ -49,8 +48,6 @@ define_db845c(
+         "drivers/base/regmap/regmap-sdw.ko",
+         "drivers/base/regmap/regmap-slimbus.ko",
+         "drivers/base/regmap/regmap-spmi.ko",
+-        # TODO(b/233404531): Remove zram.ko when db845c is a mixed build
+-        "drivers/block/zram/zram.ko",
+         "drivers/bus/mhi/host/mhi.ko",
+         "drivers/clk/qcom/clk-qcom.ko",
+         "drivers/clk/qcom/clk-rpmh.ko",
+@@ -110,7 +107,6 @@ define_db845c(
          "drivers/mmc/host/cqhci.ko",
          "drivers/mmc/host/sdhci-msm.ko",
          "drivers/net/can/spi/mcp251xfd/mcp251xfd.ko",
@@ -76,6 +103,15 @@ diff --git a/BUILD.bazel b/BUILD.bazel
          "drivers/net/wireless/ath/ath.ko",
          "drivers/net/wireless/ath/ath10k/ath10k_core.ko",
          "drivers/net/wireless/ath/ath10k/ath10k_pci.ko",
+@@ -196,8 +192,6 @@ define_db845c(
+         "drivers/usb/typec/qcom-pmic-typec.ko",
+         "drivers/watchdog/pm8916_wdt.ko",
+         "drivers/watchdog/qcom-wdt.ko",
+-        # TODO(b/233404531): Remove zsmalloc.ko when db845c is a mixed build
+-        "mm/zsmalloc.ko",
+         "net/qrtr/qrtr.ko",
+         "net/qrtr/qrtr-mhi.ko",
+         "net/qrtr/qrtr-smd.ko",
 diff --git a/android/gki_system_dlkm_modules b/android/gki_system_dlkm_modules
 new file mode 100644
 --- /dev/null
@@ -234,12 +270,12 @@ new file mode 100644
 +++ b/build.config.constants
 @@ -0,0 +1,2 @@
 +BRANCH=android-mainline
-+CLANG_VERSION=r450784e
++CLANG_VERSION=r458507
 diff --git a/build.config.db845c b/build.config.db845c
 new file mode 100644
 --- /dev/null
 +++ b/build.config.db845c
-@@ -0,0 +1,22 @@
+@@ -0,0 +1,21 @@
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.common
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.aarch64
 +
@@ -249,15 +285,14 @@ new file mode 100644
 +PRE_DEFCONFIG_CMDS="KCONFIG_CONFIG=${ROOT_DIR}/${KERNEL_DIR}/arch/arm64/configs/${DEFCONFIG} ${ROOT_DIR}/${KERNEL_DIR}/scripts/kconfig/merge_config.sh -m -r ${ROOT_DIR}/${KERNEL_DIR}/arch/arm64/configs/gki_defconfig ${ROOT_DIR}/${FRAGMENT_CONFIG}"
 +POST_DEFCONFIG_CMDS="rm ${ROOT_DIR}/${KERNEL_DIR}/arch/arm64/configs/${DEFCONFIG}"
 +
-+MAKE_GOALS="${MAKE_GOALS}
++MAKE_GOALS="
++modules
 +qcom/sdm845-db845c.dtb
 +qcom/qrb5165-rb5.dtb
 +qcom/sm8450-qrd.dtb
-+Image.gz
 +"
 +
-+FILES="${FILES}
-+arch/arm64/boot/Image.gz
++FILES="
 +arch/arm64/boot/dts/qcom/sdm845-db845c.dtb
 +arch/arm64/boot/dts/qcom/qrb5165-rb5.dtb
 +arch/arm64/boot/dts/qcom/sm8450-qrd.dtb

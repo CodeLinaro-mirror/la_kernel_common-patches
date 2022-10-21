@@ -11,6 +11,7 @@ Otherwise we cannot enable VIRTIO_FS downstream.
 Bug: 161843089
 Change-Id: I317b8c425ab96a1bd484b85b41ce3cb036327117
 Signed-off-by: Alistair Delva <adelva@google.com>
+Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  fs/fuse/fuse_i.h | 2 --
  1 file changed, 2 deletions(-)

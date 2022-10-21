@@ -45,6 +45,7 @@ was sent upstream to address this issue.
 Bug: 217583980
 Signed-off-by: Will McVicker <willmcvicker@google.com>
 Change-Id: I2951676ca4cce5e55461a71a670b35f9af41ba4e
+Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  include/linux/perf_event.h | 34 ++++++++++++++++++++++++++--------
  kernel/events/core.c       | 15 ---------------

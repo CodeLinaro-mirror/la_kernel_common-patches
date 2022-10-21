@@ -13,6 +13,7 @@ Cc: Bart Van Assche <bvanassche@google.com>
 Fixes: 9a868c8ad3f4 ("scsi: ufs: core: Add a compile-time structure size check")
 Signed-off-by: Greg Kroah-Hartman <gregkh@google.com>
 Change-Id: I8ad94a4c50d9d28fb21ce691dd6cb34090668b03
+Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  drivers/ufs/core/ufshcd.c | 5 -----
  1 file changed, 5 deletions(-)

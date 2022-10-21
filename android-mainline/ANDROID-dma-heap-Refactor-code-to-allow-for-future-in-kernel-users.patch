@@ -10,6 +10,7 @@ Refactor the code to make in-kernel use a bit more clean.
 Signed-off-by: John Stultz <john.stultz@linaro.org>
 Change-Id: I909a36ea6f2351415decbd489fd71ea03b2c2171
 Bug: 154341375
+Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  drivers/dma-buf/dma-heap.c | 45 +++++++++++++++++++++++---------------
  1 file changed, 27 insertions(+), 18 deletions(-)

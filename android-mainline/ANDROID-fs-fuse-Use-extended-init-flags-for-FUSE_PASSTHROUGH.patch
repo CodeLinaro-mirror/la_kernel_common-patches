@@ -23,6 +23,7 @@ Test: launch_cvd (both android-mainline and android13-5.10) \
 Bug: 215310351
 Signed-off-by: Alessio Balsini <balsini@google.com>
 Change-Id: I85d7582008b8c093b3172b3f41c6cdf09863dd45
+Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  fs/fuse/inode.c           |  2 ++
  include/uapi/linux/fuse.h | 12 ++++++++++++

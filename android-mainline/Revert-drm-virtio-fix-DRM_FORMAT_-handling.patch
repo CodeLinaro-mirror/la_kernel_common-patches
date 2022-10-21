@@ -16,6 +16,7 @@ Bug: 199543994 # OoT
 Change-Id: Ie6e33501c9d9e308a2636547ad3cd9a210d011bd
 Test: Booted local build of master with -gpu_mode=drm_virgl
 Signed-off-by: Greg Hartman <ghartman@google.com>
+Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  drivers/gpu/drm/virtio/virtgpu_display.c |  5 ---
  drivers/gpu/drm/virtio/virtgpu_plane.c   | 48 +++++++++++++++++++++++-

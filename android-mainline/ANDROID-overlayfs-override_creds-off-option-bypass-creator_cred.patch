@@ -40,6 +40,7 @@ Link: https://lore.kernel.org/lkml/20211117015806.2192263-4-dvander@google.com
 Signed-off-by: David Anderson <dvander@google.com>
 Signed-off-by: Mark Salyzyn <salyzyn@android.com>
 Change-Id: I21516b3af483790fb0a7bfdeabf4770c486dbcbc
+Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  Documentation/filesystems/overlayfs.rst | 26 ++++++++++++++++++++++++-
  fs/overlayfs/copy_up.c                  |  2 +-

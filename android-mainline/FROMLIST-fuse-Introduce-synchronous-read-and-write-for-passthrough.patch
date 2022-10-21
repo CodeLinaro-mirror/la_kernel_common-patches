@@ -35,6 +35,7 @@ Link: https://lore.kernel.org/lkml/20210125153057.3623715-6-balsini@android.com/
 Signed-off-by: Alessio Balsini <balsini@android.com>
 Change-Id: Ifbe6a247fe7338f87d078fde923f0252eeaeb668
 Signed-off-by: Alessio Balsini <balsini@google.com>
+Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  fs/fuse/file.c        |  8 ++++--
  fs/fuse/fuse_i.h      |  2 ++

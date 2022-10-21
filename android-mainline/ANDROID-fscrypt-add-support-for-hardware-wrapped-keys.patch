@@ -34,6 +34,7 @@ Android expects.  I also dropped the changes to the documentation file.
 Bug: 160883801
 Change-Id: If4bb83f1188a5863184717c04cb8a064dc4ea168
 Signed-off-by: Eric Biggers <ebiggers@google.com>
+Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  fs/crypto/fscrypt_private.h  | 73 +++++++++++++++++++++++++++++----
  fs/crypto/hkdf.c             |  4 +-

@@ -17,6 +17,7 @@ callback.
 Bug: 144066914
 Signed-off-by: Saravana Kannan <saravanak@google.com>
 Change-Id: Id01bfc15347812faa19802463c088db162c7d117
+Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  drivers/clk/clk.c            | 65 ++++++++++++++++++++++++++++++++++++
  include/linux/clk-provider.h |  2 ++

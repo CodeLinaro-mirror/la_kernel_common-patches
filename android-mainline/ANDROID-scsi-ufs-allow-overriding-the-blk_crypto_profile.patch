@@ -22,6 +22,7 @@ Bug: 162257402
 Bug: 160883801
 Change-Id: I556a68cd2d11bd5a7353fefdc31920475a5e7425
 Signed-off-by: Eric Biggers <ebiggers@google.com>
+Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  drivers/ufs/core/ufshcd-crypto.c | 10 +++++++---
  include/ufs/ufshcd.h             |  9 +++++++++

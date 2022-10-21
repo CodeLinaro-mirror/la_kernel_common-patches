@@ -20,6 +20,7 @@ run at the desired priority.
 Bug: 148101660
 Signed-off-by: Carlos Llamas <cmllamas@google.com>
 Change-Id: I6fec41ae1a1342023f78212ab1f984e26f068221
+Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  drivers/android/binder.c          | 49 +++++++++++++++++++++++++++++--
  drivers/android/binder_internal.h | 16 ++++++++++

@@ -87,6 +87,7 @@ Change-Id: I6a7d1c8919dae91c965e2a0450df50eac2d282db
            e706f27c765b ("ANDROID: fix redefinition error for restricted vendor hooks").
            Also split the gki_defconfig changes into a separate patch.]
 Signed-off-by: Eric Biggers <ebiggers@google.com>
+Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  drivers/android/Kconfig            |   9 +++
  drivers/android/Makefile           |   1 +

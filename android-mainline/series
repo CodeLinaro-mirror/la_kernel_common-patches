@@ -2,8 +2,8 @@
 # android-mainline patches
 #
 # Applies onto upstream 7726d4c3e60bf Linux v6.0-rc3-363-g7726d4c3e60bf
-# Matches android-mainline 0f3b768c95cfe ("ANDROID: kleaf: Do not include GKI modules in default output of //common:kernel_aarch64.")
-# Status: Tested
+# Matches android-mainline b5247e9a1174d ("ANDROID: remove inclusions from hook definition headers")
+# Status: Untested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch
@@ -28,6 +28,7 @@ ONHOLD-FROMLIST-dma-buf-system_heap-Add-a-system-uncached-heap-re-using-the-syst
 FROMLIST-sign-file-Use-OpenSSL-provided-define-to-compile-out-deprecated-APIs.patch
 FROMLIST-kbuild-install-the-modules.order-for-external-modules.patch
 FROMLIST-fuse-give-wakeup-hints-to-the-scheduler.patch
+FROMLIST-fortify-Fix-__compiletime_strlen-under-UBSAN_BOUNDS_LOCAL.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 ANDROID-binder-fold-common-setup-of-node_prio.patch
@@ -205,3 +206,4 @@ NOUPSTREAM-ANDROID-build.config.-file-hierarchy.patch
 NOUPSTREAM-ANDROID-gki_defconfigs.patch
 _____ANNOTATION-remove-ANNOTATIONS-file_____.patch
 FIXME-Transient-diff-in-selftests-fcnal-test.patch
+fixup-NOUPSTREAM-ANDROID-rproc-Add-vendor-hook-for-recovery.patch

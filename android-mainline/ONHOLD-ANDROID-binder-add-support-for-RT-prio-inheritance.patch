@@ -30,6 +30,7 @@ Signed-off-by: Matthias Maennich <maennich@google.com>
 [ebiggers: Folded the following changes into this patch:
           547ee338cd3c ("ANDROID: binder: fix up use of MAX_USER_RT_PRIO")]
 Signed-off-by: Eric Biggers <ebiggers@google.com>
+Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  drivers/android/binder.c            | 206 ++++++++++++++++++++++++----
  drivers/android/binder_internal.h   |  30 +++-

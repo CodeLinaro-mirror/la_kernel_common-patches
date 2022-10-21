@@ -12,6 +12,7 @@ Fixes: 16b0314aa746 ("dma-buf: move dma-buf symbols into the DMA_BUF module name
 Cc: John Stultz <john.stultz@linaro.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@google.com>
 Change-Id: Ib69062d41c426844f82667a51d75f0c35bad2bdf
+Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  drivers/dma-buf/heaps/cma_heap.c    | 1 +
  drivers/dma-buf/heaps/system_heap.c | 1 +

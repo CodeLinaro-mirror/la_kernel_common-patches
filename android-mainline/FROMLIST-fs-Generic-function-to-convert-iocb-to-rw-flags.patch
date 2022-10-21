@@ -19,6 +19,7 @@ Link: https://lore.kernel.org/lkml/20210125153057.3623715-2-balsini@android.com/
 Signed-off-by: Alessio Balsini <balsini@android.com>
 Change-Id: I74aefeafd6ebbda2fbabee9024474dfe4cc6c2a7
 Signed-off-by: Alessio Balsini <balsini@google.com>
+Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  fs/overlayfs/file.c | 23 +++++------------------
  include/linux/fs.h  |  5 +++++

@@ -31,6 +31,7 @@ Test: Validate metadata encryption & FBE with wrapped keys.
 Change-Id: I38393727bf71e5d20b3c3ac9d2af62a1864a0a82
 Signed-off-by: Barani Muthukumaran <bmuthuku@codeaurora.org>
 Signed-off-by: Eric Biggers <ebiggers@google.com>
+Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  drivers/md/dm-default-key.c | 29 ++++++++++++++++++++---------
  1 file changed, 20 insertions(+), 9 deletions(-)

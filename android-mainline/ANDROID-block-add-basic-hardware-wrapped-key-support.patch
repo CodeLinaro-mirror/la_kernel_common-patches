@@ -34,6 +34,7 @@ Bug: 160883801
 Link: https://lore.kernel.org/r/20211021181608.54127-2-ebiggers@kernel.org
 Change-Id: I4d18c261c279d606457b33374234c0a037e1d45a
 Signed-off-by: Eric Biggers <ebiggers@google.com>
+Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  Documentation/block/inline-encryption.rst | 220 +++++++++++++++++++++-
  block/blk-crypto-fallback.c               |   5 +-

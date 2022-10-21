@@ -15,6 +15,7 @@ Fixes: bce40b72a381b ("ANDROID: Disable hermetic toolchain for allmodconfig buil
 Co-developed-by: Adam Langley <agl@google.com>
 Signed-off-by: Lee Jones <lee.jones@linaro.org>
 Change-Id: I5ecac477c274ef040934710fd4a042c133942e34
+Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  scripts/sign-file.c | 21 ++++++++++++---------
  1 file changed, 12 insertions(+), 9 deletions(-)

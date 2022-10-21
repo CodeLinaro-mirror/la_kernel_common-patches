@@ -1,0 +1,23 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Lee Jones <joneslee@google.com>
+Date: Fri, 21 Oct 2022 11:25:10 +0100
+Subject: fixup! NOUPSTREAM: ANDROID: rproc: Add vendor hook for recovery
+
+Change-Id: I45ca22ec46056c945db672ecf4ed4a8d80fda357
+---
+ include/trace/hooks/remoteproc.h | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/include/trace/hooks/remoteproc.h b/include/trace/hooks/remoteproc.h
+--- a/include/trace/hooks/remoteproc.h
++++ b/include/trace/hooks/remoteproc.h
+@@ -8,7 +8,8 @@
+ #define _TRACE_HOOK_RPROC_H
+ 
+ #include <trace/hooks/vendor_hooks.h>
+-#include <linux/remoteproc.h>
++
++struct rproc;
+ 
+ /* When recovery succeeds */
+ DECLARE_HOOK(android_vh_rproc_recovery,

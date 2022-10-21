@@ -23,6 +23,7 @@ Test: atest ManagedProfileLifecycleStressTest#testCreateStartDelete on
 local cuttlefish device
 Signed-off-by: Ram Muthiah <rammuthiah@google.com>
 Change-Id: Ia4f9180025b64d61d9e2b882daa84460b8f08fd2
+Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  include/linux/virtio_vsock.h            | 3 ++-
  net/vmw_vsock/virtio_transport_common.c | 4 ++++

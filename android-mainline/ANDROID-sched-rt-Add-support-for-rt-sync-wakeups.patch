@@ -13,6 +13,7 @@ Change-Id: I48864d0847bbe4f7813c842032880ad3f3b8b06b
 Signed-off-by: J. Avila <elavila@google.com>
 [quic_dickey@quicinc.com: Port to mainline]
 Signed-off-by: Stephen Dickey <quic_dickey@quicinc.com>
+Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  kernel/sched/core.c  |  3 +++
  kernel/sched/rt.c    | 39 ++++++++++++++++++++++++++++++++++++++-

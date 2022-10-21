@@ -12,6 +12,7 @@ Fixes: 10cda83af99d ("ANDROID: netfilter: xt_quota2: adding the
 original quota2 from xtables-addons")
 Signed-off-by: Todd Kjos <tkjos@google.com>
 Change-Id: Ic9f34aaa2593809b375fc649b74567190c99dc62
+Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  net/netfilter/xt_quota2.c | 9 +--------
  1 file changed, 1 insertion(+), 8 deletions(-)

@@ -43,6 +43,7 @@ Signed-off-by: Alistair Delva <adelva@google.com>
            Also folded in some refactoring from commit
            ecc74079f610 ("ANDROID: uid_cputime: add per-uid IO usage accounting")]
 Signed-off-by: Eric Biggers <ebiggers@google.com>
+Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  drivers/misc/Kconfig         |  15 +
  drivers/misc/Makefile        |   3 +-

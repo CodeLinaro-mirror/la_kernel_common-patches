@@ -26,6 +26,7 @@ Signed-off-by: Amit Pundir <amit.pundir@linaro.org>
          af98f36edbe2 ("ANDROID: usb: gadget: f_audio_source: disable the CPU C-states upon playback")
          a830751a338e ("CHROMIUM: usb: gadget: f_audio_source: add .free_func callback")]
 Signed-off-by: Alistair Delva <adelva@google.com>
+Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  drivers/usb/gadget/Kconfig                   |   12 +
  drivers/usb/gadget/function/Makefile         |    2 +

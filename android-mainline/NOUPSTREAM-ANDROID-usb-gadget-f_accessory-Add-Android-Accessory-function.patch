@@ -46,6 +46,7 @@ Signed-off-by: Matthias Maennich <maennich@google.com>
            fd734b5e295a ("ANDROID: USB: f_accessory: Check dev pointer before decoding ctrl request")]
 Signed-off-by: Eric Biggers <ebiggers@google.com>
          ANDROID: usb: gadget: f_accessory: add compat_ioctl support
+Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  drivers/usb/gadget/Kconfig                |   11 +
  drivers/usb/gadget/function/Makefile      |    2 +

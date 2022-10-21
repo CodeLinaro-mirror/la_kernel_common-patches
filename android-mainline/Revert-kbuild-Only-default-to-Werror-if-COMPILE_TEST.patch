@@ -5,6 +5,7 @@ Subject: Revert: "kbuild: Only default to -Werror if COMPILE_TEST"
 
 Change-Id: I36357133a96e2bd2ce051016f9470305b5168d31
 Signed-off-by: Lee Jones <lee.jones@linaro.org>
+Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  init/Kconfig | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)

@@ -15,6 +15,7 @@ Bug: 170978993
 Test: incfs_test running on this + subsequent changes
 Signed-off-by: Paul Lawrence <paullawrence@google.com>
 Change-Id: I02020af460d62fa5eb459a083419208e175005e8
+Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  fs/verity/signature.c    | 36 ++++++++++++++++++++++++++++++++----
  include/linux/fsverity.h | 14 ++++++++++++++

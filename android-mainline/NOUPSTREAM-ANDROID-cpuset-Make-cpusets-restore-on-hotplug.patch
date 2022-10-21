@@ -23,6 +23,7 @@ Signed-off-by: Dmitry Shmidt <dimitrysh@google.com>
 Signed-off-by: Amit Pundir <amit.pundir@linaro.org>
 [satyap@codeaurora.org: port to android-mainline kernel]
 Signed-off-by: Satya Durga Srinivasu Prabhala <satyap@codeaurora.org>
+Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  kernel/cgroup/cpuset.c | 39 ++++++++++++++++++++++++++-------------
  1 file changed, 26 insertions(+), 13 deletions(-)

@@ -18,6 +18,7 @@ Fixes: abbb00d5ae3f ("FROMLIST: fuse: Definitions and ioctl for passthrough")
 Test: manual test with additional printks
 Signed-off-by: Alessio Balsini <balsini@google.com>
 Change-Id: I658c5ab2ebfe2b76d20685a099ac1b1fee3549cc
+Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  include/uapi/linux/fuse.h | 4 +++-
  1 file changed, 3 insertions(+), 1 deletion(-)

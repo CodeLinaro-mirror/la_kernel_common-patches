@@ -18,10 +18,11 @@ Change-Id: Ic8b2a17cd3a389ac5ef999c8c79b5b5dfee73c8a
 Signed-off-by: Todd Kjos <tkjos@google.com>
 [joneslee: Squash all init/Kconfig.gki changes to date]
 Signed-off-by: Lee Jones <lee.jones@linaro.org>
+Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  init/Kconfig     |   2 +
- init/Kconfig.gki | 264 +++++++++++++++++++++++++++++++++++++++++++++++
- 2 files changed, 266 insertions(+)
+ init/Kconfig.gki | 274 +++++++++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 276 insertions(+)
  create mode 100644 init/Kconfig.gki
 
 diff --git a/init/Kconfig b/init/Kconfig
@@ -37,7 +38,7 @@ diff --git a/init/Kconfig.gki b/init/Kconfig.gki
 new file mode 100644
 --- /dev/null
 +++ b/init/Kconfig.gki
-@@ -0,0 +1,264 @@
+@@ -0,0 +1,274 @@
 +config GKI_HIDDEN_DRM_CONFIGS
 +	bool "Hidden DRM configs needed for GKI"
 +	select DRM_KMS_HELPER if (HAS_IOMEM && DRM)
@@ -51,6 +52,14 @@ new file mode 100644
 +	  Dummy config option used to enable hidden DRM configs.
 +	  These are normally selected implicitly when including a
 +	  DRM module, but for GKI, the modules are built out-of-tree.
++
++config GKI_HIDDEN_MCP251XFD_CONFIGS
++        bool "Hidden MCP251XFD configs needed for GKI"
++        select CAN_RX_OFFLOAD
++        help
++          Dummy config option used to enable hidden MCP251XFD configs.
++          These are normally selected implicitly when including a
++          MCP251XFD module, but for GKI, the modules are built out-of-tree.
 +
 +config GKI_HIDDEN_REGMAP_CONFIGS
 +	bool "Hidden Regmap configs needed for GKI"
@@ -116,6 +125,7 @@ new file mode 100644
 +	select QCOM_SMEM_STATE
 +	select QCOM_GDSC if (ARCH_QCOM)
 +	select IOMMU_IO_PGTABLE_LPAE if (ARCH_QCOM)
++	select INTERCONNECT_QCOM if (ARCH_QCOM)
 +
 +	help
 +	  Dummy config option used to enable hidden QCOM configs.
@@ -275,6 +285,7 @@ new file mode 100644
 +	bool "GKI Dummy config options"
 +	select GKI_HIDDEN_CRYPTO_CONFIGS
 +	select GKI_HIDDEN_DRM_CONFIGS
++	select GKI_HIDDEN_MCP251XFD_CONFIGS
 +	select GKI_HIDDEN_REGMAP_CONFIGS
 +	select GKI_HIDDEN_SND_CONFIGS
 +	select GKI_HIDDEN_SND_SOC_CONFIGS

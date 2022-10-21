@@ -12,6 +12,7 @@ crash if those registers are probed. Introduce a module parameter
 Bug: 169129589
 Change-Id: I0218d9e64443c881d163e484712edf18e42975fd
 Signed-off-by: Elliot Berman <eberman@codeaurora.org>
+Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  Documentation/admin-guide/kernel-parameters.txt |  4 ++++
  drivers/tty/hvc/hvc_dcc.c                       | 12 ++++++++++--

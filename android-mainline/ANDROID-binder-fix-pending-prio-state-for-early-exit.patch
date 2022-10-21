@@ -14,6 +14,7 @@ Bug: 199309216
 Fixes: cac827f2619b ("ANDROID: binder: fix race in priority restore")
 Signed-off-by: Carlos Llamas <cmllamas@google.com>
 Change-Id: I21e906cf4b2ebee908af41fe101ecd458ae1991c
+Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  drivers/android/binder.c | 7 ++++++-
  1 file changed, 6 insertions(+), 1 deletion(-)

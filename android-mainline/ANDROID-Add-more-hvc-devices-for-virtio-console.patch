@@ -11,6 +11,7 @@ Bug: 170149708
 Test: ls /dev/hvc* on a cuttlefish device
 Change-Id: Id07c25bded35dac5d17736731bfd8b8f4f1d463b
 Signed-off-by: A. Cody Schuffelen <schuffelen@google.com>
+Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  drivers/tty/hvc/hvc_console.h | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)

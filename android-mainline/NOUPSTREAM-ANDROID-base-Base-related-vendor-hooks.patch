@@ -27,6 +27,7 @@ Change-Id: I054740a7f60301d5a3b085bfa540d52853f5eec5
 [ebiggers: Folded in the following commit:
            d6d9bb4ff41b ("ANDROID: fix kernelci build break")]
 Signed-off-by: Eric Biggers <ebiggers@google.com>
+Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  drivers/base/power/domain_governor.c |  7 +++++++
  include/trace/hooks/pm_domain.h      | 21 +++++++++++++++++++++

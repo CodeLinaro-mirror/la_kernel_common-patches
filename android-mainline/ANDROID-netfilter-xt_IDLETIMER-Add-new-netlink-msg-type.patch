@@ -29,6 +29,7 @@ Signed-off-by: Alistair Delva <adelva@google.com>
 [maennich: Folded the following changes into this patch:
            03f7b06dd871 ("ANDROID: nf: IDLETIMER: Fix possible use before initialization in idletimer_resume")]
 Signed-off-by: Matthias Maennich <maennich@google.com>
+Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  include/uapi/linux/netfilter/xt_IDLETIMER.h |   2 +-
  net/netfilter/xt_IDLETIMER.c                | 299 ++++++++++++++++++--

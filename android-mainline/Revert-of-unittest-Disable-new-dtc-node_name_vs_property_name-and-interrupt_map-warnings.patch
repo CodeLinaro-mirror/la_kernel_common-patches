@@ -13,6 +13,7 @@ Cc: Rob Herring <robh@kernel.org>
 Fixes: b68d0924ad83 ("of/unittest: Disable new dtc node_name_vs_property_name and interrupt_map warnings")
 Signed-off-by: Greg Kroah-Hartman <gregkh@google.com>
 Change-Id: Ia90d9a1d73604f7f1cace2397fc97e3e35ce5b1c
+Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  drivers/of/unittest-data/Makefile | 8 +-------
  1 file changed, 1 insertion(+), 7 deletions(-)

@@ -30,6 +30,7 @@ Signed-off-by: Matthias Maennich <maennich@google.com>
            b20eacd8ddbd ("ANDROID: fix a bug in quota2")
            Also updated the commit message.]
 Signed-off-by: Eric Biggers <ebiggers@google.com>
+Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  include/linux/netfilter/xt_quota2.h |  26 ++
  net/netfilter/Kconfig               |  23 ++

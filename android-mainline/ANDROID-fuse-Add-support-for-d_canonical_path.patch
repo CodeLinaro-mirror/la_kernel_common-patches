@@ -16,6 +16,7 @@ Test: FileObserverTest and FileObserverTestLegacyPath on cuttlefish
 Change-Id: Iabdca0bbedfbff59e9c820c58636a68ef9683d9f
 Signed-off-by: Daniel Rosenberg <drosen@google.com>
 Signed-off-by: Alessio Balsini <balsini@google.com>
+Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  fs/fuse/dev.c             | 10 +++++++++-
  fs/fuse/dir.c             | 40 +++++++++++++++++++++++++++++++++++++++

@@ -25,6 +25,7 @@ Bug: 172305874
 Bug: 176940922
 Change-Id: Icd07b5e475555ef3eaa0ae9e18a1ae9a4b981679
 Signed-off-by: Eric Biggers <ebiggers@google.com>
+Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  drivers/android/vendor_hooks.c |  9 ++++++
  drivers/ufs/core/ufs-sysfs.c   |  6 +++-
@@ -36,7 +37,7 @@ Signed-off-by: Eric Biggers <ebiggers@google.com>
 diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
 --- a/drivers/android/vendor_hooks.c
 +++ b/drivers/android/vendor_hooks.c
-@@ -21,6 +21,7 @@
+@@ -20,6 +20,7 @@
  #include <trace/hooks/cpufreq.h>
  #include <trace/hooks/preemptirq.h>
  #include <trace/hooks/ftrace_dump.h>
@@ -44,7 +45,7 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
  #include <trace/hooks/cgroup.h>
  #include <trace/hooks/sys.h>
  #include <trace/hooks/iommu.h>
-@@ -87,8 +88,16 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_ftrace_oops_exit);
+@@ -60,8 +61,16 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_ftrace_oops_exit);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_ftrace_size_check);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_ftrace_format_check);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_ftrace_dump_buffer);

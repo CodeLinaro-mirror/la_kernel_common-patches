@@ -11,18 +11,19 @@ Signed-off-by: Siddharth Gupta <quic_sidgup@quicinc.com>
 Signed-off-by: Gokul krishna Krishnakumar <quic_gokukris@quicinc.com>
 [quic_gurus: Merge conflicts, added headers]
 Signed-off-by: Guru Das Srinagesh <quic_gurus@quicinc.com>
+Signed-off-by: Lee Jones <joneslee@google.com>
 ---
- drivers/android/vendor_hooks.c        |  3 +++
+ drivers/android/vendor_hooks.c        |  1 +
  drivers/remoteproc/remoteproc_core.c  |  3 +++
  drivers/remoteproc/remoteproc_sysfs.c |  3 +++
  include/trace/hooks/remoteproc.h      | 25 +++++++++++++++++++++++++
- 4 files changed, 34 insertions(+)
+ 4 files changed, 32 insertions(+)
  create mode 100644 include/trace/hooks/remoteproc.h
 
 diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
 --- a/drivers/android/vendor_hooks.c
 +++ b/drivers/android/vendor_hooks.c
-@@ -34,6 +34,7 @@
+@@ -33,6 +33,7 @@
  #include <trace/hooks/creds.h>
  #include <trace/hooks/selinux.h>
  #include <trace/hooks/syscall_check.h>
@@ -30,14 +31,6 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
  #include <trace/hooks/hung_task.h>
  
  /*
-@@ -146,5 +147,7 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_post_init_entity_util_avg);
- EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_uclamp_eff_get);
- EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_util_est_update);
- EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_setscheduler_uclamp);
-+EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_rproc_recovery);
-+EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_rproc_recovery_set);
- EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_check_uninterruptible_tasks);
- EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_check_uninterruptible_tasks_dn);
 diff --git a/drivers/remoteproc/remoteproc_core.c b/drivers/remoteproc/remoteproc_core.c
 --- a/drivers/remoteproc/remoteproc_core.c
 +++ b/drivers/remoteproc/remoteproc_core.c

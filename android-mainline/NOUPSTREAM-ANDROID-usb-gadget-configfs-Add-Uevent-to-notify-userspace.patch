@@ -30,6 +30,7 @@ Signed-off-by: Alistair Delva <adelva@google.com>
 [maennich: Folded change 43e98b082f9e ("ANDROID: usb: gadget: configfs:
            fix compiler warning") into this patch]
 Signed-off-by: Matthias Maennich <maennich@google.com>
+Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  drivers/usb/gadget/Kconfig    |   8 ++
  drivers/usb/gadget/configfs.c | 253 +++++++++++++++++++++++++++++++++-

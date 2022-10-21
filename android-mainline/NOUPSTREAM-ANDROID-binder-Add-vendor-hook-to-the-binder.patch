@@ -15,12 +15,13 @@ Bug: 200103201
 
 Signed-off-by: JianMin Liu <jian-min.liu@mediatek.com>
 Change-Id: If60870623ce2669200238172737dd8455ac34b02
+Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  drivers/android/binder.c          | 11 +++++++++
  drivers/android/binder_internal.h |  1 +
- drivers/android/vendor_hooks.c    |  7 ++++++
+ drivers/android/vendor_hooks.c    |  5 ++++
  include/trace/hooks/binder.h      | 38 +++++++++++++++++++++++++++++++
- 4 files changed, 57 insertions(+)
+ 4 files changed, 55 insertions(+)
  create mode 100644 include/trace/hooks/binder.h
 
 diff --git a/drivers/android/binder.c b/drivers/android/binder.c
@@ -128,17 +129,17 @@ diff --git a/drivers/android/binder_internal.h b/drivers/android/binder_internal
 diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
 --- a/drivers/android/vendor_hooks.c
 +++ b/drivers/android/vendor_hooks.c
-@@ -10,6 +10,7 @@
+@@ -9,6 +9,7 @@
+ #define CREATE_TRACE_POINTS
  #include <trace/hooks/vendor_hooks.h>
- #include <trace/hooks/sched.h>
  #include <trace/hooks/fpsimd.h>
 +#include <trace/hooks/binder.h>
  #include <trace/hooks/cpuidle.h>
  #include <trace/hooks/mpam.h>
  #include <trace/hooks/wqlockup.h>
-@@ -47,6 +48,10 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_finish_prio_fork);
- EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_set_user_nice);
- EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_setscheduler);
+@@ -33,6 +34,10 @@
+  * associated with them) to allow external modules to probe them.
+  */
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_is_fpsimd_save);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_binder_transaction_init);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_binder_set_priority);
@@ -147,15 +148,6 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_cpu_idle_enter);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_cpu_idle_exit);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_mpam_set);
-@@ -89,6 +94,8 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_cpuidle_psci_exit);
- EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_check_preempt_tick);
- EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_check_preempt_wakeup_ignore);
- EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_replace_next_task_fair);
-+EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_binder_wait_for_work);
-+EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_sync_txn_recvd);
- EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_build_sched_domains);
- EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_sched_balance_rt);
- EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_pick_next_entity);
 diff --git a/include/trace/hooks/binder.h b/include/trace/hooks/binder.h
 new file mode 100644
 --- /dev/null

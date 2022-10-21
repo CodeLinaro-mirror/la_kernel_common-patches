@@ -14,6 +14,7 @@ Test: booted cuttlefish on drm stack w/o 3d
 Change-Id: I872ba8f6d0a284127178dd60f8a2048e5e7397fb
 Signed-off-by: Jason Macnak <natsu@google.com>
 Signed-off-by: Alistair Delva <adelva@google.com>
+Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  drivers/gpu/drm/drm_ioctl.c | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)

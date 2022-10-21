@@ -78,20 +78,22 @@ Signed-off-by: Park Bumgyu <bumgyu.park@samsung.com>
     ANDROID: sched: Add trace for __setscheduler_uclamp
     ANDROID: init_task: Init android vendor and oem data
 Signed-off-by: Lee Jones <lee.jones@linaro.org>
+Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  drivers/android/vendor_hooks.c     |  45 ++++++
- drivers/cpufreq/cpufreq.c          |   8 +
+ drivers/cpufreq/cpufreq.c          |   8 ++
  include/linux/sched.h              |   3 +
- include/trace/hooks/sched.h        | 225 +++++++++++++++++++++++++++++
+ include/trace/hooks/sched.h        | 211 +++++++++++++++++++++++++++++
  include/trace/hooks/vendor_hooks.h |   9 ++
  init/init_task.c                   |   2 +
  kernel/fork.c                      |   6 +
- kernel/sched/core.c                |  55 ++++++-
- kernel/sched/fair.c                | 117 +++++++++++++--
- kernel/sched/rt.c                  |  32 +++-
+ kernel/sched/Makefile              |   1 +
+ kernel/sched/core.c                |  56 +++++++-
+ kernel/sched/fair.c                | 117 ++++++++++++++--
+ kernel/sched/rt.c                  |  32 ++++-
  kernel/sched/sched.h               |   1 +
  kernel/sched/topology.c            |  11 +-
- 12 files changed, 496 insertions(+), 18 deletions(-)
+ 13 files changed, 484 insertions(+), 18 deletions(-)
  create mode 100644 include/trace/hooks/sched.h
 
 diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
@@ -199,7 +201,7 @@ diff --git a/include/trace/hooks/sched.h b/include/trace/hooks/sched.h
 new file mode 100644
 --- /dev/null
 +++ b/include/trace/hooks/sched.h
-@@ -0,0 +1,225 @@
+@@ -0,0 +1,211 @@
 +/* SPDX-License-Identifier: GPL-2.0 */
 +#undef TRACE_SYSTEM
 +#define TRACE_SYSTEM sched
@@ -310,20 +312,6 @@ new file mode 100644
 +DECLARE_RESTRICTED_HOOK(android_rvh_sched_setaffinity,
 +	TP_PROTO(struct task_struct *p, const struct cpumask *in_mask, int *retval),
 +	TP_ARGS(p, in_mask, retval), 1);
-+
-+struct cgroup_taskset;
-+DECLARE_RESTRICTED_HOOK(android_rvh_cpu_cgroup_attach,
-+	TP_PROTO(struct cgroup_taskset *tset),
-+	TP_ARGS(tset), 1);
-+
-+DECLARE_RESTRICTED_HOOK(android_rvh_cpu_cgroup_can_attach,
-+	TP_PROTO(struct cgroup_taskset *tset, int *retval),
-+	TP_ARGS(tset, retval), 1);
-+
-+struct cgroup_subsys_state;
-+DECLARE_RESTRICTED_HOOK(android_rvh_cpu_cgroup_online,
-+	TP_PROTO(struct cgroup_subsys_state *css),
-+	TP_ARGS(css), 1);
 +
 +DECLARE_HOOK(android_vh_build_sched_domains,
 +	TP_PROTO(bool has_asym),
@@ -490,19 +478,28 @@ diff --git a/kernel/fork.c b/kernel/fork.c
  	return tsk;
  
  free_stack:
+diff --git a/kernel/sched/Makefile b/kernel/sched/Makefile
+--- a/kernel/sched/Makefile
++++ b/kernel/sched/Makefile
+@@ -32,3 +32,4 @@ obj-y += core.o
+ obj-y += fair.o
+ obj-y += build_policy.o
+ obj-y += build_utility.o
++obj-$(CONFIG_ANDROID_VENDOR_HOOKS) += vendor_hooks.o
 diff --git a/kernel/sched/core.c b/kernel/sched/core.c
 --- a/kernel/sched/core.c
 +++ b/kernel/sched/core.c
-@@ -94,6 +94,8 @@
+@@ -94,6 +94,9 @@
  #include "../../io_uring/io-wq.h"
  #include "../smpboot.h"
  
 +#include <trace/hooks/sched.h>
++#include <trace/hooks/cgroup.h>
 +
  /*
   * Export tracepoints that act as a bare tracehook (ie: have no trace event
   * associated with them) to allow external modules to probe them.
-@@ -1496,6 +1498,12 @@ uclamp_eff_get(struct task_struct *p, enum uclamp_id clamp_id)
+@@ -1496,6 +1499,12 @@ uclamp_eff_get(struct task_struct *p, enum uclamp_id clamp_id)
  {
  	struct uclamp_se uc_req = uclamp_tg_restrict(p, clamp_id);
  	struct uclamp_se uc_max = uclamp_default[clamp_id];
@@ -515,7 +512,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  	/* System default restrictions always apply */
  	if (unlikely(uc_req.value > uc_max.value))
-@@ -1943,12 +1951,14 @@ static void __setscheduler_uclamp(struct task_struct *p,
+@@ -1943,12 +1952,14 @@ static void __setscheduler_uclamp(struct task_struct *p,
  	    attr->sched_util_min != -1) {
  		uclamp_se_set(&p->uclamp_req[UCLAMP_MIN],
  			      attr->sched_util_min, true);
@@ -530,7 +527,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  	}
  }
  
-@@ -2066,7 +2076,9 @@ static inline void enqueue_task(struct rq *rq, struct task_struct *p, int flags)
+@@ -2066,7 +2077,9 @@ static inline void enqueue_task(struct rq *rq, struct task_struct *p, int flags)
  	}
  
  	uclamp_rq_inc(rq, p);
@@ -540,7 +537,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  	if (sched_core_enabled(rq))
  		sched_core_enqueue(rq, p);
-@@ -2086,7 +2098,9 @@ static inline void dequeue_task(struct rq *rq, struct task_struct *p, int flags)
+@@ -2086,7 +2099,9 @@ static inline void dequeue_task(struct rq *rq, struct task_struct *p, int flags)
  	}
  
  	uclamp_rq_dec(rq, p);
@@ -550,7 +547,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  }
  
  void activate_task(struct rq *rq, struct task_struct *p, int flags)
-@@ -2322,12 +2336,24 @@ static inline bool is_cpu_allowed(struct task_struct *p, int cpu)
+@@ -2322,12 +2337,24 @@ static inline bool is_cpu_allowed(struct task_struct *p, int cpu)
  static struct rq *move_queued_task(struct rq *rq, struct rq_flags *rf,
  				   struct task_struct *p, int new_cpu)
  {
@@ -576,7 +573,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  	rq = cpu_rq(new_cpu);
  
  	rq_lock(rq, rf);
-@@ -2903,6 +2929,8 @@ static int __set_cpus_allowed_ptr_locked(struct task_struct *p,
+@@ -2903,6 +2930,8 @@ static int __set_cpus_allowed_ptr_locked(struct task_struct *p,
  	 * immediately required to distribute the tasks within their new mask.
  	 */
  	dest_cpu = cpumask_any_and_distribute(cpu_valid_mask, new_mask);
@@ -585,7 +582,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  	if (dest_cpu >= nr_cpu_ids) {
  		ret = -EINVAL;
  		goto out;
-@@ -3414,7 +3442,11 @@ static int select_fallback_rq(int cpu, struct task_struct *p)
+@@ -3414,7 +3443,11 @@ static int select_fallback_rq(int cpu, struct task_struct *p)
  	int nid = cpu_to_node(cpu);
  	const struct cpumask *nodemask = NULL;
  	enum { cpuset, possible, fail } state = cpuset;
@@ -598,7 +595,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  	/*
  	 * If the node that the CPU is on has been offlined, cpu_to_node()
-@@ -4556,6 +4588,7 @@ int sched_fork(unsigned long clone_flags, struct task_struct *p)
+@@ -4556,6 +4589,7 @@ int sched_fork(unsigned long clone_flags, struct task_struct *p)
  	 * Make sure we do not leak PI boosting priority to the child.
  	 */
  	p->prio = current->normal_prio;
@@ -606,7 +603,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  	uclamp_fork(p);
  
-@@ -4588,6 +4621,7 @@ int sched_fork(unsigned long clone_flags, struct task_struct *p)
+@@ -4588,6 +4622,7 @@ int sched_fork(unsigned long clone_flags, struct task_struct *p)
  		p->sched_class = &fair_sched_class;
  
  	init_entity_runnable_average(&p->se);
@@ -614,7 +611,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  
  #ifdef CONFIG_SCHED_INFO
-@@ -5457,6 +5491,7 @@ void scheduler_tick(void)
+@@ -5457,6 +5492,7 @@ void scheduler_tick(void)
  	rq_lock(rq, &rf);
  
  	update_rq_clock(rq);
@@ -622,7 +619,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  	thermal_pressure = arch_scale_thermal_pressure(cpu_of(rq));
  	update_thermal_load_avg(rq_clock_thermal(rq), rq, thermal_pressure);
  	curr->sched_class->task_tick(rq, curr, 0);
-@@ -5476,6 +5511,8 @@ void scheduler_tick(void)
+@@ -5476,6 +5512,8 @@ void scheduler_tick(void)
  	rq->idle_balance = idle_cpu(cpu);
  	trigger_load_balance(rq);
  #endif
@@ -631,7 +628,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  }
  
  #ifdef CONFIG_NO_HZ_FULL
-@@ -6876,6 +6913,7 @@ void rt_mutex_setprio(struct task_struct *p, struct task_struct *pi_task)
+@@ -6876,6 +6914,7 @@ void rt_mutex_setprio(struct task_struct *p, struct task_struct *pi_task)
  	struct rq_flags rf;
  	struct rq *rq;
  
@@ -639,7 +636,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  	/* XXX used to be waiter->prio, not waiter->task->prio */
  	prio = __rt_effective_prio(pi_task, p->normal_prio);
  
-@@ -6994,12 +7032,13 @@ static inline int rt_effective_prio(struct task_struct *p, int prio)
+@@ -6994,12 +7033,13 @@ static inline int rt_effective_prio(struct task_struct *p, int prio)
  
  void set_user_nice(struct task_struct *p, long nice)
  {
@@ -655,7 +652,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  		return;
  	/*
  	 * We have to be careful, if called from sys_setpriority(),
-@@ -8152,6 +8191,8 @@ long sched_setaffinity(pid_t pid, const struct cpumask *in_mask)
+@@ -8152,6 +8192,8 @@ long sched_setaffinity(pid_t pid, const struct cpumask *in_mask)
  		goto out_put_task;
  
  	retval = __sched_setaffinity(p, in_mask);
@@ -664,7 +661,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  out_put_task:
  	put_task_struct(p);
  	return retval;
-@@ -10263,6 +10304,7 @@ static int cpu_cgroup_css_online(struct cgroup_subsys_state *css)
+@@ -10263,6 +10305,7 @@ static int cpu_cgroup_css_online(struct cgroup_subsys_state *css)
  	mutex_unlock(&uclamp_mutex);
  #endif
  
@@ -672,7 +669,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  	return 0;
  }
  
-@@ -10328,6 +10370,9 @@ static int cpu_cgroup_can_attach(struct cgroup_taskset *tset)
+@@ -10328,6 +10371,9 @@ static int cpu_cgroup_can_attach(struct cgroup_taskset *tset)
  		if (ret)
  			break;
  	}
@@ -682,7 +679,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  	return ret;
  }
  
-@@ -10338,6 +10383,8 @@ static void cpu_cgroup_attach(struct cgroup_taskset *tset)
+@@ -10338,6 +10384,8 @@ static void cpu_cgroup_attach(struct cgroup_taskset *tset)
  
  	cgroup_taskset_for_each(task, css, tset)
  		sched_move_task(task);

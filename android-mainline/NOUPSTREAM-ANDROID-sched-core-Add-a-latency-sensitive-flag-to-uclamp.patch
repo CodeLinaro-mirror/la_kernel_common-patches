@@ -22,6 +22,7 @@ used in android-4.19 and prior.
 Bug: 120440300
 Change-Id: I722d8ecabb428bb7b95a5b54bc70a87f182dde2a
 Signed-off-by: Quentin Perret <quentin.perret@arm.com>
+Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  kernel/sched/core.c  | 33 +++++++++++++++++++++++++++++++++
  kernel/sched/sched.h |  2 ++

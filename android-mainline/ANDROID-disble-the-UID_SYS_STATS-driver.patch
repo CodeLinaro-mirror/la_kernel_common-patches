@@ -12,6 +12,7 @@ Fixes: 2d4bcf886e42 ("exit: Remove profile_task_exit & profile_munmap")
 Cc: Eric Biggers <ebiggers@google.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@google.com>
 Change-Id: I8d8a0caf6d4e5b5933f3f2d37dcdfb8fbca52ecb
+Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  drivers/misc/Kconfig | 1 +
  1 file changed, 1 insertion(+)

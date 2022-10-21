@@ -11,6 +11,7 @@ statistics of these IPIs are helpful in predicting CPU idle states.
 Bug: 172588415
 Signed-off-by: Lina Iyer <ilina@codeaurora.org>
 Change-Id: I3706743ee4077157f8205870cecfff92841f40ce
+Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  arch/arm/kernel/smp.c | 4 ++++
  1 file changed, 4 insertions(+)

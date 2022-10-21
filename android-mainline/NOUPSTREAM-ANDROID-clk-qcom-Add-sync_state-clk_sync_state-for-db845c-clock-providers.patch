@@ -16,6 +16,7 @@ load the display driver as a module.
 Bug: 146449535
 Signed-off-by: John Stultz <john.stultz@linaro.org>
 Change-Id: I722987fbaff045f80180aafb9176b75ed5f8cd03
+Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  drivers/clk/qcom/dispcc-sdm845.c  | 2 ++
  drivers/clk/qcom/gcc-msm8998.c    | 1 +

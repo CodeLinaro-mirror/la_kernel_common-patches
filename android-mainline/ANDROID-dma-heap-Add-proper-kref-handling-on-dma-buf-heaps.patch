@@ -26,6 +26,7 @@ Signed-off-by: John Stultz <john.stultz@linaro.org>
 Change-Id: I9f9e27f640c926882a639d6ad5dc3019d7e2c2b0
 Link: https://lore.kernel.org/lkml/20200725032633.125006-1-john.stultz@linaro.org/T/#u
 Bug: 154341375
+Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  drivers/dma-buf/dma-heap.c | 28 ++++++++++++++++++++++++++++
  include/linux/dma-heap.h   |  6 ++++++

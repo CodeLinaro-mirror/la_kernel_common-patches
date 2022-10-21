@@ -26,6 +26,7 @@ Bug: 161416774
 Bug: 167486462
 Signed-off-by: Badhri Jagan Sridharan <badhri@google.com>
 Change-Id: I6d9c52edb4472e73fc2d3c8eb32a41bec8bbde2a
+Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  drivers/power/supply/power_supply_core.c | 78 ++++++++++++++++++++++++
  include/linux/power_supply.h             | 10 +++

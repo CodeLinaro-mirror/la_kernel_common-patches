@@ -32,6 +32,7 @@ Link: https://lore.kernel.org/lkml/1638780405-38026-1-git-send-email-quic_pragal
 Change-Id: I9ac89064e34b1e0605064bf4d2d3a310679cb605
 Signed-off-by: Pradeep P V K <quic_pragalla@quicinc.com>
 Signed-off-by: Alessio Balsini <balsini@google.com>
+Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  fs/fuse/dev.c        | 21 ++++++++++++---------
  fs/fuse/fuse_i.h     |  6 +++---

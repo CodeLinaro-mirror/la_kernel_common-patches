@@ -14,17 +14,18 @@ Bug: 170234110
 Signed-off-by: Sangmoon Kim <sangmoon.kim@samsung.com>
 Change-Id: Ib8f14eaa639b2ef959e911d611515868ff9f193d
 (cherry picked from commit 32b242337266a3b8e170b0ddc4bec478d5cf1f94)
+Signed-off-by: Lee Jones <joneslee@google.com>
 ---
- drivers/android/vendor_hooks.c   |  2 ++
+ drivers/android/vendor_hooks.c   |  1 +
  drivers/tty/sysrq.c              |  4 ++++
  include/trace/hooks/sysrqcrash.h | 20 ++++++++++++++++++++
- 3 files changed, 26 insertions(+)
+ 3 files changed, 25 insertions(+)
  create mode 100644 include/trace/hooks/sysrqcrash.h
 
 diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
 --- a/drivers/android/vendor_hooks.c
 +++ b/drivers/android/vendor_hooks.c
-@@ -15,6 +15,7 @@
+@@ -14,6 +14,7 @@
  #include <trace/hooks/mpam.h>
  #include <trace/hooks/wqlockup.h>
  #include <trace/hooks/debug.h>
@@ -32,14 +33,6 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
  #include <trace/hooks/printk.h>
  #include <trace/hooks/epoch.h>
  #include <trace/hooks/cpufreq.h>
-@@ -59,6 +60,7 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_mpam_set);
- EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_find_busiest_group);
- EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_wq_lockup_pool);
- EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_ipi_stop);
-+EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_sysrq_crash);
- EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_dump_throttled_rt_tasks);
- EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_printk_hotplug);
- EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_jiffies_update);
 diff --git a/drivers/tty/sysrq.c b/drivers/tty/sysrq.c
 --- a/drivers/tty/sysrq.c
 +++ b/drivers/tty/sysrq.c

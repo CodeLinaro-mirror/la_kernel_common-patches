@@ -27,6 +27,7 @@ Change-Id: Ifb6719eaa466ab9cc98ab4b02866de16f7c73cbf
 [maennich: folded into this patch:
            ffea51ec1f7a ("ANDROID: vfs: d_canonical_path cleanup #if 0")]
 Signed-off-by: Matthias Maennich <maennich@google.com>
+Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  fs/notify/inotify/inotify_user.c | 16 ++++++++++++++--
  include/linux/dcache.h           |  1 +

@@ -26,6 +26,7 @@ Change-Id: I33f40e424ca967b85d810cdb12c6a2c58e4197b7
            that changes to upstream files are kept separate from the
            Android-specific build files.]
 Signed-off-by: Eric Biggers <ebiggers@google.com>
+Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  Makefile                |  6 ++++--
  scripts/setlocalversion | 26 +++++++++++++++++++++++++-

@@ -11,6 +11,7 @@ Bug: 187861158
 Change-Id: I2ebe8b24318bd5292edc66a94d7109332d478212
 Signed-off-by: Guangming Cao <Guangming.Cao@mediatek.com>
 (cherry picked from commit 15acc8fac61185e8d511dfd485f392e4ad783cf8)
+Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  drivers/android/vendor_hooks.c |  2 ++
  drivers/iommu/dma-iommu.c      |  5 +++++
@@ -20,15 +21,15 @@ Signed-off-by: Guangming Cao <Guangming.Cao@mediatek.com>
 diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
 --- a/drivers/android/vendor_hooks.c
 +++ b/drivers/android/vendor_hooks.c
-@@ -100,6 +100,8 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_ufs_send_tm_command);
+@@ -73,6 +73,8 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_ufs_send_tm_command);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_ufs_check_int_errors);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_cgroup_attach);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_iommu_setup_dma_ops);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_iommu_iovad_alloc_iova);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_iommu_iovad_free_iova);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_ptype_head);
- EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_allow_domain_state);
- EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_cpuidle_psci_enter);
+ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_set_balance_anon_file_reclaim);
+ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_commit_creds);
 diff --git a/drivers/iommu/dma-iommu.c b/drivers/iommu/dma-iommu.c
 --- a/drivers/iommu/dma-iommu.c
 +++ b/drivers/iommu/dma-iommu.c
@@ -61,7 +62,7 @@ diff --git a/drivers/iommu/dma-iommu.c b/drivers/iommu/dma-iommu.c
 diff --git a/include/trace/hooks/iommu.h b/include/trace/hooks/iommu.h
 --- a/include/trace/hooks/iommu.h
 +++ b/include/trace/hooks/iommu.h
-@@ -12,17 +12,19 @@
+@@ -10,17 +10,19 @@
  #include <linux/tracepoint.h>
  #include <trace/hooks/vendor_hooks.h>
  

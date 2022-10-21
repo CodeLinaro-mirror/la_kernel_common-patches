@@ -19,6 +19,7 @@ Bug: 120440300
 Link: https://lore.kernel.org/lkml/20200507181012.29791-1-qperret@google.com/
 Signed-off-by: Quentin Perret <qperret@google.com>
 Change-Id: Ied1c5aba6b692e26776b3e2c050780a67cc5bae1
+Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  Documentation/scheduler/sched-energy.rst |  2 +-
  drivers/cpufreq/cpufreq.c                |  1 -

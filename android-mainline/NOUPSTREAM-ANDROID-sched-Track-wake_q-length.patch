@@ -22,6 +22,7 @@ p->wake_q_head in the wake-up path when it is non-NULL.
 Bug: 173981591
 Signed-off-by: Quentin Perret <qperret@google.com>
 Change-Id: I9a98167face92e70aba847d9f04d0c216065478c
+Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  include/linux/sched.h        | 1 +
  include/linux/sched/wake_q.h | 2 ++

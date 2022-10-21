@@ -12,6 +12,7 @@ want to enable VIRTIO options in GKI if they can be tristate.
 Bug: 175707513
 Change-Id: Ic8f7b0aa0ed6e9c74cda08d96eb30507d6886275
 Signed-off-by: Alistair Delva <adelva@google.com>
+Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  drivers/virtio/Kconfig | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)

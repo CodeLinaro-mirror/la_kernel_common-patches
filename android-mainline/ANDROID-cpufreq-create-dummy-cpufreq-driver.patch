@@ -28,6 +28,7 @@ Signed-off-by: Matthias Maennich <maennich@google.com>
            10852347dc32 ("ANDROID: dummy-cpufreq: fix up 5.6-rc1 API changes").
            Also split the gki_defconfig changes into a separate patch.]
 Signed-off-by: Eric Biggers <ebiggers@google.com>
+Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  drivers/cpufreq/Kconfig         |  9 +++++
  drivers/cpufreq/Makefile        |  2 ++

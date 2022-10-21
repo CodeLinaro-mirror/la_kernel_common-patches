@@ -11,6 +11,7 @@ Bug: 214353193
 Change-Id: I45f8f0404a247b67fd07a6831ff813bbc50fbca2
 Signed-off-by: Georgi Djakov <quic_c_gdjako@quicinc.com>
 Signed-off-by: Lee Jones <lee.jones@linaro.org>
+Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  arch/arm64/mm/dma-mapping.c    | 2 +-
  drivers/android/vendor_hooks.c | 2 +-
@@ -41,7 +42,7 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
 diff --git a/include/trace/hooks/iommu.h b/include/trace/hooks/iommu.h
 --- a/include/trace/hooks/iommu.h
 +++ b/include/trace/hooks/iommu.h
-@@ -14,9 +14,9 @@
+@@ -12,9 +12,9 @@
  
  #if defined(CONFIG_TRACEPOINTS) && defined(CONFIG_ANDROID_VENDOR_HOOKS)
  

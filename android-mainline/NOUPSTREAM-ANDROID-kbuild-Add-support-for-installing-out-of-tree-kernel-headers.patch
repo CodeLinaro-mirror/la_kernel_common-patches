@@ -14,6 +14,7 @@ include $(KBUILD_EXTMODULE).
 Bug: 162332589
 Change-Id: I2e2c7598612bea94267e6a9bc6d0793da53915ac
 Signed-off-by: Elliot Berman <eberman@codeaurora.org>
+Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  Documentation/kbuild/modules.rst | 16 ++++++++
  Makefile                         | 64 ++++++++++++++++++--------------

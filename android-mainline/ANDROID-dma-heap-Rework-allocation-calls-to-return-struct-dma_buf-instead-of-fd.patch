@@ -15,6 +15,7 @@ and add a dma_heap_bufferfd_alloc() function to convert that return a fd.
 Signed-off-by: John Stultz <john.stultz@linaro.org>
 Change-Id: Id6fd7e8471b9555a08bcdf8ca210feb589fa51c1
 Bug: 154341375
+Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  drivers/dma-buf/dma-heap.c | 37 +++++++++++++++++++++++++++----------
  1 file changed, 27 insertions(+), 10 deletions(-)
