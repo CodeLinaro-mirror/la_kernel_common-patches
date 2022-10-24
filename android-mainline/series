@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 521a547ced647 Linux v6.0-rc6
-# Matches android-mainline b587df1dd138b ("Merge tag 'v6.0-rc6' into android-mainline")
+# Matches android-mainline 35b34f288013b ("ANDROID: Enable BUILD_GKI_CERTIFICATION_TOOLS for x86_64 GKI")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -63,6 +63,7 @@ NOUPSTREAM-ANDROID-cpuset-Make-cpusets-restore-on-hotplug.patch
 NOUPSTREAM-ANDROID-sched-Track-wake_q-length.patch
 ANDROID-sched-rt-Add-support-for-rt-sync-wakeups.patch
 ANDROID-add-kernel-sched-android.h.patch
+ANDROID-sched-Re-enable-removed-from-mainline-support-required-for-CPU-Pause.patch
 _____ANNOTATION-uid_sys_stats-support_____.patch
 ANDROID-uid_cputime-Adds-accounting-for-the-cputimes-per-uid.patch
 ANDROID-taskstats-track-fsync-syscalls.patch

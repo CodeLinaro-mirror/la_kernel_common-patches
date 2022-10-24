@@ -2591,7 +2591,7 @@ new file mode 100644
 +		goto failure;
 +
 +	/* Mount FS and release the backing file. */
-+	if (mount_fs(mount_dir, backing_dir, 50) != 0)
++	if (mount_fs(mount_dir, backing_dir, 500) != 0)
 +		goto failure;
 +	free(backing_dir);
 +

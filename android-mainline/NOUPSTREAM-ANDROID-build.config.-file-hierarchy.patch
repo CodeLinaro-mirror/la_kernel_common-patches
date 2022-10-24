@@ -29,7 +29,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  build.config.gki-debug.aarch64    |  3 +++
  build.config.gki-debug.x86_64     |  3 +++
  build.config.gki.aarch64          | 23 +++++++++++++++++++++
- build.config.gki.x86_64           |  9 ++++++++
+ build.config.gki.x86_64           | 11 ++++++++++
  build.config.gki_kasan            | 22 ++++++++++++++++++++
  build.config.gki_kasan.aarch64    |  3 +++
  build.config.gki_kasan.x86_64     |  4 ++++
@@ -39,7 +39,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  build.config.khwasan              | 17 ++++++++++++++++
  build.config.rockpi4              | 21 +++++++++++++++++++
  build.config.x86_64               | 16 +++++++++++++++
- 26 files changed, 286 insertions(+), 7 deletions(-)
+ 26 files changed, 288 insertions(+), 7 deletions(-)
  create mode 100644 android/gki_system_dlkm_modules
  create mode 100644 build.config.aarch64
  create mode 100644 build.config.allmodconfig
@@ -356,13 +356,15 @@ diff --git a/build.config.gki.x86_64 b/build.config.gki.x86_64
 new file mode 100644
 --- /dev/null
 +++ b/build.config.gki.x86_64
-@@ -0,0 +1,9 @@
+@@ -0,0 +1,11 @@
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.common
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.x86_64
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.gki
 +
 +BUILD_SYSTEM_DLKM=1
 +MODULES_LIST=${ROOT_DIR}/${KERNEL_DIR}/android/gki_system_dlkm_modules
++
++BUILD_GKI_CERTIFICATION_TOOLS=1
 +
 +BUILD_GKI_ARTIFACTS=1
 +BUILD_GKI_BOOT_IMG_SIZE=67108864
