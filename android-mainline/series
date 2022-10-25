@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream a1375562c0a87 Linux v6.0-rc7-34-ga1375562c0a87
-# Matches android-mainline bb8cc33c7b8f8 ("Merge a1375562c0a8 ("Merge tag 'x86_urgent_for_v6.0-rc8' of git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip") into android-mainline")
+# Applies onto upstream 49c13ed0316d5 Linux v6.0-rc7-68-g49c13ed0316d5
+# Matches android-mainline 21573a40d7c35 ("Merge 49c13ed0316d ("Merge tag 'soc-fixes-6.0-rc7' of git://git.kernel.org/pub/scm/linux/kernel/git/soc/soc") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
