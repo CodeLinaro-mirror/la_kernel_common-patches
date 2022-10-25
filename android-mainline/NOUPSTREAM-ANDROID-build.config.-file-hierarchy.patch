@@ -13,7 +13,6 @@ Signed-off-by: Lee Jones <lee.jones@linaro.org>
 Change-Id: I273c3968b70daaf60fd01106fb388475a8645c97
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
- BUILD.bazel                       |  8 +-------
  android/gki_system_dlkm_modules   |  2 ++
  build.config.aarch64              | 16 +++++++++++++++
  build.config.allmodconfig         | 13 ++++++++++++
@@ -39,7 +38,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  build.config.khwasan              | 17 ++++++++++++++++
  build.config.rockpi4              | 21 +++++++++++++++++++
  build.config.x86_64               | 16 +++++++++++++++
- 26 files changed, 288 insertions(+), 7 deletions(-)
+ 25 files changed, 287 insertions(+)
  create mode 100644 android/gki_system_dlkm_modules
  create mode 100644 build.config.aarch64
  create mode 100644 build.config.allmodconfig
@@ -66,52 +65,6 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  create mode 100644 build.config.rockpi4
  create mode 100644 build.config.x86_64
 
-diff --git a/BUILD.bazel b/BUILD.bazel
---- a/BUILD.bazel
-+++ b/BUILD.bazel
-@@ -17,7 +17,6 @@ package(
-     ],
- )
- 
--load("//build/kernel/kleaf:constants.bzl", "aarch64_gz_outs")
- load("//build/kernel/kleaf:common_kernels.bzl", "define_common_kernels", "define_db845c")
- 
- define_common_kernels(target_configs = {
-@@ -38,7 +37,7 @@ define_common_kernels(target_configs = {
- # Sync with build.config.db845c
- define_db845c(
-     name = "db845c",
--    outs = aarch64_gz_outs + [
-+    outs = [
-         "arch/arm64/boot/dts/qcom/qrb5165-rb5.dtb",
-         "arch/arm64/boot/dts/qcom/sdm845-db845c.dtb",
-         "arch/arm64/boot/dts/qcom/sm8450-qrd.dtb",
-@@ -48,8 +47,6 @@ define_db845c(
-         "crypto/michael_mic.ko",
-         "drivers/base/regmap/regmap-sdw.ko",
-         "drivers/base/regmap/regmap-slimbus.ko",
--        # TODO(b/233404531): Remove zram.ko when db845c is a mixed build
--        "drivers/block/zram/zram.ko",
-         "drivers/bus/mhi/host/mhi.ko",
-         "drivers/clk/qcom/clk-qcom.ko",
-         "drivers/clk/qcom/clk-rpmh.ko",
-@@ -109,7 +106,6 @@ define_db845c(
-         "drivers/mmc/host/cqhci.ko",
-         "drivers/mmc/host/sdhci-msm.ko",
-         "drivers/net/can/spi/mcp251xfd/mcp251xfd.ko",
--        "drivers/net/usb/ax88179_178a.ko",
-         "drivers/net/wireless/ath/ath.ko",
-         "drivers/net/wireless/ath/ath10k/ath10k_core.ko",
-         "drivers/net/wireless/ath/ath10k/ath10k_pci.ko",
-@@ -195,8 +191,6 @@ define_db845c(
-         "drivers/usb/typec/qcom-pmic-typec.ko",
-         "drivers/watchdog/pm8916_wdt.ko",
-         "drivers/watchdog/qcom-wdt.ko",
--        # TODO(b/233404531): Remove zsmalloc.ko when db845c is a mixed build
--        "mm/zsmalloc.ko",
-         "net/qrtr/qrtr.ko",
-         "net/qrtr/qrtr-mhi.ko",
-         "net/qrtr/qrtr-smd.ko",
 diff --git a/android/gki_system_dlkm_modules b/android/gki_system_dlkm_modules
 new file mode 100644
 --- /dev/null
