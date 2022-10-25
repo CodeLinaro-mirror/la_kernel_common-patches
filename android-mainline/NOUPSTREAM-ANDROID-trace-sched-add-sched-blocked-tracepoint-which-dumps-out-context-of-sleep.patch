@@ -65,7 +65,7 @@ diff --git a/include/trace/events/sched.h b/include/trace/events/sched.h
 diff --git a/kernel/sched/core.c b/kernel/sched/core.c
 --- a/kernel/sched/core.c
 +++ b/kernel/sched/core.c
-@@ -4112,6 +4112,9 @@ try_to_wake_up(struct task_struct *p, unsigned int state, int wake_flags)
+@@ -4113,6 +4113,9 @@ try_to_wake_up(struct task_struct *p, unsigned int state, int wake_flags)
  	if (READ_ONCE(p->on_rq) && ttwu_runnable(p, wake_flags))
  		goto unlock;
  

@@ -40,7 +40,7 @@ diff --git a/include/linux/sched.h b/include/linux/sched.h
 diff --git a/kernel/sched/core.c b/kernel/sched/core.c
 --- a/kernel/sched/core.c
 +++ b/kernel/sched/core.c
-@@ -2365,8 +2365,8 @@ struct set_affinity_pending {
+@@ -2366,8 +2366,8 @@ struct set_affinity_pending {
   * So we race with normal scheduler movements, but that's OK, as long
   * as the task is no longer on this CPU.
   */
@@ -51,7 +51,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  {
  	/* Affinity changed (again). */
  	if (!is_cpu_allowed(p, dest_cpu))
-@@ -2377,6 +2377,7 @@ static struct rq *__migrate_task(struct rq *rq, struct rq_flags *rf,
+@@ -2378,6 +2378,7 @@ static struct rq *__migrate_task(struct rq *rq, struct rq_flags *rf,
  
  	return rq;
  }
@@ -59,7 +59,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  /*
   * migration_cpu_stop - this will be executed by a highprio stopper thread
-@@ -3409,7 +3410,7 @@ EXPORT_SYMBOL_GPL(kick_process);
+@@ -3410,7 +3411,7 @@ EXPORT_SYMBOL_GPL(kick_process);
   * select_task_rq() below may allow selection of !active CPUs in order
   * to satisfy the above rules.
   */
@@ -68,7 +68,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  {
  	int nid = cpu_to_node(cpu);
  	const struct cpumask *nodemask = NULL;
-@@ -3479,6 +3480,7 @@ static int select_fallback_rq(int cpu, struct task_struct *p)
+@@ -3480,6 +3481,7 @@ static int select_fallback_rq(int cpu, struct task_struct *p)
  
  	return dest_cpu;
  }
@@ -76,7 +76,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  /*
   * The caller (fork, wakeup) owns p->pi_lock, ->cpus_ptr is stable.
-@@ -9112,6 +9114,24 @@ void idle_task_exit(void)
+@@ -9113,6 +9115,24 @@ void idle_task_exit(void)
  	/* finish_cpu(), as ran on the BP, will clean up the active_mm state */
  }
  
