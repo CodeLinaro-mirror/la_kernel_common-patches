@@ -12,6 +12,9 @@ maintenance to a range within the dma-buf.
 
 [CPNOTE: 06/07/21] Lee: Pinged the bug for the upstream plan
 
+Squash:
+  ANDROID: dma/debug: fix warning of check_sync
+
 Bug: 133508579
 Test: ion-unit-tests
 Change-Id: Icce61fc21b1542f5248daea34f713184449a62c3
@@ -21,7 +24,8 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  drivers/dma-buf/dma-buf.c | 39 ++++++++++++++++++++++++
  include/linux/dma-buf.h   | 63 +++++++++++++++++++++++++++++++++++++++
- 2 files changed, 102 insertions(+)
+ kernel/dma/debug.c        |  5 ++--
+ 3 files changed, 105 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/dma-buf/dma-buf.c b/drivers/dma-buf/dma-buf.c
 --- a/drivers/dma-buf/dma-buf.c
@@ -168,3 +172,20 @@ diff --git a/include/linux/dma-buf.h b/include/linux/dma-buf.h
  
  int dma_buf_mmap(struct dma_buf *, struct vm_area_struct *,
  		 unsigned long);
+diff --git a/kernel/dma/debug.c b/kernel/dma/debug.c
+--- a/kernel/dma/debug.c
++++ b/kernel/dma/debug.c
+@@ -1134,10 +1134,11 @@ static void check_sync(struct device *dev,
+ 				dir2name[entry->direction],
+ 				dir2name[ref->direction]);
+ 
++	/* sg list count can be less than map count when partial cache sync */
+ 	if (ref->sg_call_ents && ref->type == dma_debug_sg &&
+-	    ref->sg_call_ents != entry->sg_call_ents) {
++	    ref->sg_call_ents > entry->sg_call_ents) {
+ 		err_printk(ref->dev, entry, "device driver syncs "
+-			   "DMA sg list with different entry count "
++			   "DMA sg list count larger than map count "
+ 			   "[map count=%d] [sync count=%d]\n",
+ 			   entry->sg_call_ents, ref->sg_call_ents);
+ 	}
