@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 987a926c1d8a4 Linux v6.0-rc7-132-g987a926c1d8a4
-# Matches android-mainline 21455112cc955 ("BACKPORT: FROMLIST: dma-heap: Let dma heap use dma_map_attrs to map & unmap iova")
+# Applies onto upstream ffb4d94b43146 Linux v6.0-rc7-220-gffb4d94b43146
+# Matches android-mainline 7105687d1fb2e ("Merge ffb4d94b4314 ("Merge tag 'drm-fixes-2022-10-01' of git://anongit.freedesktop.org/drm/drm") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
