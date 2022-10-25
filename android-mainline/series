@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 987a926c1d8a4 Linux v6.0-rc7-132-g987a926c1d8a4
-# Matches android-mainline 41d6da83ffdd8 ("Merge 987a926c1d8a ("Merge tag 'pull-fixes' of git://git.kernel.org/pub/scm/linux/kernel/git/viro/vfs") into android-mainline")
+# Matches android-mainline 21455112cc955 ("BACKPORT: FROMLIST: dma-heap: Let dma heap use dma_map_attrs to map & unmap iova")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -29,6 +29,7 @@ FROMLIST-sign-file-Use-OpenSSL-provided-define-to-compile-out-deprecated-APIs.pa
 FROMLIST-kbuild-install-the-modules.order-for-external-modules.patch
 FROMLIST-fuse-give-wakeup-hints-to-the-scheduler.patch
 FROMLIST-fortify-Fix-__compiletime_strlen-under-UBSAN_BOUNDS_LOCAL.patch
+BACKPORT-FROMLIST-dma-heap-Let-dma-heap-use-dma_map_attrs-to-map-unmap-iova.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 ANDROID-binder-fold-common-setup-of-node_prio.patch
