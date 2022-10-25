@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 4fe89d07dcc28 Linux v6.0
-# Matches android-mainline ebc9828af6ce2 ("ANDROID: GKI: Change UCLAMP_BUCKETS_COUNT to 20")
+# Applies onto upstream dda0ba40da682 Linux v6.0-59-gdda0ba40da682
+# Matches android-mainline 57064bd56323c ("Merge dda0ba40da68 ("Merge tag 'nolibc.2022.09.30a' of git://git.kernel.org/pub/scm/linux/kernel/git/paulmck/linux-rcu") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
