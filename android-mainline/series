@@ -1,9 +1,9 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream c79e6fa98ca86 Linux v6.0-312-gc79e6fa98ca86
-# Matches android-mainline b9921d28f2a13 ("UPSTREAM: thermal/core: Add a check before calling set_trip_temp()")
-# Status: Untested
+# Applies onto upstream 8aebac82933ff Linux v6.0-400-g8aebac82933ff
+# Matches android-mainline 701ec6af524e6 ("Merge 8aebac82933f ("Merge tag 'rust-v6.1-rc1' of https://github.com/Rust-for-Linux/linux") into android-mainline")
+# Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch
