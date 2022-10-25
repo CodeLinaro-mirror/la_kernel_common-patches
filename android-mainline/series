@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream c3e0e1e23c704 Linux v6.0-rc7-81-gc3e0e1e23c704
-# Matches android-mainline a937dcef6c196 ("Merge c3e0e1e23c70 ("Merge tag 'irq_urgent_for_v6.0' of git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip") into android-mainline")
+# Applies onto upstream 987a926c1d8a4 Linux v6.0-rc7-132-g987a926c1d8a4
+# Matches android-mainline 41d6da83ffdd8 ("Merge 987a926c1d8a ("Merge tag 'pull-fixes' of git://git.kernel.org/pub/scm/linux/kernel/git/viro/vfs") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
