@@ -22,16 +22,16 @@ Change-Id: I2f06b2b79dbcbf197cb23d68b3c2f6786191e19d
 Signed-off-by: Matthias Maennich <maennich@google.com>
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
- BUILD.bazel | 235 ++++++++++++++++++++++++++++++++++++++++++++++++++++
+ BUILD.bazel | 234 ++++++++++++++++++++++++++++++++++++++++++++++++++++
  Makefile    |   4 +
- 2 files changed, 239 insertions(+)
+ 2 files changed, 238 insertions(+)
  create mode 100644 BUILD.bazel
 
 diff --git a/BUILD.bazel b/BUILD.bazel
 new file mode 100644
 --- /dev/null
 +++ b/BUILD.bazel
-@@ -0,0 +1,235 @@
+@@ -0,0 +1,234 @@
 +# Copyright (C) 2021 The Android Open Source Project
 +#
 +# Licensed under the Apache License, Version 2.0 (the "License");
@@ -82,7 +82,6 @@ new file mode 100644
 +        "crypto/michael_mic.ko",
 +        "drivers/base/regmap/regmap-sdw.ko",
 +        "drivers/base/regmap/regmap-slimbus.ko",
-+        "drivers/base/regmap/regmap-spmi.ko",
 +        # TODO(b/233404531): Remove zram.ko when db845c is a mixed build
 +        "drivers/block/zram/zram.ko",
 +        "drivers/bus/mhi/host/mhi.ko",

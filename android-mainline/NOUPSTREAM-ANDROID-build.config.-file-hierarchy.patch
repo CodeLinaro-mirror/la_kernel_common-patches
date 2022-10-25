@@ -86,16 +86,16 @@ diff --git a/BUILD.bazel b/BUILD.bazel
          "arch/arm64/boot/dts/qcom/qrb5165-rb5.dtb",
          "arch/arm64/boot/dts/qcom/sdm845-db845c.dtb",
          "arch/arm64/boot/dts/qcom/sm8450-qrd.dtb",
-@@ -49,8 +48,6 @@ define_db845c(
+@@ -48,8 +47,6 @@ define_db845c(
+         "crypto/michael_mic.ko",
          "drivers/base/regmap/regmap-sdw.ko",
          "drivers/base/regmap/regmap-slimbus.ko",
-         "drivers/base/regmap/regmap-spmi.ko",
 -        # TODO(b/233404531): Remove zram.ko when db845c is a mixed build
 -        "drivers/block/zram/zram.ko",
          "drivers/bus/mhi/host/mhi.ko",
          "drivers/clk/qcom/clk-qcom.ko",
          "drivers/clk/qcom/clk-rpmh.ko",
-@@ -110,7 +107,6 @@ define_db845c(
+@@ -109,7 +106,6 @@ define_db845c(
          "drivers/mmc/host/cqhci.ko",
          "drivers/mmc/host/sdhci-msm.ko",
          "drivers/net/can/spi/mcp251xfd/mcp251xfd.ko",
@@ -103,7 +103,7 @@ diff --git a/BUILD.bazel b/BUILD.bazel
          "drivers/net/wireless/ath/ath.ko",
          "drivers/net/wireless/ath/ath10k/ath10k_core.ko",
          "drivers/net/wireless/ath/ath10k/ath10k_pci.ko",
-@@ -196,8 +192,6 @@ define_db845c(
+@@ -195,8 +191,6 @@ define_db845c(
          "drivers/usb/typec/qcom-pmic-typec.ko",
          "drivers/watchdog/pm8916_wdt.ko",
          "drivers/watchdog/qcom-wdt.ko",

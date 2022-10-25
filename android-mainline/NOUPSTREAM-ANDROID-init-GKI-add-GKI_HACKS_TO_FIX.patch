@@ -21,8 +21,8 @@ Signed-off-by: Lee Jones <lee.jones@linaro.org>
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  init/Kconfig     |   2 +
- init/Kconfig.gki | 274 +++++++++++++++++++++++++++++++++++++++++++++++
- 2 files changed, 276 insertions(+)
+ init/Kconfig.gki | 276 +++++++++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 278 insertions(+)
  create mode 100644 init/Kconfig.gki
 
 diff --git a/init/Kconfig b/init/Kconfig
@@ -38,7 +38,7 @@ diff --git a/init/Kconfig.gki b/init/Kconfig.gki
 new file mode 100644
 --- /dev/null
 +++ b/init/Kconfig.gki
-@@ -0,0 +1,274 @@
+@@ -0,0 +1,276 @@
 +config GKI_HIDDEN_DRM_CONFIGS
 +	bool "Hidden DRM configs needed for GKI"
 +	select DRM_KMS_HELPER if (HAS_IOMEM && DRM)
@@ -65,6 +65,8 @@ new file mode 100644
 +	bool "Hidden Regmap configs needed for GKI"
 +	select REGMAP_IRQ
 +	select REGMAP_MMIO
++	select REGMAP_SPMI
++	select SPMI
 +	help
 +	  Dummy config option used to enable hidden regmap configs.
 +	  These are normally selected implicitly when a module
