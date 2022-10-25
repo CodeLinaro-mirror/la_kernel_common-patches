@@ -22,16 +22,16 @@ Change-Id: I2f06b2b79dbcbf197cb23d68b3c2f6786191e19d
 Signed-off-by: Matthias Maennich <maennich@google.com>
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
- BUILD.bazel | 236 ++++++++++++++++++++++++++++++++++++++++++++++++++++
+ BUILD.bazel | 237 ++++++++++++++++++++++++++++++++++++++++++++++++++++
  Makefile    |   4 +
- 2 files changed, 240 insertions(+)
+ 2 files changed, 241 insertions(+)
  create mode 100644 BUILD.bazel
 
 diff --git a/BUILD.bazel b/BUILD.bazel
 new file mode 100644
 --- /dev/null
 +++ b/BUILD.bazel
-@@ -0,0 +1,236 @@
+@@ -0,0 +1,237 @@
 +# Copyright (C) 2021 The Android Open Source Project
 +#
 +# Licensed under the Apache License, Version 2.0 (the "License");
@@ -106,6 +106,7 @@ new file mode 100644
 +        "drivers/cpufreq/qcom-cpufreq-hw.ko",
 +        "drivers/dma-buf/heaps/system_heap.ko",
 +        "drivers/dma/qcom/bam_dma.ko",
++        "drivers/dma/qcom/gpi.ko",
 +        "drivers/extcon/extcon-usb-gpio.ko",
 +        "drivers/firmware/qcom-scm.ko",
 +        "drivers/gpio/gpio-wcd934x.ko",

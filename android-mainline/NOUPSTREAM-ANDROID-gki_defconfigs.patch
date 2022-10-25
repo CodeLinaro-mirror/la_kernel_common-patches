@@ -22,10 +22,10 @@ Signed-off-by: Lee Jones <lee.jones@linaro.org>
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  arch/arm64/configs/16k_gki.fragment    |   3 +
- arch/arm64/configs/db845c_gki.fragment |  10 +-
- arch/arm64/configs/gki_defconfig       | 680 +++++++++++++++++++++++++
- arch/x86/configs/gki_defconfig         | 618 ++++++++++++++++++++++
- 4 files changed, 1309 insertions(+), 2 deletions(-)
+ arch/arm64/configs/db845c_gki.fragment |  11 +-
+ arch/arm64/configs/gki_defconfig       | 682 +++++++++++++++++++++++++
+ arch/x86/configs/gki_defconfig         | 620 ++++++++++++++++++++++
+ 4 files changed, 1314 insertions(+), 2 deletions(-)
  create mode 100644 arch/arm64/configs/16k_gki.fragment
  create mode 100644 arch/arm64/configs/gki_defconfig
  create mode 100644 arch/x86/configs/gki_defconfig
@@ -50,7 +50,15 @@ diff --git a/arch/arm64/configs/db845c_gki.fragment b/arch/arm64/configs/db845c_
  CONFIG_INPUT_PM8941_PWRKEY=m
  CONFIG_SERIAL_MSM=m
  CONFIG_I2C_QCOM_GENI=m
-@@ -282,6 +282,7 @@ CONFIG_ATH11K=m
+@@ -111,6 +111,7 @@ CONFIG_SND_SOC_WCD9335=m
+ CONFIG_SND_SOC_WCD934X=m
+ CONFIG_SND_SOC_WSA881X=m
+ CONFIG_QCOM_BAM_DMA=m
++CONFIG_QCOM_GPI_DMA=m
+ CONFIG_SPMI_PMIC_CLKDIV=m
+ CONFIG_SOUNDWIRE=m
+ CONFIG_SOUNDWIRE_QCOM=m
+@@ -282,6 +283,7 @@ CONFIG_ATH11K=m
  CONFIG_ATH11K_AHB=m
  CONFIG_ATH11K_PCI=m
  CONFIG_PINCTRL_SM8250=m
@@ -58,7 +66,7 @@ diff --git a/arch/arm64/configs/db845c_gki.fragment b/arch/arm64/configs/db845c_
  CONFIG_PINCTRL_LPASS_LPI=m
  CONFIG_QCOM_SPMI_ADC_TM5=m
  CONFIG_MFD_QCOM_QCA639X=m
-@@ -292,7 +293,6 @@ CONFIG_SND_SOC_SM8250=m
+@@ -292,7 +294,6 @@ CONFIG_SND_SOC_SM8250=m
  CONFIG_SND_SOC_LPASS_WSA_MACRO=m
  CONFIG_SND_SOC_LPASS_VA_MACRO=m
  CONFIG_TYPEC_QCOM_PMIC=m
@@ -66,7 +74,7 @@ diff --git a/arch/arm64/configs/db845c_gki.fragment b/arch/arm64/configs/db845c_
  CONFIG_LEDS_QCOM_LPG=m
  CONFIG_SM_GPUCC_8250=m
  CONFIG_SM_DISPCC_8250=m
-@@ -301,3 +301,9 @@ CONFIG_CLK_GFM_LPASS_SM8250=m
+@@ -301,3 +302,9 @@ CONFIG_CLK_GFM_LPASS_SM8250=m
  CONFIG_PHY_QCOM_USB_SNPS_FEMTO_V2=m
  CONFIG_INTERCONNECT_QCOM_SM8250=m
  CONFIG_CRYPTO_MICHAEL_MIC=m
@@ -80,7 +88,7 @@ diff --git a/arch/arm64/configs/gki_defconfig b/arch/arm64/configs/gki_defconfig
 new file mode 100644
 --- /dev/null
 +++ b/arch/arm64/configs/gki_defconfig
-@@ -0,0 +1,680 @@
+@@ -0,0 +1,682 @@
 +CONFIG_UAPI_HEADER_TEST=y
 +CONFIG_LOCALVERSION="-mainline"
 +CONFIG_AUDIT=y
@@ -160,6 +168,7 @@ new file mode 100644
 +CONFIG_KVM=y
 +CONFIG_CRYPTO_SHA2_ARM64_CE=y
 +CONFIG_CRYPTO_SHA512_ARM64_CE=y
++CONFIG_CRYPTO_POLYVAL_ARM64_CE=y
 +CONFIG_CRYPTO_AES_ARM64_CE_BLK=y
 +CONFIG_KPROBES=y
 +CONFIG_JUMP_LABEL=y
@@ -717,6 +726,7 @@ new file mode 100644
 +CONFIG_INIT_ON_ALLOC_DEFAULT_ON=y
 +CONFIG_CRYPTO_CHACHA20POLY1305=y
 +CONFIG_CRYPTO_ADIANTUM=y
++CONFIG_CRYPTO_HCTR2=y
 +CONFIG_CRYPTO_XCBC=y
 +CONFIG_CRYPTO_BLAKE2B=y
 +CONFIG_CRYPTO_MD5=y
@@ -765,7 +775,7 @@ diff --git a/arch/x86/configs/gki_defconfig b/arch/x86/configs/gki_defconfig
 new file mode 100644
 --- /dev/null
 +++ b/arch/x86/configs/gki_defconfig
-@@ -0,0 +1,618 @@
+@@ -0,0 +1,620 @@
 +CONFIG_UAPI_HEADER_TEST=y
 +CONFIG_LOCALVERSION="-mainline"
 +CONFIG_KERNEL_LZ4=y
@@ -1341,8 +1351,10 @@ new file mode 100644
 +CONFIG_INIT_ON_ALLOC_DEFAULT_ON=y
 +CONFIG_CRYPTO_CHACHA20POLY1305=y
 +CONFIG_CRYPTO_ADIANTUM=y
++CONFIG_CRYPTO_HCTR2=y
 +CONFIG_CRYPTO_XCBC=y
 +CONFIG_CRYPTO_BLAKE2B=y
++CONFIG_CRYPTO_POLYVAL_CLMUL_NI=y
 +CONFIG_CRYPTO_MD5=y
 +CONFIG_CRYPTO_SHA256_SSSE3=y
 +CONFIG_CRYPTO_SHA512_SSSE3=y
