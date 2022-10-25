@@ -556,7 +556,7 @@ diff --git a/fs/overlayfs/super.c b/fs/overlayfs/super.c
  		default:
  			pr_err("unrecognized mount option \"%s\" or missing value\n",
  					p);
-@@ -2146,7 +2167,6 @@ static int ovl_fill_super(struct super_block *sb, void *data, int silent)
+@@ -2159,7 +2180,6 @@ static int ovl_fill_super(struct super_block *sb, void *data, int silent)
  	kfree(splitlower);
  
  	sb->s_root = root_dentry;
