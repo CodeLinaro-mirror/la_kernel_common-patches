@@ -178,7 +178,7 @@ diff --git a/kernel/module/internal.h b/kernel/module/internal.h
 diff --git a/kernel/module/main.c b/kernel/module/main.c
 --- a/kernel/module/main.c
 +++ b/kernel/module/main.c
-@@ -1251,6 +1251,14 @@ static int verify_exported_symbols(struct module *mod)
+@@ -1247,6 +1247,14 @@ static int verify_exported_symbols(struct module *mod)
  				.name	= kernel_symbol_name(s),
  				.gplok	= true,
  			};
@@ -193,7 +193,7 @@ diff --git a/kernel/module/main.c b/kernel/module/main.c
  			if (find_symbol(&fsa)) {
  				pr_err("%s: exports duplicate symbol %s"
  				       " (owned by %s)\n",
-@@ -1318,6 +1326,13 @@ static int simplify_symbols(struct module *mod, const struct load_info *info)
+@@ -1314,6 +1322,13 @@ static int simplify_symbols(struct module *mod, const struct load_info *info)
  			break;
  
  		case SHN_UNDEF:
@@ -207,7 +207,7 @@ diff --git a/kernel/module/main.c b/kernel/module/main.c
  			ksym = resolve_symbol_wait(mod, info, name);
  			/* Ok if resolved.  */
  			if (ksym && !IS_ERR(ksym)) {
-@@ -2752,6 +2767,8 @@ static int load_module(struct load_info *info, const char __user *uargs,
+@@ -2747,6 +2762,8 @@ static int load_module(struct load_info *info, const char __user *uargs,
  			       "kernel\n", mod->name);
  		add_taint_module(mod, TAINT_UNSIGNED_MODULE, LOCKDEP_STILL_OK);
  	}
