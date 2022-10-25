@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream d0989d01c66fe Linux v6.0-454-gd0989d01c66fe
-# Matches android-mainline 87b53c4727228 ("Merge d0989d01c66f ("Merge tag 'hardening-v6.1-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/kees/linux") into android-mainline")
+# Applies onto upstream da380aefdd185 Linux v6.0-478-gda380aefdd185
+# Matches android-mainline dfe4f0244e000 ("Merge da380aefdd18 ("Merge tag 'pull-fixes' of git://git.kernel.org/pub/scm/linux/kernel/git/viro/vfs") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
