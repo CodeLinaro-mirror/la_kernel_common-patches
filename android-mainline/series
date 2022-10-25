@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 865dad2022c52 Linux v6.0-426-g865dad2022c52
-# Matches android-mainline 1567e57cb67e5 ("Revert "ANDROID: arm64: smp: fix Lockdep warning: RCU used illegally from idle CPU."")
+# Applies onto upstream d0989d01c66fe Linux v6.0-454-gd0989d01c66fe
+# Matches android-mainline 87b53c4727228 ("Merge d0989d01c66f ("Merge tag 'hardening-v6.1-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/kees/linux") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -28,7 +28,6 @@ ONHOLD-FROMLIST-dma-buf-system_heap-Add-a-system-uncached-heap-re-using-the-syst
 FROMLIST-sign-file-Use-OpenSSL-provided-define-to-compile-out-deprecated-APIs.patch
 FROMLIST-kbuild-install-the-modules.order-for-external-modules.patch
 FROMLIST-fuse-give-wakeup-hints-to-the-scheduler.patch
-FROMLIST-fortify-Fix-__compiletime_strlen-under-UBSAN_BOUNDS_LOCAL.patch
 BACKPORT-FROMLIST-dma-heap-Let-dma-heap-use-dma_map_attrs-to-map-unmap-iova.patch
 UPSTREAM-thermal-core-Add-a-check-before-calling-set_trip_temp.patch
 _____ANNOTATION-binder-changes_____.patch
