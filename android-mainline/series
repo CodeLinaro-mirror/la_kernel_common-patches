@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream b357fd1c2afc1 Linux v6.0-rc7-239-gb357fd1c2afc1
-# Matches android-mainline 0bdc4b500598c ("Merge b357fd1c2afc ("Merge tag 'usb-6.0-final' of git://git.kernel.org/pub/scm/linux/kernel/git/gregkh/usb") into android-mainline")
+# Applies onto upstream 4fe89d07dcc28 Linux v6.0
+# Matches android-mainline c2c77ac4036a2 ("Merge tag 'v6.0' into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
