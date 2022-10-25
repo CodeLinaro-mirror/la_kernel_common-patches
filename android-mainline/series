@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream dc164f4fb00a0 Linux v6.0-rc6-45-gdc164f4fb00a0
-# Matches android-mainline c5a38e7ab5625 ("ANDROID: GKI: Build-in REGMAP_SPMI")
+# Applies onto upstream a63f2e7cb1107 Linux v6.0-rc6-286-ga63f2e7cb1107
+# Matches android-mainline 5e696350d832c ("Merge a63f2e7cb110 ("Merge tag 'arm64-fixes' of git://git.kernel.org/pub/scm/linux/kernel/git/arm64/linux") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
