@@ -28,6 +28,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  build.config.gki-debug.aarch64    |  3 +++
  build.config.gki-debug.x86_64     |  3 +++
  build.config.gki.aarch64          | 23 +++++++++++++++++++++
+ build.config.gki.aarch64.16k      |  5 +++++
  build.config.gki.x86_64           | 11 ++++++++++
  build.config.gki_kasan            | 22 ++++++++++++++++++++
  build.config.gki_kasan.aarch64    |  3 +++
@@ -38,7 +39,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  build.config.khwasan              | 17 ++++++++++++++++
  build.config.rockpi4              | 21 +++++++++++++++++++
  build.config.x86_64               | 16 +++++++++++++++
- 25 files changed, 287 insertions(+)
+ 26 files changed, 292 insertions(+)
  create mode 100644 android/gki_system_dlkm_modules
  create mode 100644 build.config.aarch64
  create mode 100644 build.config.allmodconfig
@@ -54,6 +55,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  create mode 100644 build.config.gki-debug.aarch64
  create mode 100644 build.config.gki-debug.x86_64
  create mode 100644 build.config.gki.aarch64
+ create mode 100644 build.config.gki.aarch64.16k
  create mode 100644 build.config.gki.x86_64
  create mode 100644 build.config.gki_kasan
  create mode 100644 build.config.gki_kasan.aarch64
@@ -305,6 +307,16 @@ new file mode 100644
 +BUILD_GKI_BOOT_IMG_SIZE=67108864
 +BUILD_GKI_BOOT_IMG_GZ_SIZE=47185920
 +BUILD_GKI_BOOT_IMG_LZ4_SIZE=53477376
+diff --git a/build.config.gki.aarch64.16k b/build.config.gki.aarch64.16k
+new file mode 100644
+--- /dev/null
++++ b/build.config.gki.aarch64.16k
+@@ -0,0 +1,5 @@
++. ${ROOT_DIR}/${KERNEL_DIR}/build.config.gki.aarch64
++
++DEFCONFIG=16k_gki_defconfig
++PRE_DEFCONFIG_CMDS="mkdir -p \${OUT_DIR}/arch/arm64/configs/ && cat ${ROOT_DIR}/${KERNEL_DIR}/arch/arm64/configs/gki_defconfig ${ROOT_DIR}/${KERNEL_DIR}/arch/arm64/configs/16k_gki.fragment > \${OUT_DIR}/arch/arm64/configs/${DEFCONFIG};"
++POST_DEFCONFIG_CMDS=""
 diff --git a/build.config.gki.x86_64 b/build.config.gki.x86_64
 new file mode 100644
 --- /dev/null

@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 4fe89d07dcc28 Linux v6.0
-# Matches android-mainline c2c77ac4036a2 ("Merge tag 'v6.0' into android-mainline")
+# Matches android-mainline ebc9828af6ce2 ("ANDROID: GKI: Change UCLAMP_BUCKETS_COUNT to 20")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
