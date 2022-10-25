@@ -190,7 +190,7 @@ diff --git a/drivers/base/power/wakeup.c b/drivers/base/power/wakeup.c
  	}
  
  	return ret || atomic_read(&pm_abort_suspend) > 0;
-@@ -946,8 +985,21 @@ void pm_system_irq_wakeup(unsigned int irq_number)
+@@ -948,8 +987,21 @@ void pm_system_irq_wakeup(unsigned int irq_number)
  
  	raw_spin_unlock_irqrestore(&wakeup_irq_lock, flags);
  

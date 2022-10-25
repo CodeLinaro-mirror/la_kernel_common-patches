@@ -27,7 +27,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 diff --git a/drivers/cpuidle/governor.c b/drivers/cpuidle/governor.c
 --- a/drivers/cpuidle/governor.c
 +++ b/drivers/cpuidle/governor.c
-@@ -102,6 +102,7 @@ int cpuidle_register_governor(struct cpuidle_governor *gov)
+@@ -101,6 +101,7 @@ int cpuidle_register_governor(struct cpuidle_governor *gov)
  
  	return ret;
  }
@@ -35,7 +35,7 @@ diff --git a/drivers/cpuidle/governor.c b/drivers/cpuidle/governor.c
  
  /**
   * cpuidle_governor_latency_req - Compute a latency constraint for CPU
-@@ -118,3 +119,4 @@ s64 cpuidle_governor_latency_req(unsigned int cpu)
+@@ -117,3 +118,4 @@ s64 cpuidle_governor_latency_req(unsigned int cpu)
  
  	return (s64)device_req * NSEC_PER_USEC;
  }
