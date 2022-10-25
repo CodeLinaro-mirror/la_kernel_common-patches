@@ -2,8 +2,8 @@
 # android-mainline patches
 #
 # Applies onto upstream c79e6fa98ca86 Linux v6.0-312-gc79e6fa98ca86
-# Matches android-mainline 6cfcfd0672641 ("ANDROID: db845c_gki: Enable QCOM_GPI_DMA=m")
-# Status: Tested
+# Matches android-mainline b9921d28f2a13 ("UPSTREAM: thermal/core: Add a check before calling set_trip_temp()")
+# Status: Untested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch
@@ -30,6 +30,7 @@ FROMLIST-kbuild-install-the-modules.order-for-external-modules.patch
 FROMLIST-fuse-give-wakeup-hints-to-the-scheduler.patch
 FROMLIST-fortify-Fix-__compiletime_strlen-under-UBSAN_BOUNDS_LOCAL.patch
 BACKPORT-FROMLIST-dma-heap-Let-dma-heap-use-dma_map_attrs-to-map-unmap-iova.patch
+UPSTREAM-thermal-core-Add-a-check-before-calling-set_trip_temp.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 ANDROID-binder-fold-common-setup-of-node_prio.patch
