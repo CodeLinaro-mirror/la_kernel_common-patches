@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 9bf445b65dd7d Linux v6.0-635-g9bf445b65dd7d
-# Matches android-mainline 4ffc10b0247c1 ("Merge 9bf445b65dd7 ("Merge tag 'x86_paravirt_for_v6.1_rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip") into android-mainline")
+# Applies onto upstream c645c11a2dba1 Linux v6.0-675-gc645c11a2dba1
+# Matches android-mainline b6cf789867d42 ("Merge c645c11a2dba ("Merge tag 'audit-pr-20221003' of git://git.kernel.org/pub/scm/linux/kernel/git/pcmoore/audit") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
