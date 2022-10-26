@@ -38,12 +38,12 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  fs/crypto/fscrypt_private.h  | 73 +++++++++++++++++++++++++++++----
  fs/crypto/hkdf.c             |  4 +-
- fs/crypto/inline_crypt.c     | 64 +++++++++++++++++++++++++++--
+ fs/crypto/inline_crypt.c     | 59 +++++++++++++++++++++++++--
  fs/crypto/keyring.c          | 69 ++++++++++++++++++++++---------
  fs/crypto/keysetup.c         | 78 +++++++++++++++++++++++++++++++-----
  fs/crypto/keysetup_v1.c      |  5 ++-
  include/uapi/linux/fscrypt.h |  5 ++-
- 7 files changed, 253 insertions(+), 45 deletions(-)
+ 7 files changed, 248 insertions(+), 45 deletions(-)
 
 diff --git a/fs/crypto/fscrypt_private.h b/fs/crypto/fscrypt_private.h
 --- a/fs/crypto/fscrypt_private.h
@@ -86,7 +86,7 @@ diff --git a/fs/crypto/fscrypt_private.h b/fs/crypto/fscrypt_private.h
  
  static inline bool
  fscrypt_using_inline_encryption(const struct fscrypt_info *ci)
-@@ -342,10 +364,16 @@ fscrypt_using_inline_encryption(const struct fscrypt_info *ci)
+@@ -342,11 +364,17 @@ fscrypt_using_inline_encryption(const struct fscrypt_info *ci)
  
  int fscrypt_prepare_inline_crypt_key(struct fscrypt_prepared_key *prep_key,
  				     const u8 *raw_key,
@@ -94,7 +94,8 @@ diff --git a/fs/crypto/fscrypt_private.h b/fs/crypto/fscrypt_private.h
 +				     bool is_hw_wrapped,
  				     const struct fscrypt_info *ci);
  
- void fscrypt_destroy_inline_crypt_key(struct fscrypt_prepared_key *prep_key);
+ void fscrypt_destroy_inline_crypt_key(struct super_block *sb,
+ 				      struct fscrypt_prepared_key *prep_key);
  
 +int fscrypt_derive_sw_secret(struct super_block *sb, const u8 *wrapped_key,
 +			     unsigned int wrapped_key_size,
@@ -103,7 +104,7 @@ diff --git a/fs/crypto/fscrypt_private.h b/fs/crypto/fscrypt_private.h
  /*
   * Check whether the crypto transform or blk-crypto key has been allocated in
   * @prep_key, depending on which encryption implementation the file will use.
-@@ -356,7 +384,7 @@ fscrypt_is_key_prepared(struct fscrypt_prepared_key *prep_key,
+@@ -357,7 +385,7 @@ fscrypt_is_key_prepared(struct fscrypt_prepared_key *prep_key,
  {
  	/*
  	 * The two smp_load_acquire()'s here pair with the smp_store_release()'s
@@ -112,7 +113,7 @@ diff --git a/fs/crypto/fscrypt_private.h b/fs/crypto/fscrypt_private.h
  	 * I.e., in some cases (namely, if this prep_key is a per-mode
  	 * encryption key) another task can publish blk_key or tfm concurrently,
  	 * executing a RELEASE barrier.  We need to use smp_load_acquire() here
-@@ -369,7 +397,8 @@ fscrypt_is_key_prepared(struct fscrypt_prepared_key *prep_key,
+@@ -370,7 +398,8 @@ fscrypt_is_key_prepared(struct fscrypt_prepared_key *prep_key,
  
  #else /* CONFIG_FS_ENCRYPTION_INLINE_CRYPT */
  
@@ -122,7 +123,7 @@ diff --git a/fs/crypto/fscrypt_private.h b/fs/crypto/fscrypt_private.h
  {
  	return 0;
  }
-@@ -382,7 +411,8 @@ fscrypt_using_inline_encryption(const struct fscrypt_info *ci)
+@@ -383,7 +412,8 @@ fscrypt_using_inline_encryption(const struct fscrypt_info *ci)
  
  static inline int
  fscrypt_prepare_inline_crypt_key(struct fscrypt_prepared_key *prep_key,
@@ -132,7 +133,7 @@ diff --git a/fs/crypto/fscrypt_private.h b/fs/crypto/fscrypt_private.h
  				 const struct fscrypt_info *ci)
  {
  	WARN_ON(1);
-@@ -394,6 +424,15 @@ fscrypt_destroy_inline_crypt_key(struct fscrypt_prepared_key *prep_key)
+@@ -396,6 +426,15 @@ fscrypt_destroy_inline_crypt_key(struct super_block *sb,
  {
  }
  
@@ -148,7 +149,7 @@ diff --git a/fs/crypto/fscrypt_private.h b/fs/crypto/fscrypt_private.h
  static inline bool
  fscrypt_is_key_prepared(struct fscrypt_prepared_key *prep_key,
  			const struct fscrypt_info *ci)
-@@ -410,11 +449,23 @@ fscrypt_is_key_prepared(struct fscrypt_prepared_key *prep_key,
+@@ -412,11 +451,23 @@ fscrypt_is_key_prepared(struct fscrypt_prepared_key *prep_key,
  struct fscrypt_master_key_secret {
  
  	/*
@@ -174,7 +175,7 @@ diff --git a/fs/crypto/fscrypt_private.h b/fs/crypto/fscrypt_private.h
  	/*
  	 * Size of the raw key in bytes.  This remains set even if ->raw was
  	 * zeroized due to no longer being needed.  I.e. we still remember the
-@@ -422,8 +473,14 @@ struct fscrypt_master_key_secret {
+@@ -424,8 +475,14 @@ struct fscrypt_master_key_secret {
  	 */
  	u32			size;
  
@@ -208,7 +209,7 @@ diff --git a/fs/crypto/hkdf.c b/fs/crypto/hkdf.c
 diff --git a/fs/crypto/inline_crypt.c b/fs/crypto/inline_crypt.c
 --- a/fs/crypto/inline_crypt.c
 +++ b/fs/crypto/inline_crypt.c
-@@ -94,7 +94,8 @@ static void fscrypt_log_blk_crypto_impl(struct fscrypt_mode *mode,
+@@ -92,7 +92,8 @@ static void fscrypt_log_blk_crypto_impl(struct fscrypt_mode *mode,
  }
  
  /* Enable inline encryption for this file if supported. */
@@ -218,7 +219,7 @@ diff --git a/fs/crypto/inline_crypt.c b/fs/crypto/inline_crypt.c
  {
  	const struct inode *inode = ci->ci_inode;
  	struct super_block *sb = inode->i_sb;
-@@ -135,7 +136,9 @@ int fscrypt_select_encryption_impl(struct fscrypt_info *ci)
+@@ -133,7 +134,9 @@ int fscrypt_select_encryption_impl(struct fscrypt_info *ci)
  	crypto_cfg.crypto_mode = ci->ci_mode->blk_crypto_mode;
  	crypto_cfg.data_unit_size = sb->s_blocksize;
  	crypto_cfg.dun_bytes = fscrypt_get_dun_bytes(ci);
@@ -226,10 +227,10 @@ diff --git a/fs/crypto/inline_crypt.c b/fs/crypto/inline_crypt.c
 +	crypto_cfg.key_type =
 +		is_hw_wrapped_key ? BLK_CRYPTO_KEY_TYPE_HW_WRAPPED :
 +		BLK_CRYPTO_KEY_TYPE_STANDARD;
- 	num_devs = fscrypt_get_num_devices(sb);
- 	devs = kmalloc_array(num_devs, sizeof(*devs), GFP_KERNEL);
- 	if (!devs)
-@@ -158,11 +161,15 @@ int fscrypt_select_encryption_impl(struct fscrypt_info *ci)
+ 
+ 	devs = fscrypt_get_devices(sb, &num_devs);
+ 	if (IS_ERR(devs))
+@@ -156,11 +159,15 @@ int fscrypt_select_encryption_impl(struct fscrypt_info *ci)
  
  int fscrypt_prepare_inline_crypt_key(struct fscrypt_prepared_key *prep_key,
  				     const u8 *raw_key,
@@ -242,22 +243,23 @@ diff --git a/fs/crypto/inline_crypt.c b/fs/crypto/inline_crypt.c
  	enum blk_crypto_mode_num crypto_mode = ci->ci_mode->blk_crypto_mode;
 +	enum blk_crypto_key_type key_type = is_hw_wrapped ?
 +		BLK_CRYPTO_KEY_TYPE_HW_WRAPPED : BLK_CRYPTO_KEY_TYPE_STANDARD;
- 	int num_devs = fscrypt_get_num_devices(sb);
- 	int queue_refs = 0;
- 	struct fscrypt_blk_crypto_key *blk_key;
-@@ -176,8 +183,8 @@ int fscrypt_prepare_inline_crypt_key(struct fscrypt_prepared_key *prep_key,
- 	blk_key->num_devs = num_devs;
- 	fscrypt_get_devices(sb, num_devs, blk_key->devs);
+ 	struct blk_crypto_key *blk_key;
+ 	struct block_device **devs;
+ 	unsigned int num_devs;
+@@ -171,8 +178,9 @@ int fscrypt_prepare_inline_crypt_key(struct fscrypt_prepared_key *prep_key,
+ 	if (!blk_key)
+ 		return -ENOMEM;
  
--	err = blk_crypto_init_key(&blk_key->base, raw_key, ci->ci_mode->keysize,
--				  BLK_CRYPTO_KEY_TYPE_STANDARD, crypto_mode,
-+	err = blk_crypto_init_key(&blk_key->base, raw_key, raw_key_size,
-+				  key_type, crypto_mode,
- 				  fscrypt_get_dun_bytes(ci), sb->s_blocksize);
+-	err = blk_crypto_init_key(blk_key, raw_key, ci->ci_mode->keysize,
+-				  fscrypt_get_dun_bytes(ci), sb->s_blocksize);
++	err = blk_crypto_init_key(blk_key, raw_key, raw_key_size, key_type,
++				  crypto_mode, fscrypt_get_dun_bytes(ci),
++				  sb->s_blocksize);
  	if (err) {
  		fscrypt_err(inode, "error %d initializing blk-crypto key", err);
-@@ -237,6 +244,55 @@ void fscrypt_destroy_inline_crypt_key(struct fscrypt_prepared_key *prep_key)
- 	}
+ 		goto fail;
+@@ -231,6 +239,49 @@ void fscrypt_destroy_inline_crypt_key(struct super_block *sb,
+ 	kfree_sensitive(blk_key);
  }
  
 +/*
@@ -270,7 +272,10 @@ diff --git a/fs/crypto/inline_crypt.c b/fs/crypto/inline_crypt.c
 +			     u8 sw_secret[BLK_CRYPTO_SW_SECRET_SIZE])
 +{
 +	struct blk_crypto_profile *profile;
-+	int num_devs;
++	struct block_device **devs;
++	unsigned int num_devs;
++	unsigned int i;
++	int err;
 +
 +	/* The filesystem must be mounted with -o inlinecrypt */
 +	if (!(sb->s_flags & SB_INLINECRYPT))
@@ -282,31 +287,22 @@ diff --git a/fs/crypto/inline_crypt.c b/fs/crypto/inline_crypt.c
 +	 * uses block devices with different crypto profiles.  This way, there
 +	 * is no ambiguity about which ->derive_sw_secret method to call.
 +	 */
-+	profile = bdev_get_queue(sb->s_bdev)->crypto_profile;
-+	num_devs = fscrypt_get_num_devices(sb);
-+	if (num_devs > 1) {
-+		struct request_queue **devs =
-+			kmalloc_array(num_devs, sizeof(*devs), GFP_KERNEL);
-+		int i;
-+
-+		if (!devs)
-+			return -ENOMEM;
-+
-+		fscrypt_get_devices(sb, num_devs, devs);
-+
-+		for (i = 0; i < num_devs; i++) {
-+			if (devs[i]->crypto_profile != profile) {
-+				fscrypt_warn(NULL,
-+					     "unsupported multi-device configuration for hardware-wrapped keys");
-+				kfree(devs);
-+				return -EOPNOTSUPP;
-+			}
++	devs = fscrypt_get_devices(sb, &num_devs);
++	if (IS_ERR(devs))
++		return PTR_ERR(devs);
++	profile = bdev_get_queue(devs[0])->crypto_profile;
++	for (i = 1; i < num_devs; i++) {
++		if (bdev_get_queue(devs[i])->crypto_profile != profile) {
++			fscrypt_warn(NULL,
++				     "unsupported multi-device configuration for hardware-wrapped keys");
++			kfree(devs);
++			return -EOPNOTSUPP;
 +		}
-+		kfree(devs);
 +	}
-+
-+	return blk_crypto_derive_sw_secret(profile, wrapped_key,
-+					   wrapped_key_size, sw_secret);
++	err = blk_crypto_derive_sw_secret(profile, wrapped_key,
++					  wrapped_key_size, sw_secret);
++	kfree(devs);
++	return err;
 +}
 +
  bool __fscrypt_inode_uses_inline_crypto(const struct inode *inode)
@@ -315,7 +311,7 @@ diff --git a/fs/crypto/inline_crypt.c b/fs/crypto/inline_crypt.c
 diff --git a/fs/crypto/keyring.c b/fs/crypto/keyring.c
 --- a/fs/crypto/keyring.c
 +++ b/fs/crypto/keyring.c
-@@ -103,11 +103,11 @@ static int fscrypt_user_key_instantiate(struct key *key,
+@@ -131,11 +131,11 @@ static int fscrypt_user_key_instantiate(struct key *key,
  					struct key_preparsed_payload *prep)
  {
  	/*
@@ -331,7 +327,7 @@ diff --git a/fs/crypto/keyring.c b/fs/crypto/keyring.c
  }
  
  static void fscrypt_user_key_describe(const struct key *key, struct seq_file *m)
-@@ -479,20 +479,36 @@ static int add_master_key(struct super_block *sb,
+@@ -532,20 +532,36 @@ static int add_master_key(struct super_block *sb,
  	int err;
  
  	if (key_spec->type == FSCRYPT_KEY_SPEC_TYPE_IDENTIFIER) {
@@ -377,7 +373,7 @@ diff --git a/fs/crypto/keyring.c b/fs/crypto/keyring.c
  					  key_spec->u.identifier,
  					  FSCRYPT_KEY_IDENTIFIER_SIZE);
  		if (err)
-@@ -506,7 +522,7 @@ static int fscrypt_provisioning_key_preparse(struct key_preparsed_payload *prep)
+@@ -559,7 +575,7 @@ static int fscrypt_provisioning_key_preparse(struct key_preparsed_payload *prep)
  	const struct fscrypt_provisioning_key_payload *payload = prep->data;
  
  	if (prep->datalen < sizeof(*payload) + FSCRYPT_MIN_KEY_SIZE ||
@@ -386,7 +382,7 @@ diff --git a/fs/crypto/keyring.c b/fs/crypto/keyring.c
  		return -EINVAL;
  
  	if (payload->type != FSCRYPT_KEY_SPEC_TYPE_DESCRIPTOR &&
-@@ -655,15 +671,30 @@ int fscrypt_ioctl_add_key(struct file *filp, void __user *_uarg)
+@@ -708,15 +724,30 @@ int fscrypt_ioctl_add_key(struct file *filp, void __user *_uarg)
  		return -EACCES;
  
  	memset(&secret, 0, sizeof(secret));
@@ -418,7 +414,7 @@ diff --git a/fs/crypto/keyring.c b/fs/crypto/keyring.c
  			return -EINVAL;
  		secret.size = arg.raw_size;
  		err = -EFAULT;
-@@ -691,13 +722,13 @@ EXPORT_SYMBOL_GPL(fscrypt_ioctl_add_key);
+@@ -744,13 +775,13 @@ EXPORT_SYMBOL_GPL(fscrypt_ioctl_add_key);
  static void
  fscrypt_get_test_dummy_secret(struct fscrypt_master_key_secret *secret)
  {
@@ -439,7 +435,7 @@ diff --git a/fs/crypto/keyring.c b/fs/crypto/keyring.c
 diff --git a/fs/crypto/keysetup.c b/fs/crypto/keysetup.c
 --- a/fs/crypto/keysetup.c
 +++ b/fs/crypto/keysetup.c
-@@ -131,15 +131,23 @@ fscrypt_allocate_skcipher(struct fscrypt_mode *mode, const u8 *raw_key,
+@@ -130,15 +130,23 @@ fscrypt_allocate_skcipher(struct fscrypt_mode *mode, const u8 *raw_key,
   * Prepare the crypto transform object or blk-crypto key in @prep_key, given the
   * raw key, encryption mode (@ci->ci_mode), flag indicating which encryption
   * implementation (fs-layer or blk-crypto) will be used (@ci->ci_inlinecrypt),
@@ -467,7 +463,7 @@ diff --git a/fs/crypto/keysetup.c b/fs/crypto/keysetup.c
  
  	tfm = fscrypt_allocate_skcipher(ci->ci_mode, raw_key, ci->ci_inode);
  	if (IS_ERR(tfm))
-@@ -154,6 +162,13 @@ int fscrypt_prepare_key(struct fscrypt_prepared_key *prep_key,
+@@ -153,6 +161,13 @@ int fscrypt_prepare_key(struct fscrypt_prepared_key *prep_key,
  	return 0;
  }
  
@@ -479,9 +475,9 @@ diff --git a/fs/crypto/keysetup.c b/fs/crypto/keysetup.c
 +}
 +
  /* Destroy a crypto transform object and/or blk-crypto key. */
- void fscrypt_destroy_prepared_key(struct fscrypt_prepared_key *prep_key)
- {
-@@ -178,14 +193,29 @@ static int setup_per_mode_enc_key(struct fscrypt_info *ci,
+ void fscrypt_destroy_prepared_key(struct super_block *sb,
+ 				  struct fscrypt_prepared_key *prep_key)
+@@ -179,14 +194,29 @@ static int setup_per_mode_enc_key(struct fscrypt_info *ci,
  	struct fscrypt_mode *mode = ci->ci_mode;
  	const u8 mode_num = mode - fscrypt_modes;
  	struct fscrypt_prepared_key *prep_key;
@@ -512,7 +508,7 @@ diff --git a/fs/crypto/keysetup.c b/fs/crypto/keysetup.c
  	prep_key = &keys[mode_num];
  	if (fscrypt_is_key_prepared(prep_key, ci)) {
  		ci->ci_enc_key = *prep_key;
-@@ -197,6 +227,14 @@ static int setup_per_mode_enc_key(struct fscrypt_info *ci,
+@@ -198,6 +228,14 @@ static int setup_per_mode_enc_key(struct fscrypt_info *ci,
  	if (fscrypt_is_key_prepared(prep_key, ci))
  		goto done_unlock;
  
@@ -527,7 +523,7 @@ diff --git a/fs/crypto/keysetup.c b/fs/crypto/keysetup.c
  	BUILD_BUG_ON(sizeof(mode_num) != 1);
  	BUILD_BUG_ON(sizeof(sb->s_uuid) != 16);
  	BUILD_BUG_ON(sizeof(hkdf_info) != 17);
-@@ -319,6 +357,14 @@ static int fscrypt_setup_v2_file_key(struct fscrypt_info *ci,
+@@ -320,6 +358,14 @@ static int fscrypt_setup_v2_file_key(struct fscrypt_info *ci,
  {
  	int err;
  
@@ -542,7 +538,7 @@ diff --git a/fs/crypto/keysetup.c b/fs/crypto/keysetup.c
  	if (ci->ci_policy.v2.flags & FSCRYPT_POLICY_FLAG_DIRECT_KEY) {
  		/*
  		 * DIRECT_KEY: instead of deriving per-file encryption keys, the
-@@ -345,7 +391,7 @@ static int fscrypt_setup_v2_file_key(struct fscrypt_info *ci,
+@@ -346,7 +392,7 @@ static int fscrypt_setup_v2_file_key(struct fscrypt_info *ci,
  		   FSCRYPT_POLICY_FLAG_IV_INO_LBLK_32) {
  		err = fscrypt_setup_iv_ino_lblk_32_key(ci, mk);
  	} else {
@@ -551,8 +547,8 @@ diff --git a/fs/crypto/keysetup.c b/fs/crypto/keysetup.c
  
  		err = fscrypt_hkdf_expand(&mk->mk_secret.hkdf,
  					  HKDF_CONTEXT_PER_FILE_ENC_KEY,
-@@ -428,10 +474,6 @@ static int setup_file_encryption_key(struct fscrypt_info *ci,
- 	struct fscrypt_key_specifier mk_spec;
+@@ -427,10 +473,6 @@ static int setup_file_encryption_key(struct fscrypt_info *ci,
+ 	struct fscrypt_master_key *mk;
  	int err;
  
 -	err = fscrypt_select_encryption_impl(ci);
@@ -562,9 +558,9 @@ diff --git a/fs/crypto/keysetup.c b/fs/crypto/keysetup.c
  	err = fscrypt_policy_to_key_spec(&ci->ci_policy, &mk_spec);
  	if (err)
  		return err;
-@@ -442,6 +484,10 @@ static int setup_file_encryption_key(struct fscrypt_info *ci,
- 		    ci->ci_policy.version != FSCRYPT_POLICY_V1)
- 			return PTR_ERR(key);
+@@ -440,6 +482,10 @@ static int setup_file_encryption_key(struct fscrypt_info *ci,
+ 		if (ci->ci_policy.version != FSCRYPT_POLICY_V1)
+ 			return -ENOKEY;
  
 +		err = fscrypt_select_encryption_impl(ci, false);
 +		if (err)
@@ -573,7 +569,7 @@ diff --git a/fs/crypto/keysetup.c b/fs/crypto/keysetup.c
  		/*
  		 * As a legacy fallback for v1 policies, search for the key in
  		 * the current task's subscribed keyrings too.  Don't move this
-@@ -465,8 +511,20 @@ static int setup_file_encryption_key(struct fscrypt_info *ci,
+@@ -461,8 +507,20 @@ static int setup_file_encryption_key(struct fscrypt_info *ci,
  		goto out_release_key;
  	}
  
@@ -607,7 +603,7 @@ diff --git a/fs/crypto/keysetup_v1.c b/fs/crypto/keysetup_v1.c
  		fscrypt_warn(NULL,
  			     "key with description '%s' has invalid payload",
  			     key->description);
-@@ -148,7 +149,7 @@ struct fscrypt_direct_key {
+@@ -149,7 +150,7 @@ struct fscrypt_direct_key {
  	const struct fscrypt_mode	*dk_mode;
  	struct fscrypt_prepared_key	dk_key;
  	u8				dk_descriptor[FSCRYPT_KEY_DESCRIPTOR_SIZE];

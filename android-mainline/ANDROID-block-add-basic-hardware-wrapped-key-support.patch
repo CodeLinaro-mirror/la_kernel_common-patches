@@ -44,10 +44,10 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  drivers/md/dm-table.c                     |   1 +
  drivers/mmc/host/cqhci-crypto.c           |   2 +
  drivers/ufs/core/ufshcd-crypto.c          |   1 +
- fs/crypto/inline_crypt.c                  |   4 +-
+ fs/crypto/inline_crypt.c                  |   3 +-
  include/linux/blk-crypto-profile.h        |  26 +++
  include/linux/blk-crypto.h                |  70 ++++++-
- 11 files changed, 396 insertions(+), 23 deletions(-)
+ 11 files changed, 395 insertions(+), 23 deletions(-)
 
 diff --git a/Documentation/block/inline-encryption.rst b/Documentation/block/inline-encryption.rst
 --- a/Documentation/block/inline-encryption.rst
@@ -563,21 +563,20 @@ diff --git a/drivers/ufs/core/ufshcd-crypto.c b/drivers/ufs/core/ufshcd-crypto.c
 diff --git a/fs/crypto/inline_crypt.c b/fs/crypto/inline_crypt.c
 --- a/fs/crypto/inline_crypt.c
 +++ b/fs/crypto/inline_crypt.c
-@@ -135,6 +135,7 @@ int fscrypt_select_encryption_impl(struct fscrypt_info *ci)
+@@ -133,6 +133,7 @@ int fscrypt_select_encryption_impl(struct fscrypt_info *ci)
  	crypto_cfg.crypto_mode = ci->ci_mode->blk_crypto_mode;
  	crypto_cfg.data_unit_size = sb->s_blocksize;
  	crypto_cfg.dun_bytes = fscrypt_get_dun_bytes(ci);
 +	crypto_cfg.key_type = BLK_CRYPTO_KEY_TYPE_STANDARD;
- 	num_devs = fscrypt_get_num_devices(sb);
- 	devs = kmalloc_array(num_devs, sizeof(*devs), GFP_KERNEL);
- 	if (!devs)
-@@ -175,7 +176,8 @@ int fscrypt_prepare_inline_crypt_key(struct fscrypt_prepared_key *prep_key,
- 	blk_key->num_devs = num_devs;
- 	fscrypt_get_devices(sb, num_devs, blk_key->devs);
  
--	err = blk_crypto_init_key(&blk_key->base, raw_key, crypto_mode,
-+	err = blk_crypto_init_key(&blk_key->base, raw_key, ci->ci_mode->keysize,
-+				  BLK_CRYPTO_KEY_TYPE_STANDARD, crypto_mode,
+ 	devs = fscrypt_get_devices(sb, &num_devs);
+ 	if (IS_ERR(devs))
+@@ -170,7 +171,7 @@ int fscrypt_prepare_inline_crypt_key(struct fscrypt_prepared_key *prep_key,
+ 	if (!blk_key)
+ 		return -ENOMEM;
+ 
+-	err = blk_crypto_init_key(blk_key, raw_key, crypto_mode,
++	err = blk_crypto_init_key(blk_key, raw_key, ci->ci_mode->keysize,
  				  fscrypt_get_dun_bytes(ci), sb->s_blocksize);
  	if (err) {
  		fscrypt_err(inode, "error %d initializing blk-crypto key", err);
