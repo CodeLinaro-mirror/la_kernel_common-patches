@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 522667b24f080 Linux v6.0-679-g522667b24f080
-# Matches android-mainline 3fa40b4e91e8f ("Merge 522667b24f08 ("Merge tag 'landlock-6.1-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/mic/linux") into android-mainline")
+# Matches android-mainline 70723dd2ed4be ("ANDROID: gki_config: enable F2FS_UNFAIR_RWSEM")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -185,6 +185,7 @@ ANDROID-binder-Export-binder_transaction_received-trace-point.patch
 ANDROID-cpufreq-Export-cpu_frequency_limits-tracepoint.patch
 ANDROID-remoteproc-core-Export-the-rproc-coredump-APIs.patch
 _____ANNOTATION-Android-kconfigs-and-build-scripts_____.patch
+ANDROID-GKI-Android-KABI-and-Android-Vendor.patch
 ANDROID-GKI-enable-CONFIG_SUN4I_TIMER.patch
 ANDROID-GKI-Unhide-VIRTIO_DMA_SHARED_BUFFER.patch
 ANDROID-disble-the-UID_SYS_STATS-driver.patch
