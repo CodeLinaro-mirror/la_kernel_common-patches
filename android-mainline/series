@@ -2,8 +2,8 @@
 # android-mainline patches
 #
 # Applies onto upstream 522667b24f080 Linux v6.0-679-g522667b24f080
-# Matches android-mainline 70723dd2ed4be ("ANDROID: gki_config: enable F2FS_UNFAIR_RWSEM")
-# Status: Tested
+# Matches android-mainline ccbe77622c951 ("ANDROID: introduce CONFIG_GKI_NET_XFRM_HACKS")
+# Status: Untested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch
