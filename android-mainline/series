@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 522667b24f080 Linux v6.0-679-g522667b24f080
-# Matches android-mainline ccbe77622c951 ("ANDROID: introduce CONFIG_GKI_NET_XFRM_HACKS")
+# Matches android-mainline bfd43e776077f ("ANDROID: clang: update to 15.0.2")
 # Status: Untested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -30,6 +30,8 @@ FROMLIST-kbuild-install-the-modules.order-for-external-modules.patch
 FROMLIST-fuse-give-wakeup-hints-to-the-scheduler.patch
 BACKPORT-FROMLIST-dma-heap-Let-dma-heap-use-dma_map_attrs-to-map-unmap-iova.patch
 UPSTREAM-thermal-core-Add-a-check-before-calling-set_trip_temp.patch
+FROMLIST-ARM-NWFPE-avoid-compiler-generated-__aeabi_uldivmod.patch
+FROMLIST-fs-select-mark-do_select-noinline_for_stack.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 ANDROID-binder-fold-common-setup-of-node_prio.patch
