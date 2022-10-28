@@ -541,7 +541,7 @@ diff --git a/kernel/bpf/syscall.c b/kernel/bpf/syscall.c
  #define IS_FD_ARRAY(map) ((map)->map_type == BPF_MAP_TYPE_PERF_EVENT_ARRAY || \
  			  (map)->map_type == BPF_MAP_TYPE_CGROUP_ARRAY || \
  			  (map)->map_type == BPF_MAP_TYPE_ARRAY_OF_MAPS)
-@@ -4926,6 +4928,8 @@ static int __sys_bpf(int cmd, bpfptr_t uattr, unsigned int size)
+@@ -4938,6 +4940,8 @@ static int __sys_bpf(int cmd, bpfptr_t uattr, unsigned int size)
  	if (copy_from_bpfptr(&attr, uattr, size) != 0)
  		return -EFAULT;
  

@@ -454,7 +454,7 @@ diff --git a/fs/overlayfs/ovl_entry.h b/fs/overlayfs/ovl_entry.h
 diff --git a/fs/overlayfs/readdir.c b/fs/overlayfs/readdir.c
 --- a/fs/overlayfs/readdir.c
 +++ b/fs/overlayfs/readdir.c
-@@ -286,7 +286,7 @@ static int ovl_check_whiteouts(struct path *path, struct ovl_readdir_data *rdd)
+@@ -286,7 +286,7 @@ static int ovl_check_whiteouts(const struct path *path, struct ovl_readdir_data
  		}
  		inode_unlock(dir->d_inode);
  	}

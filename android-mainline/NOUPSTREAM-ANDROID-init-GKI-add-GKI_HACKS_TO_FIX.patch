@@ -351,7 +351,7 @@ diff --git a/net/xfrm/xfrm_state.c b/net/xfrm/xfrm_state.c
 diff --git a/net/xfrm/xfrm_user.c b/net/xfrm/xfrm_user.c
 --- a/net/xfrm/xfrm_user.c
 +++ b/net/xfrm/xfrm_user.c
-@@ -2878,7 +2878,7 @@ static int xfrm_user_rcv_msg(struct sk_buff *skb, struct nlmsghdr *nlh,
+@@ -3008,7 +3008,7 @@ static int xfrm_user_rcv_msg(struct sk_buff *skb, struct nlmsghdr *nlh,
  		return -EPERM;
  
  	/* Use the 64-bit / untranslated format on Android, even for compat */

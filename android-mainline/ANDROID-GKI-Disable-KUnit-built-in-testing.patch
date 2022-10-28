@@ -25,7 +25,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
 --- a/Documentation/admin-guide/kernel-parameters.txt
 +++ b/Documentation/admin-guide/kernel-parameters.txt
-@@ -1778,6 +1778,10 @@
+@@ -1774,6 +1774,10 @@
  			between unregistering the boot console and initializing
  			the real console.
  
@@ -39,7 +39,7 @@ diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/adm
 diff --git a/Documentation/dev-tools/kunit/index.rst b/Documentation/dev-tools/kunit/index.rst
 --- a/Documentation/dev-tools/kunit/index.rst
 +++ b/Documentation/dev-tools/kunit/index.rst
-@@ -20,6 +20,15 @@ KUnit - Linux Kernel Unit Testing
+@@ -19,6 +19,15 @@ KUnit - Linux Kernel Unit Testing
  	tips
  	running_tips
  

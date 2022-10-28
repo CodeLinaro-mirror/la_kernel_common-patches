@@ -1,9 +1,9 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 522667b24f080 Linux v6.0-679-g522667b24f080
-# Matches android-mainline bfd43e776077f ("ANDROID: clang: update to 15.0.2")
-# Status: Untested
+# Applies onto upstream 9f4b9beeb9cf4 Linux v6.0-6500-g9f4b9beeb9cf4
+# Matches android-mainline 9570608aa4f5f ("Merge 9f4b9beeb9cf ("Merge tag '6.1-rc-ksmbd-fixes' of git://git.samba.org/ksmbd") into android-mainline")
+# Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch

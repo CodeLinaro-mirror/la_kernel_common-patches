@@ -12,7 +12,7 @@ Change-Id: I14edefd993fa75fb38f82d17b94e03f5633a0c25
 diff --git a/tools/testing/selftests/net/fcnal-test.sh b/tools/testing/selftests/net/fcnal-test.sh
 --- a/tools/testing/selftests/net/fcnal-test.sh
 +++ b/tools/testing/selftests/net/fcnal-test.sh
-@@ -1828,6 +1828,19 @@ ipv4_addr_bind_novrf()
+@@ -1851,6 +1851,19 @@ ipv4_addr_bind_novrf()
  	run_cmd nettest -s -D -P icmp -l ${a} -b
  	log_test_addr ${a} $? 1 "ICMP socket bind to multicast address"
  
@@ -32,7 +32,7 @@ diff --git a/tools/testing/selftests/net/fcnal-test.sh b/tools/testing/selftests
  	#
  	# tcp sockets
  	#
-@@ -1906,6 +1919,19 @@ ipv4_addr_bind_vrf()
+@@ -1929,6 +1942,19 @@ ipv4_addr_bind_vrf()
  	run_cmd nettest -s -D -P icmp -l ${a} -I ${VRF} -b
  	log_test_addr ${a} $? 1 "ICMP socket bind to multicast address after VRF bind"
  
