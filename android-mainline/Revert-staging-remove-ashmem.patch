@@ -49,7 +49,7 @@ diff --git a/drivers/staging/Makefile b/drivers/staging/Makefile
 +obj-$(CONFIG_ASHMEM)		+= android/
  obj-$(CONFIG_STAGING_BOARD)	+= board/
  obj-$(CONFIG_LTE_GDM724X)	+= gdm724x/
- obj-$(CONFIG_FIREWIRE_SERIAL)	+= fwserial/
+ obj-$(CONFIG_COMMON_CLK_XLNX_CLKWZRD)	+= clocking-wizard/
 diff --git a/drivers/staging/android/Kconfig b/drivers/staging/android/Kconfig
 new file mode 100644
 --- /dev/null
