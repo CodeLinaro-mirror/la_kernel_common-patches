@@ -132,7 +132,7 @@ diff --git a/drivers/clk/clk.c b/drivers/clk/clk.c
 +	clk_core_hold_state(core);
  	clk_core_reparent_orphans_nolock();
  
- 
+ 	kref_init(&core->ref);
 diff --git a/include/linux/clk-provider.h b/include/linux/clk-provider.h
 --- a/include/linux/clk-provider.h
 +++ b/include/linux/clk-provider.h
@@ -144,7 +144,7 @@ diff --git a/include/linux/clk-provider.h b/include/linux/clk-provider.h
  
  struct clk;
  struct clk_hw;
-@@ -1225,6 +1226,7 @@ int __must_check of_clk_hw_register(struct device_node *node, struct clk_hw *hw)
+@@ -1273,6 +1274,7 @@ int __must_check of_clk_hw_register(struct device_node *node, struct clk_hw *hw)
  void clk_unregister(struct clk *clk);
  
  void clk_hw_unregister(struct clk_hw *hw);
