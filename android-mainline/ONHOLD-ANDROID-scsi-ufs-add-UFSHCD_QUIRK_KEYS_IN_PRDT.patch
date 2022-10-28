@@ -59,7 +59,7 @@ diff --git a/drivers/ufs/core/ufshcd-crypto.h b/drivers/ufs/core/ufshcd-crypto.h
 diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
 --- a/drivers/ufs/core/ufshcd.c
 +++ b/drivers/ufs/core/ufshcd.c
-@@ -5365,6 +5365,7 @@ static void __ufshcd_transfer_req_compl(struct ufs_hba *hba,
+@@ -5362,6 +5362,7 @@ static void __ufshcd_transfer_req_compl(struct ufs_hba *hba,
  			ufshcd_add_command_trace(hba, index, UFS_CMD_COMP);
  			cmd->result = ufshcd_transfer_rsp_status(hba, lrbp);
  			ufshcd_release_scsi_cmd(hba, lrbp);

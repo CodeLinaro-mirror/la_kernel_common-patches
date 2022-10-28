@@ -42,7 +42,7 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
 diff --git a/drivers/remoteproc/remoteproc_core.c b/drivers/remoteproc/remoteproc_core.c
 --- a/drivers/remoteproc/remoteproc_core.c
 +++ b/drivers/remoteproc/remoteproc_core.c
-@@ -40,6 +40,7 @@
+@@ -38,6 +38,7 @@
  #include <linux/virtio_ring.h>
  #include <asm/byteorder.h>
  #include <linux/platform_device.h>
@@ -50,7 +50,7 @@ diff --git a/drivers/remoteproc/remoteproc_core.c b/drivers/remoteproc/remotepro
  
  #include "remoteproc_internal.h"
  
-@@ -1968,6 +1969,8 @@ static void rproc_crash_handler_work(struct work_struct *work)
+@@ -1877,6 +1878,8 @@ static void rproc_crash_handler_work(struct work_struct *work)
  	if (!rproc->recovery_disabled)
  		rproc_trigger_recovery(rproc);
  
