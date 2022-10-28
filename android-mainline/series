@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream e08466a7c0073 Linux v6.0-7220-ge08466a7c0073
-# Matches android-mainline 5fdc923f2396d ("Merge e08466a7c007 ("Merge tag 'for-linus' of git://git.kernel.org/pub/scm/linux/kernel/git/rdma/rdma") into android-mainline")
+# Applies onto upstream 62e6e5940c0c0 Linux v6.0-7362-g62e6e5940c0c0
+# Matches android-mainline 74fe3fdd12653 ("Merge 62e6e5940c0c ("Merge tag 'scsi-misc' of git://git.kernel.org/pub/scm/linux/kernel/git/jejb/scsi") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -211,3 +211,4 @@ NOUPSTREAM-ANDROID-build.config.-file-hierarchy.patch
 NOUPSTREAM-ANDROID-gki_defconfigs.patch
 _____ANNOTATION-remove-ANNOTATIONS-file_____.patch
 FIXME-Transient-diff-in-selftests-fcnal-test.patch
+FIXME-ufs-Merge-error-relating-to-ufshcd_read_desc_param.patch
