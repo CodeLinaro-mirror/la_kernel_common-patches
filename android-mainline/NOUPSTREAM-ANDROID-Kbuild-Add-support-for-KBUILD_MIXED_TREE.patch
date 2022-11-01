@@ -26,13 +26,13 @@ Change-Id: I614f3e87519236c4e2c5da74937cb0ecd98a278a
 Signed-off-by: Elliot Berman <eberman@codeaurora.org>
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
- Makefile                  | 32 ++++++++++++++++++++++++++------
+ Makefile                  | 28 +++++++++++++++++++++++-----
  arch/arm64/Makefile       |  3 +++
  arch/x86/Makefile         |  3 +++
  scripts/Makefile.modfinal | 14 ++++++++------
- scripts/Makefile.modpost  |  8 +++++---
+ scripts/Makefile.modpost  |  2 ++
  scripts/depmod.sh         |  9 +++++----
- 6 files changed, 50 insertions(+), 19 deletions(-)
+ 6 files changed, 44 insertions(+), 15 deletions(-)
 
 diff --git a/Makefile b/Makefile
 --- a/Makefile
@@ -58,7 +58,7 @@ diff --git a/Makefile b/Makefile
  # Kbuild will save output files in the current working directory.
  # This does not need to match to the root of the kernel source tree.
  #
-@@ -749,11 +763,13 @@ drivers-y	+= virt/
+@@ -748,11 +762,13 @@ drivers-y	:=
  libs-y		:= lib/
  endif # KBUILD_EXTMOD
  
@@ -72,29 +72,23 @@ diff --git a/Makefile b/Makefile
  
  CFLAGS_GCOV	:= -fprofile-arcs -ftest-coverage
  ifdef CONFIG_CC_IS_GCC
-@@ -1276,8 +1292,10 @@ cmd_link-vmlinux =                                                 \
- 	$(CONFIG_SHELL) $< "$(LD)" "$(KBUILD_LDFLAGS)" "$(LDFLAGS_vmlinux)";    \
- 	$(if $(ARCH_POSTLINK), $(MAKE) -f $(ARCH_POSTLINK) $@, true)
+@@ -1263,6 +1279,7 @@ targets += vmlinux.a
+ vmlinux.a: $(KBUILD_VMLINUX_OBJS) scripts/head-object-list.txt autoksyms_recursive FORCE
+ 	$(call if_changed,ar_vmlinux.a)
  
 +ifndef KBUILD_MIXED_TREE
- vmlinux: scripts/link-vmlinux.sh autoksyms_recursive $(vmlinux-deps) FORCE
- 	+$(call if_changed_dep,link-vmlinux)
+ PHONY += vmlinux_o
+ vmlinux_o: vmlinux.a $(KBUILD_VMLINUX_LIBS)
+ 	$(Q)$(MAKE) -f $(srctree)/scripts/Makefile.vmlinux_o
+@@ -1273,6 +1290,7 @@ vmlinux.o modules.builtin.modinfo modules.builtin: vmlinux_o
+ PHONY += vmlinux
+ vmlinux: vmlinux.o $(KBUILD_LDS) modpost
+ 	$(Q)$(MAKE) -f $(srctree)/scripts/Makefile.vmlinux
 +endif
  
- targets := vmlinux
- 
-@@ -1529,7 +1547,9 @@ endif
- # using awk while concatenating to the final file.
- 
- PHONY += modules
--modules: $(if $(KBUILD_BUILTIN),vmlinux) modules_check modules_prepare
-+# if KBUILD_BUILTIN && !KBUILD_MIXED_TREE, depend on vmlinux
-+modules: $(if $(KBUILD_BUILTIN), $(if $(KBUILD_MIXED_TREE),,vmlinux))
-+modules: modules_check modules_prepare
- 
- cmd_modules_order = $(AWK) '!x[$$0]++' $(real-prereqs) > $@
- 
-@@ -1574,8 +1594,8 @@ __modinst_pre:
+ # The actual objects are generated when descending,
+ # make sure no implicit rule kicks in
+@@ -1567,8 +1585,8 @@ __modinst_pre:
  		ln -s $(CURDIR) $(MODLIB)/build ; \
  	fi
  	@sed 's:^:kernel/:' modules.order > $(MODLIB)/modules.order
@@ -105,7 +99,7 @@ diff --git a/Makefile b/Makefile
  
  endif # CONFIG_MODULES
  
-@@ -1931,7 +1951,7 @@ modules_check: $(MODORDER)
+@@ -1927,7 +1945,7 @@ modules_check: $(MODORDER)
  
  quiet_cmd_depmod = DEPMOD  $(MODLIB)
        cmd_depmod = $(CONFIG_SHELL) $(srctree)/scripts/depmod.sh $(DEPMOD) \
@@ -114,28 +108,28 @@ diff --git a/Makefile b/Makefile
  
  modules_install:
  	$(Q)$(MAKE) -f $(srctree)/scripts/Makefile.modinst
-@@ -2011,7 +2031,7 @@ descend: $(build-dirs)
- $(build-dirs): prepare
- 	$(Q)$(MAKE) $(build)=$@ \
- 	single-build=$(if $(filter-out $@/, $(filter $@/%, $(KBUILD_SINGLE_TARGETS))),1) \
--	need-builtin=1 need-modorder=1
-+	$(if $(KBUILD_MIXED_TREE),,need-builtin=1) need-modorder=1
+@@ -1999,7 +2017,7 @@ endif
+ # Error messages still appears in the original language
+ PHONY += $(build-dir)
+ $(build-dir): prepare
+-	$(Q)$(MAKE) $(build)=$@ need-builtin=1 need-modorder=1 $(single-goals)
++	$(Q)$(MAKE) $(build)=$@ $(if $(KBUILD_MIXED_TREE),,need-builtin=1) need-modorder=1 $(single-goals)
  
  clean-dirs := $(addprefix _clean_, $(clean-dirs))
  PHONY += $(clean-dirs) clean
-@@ -2059,7 +2079,7 @@ quiet_cmd_gen_compile_commands = GEN     $@
+@@ -2047,7 +2065,7 @@ quiet_cmd_gen_compile_commands = GEN     $@
        cmd_gen_compile_commands = $(PYTHON3) $< -a $(AR) -o $@ $(filter-out $<, $(real-prereqs))
  
  $(extmod_prefix)compile_commands.json: scripts/clang-tools/gen_compile_commands.py \
--	$(if $(KBUILD_EXTMOD),,$(KBUILD_VMLINUX_OBJS) $(KBUILD_VMLINUX_LIBS)) \
-+	$(if $(KBUILD_EXTMOD)$(KBUILD_MIXED_TREE),,$(KBUILD_VMLINUX_OBJS) $(KBUILD_VMLINUX_LIBS)) \
+-	$(if $(KBUILD_EXTMOD),, vmlinux.a $(KBUILD_VMLINUX_LIBS)) \
++	$(if $(KBUILD_EXTMOD)$(KBUILD_MIXED_TREE),, vmlinux.a $(KBUILD_VMLINUX_LIBS)) \
  	$(if $(CONFIG_MODULES), $(MODORDER)) FORCE
  	$(call if_changed,gen_compile_commands)
  
 diff --git a/arch/arm64/Makefile b/arch/arm64/Makefile
 --- a/arch/arm64/Makefile
 +++ b/arch/arm64/Makefile
-@@ -158,7 +158,10 @@ else
+@@ -155,7 +155,10 @@ else
  KBUILD_IMAGE	:= $(boot)/vmlinuz.efi
  endif
  
@@ -149,7 +143,7 @@ diff --git a/arch/arm64/Makefile b/arch/arm64/Makefile
 diff --git a/arch/x86/Makefile b/arch/x86/Makefile
 --- a/arch/x86/Makefile
 +++ b/arch/x86/Makefile
-@@ -269,8 +269,11 @@ BOOT_TARGETS = bzdisk fdimage fdimage144 fdimage288 hdimage isoimage
+@@ -264,8 +264,11 @@ BOOT_TARGETS = bzdisk fdimage fdimage144 fdimage288 hdimage isoimage
  
  PHONY += bzImage $(BOOT_TARGETS)
  
@@ -195,9 +189,9 @@ diff --git a/scripts/Makefile.modfinal b/scripts/Makefile.modfinal
  	printf '%s\n' 'cmd_$@ := $(make-cmd)' > $(dot-target).cmd, @:)
  
  # Re-generate module BTFs if either module's .ko or vmlinux changed
--$(modules): %.ko: %.o %.mod.o scripts/module.lds $(if $(KBUILD_BUILTIN),vmlinux) FORCE
+-$(modules): %.ko: %.o %.mod.o scripts/module.lds $(and $(CONFIG_DEBUG_INFO_BTF_MODULES),$(KBUILD_BUILTIN),vmlinux) FORCE
 -	+$(call if_changed_except,ld_ko_o,vmlinux)
-+$(modules): %.ko: %.o %.mod.o scripts/module.lds $(if $(KBUILD_BUILTIN),$(mixed-build-prefix)vmlinux) FORCE
++$(modules): %.ko: %.o %.mod.o scripts/module.lds $(and $(CONFIG_DEBUG_INFO_BTF_MODULES),$(KBUILD_BUILTIN),$(mixed-build-prefix)vmlinux) FORCE
 +	+$(call if_changed_except,ld_ko_o,$(mixed-build-prefix)vmlinux)
  ifdef CONFIG_DEBUG_INFO_BTF_MODULES
  	+$(if $(newer-prereqs),$(call cmd,btf_ko))
@@ -205,35 +199,15 @@ diff --git a/scripts/Makefile.modfinal b/scripts/Makefile.modfinal
 diff --git a/scripts/Makefile.modpost b/scripts/Makefile.modpost
 --- a/scripts/Makefile.modpost
 +++ b/scripts/Makefile.modpost
-@@ -41,6 +41,8 @@ __modpost:
+@@ -38,6 +38,8 @@ __modpost:
  include include/config/auto.conf
  include $(srctree)/scripts/Kbuild.include
  
 +mixed-build-prefix = $(if $(KBUILD_MIXED_TREE),$(KBUILD_MIXED_TREE)/)
 +
- MODPOST = scripts/mod/modpost								\
+ modpost-args =										\
  	$(if $(CONFIG_MODVERSIONS),-m)							\
  	$(if $(CONFIG_MODULE_SRCVERSION_ALL),-a)					\
-@@ -61,16 +63,16 @@ else
- 
- ifeq ($(KBUILD_EXTMOD),)
- 
--input-symdump := vmlinux.symvers
-+input-symdump := $(mixed-build-prefix)vmlinux.symvers
- output-symdump := modules-only.symvers
- 
- quiet_cmd_cat = GEN     $@
-       cmd_cat = cat $(real-prereqs) > $@
- 
--ifneq ($(wildcard vmlinux.symvers),)
-+ifneq ($(wildcard $(mixed-build-prefix)vmlinux.symvers),)
- 
- __modpost: Module.symvers
--Module.symvers: vmlinux.symvers modules-only.symvers FORCE
-+Module.symvers: $(mixed-build-prefix)vmlinux.symvers modules-only.symvers FORCE
- 	$(call if_changed,cat)
- 
- targets += Module.symvers
 diff --git a/scripts/depmod.sh b/scripts/depmod.sh
 --- a/scripts/depmod.sh
 +++ b/scripts/depmod.sh

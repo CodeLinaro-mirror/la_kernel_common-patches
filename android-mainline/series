@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 4de65c5830233 Linux v6.0-9689-g4de65c5830233
-# Matches android-mainline 77fac2d171cb5 ("ANDROID: slab: remove __alloc_size attribute from __kmalloc_node_track_caller")
+# Applies onto upstream 8afc66e8d43be Linux v6.0-9731-g8afc66e8d43be
+# Matches android-mainline 558762106d6e6 ("Merge 8afc66e8d43b ("Merge tag 'kbuild-v6.1' of git://git.kernel.org/pub/scm/linux/kernel/git/masahiroy/linux-kbuild") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
