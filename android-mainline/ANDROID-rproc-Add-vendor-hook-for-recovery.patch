@@ -28,17 +28,15 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
  #include <trace/hooks/selinux.h>
  #include <trace/hooks/syscall_check.h>
 +#include <trace/hooks/remoteproc.h>
- #include <trace/hooks/hung_task.h>
  
  /*
-@@ -102,5 +103,7 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_selinux_is_initialized);
+  * Export tracepoints that act as a bare tracehook (ie: have no trace event
+@@ -100,3 +101,5 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_selinux_is_initialized);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_check_mmap_file);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_check_file_open);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_check_bpf_syscall);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_rproc_recovery);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_rproc_recovery_set);
- EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_check_uninterruptible_tasks);
- EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_check_uninterruptible_tasks_dn);
 diff --git a/drivers/remoteproc/remoteproc_core.c b/drivers/remoteproc/remoteproc_core.c
 --- a/drivers/remoteproc/remoteproc_core.c
 +++ b/drivers/remoteproc/remoteproc_core.c
