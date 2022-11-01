@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 70442fc54e688 Linux v6.0-10155-g70442fc54e688
-# Matches android-mainline fd2fde9864be6 ("ANDROID: GKI: Enable TRACE_MMIO_ACCESS config for gki_defconfig")
+# Matches android-mainline e37cc4db61c82 ("ANDROID: selftests: fcnal-test: Fix UPSTREAM related merge error")
 # Status: Untested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -210,5 +210,4 @@ NOUPSTREAM-ANDROID-Kleaf-Bazel-based-GKI-kernel-build.patch
 NOUPSTREAM-ANDROID-build.config.-file-hierarchy.patch
 NOUPSTREAM-ANDROID-gki_defconfigs.patch
 _____ANNOTATION-remove-ANNOTATIONS-file_____.patch
-FIXME-Transient-diff-in-selftests-fcnal-test.patch
 FIXME-ufs-Merge-error-relating-to-ufshcd_read_desc_param.patch

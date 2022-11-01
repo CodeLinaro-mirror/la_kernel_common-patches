@@ -81,6 +81,7 @@ Signed-off-by: Lee Jones <lee.jones@linaro.org>
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  kernel/cgroup/cgroup.c      |  3 +++
+ kernel/cgroup/cpuset.c      |  1 +
  kernel/dma/contiguous.c     |  1 +
  kernel/events/core.c        |  1 +
  kernel/fork.c               |  3 +++
@@ -104,7 +105,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  kernel/time/tick-sched.c    |  2 ++
  kernel/time/time.c          |  1 +
  kernel/trace/power-traces.c |  4 +++-
- 24 files changed, 75 insertions(+), 11 deletions(-)
+ 25 files changed, 76 insertions(+), 11 deletions(-)
 
 diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
 --- a/kernel/cgroup/cgroup.c
@@ -133,6 +134,17 @@ diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
  
  /**
   * css_next_descendant_pre - find the next descendant for pre-order walk
+diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
+--- a/kernel/cgroup/cpuset.c
++++ b/kernel/cgroup/cpuset.c
+@@ -1186,6 +1186,7 @@ void rebuild_sched_domains(void)
+ 	percpu_up_write(&cpuset_rwsem);
+ 	cpus_read_unlock();
+ }
++EXPORT_SYMBOL_GPL(rebuild_sched_domains);
+ 
+ /**
+  * update_tasks_cpumask - Update the cpumasks of tasks in the cpuset.
 diff --git a/kernel/dma/contiguous.c b/kernel/dma/contiguous.c
 --- a/kernel/dma/contiguous.c
 +++ b/kernel/dma/contiguous.c
@@ -584,7 +596,7 @@ diff --git a/kernel/sched/pelt.c b/kernel/sched/pelt.c
 diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
 --- a/kernel/sched/sched.h
 +++ b/kernel/sched/sched.h
-@@ -1720,8 +1720,6 @@ enum numa_faults_stats {
+@@ -1722,8 +1722,6 @@ enum numa_faults_stats {
  };
  extern void sched_setnuma(struct task_struct *p, int node);
  extern int migrate_task_to(struct task_struct *p, int cpu);
@@ -593,7 +605,7 @@ diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
  extern void init_numa_balancing(unsigned long clone_flags, struct task_struct *p);
  #else
  static inline void
-@@ -1732,6 +1730,9 @@ init_numa_balancing(unsigned long clone_flags, struct task_struct *p)
+@@ -1734,6 +1732,9 @@ init_numa_balancing(unsigned long clone_flags, struct task_struct *p)
  
  #ifdef CONFIG_SMP
  
@@ -603,7 +615,7 @@ diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
  static inline void
  queue_balance_callback(struct rq *rq,
  		       struct callback_head *head,
-@@ -2014,6 +2015,8 @@ static __always_inline bool static_branch_##name(struct static_key *key) \
+@@ -2016,6 +2017,8 @@ static __always_inline bool static_branch_##name(struct static_key *key) \
  #undef SCHED_FEAT
  
  extern struct static_key sched_feat_keys[__SCHED_FEAT_NR];
@@ -612,7 +624,7 @@ diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
  #define sched_feat(x) (static_branch_##x(&sched_feat_keys[__SCHED_FEAT_##x]))
  
  #else /* !CONFIG_JUMP_LABEL */
-@@ -2314,6 +2317,7 @@ static inline struct task_struct *get_push_task(struct rq *rq)
+@@ -2316,6 +2319,7 @@ static inline struct task_struct *get_push_task(struct rq *rq)
  
  extern int push_cpu_stop(void *arg);
  
