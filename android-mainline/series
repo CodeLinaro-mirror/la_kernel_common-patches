@@ -2,8 +2,8 @@
 # android-mainline patches
 #
 # Applies onto upstream 70442fc54e688 Linux v6.0-10155-g70442fc54e688
-# Matches android-mainline 5718280290524 ("Merge 70442fc54e68 ("Merge tag 'x86_mm_for_v6.1_rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip") into android-mainline")
-# Status: Tested
+# Matches android-mainline fd2fde9864be6 ("ANDROID: GKI: Enable TRACE_MMIO_ACCESS config for gki_defconfig")
+# Status: Untested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch

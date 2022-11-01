@@ -11,31 +11,11 @@ Change-Id: I2be3fedba240eac3bab67a96566f4103deb7bc24
 Signed-off-by: Ramji Jiyani <ramjiyani@google.com>
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
- android/abi_gki_modules_exports   |  1 +
- android/abi_gki_modules_protected |  1 +
- kernel/.gitignore                 |  2 ++
- kernel/Makefile                   | 17 +++++++++++
- kernel/gki_module.c               | 50 +++++++++++++++++++++++++++++++
- kernel/module/Kconfig             | 13 ++++++++
- kernel/module/internal.h          | 14 +++++++++
- kernel/module/main.c              | 17 +++++++++++
- 8 files changed, 115 insertions(+)
- create mode 100644 android/abi_gki_modules_exports
- create mode 100644 android/abi_gki_modules_protected
- create mode 100644 kernel/gki_module.c
+ kernel/.gitignore     |  2 ++
+ kernel/module/Kconfig | 13 +++++++++++++
+ kernel/module/main.c  |  2 --
+ 3 files changed, 15 insertions(+), 2 deletions(-)
 
-diff --git a/android/abi_gki_modules_exports b/android/abi_gki_modules_exports
-new file mode 100644
---- /dev/null
-+++ b/android/abi_gki_modules_exports
-@@ -0,0 +1 @@
-+[abi_symbol_list]
-diff --git a/android/abi_gki_modules_protected b/android/abi_gki_modules_protected
-new file mode 100644
---- /dev/null
-+++ b/android/abi_gki_modules_protected
-@@ -0,0 +1 @@
-+[abi_symbol_list]
 diff --git a/kernel/.gitignore b/kernel/.gitignore
 --- a/kernel/.gitignore
 +++ b/kernel/.gitignore
@@ -45,92 +25,6 @@ diff --git a/kernel/.gitignore b/kernel/.gitignore
  /kheaders.md5
 +/gki_module_exported.h
 +/gki_module_protected.h
-diff --git a/kernel/Makefile b/kernel/Makefile
---- a/kernel/Makefile
-+++ b/kernel/Makefile
-@@ -67,6 +67,7 @@ obj-y += up.o
- endif
- obj-$(CONFIG_UID16) += uid16.o
- obj-$(CONFIG_MODULE_SIG_FORMAT) += module_signature.o
-+obj-$(CONFIG_MODULE_SIG_PROTECT) += gki_module.o
- obj-$(CONFIG_KALLSYMS) += kallsyms.o
- obj-$(CONFIG_BSD_PROCESS_ACCT) += acct.o
- obj-$(CONFIG_CRASH_CORE) += crash_core.o
-@@ -158,3 +159,19 @@ $(obj)/kheaders_data.tar.xz: FORCE
- 	$(call cmd,genikh)
- 
- clean-files := kheaders_data.tar.xz kheaders.md5
-+
-+#
-+# ANDROID: GKI: Generate headerfiles required for gki_module.o
-+#
-+# Dependencies on generated files need to be listed explicitly
-+$(obj)/gki_module.o: $(obj)/gki_module_protected.h $(obj)/gki_module_exported.h
-+
-+$(obj)/gki_module_protected.h: $(srctree)/android/abi_gki_modules_protected \
-+				$(srctree)/scripts/gen_gki_modules_headers.sh
-+	$(Q)$(CONFIG_SHELL) $(srctree)/scripts/gen_gki_modules_headers.sh $@ \
-+	"$(srctree)"
-+
-+$(obj)/gki_module_exported.h: $(srctree)/android/abi_gki_modules_exports \
-+				$(srctree)/scripts/gen_gki_modules_headers.sh
-+	$(Q)$(CONFIG_SHELL) $(srctree)/scripts/gen_gki_modules_headers.sh $@ \
-+	"$(srctree)"
-diff --git a/kernel/gki_module.c b/kernel/gki_module.c
-new file mode 100644
---- /dev/null
-+++ b/kernel/gki_module.c
-@@ -0,0 +1,50 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * Copyright 2021 Google LLC
-+ * Author: ramjiyani@google.com (Ramji Jiyani)
-+ */
-+
-+#include <linux/bsearch.h>
-+#include <linux/errno.h>
-+#include <linux/kernel.h>
-+#include <linux/printk.h>
-+#include <linux/string.h>
-+
-+/*
-+ * Build time generated header files
-+ *
-+ * gki_module_exported.h -- Symbols protected from _export_ by unsigned modules
-+ * gki_module_protected.h -- Symbols protected from _access_ by unsigned modules
-+ */
-+#include "gki_module_protected.h"
-+#include "gki_module_exported.h"
-+
-+#define MAX_STRCMP_LEN (max(MAX_PROTECTED_NAME_LEN, MAX_EXPORTED_NAME_LEN))
-+
-+/* bsearch() comparision callback */
-+static int cmp_name(const void *sym, const void *protected_sym)
-+{
-+	return strncmp(sym, protected_sym, MAX_STRCMP_LEN);
-+}
-+
-+/**
-+ * gki_is_module_protected_symbol - Is a symbol protected from unsigned module?
-+ *
-+ * @name:	Symbol being checked against protection from unsigned module
-+ */
-+bool gki_is_module_protected_symbol(const char *name)
-+{
-+	return bsearch(name, gki_protected_symbols, NO_OF_PROTECTED_SYMBOLS,
-+		       MAX_PROTECTED_NAME_LEN, cmp_name) != NULL;
-+}
-+
-+/**
-+ * gki_is_module_exported_symbol - Is a symbol exported from a GKI module?
-+ *
-+ * @name:	Symbol being checked against exported symbols from GKI modules
-+ */
-+bool gki_is_module_exported_symbol(const char *name)
-+{
-+	return bsearch(name, gki_exported_symbols, NO_OF_EXPORTED_SYMBOLS,
-+		       MAX_EXPORTED_NAME_LEN, cmp_name) != NULL;
-+}
 diff --git a/kernel/module/Kconfig b/kernel/module/Kconfig
 --- a/kernel/module/Kconfig
 +++ b/kernel/module/Kconfig
@@ -154,65 +48,15 @@ diff --git a/kernel/module/Kconfig b/kernel/module/Kconfig
  config MODULE_SIG_ALL
  	bool "Automatically sign all modules"
  	default y
-diff --git a/kernel/module/internal.h b/kernel/module/internal.h
---- a/kernel/module/internal.h
-+++ b/kernel/module/internal.h
-@@ -303,3 +303,17 @@ static inline int same_magic(const char *amagic, const char *bmagic, bool has_cr
- 	return strcmp(amagic, bmagic) == 0;
- }
- #endif /* CONFIG_MODVERSIONS */
-+
-+#ifdef CONFIG_MODULE_SIG_PROTECT
-+extern bool gki_is_module_exported_symbol(const char *name);
-+extern bool gki_is_module_protected_symbol(const char *name);
-+#else
-+static inline bool gki_is_module_exported_symbol(const char *name)
-+{
-+	return 0;
-+}
-+static inline bool gki_is_module_protected_symbol(const char *name)
-+{
-+	return 0;
-+}
-+#endif /* CONFIG_MODULE_SIG_PROTECT */
 diff --git a/kernel/module/main.c b/kernel/module/main.c
 --- a/kernel/module/main.c
 +++ b/kernel/module/main.c
-@@ -1247,6 +1247,14 @@ static int verify_exported_symbols(struct module *mod)
- 				.name	= kernel_symbol_name(s),
- 				.gplok	= true,
- 			};
-+
-+			if (!mod->sig_ok && gki_is_module_exported_symbol(
-+						    kernel_symbol_name(s))) {
-+				pr_err("%s: exporting protected symbol(%s)\n",
-+				       mod->name, kernel_symbol_name(s));
-+				return -EACCES;
-+			}
-+
- 			if (find_symbol(&fsa)) {
- 				pr_err("%s: exports duplicate symbol %s"
- 				       " (owned by %s)\n",
-@@ -1314,6 +1322,13 @@ static int simplify_symbols(struct module *mod, const struct load_info *info)
- 			break;
- 
- 		case SHN_UNDEF:
-+			if (!mod->sig_ok &&
-+			    gki_is_module_protected_symbol(name)) {
-+				pr_err("%s: is not an Android GKI signed module. It can not access protected symbol: %s\n",
-+				       mod->name, name);
-+				return -EACCES;
-+			}
-+
- 			ksym = resolve_symbol_wait(mod, info, name);
- 			/* Ok if resolved.  */
- 			if (ksym && !IS_ERR(ksym)) {
-@@ -2749,6 +2764,8 @@ static int load_module(struct load_info *info, const char __user *uargs,
+@@ -2770,8 +2770,6 @@ static int load_module(struct load_info *info, const char __user *uargs,
  			       "kernel\n", mod->name);
  		add_taint_module(mod, TAINT_UNSIGNED_MODULE, LOCKDEP_STILL_OK);
  	}
-+#else
-+	mod->sig_ok = 0;
+-#else
+-	mod->sig_ok = 0;
  #endif
  
  	/* To avoid stressing percpu allocator, do this once we're unique. */

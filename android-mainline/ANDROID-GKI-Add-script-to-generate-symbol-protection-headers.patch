@@ -18,29 +18,219 @@ Change-Id: Ibcc6e6fe0ad6c7850d48f7c0a283c7f9b06e4456
 (cherry picked from commit 31d5735baf0b20dd6a90bd8fcd1fa73a6531a62b)
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
- scripts/gen_gki_modules_headers.sh | 101 +++++++++++++++++++++++++++++
- 1 file changed, 101 insertions(+)
+ kernel/module/Makefile             | 12 ++++
+ kernel/module/gki_module.c         | 35 +++++++++++
+ kernel/module/internal.h           |  9 +++
+ kernel/module/main.c               | 29 ++++++++-
+ kernel/module/signing.c            | 25 ++++++--
+ scripts/gen_gki_modules_headers.sh | 94 ++++++++++++++++++++++++++++++
+ 6 files changed, 196 insertions(+), 8 deletions(-)
+ create mode 100644 kernel/module/gki_module.c
  create mode 100755 scripts/gen_gki_modules_headers.sh
 
+diff --git a/kernel/module/Makefile b/kernel/module/Makefile
+--- a/kernel/module/Makefile
++++ b/kernel/module/Makefile
+@@ -10,6 +10,7 @@ KCOV_INSTRUMENT_module.o := n
+ obj-y += main.o strict_rwx.o
+ obj-$(CONFIG_MODULE_DECOMPRESS) += decompress.o
+ obj-$(CONFIG_MODULE_SIG) += signing.o
++obj-$(CONFIG_MODULE_SIG_PROTECT) += gki_module.o
+ obj-$(CONFIG_LIVEPATCH) += livepatch.o
+ obj-$(CONFIG_MODULES_TREE_LOOKUP) += tree_lookup.o
+ obj-$(CONFIG_DEBUG_KMEMLEAK) += debug_kmemleak.o
+@@ -19,3 +20,14 @@ obj-$(CONFIG_SYSFS) += sysfs.o
+ obj-$(CONFIG_KGDB_KDB) += kdb.o
+ obj-$(CONFIG_MODVERSIONS) += version.o
+ obj-$(CONFIG_MODULE_UNLOAD_TAINT_TRACKING) += tracking.o
++
++#
++# ANDROID: GKI: Generate headerfile required for gki_module.o
++#
++# Dependencies on generated files need to be listed explicitly
++$(obj)/gki_module.o: $(obj)/gki_module_unprotected.h
++
++$(obj)/gki_module_unprotected.h: $(srctree)/scripts/gen_gki_modules_headers.sh \
++                                $(if $(wildcard ${OUT_DIR}/abi_symbollist.raw), ${OUT_DIR}/abi_symbollist.raw)
++	$(Q)$(CONFIG_SHELL) $(srctree)/scripts/gen_gki_modules_headers.sh $@ \
++	"$(srctree)"
+diff --git a/kernel/module/gki_module.c b/kernel/module/gki_module.c
+new file mode 100644
+--- /dev/null
++++ b/kernel/module/gki_module.c
+@@ -0,0 +1,35 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * Copyright 2022 Google LLC
++ * Author: ramjiyani@google.com (Ramji Jiyani)
++ */
++
++#include <linux/bsearch.h>
++#include <linux/errno.h>
++#include <linux/kernel.h>
++#include <linux/printk.h>
++#include <linux/string.h>
++
++/*
++ * Build time generated header files
++ *
++ * gki_module_unprotected.h -- Symbols allowed to _access_ by unsigned modules
++ */
++#include "gki_module_unprotected.h"
++
++/* bsearch() comparision callback */
++static int cmp_name(const void *sym, const void *protected_sym)
++{
++	return strncmp(sym, protected_sym, MAX_UNPROTECTED_NAME_LEN);
++}
++
++/**
++ * gki_is_module_unprotected_symbol - Is a symbol unprotected for unsigned module?
++ *
++ * @name:	Symbol being checked in list of unprotected symbols
++ */
++bool gki_is_module_unprotected_symbol(const char *name)
++{
++	return bsearch(name, gki_unprotected_symbols, NO_OF_UNPROTECTED_SYMBOLS,
++		       MAX_UNPROTECTED_NAME_LEN, cmp_name) != NULL;
++}
+diff --git a/kernel/module/internal.h b/kernel/module/internal.h
+--- a/kernel/module/internal.h
++++ b/kernel/module/internal.h
+@@ -303,3 +303,12 @@ static inline int same_magic(const char *amagic, const char *bmagic, bool has_cr
+ 	return strcmp(amagic, bmagic) == 0;
+ }
+ #endif /* CONFIG_MODVERSIONS */
++
++#ifdef CONFIG_MODULE_SIG_PROTECT
++extern bool gki_is_module_unprotected_symbol(const char *name);
++#else
++static inline bool gki_is_module_unprotected_symbol(const char *name)
++{
++	return true;
++}
++#endif /* CONFIG_MODULE_SIG_PROTECT */
+diff --git a/kernel/module/main.c b/kernel/module/main.c
+--- a/kernel/module/main.c
++++ b/kernel/module/main.c
+@@ -1095,6 +1095,21 @@ static const struct kernel_symbol *resolve_symbol(struct module *mod,
+ 		goto getname;
+ 	}
+ 
++	/*
++	 * ANDROID: GKI:
++	 * In case of an unsigned module symbol resolves only if:
++	 * 1. Symbol is in the list of unprotected symbol list OR
++	 * 2. If symbol owner is not NULL i.e. owner is another module;
++	 *    it has to be an unsigned module and not signed GKI module
++	 *    to protect symbols exported by signed GKI modules.
++	 */
++	if (!mod->sig_ok &&
++	    !gki_is_module_unprotected_symbol(name) &&
++	    fsa.owner && fsa.owner->sig_ok) {
++		fsa.sym = ERR_PTR(-EACCES);
++		goto getname;
++	}
++
+ 	err = ref_module(mod, fsa.owner);
+ 	if (err) {
+ 		fsa.sym = ERR_PTR(err);
+@@ -1327,9 +1342,15 @@ static int simplify_symbols(struct module *mod, const struct load_info *info)
+ 			     ignore_undef_symbol(info->hdr->e_machine, name)))
+ 				break;
+ 
+-			ret = PTR_ERR(ksym) ?: -ENOENT;
+-			pr_warn("%s: Unknown symbol %s (err %d)\n",
+-				mod->name, name, ret);
++			if (PTR_ERR(ksym) == -EACCES) {
++				ret = -EACCES;
++				pr_warn("%s: Protected symbol: %s (err %d)\n",
++					mod->name, name, ret);
++			} else {
++				ret = PTR_ERR(ksym) ?: -ENOENT;
++				pr_warn("%s: Unknown symbol %s (err %d)\n",
++					mod->name, name, ret);
++			}
+ 			break;
+ 
+ 		default:
+@@ -2749,6 +2770,8 @@ static int load_module(struct load_info *info, const char __user *uargs,
+ 			       "kernel\n", mod->name);
+ 		add_taint_module(mod, TAINT_UNSIGNED_MODULE, LOCKDEP_STILL_OK);
+ 	}
++#else
++	mod->sig_ok = 0;
+ #endif
+ 
+ 	/* To avoid stressing percpu allocator, do this once we're unique. */
+diff --git a/kernel/module/signing.c b/kernel/module/signing.c
+--- a/kernel/module/signing.c
++++ b/kernel/module/signing.c
+@@ -19,8 +19,20 @@
+ #undef MODULE_PARAM_PREFIX
+ #define MODULE_PARAM_PREFIX "module."
+ 
++/*
++ * ANDROID: GKI:
++ * Only enforce signature if SIG_PROTECT is not set
++ */
++#ifndef CONFIG_MODULE_SIG_PROTECT
+ static bool sig_enforce = IS_ENABLED(CONFIG_MODULE_SIG_FORCE);
+ module_param(sig_enforce, bool_enable_only, 0644);
++void set_module_sig_enforced(void)
++{
++	sig_enforce = true;
++}
++#else
++#define sig_enforce false
++#endif
+ 
+ /*
+  * Export sig_enforce kernel cmdline parameter to allow other subsystems rely
+@@ -32,11 +44,6 @@ bool is_module_sig_enforced(void)
+ }
+ EXPORT_SYMBOL(is_module_sig_enforced);
+ 
+-void set_module_sig_enforced(void)
+-{
+-	sig_enforce = true;
+-}
+-
+ /*
+  * Verify the signature on a module.
+  */
+@@ -121,5 +128,13 @@ int module_sig_check(struct load_info *info, int flags)
+ 		return -EKEYREJECTED;
+ 	}
+ 
++/*
++ * ANDROID: GKI: Do not prevent loading of unsigned modules;
++ * as all modules except GKI modules are not signed.
++ */
++#ifndef CONFIG_MODULE_SIG_PROTECT
+ 	return security_locked_down(LOCKDOWN_MODULE_SIGNATURE);
++#else
++	return 0;
++#endif
+ }
 diff --git a/scripts/gen_gki_modules_headers.sh b/scripts/gen_gki_modules_headers.sh
 new file mode 100755
 --- /dev/null
 +++ b/scripts/gen_gki_modules_headers.sh
-@@ -0,0 +1,101 @@
+@@ -0,0 +1,94 @@
 +#!/bin/bash
 +# SPDX-License-Identifier: GPL-2.0-only
 +#
-+# Copyright 2021 Google LLC
++# Copyright 2022 Google LLC
 +# Author: ramjiyani@google.com (Ramji Jiyani)
 +#
 +
 +#
-+# Generates hearder files for GKI modules symbol and export protections
++# Generates header file with list of unprotected symbols
 +#
 +# Called By: KERNEL_SRC/kernel/Makefile if CONFIG_MODULE_SIG_PROTECT=y
 +#
-+# gki_module_exported.h: Symbols protected from _export_ by unsigned modules
-+# gki_module_protected.h: Symbols protected from _access_ by unsigned modules
++# gki_module_unprotected.h: Symbols allowed to _access_ by unsigned modules
 +#
 +# If valid symbol file doesn't exists then still generates valid C header files for
 +# compilation to proceed with no symbols to protect
@@ -66,7 +256,7 @@ new file mode 100755
 +# generate_header():
 +# Args: $1 = Name of the header file
 +#       $2 = Input symbol list
-+#       $3 = Symbol type (protected/exported)
++#       $3 = Symbol type ("unprotected")
 +#
 +generate_header() {
 +	local header_file=$1
@@ -97,7 +287,7 @@ new file mode 100755
 +	/*
 +	 * DO NOT EDIT
 +	 *
-+	 * Build generated header file with GKI module symbols/exports
++	 * Build generated header file with unprotected symbols/exports
 +	 */
 +
 +	#define NO_OF_$(printf ${symbol_type} | tr [:lower:] [:upper:])_SYMBOLS \\
@@ -110,21 +300,15 @@ new file mode 100755
 +
 +	# If a valid symbol_file present add symbols in an array except the 1st line
 +	if [  -s "${symbol_file}" ]; then
-+		sed -e 1d -e 's/^[ \t]*/\t"/;s/[ \t]*$/",/' "${symbol_file}" >> "${header_file}"
++		sed -e 's/^[ \t]*/\t"/;s/[ \t]*$/",/' "${symbol_file}" >> "${header_file}"
 +	fi
 +
 +	# Terminate the file
 +	echo "};" >> "${header_file}"
 +}
 +
-+if [ "$(basename "${TARGET}")" = "gki_module_protected.h" ]; then
-+	# Sorted list of protected symbols
-+	GKI_PROTECTED_SYMBOLS="${SRCTREE}/android/abi_gki_modules_protected"
++# Sorted list of vendor symbols
++GKI_VENDOR_SYMBOLS="${OUT_DIR}/abi_symbollist.raw"
 +
-+	generate_header "${TARGET}" "${GKI_PROTECTED_SYMBOLS}" "protected"
-+else
-+	# Sorted list of exported symbols
-+	GKI_EXPORTED_SYMBOLS="${SRCTREE}/android/abi_gki_modules_exports"
++generate_header "${TARGET}" "${GKI_VENDOR_SYMBOLS}" "unprotected"
 +
-+	generate_header "${TARGET}" "${GKI_EXPORTED_SYMBOLS}" "exported"
-+fi
