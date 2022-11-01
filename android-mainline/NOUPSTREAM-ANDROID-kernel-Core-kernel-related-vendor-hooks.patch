@@ -508,7 +508,7 @@ diff --git a/kernel/cgroup/cgroup-v1.c b/kernel/cgroup/cgroup-v1.c
  
  /*
   * pidlists linger the following amount before being destroyed.  The goal
-@@ -524,6 +525,7 @@ static ssize_t __cgroup1_procs_write(struct kernfs_open_file *of,
+@@ -522,6 +523,7 @@ static ssize_t __cgroup1_procs_write(struct kernfs_open_file *of,
  		goto out_finish;
  
  	ret = cgroup_attach_task(cgrp, task, threadgroup);
@@ -529,7 +529,7 @@ diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
  
  #define CGROUP_FILE_NAME_MAX		(MAX_CGROUP_TYPE_NAMELEN +	\
  					 MAX_CFTYPE_NAME + 2)
-@@ -2581,6 +2584,7 @@ static int cgroup_migrate_execute(struct cgroup_mgctx *mgctx)
+@@ -2594,6 +2597,7 @@ static int cgroup_migrate_execute(struct cgroup_mgctx *mgctx)
  		do_each_subsys_mask(ss, ssid, mgctx->ss_mask) {
  			if (ss->attach) {
  				tset->ssid = ssid;

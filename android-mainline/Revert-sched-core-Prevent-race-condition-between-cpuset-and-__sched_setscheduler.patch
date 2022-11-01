@@ -59,7 +59,7 @@ diff --git a/include/linux/cpuset.h b/include/linux/cpuset.h
 diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
 --- a/kernel/cgroup/cpuset.c
 +++ b/kernel/cgroup/cpuset.c
-@@ -356,17 +356,6 @@ static struct cpuset top_cpuset = {
+@@ -404,17 +404,6 @@ static struct cpuset top_cpuset = {
   */
  
  DEFINE_STATIC_PERCPU_RWSEM(cpuset_rwsem);

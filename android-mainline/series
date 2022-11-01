@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 8adc0486f3c85 Linux v6.0-9643-g8adc0486f3c85
-# Matches android-mainline 277580d1e5ed1 ("Merge 8adc0486f3c8 ("Merge tag 'random-6.1-rc1-for-linus' of git://git.kernel.org/pub/scm/linux/kernel/git/crng/random") into android-mainline")
+# Applies onto upstream adf4bfc4a9ab8 Linux v6.0-9671-gadf4bfc4a9ab8
+# Matches android-mainline 2b84302bd40fd ("Merge adf4bfc4a9ab ("Merge tag 'cgroup-for-6.1' of git://git.kernel.org/pub/scm/linux/kernel/git/tj/cgroup") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
