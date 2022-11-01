@@ -23,9 +23,9 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  arch/arm64/configs/16k_gki.fragment    |   3 +
  arch/arm64/configs/db845c_gki.fragment |  13 +-
- arch/arm64/configs/gki_defconfig       | 684 +++++++++++++++++++++++++
- arch/x86/configs/gki_defconfig         | 621 ++++++++++++++++++++++
- 4 files changed, 1318 insertions(+), 3 deletions(-)
+ arch/arm64/configs/gki_defconfig       | 685 +++++++++++++++++++++++++
+ arch/x86/configs/gki_defconfig         | 623 ++++++++++++++++++++++
+ 4 files changed, 1321 insertions(+), 3 deletions(-)
  create mode 100644 arch/arm64/configs/16k_gki.fragment
  create mode 100644 arch/arm64/configs/gki_defconfig
  create mode 100644 arch/x86/configs/gki_defconfig
@@ -97,7 +97,7 @@ diff --git a/arch/arm64/configs/gki_defconfig b/arch/arm64/configs/gki_defconfig
 new file mode 100644
 --- /dev/null
 +++ b/arch/arm64/configs/gki_defconfig
-@@ -0,0 +1,684 @@
+@@ -0,0 +1,685 @@
 +CONFIG_UAPI_HEADER_TEST=y
 +CONFIG_LOCALVERSION="-mainline"
 +CONFIG_AUDIT=y
@@ -781,12 +781,13 @@ new file mode 100644
 +CONFIG_PID_IN_CONTEXTIDR=y
 +CONFIG_KUNIT=y
 +CONFIG_KUNIT_DEBUGFS=y
++# CONFIG_KUNIT_DEFAULT_ENABLED is not set
 +# CONFIG_RUNTIME_TESTING_MENU is not set
 diff --git a/arch/x86/configs/gki_defconfig b/arch/x86/configs/gki_defconfig
 new file mode 100644
 --- /dev/null
 +++ b/arch/x86/configs/gki_defconfig
-@@ -0,0 +1,621 @@
+@@ -0,0 +1,623 @@
 +CONFIG_UAPI_HEADER_TEST=y
 +CONFIG_LOCALVERSION="-mainline"
 +CONFIG_KERNEL_LZ4=y
@@ -1060,6 +1061,7 @@ new file mode 100644
 +# CONFIG_FW_CACHE is not set
 +CONFIG_GNSS=y
 +CONFIG_OF=y
++CONFIG_ZRAM=m
 +CONFIG_BLK_DEV_LOOP=y
 +CONFIG_BLK_DEV_LOOP_MIN_COUNT=16
 +CONFIG_BLK_DEV_RAM=y
@@ -1408,3 +1410,4 @@ new file mode 100644
 +CONFIG_UNWINDER_FRAME_POINTER=y
 +CONFIG_KUNIT=y
 +CONFIG_KUNIT_DEBUGFS=y
++# CONFIG_KUNIT_DEFAULT_ENABLED is not set

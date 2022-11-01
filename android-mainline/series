@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 4dc12f37a8e98 Linux v6.1-rc2-70-g4dc12f37a8e98
-# Matches android-mainline 39c5b734599aa ("Merge 4dc12f37a8e9 ("Merge tag 'platform-drivers-x86-v6.1-2' of git://git.kernel.org/pub/scm/linux/kernel/git/pdx86/platform-drivers-x86") into android-mainline")
+# Matches android-mainline 025094b9e0e4b ("ANDROID: GKI: Unset KUNIT_DEFAULT_ENABLED")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
