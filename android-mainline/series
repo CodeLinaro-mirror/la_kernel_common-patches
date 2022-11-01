@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 8afc66e8d43be Linux v6.0-9731-g8afc66e8d43be
-# Matches android-mainline 558762106d6e6 ("Merge 8afc66e8d43b ("Merge tag 'kbuild-v6.1' of git://git.kernel.org/pub/scm/linux/kernel/git/masahiroy/linux-kbuild") into android-mainline")
+# Matches android-mainline 54748c98d270c ("ANDROID: kbuild: fix typo in modpost")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -32,6 +32,8 @@ BACKPORT-FROMLIST-dma-heap-Let-dma-heap-use-dma_map_attrs-to-map-unmap-iova.patc
 UPSTREAM-thermal-core-Add-a-check-before-calling-set_trip_temp.patch
 FROMLIST-ARM-NWFPE-avoid-compiler-generated-__aeabi_uldivmod.patch
 FROMLIST-fs-select-mark-do_select-noinline_for_stack.patch
+ANDROID-kbuild-fix-typo-in-modpost.patch
+ANDROID-kbuild-Use-f-instead-of-file-for-grep.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 ANDROID-binder-fold-common-setup-of-node_prio.patch
