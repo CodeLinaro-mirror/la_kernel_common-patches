@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 3604a7f568d3f Linux v6.0-9941-g3604a7f568d3f
-# Matches android-mainline 231aa95f2d2af ("ANDROID: gki_defconfig: update for 6.1-rc1")
+# Applies onto upstream ada3bfb6492a6 Linux v6.0-9945-gada3bfb6492a6
+# Matches android-mainline e4e0e147bbc02 ("Merge ada3bfb6492a ("Merge tag 'tpmdd-next-v6.1-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/jarkko/linux-tpmdd") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
