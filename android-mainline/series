@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 30c999937f69a Linux v6.0-9466-g30c999937f69a
-# Matches android-mainline 034ddf86f70f5 ("Revert "ANDROID: sched/cpuset: Add vendor hook to change tasks affinity"")
+# Applies onto upstream 52abb27abfff8 Linux v6.0-9627-g52abb27abfff8
+# Matches android-mainline c28e81715ea8f ("Merge 52abb27abfff ("Merge tag 'slab-for-6.1-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/vbabka/slab") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
