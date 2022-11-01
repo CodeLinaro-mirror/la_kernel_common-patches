@@ -21,7 +21,7 @@ Change-Id: Ie42b9edfafc04c37f657dc07f04af39d20aa8248
 diff --git a/Makefile b/Makefile
 --- a/Makefile
 +++ b/Makefile
-@@ -1217,7 +1217,7 @@ quiet_cmd_ar_vmlinux.a = AR      $@
+@@ -1218,7 +1218,7 @@ quiet_cmd_ar_vmlinux.a = AR      $@
        cmd_ar_vmlinux.a = \
  	rm -f $@; \
  	$(AR) cDPrST $@ $(KBUILD_VMLINUX_OBJS); \

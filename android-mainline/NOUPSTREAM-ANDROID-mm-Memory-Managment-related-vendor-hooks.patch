@@ -159,7 +159,7 @@ diff --git a/mm/util.c b/mm/util.c
  /**
   * kfree_const - conditionally free memory
   * @x: pointer to the memory
-@@ -556,6 +560,7 @@ unsigned long vm_mmap_pgoff(struct file *file, unsigned long addr,
+@@ -524,6 +528,7 @@ unsigned long vm_mmap_pgoff(struct file *file, unsigned long addr,
  		if (populate)
  			mm_populate(ret, populate);
  	}
@@ -170,7 +170,7 @@ diff --git a/mm/util.c b/mm/util.c
 diff --git a/mm/vmscan.c b/mm/vmscan.c
 --- a/mm/vmscan.c
 +++ b/mm/vmscan.c
-@@ -63,6 +63,9 @@
+@@ -68,6 +68,9 @@
  #define CREATE_TRACE_POINTS
  #include <trace/events/vmscan.h>
  
@@ -180,15 +180,15 @@ diff --git a/mm/vmscan.c b/mm/vmscan.c
  struct scan_control {
  	/* How many pages shrink_list() should reclaim */
  	unsigned long nr_to_reclaim;
-@@ -2747,6 +2750,7 @@ static void get_scan_count(struct lruvec *lruvec, struct scan_control *sc,
+@@ -2895,6 +2898,7 @@ static void get_scan_count(struct lruvec *lruvec, struct scan_control *sc,
  	enum scan_balance scan_balance;
  	unsigned long ap, fp;
  	enum lru_list lru;
 +	bool balance_anon_file_reclaim = false;
  
- 	/* If we have no swap space, do not bother scanning anon pages. */
+ 	/* If we have no swap space, do not bother scanning anon folios. */
  	if (!sc->may_swap || !can_reclaim_anon_pages(memcg, pgdat->node_id, sc)) {
-@@ -2784,11 +2788,15 @@ static void get_scan_count(struct lruvec *lruvec, struct scan_control *sc,
+@@ -2932,11 +2936,15 @@ static void get_scan_count(struct lruvec *lruvec, struct scan_control *sc,
  		goto out;
  	}
  

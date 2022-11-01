@@ -51,7 +51,7 @@ diff --git a/fs/fuse/Makefile b/fs/fuse/Makefile
 diff --git a/fs/fuse/dev.c b/fs/fuse/dev.c
 --- a/fs/fuse/dev.c
 +++ b/fs/fuse/dev.c
-@@ -2253,6 +2253,7 @@ static long fuse_dev_ioctl(struct file *file, unsigned int cmd,
+@@ -2254,6 +2254,7 @@ static long fuse_dev_ioctl(struct file *file, unsigned int cmd,
  	int res;
  	int oldfd;
  	struct fuse_dev *fud = NULL;
@@ -137,7 +137,7 @@ diff --git a/fs/fuse/fuse_i.h b/fs/fuse/fuse_i.h
  	/* Propagate syncfs() to server */
  	unsigned int sync_fs:1;
  
-@@ -833,6 +847,12 @@ struct fuse_conn {
+@@ -836,6 +850,12 @@ struct fuse_conn {
  
  	/* New writepages go into this bucket */
  	struct fuse_sync_bucket __rcu *curr_bucket;
@@ -150,7 +150,7 @@ diff --git a/fs/fuse/fuse_i.h b/fs/fuse/fuse_i.h
  };
  
  /*
-@@ -1316,4 +1336,11 @@ struct fuse_file *fuse_file_open(struct fuse_mount *fm, u64 nodeid,
+@@ -1319,4 +1339,11 @@ struct fuse_file *fuse_file_open(struct fuse_mount *fm, u64 nodeid,
  void fuse_file_release(struct inode *inode, struct fuse_file *ff,
  		       unsigned int open_flags, fl_owner_t id, bool isdir);
  
@@ -240,7 +240,7 @@ new file mode 100644
 diff --git a/include/uapi/linux/fuse.h b/include/uapi/linux/fuse.h
 --- a/include/uapi/linux/fuse.h
 +++ b/include/uapi/linux/fuse.h
-@@ -663,7 +663,7 @@ struct fuse_create_in {
+@@ -667,7 +667,7 @@ struct fuse_create_in {
  struct fuse_open_out {
  	uint64_t	fh;
  	uint32_t	open_flags;
@@ -249,7 +249,7 @@ diff --git a/include/uapi/linux/fuse.h b/include/uapi/linux/fuse.h
  };
  
  struct fuse_release_in {
-@@ -873,6 +873,13 @@ struct fuse_in_header {
+@@ -877,6 +877,13 @@ struct fuse_in_header {
  	uint32_t	padding;
  };
  
@@ -263,7 +263,7 @@ diff --git a/include/uapi/linux/fuse.h b/include/uapi/linux/fuse.h
  struct fuse_out_header {
  	uint32_t	len;
  	int32_t		error;
-@@ -953,6 +960,7 @@ struct fuse_notify_retrieve_in {
+@@ -957,6 +964,7 @@ struct fuse_notify_retrieve_in {
  /* Device ioctls: */
  #define FUSE_DEV_IOC_MAGIC		229
  #define FUSE_DEV_IOC_CLONE		_IOR(FUSE_DEV_IOC_MAGIC, 0, uint32_t)

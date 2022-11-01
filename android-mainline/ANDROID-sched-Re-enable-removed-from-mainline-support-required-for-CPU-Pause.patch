@@ -28,7 +28,7 @@ Signed-off-by: Ashay Jaiswal <quic_ashayj@quicinc.com>
 diff --git a/include/linux/sched.h b/include/linux/sched.h
 --- a/include/linux/sched.h
 +++ b/include/linux/sched.h
-@@ -310,6 +310,8 @@ extern int __must_check io_schedule_prepare(void);
+@@ -311,6 +311,8 @@ extern int __must_check io_schedule_prepare(void);
  extern void io_schedule_finish(int token);
  extern long io_schedule_timeout(long timeout);
  extern void io_schedule(void);
@@ -40,7 +40,7 @@ diff --git a/include/linux/sched.h b/include/linux/sched.h
 diff --git a/kernel/sched/core.c b/kernel/sched/core.c
 --- a/kernel/sched/core.c
 +++ b/kernel/sched/core.c
-@@ -2358,8 +2358,8 @@ struct set_affinity_pending {
+@@ -2359,8 +2359,8 @@ struct set_affinity_pending {
   * So we race with normal scheduler movements, but that's OK, as long
   * as the task is no longer on this CPU.
   */
@@ -51,7 +51,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  {
  	/* Affinity changed (again). */
  	if (!is_cpu_allowed(p, dest_cpu))
-@@ -2370,6 +2370,7 @@ static struct rq *__migrate_task(struct rq *rq, struct rq_flags *rf,
+@@ -2371,6 +2371,7 @@ static struct rq *__migrate_task(struct rq *rq, struct rq_flags *rf,
  
  	return rq;
  }
@@ -59,7 +59,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  /*
   * migration_cpu_stop - this will be executed by a highprio stopper thread
-@@ -3402,7 +3403,7 @@ EXPORT_SYMBOL_GPL(kick_process);
+@@ -3403,7 +3404,7 @@ EXPORT_SYMBOL_GPL(kick_process);
   * select_task_rq() below may allow selection of !active CPUs in order
   * to satisfy the above rules.
   */
@@ -68,7 +68,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  {
  	int nid = cpu_to_node(cpu);
  	const struct cpumask *nodemask = NULL;
-@@ -3472,6 +3473,7 @@ static int select_fallback_rq(int cpu, struct task_struct *p)
+@@ -3473,6 +3474,7 @@ static int select_fallback_rq(int cpu, struct task_struct *p)
  
  	return dest_cpu;
  }
@@ -76,7 +76,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  /*
   * The caller (fork, wakeup) owns p->pi_lock, ->cpus_ptr is stable.
-@@ -9105,6 +9107,24 @@ void idle_task_exit(void)
+@@ -9121,6 +9123,24 @@ void idle_task_exit(void)
  	/* finish_cpu(), as ran on the BP, will clean up the active_mm state */
  }
  
@@ -104,7 +104,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
 diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
 --- a/kernel/sched/sched.h
 +++ b/kernel/sched/sched.h
-@@ -1548,6 +1548,11 @@ struct rq_flags {
+@@ -1554,6 +1554,11 @@ struct rq_flags {
  #endif
  };
  
@@ -113,7 +113,7 @@ diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
 +				 struct task_struct *p, int dest_cpu);
 +#endif
 +
- extern struct callback_head balance_push_callback;
+ extern struct balance_callback balance_push_callback;
  
  /*
 diff --git a/kernel/stop_machine.c b/kernel/stop_machine.c

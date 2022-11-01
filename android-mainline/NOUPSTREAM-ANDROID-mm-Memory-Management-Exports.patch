@@ -24,8 +24,9 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  mm/cma.c      | 5 +++++
  mm/memblock.c | 1 +
  mm/memory.c   | 1 +
+ mm/mmap.c     | 1 +
  mm/percpu.c   | 1 +
- 4 files changed, 8 insertions(+)
+ 5 files changed, 9 insertions(+)
 
 diff --git a/mm/cma.c b/mm/cma.c
 --- a/mm/cma.c
@@ -81,7 +82,7 @@ diff --git a/mm/memblock.c b/mm/memblock.c
 diff --git a/mm/memory.c b/mm/memory.c
 --- a/mm/memory.c
 +++ b/mm/memory.c
-@@ -175,6 +175,7 @@ void mm_trace_rss_stat(struct mm_struct *mm, int member, long count)
+@@ -166,6 +166,7 @@ void mm_trace_rss_stat(struct mm_struct *mm, int member, long count)
  {
  	trace_rss_stat(mm, member, count);
  }
@@ -89,6 +90,17 @@ diff --git a/mm/memory.c b/mm/memory.c
  
  #if defined(SPLIT_RSS_COUNTING)
  
+diff --git a/mm/mmap.c b/mm/mmap.c
+--- a/mm/mmap.c
++++ b/mm/mmap.c
+@@ -1630,6 +1630,7 @@ unsigned long vm_unmapped_area(struct vm_unmapped_area_info *info)
+ 	trace_vm_unmapped_area(addr, info);
+ 	return addr;
+ }
++EXPORT_SYMBOL_GPL(vm_unmapped_area);
+ 
+ /* Get an address range which is currently unmapped.
+  * For shmat() with addr=0.
 diff --git a/mm/percpu.c b/mm/percpu.c
 --- a/mm/percpu.c
 +++ b/mm/percpu.c

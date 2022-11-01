@@ -1,9 +1,9 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 70442fc54e688 Linux v6.0-10155-g70442fc54e688
-# Matches android-mainline e37cc4db61c82 ("ANDROID: selftests: fcnal-test: Fix UPSTREAM related merge error")
-# Status: Untested
+# Applies onto upstream 4dc12f37a8e98 Linux v6.1-rc2-70-g4dc12f37a8e98
+# Matches android-mainline 39c5b734599aa ("Merge 4dc12f37a8e9 ("Merge tag 'platform-drivers-x86-v6.1-2' of git://git.kernel.org/pub/scm/linux/kernel/git/pdx86/platform-drivers-x86") into android-mainline")
+# Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch
@@ -199,7 +199,6 @@ ANDROID-kbuild-add-Kconfig-support-for-external-modules.patch
 ANDROID-kbuild-add-support-for-compiling-external-device-trees.patch
 REVISIT-ANDROID-extract-cert-omit-PKCS-11-support-if-building-against-BoringSSL.patch
 Revert-kbuild-Only-default-to-Werror-if-COMPILE_TEST.patch
-ANDROID-GKI-Add-module-load-time-protected-symbol-lookup.patch
 NOUPSTREAM-ANDROID-GKI-Supply-Amlogic-SoCs-Config-Fragment-everything-as-modules.patch
 NOUPSTREAM-ANDROID-GKI-Supply-Qualcomm-DragonBoard-845c-Config-Fragment.patch
 NOUPSTREAM-ANDROID-GKI-Supply-RockPi-4-Config-Fragment.patch

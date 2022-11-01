@@ -101,7 +101,7 @@ diff --git a/Documentation/filesystems/overlayfs.rst b/Documentation/filesystems
 diff --git a/fs/overlayfs/copy_up.c b/fs/overlayfs/copy_up.c
 --- a/fs/overlayfs/copy_up.c
 +++ b/fs/overlayfs/copy_up.c
-@@ -1049,7 +1049,7 @@ static int ovl_copy_up_flags(struct dentry *dentry, int flags)
+@@ -1055,7 +1055,7 @@ static int ovl_copy_up_flags(struct dentry *dentry, int flags)
  		dput(parent);
  		dput(next);
  	}
@@ -432,7 +432,7 @@ diff --git a/fs/overlayfs/namei.c b/fs/overlayfs/namei.c
 diff --git a/fs/overlayfs/overlayfs.h b/fs/overlayfs/overlayfs.h
 --- a/fs/overlayfs/overlayfs.h
 +++ b/fs/overlayfs/overlayfs.h
-@@ -352,6 +352,7 @@ int ovl_want_write(struct dentry *dentry);
+@@ -354,6 +354,7 @@ int ovl_want_write(struct dentry *dentry);
  void ovl_drop_write(struct dentry *dentry);
  struct dentry *ovl_workdir(struct dentry *dentry);
  const struct cred *ovl_override_creds(struct super_block *sb);
@@ -493,7 +493,7 @@ diff --git a/fs/overlayfs/readdir.c b/fs/overlayfs/readdir.c
 diff --git a/fs/overlayfs/super.c b/fs/overlayfs/super.c
 --- a/fs/overlayfs/super.c
 +++ b/fs/overlayfs/super.c
-@@ -53,6 +53,11 @@ module_param_named(xino_auto, ovl_xino_auto_def, bool, 0644);
+@@ -54,6 +54,11 @@ module_param_named(xino_auto, ovl_xino_auto_def, bool, 0644);
  MODULE_PARM_DESC(xino_auto,
  		 "Auto enable xino feature");
  
@@ -505,7 +505,7 @@ diff --git a/fs/overlayfs/super.c b/fs/overlayfs/super.c
  static void ovl_entry_stack_free(struct ovl_entry *oe)
  {
  	unsigned int i;
-@@ -385,6 +390,9 @@ static int ovl_show_options(struct seq_file *m, struct dentry *dentry)
+@@ -386,6 +391,9 @@ static int ovl_show_options(struct seq_file *m, struct dentry *dentry)
  		seq_puts(m, ",volatile");
  	if (ofs->config.userxattr)
  		seq_puts(m, ",userxattr");
@@ -515,7 +515,7 @@ diff --git a/fs/overlayfs/super.c b/fs/overlayfs/super.c
  	return 0;
  }
  
-@@ -440,6 +448,8 @@ enum {
+@@ -441,6 +449,8 @@ enum {
  	OPT_METACOPY_ON,
  	OPT_METACOPY_OFF,
  	OPT_VOLATILE,
@@ -524,7 +524,7 @@ diff --git a/fs/overlayfs/super.c b/fs/overlayfs/super.c
  	OPT_ERR,
  };
  
-@@ -462,6 +472,8 @@ static const match_table_t ovl_tokens = {
+@@ -463,6 +473,8 @@ static const match_table_t ovl_tokens = {
  	{OPT_METACOPY_ON,		"metacopy=on"},
  	{OPT_METACOPY_OFF,		"metacopy=off"},
  	{OPT_VOLATILE,			"volatile"},
@@ -533,7 +533,7 @@ diff --git a/fs/overlayfs/super.c b/fs/overlayfs/super.c
  	{OPT_ERR,			NULL}
  };
  
-@@ -521,6 +533,7 @@ static int ovl_parse_opt(char *opt, struct ovl_config *config)
+@@ -522,6 +534,7 @@ static int ovl_parse_opt(char *opt, struct ovl_config *config)
  	config->redirect_mode = kstrdup(ovl_redirect_mode_def(), GFP_KERNEL);
  	if (!config->redirect_mode)
  		return -ENOMEM;
@@ -541,7 +541,7 @@ diff --git a/fs/overlayfs/super.c b/fs/overlayfs/super.c
  
  	while ((p = ovl_next_opt(&opt)) != NULL) {
  		int token;
-@@ -622,6 +635,14 @@ static int ovl_parse_opt(char *opt, struct ovl_config *config)
+@@ -623,6 +636,14 @@ static int ovl_parse_opt(char *opt, struct ovl_config *config)
  			config->userxattr = true;
  			break;
  
@@ -556,7 +556,7 @@ diff --git a/fs/overlayfs/super.c b/fs/overlayfs/super.c
  		default:
  			pr_err("unrecognized mount option \"%s\" or missing value\n",
  					p);
-@@ -2159,7 +2180,6 @@ static int ovl_fill_super(struct super_block *sb, void *data, int silent)
+@@ -2161,7 +2182,6 @@ static int ovl_fill_super(struct super_block *sb, void *data, int silent)
  	kfree(splitlower);
  
  	sb->s_root = root_dentry;
