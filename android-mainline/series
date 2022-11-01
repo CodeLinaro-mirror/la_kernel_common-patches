@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 0e470763d84dc Linux v6.0-9066-g0e470763d84dc
-# Matches android-mainline f5ace7faff83c ("Merge 0e470763d84d ("Merge tag 'efi-next-for-v6.1' of git://git.kernel.org/pub/scm/linux/kernel/git/efi/efi") into android-mainline")
+# Applies onto upstream 493ffd6605b2d Linux v6.0-9423-g493ffd6605b2d
+# Matches android-mainline ed2785230809b ("Merge 493ffd6605b2 ("Merge tag 'ucount-rlimits-cleanups-for-v5.19' of git://git.kernel.org/pub/scm/linux/kernel/git/ebiederm/user-namespace") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
