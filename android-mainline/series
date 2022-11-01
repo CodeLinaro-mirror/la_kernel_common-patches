@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 493ffd6605b2d Linux v6.0-9423-g493ffd6605b2d
-# Matches android-mainline 7e2c960354077 ("Revert "ANDROID: Sched: Add restricted vendor hooks for scheduler"")
+# Applies onto upstream 30c999937f69a Linux v6.0-9466-g30c999937f69a
+# Matches android-mainline c0ccaa13ae2c7 ("Merge 30c999937f69 ("Merge tag 'sched-core-2022-10-07' of git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch

@@ -31,7 +31,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 diff --git a/kernel/sched/core.c b/kernel/sched/core.c
 --- a/kernel/sched/core.c
 +++ b/kernel/sched/core.c
-@@ -10507,6 +10507,27 @@ static int cpu_uclamp_max_show(struct seq_file *sf, void *v)
+@@ -10457,6 +10457,27 @@ static int cpu_uclamp_max_show(struct seq_file *sf, void *v)
  	cpu_uclamp_print(sf, UCLAMP_MAX);
  	return 0;
  }
@@ -59,7 +59,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  #endif /* CONFIG_UCLAMP_TASK_GROUP */
  
  #ifdef CONFIG_FAIR_GROUP_SCHED
-@@ -10949,6 +10970,12 @@ static struct cftype cpu_legacy_files[] = {
+@@ -10899,6 +10920,12 @@ static struct cftype cpu_legacy_files[] = {
  		.seq_show = cpu_uclamp_max_show,
  		.write = cpu_uclamp_max_write,
  	},
@@ -72,7 +72,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  #endif
  	{ }	/* Terminate */
  };
-@@ -11147,6 +11174,12 @@ static struct cftype cpu_files[] = {
+@@ -11097,6 +11124,12 @@ static struct cftype cpu_files[] = {
  		.seq_show = cpu_uclamp_max_show,
  		.write = cpu_uclamp_max_write,
  	},
@@ -88,7 +88,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
 diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
 --- a/kernel/sched/sched.h
 +++ b/kernel/sched/sched.h
-@@ -431,6 +431,8 @@ struct task_group {
+@@ -416,6 +416,8 @@ struct task_group {
  	struct uclamp_se	uclamp_req[UCLAMP_CNT];
  	/* Effective clamp values used for a task group */
  	struct uclamp_se	uclamp[UCLAMP_CNT];

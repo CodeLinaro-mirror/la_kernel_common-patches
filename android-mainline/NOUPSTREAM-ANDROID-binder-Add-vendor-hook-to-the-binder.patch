@@ -91,7 +91,7 @@ diff --git a/drivers/android/binder.c b/drivers/android/binder.c
  		binder_restore_priority(thread, &in_reply_to->saved_priority);
  		binder_set_txn_from_error(in_reply_to, t_debug_id,
  				return_error, return_error_param);
-@@ -4461,6 +4469,7 @@ static int binder_wait_for_work(struct binder_thread *thread,
+@@ -4460,6 +4468,7 @@ static int binder_wait_for_work(struct binder_thread *thread,
  		if (do_proc_work)
  			list_add(&thread->waiting_thread_node,
  				 &proc->waiting_threads);
@@ -99,7 +99,7 @@ diff --git a/drivers/android/binder.c b/drivers/android/binder.c
  		binder_inner_proc_unlock(proc);
  		schedule();
  		binder_inner_proc_lock(proc);
-@@ -4567,6 +4576,7 @@ static int binder_thread_read(struct binder_proc *proc,
+@@ -4565,6 +4574,7 @@ static int binder_thread_read(struct binder_proc *proc,
  			wait_event_interruptible(binder_user_error_wait,
  						 binder_stop_on_user_error < 2);
  		}
@@ -107,7 +107,7 @@ diff --git a/drivers/android/binder.c b/drivers/android/binder.c
  		binder_restore_priority(thread, &proc->default_priority);
  	}
  
-@@ -4815,6 +4825,7 @@ static int binder_thread_read(struct binder_proc *proc,
+@@ -4813,6 +4823,7 @@ static int binder_thread_read(struct binder_proc *proc,
  			trd->sender_pid =
  				task_tgid_nr_ns(sender,
  						task_active_pid_ns(current));
