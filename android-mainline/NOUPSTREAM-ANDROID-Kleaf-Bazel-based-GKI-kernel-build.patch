@@ -22,16 +22,16 @@ Change-Id: I2f06b2b79dbcbf197cb23d68b3c2f6786191e19d
 Signed-off-by: Matthias Maennich <maennich@google.com>
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
- BUILD.bazel | 253 ++++++++++++++++++++++++++++++++++++++++++++++++++++
+ BUILD.bazel | 263 ++++++++++++++++++++++++++++++++++++++++++++++++++++
  Makefile    |   4 +
- 2 files changed, 257 insertions(+)
+ 2 files changed, 267 insertions(+)
  create mode 100644 BUILD.bazel
 
 diff --git a/BUILD.bazel b/BUILD.bazel
 new file mode 100644
 --- /dev/null
 +++ b/BUILD.bazel
-@@ -0,0 +1,253 @@
+@@ -0,0 +1,263 @@
 +# Copyright (C) 2021 The Android Open Source Project
 +#
 +# Licensed under the Apache License, Version 2.0 (the "License");
@@ -56,43 +56,53 @@ new file mode 100644
 +define_common_kernels(target_configs = {
 +    "kernel_aarch64": {
 +        "module_implicit_outs": [
++            # keep sorted
 +            "drivers/block/zram/zram.ko",
 +            "mm/zsmalloc.ko",
++            "net/mac80211/mac80211.ko",
++            "net/wireless/cfg80211.ko",
 +        ],
 +    },
-+    # Sync with build.config.gki.aarch64.16k
 +    "kernel_aarch64_16k": {
 +        "module_implicit_outs": [
++            # keep sorted
 +            "drivers/block/zram/zram.ko",
 +            "mm/zsmalloc.ko",
++            "net/mac80211/mac80211.ko",
++            "net/wireless/cfg80211.ko",
 +        ],
 +    },
-+    # Sync with build.config.gki-debug.aarch64
 +    "kernel_aarch64_debug": {
 +        "module_implicit_outs": [
++            # keep sorted
 +            "drivers/block/zram/zram.ko",
 +            "mm/zsmalloc.ko",
++            "net/mac80211/mac80211.ko",
++            "net/wireless/cfg80211.ko",
 +        ],
 +    },
-+    # Sync with build.config.gki.x86_64
 +    "kernel_x86_64": {
 +        "kmi_symbol_list_strict_mode": False,
 +        "module_implicit_outs": [
++            # keep sorted
 +            "drivers/block/zram/zram.ko",
 +            "mm/zsmalloc.ko",
++            "net/mac80211/mac80211.ko",
++            "net/wireless/cfg80211.ko",
 +        ],
 +    },
-+    # Sync with build.config.gki-debug.x86_64
 +    "kernel_x86_64_debug": {
 +        "kmi_symbol_list_strict_mode": False,
 +        "module_implicit_outs": [
++            # keep sorted
 +            "drivers/block/zram/zram.ko",
 +            "mm/zsmalloc.ko",
++            "net/mac80211/mac80211.ko",
++            "net/wireless/cfg80211.ko",
 +        ],
 +    },
 +})
 +
-+# Sync with build.config.db845c
 +define_db845c(
 +    name = "db845c",
 +    outs = [
