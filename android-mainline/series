@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 8afc66e8d43be Linux v6.0-9731-g8afc66e8d43be
-# Matches android-mainline 54748c98d270c ("ANDROID: kbuild: fix typo in modpost")
+# Applies onto upstream d4013bc4d49f6 Linux v6.0-9815-gd4013bc4d49f6
+# Matches android-mainline 6a93ec7a730cb ("Merge d4013bc4d49f ("Merge tag 'bitmap-6.1-rc1' of https://github.com/norov/linux") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
