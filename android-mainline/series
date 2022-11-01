@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 52abb27abfff8 Linux v6.0-9627-g52abb27abfff8
-# Matches android-mainline c28e81715ea8f ("Merge 52abb27abfff ("Merge tag 'slab-for-6.1-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/vbabka/slab") into android-mainline")
+# Applies onto upstream 8adc0486f3c85 Linux v6.0-9643-g8adc0486f3c85
+# Matches android-mainline 277580d1e5ed1 ("Merge 8adc0486f3c8 ("Merge tag 'random-6.1-rc1-for-linus' of git://git.kernel.org/pub/scm/linux/kernel/git/crng/random") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
