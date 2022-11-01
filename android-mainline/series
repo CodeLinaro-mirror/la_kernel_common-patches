@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 30a0b95b1335e Linux v6.1-rc3
-# Matches android-mainline 253c4832d270d ("ANDROID: GKI: BUILD.bazel: Add buildifier sort hint")
+# Matches android-mainline be65ab2ef60b1 ("ANDROID: dma-heap: Let dma heap use dma_map_attrs to map & unmap iova")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -28,7 +28,7 @@ ONHOLD-FROMLIST-dma-buf-system_heap-Add-a-system-uncached-heap-re-using-the-syst
 FROMLIST-sign-file-Use-OpenSSL-provided-define-to-compile-out-deprecated-APIs.patch
 FROMLIST-kbuild-install-the-modules.order-for-external-modules.patch
 FROMLIST-fuse-give-wakeup-hints-to-the-scheduler.patch
-BACKPORT-FROMLIST-dma-heap-Let-dma-heap-use-dma_map_attrs-to-map-unmap-iova.patch
+ANDROID-dma-heap-Let-dma-heap-use-dma_map_attrs-to-map-unmap-iova.patch
 FROMLIST-ARM-NWFPE-avoid-compiler-generated-__aeabi_uldivmod.patch
 FROMLIST-fs-select-mark-do_select-noinline_for_stack.patch
 ANDROID-kbuild-fix-typo-in-modpost.patch
