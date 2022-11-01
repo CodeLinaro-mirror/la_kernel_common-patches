@@ -94,8 +94,8 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  kernel/sched/rt.c                  |  35 +++-
  kernel/sched/sched.h               |   1 +
  kernel/sched/topology.c            |  11 +-
- kernel/sched/vendor_hooks.c        |  66 ++++++++
- 15 files changed, 621 insertions(+), 20 deletions(-)
+ kernel/sched/vendor_hooks.c        |  67 ++++++++
+ 15 files changed, 622 insertions(+), 20 deletions(-)
  create mode 100644 include/trace/hooks/sched.h
  create mode 100644 kernel/sched/vendor_hooks.c
 
@@ -1367,12 +1367,13 @@ diff --git a/kernel/sched/vendor_hooks.c b/kernel/sched/vendor_hooks.c
 new file mode 100644
 --- /dev/null
 +++ b/kernel/sched/vendor_hooks.c
-@@ -0,0 +1,66 @@
+@@ -0,0 +1,67 @@
 +// SPDX-License-Identifier: GPL-2.0-only
 +/* vendor_hook.c
 + *
 + * Copyright 2022 Google LLC
 + */
++#include <linux/sched/cputime.h>
 +#include "sched.h"
 +#include "pelt.h"
 +#include "smp.h"

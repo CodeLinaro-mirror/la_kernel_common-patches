@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 30c999937f69a Linux v6.0-9466-g30c999937f69a
-# Matches android-mainline c0ccaa13ae2c7 ("Merge 30c999937f69 ("Merge tag 'sched-core-2022-10-07' of git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip") into android-mainline")
+# Matches android-mainline 034ddf86f70f5 ("Revert "ANDROID: sched/cpuset: Add vendor hook to change tasks affinity"")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -62,7 +62,6 @@ NOUPSTREAM-ANDROID-sched-Unconditionally-honor-sync-flag-for-energy-aware-wakeup
 NOUPSTREAM-ANDROID-sched-core-Add-a-latency-sensitive-flag-to-uclamp.patch
 NOUPSTREAM-ANDROID-sched-Allow-EAS-without-schedutil.patch
 NOUPSTREAM-ANDROID-trace-sched-add-sched-blocked-tracepoint-which-dumps-out-context-of-sleep.patch
-NOUPSTREAM-ANDROID-cpuset-Make-cpusets-restore-on-hotplug.patch
 NOUPSTREAM-ANDROID-sched-Track-wake_q-length.patch
 ANDROID-sched-rt-Add-support-for-rt-sync-wakeups.patch
 ANDROID-add-kernel-sched-android.h.patch
@@ -127,7 +126,6 @@ ANDROID-dm-Add-wrapped-key-support-in-dm-default-key.patch
 ANDROID-dm-add-support-for-passing-through-derive_sw_secret.patch
 ANDROID-dm-default-key-support-report_zones.patch
 _____ANNOTATION-filesystem-changes_____.patch
-ANDROID-fs-epoll-use-freezable-blocking-call.patch
 NOUPSTREAM-ANDROID-GKI-Don-t-compact-fuse_req-when-CONFIG_VIRTIO_FS-n.patch
 ANDROID-vfs-d_canonical_path-for-stacked-FS.patch
 ANDROID-fuse-Add-support-for-d_canonical_path.patch

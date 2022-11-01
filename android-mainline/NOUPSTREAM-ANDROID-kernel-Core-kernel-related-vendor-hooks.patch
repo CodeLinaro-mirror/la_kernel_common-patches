@@ -60,16 +60,16 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  include/trace/hooks/ftrace_dump.h   | 37 +++++++++++++++
  include/trace/hooks/preemptirq.h    | 32 +++++++++++++
  include/trace/hooks/printk.h        | 19 ++++++++
- include/trace/hooks/sched.h         |  9 ++++
+ include/trace/hooks/sched.h         |  4 ++
  include/trace/hooks/sys.h           | 17 +++++++
  include/trace/hooks/syscall_check.h |  5 ++
  include/trace/hooks/wqlockup.h      | 20 ++++++++
  kernel/bpf/syscall.c                |  4 ++
  kernel/cgroup/cgroup-v1.c           |  2 +
  kernel/cgroup/cgroup.c              |  4 ++
- kernel/cgroup/cpuset.c              | 18 +++++++-
  kernel/cred.c                       |  6 +++
  kernel/printk/printk.c              |  8 ++++
+ kernel/sched/vendor_hooks.c         |  1 -
  kernel/sys.c                        |  3 ++
  kernel/time/sched_clock.c           |  3 ++
  kernel/time/tick-common.c           |  2 +
@@ -77,7 +77,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  kernel/trace/trace.c                | 37 ++++++++++++++-
  kernel/trace/trace_preemptirq.c     | 40 ++++++++++++----
  kernel/workqueue.c                  |  5 ++
- 24 files changed, 388 insertions(+), 54 deletions(-)
+ 24 files changed, 367 insertions(+), 53 deletions(-)
  create mode 100644 include/trace/hooks/cgroup.h
  create mode 100644 include/trace/hooks/creds.h
  create mode 100644 include/trace/hooks/epoch.h
@@ -409,18 +409,6 @@ diff --git a/include/trace/hooks/sched.h b/include/trace/hooks/sched.h
  struct rq_flags;
  DECLARE_RESTRICTED_HOOK(android_rvh_sched_newidle_balance,
  	TP_PROTO(struct rq *this_rq, struct rq_flags *rf,
-@@ -125,6 +129,11 @@ DECLARE_RESTRICTED_HOOK(android_rvh_sched_getaffinity,
- 	TP_PROTO(struct task_struct *p, struct cpumask *in_mask),
- 	TP_ARGS(p, in_mask), 1);
- 
-+DECLARE_RESTRICTED_HOOK(android_rvh_update_cpus_allowed,
-+	TP_PROTO(struct task_struct *p, cpumask_var_t cpus_requested,
-+		 const struct cpumask *new_mask, int *ret),
-+	TP_ARGS(p, cpus_requested, new_mask, ret), 1);
-+
- DECLARE_RESTRICTED_HOOK(android_rvh_sched_fork_init,
- 	TP_PROTO(struct task_struct *p),
- 	TP_ARGS(p), 1);
 diff --git a/include/trace/hooks/sys.h b/include/trace/hooks/sys.h
 new file mode 100644
 --- /dev/null
@@ -549,55 +537,6 @@ diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
  				ss->attach(tset);
  			}
  		} while_each_subsys_mask();
-diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
---- a/kernel/cgroup/cpuset.c
-+++ b/kernel/cgroup/cpuset.c
-@@ -66,6 +66,8 @@
- #include <linux/cgroup.h>
- #include <linux/wait.h>
- 
-+#include <trace/hooks/sched.h>
-+
- DEFINE_STATIC_KEY_FALSE(cpusets_pre_enable_key);
- DEFINE_STATIC_KEY_FALSE(cpusets_enabled_key);
- 
-@@ -1112,6 +1114,18 @@ void rebuild_sched_domains(void)
- 	cpus_read_unlock();
- }
- 
-+static int update_cpus_allowed(struct cpuset *cs, struct task_struct *p,
-+				const struct cpumask *new_mask)
-+{
-+	int ret = -EINVAL;
-+
-+	trace_android_rvh_update_cpus_allowed(p, cs->cpus_requested, new_mask, &ret);
-+	if (!ret)
-+		return ret;
-+
-+	return set_cpus_allowed_ptr(p, new_mask);
-+}
-+
- /**
-  * update_tasks_cpumask - Update the cpumasks of tasks in the cpuset.
-  * @cs: the cpuset in which each task's cpus_allowed mask needs to be changed
-@@ -1127,7 +1141,7 @@ static void update_tasks_cpumask(struct cpuset *cs)
- 
- 	css_task_iter_start(&cs->css, 0, &it);
- 	while ((task = css_task_iter_next(&it)))
--		set_cpus_allowed_ptr(task, cs->effective_cpus);
-+		update_cpus_allowed(cs, task, cs->effective_cpus);
- 	css_task_iter_end(&it);
- }
- 
-@@ -2302,7 +2316,7 @@ static void cpuset_attach(struct cgroup_taskset *tset)
- 		 * can_attach beforehand should guarantee that this doesn't
- 		 * fail.  TODO: have a better way to handle failure here
- 		 */
--		WARN_ON_ONCE(set_cpus_allowed_ptr(task, cpus_attach));
-+		WARN_ON_ONCE(update_cpus_allowed(cs, task, cpus_attach));
- 
- 		cpuset_change_task_nodemask(task, &cpuset_attach_nodemask_to);
- 		cpuset_update_task_spread_flag(cs, task);
 diff --git a/kernel/cred.c b/kernel/cred.c
 --- a/kernel/cred.c
 +++ b/kernel/cred.c
@@ -667,6 +606,17 @@ diff --git a/kernel/printk/printk.c b/kernel/printk/printk.c
  	if (!cpuhp_tasks_frozen) {
  		/* If trylock fails, someone else is doing the printing */
  		if (console_trylock())
+diff --git a/kernel/sched/vendor_hooks.c b/kernel/sched/vendor_hooks.c
+--- a/kernel/sched/vendor_hooks.c
++++ b/kernel/sched/vendor_hooks.c
+@@ -35,7 +35,6 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_find_busiest_queue);
+ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_migrate_queued_task);
+ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_cpu_overutilized);
+ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_sched_setaffinity);
+-EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_update_cpus_allowed);
+ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_build_sched_domains);
+ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_check_preempt_tick);
+ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_check_preempt_wakeup_ignore);
 diff --git a/kernel/sys.c b/kernel/sys.c
 --- a/kernel/sys.c
 +++ b/kernel/sys.c
