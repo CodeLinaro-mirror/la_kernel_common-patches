@@ -1,9 +1,9 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 8e5423e991e8c Linux v6.1-rc3-72-g8e5423e991e8c
-# Matches android-mainline a9715862824a4 ("ANDROID: dm-user: Remove bio recount in I/O path")
-# Status: Untested
+# Applies onto upstream 4bbf3422df780 Linux v6.1-rc4-159-g4bbf3422df780
+# Matches android-mainline a5da415fd044d ("Merge 4bbf3422df78 ("Merge tag 'net-6.1-rc5' of git://git.kernel.org/pub/scm/linux/kernel/git/netdev/net") into android-mainline")
+# Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch
@@ -31,8 +31,6 @@ FROMLIST-fuse-give-wakeup-hints-to-the-scheduler.patch
 ANDROID-dma-heap-Let-dma-heap-use-dma_map_attrs-to-map-unmap-iova.patch
 FROMLIST-ARM-NWFPE-avoid-compiler-generated-__aeabi_uldivmod.patch
 FROMLIST-fs-select-mark-do_select-noinline_for_stack.patch
-ANDROID-kbuild-fix-typo-in-modpost.patch
-ANDROID-kbuild-Use-f-instead-of-file-for-grep.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 ANDROID-binder-fold-common-setup-of-node_prio.patch
