@@ -27,9 +27,9 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  drivers/md/Kconfig           |   14 +
  drivers/md/Makefile          |    1 +
- drivers/md/dm-user.c         | 1289 ++++++++++++++++++++++++++++++++++
+ drivers/md/dm-user.c         | 1286 ++++++++++++++++++++++++++++++++++
  include/uapi/linux/dm-user.h |   68 ++
- 4 files changed, 1372 insertions(+)
+ 4 files changed, 1369 insertions(+)
  create mode 100644 drivers/md/dm-user.c
  create mode 100644 include/uapi/linux/dm-user.h
 
@@ -70,7 +70,7 @@ diff --git a/drivers/md/dm-user.c b/drivers/md/dm-user.c
 new file mode 100644
 --- /dev/null
 +++ b/drivers/md/dm-user.c
-@@ -0,0 +1,1289 @@
+@@ -0,0 +1,1286 @@
 +// SPDX-License-Identifier: GPL-2.0+
 +/*
 + * Copyright (C) 2020 Google, Inc
@@ -261,7 +261,6 @@ new file mode 100644
 +{
 +	m->bio->bi_status = BLK_STS_IOERR;
 +	bio_endio(m->bio);
-+	bio_put(m->bio);
 +	mempool_free(m, pool);
 +}
 +
@@ -1058,7 +1057,6 @@ new file mode 100644
 +	 */
 +	WARN_ON(bio_size(c->cur_from_user->bio) != 0);
 +	bio_endio(c->cur_from_user->bio);
-+	bio_put(c->cur_from_user->bio);
 +
 +	/*
 +	 * We don't actually need to take the target lock here, as all
@@ -1296,7 +1294,6 @@ new file mode 100644
 +		return DM_MAPIO_REQUEUE;
 +	}
 +
-+	bio_get(bio);
 +	entry->msg.type = bio_type_to_user_type(bio);
 +	entry->msg.flags = bio_flags_to_user_flags(bio);
 +	entry->msg.sector = bio->bi_iter.bi_sector;
