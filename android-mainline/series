@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 094226ad94f47 Linux v6.1-rc5
-# Matches android-mainline 07650916af258 ("Merge tag 'v6.1-rc5' into android-mainline")
+# Matches android-mainline d55c01c608c1a ("ANDROID: GKI: Convert BT HCI sdio & uart as modules")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
