@@ -72,10 +72,10 @@ new file mode 100644
 --- /dev/null
 +++ b/android/gki_system_dlkm_modules
 @@ -0,0 +1,4 @@
-+mm/zsmalloc.ko
 +drivers/block/zram/zram.ko
-+net/wireless/cfg80211.ko
++mm/zsmalloc.ko
 +net/mac80211/mac80211.ko
++net/wireless/cfg80211.ko
 diff --git a/build.config.aarch64 b/build.config.aarch64
 new file mode 100644
 --- /dev/null
