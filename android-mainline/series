@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 8e5423e991e8c Linux v6.1-rc3-72-g8e5423e991e8c
-# Matches android-mainline 90aadf4bee7d3 ("Merge 8e5423e991e8 ("Merge tag 'parisc-for-6.1-2' of git://git.kernel.org/pub/scm/linux/kernel/git/deller/parisc-linux") into android-mainline")
+# Matches android-mainline a4c2687cd943e ("ANDROID: kleaf: //common:all_headers should use linux_includes.")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch

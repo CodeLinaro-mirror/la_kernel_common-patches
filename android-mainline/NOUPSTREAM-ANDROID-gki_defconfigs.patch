@@ -23,9 +23,9 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  arch/arm64/configs/16k_gki.fragment    |   3 +
  arch/arm64/configs/db845c_gki.fragment |  13 +-
- arch/arm64/configs/gki_defconfig       | 685 +++++++++++++++++++++++++
- arch/x86/configs/gki_defconfig         | 623 ++++++++++++++++++++++
- 4 files changed, 1321 insertions(+), 3 deletions(-)
+ arch/arm64/configs/gki_defconfig       | 691 +++++++++++++++++++++++++
+ arch/x86/configs/gki_defconfig         | 629 ++++++++++++++++++++++
+ 4 files changed, 1333 insertions(+), 3 deletions(-)
  create mode 100644 arch/arm64/configs/16k_gki.fragment
  create mode 100644 arch/arm64/configs/gki_defconfig
  create mode 100644 arch/x86/configs/gki_defconfig
@@ -97,7 +97,7 @@ diff --git a/arch/arm64/configs/gki_defconfig b/arch/arm64/configs/gki_defconfig
 new file mode 100644
 --- /dev/null
 +++ b/arch/arm64/configs/gki_defconfig
-@@ -0,0 +1,685 @@
+@@ -0,0 +1,691 @@
 +CONFIG_UAPI_HEADER_TEST=y
 +CONFIG_LOCALVERSION="-mainline"
 +CONFIG_AUDIT=y
@@ -354,6 +354,9 @@ new file mode 100644
 +CONFIG_VSOCKETS=y
 +CONFIG_CGROUP_NET_PRIO=y
 +CONFIG_CAN=y
++CONFIG_CAN_RAW=m
++CONFIG_CAN_BCM=m
++CONFIG_CAN_GW=m
 +CONFIG_BT=y
 +CONFIG_BT_RFCOMM=y
 +CONFIG_BT_RFCOMM_TTY=y
@@ -414,6 +417,9 @@ new file mode 100644
 +CONFIG_MACSEC=y
 +CONFIG_TUN=y
 +CONFIG_VETH=y
++CONFIG_CAN_DEV=m
++CONFIG_CAN_VCAN=m
++CONFIG_CAN_SLCAN=m
 +CONFIG_PPP=y
 +CONFIG_PPP_BSDCOMP=y
 +CONFIG_PPP_DEFLATE=y
@@ -787,7 +793,7 @@ diff --git a/arch/x86/configs/gki_defconfig b/arch/x86/configs/gki_defconfig
 new file mode 100644
 --- /dev/null
 +++ b/arch/x86/configs/gki_defconfig
-@@ -0,0 +1,623 @@
+@@ -0,0 +1,629 @@
 +CONFIG_UAPI_HEADER_TEST=y
 +CONFIG_LOCALVERSION="-mainline"
 +CONFIG_KERNEL_LZ4=y
@@ -1034,6 +1040,9 @@ new file mode 100644
 +CONFIG_VSOCKETS=y
 +CONFIG_CGROUP_NET_PRIO=y
 +CONFIG_CAN=y
++CONFIG_CAN_RAW=m
++CONFIG_CAN_BCM=m
++CONFIG_CAN_GW=m
 +CONFIG_BT=y
 +CONFIG_BT_RFCOMM=y
 +CONFIG_BT_RFCOMM_TTY=y
@@ -1085,6 +1094,9 @@ new file mode 100644
 +CONFIG_MACSEC=y
 +CONFIG_TUN=y
 +CONFIG_VETH=y
++CONFIG_CAN_DEV=m
++CONFIG_CAN_VCAN=m
++CONFIG_CAN_SLCAN=m
 +CONFIG_PPP=y
 +CONFIG_PPP_BSDCOMP=y
 +CONFIG_PPP_DEFLATE=y

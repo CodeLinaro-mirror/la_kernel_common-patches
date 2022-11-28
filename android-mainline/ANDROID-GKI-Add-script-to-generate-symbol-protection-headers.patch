@@ -21,12 +21,12 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  kernel/.gitignore                  |  2 +
  kernel/module/Kconfig              | 13 +++++
  kernel/module/Makefile             | 12 ++++
- kernel/module/gki_module.c         | 35 +++++++++++
+ kernel/module/gki_module.c         | 44 ++++++++++++++
  kernel/module/internal.h           |  9 +++
  kernel/module/main.c               | 29 ++++++++-
  kernel/module/signing.c            | 25 ++++++--
  scripts/gen_gki_modules_headers.sh | 94 ++++++++++++++++++++++++++++++
- 8 files changed, 211 insertions(+), 8 deletions(-)
+ 8 files changed, 220 insertions(+), 8 deletions(-)
  create mode 100644 kernel/module/gki_module.c
  create mode 100755 scripts/gen_gki_modules_headers.sh
 
@@ -92,7 +92,7 @@ diff --git a/kernel/module/gki_module.c b/kernel/module/gki_module.c
 new file mode 100644
 --- /dev/null
 +++ b/kernel/module/gki_module.c
-@@ -0,0 +1,35 @@
+@@ -0,0 +1,44 @@
 +// SPDX-License-Identifier: GPL-2.0-only
 +/*
 + * Copyright 2022 Google LLC
@@ -125,8 +125,17 @@ new file mode 100644
 + */
 +bool gki_is_module_unprotected_symbol(const char *name)
 +{
-+	return bsearch(name, gki_unprotected_symbols, NO_OF_UNPROTECTED_SYMBOLS,
-+		       MAX_UNPROTECTED_NAME_LEN, cmp_name) != NULL;
++	if (NO_OF_UNPROTECTED_SYMBOLS) {
++		return bsearch(name, gki_unprotected_symbols, NO_OF_UNPROTECTED_SYMBOLS,
++				MAX_UNPROTECTED_NAME_LEN, cmp_name) != NULL;
++	} else {
++		/*
++		 * If there are no symbols in unprotected list;
++		 * there isn't a KMI enforcement for the kernel.
++		 * Treat evertything accessible in this case.
++		 */
++		return true;
++	}
 +}
 diff --git a/kernel/module/internal.h b/kernel/module/internal.h
 --- a/kernel/module/internal.h
