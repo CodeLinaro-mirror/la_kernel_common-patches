@@ -13,7 +13,7 @@ Signed-off-by: Lee Jones <lee.jones@linaro.org>
 Change-Id: I273c3968b70daaf60fd01106fb388475a8645c97
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
- android/gki_system_dlkm_modules   | 10 +++++++++
+ android/gki_system_dlkm_modules   | 14 +++++++++++++
  build.config.aarch64              | 16 +++++++++++++++
  build.config.allmodconfig         | 13 ++++++++++++
  build.config.allmodconfig.aarch64 |  4 ++++
@@ -39,7 +39,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  build.config.khwasan              | 17 ++++++++++++++++
  build.config.rockpi4              | 21 +++++++++++++++++++
  build.config.x86_64               | 16 +++++++++++++++
- 26 files changed, 300 insertions(+)
+ 26 files changed, 304 insertions(+)
  create mode 100644 android/gki_system_dlkm_modules
  create mode 100644 build.config.aarch64
  create mode 100644 build.config.allmodconfig
@@ -71,17 +71,21 @@ diff --git a/android/gki_system_dlkm_modules b/android/gki_system_dlkm_modules
 new file mode 100644
 --- /dev/null
 +++ b/android/gki_system_dlkm_modules
-@@ -0,0 +1,10 @@
+@@ -0,0 +1,14 @@
 +drivers/block/zram/zram.ko
 +drivers/net/can/dev/can-dev.ko
 +drivers/net/can/slcan/slcan.ko
 +drivers/net/can/vcan.ko
++drivers/usb/class/cdc-acm.ko
++drivers/usb/serial/ftdi_sio.ko
++drivers/usb/serial/usbserial.ko
 +mm/zsmalloc.ko
 +net/can/can-bcm.ko
 +net/can/can-gw.ko
 +net/can/can-raw.ko
 +net/mac80211/mac80211.ko
 +net/wireless/cfg80211.ko
++
 diff --git a/build.config.aarch64 b/build.config.aarch64
 new file mode 100644
 --- /dev/null
