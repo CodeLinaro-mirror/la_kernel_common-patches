@@ -22,10 +22,10 @@ Change-Id: I2f06b2b79dbcbf197cb23d68b3c2f6786191e19d
 Signed-off-by: Matthias Maennich <maennich@google.com>
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
- BUILD.bazel | 437 ++++++++++++++++++++++++++++++++++++++++++++++++++++
+ BUILD.bazel | 473 ++++++++++++++++++++++++++++++++++++++++++++++++++++
  Makefile    |   4 +
  modules.bzl |  51 ++++++
- 3 files changed, 492 insertions(+)
+ 3 files changed, 528 insertions(+)
  create mode 100644 BUILD.bazel
  create mode 100644 modules.bzl
 
@@ -33,7 +33,7 @@ diff --git a/BUILD.bazel b/BUILD.bazel
 new file mode 100644
 --- /dev/null
 +++ b/BUILD.bazel
-@@ -0,0 +1,437 @@
+@@ -0,0 +1,473 @@
 +# Copyright (C) 2021 The Android Open Source Project
 +#
 +# Licensed under the Apache License, Version 2.0 (the "License");
@@ -47,16 +47,16 @@ new file mode 100644
 +# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 +# See the License for the specific language governing permissions and
 +# limitations under the License.
++load("//build/bazel_common_rules/dist:dist.bzl", "copy_to_dist_dir")
++load("//build/kernel/kleaf:common_kernels.bzl", "define_common_kernels", "define_db845c")
++load("//build/kernel/kleaf:kernel.bzl", "ddk_headers", "kernel_build", "kernel_images", "kernel_modules_install")
++load(":modules.bzl", "COMMON_GKI_MODULES_LIST")
++
 +package(
 +    default_visibility = [
 +        "//visibility:public",
 +    ],
 +)
-+
-+load("//build/bazel_common_rules/dist:dist.bzl", "copy_to_dist_dir")
-+load("//build/kernel/kleaf:common_kernels.bzl", "define_common_kernels", "define_db845c")
-+load("//build/kernel/kleaf:kernel.bzl", "ddk_headers", "kernel_build", "kernel_images", "kernel_modules_install")
-+load(":modules.bzl", "COMMON_GKI_MODULES_LIST")
 +
 +define_common_kernels(target_configs = {
 +    "kernel_aarch64": {
@@ -358,6 +358,42 @@ new file mode 100644
 +    ],
 +    dist_dir = "out/rockpi4/dist",
 +    flat = True,
++)
++
++# allmodconfig build tests.
++# These are build tests only, so:
++# - outs are intentionally set to empty to not copy anything to DIST_DIR
++# - --allow-undeclared-modules must be used so modules are not declared or copied.
++# - No dist target because these are build tests. We don't care about the artifacts.
++
++# tools/bazel build --allow_undeclared_modules //common:kernel_aarch64_allmodconfig
++kernel_build(
++    name = "kernel_aarch64_allmodconfig",
++    # Hack to actually check the build.
++    # Otherwise, Bazel thinks that there are no output files, and skip building.
++    outs = [".config"],
++    build_config = "build.config.allmodconfig.aarch64",
++    visibility = ["//visibility:private"],
++)
++
++# tools/bazel build --allow_undeclared_modules //common:kernel_x86_64_allmodconfig
++kernel_build(
++    name = "kernel_x86_64_allmodconfig",
++    # Hack to actually check the build.
++    # Otherwise, Bazel thinks that there are no output files, and skip building.
++    outs = [".config"],
++    build_config = "build.config.allmodconfig.x86_64",
++    visibility = ["//visibility:private"],
++)
++
++# tools/bazel build --allow_undeclared_modules //common:kernel_arm_allmodconfig
++kernel_build(
++    name = "kernel_arm_allmodconfig",
++    # Hack to actually check the build.
++    # Otherwise, Bazel thinks that there are no output files, and skip building.
++    outs = [".config"],
++    build_config = "build.config.allmodconfig.arm",
++    visibility = ["//visibility:private"],
 +)
 +
 +# DDK Headers

@@ -23,9 +23,9 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  arch/arm64/configs/16k_gki.fragment    |   3 +
  arch/arm64/configs/db845c_gki.fragment |  13 +-
- arch/arm64/configs/gki_defconfig       | 694 +++++++++++++++++++++++++
- arch/x86/configs/gki_defconfig         | 632 ++++++++++++++++++++++
- 4 files changed, 1339 insertions(+), 3 deletions(-)
+ arch/arm64/configs/gki_defconfig       | 695 +++++++++++++++++++++++++
+ arch/x86/configs/gki_defconfig         | 633 ++++++++++++++++++++++
+ 4 files changed, 1341 insertions(+), 3 deletions(-)
  create mode 100644 arch/arm64/configs/16k_gki.fragment
  create mode 100644 arch/arm64/configs/gki_defconfig
  create mode 100644 arch/x86/configs/gki_defconfig
@@ -97,7 +97,7 @@ diff --git a/arch/arm64/configs/gki_defconfig b/arch/arm64/configs/gki_defconfig
 new file mode 100644
 --- /dev/null
 +++ b/arch/arm64/configs/gki_defconfig
-@@ -0,0 +1,694 @@
+@@ -0,0 +1,695 @@
 +CONFIG_UAPI_HEADER_TEST=y
 +CONFIG_LOCALVERSION="-mainline"
 +CONFIG_AUDIT=y
@@ -591,6 +591,7 @@ new file mode 100644
 +CONFIG_USB_CONFIGFS_F_UAC2=y
 +CONFIG_USB_CONFIGFS_F_MIDI=y
 +CONFIG_USB_CONFIGFS_F_HID=y
++CONFIG_USB_CONFIGFS_F_UVC=y
 +CONFIG_TYPEC=y
 +CONFIG_TYPEC_TCPM=y
 +CONFIG_TYPEC_TCPCI=y
@@ -796,7 +797,7 @@ diff --git a/arch/x86/configs/gki_defconfig b/arch/x86/configs/gki_defconfig
 new file mode 100644
 --- /dev/null
 +++ b/arch/x86/configs/gki_defconfig
-@@ -0,0 +1,632 @@
+@@ -0,0 +1,633 @@
 +CONFIG_UAPI_HEADER_TEST=y
 +CONFIG_LOCALVERSION="-mainline"
 +CONFIG_KERNEL_LZ4=y
@@ -1248,6 +1249,7 @@ new file mode 100644
 +CONFIG_USB_CONFIGFS_F_AUDIO_SRC=y
 +CONFIG_USB_CONFIGFS_F_MIDI=y
 +CONFIG_USB_CONFIGFS_F_HID=y
++CONFIG_USB_CONFIGFS_F_UVC=y
 +CONFIG_TYPEC=y
 +CONFIG_TYPEC_TCPM=y
 +CONFIG_TYPEC_TCPCI=y
