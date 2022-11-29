@@ -1,9 +1,9 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 094226ad94f47 Linux v6.1-rc5
-# Matches android-mainline fb15c7c8b0235 ("ANDROID: Add ashmem ioctl to return a unique file identifier")
-# Status: Untested
+# Applies onto upstream eb7081409f94a Linux v6.1-rc6
+# Matches android-mainline b3913d304078a ("Merge tag 'v6.1-rc6' into android-mainline")
+# Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch
