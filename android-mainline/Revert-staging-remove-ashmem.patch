@@ -16,10 +16,10 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  drivers/staging/android/Kconfig       |  15 +
  drivers/staging/android/Makefile      |   4 +
  drivers/staging/android/TODO          |   8 +
- drivers/staging/android/ashmem.c      | 973 ++++++++++++++++++++++++++
+ drivers/staging/android/ashmem.c      | 991 ++++++++++++++++++++++++++
  drivers/staging/android/ashmem.h      |  24 +
- drivers/staging/android/uapi/ashmem.h |  43 ++
- 8 files changed, 1070 insertions(+)
+ drivers/staging/android/uapi/ashmem.h |  44 ++
+ 8 files changed, 1089 insertions(+)
  create mode 100644 drivers/staging/android/Kconfig
  create mode 100644 drivers/staging/android/Makefile
  create mode 100644 drivers/staging/android/TODO
@@ -96,7 +96,7 @@ diff --git a/drivers/staging/android/ashmem.c b/drivers/staging/android/ashmem.c
 new file mode 100644
 --- /dev/null
 +++ b/drivers/staging/android/ashmem.c
-@@ -0,0 +1,973 @@
+@@ -0,0 +1,991 @@
 +// SPDX-License-Identifier: GPL-2.0
 +/* mm/ashmem.c
 + *
@@ -919,6 +919,7 @@ new file mode 100644
 +static long ashmem_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
 +{
 +	struct ashmem_area *asma = file->private_data;
++	unsigned long ino;
 +	long ret = -ENOTTY;
 +
 +	switch (cmd) {
@@ -961,6 +962,23 @@ new file mode 100644
 +			ret = ashmem_shrink_count(&ashmem_shrinker, &sc);
 +			ashmem_shrink_scan(&ashmem_shrinker, &sc);
 +		}
++		break;
++	case ASHMEM_GET_FILE_ID:
++		/* Lock around our check to avoid racing with ashmem_mmap(). */
++		mutex_lock(&ashmem_mutex);
++		if (!asma || !asma->file) {
++			mutex_unlock(&ashmem_mutex);
++			ret = -EINVAL;
++			break;
++		}
++		ino = file_inode(asma->file)->i_ino;
++		mutex_unlock(&ashmem_mutex);
++
++		if (copy_to_user((void __user *)arg, &ino, sizeof(ino))) {
++			ret = -EFAULT;
++			break;
++		}
++		ret = 0;
 +		break;
 +	}
 +
@@ -1103,7 +1121,7 @@ diff --git a/drivers/staging/android/uapi/ashmem.h b/drivers/staging/android/uap
 new file mode 100644
 --- /dev/null
 +++ b/drivers/staging/android/uapi/ashmem.h
-@@ -0,0 +1,43 @@
+@@ -0,0 +1,44 @@
 +/* SPDX-License-Identifier: GPL-2.0 OR Apache-2.0 */
 +/*
 + * Copyright 2008 Google Inc.
@@ -1145,5 +1163,6 @@ new file mode 100644
 +#define ASHMEM_UNPIN		_IOW(__ASHMEMIOC, 8, struct ashmem_pin)
 +#define ASHMEM_GET_PIN_STATUS	_IO(__ASHMEMIOC, 9)
 +#define ASHMEM_PURGE_ALL_CACHES	_IO(__ASHMEMIOC, 10)
++#define ASHMEM_GET_FILE_ID		_IOR(__ASHMEMIOC, 11, unsigned long)
 +
 +#endif	/* _UAPI_LINUX_ASHMEM_H */
