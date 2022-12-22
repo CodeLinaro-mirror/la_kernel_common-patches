@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 97ee9d1c16963 Linux v6.1-rc7-190-g97ee9d1c16963
-# Matches android-mainline 403d73d6938f6 ("Merge 97ee9d1c1696 ("Merge tag 'block-6.1-2022-12-02' of git://git.kernel.dk/linux") into android-mainline")
+# Applies onto upstream 76dcd734eca23 Linux v6.1-rc8
+# Matches android-mainline 9e6ffd0aaaaf3 ("Merge tag 'v6.1-rc8' into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch

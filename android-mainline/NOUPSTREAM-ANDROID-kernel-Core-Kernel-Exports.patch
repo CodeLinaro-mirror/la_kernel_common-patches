@@ -159,7 +159,7 @@ diff --git a/kernel/dma/contiguous.c b/kernel/dma/contiguous.c
 diff --git a/kernel/events/core.c b/kernel/events/core.c
 --- a/kernel/events/core.c
 +++ b/kernel/events/core.c
-@@ -4506,6 +4506,7 @@ int perf_event_read_local(struct perf_event *event, u64 *value,
+@@ -4516,6 +4516,7 @@ int perf_event_read_local(struct perf_event *event, u64 *value,
  
  	return ret;
  }
