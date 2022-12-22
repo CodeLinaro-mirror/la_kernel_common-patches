@@ -21,9 +21,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  include/trace/hooks/net.h | 22 ++++++++++++++++++++++
  net/core/dev.c            |  7 +++++++
- net/core/skbuff.c         |  1 +
- net/ipv4/tcp_input.c      |  1 +
- 4 files changed, 31 insertions(+)
+ 2 files changed, 29 insertions(+)
  create mode 100644 include/trace/hooks/net.h
 
 diff --git a/include/trace/hooks/net.h b/include/trace/hooks/net.h
@@ -77,25 +75,3 @@ diff --git a/net/core/dev.c b/net/core/dev.c
  	if (pt->type == htons(ETH_P_ALL))
  		return pt->dev ? &pt->dev->ptype_all : &ptype_all;
  	else
-diff --git a/net/core/skbuff.c b/net/core/skbuff.c
---- a/net/core/skbuff.c
-+++ b/net/core/skbuff.c
-@@ -79,6 +79,7 @@
- #include <linux/capability.h>
- #include <linux/user_namespace.h>
- #include <linux/indirect_call_wrapper.h>
-+#include <trace/hooks/net.h>
- 
- #include "dev.h"
- #include "sock_destructor.h"
-diff --git a/net/ipv4/tcp_input.c b/net/ipv4/tcp_input.c
---- a/net/ipv4/tcp_input.c
-+++ b/net/ipv4/tcp_input.c
-@@ -80,6 +80,7 @@
- #include <linux/jump_label_ratelimit.h>
- #include <net/busy_poll.h>
- #include <net/mptcp.h>
-+#include <trace/hooks/net.h>
- 
- int sysctl_tcp_max_orphans __read_mostly = NR_FILE;
- 
