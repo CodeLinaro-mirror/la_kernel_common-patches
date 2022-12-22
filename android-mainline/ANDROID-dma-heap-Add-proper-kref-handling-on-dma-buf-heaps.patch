@@ -76,7 +76,7 @@ diff --git a/drivers/dma-buf/dma-heap.c b/drivers/dma-buf/dma-heap.c
  /**
   * dma_heap_get_dev() - get device struct for the heap
   * @heap: DMA-Heap to retrieve device struct from
-@@ -262,6 +289,7 @@ struct dma_heap *dma_heap_add(const struct dma_heap_export_info *exp_info)
+@@ -250,6 +277,7 @@ struct dma_heap *dma_heap_add(const struct dma_heap_export_info *exp_info)
  	if (!heap)
  		return ERR_PTR(-ENOMEM);
  

@@ -71,7 +71,7 @@ diff --git a/drivers/dma-buf/dma-heap.c b/drivers/dma-buf/dma-heap.c
  	unsigned int minor;
  	int ret;
  
-@@ -273,16 +286,20 @@ struct dma_heap *dma_heap_add(const struct dma_heap_export_info *exp_info)
+@@ -261,17 +274,20 @@ struct dma_heap *dma_heap_add(const struct dma_heap_export_info *exp_info)
  		goto err1;
  	}
  
@@ -92,13 +92,21 @@ diff --git a/drivers/dma-buf/dma-heap.c b/drivers/dma-buf/dma-heap.c
 +		err_ret = ERR_CAST(heap->heap_dev);
  		goto err2;
  	}
-+
+ 
 +	/* Make sure it doesn't disappear on us */
 +	heap->heap_dev = get_device(heap->heap_dev);
 +
- 	/* Add heap to the list */
  	mutex_lock(&heap_list_lock);
- 	list_add(&heap->list, &heap_list);
+ 	/* check the name is unique */
+ 	list_for_each_entry(h, &heap_list, list) {
+@@ -280,6 +296,7 @@ struct dma_heap *dma_heap_add(const struct dma_heap_export_info *exp_info)
+ 			pr_err("dma_heap: Already registered heap named %s\n",
+ 			       exp_info->name);
+ 			err_ret = ERR_PTR(-EINVAL);
++			put_device(heap->heap_dev);
+ 			goto err3;
+ 		}
+ 	}
 diff --git a/include/linux/dma-heap.h b/include/linux/dma-heap.h
 --- a/include/linux/dma-heap.h
 +++ b/include/linux/dma-heap.h
