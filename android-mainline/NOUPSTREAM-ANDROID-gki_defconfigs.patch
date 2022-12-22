@@ -24,10 +24,14 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  arch/arm64/configs/16k_gki.fragment    |   3 +
  arch/arm64/configs/db845c_gki.fragment |  13 +-
  arch/arm64/configs/gki_defconfig       | 695 +++++++++++++++++++++++++
+ arch/riscv/configs/gki.config          |   2 +
+ arch/riscv/configs/gki_defconfig       |   1 +
  arch/x86/configs/gki_defconfig         | 633 ++++++++++++++++++++++
- 4 files changed, 1341 insertions(+), 3 deletions(-)
+ 6 files changed, 1344 insertions(+), 3 deletions(-)
  create mode 100644 arch/arm64/configs/16k_gki.fragment
  create mode 100644 arch/arm64/configs/gki_defconfig
+ create mode 100644 arch/riscv/configs/gki.config
+ create mode 120000 arch/riscv/configs/gki_defconfig
  create mode 100644 arch/x86/configs/gki_defconfig
 
 diff --git a/arch/arm64/configs/16k_gki.fragment b/arch/arm64/configs/16k_gki.fragment
@@ -793,6 +797,20 @@ new file mode 100644
 +CONFIG_KUNIT_DEBUGFS=y
 +# CONFIG_KUNIT_DEFAULT_ENABLED is not set
 +# CONFIG_RUNTIME_TESTING_MENU is not set
+diff --git a/arch/riscv/configs/gki.config b/arch/riscv/configs/gki.config
+new file mode 100644
+--- /dev/null
++++ b/arch/riscv/configs/gki.config
+@@ -0,0 +1,2 @@
++CONFIG_CPU_FREQ=y
++CONFIG_GPIOLIB=y
+diff --git a/arch/riscv/configs/gki_defconfig b/arch/riscv/configs/gki_defconfig
+new file mode 120000
+--- /dev/null
++++ b/arch/riscv/configs/gki_defconfig
+@@ -0,0 +1 @@
++../../arm64/configs/gki_defconfig
+\ No newline at end of file
 diff --git a/arch/x86/configs/gki_defconfig b/arch/x86/configs/gki_defconfig
 new file mode 100644
 --- /dev/null

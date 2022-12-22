@@ -2,8 +2,8 @@
 # android-mainline patches
 #
 # Applies onto upstream 76dcd734eca23 Linux v6.1-rc8
-# Matches android-mainline 521dca1404445 ("ANDROID: clang: update to 16.0.1")
-# Status: Tested
+# Matches android-mainline 93e1118c7934f ("ANDROID: kleaf: add DDK definitions for risc64")
+# Status: Untested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch
