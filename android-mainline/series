@@ -2,8 +2,8 @@
 # android-mainline patches
 #
 # Applies onto upstream 08ad43d554bac Linux v6.1-rc6-176-g08ad43d554bac
-# Matches android-mainline f5f041c153d7a ("ANDROID: Fix license for BUILD.bazel file.")
-# Status: Tested
+# Matches android-mainline 46bb86f7e9ea7 ("ANDROID: GKI: Fix linter warning")
+# Status: Untested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch

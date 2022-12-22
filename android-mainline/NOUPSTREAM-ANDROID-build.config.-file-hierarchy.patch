@@ -15,7 +15,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  android/gki_system_dlkm_modules   | 49 +++++++++++++++++++++++++++++++
  build.config.aarch64              | 16 ++++++++++
- build.config.allmodconfig         | 13 ++++++++
+ build.config.allmodconfig         | 16 ++++++++++
  build.config.allmodconfig.aarch64 |  4 +++
  build.config.allmodconfig.arm     |  4 +++
  build.config.allmodconfig.x86_64  |  4 +++
@@ -39,7 +39,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  build.config.khwasan              | 17 +++++++++++
  build.config.rockpi4              | 21 +++++++++++++
  build.config.x86_64               | 16 ++++++++++
- 26 files changed, 339 insertions(+)
+ 26 files changed, 342 insertions(+)
  create mode 100644 android/gki_system_dlkm_modules
  create mode 100644 build.config.aarch64
  create mode 100644 build.config.allmodconfig
@@ -146,7 +146,7 @@ diff --git a/build.config.allmodconfig b/build.config.allmodconfig
 new file mode 100644
 --- /dev/null
 +++ b/build.config.allmodconfig
-@@ -0,0 +1,13 @@
+@@ -0,0 +1,16 @@
 +DEFCONFIG=allmodconfig
 +
 +POST_DEFCONFIG_CMDS="update_config"
@@ -156,6 +156,9 @@ new file mode 100644
 +         -d WERROR \
 +         -d SAMPLES \
 +         -d BPFILTER \
++         -e RANDSTRUCT_NONE \
++         -d RANDSTRUCT_FULL \
++         -d RANDSTRUCT \
 +
 +    (cd ${OUT_DIR} && \
 +     make O=${OUT_DIR} $archsubarch CROSS_COMPILE=${CROSS_COMPILE} ${TOOL_ARGS} ${MAKE_ARGS} olddefconfig)
