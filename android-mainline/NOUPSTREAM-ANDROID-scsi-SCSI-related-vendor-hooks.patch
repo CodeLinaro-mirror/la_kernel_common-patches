@@ -161,7 +161,7 @@ diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
  	lrbp->req_abort_skip = false;
  
  	ufshpb_prep(hba, lrbp);
-@@ -5364,6 +5383,7 @@ static void __ufshcd_transfer_req_compl(struct ufs_hba *hba,
+@@ -5365,6 +5384,7 @@ static void __ufshcd_transfer_req_compl(struct ufs_hba *hba,
  		lrbp->compl_time_stamp_local_clock = local_clock();
  		cmd = lrbp->cmd;
  		if (cmd) {
