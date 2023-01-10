@@ -249,7 +249,7 @@ diff --git a/init/init_task.c b/init/init_task.c
 diff --git a/kernel/fork.c b/kernel/fork.c
 --- a/kernel/fork.c
 +++ b/kernel/fork.c
-@@ -1055,8 +1055,8 @@ static struct task_struct *dup_task_struct(struct task_struct *orig, int node)
+@@ -1058,8 +1058,8 @@ static struct task_struct *dup_task_struct(struct task_struct *orig, int node)
  	tsk->reported_split_lock = 0;
  #endif
  
