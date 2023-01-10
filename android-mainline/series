@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 667161ba0a1c5 Linux v6.1-89-g667161ba0a1c5
-# Matches android-mainline de499c5e70375 ("Merge 667161ba0a1c ("Merge tag 'seccomp-v6.2-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/kees/linux") into android-mainline")
+# Matches android-mainline c3c198423681d ("ANDROID: GKI: Add list of protected GKI modules")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch

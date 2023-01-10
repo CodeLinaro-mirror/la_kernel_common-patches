@@ -655,7 +655,7 @@ diff --git a/kernel/module/main.c b/kernel/module/main.c
  	module_memfree(mod->core_layout.base);
  #ifdef CONFIG_ARCH_WANTS_MODULES_DATA_IN_VMALLOC
  	vfree(mod->data_layout.base);
-@@ -2363,7 +2368,9 @@ static void module_deallocate(struct module *mod, struct load_info *info)
+@@ -2371,7 +2376,9 @@ static void module_deallocate(struct module *mod, struct load_info *info)
  {
  	percpu_modfree(mod);
  	module_arch_freeing_init(mod);
@@ -665,7 +665,7 @@ diff --git a/kernel/module/main.c b/kernel/module/main.c
  	module_memfree(mod->core_layout.base);
  #ifdef CONFIG_ARCH_WANTS_MODULES_DATA_IN_VMALLOC
  	vfree(mod->data_layout.base);
-@@ -2515,8 +2522,10 @@ static noinline int do_init_module(struct module *mod)
+@@ -2523,8 +2530,10 @@ static noinline int do_init_module(struct module *mod)
  	rcu_assign_pointer(mod->kallsyms, &mod->core_kallsyms);
  #endif
  	module_enable_ro(mod, true);
@@ -676,7 +676,7 @@ diff --git a/kernel/module/main.c b/kernel/module/main.c
  	mod->init_layout.base = NULL;
  	mod->init_layout.size = 0;
  	mod->init_layout.ro_size = 0;
-@@ -2631,6 +2640,7 @@ static int complete_formation(struct module *mod, struct load_info *info)
+@@ -2639,6 +2648,7 @@ static int complete_formation(struct module *mod, struct load_info *info)
  	module_enable_ro(mod, false);
  	module_enable_nx(mod);
  	module_enable_x(mod);
