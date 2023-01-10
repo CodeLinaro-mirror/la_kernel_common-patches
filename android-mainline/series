@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 667161ba0a1c5 Linux v6.1-89-g667161ba0a1c5
-# Matches android-mainline c3c198423681d ("ANDROID: GKI: Add list of protected GKI modules")
+# Applies onto upstream 164f59000c19f Linux v6.1-244-g164f59000c19f
+# Matches android-mainline c7d02aadef605 ("Merge 164f59000c19 ("Merge tag 'microblaze-v6.2' of git://git.monstr.eu/linux-2.6-microblaze") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
