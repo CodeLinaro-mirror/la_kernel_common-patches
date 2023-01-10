@@ -50,10 +50,10 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  drivers/usb/gadget/Kconfig                |   11 +
  drivers/usb/gadget/function/Makefile      |    2 +
- drivers/usb/gadget/function/f_accessory.c | 1544 +++++++++++++++++++++
+ drivers/usb/gadget/function/f_accessory.c | 1554 +++++++++++++++++++++
  include/linux/usb/f_accessory.h           |   23 +
  include/uapi/linux/usb/f_accessory.h      |  146 ++
- 5 files changed, 1726 insertions(+)
+ 5 files changed, 1736 insertions(+)
  create mode 100644 drivers/usb/gadget/function/f_accessory.c
  create mode 100644 include/linux/usb/f_accessory.h
  create mode 100644 include/uapi/linux/usb/f_accessory.h
@@ -99,7 +99,7 @@ diff --git a/drivers/usb/gadget/function/f_accessory.c b/drivers/usb/gadget/func
 new file mode 100644
 --- /dev/null
 +++ b/drivers/usb/gadget/function/f_accessory.c
-@@ -0,0 +1,1544 @@
+@@ -0,0 +1,1554 @@
 +// SPDX-License-Identifier: GPL-2.0
 +/*
 + * Gadget Function Driver for Android USB accessories
@@ -1227,12 +1227,22 @@ new file mode 100644
 +		return ret;
 +
 +	/* support high speed hardware */
-+	if (gadget_is_dualspeed(c->cdev->gadget)) {
-+		acc_highspeed_in_desc.bEndpointAddress =
-+			acc_fullspeed_in_desc.bEndpointAddress;
-+		acc_highspeed_out_desc.bEndpointAddress =
-+			acc_fullspeed_out_desc.bEndpointAddress;
-+	}
++	acc_highspeed_in_desc.bEndpointAddress =
++		acc_fullspeed_in_desc.bEndpointAddress;
++	acc_highspeed_out_desc.bEndpointAddress =
++		acc_fullspeed_out_desc.bEndpointAddress;
++
++	/* support super speed hardware */
++	acc_superspeed_in_desc.bEndpointAddress =
++		acc_fullspeed_in_desc.bEndpointAddress;
++	acc_superspeed_out_desc.bEndpointAddress =
++		acc_fullspeed_out_desc.bEndpointAddress;
++
++	/* support super speed plus hardware */
++	acc_superspeedplus_in_desc.bEndpointAddress =
++		acc_fullspeed_in_desc.bEndpointAddress;
++	acc_superspeedplus_out_desc.bEndpointAddress =
++		acc_fullspeed_out_desc.bEndpointAddress;
 +
 +	DBG(cdev, "%s speed %s: IN/%s, OUT/%s\n",
 +			gadget_is_dualspeed(c->cdev->gadget) ? "dual" : "full",

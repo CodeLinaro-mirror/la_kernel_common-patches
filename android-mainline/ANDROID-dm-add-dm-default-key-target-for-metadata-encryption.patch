@@ -49,13 +49,13 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  block/blk-crypto-fallback.c |   2 +
  drivers/md/Kconfig          |  21 ++
  drivers/md/Makefile         |   1 +
- drivers/md/dm-default-key.c | 415 ++++++++++++++++++++++++++++++++++++
+ drivers/md/dm-default-key.c | 413 ++++++++++++++++++++++++++++++++++++
  fs/crypto/inline_crypt.c    |  14 +-
  fs/f2fs/data.c              |   6 +-
  include/linux/blk-crypto.h  |  36 ++++
  include/linux/blk_types.h   |   3 +
  include/linux/fscrypt.h     |  14 ++
- 10 files changed, 513 insertions(+), 2 deletions(-)
+ 10 files changed, 511 insertions(+), 2 deletions(-)
  create mode 100644 drivers/md/dm-default-key.c
 
 diff --git a/block/bio.c b/block/bio.c
@@ -129,7 +129,7 @@ diff --git a/drivers/md/dm-default-key.c b/drivers/md/dm-default-key.c
 new file mode 100644
 --- /dev/null
 +++ b/drivers/md/dm-default-key.c
-@@ -0,0 +1,415 @@
+@@ -0,0 +1,413 @@
 +// SPDX-License-Identifier: GPL-2.0
 +/*
 + * Copyright (C) 2017 Google, Inc.
@@ -201,8 +201,7 @@ new file mode 100644
 +	int err;
 +
 +	if (dkc->dev) {
-+		err = blk_crypto_evict_key(bdev_get_queue(dkc->dev->bdev),
-+					   &dkc->key);
++		err = blk_crypto_evict_key(dkc->dev->bdev, &dkc->key);
 +		if (err && err != -ENOKEY)
 +			DMWARN("Failed to evict crypto key: %d", err);
 +		dm_put_device(ti, dkc->dev);
@@ -370,8 +369,7 @@ new file mode 100644
 +		goto bad;
 +	}
 +
-+	err = blk_crypto_start_using_key(&dkc->key,
-+					 bdev_get_queue(dkc->dev->bdev));
++	err = blk_crypto_start_using_key(dkc->dev->bdev, &dkc->key);
 +	if (err) {
 +		ti->error = "Error starting to use blk-crypto";
 +		goto bad;
@@ -548,7 +546,7 @@ new file mode 100644
 diff --git a/fs/crypto/inline_crypt.c b/fs/crypto/inline_crypt.c
 --- a/fs/crypto/inline_crypt.c
 +++ b/fs/crypto/inline_crypt.c
-@@ -317,6 +317,8 @@ static void fscrypt_generate_dun(const struct fscrypt_info *ci, u64 lblk_num,
+@@ -319,6 +319,8 @@ static void fscrypt_generate_dun(const struct fscrypt_info *ci, u64 lblk_num,
   * otherwise fscrypt_mergeable_bio() won't work as intended.
   *
   * The encryption context will be freed automatically when the bio is freed.
@@ -557,7 +555,7 @@ diff --git a/fs/crypto/inline_crypt.c b/fs/crypto/inline_crypt.c
   */
  void fscrypt_set_bio_crypt_ctx(struct bio *bio, const struct inode *inode,
  			       u64 first_lblk, gfp_t gfp_mask)
-@@ -324,6 +326,9 @@ void fscrypt_set_bio_crypt_ctx(struct bio *bio, const struct inode *inode,
+@@ -326,6 +328,9 @@ void fscrypt_set_bio_crypt_ctx(struct bio *bio, const struct inode *inode,
  	const struct fscrypt_info *ci;
  	u64 dun[BLK_CRYPTO_DUN_ARRAY_SIZE];
  
@@ -567,7 +565,7 @@ diff --git a/fs/crypto/inline_crypt.c b/fs/crypto/inline_crypt.c
  	if (!fscrypt_inode_uses_inline_crypto(inode))
  		return;
  	ci = inode->i_crypt_info;
-@@ -398,6 +403,9 @@ EXPORT_SYMBOL_GPL(fscrypt_set_bio_crypt_ctx_bh);
+@@ -400,6 +405,9 @@ EXPORT_SYMBOL_GPL(fscrypt_set_bio_crypt_ctx_bh);
   * another way, such as I/O targeting only a single file (and thus a single key)
   * combined with fscrypt_limit_io_blocks() to ensure DUN contiguity.
   *
@@ -577,7 +575,7 @@ diff --git a/fs/crypto/inline_crypt.c b/fs/crypto/inline_crypt.c
   * Return: true iff the I/O is mergeable
   */
  bool fscrypt_mergeable_bio(struct bio *bio, const struct inode *inode,
-@@ -408,6 +416,9 @@ bool fscrypt_mergeable_bio(struct bio *bio, const struct inode *inode,
+@@ -410,6 +418,9 @@ bool fscrypt_mergeable_bio(struct bio *bio, const struct inode *inode,
  
  	if (!!bc != fscrypt_inode_uses_inline_crypto(inode))
  		return false;
@@ -587,7 +585,7 @@ diff --git a/fs/crypto/inline_crypt.c b/fs/crypto/inline_crypt.c
  	if (!bc)
  		return true;
  
-@@ -441,7 +452,8 @@ bool fscrypt_mergeable_bio_bh(struct bio *bio,
+@@ -443,7 +454,8 @@ bool fscrypt_mergeable_bio_bh(struct bio *bio,
  	u64 next_lblk;
  
  	if (!bh_get_inode_and_lblk_num(next_bh, &inode, &next_lblk))
@@ -623,7 +621,7 @@ diff --git a/fs/f2fs/data.c b/fs/f2fs/data.c
 diff --git a/include/linux/blk-crypto.h b/include/linux/blk-crypto.h
 --- a/include/linux/blk-crypto.h
 +++ b/include/linux/blk-crypto.h
-@@ -168,6 +168,9 @@ static inline bool bio_has_crypt_ctx(struct bio *bio)
+@@ -174,6 +174,9 @@ static inline bool bio_has_crypt_ctx(struct bio *bio)
  
  #endif /* CONFIG_BLK_INLINE_ENCRYPTION */
  
@@ -633,7 +631,7 @@ diff --git a/include/linux/blk-crypto.h b/include/linux/blk-crypto.h
  int __bio_crypt_clone(struct bio *dst, struct bio *src, gfp_t gfp_mask);
  /**
   * bio_crypt_clone - clone bio encryption context
-@@ -183,9 +186,42 @@ int __bio_crypt_clone(struct bio *dst, struct bio *src, gfp_t gfp_mask);
+@@ -189,9 +192,42 @@ int __bio_crypt_clone(struct bio *dst, struct bio *src, gfp_t gfp_mask);
  static inline int bio_crypt_clone(struct bio *dst, struct bio *src,
  				  gfp_t gfp_mask)
  {

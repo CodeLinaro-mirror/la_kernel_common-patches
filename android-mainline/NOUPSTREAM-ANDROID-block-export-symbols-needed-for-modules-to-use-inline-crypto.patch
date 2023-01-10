@@ -26,7 +26,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 diff --git a/block/blk-crypto.c b/block/blk-crypto.c
 --- a/block/blk-crypto.c
 +++ b/block/blk-crypto.c
-@@ -105,6 +105,7 @@ void bio_crypt_set_ctx(struct bio *bio, const struct blk_crypto_key *key,
+@@ -108,6 +108,7 @@ void bio_crypt_set_ctx(struct bio *bio, const struct blk_crypto_key *key,
  
  	bio->bi_crypt_context = bc;
  }
@@ -34,15 +34,15 @@ diff --git a/block/blk-crypto.c b/block/blk-crypto.c
  
  void __bio_crypt_free_ctx(struct bio *bio)
  {
-@@ -372,6 +373,7 @@ int blk_crypto_init_key(struct blk_crypto_key *blk_key,
+@@ -373,6 +374,7 @@ int blk_crypto_init_key(struct blk_crypto_key *blk_key,
  
  	return 0;
  }
 +EXPORT_SYMBOL_GPL(blk_crypto_init_key);
  
- /*
-  * Check if bios with @cfg can be en/decrypted by blk-crypto (i.e. either the
-@@ -413,6 +415,7 @@ int blk_crypto_start_using_key(const struct blk_crypto_key *key,
+ bool blk_crypto_config_supported_natively(struct block_device *bdev,
+ 					  const struct blk_crypto_config *cfg)
+@@ -421,6 +423,7 @@ int blk_crypto_start_using_key(struct block_device *bdev,
  	}
  	return blk_crypto_fallback_start_using_mode(key->crypto_cfg.crypto_mode);
  }
