@@ -23,11 +23,11 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  arch/arm64/configs/16k_gki.fragment    |   3 +
  arch/arm64/configs/db845c_gki.fragment |  13 +-
- arch/arm64/configs/gki_defconfig       | 695 +++++++++++++++++++++++++
+ arch/arm64/configs/gki_defconfig       | 696 +++++++++++++++++++++++++
  arch/riscv/configs/gki.config          |   2 +
  arch/riscv/configs/gki_defconfig       |   1 +
- arch/x86/configs/gki_defconfig         | 633 ++++++++++++++++++++++
- 6 files changed, 1344 insertions(+), 3 deletions(-)
+ arch/x86/configs/gki_defconfig         | 634 ++++++++++++++++++++++
+ 6 files changed, 1346 insertions(+), 3 deletions(-)
  create mode 100644 arch/arm64/configs/16k_gki.fragment
  create mode 100644 arch/arm64/configs/gki_defconfig
  create mode 100644 arch/riscv/configs/gki.config
@@ -101,7 +101,7 @@ diff --git a/arch/arm64/configs/gki_defconfig b/arch/arm64/configs/gki_defconfig
 new file mode 100644
 --- /dev/null
 +++ b/arch/arm64/configs/gki_defconfig
-@@ -0,0 +1,695 @@
+@@ -0,0 +1,696 @@
 +CONFIG_UAPI_HEADER_TEST=y
 +CONFIG_LOCALVERSION="-mainline"
 +CONFIG_AUDIT=y
@@ -182,6 +182,7 @@ new file mode 100644
 +CONFIG_KPROBES=y
 +CONFIG_JUMP_LABEL=y
 +CONFIG_SHADOW_CALL_STACK=y
++CONFIG_CFI_CLANG=y
 +CONFIG_MODULES=y
 +CONFIG_MODULE_UNLOAD=y
 +CONFIG_MODVERSIONS=y
@@ -815,7 +816,7 @@ diff --git a/arch/x86/configs/gki_defconfig b/arch/x86/configs/gki_defconfig
 new file mode 100644
 --- /dev/null
 +++ b/arch/x86/configs/gki_defconfig
-@@ -0,0 +1,633 @@
+@@ -0,0 +1,634 @@
 +CONFIG_UAPI_HEADER_TEST=y
 +CONFIG_LOCALVERSION="-mainline"
 +CONFIG_KERNEL_LZ4=y
@@ -886,6 +887,7 @@ new file mode 100644
 +CONFIG_KVM_AMD=y
 +CONFIG_KPROBES=y
 +CONFIG_JUMP_LABEL=y
++CONFIG_CFI_CLANG=y
 +CONFIG_MODULES=y
 +CONFIG_MODULE_UNLOAD=y
 +CONFIG_MODVERSIONS=y

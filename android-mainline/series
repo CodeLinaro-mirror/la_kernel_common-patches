@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 830b3c68c1fb1 Linux v6.1
-# Matches android-mainline 5a26ea7c4a053 ("Merge tag 'v6.1' into android-mainline")
+# Matches android-mainline c76d30aef53d9 ("ANDROID: GKI: Enable CONFIG_CFI_CLANG")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
