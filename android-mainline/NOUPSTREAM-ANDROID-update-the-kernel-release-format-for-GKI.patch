@@ -35,7 +35,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 diff --git a/Makefile b/Makefile
 --- a/Makefile
 +++ b/Makefile
-@@ -1274,7 +1274,8 @@ vmlinux: vmlinux.o $(KBUILD_LDS) modpost
+@@ -1276,7 +1276,8 @@ vmlinux: vmlinux.o $(KBUILD_LDS) modpost
  $(sort $(KBUILD_LDS) $(KBUILD_VMLINUX_OBJS) $(KBUILD_VMLINUX_LIBS)): . ;
  
  filechk_kernel.release = \
@@ -45,7 +45,7 @@ diff --git a/Makefile b/Makefile
  
  # Store (new) KERNELRELEASE string in include/config/kernel.release
  include/config/kernel.release: FORCE
-@@ -2104,7 +2105,8 @@ checkstack:
+@@ -2106,7 +2107,8 @@ checkstack:
  	$(PERL) $(srctree)/scripts/checkstack.pl $(CHECKSTACK_ARCH)
  
  kernelrelease:

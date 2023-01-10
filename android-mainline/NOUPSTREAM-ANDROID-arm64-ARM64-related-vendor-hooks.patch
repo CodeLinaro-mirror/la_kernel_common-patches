@@ -50,7 +50,7 @@ diff --git a/arch/arm64/kernel/process.c b/arch/arm64/kernel/process.c
  
  #include <asm/alternative.h>
  #include <asm/compat.h>
-@@ -531,6 +532,12 @@ struct task_struct *__switch_to(struct task_struct *prev,
+@@ -533,6 +534,12 @@ struct task_struct *__switch_to(struct task_struct *prev,
  	erratum_1418040_thread_switch(next);
  	ptrauth_thread_switch_user(next);
  
