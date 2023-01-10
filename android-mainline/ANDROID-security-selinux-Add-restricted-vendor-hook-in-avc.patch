@@ -39,7 +39,7 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
  #include <trace/hooks/syscall_check.h>
  
  /*
-@@ -86,6 +88,10 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_sync_txn_recvd);
+@@ -85,6 +87,10 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_sync_txn_recvd);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_cpufreq_transition);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_set_balance_anon_file_reclaim);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_show_max_freq);
@@ -50,7 +50,7 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_commit_creds);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_exit_creds);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_override_creds);
-@@ -94,5 +100,6 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_set_module_core_rw_nx);
+@@ -93,5 +99,6 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_set_module_core_rw_nx);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_set_module_init_rw_nx);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_set_module_permit_before_init);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_set_module_permit_after_init);

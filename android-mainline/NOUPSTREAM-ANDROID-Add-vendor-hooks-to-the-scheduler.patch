@@ -103,15 +103,15 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
 --- a/drivers/android/vendor_hooks.c
 +++ b/drivers/android/vendor_hooks.c
-@@ -8,6 +8,7 @@
- 
+@@ -9,6 +9,7 @@
  #define CREATE_TRACE_POINTS
  #include <trace/hooks/vendor_hooks.h>
+ #include <linux/tracepoint.h>
 +
- #include <trace/hooks/fpsimd.h>
  #include <trace/hooks/mpam.h>
  #include <trace/hooks/debug.h>
-@@ -17,7 +18,50 @@
+ #include <trace/hooks/iommu.h>
+@@ -17,6 +18,49 @@
   * Export tracepoints that act as a bare tracehook (ie: have no trace event
   * associated with them) to allow external modules to probe them.
   */
@@ -128,7 +128,6 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_finish_prio_fork);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_set_user_nice);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_setscheduler);
- EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_is_fpsimd_save);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_mpam_set);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_ipi_stop);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_dump_throttled_rt_tasks);

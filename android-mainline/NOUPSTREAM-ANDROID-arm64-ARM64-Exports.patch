@@ -88,7 +88,7 @@ diff --git a/arch/arm64/kernel/debug-monitors.c b/arch/arm64/kernel/debug-monito
 diff --git a/arch/arm64/kernel/process.c b/arch/arm64/kernel/process.c
 --- a/arch/arm64/kernel/process.c
 +++ b/arch/arm64/kernel/process.c
-@@ -247,6 +247,7 @@ void show_regs(struct pt_regs *regs)
+@@ -246,6 +246,7 @@ void show_regs(struct pt_regs *regs)
  	__show_regs(regs);
  	dump_backtrace(regs, NULL, KERN_DEFAULT);
  }

@@ -131,16 +131,16 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
 +++ b/drivers/android/vendor_hooks.c
 @@ -10,6 +10,7 @@
  #include <trace/hooks/vendor_hooks.h>
+ #include <linux/tracepoint.h>
  
- #include <trace/hooks/fpsimd.h>
 +#include <trace/hooks/binder.h>
  #include <trace/hooks/cpuidle.h>
  #include <trace/hooks/mpam.h>
  #include <trace/hooks/wqlockup.h>
-@@ -34,6 +35,10 @@
+@@ -33,6 +34,10 @@
+  * Export tracepoints that act as a bare tracehook (ie: have no trace event
   * associated with them) to allow external modules to probe them.
   */
- EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_is_fpsimd_save);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_binder_transaction_init);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_binder_set_priority);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_binder_restore_priority);
@@ -148,7 +148,7 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_cpu_idle_enter);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_cpu_idle_exit);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_mpam_set);
-@@ -61,6 +66,8 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_ptype_head);
+@@ -60,6 +65,8 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_ptype_head);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_allow_domain_state);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_cpuidle_psci_enter);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_cpuidle_psci_exit);
