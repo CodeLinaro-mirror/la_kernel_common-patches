@@ -23,12 +23,11 @@ Signed-off-by: Alistair Delva <adelva@google.com>
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  drivers/misc/Kconfig                   | 2 +-
- drivers/misc/uid_sys_stats.c           | 2 ++
  fs/sync.c                              | 3 ++-
  include/linux/sched/xacct.h            | 9 +++++++++
  include/linux/task_io_accounting.h     | 2 ++
  include/linux/task_io_accounting_ops.h | 1 +
- 6 files changed, 17 insertions(+), 2 deletions(-)
+ 5 files changed, 15 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/misc/Kconfig b/drivers/misc/Kconfig
 --- a/drivers/misc/Kconfig
@@ -42,25 +41,6 @@ diff --git a/drivers/misc/Kconfig b/drivers/misc/Kconfig
  	help
  	  Per UID based cpu time statistics exported to /proc/uid_cputime
  	  Per UID based io statistics exported to /proc/uid_io
-diff --git a/drivers/misc/uid_sys_stats.c b/drivers/misc/uid_sys_stats.c
---- a/drivers/misc/uid_sys_stats.c
-+++ b/drivers/misc/uid_sys_stats.c
-@@ -249,6 +249,7 @@ static void add_uid_tasks_io_stats(struct uid_entry *uid_entry,
- 	task_io_slot->write_bytes += compute_write_bytes(task);
- 	task_io_slot->rchar += task->ioac.rchar;
- 	task_io_slot->wchar += task->ioac.wchar;
-+	task_io_slot->fsync += task->ioac.syscfs;
- }
- 
- static void compute_io_uid_tasks(struct uid_entry *uid_entry)
-@@ -459,6 +460,7 @@ static void add_uid_io_stats(struct uid_entry *uid_entry,
- 	io_slot->write_bytes += compute_write_bytes(task);
- 	io_slot->rchar += task->ioac.rchar;
- 	io_slot->wchar += task->ioac.wchar;
-+	io_slot->fsync += task->ioac.syscfs;
- 
- 	add_uid_tasks_io_stats(uid_entry, task, slot);
- }
 diff --git a/fs/sync.c b/fs/sync.c
 --- a/fs/sync.c
 +++ b/fs/sync.c

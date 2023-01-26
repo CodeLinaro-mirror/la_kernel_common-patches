@@ -36,15 +36,52 @@ Change-Id: If4bb83f1188a5863184717c04cb8a064dc4ea168
 Signed-off-by: Eric Biggers <ebiggers@google.com>
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
+ block/blk-crypto-profile.c   | 18 +--------
  fs/crypto/fscrypt_private.h  | 72 ++++++++++++++++++++++++++++++++----
  fs/crypto/hkdf.c             |  4 +-
- fs/crypto/inline_crypt.c     | 67 ++++++++++++++++++++++++++++++---
+ fs/crypto/inline_crypt.c     | 45 +++++++++++++++++++---
  fs/crypto/keyring.c          | 69 ++++++++++++++++++++++++----------
  fs/crypto/keysetup.c         | 61 ++++++++++++++++++++++++++----
  fs/crypto/keysetup_v1.c      |  5 ++-
+ include/linux/blk-crypto.h   |  3 --
  include/uapi/linux/fscrypt.h |  5 ++-
- 7 files changed, 240 insertions(+), 43 deletions(-)
+ 9 files changed, 219 insertions(+), 63 deletions(-)
 
+diff --git a/block/blk-crypto-profile.c b/block/blk-crypto-profile.c
+--- a/block/blk-crypto-profile.c
++++ b/block/blk-crypto-profile.c
+@@ -468,9 +468,7 @@ EXPORT_SYMBOL_GPL(blk_crypto_register);
+ 
+ /**
+  * blk_crypto_derive_sw_secret() - Derive software secret from wrapped key
+- * @bdev: a block device whose hardware-wrapped keys implementation is
+- *	  compatible (blk_crypto_hw_wrapped_keys_compatible()) with all block
+- *	  devices on which the key will be used.
++ * @bdev: a block device that supports hardware-wrapped keys
+  * @eph_key: the hardware-wrapped key in ephemerally-wrapped form
+  * @eph_key_size: size of @eph_key in bytes
+  * @sw_secret: (output) the software secret
+@@ -506,20 +504,6 @@ int blk_crypto_derive_sw_secret(struct block_device *bdev,
+ 	return err;
+ }
+ 
+-/**
+- * blk_crypto_hw_wrapped_keys_compatible() - Check HW-wrapped key compatibility
+- * @bdev1: the first block device
+- * @bdev2: the second block device
+- *
+- * Return: true if HW-wrapped keys used on @bdev1 can also be used on @bdev2.
+- */
+-bool blk_crypto_hw_wrapped_keys_compatible(struct block_device *bdev1,
+-					   struct block_device *bdev2)
+-{
+-	return bdev_get_queue(bdev1)->crypto_profile ==
+-		bdev_get_queue(bdev2)->crypto_profile;
+-}
+-
+ /**
+  * blk_crypto_intersect_capabilities() - restrict supported crypto capabilities
+  *					 by child device
 diff --git a/fs/crypto/fscrypt_private.h b/fs/crypto/fscrypt_private.h
 --- a/fs/crypto/fscrypt_private.h
 +++ b/fs/crypto/fscrypt_private.h
@@ -251,7 +288,7 @@ diff --git a/fs/crypto/inline_crypt.c b/fs/crypto/inline_crypt.c
  	if (err) {
  		fscrypt_err(inode, "error %d initializing blk-crypto key", err);
  		goto fail;
-@@ -227,6 +234,56 @@ void fscrypt_destroy_inline_crypt_key(struct super_block *sb,
+@@ -227,6 +234,34 @@ void fscrypt_destroy_inline_crypt_key(struct super_block *sb,
  	kfree_sensitive(blk_key);
  }
  
@@ -264,9 +301,6 @@ diff --git a/fs/crypto/inline_crypt.c b/fs/crypto/inline_crypt.c
 +			     const u8 *wrapped_key, size_t wrapped_key_size,
 +			     u8 sw_secret[BLK_CRYPTO_SW_SECRET_SIZE])
 +{
-+	struct block_device **devs;
-+	unsigned int num_devs;
-+	unsigned int i;
 +	int err;
 +
 +	/* The filesystem must be mounted with -o inlinecrypt. */
@@ -277,31 +311,12 @@ diff --git a/fs/crypto/inline_crypt.c b/fs/crypto/inline_crypt.c
 +		return -EOPNOTSUPP;
 +	}
 +
-+	/*
-+	 * Hardware-wrapped keys might be specific to a particular storage
-+	 * device, so for now we don't allow them to be used if the filesystem
-+	 * uses block devices with different crypto profiles.  This way, there
-+	 * is no ambiguity about which ->derive_sw_secret method to call.
-+	 */
-+	devs = fscrypt_get_devices(sb, &num_devs);
-+	if (IS_ERR(devs))
-+		return PTR_ERR(devs);
-+	for (i = 1; i < num_devs; i++) {
-+		if (!blk_crypto_hw_wrapped_keys_compatible(devs[0], devs[i])) {
-+			fscrypt_warn(NULL,
-+				     "%s: unsupported multi-device configuration for hardware-wrapped keys",
-+				     sb->s_id);
-+			kfree(devs);
-+			return -EOPNOTSUPP;
-+		}
-+	}
-+	err = blk_crypto_derive_sw_secret(devs[0], wrapped_key,
++	err = blk_crypto_derive_sw_secret(sb->s_bdev, wrapped_key,
 +					  wrapped_key_size, sw_secret);
 +	if (err == -EOPNOTSUPP)
 +		fscrypt_warn(NULL,
 +			     "%s: block device doesn't support hardware-wrapped keys\n",
 +			     sb->s_id);
-+	kfree(devs);
 +	return err;
 +}
 +
@@ -583,6 +598,19 @@ diff --git a/fs/crypto/keysetup_v1.c b/fs/crypto/keysetup_v1.c
  };
  
  static void free_direct_key(struct fscrypt_direct_key *dk)
+diff --git a/include/linux/blk-crypto.h b/include/linux/blk-crypto.h
+--- a/include/linux/blk-crypto.h
++++ b/include/linux/blk-crypto.h
+@@ -162,9 +162,6 @@ int blk_crypto_derive_sw_secret(struct block_device *bdev,
+ 				const u8 *eph_key, size_t eph_key_size,
+ 				u8 sw_secret[BLK_CRYPTO_SW_SECRET_SIZE]);
+ 
+-bool blk_crypto_hw_wrapped_keys_compatible(struct block_device *bdev1,
+-					   struct block_device *bdev2);
+-
+ #else /* CONFIG_BLK_INLINE_ENCRYPTION */
+ 
+ static inline bool bio_has_crypt_ctx(struct bio *bio)
 diff --git a/include/uapi/linux/fscrypt.h b/include/uapi/linux/fscrypt.h
 --- a/include/uapi/linux/fscrypt.h
 +++ b/include/uapi/linux/fscrypt.h

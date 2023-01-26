@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 631aa74442317 Linux v6.1-2022-g631aa74442317
-# Matches android-mainline e43141ef5133d ("ANDROID: usb: gadget: f_accessory: update SS/SSP descriptors")
+# Matches android-mainline 576c7b6bb3f09 ("ANDROID: fscrypt, blk-crypto: drop HW-wrapped key compatibility check")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
