@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 631aa74442317 Linux v6.1-2022-g631aa74442317
-# Matches android-mainline 576c7b6bb3f09 ("ANDROID: fscrypt, blk-crypto: drop HW-wrapped key compatibility check")
+# Applies onto upstream 045e222d0a9dc Linux v6.1-2096-g045e222d0a9dc
+# Matches android-mainline 6f1688fe03caa ("Merge 045e222d0a9d ("Merge tag 'pm-6.2-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/rafael/linux-pm") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch

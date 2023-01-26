@@ -41,10 +41,10 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  include/linux/wakeup_reason.h                 |  37 ++
  kernel/irq/chip.c                             |  17 +-
  kernel/power/Makefile                         |   1 +
- kernel/power/process.c                        |  13 +-
+ kernel/power/process.c                        |  10 +-
  kernel/power/suspend.c                        |  20 +-
  kernel/power/wakeup_reason.c                  | 438 ++++++++++++++++++
- 11 files changed, 603 insertions(+), 10 deletions(-)
+ 11 files changed, 601 insertions(+), 9 deletions(-)
  create mode 100644 Documentation/ABI/testing/sysfs-kernel-wakeup_reasons
  create mode 100644 include/linux/wakeup_reason.h
  create mode 100644 kernel/power/wakeup_reason.c
@@ -335,22 +335,19 @@ diff --git a/kernel/power/Makefile b/kernel/power/Makefile
 diff --git a/kernel/power/process.c b/kernel/power/process.c
 --- a/kernel/power/process.c
 +++ b/kernel/power/process.c
-@@ -81,18 +81,21 @@ static int try_to_freeze_tasks(bool user_only)
+@@ -85,17 +85,19 @@ static int try_to_freeze_tasks(bool user_only)
  	elapsed = ktime_sub(end, start);
  	elapsed_msecs = ktime_to_ms(elapsed);
  
 -	if (todo) {
+-		pr_err("Freezing %s %s after %d.%03d seconds "
 +	if (wakeup) {
- 		pr_cont("\n");
--		pr_err("Freezing of tasks %s after %d.%03d seconds "
--		       "(%d tasks refusing to freeze, wq_busy=%d):\n",
--		       wakeup ? "aborted" : "failed",
-+		pr_err("Freezing of tasks aborted after %d.%03d seconds",
++		pr_err("Freezing %s aborted after %d.%03d seconds\n", what,
 +		       elapsed_msecs / 1000, elapsed_msecs % 1000);
 +	} else if (todo) {
-+		pr_cont("\n");
-+		pr_err("Freezing of tasks failed after %d.%03d seconds"
-+		       " (%d tasks refusing to freeze, wq_busy=%d):\n",
++		pr_err("Freezing %s failed after %d.%03d seconds "
+ 		       "(%d tasks refusing to freeze, wq_busy=%d):\n", what,
+-		       wakeup ? "aborted" : "failed",
  		       elapsed_msecs / 1000, elapsed_msecs % 1000,
  		       todo - wq_busy, wq_busy);
  
