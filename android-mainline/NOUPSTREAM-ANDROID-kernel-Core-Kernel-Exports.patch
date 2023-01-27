@@ -110,7 +110,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
 --- a/kernel/cgroup/cgroup.c
 +++ b/kernel/cgroup/cgroup.c
-@@ -2499,6 +2499,7 @@ struct task_struct *cgroup_taskset_first(struct cgroup_taskset *tset,
+@@ -2505,6 +2505,7 @@ struct task_struct *cgroup_taskset_first(struct cgroup_taskset *tset,
  
  	return cgroup_taskset_next(tset, dst_cssp);
  }
@@ -118,7 +118,7 @@ diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
  
  /**
   * cgroup_taskset_next - iterate to the next task in taskset
-@@ -2545,6 +2546,7 @@ struct task_struct *cgroup_taskset_next(struct cgroup_taskset *tset,
+@@ -2551,6 +2552,7 @@ struct task_struct *cgroup_taskset_next(struct cgroup_taskset *tset,
  
  	return NULL;
  }
@@ -126,7 +126,7 @@ diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
  
  /**
   * cgroup_migrate_execute - migrate a taskset
-@@ -4561,6 +4563,7 @@ struct cgroup_subsys_state *css_next_child(struct cgroup_subsys_state *pos,
+@@ -4565,6 +4567,7 @@ struct cgroup_subsys_state *css_next_child(struct cgroup_subsys_state *pos,
  		return next;
  	return NULL;
  }
@@ -137,7 +137,7 @@ diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
 diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
 --- a/kernel/cgroup/cpuset.c
 +++ b/kernel/cgroup/cpuset.c
-@@ -1186,6 +1186,7 @@ void rebuild_sched_domains(void)
+@@ -1190,6 +1190,7 @@ void rebuild_sched_domains(void)
  	percpu_up_write(&cpuset_rwsem);
  	cpus_read_unlock();
  }

@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream bf57ae2165bad Linux v6.1-2362-gbf57ae2165bad
-# Matches android-mainline a28ff6f883a67 ("Merge bf57ae2165ba ("Merge tag 'sched-core-2022-12-12' of git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip") into android-mainline")
+# Applies onto upstream e1a1ccef7a4f3 Linux v6.1-2373-ge1a1ccef7a4f3
+# Matches android-mainline b8b6a42c990f7 ("Merge e1a1ccef7a4f ("Merge tag 'livepatching-for-6.2' of git://git.kernel.org/pub/scm/linux/kernel/git/livepatching/livepatching") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
