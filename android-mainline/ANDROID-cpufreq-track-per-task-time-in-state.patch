@@ -392,7 +392,7 @@ new file mode 100644
 diff --git a/include/linux/sched.h b/include/linux/sched.h
 --- a/include/linux/sched.h
 +++ b/include/linux/sched.h
-@@ -1025,6 +1025,10 @@ struct task_struct {
+@@ -1022,6 +1022,10 @@ struct task_struct {
  	u64				stimescaled;
  #endif
  	u64				gtime;

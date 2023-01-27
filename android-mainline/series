@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream add7695957573 Linux v6.1-2341-gadd7695957573
-# Matches android-mainline 31efdd02d1040 ("Merge add769595757 ("Merge tag 'perf-core-2022-12-12' of git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip") into android-mainline")
+# Applies onto upstream bf57ae2165bad Linux v6.1-2362-gbf57ae2165bad
+# Matches android-mainline a28ff6f883a67 ("Merge bf57ae2165ba ("Merge tag 'sched-core-2022-12-12' of git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -208,3 +208,4 @@ NOUPSTREAM-ANDROID-build.config.-file-hierarchy.patch
 NOUPSTREAM-ANDROID-gki_defconfigs.patch
 _____ANNOTATION-remove-ANNOTATIONS-file_____.patch
 FIXME-ufs-Merge-error-relating-to-ufshcd_read_desc_param.patch
+FIXME-sched-fair-Remove-duplicate-call-to-trace_sched_cpu_capacity_tp.patch
