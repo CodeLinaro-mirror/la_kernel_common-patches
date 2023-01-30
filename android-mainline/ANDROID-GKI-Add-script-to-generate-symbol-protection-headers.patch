@@ -19,16 +19,16 @@ Change-Id: Ibcc6e6fe0ad6c7850d48f7c0a283c7f9b06e4456
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  android/abi_gki_protected_exports  |   0
- android/gki_protected_modules      |  47 ++++++++++++++
+ android/gki_protected_modules      |  47 +++++++++++++
  kernel/.gitignore                  |   2 +
  kernel/module/Kconfig              |  13 ++++
- kernel/module/Makefile             |  18 +++++
- kernel/module/gki_module.c         |  68 +++++++++++++++++++
+ kernel/module/Makefile             |  26 +++++++
+ kernel/module/gki_module.c         |  68 ++++++++++++++++++
  kernel/module/internal.h           |  14 ++++
- kernel/module/main.c               |  37 ++++++++++-
+ kernel/module/main.c               |  37 +++++++++-
  kernel/module/signing.c            |  25 +++++--
- scripts/gen_gki_modules_headers.sh | 101 +++++++++++++++++++++++++++++
- 10 files changed, 317 insertions(+), 8 deletions(-)
+ scripts/gen_gki_modules_headers.sh | 107 +++++++++++++++++++++++++++++
+ 10 files changed, 331 insertions(+), 8 deletions(-)
  create mode 100644 android/abi_gki_protected_exports
  create mode 100644 android/gki_protected_modules
  create mode 100644 kernel/module/gki_module.c
@@ -131,27 +131,35 @@ diff --git a/kernel/module/Makefile b/kernel/module/Makefile
  obj-$(CONFIG_LIVEPATCH) += livepatch.o
  obj-$(CONFIG_MODULES_TREE_LOOKUP) += tree_lookup.o
  obj-$(CONFIG_DEBUG_KMEMLEAK) += debug_kmemleak.o
-@@ -19,3 +20,20 @@ obj-$(CONFIG_SYSFS) += sysfs.o
+@@ -19,3 +20,28 @@ obj-$(CONFIG_SYSFS) += sysfs.o
  obj-$(CONFIG_KGDB_KDB) += kdb.o
  obj-$(CONFIG_MODVERSIONS) += version.o
  obj-$(CONFIG_MODULE_UNLOAD_TAINT_TRACKING) += tracking.o
 +
 +#
-+# ANDROID: GKI: Generate headerfile required for gki_module.o
++# ANDROID: GKI: Generate headerfiles required for gki_module.o
 +#
 +# Dependencies on generated files need to be listed explicitly
 +$(obj)/gki_module.o: $(obj)/gki_module_protected_exports.h \
 +			$(obj)/gki_module_unprotected.h
 +
-+$(obj)/gki_module_unprotected.h: $(srctree)/scripts/gen_gki_modules_headers.sh \
-+	                         $(if $(wildcard ${OUT_DIR}/abi_symbollist.raw), ${OUT_DIR}/abi_symbollist.raw)
++ALL_KMI_SYMBOLS := all_kmi_symbols
++
++$(obj)/gki_module_unprotected.h: $(ALL_KMI_SYMBOLS) \
++				$(srctree)/scripts/gen_gki_modules_headers.sh
 +	$(Q)$(CONFIG_SHELL) $(srctree)/scripts/gen_gki_modules_headers.sh $@ \
-+	"$(srctree)"
++	"$(srctree)" \
++	$(ALL_KMI_SYMBOLS)
++
++# Generate symbol list with union of all symbol list for arm64; empty for others
++$(ALL_KMI_SYMBOLS): $(if $(filter arm64,$(ARCH)),$(wildcard $(srctree)/android/abi_gki_aarch64*),)
++	$(if $(strip $^),cat $^ > $(ALL_KMI_SYMBOLS), echo "" > $(ALL_KMI_SYMBOLS))
 +
 +$(obj)/gki_module_protected_exports.h: $(srctree)/android/abi_gki_protected_exports \
 +				$(srctree)/scripts/gen_gki_modules_headers.sh
 +	$(Q)$(CONFIG_SHELL) $(srctree)/scripts/gen_gki_modules_headers.sh $@ \
-+	"$(srctree)"
++	"$(srctree)" \
++	$<
 diff --git a/kernel/module/gki_module.c b/kernel/module/gki_module.c
 new file mode 100644
 --- /dev/null
@@ -368,7 +376,7 @@ diff --git a/scripts/gen_gki_modules_headers.sh b/scripts/gen_gki_modules_header
 new file mode 100755
 --- /dev/null
 +++ b/scripts/gen_gki_modules_headers.sh
-@@ -0,0 +1,101 @@
+@@ -0,0 +1,107 @@
 +#!/bin/bash
 +# SPDX-License-Identifier: GPL-2.0-only
 +#
@@ -390,6 +398,7 @@ new file mode 100755
 +# Collect arguments from Makefile
 +TARGET=$1
 +SRCTREE=$2
++SYMBOL_LIST=$3
 +
 +set -e
 +
@@ -418,8 +427,14 @@ new file mode 100755
 +		rm -f -- "${header_file}"
 +	fi
 +
-+	# Find Maximum symbol name length if valid symbol_file exist
++	# If symbol_file exist preprocess it and find maximum name length
 +	if [  -s "${symbol_file}" ]; then
++		# Remove White Spaces, empty lines and symbol list markers if any
++		sed -i '/^[[:space:]]*$/d; /^#/d; /\[abi_symbol_list\]/d' "${symbol_file}"
++
++		# Sort in byte order for kernel binary search at runtime
++		LC_ALL=C sort -o "${symbol_file}" "${symbol_file}"
++
 +		# Trim white spaces & +1 for null termination
 +		local max_name_len=$(awk '
 +				{
@@ -459,13 +474,12 @@ new file mode 100755
 +}
 +
 +if [ "$(basename "${TARGET}")" = "gki_module_unprotected.h" ]; then
-+	# Sorted list of vendor symbols
-+	GKI_VENDOR_SYMBOLS="${OUT_DIR}/abi_symbollist.raw"
-+
++	# Union of vendor symbol lists
++	GKI_VENDOR_SYMBOLS="${SYMBOL_LIST}"
 +	generate_header "${TARGET}" "${GKI_VENDOR_SYMBOLS}" "unprotected"
 +else
 +	# Sorted list of exported symbols
-+	GKI_EXPORTED_SYMBOLS="${SRCTREE}/android/abi_gki_protected_exports"
++	GKI_EXPORTED_SYMBOLS="${SYMBOL_LIST}"
 +
 +	generate_header "${TARGET}" "${GKI_EXPORTED_SYMBOLS}" "protected_exports"
 +fi

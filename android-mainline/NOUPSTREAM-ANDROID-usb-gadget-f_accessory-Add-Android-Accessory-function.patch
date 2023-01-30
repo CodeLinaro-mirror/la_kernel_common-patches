@@ -49,11 +49,12 @@ Signed-off-by: Eric Biggers <ebiggers@google.com>
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  drivers/usb/gadget/Kconfig                |   11 +
+ drivers/usb/gadget/configfs.c             |    4 +-
  drivers/usb/gadget/function/Makefile      |    2 +
- drivers/usb/gadget/function/f_accessory.c | 1554 +++++++++++++++++++++
+ drivers/usb/gadget/function/f_accessory.c | 1574 +++++++++++++++++++++
  include/linux/usb/f_accessory.h           |   23 +
  include/uapi/linux/usb/f_accessory.h      |  146 ++
- 5 files changed, 1736 insertions(+)
+ 6 files changed, 1758 insertions(+), 2 deletions(-)
  create mode 100644 drivers/usb/gadget/function/f_accessory.c
  create mode 100644 include/linux/usb/f_accessory.h
  create mode 100644 include/uapi/linux/usb/f_accessory.h
@@ -86,6 +87,27 @@ diff --git a/drivers/usb/gadget/Kconfig b/drivers/usb/gadget/Kconfig
  config USB_CONFIGFS_F_UAC1
  	bool "Audio Class 1.0"
  	depends on USB_CONFIGFS
+diff --git a/drivers/usb/gadget/configfs.c b/drivers/usb/gadget/configfs.c
+--- a/drivers/usb/gadget/configfs.c
++++ b/drivers/usb/gadget/configfs.c
+@@ -16,7 +16,7 @@
+ #include <linux/usb/ch9.h>
+ 
+ #ifdef CONFIG_USB_CONFIGFS_F_ACC
+-extern int acc_ctrlrequest(struct usb_composite_dev *cdev,
++extern int acc_ctrlrequest_composite(struct usb_composite_dev *cdev,
+ 				const struct usb_ctrlrequest *ctrl);
+ void acc_disconnect(void);
+ #endif
+@@ -1553,7 +1553,7 @@ static int android_setup(struct usb_gadget *gadget,
+ 
+ #ifdef CONFIG_USB_CONFIGFS_F_ACC
+ 	if (value < 0)
+-		value = acc_ctrlrequest(cdev, c);
++		value = acc_ctrlrequest_composite(cdev, c);
+ #endif
+ 
+ 	if (value < 0)
 diff --git a/drivers/usb/gadget/function/Makefile b/drivers/usb/gadget/function/Makefile
 --- a/drivers/usb/gadget/function/Makefile
 +++ b/drivers/usb/gadget/function/Makefile
@@ -99,7 +121,7 @@ diff --git a/drivers/usb/gadget/function/f_accessory.c b/drivers/usb/gadget/func
 new file mode 100644
 --- /dev/null
 +++ b/drivers/usb/gadget/function/f_accessory.c
-@@ -0,0 +1,1554 @@
+@@ -0,0 +1,1574 @@
 +// SPDX-License-Identifier: GPL-2.0
 +/*
 + * Gadget Function Driver for Android USB accessories
@@ -1186,6 +1208,26 @@ new file mode 100644
 +	return value;
 +}
 +EXPORT_SYMBOL_GPL(acc_ctrlrequest);
++
++int acc_ctrlrequest_composite(struct usb_composite_dev *cdev,
++			      const struct usb_ctrlrequest *ctrl)
++{
++	u16 w_length = le16_to_cpu(ctrl->wLength);
++
++	if (w_length > USB_COMP_EP0_BUFSIZ) {
++		if (ctrl->bRequestType & USB_DIR_IN) {
++			/* Cast away the const, we are going to overwrite on purpose. */
++			__le16 *temp = (__le16 *)&ctrl->wLength;
++
++			*temp = cpu_to_le16(USB_COMP_EP0_BUFSIZ);
++			w_length = USB_COMP_EP0_BUFSIZ;
++		} else {
++			return -EINVAL;
++		}
++	}
++	return acc_ctrlrequest(cdev, ctrl);
++}
++EXPORT_SYMBOL_GPL(acc_ctrlrequest_composite);
 +
 +static int
 +__acc_function_bind(struct usb_configuration *c,
