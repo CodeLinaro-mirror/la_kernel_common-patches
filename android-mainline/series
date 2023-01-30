@@ -2,8 +2,8 @@
 # android-mainline patches
 #
 # Applies onto upstream 9fa4abc9ad2a1 Linux v6.1-11011-g9fa4abc9ad2a1
-# Matches android-mainline cdac582d82a2a ("Merge 9fa4abc9ad2a ("Merge tag 'fbdev-for-6.2-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/deller/linux-fbdev") into android-mainline")
-# Status: Tested
+# Matches android-mainline 1a094aba37bd7 ("Revert "ANDROID: ftrace: vendor hook for ftrace dump on oops"")
+# Status: Untested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch

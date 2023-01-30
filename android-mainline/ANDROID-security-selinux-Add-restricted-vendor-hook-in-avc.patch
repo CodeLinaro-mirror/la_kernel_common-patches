@@ -28,7 +28,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
 --- a/drivers/android/vendor_hooks.c
 +++ b/drivers/android/vendor_hooks.c
-@@ -29,8 +29,10 @@
+@@ -28,8 +28,10 @@
  #include <trace/hooks/pm_domain.h>
  #include <trace/hooks/cpuidle_psci.h>
  #include <trace/hooks/vmscan.h>
@@ -39,7 +39,7 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
  #include <trace/hooks/syscall_check.h>
  
  /*
-@@ -85,6 +87,10 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_sync_txn_recvd);
+@@ -79,6 +81,10 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_sync_txn_recvd);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_cpufreq_transition);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_set_balance_anon_file_reclaim);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_show_max_freq);
@@ -50,7 +50,7 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_commit_creds);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_exit_creds);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_override_creds);
-@@ -93,5 +99,6 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_set_module_core_rw_nx);
+@@ -87,5 +93,6 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_set_module_core_rw_nx);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_set_module_init_rw_nx);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_set_module_permit_before_init);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_set_module_permit_after_init);
