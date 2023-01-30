@@ -44,7 +44,7 @@ diff --git a/fs/fuse/inode.c b/fs/fuse/inode.c
 diff --git a/include/uapi/linux/fuse.h b/include/uapi/linux/fuse.h
 --- a/include/uapi/linux/fuse.h
 +++ b/include/uapi/linux/fuse.h
-@@ -393,6 +393,18 @@ struct fuse_file_lock {
+@@ -399,6 +399,18 @@ struct fuse_file_lock {
  #define FUSE_SECURITY_CTX	(1ULL << 32)
  #define FUSE_HAS_INODE_DAX	(1ULL << 33)
  

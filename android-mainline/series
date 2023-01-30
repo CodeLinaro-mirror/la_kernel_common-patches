@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 6df7cc2268745 Linux v6.1-2848-g6df7cc2268745
-# Matches android-mainline 9ddd892d9f6a1 ("Merge 6df7cc226874 ("Merge tag 'ovl-update-6.2' of git://git.kernel.org/pub/scm/linux/kernel/git/mszeredi/vfs") into android-mainline")
+# Applies onto upstream 043930b1c8895 Linux v6.1-2857-g043930b1c8895
+# Matches android-mainline cb464a560c88b ("Merge 043930b1c889 ("Merge tag 'fuse-update-6.2' of git://git.kernel.org/pub/scm/linux/kernel/git/mszeredi/fuse") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -14,7 +14,6 @@ ANDROID-Revert-perf-core-Use-static_call-to-optimize-perf_guest_info_callbacks.p
 _____ANNOTATION-pending-upstream_____.patch
 FROMLIST-fs-Generic-function-to-convert-iocb-to-rw-flags.patch
 UPSTREAM-fuse-fix-matching-of-FUSE_DEV_IOC_CLONE-command.patch
-FROMLIST-fuse-32-bit-user-space-ioctl-compat-for-fuse-device.patch
 FROMLIST-fuse-Definitions-and-ioctl-for-passthrough.patch
 FROMLIST-fuse-Passthrough-initialization-and-release.patch
 FROMLIST-fuse-Introduce-synchronous-read-and-write-for-passthrough.patch

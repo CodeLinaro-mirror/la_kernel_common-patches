@@ -240,7 +240,7 @@ new file mode 100644
 diff --git a/include/uapi/linux/fuse.h b/include/uapi/linux/fuse.h
 --- a/include/uapi/linux/fuse.h
 +++ b/include/uapi/linux/fuse.h
-@@ -667,7 +667,7 @@ struct fuse_create_in {
+@@ -679,7 +679,7 @@ struct fuse_create_in {
  struct fuse_open_out {
  	uint64_t	fh;
  	uint32_t	open_flags;
@@ -249,7 +249,7 @@ diff --git a/include/uapi/linux/fuse.h b/include/uapi/linux/fuse.h
  };
  
  struct fuse_release_in {
-@@ -877,6 +877,13 @@ struct fuse_in_header {
+@@ -889,6 +889,13 @@ struct fuse_in_header {
  	uint32_t	padding;
  };
  
@@ -263,7 +263,7 @@ diff --git a/include/uapi/linux/fuse.h b/include/uapi/linux/fuse.h
  struct fuse_out_header {
  	uint32_t	len;
  	int32_t		error;
-@@ -957,6 +964,7 @@ struct fuse_notify_retrieve_in {
+@@ -969,6 +976,7 @@ struct fuse_notify_retrieve_in {
  /* Device ioctls: */
  #define FUSE_DEV_IOC_MAGIC		229
  #define FUSE_DEV_IOC_CLONE		_IOR(FUSE_DEV_IOC_MAGIC, 0, uint32_t)

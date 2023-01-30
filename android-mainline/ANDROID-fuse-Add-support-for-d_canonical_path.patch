@@ -168,7 +168,7 @@ diff --git a/fs/fuse/passthrough.c b/fs/fuse/passthrough.c
 diff --git a/include/uapi/linux/fuse.h b/include/uapi/linux/fuse.h
 --- a/include/uapi/linux/fuse.h
 +++ b/include/uapi/linux/fuse.h
-@@ -553,6 +553,7 @@ enum fuse_opcode {
+@@ -565,6 +565,7 @@ enum fuse_opcode {
  	FUSE_REMOVEMAPPING	= 49,
  	FUSE_SYNCFS		= 50,
  	FUSE_TMPFILE		= 51,
@@ -176,7 +176,7 @@ diff --git a/include/uapi/linux/fuse.h b/include/uapi/linux/fuse.h
  
  	/* CUSE specific operations */
  	CUSE_INIT		= 4096,
-@@ -889,14 +890,6 @@ struct fuse_in_header {
+@@ -901,14 +902,6 @@ struct fuse_in_header {
  	uint32_t	padding;
  };
  
@@ -191,7 +191,7 @@ diff --git a/include/uapi/linux/fuse.h b/include/uapi/linux/fuse.h
  struct fuse_out_header {
  	uint32_t	len;
  	int32_t		error;
-@@ -977,8 +970,9 @@ struct fuse_notify_retrieve_in {
+@@ -989,8 +982,9 @@ struct fuse_notify_retrieve_in {
  /* Device ioctls: */
  #define FUSE_DEV_IOC_MAGIC		229
  #define FUSE_DEV_IOC_CLONE		_IOR(FUSE_DEV_IOC_MAGIC, 0, uint32_t)
