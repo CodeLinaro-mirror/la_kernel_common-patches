@@ -61,7 +61,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 diff --git a/block/bio.c b/block/bio.c
 --- a/block/bio.c
 +++ b/block/bio.c
-@@ -264,6 +264,9 @@ void bio_init(struct bio *bio, struct block_device *bdev, struct bio_vec *table,
+@@ -270,6 +270,9 @@ void bio_init(struct bio *bio, struct block_device *bdev, struct bio_vec *table,
  #endif
  #ifdef CONFIG_BLK_INLINE_ENCRYPTION
  	bio->bi_crypt_context = NULL;
