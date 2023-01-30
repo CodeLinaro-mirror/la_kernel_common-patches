@@ -26,13 +26,13 @@ Change-Id: I614f3e87519236c4e2c5da74937cb0ecd98a278a
 Signed-off-by: Elliot Berman <eberman@codeaurora.org>
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
- Makefile                  | 30 ++++++++++++++++++++++++------
+ Makefile                  | 32 +++++++++++++++++++++++++-------
  arch/arm64/Makefile       |  3 +++
  arch/x86/Makefile         |  3 +++
  scripts/Makefile.modfinal | 14 ++++++++------
  scripts/Makefile.modpost  | 33 +++++++++++++++++++++++++++++++++
  scripts/depmod.sh         |  9 +++++----
- 6 files changed, 76 insertions(+), 16 deletions(-)
+ 6 files changed, 77 insertions(+), 17 deletions(-)
 
 diff --git a/Makefile b/Makefile
 --- a/Makefile
@@ -88,6 +88,15 @@ diff --git a/Makefile b/Makefile
  
  # The actual objects are generated when descending,
  # make sure no implicit rule kicks in
+@@ -1534,7 +1552,7 @@ endif
+ # *.ko are usually independent of vmlinux, but CONFIG_DEBUG_INFOBTF_MODULES
+ # is an exception.
+ ifdef CONFIG_DEBUG_INFO_BTF_MODULES
+-modules: vmlinux
++modules: $(mixed-build-prefix)vmlinux
+ endif
+ 
+ modules: modules_prepare
 @@ -1574,8 +1592,8 @@ __modinst_pre:
  		ln -s $(CURDIR) $(MODLIB)/build ; \
  	fi

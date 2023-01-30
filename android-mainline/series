@@ -2,8 +2,8 @@
 # android-mainline patches
 #
 # Applies onto upstream 71a7507afbc3f Linux v6.1-12782-g71a7507afbc3f
-# Matches android-mainline 516506034cb57 ("UPSTREAM: Fix mismerge due to devnode now taking a 'const *' device")
-# Status: Tested
+# Matches android-mainline 68e88a724028c ("ANDROID: GKI: defconfig: enable BTF debug info")
+# Status: Untested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch
