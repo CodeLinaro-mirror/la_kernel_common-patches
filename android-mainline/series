@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 71a7507afbc3f Linux v6.1-12782-g71a7507afbc3f
-# Matches android-mainline 15b8f79022d5a ("Merge 71a7507afbc3 ("Merge tag 'driver-core-6.2-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/gregkh/driver-core") into android-mainline")
+# Matches android-mainline 516506034cb57 ("UPSTREAM: Fix mismerge due to devnode now taking a 'const *' device")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -29,6 +29,8 @@ FROMLIST-kbuild-install-the-modules.order-for-external-modules.patch
 FROMLIST-fuse-give-wakeup-hints-to-the-scheduler.patch
 ANDROID-dma-heap-Let-dma-heap-use-dma_map_attrs-to-map-unmap-iova.patch
 FROMLIST-fs-select-mark-do_select-noinline_for_stack.patch
+UPSTREAM-media-sun6i-isp-capture-Fix-uninitialized-variable-use.patch
+UPSTREAM-Fix-mismerge-due-to-devnode-now-taking-a-const-device.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 ANDROID-binder-fold-common-setup-of-node_prio.patch
