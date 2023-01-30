@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream d0f3ad23cf4f4 Linux v6.1-6342-gd0f3ad23cf4f4
-# Matches android-mainline 1694e2760e48d ("Merge d0f3ad23cf4f ("Merge tag 'spi-v6.2' of git://git.kernel.org/pub/scm/linux/kernel/git/broonie/spi") into android-mainline")
+# Matches android-mainline 7fb88b1c83759 ("ANDROID: gki_defconfig: disable various x86 and hw flags")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
