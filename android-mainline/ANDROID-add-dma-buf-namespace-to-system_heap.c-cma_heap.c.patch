@@ -21,7 +21,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 diff --git a/drivers/dma-buf/heaps/cma_heap.c b/drivers/dma-buf/heaps/cma_heap.c
 --- a/drivers/dma-buf/heaps/cma_heap.c
 +++ b/drivers/dma-buf/heaps/cma_heap.c
-@@ -407,3 +407,4 @@ static int add_default_cma_heap(void)
+@@ -410,3 +410,4 @@ static int add_default_cma_heap(void)
  module_init(add_default_cma_heap);
  MODULE_DESCRIPTION("DMA-BUF CMA Heap");
  MODULE_LICENSE("GPL v2");
@@ -29,7 +29,7 @@ diff --git a/drivers/dma-buf/heaps/cma_heap.c b/drivers/dma-buf/heaps/cma_heap.c
 diff --git a/drivers/dma-buf/heaps/system_heap.c b/drivers/dma-buf/heaps/system_heap.c
 --- a/drivers/dma-buf/heaps/system_heap.c
 +++ b/drivers/dma-buf/heaps/system_heap.c
-@@ -517,3 +517,4 @@ static int system_heap_create(void)
+@@ -520,3 +520,4 @@ static int system_heap_create(void)
  }
  module_init(system_heap_create);
  MODULE_LICENSE("GPL v2");

@@ -26,7 +26,7 @@ Change-Id: Idbd96c8486ad752d88d93b204daaefc605261845
 diff --git a/drivers/dma-buf/heaps/cma_heap.c b/drivers/dma-buf/heaps/cma_heap.c
 --- a/drivers/dma-buf/heaps/cma_heap.c
 +++ b/drivers/dma-buf/heaps/cma_heap.c
-@@ -99,9 +99,10 @@ static struct sg_table *cma_heap_map_dma_buf(struct dma_buf_attachment *attachme
+@@ -100,9 +100,10 @@ static struct sg_table *cma_heap_map_dma_buf(struct dma_buf_attachment *attachme
  {
  	struct dma_heap_attachment *a = attachment->priv;
  	struct sg_table *table = &a->table;
@@ -38,7 +38,7 @@ diff --git a/drivers/dma-buf/heaps/cma_heap.c b/drivers/dma-buf/heaps/cma_heap.c
  	if (ret)
  		return ERR_PTR(-ENOMEM);
  	a->mapped = true;
-@@ -113,9 +114,10 @@ static void cma_heap_unmap_dma_buf(struct dma_buf_attachment *attachment,
+@@ -114,9 +115,10 @@ static void cma_heap_unmap_dma_buf(struct dma_buf_attachment *attachment,
  				   enum dma_data_direction direction)
  {
  	struct dma_heap_attachment *a = attachment->priv;
@@ -53,7 +53,7 @@ diff --git a/drivers/dma-buf/heaps/cma_heap.c b/drivers/dma-buf/heaps/cma_heap.c
 diff --git a/drivers/dma-buf/heaps/system_heap.c b/drivers/dma-buf/heaps/system_heap.c
 --- a/drivers/dma-buf/heaps/system_heap.c
 +++ b/drivers/dma-buf/heaps/system_heap.c
-@@ -136,11 +136,11 @@ static struct sg_table *system_heap_map_dma_buf(struct dma_buf_attachment *attac
+@@ -137,11 +137,11 @@ static struct sg_table *system_heap_map_dma_buf(struct dma_buf_attachment *attac
  {
  	struct dma_heap_attachment *a = attachment->priv;
  	struct sg_table *table = a->table;
@@ -67,7 +67,7 @@ diff --git a/drivers/dma-buf/heaps/system_heap.c b/drivers/dma-buf/heaps/system_
  
  	ret = dma_map_sgtable(attachment->dev, table, direction, attr);
  	if (ret)
-@@ -155,10 +155,10 @@ static void system_heap_unmap_dma_buf(struct dma_buf_attachment *attachment,
+@@ -156,10 +156,10 @@ static void system_heap_unmap_dma_buf(struct dma_buf_attachment *attachment,
  				      enum dma_data_direction direction)
  {
  	struct dma_heap_attachment *a = attachment->priv;

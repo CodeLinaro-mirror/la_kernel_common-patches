@@ -30,7 +30,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 diff --git a/drivers/dma-buf/dma-buf.c b/drivers/dma-buf/dma-buf.c
 --- a/drivers/dma-buf/dma-buf.c
 +++ b/drivers/dma-buf/dma-buf.c
-@@ -1312,6 +1312,30 @@ int dma_buf_begin_cpu_access(struct dma_buf *dmabuf,
+@@ -1423,6 +1423,30 @@ int dma_buf_begin_cpu_access(struct dma_buf *dmabuf,
  }
  EXPORT_SYMBOL_NS_GPL(dma_buf_begin_cpu_access, DMA_BUF);
  
@@ -61,7 +61,7 @@ diff --git a/drivers/dma-buf/dma-buf.c b/drivers/dma-buf/dma-buf.c
  /**
   * dma_buf_end_cpu_access - Must be called after accessing a dma_buf from the
   * cpu in the kernel context. Calls end_cpu_access to allow exporter-specific
-@@ -1340,6 +1364,21 @@ int dma_buf_end_cpu_access(struct dma_buf *dmabuf,
+@@ -1451,6 +1475,21 @@ int dma_buf_end_cpu_access(struct dma_buf *dmabuf,
  }
  EXPORT_SYMBOL_NS_GPL(dma_buf_end_cpu_access, DMA_BUF);
  
@@ -157,7 +157,7 @@ diff --git a/include/linux/dma-buf.h b/include/linux/dma-buf.h
  	/**
  	 * @mmap:
  	 *
-@@ -625,8 +682,14 @@ void dma_buf_unmap_attachment(struct dma_buf_attachment *, struct sg_table *,
+@@ -616,8 +673,14 @@ void dma_buf_unmap_attachment(struct dma_buf_attachment *, struct sg_table *,
  void dma_buf_move_notify(struct dma_buf *dma_buf);
  int dma_buf_begin_cpu_access(struct dma_buf *dma_buf,
  			     enum dma_data_direction dir);
@@ -169,9 +169,9 @@ diff --git a/include/linux/dma-buf.h b/include/linux/dma-buf.h
 +int dma_buf_end_cpu_access_partial(struct dma_buf *dma_buf,
 +				     enum dma_data_direction dir,
 +				     unsigned int offset, unsigned int len);
- 
- int dma_buf_mmap(struct dma_buf *, struct vm_area_struct *,
- 		 unsigned long);
+ struct sg_table *
+ dma_buf_map_attachment_unlocked(struct dma_buf_attachment *attach,
+ 				enum dma_data_direction direction);
 diff --git a/kernel/dma/debug.c b/kernel/dma/debug.c
 --- a/kernel/dma/debug.c
 +++ b/kernel/dma/debug.c

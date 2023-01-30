@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream cdb9d35377119 Linux v6.1-4680-gcdb9d35377119
-# Matches android-mainline 7b49f3dd1f49e ("ANDROID: GKI: Header generation fix and improvements")
+# Applies onto upstream d0f3ad23cf4f4 Linux v6.1-6342-gd0f3ad23cf4f4
+# Matches android-mainline 1694e2760e48d ("Merge d0f3ad23cf4f ("Merge tag 'spi-v6.2' of git://git.kernel.org/pub/scm/linux/kernel/git/broonie/spi") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
