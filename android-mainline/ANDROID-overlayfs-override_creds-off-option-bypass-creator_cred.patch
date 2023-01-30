@@ -252,7 +252,7 @@ diff --git a/fs/overlayfs/file.c b/fs/overlayfs/file.c
  	ovl_file_accessed(file);
  
  	return ret;
-@@ -510,7 +511,7 @@ static long ovl_fallocate(struct file *file, int mode, loff_t offset, loff_t len
+@@ -517,7 +518,7 @@ static long ovl_fallocate(struct file *file, int mode, loff_t offset, loff_t len
  
  	old_cred = ovl_override_creds(file_inode(file)->i_sb);
  	ret = vfs_fallocate(real.file, mode, offset, len);
@@ -261,7 +261,7 @@ diff --git a/fs/overlayfs/file.c b/fs/overlayfs/file.c
  
  	/* Update size */
  	ovl_copyattr(inode);
-@@ -532,7 +533,7 @@ static int ovl_fadvise(struct file *file, loff_t offset, loff_t len, int advice)
+@@ -542,7 +543,7 @@ static int ovl_fadvise(struct file *file, loff_t offset, loff_t len, int advice)
  
  	old_cred = ovl_override_creds(file_inode(file)->i_sb);
  	ret = vfs_fadvise(real.file, offset, len, advice);
@@ -270,7 +270,7 @@ diff --git a/fs/overlayfs/file.c b/fs/overlayfs/file.c
  
  	fdput(real);
  
-@@ -582,7 +583,7 @@ static loff_t ovl_copyfile(struct file *file_in, loff_t pos_in,
+@@ -601,7 +602,7 @@ static loff_t ovl_copyfile(struct file *file_in, loff_t pos_in,
  						flags);
  		break;
  	}
@@ -279,7 +279,7 @@ diff --git a/fs/overlayfs/file.c b/fs/overlayfs/file.c
  
  	/* Update size */
  	ovl_copyattr(inode_out);
-@@ -641,7 +642,7 @@ static int ovl_flush(struct file *file, fl_owner_t id)
+@@ -663,7 +664,7 @@ static int ovl_flush(struct file *file, fl_owner_t id)
  	if (real.file->f_op->flush) {
  		old_cred = ovl_override_creds(file_inode(file)->i_sb);
  		err = real.file->f_op->flush(real.file, id);

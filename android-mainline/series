@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 6a518afcc2066 Linux v6.1-2729-g6a518afcc2066
-# Matches android-mainline aec87505c76d1 ("Merge 6a518afcc206 ("Merge tag 'fs.acl.rework.v6.2' of git://git.kernel.org/pub/scm/linux/kernel/git/vfs/idmapping") into android-mainline")
+# Applies onto upstream deb9acc12250b Linux v6.1-2813-gdeb9acc12250b
+# Matches android-mainline 1641b8f78c122 ("Merge deb9acc12250 ("Merge tag 'ext4_for_linus' of git://git.kernel.org/pub/scm/linux/kernel/git/tytso/ext4") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
