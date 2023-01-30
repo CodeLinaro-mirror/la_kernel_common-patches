@@ -20,7 +20,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 diff --git a/drivers/misc/Kconfig b/drivers/misc/Kconfig
 --- a/drivers/misc/Kconfig
 +++ b/drivers/misc/Kconfig
-@@ -464,6 +464,7 @@ config MISC_RTSX
+@@ -486,6 +486,7 @@ config MISC_RTSX
  config UID_SYS_STATS
  	bool "Per-UID statistics"
  	depends on PROFILING && TASK_XACCT && TASK_IO_ACCOUNTING

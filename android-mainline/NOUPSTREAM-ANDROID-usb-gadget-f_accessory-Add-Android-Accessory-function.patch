@@ -90,7 +90,7 @@ diff --git a/drivers/usb/gadget/Kconfig b/drivers/usb/gadget/Kconfig
 diff --git a/drivers/usb/gadget/configfs.c b/drivers/usb/gadget/configfs.c
 --- a/drivers/usb/gadget/configfs.c
 +++ b/drivers/usb/gadget/configfs.c
-@@ -16,7 +16,7 @@
+@@ -17,7 +17,7 @@
  #include <linux/usb/ch9.h>
  
  #ifdef CONFIG_USB_CONFIGFS_F_ACC
@@ -99,7 +99,7 @@ diff --git a/drivers/usb/gadget/configfs.c b/drivers/usb/gadget/configfs.c
  				const struct usb_ctrlrequest *ctrl);
  void acc_disconnect(void);
  #endif
-@@ -1553,7 +1553,7 @@ static int android_setup(struct usb_gadget *gadget,
+@@ -1554,7 +1554,7 @@ static int android_setup(struct usb_gadget *gadget,
  
  #ifdef CONFIG_USB_CONFIGFS_F_ACC
  	if (value < 0)
