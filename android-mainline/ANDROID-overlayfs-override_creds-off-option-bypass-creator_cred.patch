@@ -101,7 +101,7 @@ diff --git a/Documentation/filesystems/overlayfs.rst b/Documentation/filesystems
 diff --git a/fs/overlayfs/copy_up.c b/fs/overlayfs/copy_up.c
 --- a/fs/overlayfs/copy_up.c
 +++ b/fs/overlayfs/copy_up.c
-@@ -1055,7 +1055,7 @@ static int ovl_copy_up_flags(struct dentry *dentry, int flags)
+@@ -1093,7 +1093,7 @@ static int ovl_copy_up_flags(struct dentry *dentry, int flags)
  		dput(parent);
  		dput(next);
  	}
@@ -113,7 +113,7 @@ diff --git a/fs/overlayfs/copy_up.c b/fs/overlayfs/copy_up.c
 diff --git a/fs/overlayfs/dir.c b/fs/overlayfs/dir.c
 --- a/fs/overlayfs/dir.c
 +++ b/fs/overlayfs/dir.c
-@@ -572,7 +572,7 @@ static int ovl_create_or_link(struct dentry *dentry, struct inode *inode,
+@@ -556,7 +556,7 @@ static int ovl_create_or_link(struct dentry *dentry, struct inode *inode,
  			      struct ovl_cattr *attr, bool origin)
  {
  	int err;
@@ -122,7 +122,7 @@ diff --git a/fs/overlayfs/dir.c b/fs/overlayfs/dir.c
  	struct cred *override_cred;
  	struct dentry *parent = dentry->d_parent;
  
-@@ -599,14 +599,15 @@ static int ovl_create_or_link(struct dentry *dentry, struct inode *inode,
+@@ -583,14 +583,15 @@ static int ovl_create_or_link(struct dentry *dentry, struct inode *inode,
  		override_cred->fsgid = inode->i_gid;
  		if (!attr->hardlink) {
  			err = security_dentry_create_files_as(dentry,
@@ -140,7 +140,7 @@ diff --git a/fs/overlayfs/dir.c b/fs/overlayfs/dir.c
  		put_cred(override_cred);
  
  		if (!ovl_dentry_is_whiteout(dentry))
-@@ -615,7 +616,9 @@ static int ovl_create_or_link(struct dentry *dentry, struct inode *inode,
+@@ -599,7 +600,9 @@ static int ovl_create_or_link(struct dentry *dentry, struct inode *inode,
  			err = ovl_create_over_whiteout(dentry, inode, attr);
  	}
  out_revert_creds:
@@ -151,7 +151,7 @@ diff --git a/fs/overlayfs/dir.c b/fs/overlayfs/dir.c
  	return err;
  }
  
-@@ -692,7 +695,7 @@ static int ovl_set_link_redirect(struct dentry *dentry)
+@@ -676,7 +679,7 @@ static int ovl_set_link_redirect(struct dentry *dentry)
  
  	old_cred = ovl_override_creds(dentry->d_sb);
  	err = ovl_set_redirect(dentry, false);
@@ -160,7 +160,7 @@ diff --git a/fs/overlayfs/dir.c b/fs/overlayfs/dir.c
  
  	return err;
  }
-@@ -911,7 +914,7 @@ static int ovl_do_remove(struct dentry *dentry, bool is_dir)
+@@ -895,7 +898,7 @@ static int ovl_do_remove(struct dentry *dentry, bool is_dir)
  		err = ovl_remove_upper(dentry, is_dir, &list);
  	else
  		err = ovl_remove_and_whiteout(dentry, &list);
@@ -169,7 +169,7 @@ diff --git a/fs/overlayfs/dir.c b/fs/overlayfs/dir.c
  	if (!err) {
  		if (is_dir)
  			clear_nlink(dentry->d_inode);
-@@ -1286,7 +1289,7 @@ static int ovl_rename(struct user_namespace *mnt_userns, struct inode *olddir,
+@@ -1270,7 +1273,7 @@ static int ovl_rename(struct user_namespace *mnt_userns, struct inode *olddir,
  out_unlock:
  	unlock_rename(new_upperdir, old_upperdir);
  out_revert_creds:
@@ -291,7 +291,7 @@ diff --git a/fs/overlayfs/file.c b/fs/overlayfs/file.c
 diff --git a/fs/overlayfs/inode.c b/fs/overlayfs/inode.c
 --- a/fs/overlayfs/inode.c
 +++ b/fs/overlayfs/inode.c
-@@ -79,7 +79,7 @@ int ovl_setattr(struct user_namespace *mnt_userns, struct dentry *dentry,
+@@ -81,7 +81,7 @@ int ovl_setattr(struct user_namespace *mnt_userns, struct dentry *dentry,
  		inode_lock(upperdentry->d_inode);
  		old_cred = ovl_override_creds(dentry->d_sb);
  		err = ovl_do_notify_change(ofs, upperdentry, attr);
@@ -300,7 +300,7 @@ diff --git a/fs/overlayfs/inode.c b/fs/overlayfs/inode.c
  		if (!err)
  			ovl_copyattr(dentry->d_inode);
  		inode_unlock(upperdentry->d_inode);
-@@ -271,7 +271,7 @@ int ovl_getattr(struct user_namespace *mnt_userns, const struct path *path,
+@@ -273,7 +273,7 @@ int ovl_getattr(struct user_namespace *mnt_userns, const struct path *path,
  		stat->nlink = dentry->d_inode->i_nlink;
  
  out:
@@ -309,7 +309,7 @@ diff --git a/fs/overlayfs/inode.c b/fs/overlayfs/inode.c
  
  	return err;
  }
-@@ -309,7 +309,7 @@ int ovl_permission(struct user_namespace *mnt_userns,
+@@ -311,7 +311,7 @@ int ovl_permission(struct user_namespace *mnt_userns,
  		mask |= MAY_READ;
  	}
  	err = inode_permission(mnt_user_ns(realpath.mnt), realinode, mask);
@@ -318,7 +318,7 @@ diff --git a/fs/overlayfs/inode.c b/fs/overlayfs/inode.c
  
  	return err;
  }
-@@ -326,7 +326,7 @@ static const char *ovl_get_link(struct dentry *dentry,
+@@ -328,7 +328,7 @@ static const char *ovl_get_link(struct dentry *dentry,
  
  	old_cred = ovl_override_creds(dentry->d_sb);
  	p = vfs_get_link(ovl_dentry_real(dentry), done);
@@ -327,7 +327,7 @@ diff --git a/fs/overlayfs/inode.c b/fs/overlayfs/inode.c
  	return p;
  }
  
-@@ -360,7 +360,7 @@ int ovl_xattr_set(struct dentry *dentry, struct inode *inode, const char *name,
+@@ -362,7 +362,7 @@ int ovl_xattr_set(struct dentry *dentry, struct inode *inode, const char *name,
  		ovl_path_lower(dentry, &realpath);
  		old_cred = ovl_override_creds(dentry->d_sb);
  		err = vfs_getxattr(mnt_user_ns(realpath.mnt), realdentry, name, NULL, 0);
@@ -336,7 +336,7 @@ diff --git a/fs/overlayfs/inode.c b/fs/overlayfs/inode.c
  		if (err < 0)
  			goto out_drop_write;
  	}
-@@ -381,7 +381,7 @@ int ovl_xattr_set(struct dentry *dentry, struct inode *inode, const char *name,
+@@ -383,7 +383,7 @@ int ovl_xattr_set(struct dentry *dentry, struct inode *inode, const char *name,
  		WARN_ON(flags != XATTR_REPLACE);
  		err = ovl_do_removexattr(ofs, realdentry, name);
  	}
@@ -345,7 +345,7 @@ diff --git a/fs/overlayfs/inode.c b/fs/overlayfs/inode.c
  
  	/* copy c/mtime */
  	ovl_copyattr(inode);
-@@ -402,7 +402,7 @@ int ovl_xattr_get(struct dentry *dentry, struct inode *inode, const char *name,
+@@ -404,7 +404,7 @@ int ovl_xattr_get(struct dentry *dentry, struct inode *inode, const char *name,
  	ovl_i_path_real(inode, &realpath);
  	old_cred = ovl_override_creds(dentry->d_sb);
  	res = vfs_getxattr(mnt_user_ns(realpath.mnt), realpath.dentry, name, value, size);
@@ -354,7 +354,7 @@ diff --git a/fs/overlayfs/inode.c b/fs/overlayfs/inode.c
  	return res;
  }
  
-@@ -430,7 +430,7 @@ ssize_t ovl_listxattr(struct dentry *dentry, char *list, size_t size)
+@@ -432,7 +432,7 @@ ssize_t ovl_listxattr(struct dentry *dentry, char *list, size_t size)
  
  	old_cred = ovl_override_creds(dentry->d_sb);
  	res = vfs_listxattr(realdentry, list, size);
@@ -363,16 +363,16 @@ diff --git a/fs/overlayfs/inode.c b/fs/overlayfs/inode.c
  	if (res <= 0 || size == 0)
  		return res;
  
-@@ -518,7 +518,7 @@ struct posix_acl *ovl_get_acl(struct inode *inode, int type, bool rcu)
+@@ -587,7 +587,7 @@ struct posix_acl *do_ovl_get_acl(struct user_namespace *mnt_userns,
  
  		old_cred = ovl_override_creds(inode->i_sb);
- 		acl = get_acl(realinode, type);
+ 		acl = ovl_get_acl_path(&realpath, posix_acl_xattr_name(type), noperm);
 -		revert_creds(old_cred);
 +		ovl_revert_creds(inode->i_sb, old_cred);
  	}
- 	/*
- 	 * If there are no POSIX ACLs, or we encountered an error,
-@@ -578,7 +578,7 @@ static int ovl_fiemap(struct inode *inode, struct fiemap_extent_info *fieinfo,
+ 
+ 	return acl;
+@@ -715,7 +715,7 @@ static int ovl_fiemap(struct inode *inode, struct fiemap_extent_info *fieinfo,
  
  	old_cred = ovl_override_creds(inode->i_sb);
  	err = realinode->i_op->fiemap(realinode, fieinfo, start, len);
@@ -381,7 +381,7 @@ diff --git a/fs/overlayfs/inode.c b/fs/overlayfs/inode.c
  
  	return err;
  }
-@@ -649,7 +649,7 @@ int ovl_fileattr_set(struct user_namespace *mnt_userns,
+@@ -786,7 +786,7 @@ int ovl_fileattr_set(struct user_namespace *mnt_userns,
  		err = ovl_set_protattr(inode, upperpath.dentry, fa);
  		if (!err)
  			err = ovl_real_fileattr_set(&upperpath, fa);
@@ -390,7 +390,7 @@ diff --git a/fs/overlayfs/inode.c b/fs/overlayfs/inode.c
  
  		/*
  		 * Merge real inode flags with inode flags read from
-@@ -711,7 +711,7 @@ int ovl_fileattr_get(struct dentry *dentry, struct fileattr *fa)
+@@ -848,7 +848,7 @@ int ovl_fileattr_get(struct dentry *dentry, struct fileattr *fa)
  	old_cred = ovl_override_creds(inode->i_sb);
  	err = ovl_real_fileattr_get(&realpath, fa);
  	ovl_fileattr_prot_flags(inode, fa);
@@ -432,7 +432,7 @@ diff --git a/fs/overlayfs/namei.c b/fs/overlayfs/namei.c
 diff --git a/fs/overlayfs/overlayfs.h b/fs/overlayfs/overlayfs.h
 --- a/fs/overlayfs/overlayfs.h
 +++ b/fs/overlayfs/overlayfs.h
-@@ -354,6 +354,7 @@ int ovl_want_write(struct dentry *dentry);
+@@ -368,6 +368,7 @@ int ovl_want_write(struct dentry *dentry);
  void ovl_drop_write(struct dentry *dentry);
  struct dentry *ovl_workdir(struct dentry *dentry);
  const struct cred *ovl_override_creds(struct super_block *sb);
@@ -556,7 +556,7 @@ diff --git a/fs/overlayfs/super.c b/fs/overlayfs/super.c
  		default:
  			pr_err("unrecognized mount option \"%s\" or missing value\n",
  					p);
-@@ -2161,7 +2182,6 @@ static int ovl_fill_super(struct super_block *sb, void *data, int silent)
+@@ -2066,7 +2087,6 @@ static int ovl_fill_super(struct super_block *sb, void *data, int silent)
  	kfree(splitlower);
  
  	sb->s_root = root_dentry;
