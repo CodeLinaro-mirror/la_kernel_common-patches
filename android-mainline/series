@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 96f4263568473 Linux v6.1-2498-g96f4263568473
-# Matches android-mainline 2dbece2f87d1e ("Merge 96f426356847 ("Merge tag 'rust-6.2' of https://github.com/Rust-for-Linux/linux") into android-mainline")
+# Applies onto upstream bd90741318ee0 Linux v6.1-2692-gbd90741318ee0
+# Matches android-mainline 99e144513f033 ("Merge bd90741318ee ("Merge tag 'pull-misc' of git://git.kernel.org/pub/scm/linux/kernel/git/viro/vfs") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
