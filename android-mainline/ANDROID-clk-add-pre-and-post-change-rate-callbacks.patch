@@ -33,7 +33,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 diff --git a/drivers/clk/clk.c b/drivers/clk/clk.c
 --- a/drivers/clk/clk.c
 +++ b/drivers/clk/clk.c
-@@ -2198,6 +2198,13 @@ static struct clk_core *clk_propagate_rate_change(struct clk_core *core,
+@@ -2226,6 +2226,13 @@ static struct clk_core *clk_propagate_rate_change(struct clk_core *core,
  			fail_clk = core;
  	}
  
@@ -47,7 +47,7 @@ diff --git a/drivers/clk/clk.c b/drivers/clk/clk.c
  	hlist_for_each_entry(child, &core->children, child_node) {
  		/* Skip children who will be reparented to another clock */
  		if (child->new_parent && child->new_parent != core)
-@@ -2292,6 +2299,9 @@ static void clk_change_rate(struct clk_core *core)
+@@ -2320,6 +2327,9 @@ static void clk_change_rate(struct clk_core *core)
  	if (core->flags & CLK_RECALC_NEW_RATES)
  		(void)clk_calc_new_rates(core, core->new_rate);
  
@@ -60,7 +60,7 @@ diff --git a/drivers/clk/clk.c b/drivers/clk/clk.c
 diff --git a/include/linux/clk-provider.h b/include/linux/clk-provider.h
 --- a/include/linux/clk-provider.h
 +++ b/include/linux/clk-provider.h
-@@ -217,6 +217,13 @@ struct clk_duty {
+@@ -219,6 +219,13 @@ struct clk_duty {
   *		directory is provided as an argument.  Called with
   *		prepare_lock held.  Returns 0 on success, -EERROR otherwise.
   *
@@ -74,7 +74,7 @@ diff --git a/include/linux/clk-provider.h b/include/linux/clk-provider.h
   *
   * The clk_enable/clk_disable and clk_prepare/clk_unprepare pairs allow
   * implementations to split any work between atomic (enable) and sleepable
-@@ -264,6 +271,12 @@ struct clk_ops {
+@@ -266,6 +273,12 @@ struct clk_ops {
  	int		(*init)(struct clk_hw *hw);
  	void		(*terminate)(struct clk_hw *hw);
  	void		(*debug_init)(struct clk_hw *hw, struct dentry *dentry);

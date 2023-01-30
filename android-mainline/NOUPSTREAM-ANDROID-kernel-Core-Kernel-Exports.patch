@@ -413,7 +413,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  bool cpus_share_cache(int this_cpu, int that_cpu)
  {
-@@ -4974,6 +4990,7 @@ struct balance_callback balance_push_callback = {
+@@ -4985,6 +5001,7 @@ struct balance_callback balance_push_callback = {
  	.next = NULL,
  	.func = balance_push,
  };
@@ -421,7 +421,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  static inline struct balance_callback *
  __splice_balance_callbacks(struct rq *rq, bool split)
-@@ -5005,10 +5022,11 @@ static inline struct balance_callback *splice_balance_callbacks(struct rq *rq)
+@@ -5016,10 +5033,11 @@ static inline struct balance_callback *splice_balance_callbacks(struct rq *rq)
  	return __splice_balance_callbacks(rq, true);
  }
  
@@ -434,7 +434,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  static inline void balance_callbacks(struct rq *rq, struct balance_callback *head)
  {
-@@ -7297,6 +7315,7 @@ int available_idle_cpu(int cpu)
+@@ -7308,6 +7326,7 @@ int available_idle_cpu(int cpu)
  
  	return 1;
  }
@@ -442,7 +442,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  /**
   * idle_task - return the idle task for a given CPU.
-@@ -7794,11 +7813,13 @@ int sched_setscheduler(struct task_struct *p, int policy,
+@@ -7805,11 +7824,13 @@ int sched_setscheduler(struct task_struct *p, int policy,
  {
  	return _sched_setscheduler(p, policy, param, true);
  }
@@ -456,7 +456,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  int sched_setattr_nocheck(struct task_struct *p, const struct sched_attr *attr)
  {
-@@ -7824,6 +7845,7 @@ int sched_setscheduler_nocheck(struct task_struct *p, int policy,
+@@ -7835,6 +7856,7 @@ int sched_setscheduler_nocheck(struct task_struct *p, int policy,
  {
  	return _sched_setscheduler(p, policy, param, false);
  }
@@ -464,7 +464,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  /*
   * SCHED_FIFO is a broken scheduler model; that is, it is fundamentally
-@@ -9790,7 +9812,9 @@ int in_sched_functions(unsigned long addr)
+@@ -9801,7 +9823,9 @@ int in_sched_functions(unsigned long addr)
   * Every task in system belongs to this group at bootup.
   */
  struct task_group root_task_group;
@@ -555,7 +555,7 @@ diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
  static unsigned int normalized_sysctl_sched_latency	= 6000000ULL;
  
  /*
-@@ -4932,7 +4933,7 @@ check_preempt_tick(struct cfs_rq *cfs_rq, struct sched_entity *curr)
+@@ -4944,7 +4945,7 @@ check_preempt_tick(struct cfs_rq *cfs_rq, struct sched_entity *curr)
  		resched_curr(rq_of(cfs_rq));
  }
  
@@ -564,7 +564,7 @@ diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
  {
  	clear_buddies(cfs_rq, se);
  
-@@ -4968,6 +4969,7 @@ static void set_next_entity(struct cfs_rq *cfs_rq, struct sched_entity *se)
+@@ -4980,6 +4981,7 @@ static void set_next_entity(struct cfs_rq *cfs_rq, struct sched_entity *se)
  
  	se->prev_sum_exec_runtime = se->sum_exec_runtime;
  }
@@ -572,7 +572,7 @@ diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
  
  static int
  wakeup_preempt_entity(struct sched_entity *curr, struct sched_entity *se);
-@@ -8087,7 +8089,8 @@ static bool yield_to_task_fair(struct rq *rq, struct task_struct *p)
+@@ -8099,7 +8101,8 @@ static bool yield_to_task_fair(struct rq *rq, struct task_struct *p)
   *      rewrite all of this once again.]
   */
  

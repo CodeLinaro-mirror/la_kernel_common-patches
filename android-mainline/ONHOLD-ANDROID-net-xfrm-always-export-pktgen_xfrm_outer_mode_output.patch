@@ -29,7 +29,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 diff --git a/include/net/xfrm.h b/include/net/xfrm.h
 --- a/include/net/xfrm.h
 +++ b/include/net/xfrm.h
-@@ -1597,9 +1597,7 @@ int xfrm_trans_queue(struct sk_buff *skb,
+@@ -1658,9 +1658,7 @@ int xfrm_trans_queue(struct sk_buff *skb,
  int xfrm_output_resume(struct sock *sk, struct sk_buff *skb, int err);
  int xfrm_output(struct sock *sk, struct sk_buff *skb);
  
@@ -42,7 +42,7 @@ diff --git a/include/net/xfrm.h b/include/net/xfrm.h
 diff --git a/net/xfrm/xfrm_output.c b/net/xfrm/xfrm_output.c
 --- a/net/xfrm/xfrm_output.c
 +++ b/net/xfrm/xfrm_output.c
-@@ -480,13 +480,11 @@ static int xfrm_outer_mode_output(struct xfrm_state *x, struct sk_buff *skb)
+@@ -478,13 +478,11 @@ static int xfrm_outer_mode_output(struct xfrm_state *x, struct sk_buff *skb)
  	return -EOPNOTSUPP;
  }
  

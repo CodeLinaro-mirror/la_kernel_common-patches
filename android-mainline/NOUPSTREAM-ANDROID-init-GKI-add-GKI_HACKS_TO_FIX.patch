@@ -31,7 +31,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 diff --git a/init/Kconfig b/init/Kconfig
 --- a/init/Kconfig
 +++ b/init/Kconfig
-@@ -2007,3 +2007,5 @@ config ARCH_HAS_SYNC_CORE_BEFORE_USERMODE
+@@ -2020,3 +2020,5 @@ config ARCH_HAS_SYNC_CORE_BEFORE_USERMODE
  # <asm/syscall_wrapper.h>.
  config ARCH_HAS_SYSCALL_WRAPPER
  	def_bool n
@@ -339,7 +339,7 @@ diff --git a/net/xfrm/xfrm_algo.c b/net/xfrm/xfrm_algo.c
 diff --git a/net/xfrm/xfrm_state.c b/net/xfrm/xfrm_state.c
 --- a/net/xfrm/xfrm_state.c
 +++ b/net/xfrm/xfrm_state.c
-@@ -2443,7 +2443,7 @@ int xfrm_user_policy(struct sock *sk, int optname, sockptr_t optval, int optlen)
+@@ -2609,7 +2609,7 @@ int xfrm_user_policy(struct sock *sk, int optname, sockptr_t optval, int optlen)
  		return PTR_ERR(data);
  
  	/* Use the 64-bit / untranslated format on Android, even for compat */
@@ -351,7 +351,7 @@ diff --git a/net/xfrm/xfrm_state.c b/net/xfrm/xfrm_state.c
 diff --git a/net/xfrm/xfrm_user.c b/net/xfrm/xfrm_user.c
 --- a/net/xfrm/xfrm_user.c
 +++ b/net/xfrm/xfrm_user.c
-@@ -3008,7 +3008,7 @@ static int xfrm_user_rcv_msg(struct sk_buff *skb, struct nlmsghdr *nlh,
+@@ -3060,7 +3060,7 @@ static int xfrm_user_rcv_msg(struct sk_buff *skb, struct nlmsghdr *nlh,
  		return -EPERM;
  
  	/* Use the 64-bit / untranslated format on Android, even for compat */

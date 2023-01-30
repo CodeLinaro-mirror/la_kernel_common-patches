@@ -257,7 +257,7 @@ diff --git a/kernel/module/internal.h b/kernel/module/internal.h
 diff --git a/kernel/module/main.c b/kernel/module/main.c
 --- a/kernel/module/main.c
 +++ b/kernel/module/main.c
-@@ -1095,6 +1095,21 @@ static const struct kernel_symbol *resolve_symbol(struct module *mod,
+@@ -1092,6 +1092,21 @@ static const struct kernel_symbol *resolve_symbol(struct module *mod,
  		goto getname;
  	}
  
@@ -279,7 +279,7 @@ diff --git a/kernel/module/main.c b/kernel/module/main.c
  	err = ref_module(mod, fsa.owner);
  	if (err) {
  		fsa.sym = ERR_PTR(err);
-@@ -1247,6 +1262,14 @@ static int verify_exported_symbols(struct module *mod)
+@@ -1244,6 +1259,14 @@ static int verify_exported_symbols(struct module *mod)
  				.name	= kernel_symbol_name(s),
  				.gplok	= true,
  			};
@@ -294,7 +294,7 @@ diff --git a/kernel/module/main.c b/kernel/module/main.c
  			if (find_symbol(&fsa)) {
  				pr_err("%s: exports duplicate symbol %s"
  				       " (owned by %s)\n",
-@@ -1327,9 +1350,15 @@ static int simplify_symbols(struct module *mod, const struct load_info *info)
+@@ -1324,9 +1347,15 @@ static int simplify_symbols(struct module *mod, const struct load_info *info)
  			     ignore_undef_symbol(info->hdr->e_machine, name)))
  				break;
  
@@ -313,7 +313,7 @@ diff --git a/kernel/module/main.c b/kernel/module/main.c
  			break;
  
  		default:
-@@ -2749,6 +2778,8 @@ static int load_module(struct load_info *info, const char __user *uargs,
+@@ -2746,6 +2775,8 @@ static int load_module(struct load_info *info, const char __user *uargs,
  			       "kernel\n", mod->name);
  		add_taint_module(mod, TAINT_UNSIGNED_MODULE, LOCKDEP_STILL_OK);
  	}
