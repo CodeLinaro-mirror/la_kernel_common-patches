@@ -526,8 +526,8 @@ diff --git a/block/blk-crypto.c b/block/blk-crypto.c
 +		.security_strength = 32,
  		.ivsize = 32,
  	},
- };
-@@ -69,9 +72,15 @@ static int __init bio_crypt_ctx_init(void)
+ 	[BLK_ENCRYPTION_MODE_SM4_XTS] = {
+@@ -75,9 +78,15 @@ static int __init bio_crypt_ctx_init(void)
  	/* This is assumed in various places. */
  	BUILD_BUG_ON(BLK_ENCRYPTION_MODE_INVALID != 0);
  
@@ -545,7 +545,7 @@ diff --git a/block/blk-crypto.c b/block/blk-crypto.c
  		BUG_ON(blk_crypto_modes[i].ivsize > BLK_CRYPTO_MAX_IV_SIZE);
  	}
  
-@@ -267,7 +276,6 @@ bool __blk_crypto_bio_prep(struct bio **bio_ptr)
+@@ -273,7 +282,6 @@ bool __blk_crypto_bio_prep(struct bio **bio_ptr)
  {
  	struct bio *bio = *bio_ptr;
  	const struct blk_crypto_key *bc_key = bio->bi_crypt_context->bc_key;
@@ -553,7 +553,7 @@ diff --git a/block/blk-crypto.c b/block/blk-crypto.c
  
  	/* Error if bio has no data. */
  	if (WARN_ON_ONCE(!bio_has_data(bio))) {
-@@ -284,10 +292,9 @@ bool __blk_crypto_bio_prep(struct bio **bio_ptr)
+@@ -290,10 +298,9 @@ bool __blk_crypto_bio_prep(struct bio **bio_ptr)
  	 * Success if device supports the encryption context, or if we succeeded
  	 * in falling back to the crypto API.
  	 */
@@ -566,7 +566,7 @@ diff --git a/block/blk-crypto.c b/block/blk-crypto.c
  	if (blk_crypto_fallback_bio_prep(bio_ptr))
  		return true;
  fail:
-@@ -310,8 +317,9 @@ int __blk_crypto_rq_bio_prep(struct request *rq, struct bio *bio,
+@@ -316,8 +323,9 @@ int __blk_crypto_rq_bio_prep(struct request *rq, struct bio *bio,
  /**
   * blk_crypto_init_key() - Prepare a key for use with blk-crypto
   * @blk_key: Pointer to the blk_crypto_key to initialize.
@@ -578,7 +578,7 @@ diff --git a/block/blk-crypto.c b/block/blk-crypto.c
   * @crypto_mode: identifier for the encryption algorithm to use
   * @dun_bytes: number of bytes that will be used to specify the DUN when this
   *	       key is used
-@@ -320,7 +328,9 @@ int __blk_crypto_rq_bio_prep(struct request *rq, struct bio *bio,
+@@ -326,7 +334,9 @@ int __blk_crypto_rq_bio_prep(struct request *rq, struct bio *bio,
   * Return: 0 on success, -errno on failure.  The caller is responsible for
   *	   zeroizing both blk_key and raw_key when done with them.
   */
@@ -589,7 +589,7 @@ diff --git a/block/blk-crypto.c b/block/blk-crypto.c
  			enum blk_crypto_mode_num crypto_mode,
  			unsigned int dun_bytes,
  			unsigned int data_unit_size)
-@@ -333,8 +343,19 @@ int blk_crypto_init_key(struct blk_crypto_key *blk_key, const u8 *raw_key,
+@@ -339,8 +349,19 @@ int blk_crypto_init_key(struct blk_crypto_key *blk_key, const u8 *raw_key,
  		return -EINVAL;
  
  	mode = &blk_crypto_modes[crypto_mode];
@@ -610,7 +610,7 @@ diff --git a/block/blk-crypto.c b/block/blk-crypto.c
  
  	if (dun_bytes == 0 || dun_bytes > mode->ivsize)
  		return -EINVAL;
-@@ -345,29 +366,39 @@ int blk_crypto_init_key(struct blk_crypto_key *blk_key, const u8 *raw_key,
+@@ -351,29 +372,39 @@ int blk_crypto_init_key(struct blk_crypto_key *blk_key, const u8 *raw_key,
  	blk_key->crypto_cfg.crypto_mode = crypto_mode;
  	blk_key->crypto_cfg.dun_bytes = dun_bytes;
  	blk_key->crypto_cfg.data_unit_size = data_unit_size;
@@ -657,7 +657,7 @@ diff --git a/block/blk-crypto.c b/block/blk-crypto.c
   *
   * Upper layers must call this function to ensure that either the hardware
   * supports the key's crypto settings, or the crypto API fallback has transforms
-@@ -379,18 +410,22 @@ bool blk_crypto_config_supported(struct request_queue *q,
+@@ -385,18 +416,22 @@ bool blk_crypto_config_supported(struct request_queue *q,
   *	   blk-crypto-fallback is either disabled or the needed algorithm
   *	   is disabled in the crypto API; or another -errno code.
   */
@@ -684,7 +684,7 @@ diff --git a/block/blk-crypto.c b/block/blk-crypto.c
   *     might have been programmed into
   * @key: The key to evict
   *
-@@ -400,14 +435,16 @@ int blk_crypto_start_using_key(const struct blk_crypto_key *key,
+@@ -406,14 +441,16 @@ int blk_crypto_start_using_key(const struct blk_crypto_key *key,
   *
   * Return: 0 on success or if the key wasn't in any keyslot; -errno on error.
   */
@@ -875,7 +875,7 @@ diff --git a/include/linux/blk-crypto-profile.h b/include/linux/blk-crypto-profi
 diff --git a/include/linux/blk-crypto.h b/include/linux/blk-crypto.h
 --- a/include/linux/blk-crypto.h
 +++ b/include/linux/blk-crypto.h
-@@ -16,7 +16,58 @@ enum blk_crypto_mode_num {
+@@ -17,7 +17,58 @@ enum blk_crypto_mode_num {
  	BLK_ENCRYPTION_MODE_MAX,
  };
  
@@ -935,7 +935,7 @@ diff --git a/include/linux/blk-crypto.h b/include/linux/blk-crypto.h
  /**
   * struct blk_crypto_config - an inline encryption key's crypto configuration
   * @crypto_mode: encryption algorithm this key is for
-@@ -25,20 +76,23 @@ enum blk_crypto_mode_num {
+@@ -26,20 +77,23 @@ enum blk_crypto_mode_num {
   *	ciphertext.  This is always a power of 2.  It might be e.g. the
   *	filesystem block size or the disk sector size.
   * @dun_bytes: the maximum number of bytes of DUN used when using this key
@@ -963,7 +963,7 @@ diff --git a/include/linux/blk-crypto.h b/include/linux/blk-crypto.h
   *
   * A blk_crypto_key is immutable once created, and many bios can reference it at
   * the same time.  It must not be freed until all bios using it have completed
-@@ -48,7 +102,7 @@ struct blk_crypto_key {
+@@ -49,7 +103,7 @@ struct blk_crypto_key {
  	struct blk_crypto_config crypto_cfg;
  	unsigned int data_unit_size_bits;
  	unsigned int size;
@@ -972,7 +972,7 @@ diff --git a/include/linux/blk-crypto.h b/include/linux/blk-crypto.h
  };
  
  #define BLK_CRYPTO_MAX_IV_SIZE		32
-@@ -71,9 +125,6 @@ struct bio_crypt_ctx {
+@@ -72,9 +126,6 @@ struct bio_crypt_ctx {
  #include <linux/blk_types.h>
  #include <linux/blkdev.h>
  
@@ -982,7 +982,7 @@ diff --git a/include/linux/blk-crypto.h b/include/linux/blk-crypto.h
  #ifdef CONFIG_BLK_INLINE_ENCRYPTION
  
  static inline bool bio_has_crypt_ctx(struct bio *bio)
-@@ -89,20 +140,31 @@ bool bio_crypt_dun_is_contiguous(const struct bio_crypt_ctx *bc,
+@@ -90,20 +141,31 @@ bool bio_crypt_dun_is_contiguous(const struct bio_crypt_ctx *bc,
  				 unsigned int bytes,
  				 const u64 next_dun[BLK_CRYPTO_DUN_ARRAY_SIZE]);
  

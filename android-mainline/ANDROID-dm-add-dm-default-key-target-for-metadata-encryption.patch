@@ -621,7 +621,7 @@ diff --git a/fs/f2fs/data.c b/fs/f2fs/data.c
 diff --git a/include/linux/blk-crypto.h b/include/linux/blk-crypto.h
 --- a/include/linux/blk-crypto.h
 +++ b/include/linux/blk-crypto.h
-@@ -171,6 +171,9 @@ static inline bool bio_has_crypt_ctx(struct bio *bio)
+@@ -172,6 +172,9 @@ static inline bool bio_has_crypt_ctx(struct bio *bio)
  
  #endif /* CONFIG_BLK_INLINE_ENCRYPTION */
  
@@ -631,7 +631,7 @@ diff --git a/include/linux/blk-crypto.h b/include/linux/blk-crypto.h
  int __bio_crypt_clone(struct bio *dst, struct bio *src, gfp_t gfp_mask);
  /**
   * bio_crypt_clone - clone bio encryption context
-@@ -186,9 +189,42 @@ int __bio_crypt_clone(struct bio *dst, struct bio *src, gfp_t gfp_mask);
+@@ -187,9 +190,42 @@ int __bio_crypt_clone(struct bio *dst, struct bio *src, gfp_t gfp_mask);
  static inline int bio_crypt_clone(struct bio *dst, struct bio *src,
  				  gfp_t gfp_mask)
  {
