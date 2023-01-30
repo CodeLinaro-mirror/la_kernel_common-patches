@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream ca1443c7e75a2 Linux v6.1-2381-gca1443c7e75a2
-# Matches android-mainline 2f21cb8148673 ("Merge ca1443c7e75a ("Merge branch 'for-6.2' of git://git.kernel.org/pub/scm/linux/kernel/git/dennis/percpu") into android-mainline")
+# Applies onto upstream 268325bda5299 Linux v6.1-2405-g268325bda5299
+# Matches android-mainline 30d31ef51a678 ("Merge 268325bda529 ("Merge tag 'random-6.2-rc1-for-linus' of git://git.kernel.org/pub/scm/linux/kernel/git/crng/random") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch

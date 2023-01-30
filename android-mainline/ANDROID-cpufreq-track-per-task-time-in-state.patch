@@ -407,9 +407,9 @@ diff --git a/kernel/fork.c b/kernel/fork.c
 --- a/kernel/fork.c
 +++ b/kernel/fork.c
 @@ -97,6 +97,7 @@
- #include <linux/scs.h>
  #include <linux/io_uring.h>
  #include <linux/bpf.h>
+ #include <linux/stackprotector.h>
 +#include <linux/cpufreq_times.h>
  
  #include <asm/pgalloc.h>
