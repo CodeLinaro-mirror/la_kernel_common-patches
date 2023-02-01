@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 5dc4c995db9eb Linux v6.2-rc4
-# Matches android-mainline 0ff5e989d74e8 ("ANDROID: BUILD.bazel: Add qcom soundwire module")
+# Applies onto upstream f883675bf6522 Linux v6.2-rc4-379-gf883675bf6522
+# Matches android-mainline 1c904c9a54411 ("Merge f883675bf652 ("Merge tag 'gpio-fixes-for-v6.2-rc5' of git://git.kernel.org/pub/scm/linux/kernel/git/brgl/linux") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
