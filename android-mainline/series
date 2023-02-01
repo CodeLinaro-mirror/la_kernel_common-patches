@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 06d65a6f64011 Linux v6.1-14460-g06d65a6f64011
-# Matches android-mainline 0008366d36aff ("Merge 06d65a6f6401 ("Merge tag 'mips_6.2_1' of git://git.kernel.org/pub/scm/linux/kernel/git/mips/linux") into android-mainline")
+# Applies onto upstream 72a85e2b0a1e1 Linux v6.1-14594-g72a85e2b0a1e1
+# Matches android-mainline 03b368c246809 ("Merge 72a85e2b0a1e ("Merge tag 'spi-fix-v6.2-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/broonie/spi") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -165,7 +165,6 @@ ANDROID-iommu-Add-vendor-hook-for-iova-allocation-and-free-tracking.patch
 ANDROID-security-selinux-Add-restricted-vendor-hook-in-avc.patch
 ANDROID-syscall_check-add-vendor-hook-for-open-syscall.patch
 REVISIT-ANDROID-vendor_hooks-Reduce-pointless-modversions-CRC-churn.patch
-ANDROID-rproc-Add-vendor-hook-for-recovery.patch
 _____ANNOTATION-Android-exports_____.patch
 NOUPSTREAM-ANDROID-scsi-SCSI-UFS-Exports.patch
 NOUPSTREAM-ANDROID-arm64-ARM64-Exports.patch
@@ -207,3 +206,4 @@ NOUPSTREAM-ANDROID-gki_defconfigs.patch
 _____ANNOTATION-remove-ANNOTATIONS-file_____.patch
 FIXME-ufs-Merge-error-relating-to-ufshcd_read_desc_param.patch
 FIXME-sched-fair-Remove-duplicate-call-to-trace_sched_cpu_capacity_tp.patch
+FIXME-Post-non-Torvalds-merge-possible-merge-breakage.patch
