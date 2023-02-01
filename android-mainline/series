@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 9cf5b508bd260 Linux v6.1-14171-g9cf5b508bd260
-# Matches android-mainline 65bd9f8e9a20a ("Merge 9cf5b508bd26 ("Merge tag 'rproc-v6.2' of git://git.kernel.org/pub/scm/linux/kernel/git/remoteproc/linux") into android-mainline")
+# Applies onto upstream 06d65a6f64011 Linux v6.1-14460-g06d65a6f64011
+# Matches android-mainline 0008366d36aff ("Merge 06d65a6f6401 ("Merge tag 'mips_6.2_1' of git://git.kernel.org/pub/scm/linux/kernel/git/mips/linux") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -29,7 +29,6 @@ FROMLIST-kbuild-install-the-modules.order-for-external-modules.patch
 FROMLIST-fuse-give-wakeup-hints-to-the-scheduler.patch
 ANDROID-dma-heap-Let-dma-heap-use-dma_map_attrs-to-map-unmap-iova.patch
 FROMLIST-fs-select-mark-do_select-noinline_for_stack.patch
-UPSTREAM-media-sun6i-isp-capture-Fix-uninitialized-variable-use.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 ANDROID-binder-fold-common-setup-of-node_prio.patch
