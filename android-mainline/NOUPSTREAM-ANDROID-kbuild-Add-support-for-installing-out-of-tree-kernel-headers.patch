@@ -104,7 +104,7 @@ diff --git a/Makefile b/Makefile
  ifeq ($(KBUILD_EXTMOD),)
  
  build-dir	:= .
-@@ -1356,32 +1390,6 @@ headerdep:
+@@ -1368,32 +1402,6 @@ headerdep:
  	$(Q)find $(srctree)/include/ -name '*.h' | xargs --max-args 1 \
  	$(srctree)/scripts/headerdep.pl -I$(srctree)/include
  
@@ -137,7 +137,7 @@ diff --git a/Makefile b/Makefile
  ifdef CONFIG_HEADERS_INSTALL
  prepare: headers
  endif
-@@ -1903,6 +1911,8 @@ help:
+@@ -1916,6 +1924,8 @@ help:
  	@echo  ''
  	@echo  '  modules         - default target, build the module(s)'
  	@echo  '  modules_install - install the module'
