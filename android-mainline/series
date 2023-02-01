@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 88603b6dc4194 Linux v6.2-rc2
-# Matches android-mainline 0866ec755df5a ("Merge tag 'v6.2-rc2' into android-mainline")
+# Applies onto upstream b7bfaa761d760 Linux v6.2-rc3
+# Matches android-mainline ff335fd889dba ("Merge tag 'v6.2-rc3' into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -206,4 +206,3 @@ NOUPSTREAM-ANDROID-gki_defconfigs.patch
 _____ANNOTATION-remove-ANNOTATIONS-file_____.patch
 FIXME-ufs-Merge-error-relating-to-ufshcd_read_desc_param.patch
 FIXME-sched-fair-Remove-duplicate-call-to-trace_sched_cpu_capacity_tp.patch
-FIXME-Post-non-Torvalds-merge-possible-merge-breakage.patch
