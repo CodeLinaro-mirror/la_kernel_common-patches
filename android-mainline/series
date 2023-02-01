@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 71a7507afbc3f Linux v6.1-12782-g71a7507afbc3f
-# Matches android-mainline a3de1883d8607 ("Revert "ANDROID: rproc: Add vendor hook for recovery"")
+# Matches android-mainline bccfd47f32f94 ("ANDROID: kbuild: re-add .ko to external modules' modules.order")
 # Status: Untested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
