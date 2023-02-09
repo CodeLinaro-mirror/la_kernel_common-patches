@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream e67da28898e9e Linux v6.2-rc4-433-ge67da28898e9e
-# Matches android-mainline 370ab92ac2e12 ("Merge e67da28898e9 ("Merge tag 'usb-6.2-rc5' of git://git.kernel.org/pub/scm/linux/kernel/git/gregkh/usb") into android-mainline")
+# Applies onto upstream 2241ab53cbb5c Linux v6.2-rc5
+# Matches android-mainline 97b7e0cb18db1 ("Merge tag 'v6.2-rc5' into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
