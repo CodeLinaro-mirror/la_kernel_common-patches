@@ -464,7 +464,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  /*
   * SCHED_FIFO is a broken scheduler model; that is, it is fundamentally
-@@ -9851,7 +9873,9 @@ int in_sched_functions(unsigned long addr)
+@@ -9857,7 +9879,9 @@ int in_sched_functions(unsigned long addr)
   * Every task in system belongs to this group at bootup.
   */
  struct task_group root_task_group;
@@ -572,7 +572,7 @@ diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
  
  static int
  wakeup_preempt_entity(struct sched_entity *curr, struct sched_entity *se);
-@@ -8099,7 +8101,8 @@ static bool yield_to_task_fair(struct rq *rq, struct task_struct *p)
+@@ -8096,7 +8098,8 @@ static bool yield_to_task_fair(struct rq *rq, struct task_struct *p)
   *      rewrite all of this once again.]
   */
  

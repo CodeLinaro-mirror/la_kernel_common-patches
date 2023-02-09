@@ -21,7 +21,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
 --- a/drivers/ufs/core/ufshcd.c
 +++ b/drivers/ufs/core/ufshcd.c
-@@ -10053,11 +10053,6 @@ static int __init ufshcd_core_init(void)
+@@ -10054,11 +10054,6 @@ static int __init ufshcd_core_init(void)
  {
  	int ret;
  

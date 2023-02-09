@@ -76,7 +76,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  /*
   * The caller (fork, wakeup) owns p->pi_lock, ->cpus_ptr is stable.
-@@ -9266,6 +9268,24 @@ void idle_task_exit(void)
+@@ -9272,6 +9274,24 @@ void idle_task_exit(void)
  	/* finish_cpu(), as ran on the BP, will clean up the active_mm state */
  }
  

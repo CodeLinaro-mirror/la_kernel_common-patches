@@ -13,7 +13,7 @@ Change-Id: Ia1624609848655f86c758860adcfea26e90ef525
 diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
 --- a/kernel/sched/fair.c
 +++ b/kernel/sched/fair.c
-@@ -8940,6 +8940,7 @@ static void update_cpu_capacity(struct sched_domain *sd, int cpu)
+@@ -8937,6 +8937,7 @@ static void update_cpu_capacity(struct sched_domain *sd, int cpu)
  
  	trace_android_rvh_update_cpu_capacity(cpu, &capacity);
  	rq->cpu_capacity = capacity;
