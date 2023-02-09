@@ -99,7 +99,7 @@ diff --git a/drivers/usb/gadget/configfs.c b/drivers/usb/gadget/configfs.c
  				const struct usb_ctrlrequest *ctrl);
  void acc_disconnect(void);
  #endif
-@@ -1554,7 +1554,7 @@ static int android_setup(struct usb_gadget *gadget,
+@@ -1555,7 +1555,7 @@ static int android_setup(struct usb_gadget *gadget,
  
  #ifdef CONFIG_USB_CONFIGFS_F_ACC
  	if (value < 0)
