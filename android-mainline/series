@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 6d796c50f84ca Linux v6.2-rc6
-# Matches android-mainline e709982a4ab94 ("ANDROID: GKI: Fix symbol list wildcard")
+# Applies onto upstream 9f266ccaa2f52 Linux v6.2-rc6-50-g9f266ccaa2f52
+# Matches android-mainline d9c13ea7126ed ("Merge 9f266ccaa2f5 ("Merge tag 'for_linus' of git://git.kernel.org/pub/scm/linux/kernel/git/mst/vhost") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
