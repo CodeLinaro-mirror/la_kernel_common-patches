@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream d2d11f342b179 Linux v6.2-rc7-2-gd2d11f342b179
-# Matches android-mainline fc0f1bd8ab637 ("Merge d2d11f342b17 ("Merge branch 'fixes' of git://git.kernel.org/pub/scm/linux/kernel/git/viro/vfs") into android-mainline")
+# Matches android-mainline c9e98bfeeeae4 ("ANDROID: gki_defconfig: enable IPV6_MROUTE_MULTIPLE_TABLES")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
