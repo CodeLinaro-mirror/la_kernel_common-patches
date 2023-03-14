@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream d2d11f342b179 Linux v6.2-rc7-2-gd2d11f342b179
-# Matches android-mainline c9e98bfeeeae4 ("ANDROID: gki_defconfig: enable IPV6_MROUTE_MULTIPLE_TABLES")
+# Applies onto upstream ceaa837f96adb Linux v6.2-rc8
+# Matches android-mainline bac25e12bba54 ("Merge tag 'v6.2-rc8' into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
