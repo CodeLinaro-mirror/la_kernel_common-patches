@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 9f266ccaa2f52 Linux v6.2-rc6-50-g9f266ccaa2f52
-# Matches android-mainline a2a0550225ce5 ("ANDROID: gic: Add affinity-setting vendor hooks to gic-v3")
+# Applies onto upstream 66a87fff1a87c Linux v6.2-rc6-163-g66a87fff1a87c
+# Matches android-mainline 838ca2e78d795 ("Merge 66a87fff1a87 ("Merge tag 'ata-6.2-rc7' of git://git.kernel.org/pub/scm/linux/kernel/git/dlemoal/libata") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
