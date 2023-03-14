@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 9f266ccaa2f52 Linux v6.2-rc6-50-g9f266ccaa2f52
-# Matches android-mainline d9c13ea7126ed ("Merge 9f266ccaa2f5 ("Merge tag 'for_linus' of git://git.kernel.org/pub/scm/linux/kernel/git/mst/vhost") into android-mainline")
+# Matches android-mainline a2a0550225ce5 ("ANDROID: gic: Add affinity-setting vendor hooks to gic-v3")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -165,6 +165,7 @@ ANDROID-iommu-Add-vendor-hook-for-iova-allocation-and-free-tracking.patch
 ANDROID-security-selinux-Add-restricted-vendor-hook-in-avc.patch
 ANDROID-syscall_check-add-vendor-hook-for-open-syscall.patch
 REVISIT-ANDROID-vendor_hooks-Reduce-pointless-modversions-CRC-churn.patch
+ANDROID-irqchip-Add-IRQChip-related-vendor-hooks.patch
 _____ANNOTATION-Android-exports_____.patch
 NOUPSTREAM-ANDROID-scsi-SCSI-UFS-Exports.patch
 NOUPSTREAM-ANDROID-arm64-ARM64-Exports.patch
