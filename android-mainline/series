@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 575a7e0f812a4 Linux v6.2-41-g575a7e0f812a4
-# Matches android-mainline 5532fa9feb814 ("ANDROID: INCFS: fix build error due to upstream changes")
+# Applies onto upstream de630176bdf88 Linux v6.2-50-gde630176bdf88
+# Matches android-mainline d7d399733aeb0 ("Merge de630176bdf8 ("Merge tag 'iversion-v6.3' of git://git.kernel.org/pub/scm/linux/kernel/git/jlayton/linux") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
