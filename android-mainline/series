@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 05e6295f7b5e0 Linux v6.2-77-g05e6295f7b5e0
-# Matches android-mainline 5958e9b190179 ("ANDROID: Incremental fs: fix up for vfs changes in 6.3-rc1")
+# Applies onto upstream 91bc559d8d3ae Linux v6.2-81-g91bc559d8d3ae
+# Matches android-mainline 6ff35353920bd ("Merge 91bc559d8d3a ("Merge tag 'fs.acl.v6.3' of git://git.kernel.org/pub/scm/linux/kernel/git/vfs/idmapping") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
