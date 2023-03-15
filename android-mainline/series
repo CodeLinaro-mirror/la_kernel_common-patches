@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream de630176bdf88 Linux v6.2-50-gde630176bdf88
-# Matches android-mainline d7d399733aeb0 ("Merge de630176bdf8 ("Merge tag 'iversion-v6.3' of git://git.kernel.org/pub/scm/linux/kernel/git/jlayton/linux") into android-mainline")
+# Matches android-mainline c8b92d22603f3 ("ANDROID: riscv64: Enable HAVE_EFFICIENT_UNALIGNED_ACCESS")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -132,6 +132,8 @@ NOUPSTREAM-ANDROID-fs-verity-Export-function-to-check-signatures.patch
 ANDROID-overlayfs-override_creds-off-option-bypass-creator_cred.patch
 _____ANNOTATION-Incremental-filesystem_____.patch
 ANDROID-Initial-commit-of-Incremental-FS.patch
+ANDROID-incremental-fs-Fix-race-between-truncate-and-write-last-block.patch
+ANDROID-incremental-fs-Move-throttling-to-outside-page-lock.patch
 ANDROID-Incremental-fs-Provide-self-tests.patch
 _____ANNOTATION-networking-changes_____.patch
 NOUPSTREAM-ANDROID-net-xfrm-make-PF_KEY-SHA256-use-RFC-compliant-truncation.patch
@@ -191,6 +193,7 @@ REVISIT-ANDROID-Revert-Revert-tty-serial-samsung_tty-build-it-for-any-platform.p
 NOUPSTREAM-ANDROID-Re-enable-menus-hidden-by-disabling-MEDIA_SUPPORT_FILTER.patch
 NOUPSTREAM-ANDROID-init-GKI-add-GKI_HACKS_TO_FIX.patch
 NOUPSTREAM-ANDROID-kbuild-Copy-out-of-tree-kernel-headers-to-INSTALL_HDR_PATH.patch
+ANDROID-riscv64-Enable-HAVE_EFFICIENT_UNALIGNED_ACCESS.patch
 ANDROID-kbuild-add-Kconfig-support-for-external-modules.patch
 ANDROID-kbuild-add-support-for-compiling-external-device-trees.patch
 REVISIT-ANDROID-extract-cert-omit-PKCS-11-support-if-building-against-BoringSSL.patch

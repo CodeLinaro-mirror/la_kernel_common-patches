@@ -1,0 +1,27 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Prashanth Swaminathan <prashanthsw@google.com>
+Date: Tue, 28 Feb 2023 01:35:22 +0000
+Subject: ANDROID: riscv64: Enable HAVE_EFFICIENT_UNALIGNED_ACCESS
+
+This flag is required for BPF, enable it by default.
+
+Bug: 271046760
+Closes: https://github.com/google/android-riscv64/issues/27
+Test: Verified boot on AOSP slim riscv target.
+Signed-off-by: Prashanth Swaminathan <prashanthsw@google.com>
+Change-Id: I2fb83d3e00f914feb4548136ad7fd3224aa674d8
+---
+ arch/riscv/Kconfig | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/arch/riscv/Kconfig b/arch/riscv/Kconfig
+--- a/arch/riscv/Kconfig
++++ b/arch/riscv/Kconfig
+@@ -95,6 +95,7 @@ config RISCV
+ 	select HAVE_DEBUG_KMEMLEAK
+ 	select HAVE_DMA_CONTIGUOUS if MMU
+ 	select HAVE_EBPF_JIT if MMU
++	select HAVE_EFFICIENT_UNALIGNED_ACCESS
+ 	select HAVE_FUNCTION_ERROR_INJECTION
+ 	select HAVE_GCC_PLUGINS
+ 	select HAVE_GENERIC_VDSO if MMU && 64BIT
