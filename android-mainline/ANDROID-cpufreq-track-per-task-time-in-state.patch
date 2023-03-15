@@ -52,7 +52,7 @@ diff --git a/drivers/cpufreq/Kconfig b/drivers/cpufreq/Kconfig
 +
  choice
  	prompt "Default CPUFreq governor"
- 	default CPU_FREQ_DEFAULT_GOV_USERSPACE if ARM_SA1100_CPUFREQ || ARM_SA1110_CPUFREQ
+ 	default CPU_FREQ_DEFAULT_GOV_USERSPACE if ARM_SA1110_CPUFREQ
 diff --git a/drivers/cpufreq/Makefile b/drivers/cpufreq/Makefile
 --- a/drivers/cpufreq/Makefile
 +++ b/drivers/cpufreq/Makefile

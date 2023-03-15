@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 5b0ed5964928b Linux v6.2-575-g5b0ed5964928b
-# Matches android-mainline e6c45b356ae8c ("ANDROID: GKI: remove CONFIG_BFQ_GROUP_IOSCHED from gki_defconfig")
+# Applies onto upstream db77b8502a407 Linux v6.2-1847-gdb77b8502a407
+# Matches android-mainline f6950e4e1ffae ("Merge db77b8502a40 ("Merge tag 'asm-generic-6.3' of git://git.kernel.org/pub/scm/linux/kernel/git/arnd/asm-generic") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
