@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream e1c04510f521e Linux v6.2-rc8-21-ge1c04510f521e
-# Matches android-mainline e9c2a5b84f01f ("Merge e1c04510f521 ("Merge tag 'pm-6.2-rc9' of git://git.kernel.org/pub/scm/linux/kernel/git/rafael/linux-pm") into android-mainline")
+# Matches android-mainline fdc3e71c8c30b ("ANDROID: GKI: Fix copying of protected_exports")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch

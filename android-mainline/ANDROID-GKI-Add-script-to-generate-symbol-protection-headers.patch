@@ -19,7 +19,7 @@ Change-Id: Ibcc6e6fe0ad6c7850d48f7c0a283c7f9b06e4456
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  android/abi_gki_protected_exports  |   0
- android/gki_protected_modules      |  47 +++++++++++++
+ android/gki_protected_modules      |  47 ++++++++++++
  kernel/.gitignore                  |   2 +
  kernel/module/Kconfig              |  13 ++++
  kernel/module/Makefile             |  26 +++++++
@@ -27,8 +27,8 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  kernel/module/internal.h           |  14 ++++
  kernel/module/main.c               |  37 +++++++++-
  kernel/module/signing.c            |  25 +++++--
- scripts/gen_gki_modules_headers.sh | 107 +++++++++++++++++++++++++++++
- 10 files changed, 331 insertions(+), 8 deletions(-)
+ scripts/gen_gki_modules_headers.sh | 110 +++++++++++++++++++++++++++++
+ 10 files changed, 334 insertions(+), 8 deletions(-)
  create mode 100644 android/abi_gki_protected_exports
  create mode 100644 android/gki_protected_modules
  create mode 100644 kernel/module/gki_module.c
@@ -376,7 +376,7 @@ diff --git a/scripts/gen_gki_modules_headers.sh b/scripts/gen_gki_modules_header
 new file mode 100755
 --- /dev/null
 +++ b/scripts/gen_gki_modules_headers.sh
-@@ -0,0 +1,107 @@
+@@ -0,0 +1,110 @@
 +#!/bin/bash
 +# SPDX-License-Identifier: GPL-2.0-only
 +#
@@ -479,7 +479,10 @@ new file mode 100755
 +	generate_header "${TARGET}" "${GKI_VENDOR_SYMBOLS}" "unprotected"
 +else
 +	# Sorted list of exported symbols
-+	GKI_EXPORTED_SYMBOLS="${SYMBOL_LIST}"
++	GKI_EXPORTED_SYMBOLS="${objtree}/protected_exports"
++
++	# Make a temp copy to avoid changing source during pre-processing
++	cp -f "${SYMBOL_LIST}" "${GKI_EXPORTED_SYMBOLS}"
 +
 +	generate_header "${TARGET}" "${GKI_EXPORTED_SYMBOLS}" "protected_exports"
 +fi
