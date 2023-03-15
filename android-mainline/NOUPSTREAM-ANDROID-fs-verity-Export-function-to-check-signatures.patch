@@ -17,9 +17,9 @@ Signed-off-by: Paul Lawrence <paullawrence@google.com>
 Change-Id: I02020af460d62fa5eb459a083419208e175005e8
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
- fs/verity/signature.c    | 36 ++++++++++++++++++++++++++++++++----
+ fs/verity/signature.c    | 34 +++++++++++++++++++++++++++++++---
  include/linux/fsverity.h | 14 ++++++++++++++
- 2 files changed, 46 insertions(+), 4 deletions(-)
+ 2 files changed, 45 insertions(+), 3 deletions(-)
 
 diff --git a/fs/verity/signature.c b/fs/verity/signature.c
 --- a/fs/verity/signature.c
@@ -74,12 +74,8 @@ diff --git a/fs/verity/signature.c b/fs/verity/signature.c
  
  	err = verify_pkcs7_signature(d, sizeof(*d) + hash_alg->digest_size,
  				     signature, sig_size, fsverity_keyring,
-@@ -83,9 +110,10 @@ int fsverity_verify_signature(const struct fsverity_info *vi,
- 	}
+@@ -84,6 +111,7 @@ int fsverity_verify_signature(const struct fsverity_info *vi,
  
- 	pr_debug("Valid signature for file digest %s:%*phN\n",
--		 hash_alg->name, hash_alg->digest_size, vi->file_digest);
-+		 hash_alg->name, hash_alg->digest_size, file_digest);
  	return 0;
  }
 +EXPORT_SYMBOL_GPL(__fsverity_verify_signature);
@@ -89,8 +85,8 @@ diff --git a/fs/verity/signature.c b/fs/verity/signature.c
 diff --git a/include/linux/fsverity.h b/include/linux/fsverity.h
 --- a/include/linux/fsverity.h
 +++ b/include/linux/fsverity.h
-@@ -254,4 +254,18 @@ static inline bool fsverity_active(const struct inode *inode)
- 	return fsverity_get_info(inode) != NULL;
+@@ -315,4 +315,18 @@ static inline int fsverity_prepare_setattr(struct dentry *dentry,
+ 	return 0;
  }
  
 +#ifdef CONFIG_FS_VERITY_BUILTIN_SIGNATURES
