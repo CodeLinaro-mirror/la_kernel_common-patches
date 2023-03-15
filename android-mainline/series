@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream e1c04510f521e Linux v6.2-rc8-21-ge1c04510f521e
-# Matches android-mainline fdc3e71c8c30b ("ANDROID: GKI: Fix copying of protected_exports")
+# Applies onto upstream ec35307e18ba8 Linux v6.2-rc8-98-gec35307e18ba8
+# Matches android-mainline 7acc9d71d9d72 ("Merge ec35307e18ba ("Merge tag 'drm-fixes-2023-02-17' of git://anongit.freedesktop.org/drm/drm") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
