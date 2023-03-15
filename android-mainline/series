@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 5b0ed5964928b Linux v6.2-575-g5b0ed5964928b
-# Matches android-mainline c3d3b894f7d15 ("Merge 5b0ed5964928 ("Merge tag 'for-6.3/block-2023-02-16' of git://git.kernel.dk/linux") into android-mainline")
+# Matches android-mainline e6c45b356ae8c ("ANDROID: GKI: remove CONFIG_BFQ_GROUP_IOSCHED from gki_defconfig")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
