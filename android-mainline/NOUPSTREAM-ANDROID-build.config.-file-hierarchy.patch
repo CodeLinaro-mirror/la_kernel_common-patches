@@ -22,7 +22,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  build.config.amlogic              | 34 +++++++++++++++++++++
  build.config.arm                  | 13 ++++++++
  build.config.common               | 17 +++++++++++
- build.config.constants            |  2 ++
+ build.config.constants            |  4 +++
  build.config.db845c               | 21 +++++++++++++
  build.config.gki                  |  2 ++
  build.config.gki-debug.aarch64    |  3 ++
@@ -41,7 +41,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  build.config.riscv64              | 14 +++++++++
  build.config.rockpi4              | 21 +++++++++++++
  build.config.x86_64               | 16 ++++++++++
- 28 files changed, 390 insertions(+)
+ 28 files changed, 392 insertions(+)
  create mode 100644 android/gki_system_dlkm_modules
  create mode 100644 build.config.aarch64
  create mode 100644 build.config.allmodconfig
@@ -145,7 +145,7 @@ new file mode 100644
 +modules.builtin.modinfo
 +"
 +
-+NDK_TRIPLE=aarch64-linux-android31
++NDK_TRIPLE=${AARCH64_NDK_TRIPLE}
 diff --git a/build.config.allmodconfig b/build.config.allmodconfig
 new file mode 100644
 --- /dev/null
@@ -277,9 +277,11 @@ diff --git a/build.config.constants b/build.config.constants
 new file mode 100644
 --- /dev/null
 +++ b/build.config.constants
-@@ -0,0 +1,2 @@
+@@ -0,0 +1,4 @@
 +BRANCH=android-mainline
 +CLANG_VERSION=r475365b
++AARCH64_NDK_TRIPLE=aarch64-linux-android31
++X86_64_NDK_TRIPLE=x86_64-linux-android31
 diff --git a/build.config.db845c b/build.config.db845c
 new file mode 100644
 --- /dev/null
@@ -600,4 +602,4 @@ new file mode 100644
 +modules.builtin.modinfo
 +"
 +
-+NDK_TRIPLE=x86_64-linux-android31
++NDK_TRIPLE=${X86_64_NDK_TRIPLE}

@@ -2,8 +2,8 @@
 # android-mainline patches
 #
 # Applies onto upstream ceaa837f96adb Linux v6.2-rc8
-# Matches android-mainline bac25e12bba54 ("Merge tag 'v6.2-rc8' into android-mainline")
-# Status: Tested
+# Matches android-mainline d1cb9d28e828d ("ANDROID: Move NDK_TRIPLE to build.config.constants.")
+# Status: Untested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch
