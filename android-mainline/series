@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream de630176bdf88 Linux v6.2-50-gde630176bdf88
-# Matches android-mainline c8b92d22603f3 ("ANDROID: riscv64: Enable HAVE_EFFICIENT_UNALIGNED_ACCESS")
+# Applies onto upstream 05e6295f7b5e0 Linux v6.2-77-g05e6295f7b5e0
+# Matches android-mainline 6010479be467d ("Merge 05e6295f7b5e ("Merge tag 'fs.idmapped.v6.3' of git://git.kernel.org/pub/scm/linux/kernel/git/vfs/idmapping") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
