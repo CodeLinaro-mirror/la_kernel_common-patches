@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 219ac97a486c1 Linux v6.2-38-g219ac97a486c1
-# Matches android-mainline cfd95109b0490 ("Merge 219ac97a486c ("Merge tag 'tpm-v6.3-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/jarkko/linux-tpmdd") into android-mainline")
+# Applies onto upstream 575a7e0f812a4 Linux v6.2-41-g575a7e0f812a4
+# Matches android-mainline 3a14f7ba976e2 ("Merge 575a7e0f812a ("Merge tag 'locks-v6.3' of git://git.kernel.org/pub/scm/linux/kernel/git/jlayton/linux") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch

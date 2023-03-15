@@ -31,15 +31,15 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
 diff --git a/fs/open.c b/fs/open.c
 --- a/fs/open.c
 +++ b/fs/open.c
-@@ -35,6 +35,7 @@
- #include <linux/mnt_idmapping.h>
+@@ -36,6 +36,7 @@
+ #include <linux/filelock.h>
  
  #include "internal.h"
 +#include <trace/hooks/syscall_check.h>
  
  int do_truncate(struct user_namespace *mnt_userns, struct dentry *dentry,
  		loff_t length, unsigned int time_attrs, struct file *filp)
-@@ -865,6 +866,7 @@ static int do_dentry_open(struct file *f,
+@@ -866,6 +867,7 @@ static int do_dentry_open(struct file *f,
  		error = -ENODEV;
  		goto cleanup_all;
  	}

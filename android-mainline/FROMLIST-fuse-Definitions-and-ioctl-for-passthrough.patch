@@ -81,7 +81,7 @@ diff --git a/fs/fuse/dir.c b/fs/fuse/dir.c
 diff --git a/fs/fuse/file.c b/fs/fuse/file.c
 --- a/fs/fuse/file.c
 +++ b/fs/fuse/file.c
-@@ -146,7 +146,7 @@ struct fuse_file *fuse_file_open(struct fuse_mount *fm, u64 nodeid,
+@@ -147,7 +147,7 @@ struct fuse_file *fuse_file_open(struct fuse_mount *fm, u64 nodeid,
  		if (!err) {
  			ff->fh = outarg.fh;
  			ff->open_flags = outarg.open_flags;
@@ -90,7 +90,7 @@ diff --git a/fs/fuse/file.c b/fs/fuse/file.c
  		} else if (err != -ENOSYS) {
  			fuse_file_free(ff);
  			return ERR_PTR(err);
-@@ -308,6 +308,8 @@ void fuse_file_release(struct inode *inode, struct fuse_file *ff,
+@@ -309,6 +309,8 @@ void fuse_file_release(struct inode *inode, struct fuse_file *ff,
  	struct fuse_release_args *ra = ff->release_args;
  	int opcode = isdir ? FUSE_RELEASEDIR : FUSE_RELEASE;
  
