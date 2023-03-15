@@ -342,7 +342,7 @@ diff --git a/fs/crypto/keyring.c b/fs/crypto/keyring.c
  }
  
  static void fscrypt_user_key_describe(const struct key *key, struct seq_file *m)
-@@ -535,20 +535,36 @@ static int add_master_key(struct super_block *sb,
+@@ -531,20 +531,36 @@ static int add_master_key(struct super_block *sb,
  	int err;
  
  	if (key_spec->type == FSCRYPT_KEY_SPEC_TYPE_IDENTIFIER) {
@@ -388,7 +388,7 @@ diff --git a/fs/crypto/keyring.c b/fs/crypto/keyring.c
  					  key_spec->u.identifier,
  					  FSCRYPT_KEY_IDENTIFIER_SIZE);
  		if (err)
-@@ -562,7 +578,7 @@ static int fscrypt_provisioning_key_preparse(struct key_preparsed_payload *prep)
+@@ -558,7 +574,7 @@ static int fscrypt_provisioning_key_preparse(struct key_preparsed_payload *prep)
  	const struct fscrypt_provisioning_key_payload *payload = prep->data;
  
  	if (prep->datalen < sizeof(*payload) + FSCRYPT_MIN_KEY_SIZE ||
@@ -397,7 +397,7 @@ diff --git a/fs/crypto/keyring.c b/fs/crypto/keyring.c
  		return -EINVAL;
  
  	if (payload->type != FSCRYPT_KEY_SPEC_TYPE_DESCRIPTOR &&
-@@ -711,15 +727,30 @@ int fscrypt_ioctl_add_key(struct file *filp, void __user *_uarg)
+@@ -707,15 +723,30 @@ int fscrypt_ioctl_add_key(struct file *filp, void __user *_uarg)
  		return -EACCES;
  
  	memset(&secret, 0, sizeof(secret));
@@ -429,7 +429,7 @@ diff --git a/fs/crypto/keyring.c b/fs/crypto/keyring.c
  			return -EINVAL;
  		secret.size = arg.raw_size;
  		err = -EFAULT;
-@@ -747,13 +778,13 @@ EXPORT_SYMBOL_GPL(fscrypt_ioctl_add_key);
+@@ -743,13 +774,13 @@ EXPORT_SYMBOL_GPL(fscrypt_ioctl_add_key);
  static void
  fscrypt_get_test_dummy_secret(struct fscrypt_master_key_secret *secret)
  {
@@ -533,7 +533,7 @@ diff --git a/fs/crypto/keysetup.c b/fs/crypto/keysetup.c
  
  		err = fscrypt_hkdf_expand(&mk->mk_secret.hkdf,
  					  HKDF_CONTEXT_PER_FILE_ENC_KEY,
-@@ -442,10 +477,6 @@ static int setup_file_encryption_key(struct fscrypt_info *ci,
+@@ -443,10 +478,6 @@ static int setup_file_encryption_key(struct fscrypt_info *ci,
  	struct fscrypt_master_key *mk;
  	int err;
  
@@ -544,7 +544,7 @@ diff --git a/fs/crypto/keysetup.c b/fs/crypto/keysetup.c
  	err = fscrypt_policy_to_key_spec(&ci->ci_policy, &mk_spec);
  	if (err)
  		return err;
-@@ -455,6 +486,10 @@ static int setup_file_encryption_key(struct fscrypt_info *ci,
+@@ -474,6 +505,10 @@ static int setup_file_encryption_key(struct fscrypt_info *ci,
  		if (ci->ci_policy.version != FSCRYPT_POLICY_V1)
  			return -ENOKEY;
  
@@ -555,7 +555,7 @@ diff --git a/fs/crypto/keysetup.c b/fs/crypto/keysetup.c
  		/*
  		 * As a legacy fallback for v1 policies, search for the key in
  		 * the current task's subscribed keyrings too.  Don't move this
-@@ -476,8 +511,20 @@ static int setup_file_encryption_key(struct fscrypt_info *ci,
+@@ -495,8 +530,20 @@ static int setup_file_encryption_key(struct fscrypt_info *ci,
  		goto out_release_key;
  	}
  
