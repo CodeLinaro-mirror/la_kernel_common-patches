@@ -15,16 +15,16 @@ Signed-off-by: Lee Jones <lee.jones@linaro.org>
 Change-Id: I02cce0b654d0ef74de0a190d30907410b23ab160
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
- Documentation/ABI/testing/sysfs-fs-incfs |   64 +
- Documentation/filesystems/incfs.rst      |   82 +
+ Documentation/ABI/testing/sysfs-fs-incfs |   70 +
+ Documentation/filesystems/incfs.rst      |   85 +
  MAINTAINERS                              |    7 +
  fs/Kconfig                               |    1 +
  fs/Makefile                              |    1 +
  fs/incfs/Kconfig                         |   13 +
  fs/incfs/Makefile                        |   13 +
- fs/incfs/data_mgmt.c                     | 1892 +++++++++++++++++++++
- fs/incfs/data_mgmt.h                     |  549 ++++++
- fs/incfs/format.c                        |  752 +++++++++
+ fs/incfs/data_mgmt.c                     | 1889 ++++++++++++++++++++
+ fs/incfs/data_mgmt.h                     |  551 ++++++
+ fs/incfs/format.c                        |  752 ++++++++
  fs/incfs/format.h                        |  407 +++++
  fs/incfs/integrity.c                     |  235 +++
  fs/incfs/integrity.h                     |   56 +
@@ -32,14 +32,14 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  fs/incfs/main.c                          |   48 +
  fs/incfs/pseudo_files.c                  | 1394 +++++++++++++++
  fs/incfs/pseudo_files.h                  |   20 +
- fs/incfs/sysfs.c                         |  201 +++
+ fs/incfs/sysfs.c                         |  203 +++
  fs/incfs/sysfs.h                         |   22 +
- fs/incfs/verity.c                        |  851 ++++++++++
+ fs/incfs/verity.c                        |  851 +++++++++
  fs/incfs/verity.h                        |   49 +
- fs/incfs/vfs.c                           | 1967 ++++++++++++++++++++++
+ fs/incfs/vfs.c                           | 1987 ++++++++++++++++++++++
  fs/incfs/vfs.h                           |   33 +
  include/uapi/linux/incrementalfs.h       |  590 +++++++
- 24 files changed, 9270 insertions(+)
+ 24 files changed, 9300 insertions(+)
  create mode 100644 Documentation/ABI/testing/sysfs-fs-incfs
  create mode 100644 Documentation/filesystems/incfs.rst
  create mode 100644 fs/incfs/Kconfig
@@ -66,7 +66,7 @@ diff --git a/Documentation/ABI/testing/sysfs-fs-incfs b/Documentation/ABI/testin
 new file mode 100644
 --- /dev/null
 +++ b/Documentation/ABI/testing/sysfs-fs-incfs
-@@ -0,0 +1,64 @@
+@@ -0,0 +1,70 @@
 +What:		/sys/fs/incremental-fs/features/corefs
 +Date:		2019
 +Contact:	Paul Lawrence <paullawrence@google.com>
@@ -83,6 +83,12 @@ new file mode 100644
 +Contact:	Paul Lawrence <paullawrence@google.com>
 +Description:	Reads 'supported'. Present if zstd compression is supported
 +		for data blocks.
++
++What:		/sys/fs/incremental-fs/features/bugfix_throttling
++Date:		January 2023
++Contact:	Paul Lawrence <paullawrence@google.com>
++Description:	Reads 'supported'. Present if the throttling lock bug is fixed
++		https://android-review.git.corp.google.com/c/kernel/common/+/2381827
 +
 +What:		/sys/fs/incremental-fs/instances/[name]
 +Date:		April 2021
@@ -135,7 +141,7 @@ diff --git a/Documentation/filesystems/incfs.rst b/Documentation/filesystems/inc
 new file mode 100644
 --- /dev/null
 +++ b/Documentation/filesystems/incfs.rst
-@@ -0,0 +1,82 @@
+@@ -0,0 +1,85 @@
 +.. SPDX-License-Identifier: GPL-2.0
 +
 +=================================================
@@ -172,6 +178,9 @@ new file mode 100644
 +
 +/sys/fs/incremental-fs/features/zstd
 +  Reads 'supported'. Present if zstd compression is supported for data blocks.
++
++/sys/fs/incremental-fs/features/bugfix_throttling
++  Reads 'supported'. Present if the throttling lock bug is fixed
 +
 +Optional per mount
 +------------------
@@ -297,13 +306,12 @@ diff --git a/fs/incfs/data_mgmt.c b/fs/incfs/data_mgmt.c
 new file mode 100644
 --- /dev/null
 +++ b/fs/incfs/data_mgmt.c
-@@ -0,0 +1,1892 @@
+@@ -0,0 +1,1889 @@
 +// SPDX-License-Identifier: GPL-2.0
 +/*
 + * Copyright 2019 Google LLC
 + */
 +#include <linux/crc32.h>
-+#include <linux/delay.h>
 +#include <linux/file.h>
 +#include <linux/fsverity.h>
 +#include <linux/gfp.h>
@@ -1406,25 +1414,10 @@ new file mode 100644
 +	wake_up_all(&mi->mi_blocks_written_notif_wq);
 +}
 +
-+static int usleep_interruptible(u32 us)
-+{
-+	/* See:
-+	 * https://www.kernel.org/doc/Documentation/timers/timers-howto.txt
-+	 * for explanation
-+	 */
-+	if (us < 10) {
-+		udelay(us);
-+		return 0;
-+	} else if (us < 20000) {
-+		usleep_range(us, us + us / 10);
-+		return 0;
-+	} else
-+		return msleep_interruptible(us / 1000);
-+}
-+
 +static int wait_for_data_block(struct data_file *df, int block_index,
 +			       struct data_file_block *res_block,
-+			       struct incfs_read_data_file_timeouts *timeouts)
++			       struct incfs_read_data_file_timeouts *timeouts,
++			       unsigned int *delayed_min_us)
 +{
 +	struct data_file_block block = {};
 +	struct data_file_segment *segment = NULL;
@@ -1432,7 +1425,7 @@ new file mode 100644
 +	struct mount_info *mi = NULL;
 +	int error;
 +	int wait_res = 0;
-+	unsigned int delayed_pending_us = 0, delayed_min_us = 0;
++	unsigned int delayed_pending_us = 0;
 +	bool delayed_pending = false;
 +
 +	if (!df || !res_block)
@@ -1463,8 +1456,7 @@ new file mode 100644
 +	if (is_data_block_present(&block)) {
 +		*res_block = block;
 +		if (timeouts && timeouts->min_time_us) {
-+			delayed_min_us = timeouts->min_time_us;
-+			error = usleep_interruptible(delayed_min_us);
++			*delayed_min_us = timeouts->min_time_us;
 +			goto out;
 +		}
 +		return 0;
@@ -1511,13 +1503,9 @@ new file mode 100644
 +	delayed_pending = true;
 +	delayed_pending_us = timeouts->max_pending_time_us -
 +				jiffies_to_usecs(wait_res);
-+	if (timeouts->min_pending_time_us > delayed_pending_us) {
-+		delayed_min_us = timeouts->min_pending_time_us -
++	if (timeouts->min_pending_time_us > delayed_pending_us)
++		*delayed_min_us = timeouts->min_pending_time_us -
 +					     delayed_pending_us;
-+		error = usleep_interruptible(delayed_min_us);
-+		if (error)
-+			return error;
-+	}
 +
 +	error = down_read_killable(&segment->rwsem);
 +	if (error)
@@ -1552,9 +1540,9 @@ new file mode 100644
 +			delayed_pending_us;
 +	}
 +
-+	if (delayed_min_us) {
++	if (delayed_min_us && *delayed_min_us) {
 +		mi->mi_reads_delayed_min++;
-+		mi->mi_reads_delayed_min_us += delayed_min_us;
++		mi->mi_reads_delayed_min_us += *delayed_min_us;
 +	}
 +
 +	return 0;
@@ -1584,7 +1572,8 @@ new file mode 100644
 +
 +ssize_t incfs_read_data_file_block(struct mem_range dst, struct file *f,
 +			int index, struct mem_range tmp,
-+			struct incfs_read_data_file_timeouts *timeouts)
++			struct incfs_read_data_file_timeouts *timeouts,
++			unsigned int *delayed_min_us)
 +{
 +	loff_t pos;
 +	ssize_t result;
@@ -1603,7 +1592,8 @@ new file mode 100644
 +	mi = df->df_mount_info;
 +	bfc = df->df_backing_file_context;
 +
-+	result = wait_for_data_block(df, index, &block, timeouts);
++	result = wait_for_data_block(df, index, &block, timeouts,
++				     delayed_min_us);
 +	if (result < 0)
 +		goto out;
 +
@@ -1681,7 +1671,8 @@ new file mode 100644
 +}
 +
 +int incfs_process_new_data_block(struct data_file *df,
-+				 struct incfs_fill_block *block, u8 *data)
++				 struct incfs_fill_block *block, u8 *data,
++				 bool *complete)
 +{
 +	struct mount_info *mi = NULL;
 +	struct backing_file_context *bfc = NULL;
@@ -1720,27 +1711,42 @@ new file mode 100644
 +
 +	if (error)
 +		return error;
-+	if (is_data_block_present(&existing_block)) {
++	if (is_data_block_present(&existing_block))
 +		/* Block is already present, nothing to do here */
 +		return 0;
-+	}
 +
 +	error = down_write_killable(&segment->rwsem);
 +	if (error)
 +		return error;
 +
-+	error = mutex_lock_interruptible(&bfc->bc_mutex);
-+	if (!error) {
-+		error = incfs_write_data_block_to_backing_file(
-+			bfc, range(data, block->data_len), block->block_index,
-+			df->df_blockmap_off, flags);
-+		mutex_unlock(&bfc->bc_mutex);
-+	}
-+	if (!error) {
-+		notify_pending_reads(mi, segment, block->block_index);
-+		atomic_inc(&df->df_data_blocks_written);
-+	}
++	/* Recheck inside write lock */
++	error = get_data_file_block(df, block->block_index, &existing_block);
++	if (error)
++		goto out_up_write;
 +
++	if (is_data_block_present(&existing_block))
++		goto out_up_write;
++
++	error = mutex_lock_interruptible(&bfc->bc_mutex);
++	if (error)
++		goto out_up_write;
++
++	error = incfs_write_data_block_to_backing_file(bfc,
++			range(data, block->data_len), block->block_index,
++			df->df_blockmap_off, flags);
++	if (error)
++		goto out_mutex_unlock;
++
++	if (atomic_inc_return(&df->df_data_blocks_written)
++			>= df->df_data_block_count)
++		*complete = true;
++
++out_mutex_unlock:
++	mutex_unlock(&bfc->bc_mutex);
++	if (!error)
++		notify_pending_reads(mi, segment, block->block_index);
++
++out_up_write:
 +	up_write(&segment->rwsem);
 +
 +	if (error)
@@ -2194,7 +2200,7 @@ diff --git a/fs/incfs/data_mgmt.h b/fs/incfs/data_mgmt.h
 new file mode 100644
 --- /dev/null
 +++ b/fs/incfs/data_mgmt.h
-@@ -0,0 +1,549 @@
+@@ -0,0 +1,551 @@
 +/* SPDX-License-Identifier: GPL-2.0 */
 +/*
 + * Copyright 2019 Google LLC
@@ -2626,7 +2632,8 @@ new file mode 100644
 +
 +ssize_t incfs_read_data_file_block(struct mem_range dst, struct file *f,
 +			int index, struct mem_range tmp,
-+			struct incfs_read_data_file_timeouts *timeouts);
++			struct incfs_read_data_file_timeouts *timeouts,
++			unsigned int *delayed_min_us);
 +
 +ssize_t incfs_read_merkle_tree_blocks(struct mem_range dst,
 +				      struct data_file *df, size_t offset);
@@ -2638,7 +2645,8 @@ new file mode 100644
 +int incfs_read_file_signature(struct data_file *df, struct mem_range dst);
 +
 +int incfs_process_new_data_block(struct data_file *df,
-+				 struct incfs_fill_block *block, u8 *data);
++				 struct incfs_fill_block *block, u8 *data,
++				 bool *complete);
 +
 +int incfs_process_new_hash_block(struct data_file *df,
 +				 struct incfs_fill_block *block, u8 *data);
@@ -2836,7 +2844,7 @@ new file mode 100644
 +	attr.ia_valid = ATTR_SIZE;
 +
 +	inode_lock(inode);
-+	result = notify_change(&init_user_ns, dentry, &attr, NULL);
++	result = notify_change(&nop_mnt_idmap, dentry, &attr, NULL);
 +	inode_unlock(inode);
 +
 +	return result;
@@ -4501,7 +4509,7 @@ new file mode 100644
 +	inode_lock(inode);
 +	newattrs.ia_mode = (mode & S_IALLUGO) | (inode->i_mode & ~S_IALLUGO);
 +	newattrs.ia_valid = ATTR_MODE | ATTR_CTIME;
-+	error = notify_change(&init_user_ns, dentry, &newattrs, &delegated_inode);
++	error = notify_change(&nop_mnt_idmap, dentry, &newattrs, &delegated_inode);
 +	inode_unlock(inode);
 +	if (delegated_inode) {
 +		error = break_deleg_wait(&delegated_inode);
@@ -4893,7 +4901,7 @@ new file mode 100644
 +	/* Creating a file in the .index dir. */
 +	index_dir_inode = d_inode(mi->mi_index_dir);
 +	inode_lock_nested(index_dir_inode, I_MUTEX_PARENT);
-+	error = vfs_create(&init_user_ns, index_dir_inode, index_file_dentry,
++	error = vfs_create(&nop_mnt_idmap, index_dir_inode, index_file_dentry,
 +			   args.mode | 0222, true);
 +	inode_unlock(index_dir_inode);
 +
@@ -4911,7 +4919,7 @@ new file mode 100644
 +	}
 +
 +	/* Save the file's ID as an xattr for easy fetching in future. */
-+	error = vfs_setxattr(&init_user_ns, index_file_dentry, INCFS_XATTR_ID_NAME,
++	error = vfs_setxattr(&nop_mnt_idmap, index_file_dentry, INCFS_XATTR_ID_NAME,
 +		file_id_str, strlen(file_id_str), XATTR_CREATE);
 +	if (error) {
 +		pr_debug("incfs: vfs_setxattr err:%d\n", error);
@@ -4920,7 +4928,7 @@ new file mode 100644
 +
 +	/* Save the file's size as an xattr for easy fetching in future. */
 +	size_attr_value = cpu_to_le64(args.size);
-+	error = vfs_setxattr(&init_user_ns, index_file_dentry, INCFS_XATTR_SIZE_NAME,
++	error = vfs_setxattr(&nop_mnt_idmap, index_file_dentry, INCFS_XATTR_SIZE_NAME,
 +		(char *)&size_attr_value, sizeof(size_attr_value),
 +		XATTR_CREATE);
 +	if (error) {
@@ -4948,7 +4956,7 @@ new file mode 100644
 +			goto out;
 +		}
 +
-+		error = vfs_setxattr(&init_user_ns, index_file_dentry,
++		error = vfs_setxattr(&nop_mnt_idmap, index_file_dentry,
 +				INCFS_XATTR_METADATA_NAME,
 +				attr_value, args.file_attr_len,
 +				XATTR_CREATE);
@@ -5116,7 +5124,7 @@ new file mode 100644
 +		goto out;
 +	}
 +
-+	error = vfs_getxattr(&init_user_ns, source_file_dentry, INCFS_XATTR_SIZE_NAME,
++	error = vfs_getxattr(&nop_mnt_idmap, source_file_dentry, INCFS_XATTR_SIZE_NAME,
 +			     (char *)&size_attr_value, sizeof(size_attr_value));
 +	if (error < 0)
 +		goto out;
@@ -5166,7 +5174,7 @@ new file mode 100644
 +
 +	parent_inode = d_inode(parent_dir_path.dentry);
 +	inode_lock_nested(parent_inode, I_MUTEX_PARENT);
-+	error = vfs_create(&init_user_ns, parent_inode, file_dentry,
++	error = vfs_create(&nop_mnt_idmap, parent_inode, file_dentry,
 +			   args.mode | 0222, true);
 +	inode_unlock(parent_inode);
 +	if (error)
@@ -5180,7 +5188,7 @@ new file mode 100644
 +
 +	/* Save the file's size as an xattr for easy fetching in future. */
 +	size_attr_value = cpu_to_le64(args.size);
-+	error = vfs_setxattr(&init_user_ns, file_dentry, INCFS_XATTR_SIZE_NAME,
++	error = vfs_setxattr(&nop_mnt_idmap, file_dentry, INCFS_XATTR_SIZE_NAME,
 +		(char *)&size_attr_value, sizeof(size_attr_value),
 +		XATTR_CREATE);
 +	if (error) {
@@ -5611,7 +5619,7 @@ new file mode 100644
 +	inode->i_size = 0;
 +	inode->i_ino = ino;
 +	inode->i_private = NULL;
-+	inode_init_owner(&init_user_ns, inode, NULL, S_IFREG | READ_WRITE_FILE_MODE);
++	inode_init_owner(&nop_mnt_idmap, inode, NULL, S_IFREG | READ_WRITE_FILE_MODE);
 +	inode->i_op = &incfs_file_inode_ops;
 +	inode->i_fop = pseudo_file_operations[i];
 +	return true;
@@ -5723,7 +5731,7 @@ diff --git a/fs/incfs/sysfs.c b/fs/incfs/sysfs.c
 new file mode 100644
 --- /dev/null
 +++ b/fs/incfs/sysfs.c
-@@ -0,0 +1,201 @@
+@@ -0,0 +1,203 @@
 +// SPDX-License-Identifier: GPL-2.0
 +/*
 + * Copyright 2021 Google LLC
@@ -5759,11 +5767,13 @@ new file mode 100644
 +DECLARE_FEATURE_FLAG(corefs);
 +DECLARE_FEATURE_FLAG(zstd);
 +DECLARE_FEATURE_FLAG(v2);
++DECLARE_FEATURE_FLAG(bugfix_throttling);
 +
 +static struct attribute *attributes[] = {
 +	&corefs_attr.attr,
 +	&zstd_attr.attr,
 +	&v2_attr.attr,
++	&bugfix_throttling_attr.attr,
 +	NULL,
 +};
 +
@@ -6063,7 +6073,7 @@ new file mode 100644
 +	/*
 +	 * Set verity xattr so we can set S_VERITY without opening backing file
 +	 */
-+	error = vfs_setxattr(&init_user_ns, bfc->bc_file->f_path.dentry,
++	error = vfs_setxattr(&nop_mnt_idmap, bfc->bc_file->f_path.dentry,
 +			     INCFS_XATTR_VERITY_NAME, NULL, 0, XATTR_CREATE);
 +	if (error) {
 +		pr_warn("incfs: error setting verity xattr: %d\n", error);
@@ -6282,7 +6292,7 @@ new file mode 100644
 +
 +			if (lvl == 0)
 +				result = incfs_read_data_file_block(partial_buf,
-+						f, i, tmp, NULL);
++						f, i, tmp, NULL, NULL);
 +			else {
 +				hash_level_offset = hash_offset +
 +				       hash_tree->hash_level_suboffset[lvl - 1];
@@ -6866,7 +6876,7 @@ diff --git a/fs/incfs/vfs.c b/fs/incfs/vfs.c
 new file mode 100644
 --- /dev/null
 +++ b/fs/incfs/vfs.c
-@@ -0,0 +1,1967 @@
+@@ -0,0 +1,1987 @@
 +// SPDX-License-Identifier: GPL-2.0
 +/*
 + * Copyright 2018 Google LLC
@@ -6874,6 +6884,7 @@ new file mode 100644
 +
 +#include <linux/blkdev.h>
 +#include <linux/compat.h>
++#include <linux/delay.h>
 +#include <linux/file.h>
 +#include <linux/fs.h>
 +#include <linux/fs_stack.h>
@@ -6905,7 +6916,7 @@ new file mode 100644
 +static int iterate_incfs_dir(struct file *file, struct dir_context *ctx);
 +static struct dentry *dir_lookup(struct inode *dir_inode,
 +		struct dentry *dentry, unsigned int flags);
-+static int dir_mkdir(struct user_namespace *ns, struct inode *dir,
++static int dir_mkdir(struct mnt_idmap *idmap, struct inode *dir,
 +		     struct dentry *dentry, umode_t mode);
 +static int dir_unlink(struct inode *dir, struct dentry *dentry);
 +static int dir_link(struct dentry *old_dentry, struct inode *dir,
@@ -6929,14 +6940,14 @@ new file mode 100644
 +static void free_inode(struct inode *inode);
 +static void evict_inode(struct inode *inode);
 +
-+static int incfs_setattr(struct user_namespace *ns, struct dentry *dentry,
++static int incfs_setattr(struct mnt_idmap *idmap, struct dentry *dentry,
 +			 struct iattr *ia);
-+static int incfs_getattr(struct user_namespace *ns, const struct path *path,
++static int incfs_getattr(struct mnt_idmap *idmap, const struct path *path,
 +			 struct kstat *stat, u32 request_mask,
 +			 unsigned int query_flags);
 +static ssize_t incfs_getxattr(struct dentry *d, const char *name,
 +			void *value, size_t size);
-+static ssize_t incfs_setxattr(struct user_namespace *ns, struct dentry *d,
++static ssize_t incfs_setxattr(struct mnt_idmap *idmap, struct dentry *d,
 +			      const char *name, void *value, size_t size,
 +			      int flags);
 +static ssize_t incfs_listxattr(struct dentry *d, char *list, size_t size);
@@ -6952,7 +6963,7 @@ new file mode 100644
 +	.show_options = show_options
 +};
 +
-+static int dir_rename_wrap(struct user_namespace *ns, struct inode *old_dir,
++static int dir_rename_wrap(struct mnt_idmap *idmap, struct inode *old_dir,
 +			   struct dentry *old_dentry, struct inode *new_dir,
 +			   struct dentry *new_dentry, unsigned int flags)
 +{
@@ -7039,12 +7050,12 @@ new file mode 100644
 +}
 +
 +static int incfs_handler_setxattr(const struct xattr_handler *xh,
-+				  struct user_namespace *ns,
++				  struct mnt_idmap *idmap,
 +				  struct dentry *d, struct inode *inode,
 +				  const char *name, const void *buffer,
 +				  size_t size, int flags)
 +{
-+	return incfs_setxattr(ns, d, name, (void *)buffer, size, flags);
++	return incfs_setxattr(idmap, d, name, (void *)buffer, size, flags);
 +}
 +
 +static const struct xattr_handler incfs_xattr_handler = {
@@ -7165,7 +7176,7 @@ new file mode 100644
 +	__le64 attr_value;
 +	ssize_t bytes_read;
 +
-+	bytes_read = vfs_getxattr(&init_user_ns, backing_dentry, INCFS_XATTR_SIZE_NAME,
++	bytes_read = vfs_getxattr(&nop_mnt_idmap, backing_dentry, INCFS_XATTR_SIZE_NAME,
 +			(char *)&attr_value, sizeof(attr_value));
 +
 +	if (bytes_read != sizeof(attr_value))
@@ -7177,7 +7188,7 @@ new file mode 100644
 +/* Read verity flag from the attribute. Quicker than reading the header */
 +static bool read_verity_attr(struct dentry *backing_dentry)
 +{
-+	return vfs_getxattr(&init_user_ns, backing_dentry, INCFS_XATTR_VERITY_NAME, NULL, 0)
++	return vfs_getxattr(&nop_mnt_idmap, backing_dentry, INCFS_XATTR_VERITY_NAME, NULL, 0)
 +		>= 0;
 +}
 +
@@ -7332,7 +7343,7 @@ new file mode 100644
 +
 +	/* Index needs to be created. */
 +	inode_lock_nested(backing_inode, I_MUTEX_PARENT);
-+	err = vfs_mkdir(&init_user_ns, backing_inode, index_dentry, 0777);
++	err = vfs_mkdir(&nop_mnt_idmap, backing_inode, index_dentry, 0777);
 +	inode_unlock(backing_inode);
 +
 +	if (err) {
@@ -7352,7 +7363,8 @@ new file mode 100644
 +
 +static int read_single_page_timeouts(struct data_file *df, struct file *f,
 +				     int block_index, struct mem_range range,
-+				     struct mem_range tmp)
++				     struct mem_range tmp,
++				     unsigned int *delayed_min_us)
 +{
 +	struct mount_info *mi = df->df_mount_info;
 +	struct incfs_read_data_file_timeouts timeouts = {
@@ -7384,7 +7396,23 @@ new file mode 100644
 +	}
 +
 +	return incfs_read_data_file_block(range, f, block_index, tmp,
-+					  &timeouts);
++					  &timeouts, delayed_min_us);
++}
++
++static int usleep_interruptible(u32 us)
++{
++	/* See:
++	 * https://www.kernel.org/doc/Documentation/timers/timers-howto.txt
++	 * for explanation
++	 */
++	if (us < 10) {
++		udelay(us);
++		return 0;
++	} else if (us < 20000) {
++		usleep_range(us, us + us / 10);
++		return 0;
++	} else
++		return msleep_interruptible(us / 1000);
 +}
 +
 +static int read_folio(struct file *f, struct folio *folio)
@@ -7398,6 +7426,7 @@ new file mode 100644
 +	int result = 0;
 +	void *page_start;
 +	int block_index;
++	unsigned int delayed_min_us = 0;
 +
 +	if (!df) {
 +		SetPageError(page);
@@ -7423,7 +7452,8 @@ new file mode 100644
 +		bytes_to_read = min_t(loff_t, size - offset, PAGE_SIZE);
 +
 +		read_result = read_single_page_timeouts(df, f, block_index,
-+					range(page_start, bytes_to_read), tmp);
++					range(page_start, bytes_to_read), tmp,
++					&delayed_min_us);
 +
 +		free_pages((unsigned long)tmp.data, get_order(tmp.len));
 +	} else {
@@ -7445,6 +7475,8 @@ new file mode 100644
 +	flush_dcache_page(page);
 +	kunmap(page);
 +	unlock_page(page);
++	if (delayed_min_us)
++		usleep_interruptible(delayed_min_us);
 +	return result;
 +}
 +
@@ -7455,7 +7487,7 @@ new file mode 100644
 +	int error = 0;
 +
 +	inode_lock_nested(pinode, I_MUTEX_PARENT);
-+	error = vfs_link(what, &init_user_ns, pinode, where, NULL);
++	error = vfs_link(what, &nop_mnt_idmap, pinode, where, NULL);
 +	inode_unlock(pinode);
 +
 +	dput(parent_dentry);
@@ -7469,7 +7501,7 @@ new file mode 100644
 +	int error = 0;
 +
 +	inode_lock_nested(pinode, I_MUTEX_PARENT);
-+	error = vfs_unlink(&init_user_ns, pinode, dentry, NULL);
++	error = vfs_unlink(&nop_mnt_idmap, pinode, dentry, NULL);
 +	inode_unlock(pinode);
 +
 +	dput(parent_dentry);
@@ -7483,7 +7515,7 @@ new file mode 100644
 +	int error = 0;
 +
 +	inode_lock_nested(pinode, I_MUTEX_PARENT);
-+	error = vfs_rmdir(&init_user_ns, pinode, dentry);
++	error = vfs_rmdir(&nop_mnt_idmap, pinode, dentry);
 +	inode_unlock(pinode);
 +
 +	dput(parent_dentry);
@@ -7538,8 +7570,7 @@ new file mode 100644
 +	dput(file);
 +}
 +
-+static void maybe_delete_incomplete_file(struct file *f,
-+					 struct data_file *df)
++static void handle_file_completed(struct file *f, struct data_file *df)
 +{
 +	struct backing_file_context *bfc;
 +	struct mount_info *mi = df->df_mount_info;
@@ -7547,9 +7578,6 @@ new file mode 100644
 +	struct dentry *incomplete_file_dentry = NULL;
 +	const struct cred *old_cred = override_creds(mi->mi_owner);
 +	int error;
-+
-+	if (atomic_read(&df->df_data_blocks_written) < df->df_data_block_count)
-+		goto out;
 +
 +	/* Truncate file to remove any preallocated space */
 +	bfc = df->df_backing_file_context;
@@ -7609,6 +7637,7 @@ new file mode 100644
 +	u8 *data_buf = NULL;
 +	ssize_t error = 0;
 +	int i = 0;
++	bool complete = false;
 +
 +	if (!df)
 +		return -EBADF;
@@ -7650,7 +7679,7 @@ new file mode 100644
 +							     data_buf);
 +		} else {
 +			error = incfs_process_new_data_block(df, &fill_block,
-+							     data_buf);
++							data_buf, &complete);
 +		}
 +		if (error)
 +			break;
@@ -7659,7 +7688,8 @@ new file mode 100644
 +	if (data_buf)
 +		free_pages((unsigned long)data_buf, get_order(data_buf_size));
 +
-+	maybe_delete_incomplete_file(f, df);
++	if (complete)
++		handle_file_completed(f, df);
 +
 +	/*
 +	 * Only report the error if no records were processed, otherwise
@@ -7903,7 +7933,7 @@ new file mode 100644
 +	return ERR_PTR(err);
 +}
 +
-+static int dir_mkdir(struct user_namespace *ns, struct inode *dir, struct dentry *dentry, umode_t mode)
++static int dir_mkdir(struct mnt_idmap *idmap, struct inode *dir, struct dentry *dentry, umode_t mode)
 +{
 +	struct mount_info *mi = get_mount_info(dir->i_sb);
 +	struct inode_info *dir_node = get_incfs_node(dir);
@@ -7939,7 +7969,7 @@ new file mode 100644
 +		goto out;
 +	}
 +	inode_lock_nested(dir_node->n_backing_inode, I_MUTEX_PARENT);
-+	err = vfs_mkdir(ns, dir_node->n_backing_inode, backing_dentry, mode | 0222);
++	err = vfs_mkdir(idmap, dir_node->n_backing_inode, backing_dentry, mode | 0222);
 +	inode_unlock(dir_node->n_backing_inode);
 +	if (!err) {
 +		struct inode *inode = NULL;
@@ -7989,7 +8019,7 @@ new file mode 100644
 +	if (nlink > 3)
 +		goto just_unlink;
 +
-+	uuid_size = vfs_getxattr(&init_user_ns, backing_dentry, INCFS_XATTR_ID_NAME,
++	uuid_size = vfs_getxattr(&nop_mnt_idmap, backing_dentry, INCFS_XATTR_ID_NAME,
 +			file_id_str, 2 * sizeof(incfs_uuid_t));
 +	if (uuid_size < 0) {
 +		error = uuid_size;
@@ -8261,8 +8291,8 @@ new file mode 100644
 +	rd.new_dir	= d_inode(backing_new_dir_dentry);
 +	rd.new_dentry	= backing_new_dentry;
 +	rd.flags	= flags;
-+	rd.old_mnt_userns = &init_user_ns;
-+	rd.new_mnt_userns = &init_user_ns;
++	rd.old_mnt_idmap = &nop_mnt_idmap;
++	rd.new_mnt_idmap = &nop_mnt_idmap;
 +	rd.delegated_inode = NULL;
 +
 +	error = vfs_rename(&rd);
@@ -8467,7 +8497,7 @@ new file mode 100644
 +	clear_inode(inode);
 +}
 +
-+static int incfs_setattr(struct user_namespace *ns, struct dentry *dentry,
++static int incfs_setattr(struct mnt_idmap *idmap, struct dentry *dentry,
 +			 struct iattr *ia)
 +{
 +	struct dentry_info *di = get_incfs_dentry(dentry);
@@ -8499,7 +8529,7 @@ new file mode 100644
 +	}
 +
 +	inode_lock(d_inode(backing_dentry));
-+	error = notify_change(ns, backing_dentry, ia, NULL);
++	error = notify_change(idmap, backing_dentry, ia, NULL);
 +	inode_unlock(d_inode(backing_dentry));
 +
 +	if (error)
@@ -8508,17 +8538,17 @@ new file mode 100644
 +	if (S_ISREG(backing_inode->i_mode))
 +		ia->ia_mode &= ~0222;
 +
-+	return simple_setattr(ns, dentry, ia);
++	return simple_setattr(idmap, dentry, ia);
 +}
 +
 +
-+static int incfs_getattr(struct user_namespace *ns, const struct path *path,
++static int incfs_getattr(struct mnt_idmap *idmap, const struct path *path,
 +			 struct kstat *stat, u32 request_mask,
 +			 unsigned int query_flags)
 +{
 +	struct inode *inode = d_inode(path->dentry);
 +
-+	generic_fillattr(ns, inode, stat);
++	generic_fillattr(idmap, inode, stat);
 +
 +	if (inode->i_ino < INCFS_START_INO_RANGE)
 +		return 0;
@@ -8558,7 +8588,7 @@ new file mode 100644
 +	int i;
 +
 +	if (di && di->backing_path.dentry)
-+		return vfs_getxattr(&init_user_ns, di->backing_path.dentry, name, value, size);
++		return vfs_getxattr(&nop_mnt_idmap, di->backing_path.dentry, name, value, size);
 +
 +	if (strcmp(name, "security.selinux"))
 +		return -ENODATA;
@@ -8582,7 +8612,7 @@ new file mode 100644
 +}
 +
 +
-+static ssize_t incfs_setxattr(struct user_namespace *ns, struct dentry *d,
++static ssize_t incfs_setxattr(struct mnt_idmap *idmap, struct dentry *d,
 +			      const char *name, void *value, size_t size,
 +			      int flags)
 +{
@@ -8593,7 +8623,7 @@ new file mode 100644
 +	int i;
 +
 +	if (di && di->backing_path.dentry)
-+		return vfs_setxattr(ns, di->backing_path.dentry, name, value,
++		return vfs_setxattr(idmap, di->backing_path.dentry, name, value,
 +				    size, flags);
 +
 +	if (strcmp(name, "security.selinux"))
@@ -8801,11 +8831,11 @@ new file mode 100644
 +
 +		if (dinode) {
 +			if (mi->mi_index_dir && mi->mi_index_free)
-+				vfs_rmdir(&init_user_ns, dinode,
++				vfs_rmdir(&nop_mnt_idmap, dinode,
 +					  mi->mi_index_dir);
 +
 +			if (mi->mi_incomplete_dir && mi->mi_incomplete_free)
-+				vfs_rmdir(&init_user_ns, dinode,
++				vfs_rmdir(&nop_mnt_idmap, dinode,
 +					  mi->mi_incomplete_dir);
 +		}
 +

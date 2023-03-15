@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 05e6295f7b5e0 Linux v6.2-77-g05e6295f7b5e0
-# Matches android-mainline 6010479be467d ("Merge 05e6295f7b5e ("Merge tag 'fs.idmapped.v6.3' of git://git.kernel.org/pub/scm/linux/kernel/git/vfs/idmapping") into android-mainline")
+# Matches android-mainline 5958e9b190179 ("ANDROID: Incremental fs: fix up for vfs changes in 6.3-rc1")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -132,8 +132,6 @@ NOUPSTREAM-ANDROID-fs-verity-Export-function-to-check-signatures.patch
 ANDROID-overlayfs-override_creds-off-option-bypass-creator_cred.patch
 _____ANNOTATION-Incremental-filesystem_____.patch
 ANDROID-Initial-commit-of-Incremental-FS.patch
-ANDROID-incremental-fs-Fix-race-between-truncate-and-write-last-block.patch
-ANDROID-incremental-fs-Move-throttling-to-outside-page-lock.patch
 ANDROID-Incremental-fs-Provide-self-tests.patch
 _____ANNOTATION-networking-changes_____.patch
 NOUPSTREAM-ANDROID-net-xfrm-make-PF_KEY-SHA256-use-RFC-compliant-truncation.patch
