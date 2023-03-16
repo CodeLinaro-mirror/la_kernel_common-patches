@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 560b80306782a Linux v6.2-2123-g560b80306782a
-# Matches android-mainline a32cec8e3f225 ("ANDROID: Revert "cpuidle, dt: Push RCU-idle into driver"")
+# Matches android-mainline 3fbf22de81899 ("ANDROID: Drop CONFIG_LOCALVERSION/KMI_GENERATION from gki_defconfig.")
 # Status: Untested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch

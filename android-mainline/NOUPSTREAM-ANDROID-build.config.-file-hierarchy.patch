@@ -15,13 +15,13 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  android/gki_system_dlkm_modules   | 49 +++++++++++++++++++++++++++++++
  build.config.aarch64              | 16 ++++++++++
- build.config.allmodconfig         | 16 ++++++++++
+ build.config.allmodconfig         | 18 ++++++++++++
  build.config.allmodconfig.aarch64 |  4 +++
  build.config.allmodconfig.arm     |  4 +++
  build.config.allmodconfig.x86_64  |  4 +++
  build.config.amlogic              | 34 +++++++++++++++++++++
  build.config.arm                  | 13 ++++++++
- build.config.common               | 17 +++++++++++
+ build.config.common               | 15 ++++++++++
  build.config.constants            |  4 +++
  build.config.db845c               | 21 +++++++++++++
  build.config.gki                  |  2 ++
@@ -150,7 +150,7 @@ diff --git a/build.config.allmodconfig b/build.config.allmodconfig
 new file mode 100644
 --- /dev/null
 +++ b/build.config.allmodconfig
-@@ -0,0 +1,16 @@
+@@ -0,0 +1,18 @@
 +DEFCONFIG=allmodconfig
 +
 +POST_DEFCONFIG_CMDS="update_config"
@@ -163,6 +163,8 @@ new file mode 100644
 +         -e RANDSTRUCT_NONE \
 +         -d RANDSTRUCT_FULL \
 +         -d RANDSTRUCT \
++         -d AF_RXRPC \
++         -d AFS_FS \
 +
 +    (cd ${OUT_DIR} && \
 +     make O=${OUT_DIR} $archsubarch CROSS_COMPILE=${CROSS_COMPILE} ${TOOL_ARGS} ${MAKE_ARGS} olddefconfig)
@@ -255,10 +257,8 @@ diff --git a/build.config.common b/build.config.common
 new file mode 100644
 --- /dev/null
 +++ b/build.config.common
-@@ -0,0 +1,17 @@
+@@ -0,0 +1,15 @@
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.constants
-+
-+KMI_GENERATION=0
 +
 +LLVM=1
 +DEPMOD=depmod
