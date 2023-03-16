@@ -422,7 +422,7 @@ diff --git a/kernel/fork.c b/kernel/fork.c
  	release_user_cpus_ptr(tsk);
  	scs_release(tsk);
  
-@@ -2109,6 +2111,8 @@ static __latent_entropy struct task_struct *copy_process(
+@@ -2115,6 +2117,8 @@ static __latent_entropy struct task_struct *copy_process(
  		siginitsetinv(&p->blocked, sigmask(SIGKILL)|sigmask(SIGSTOP));
  	}
  
@@ -431,7 +431,7 @@ diff --git a/kernel/fork.c b/kernel/fork.c
  	p->set_child_tid = (clone_flags & CLONE_CHILD_SETTID) ? args->child_tid : NULL;
  	/*
  	 * Clear TID on mm_release()?
-@@ -2684,6 +2688,8 @@ pid_t kernel_clone(struct kernel_clone_args *args)
+@@ -2690,6 +2694,8 @@ pid_t kernel_clone(struct kernel_clone_args *args)
  	if (IS_ERR(p))
  		return PTR_ERR(p);
  
@@ -449,9 +449,9 @@ diff --git a/kernel/sched/cputime.c b/kernel/sched/cputime.c
   */
 +#include <linux/cpufreq_times.h>
  
- #ifdef CONFIG_IRQ_TIME_ACCOUNTING
- 
-@@ -129,6 +130,9 @@ void account_user_time(struct task_struct *p, u64 cputime)
+ #ifdef CONFIG_VIRT_CPU_ACCOUNTING_NATIVE
+  #include <asm/cputime.h>
+@@ -133,6 +134,9 @@ void account_user_time(struct task_struct *p, u64 cputime)
  
  	/* Account for user time used */
  	acct_account_cputime(p);
@@ -461,7 +461,7 @@ diff --git a/kernel/sched/cputime.c b/kernel/sched/cputime.c
  }
  
  /*
-@@ -173,6 +177,9 @@ void account_system_index_time(struct task_struct *p,
+@@ -177,6 +181,9 @@ void account_system_index_time(struct task_struct *p,
  
  	/* Account for system time used */
  	acct_account_cputime(p);

@@ -34,8 +34,7 @@ Signed-off-by: Jaskaran Singh <quic_jasksing@quicinc.com>
  include/linux/android_kabi.h   | 117 +++++++++++++++++++++++++++++++++
  include/linux/android_vendor.h |  15 +++++
  init/init_task.c               |   2 +
- kernel/fork.c                  |   4 +-
- 5 files changed, 171 insertions(+), 2 deletions(-)
+ 4 files changed, 169 insertions(+)
  create mode 100644 include/linux/android_kabi.h
 
 diff --git a/drivers/android/Kconfig b/drivers/android/Kconfig
@@ -245,18 +244,4 @@ diff --git a/init/init_task.c b/init/init_task.c
 +#endif
  };
  EXPORT_SYMBOL(init_task);
- 
-diff --git a/kernel/fork.c b/kernel/fork.c
---- a/kernel/fork.c
-+++ b/kernel/fork.c
-@@ -1068,8 +1068,8 @@ static struct task_struct *dup_task_struct(struct task_struct *orig, int node)
- 	tsk->reported_split_lock = 0;
- #endif
- 
--	memset(&tsk->android_vendor_data1, 0, sizeof(tsk->android_vendor_data1));
--	memset(&tsk->android_oem_data1, 0, sizeof(tsk->android_oem_data1));
-+	android_init_vendor_data(tsk, 1);
-+	android_init_oem_data(tsk, 1);
- 
- 	return tsk;
  

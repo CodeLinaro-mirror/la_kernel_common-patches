@@ -25,11 +25,11 @@ Signed-off-by: Park Bumgyu <bumgyu.park@samsung.com>
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  drivers/android/vendor_hooks.c     |  8 ++++++++
- drivers/cpuidle/cpuidle-psci.c     |  8 ++++++++
+ drivers/cpuidle/cpuidle-psci.c     |  5 +++++
  drivers/cpuidle/cpuidle.c          | 17 +++++++++++++++--
  include/trace/hooks/cpuidle.h      | 25 +++++++++++++++++++++++++
  include/trace/hooks/cpuidle_psci.h | 25 +++++++++++++++++++++++++
- 5 files changed, 81 insertions(+), 2 deletions(-)
+ 5 files changed, 78 insertions(+), 2 deletions(-)
  create mode 100644 include/trace/hooks/cpuidle.h
  create mode 100644 include/trace/hooks/cpuidle_psci.h
 
@@ -83,33 +83,28 @@ diff --git a/drivers/cpuidle/cpuidle-psci.c b/drivers/cpuidle/cpuidle-psci.c
  
  #include "cpuidle-psci.h"
  #include "dt_idle_states.h"
-@@ -68,8 +69,12 @@ static int __psci_enter_domain_idle_state(struct cpuidle_device *dev,
- 	if (ret)
+@@ -64,6 +65,8 @@ static __cpuidle int __psci_enter_domain_idle_state(struct cpuidle_device *dev,
  		return -1;
  
-+
  	/* Do runtime PM to manage a hierarchical CPU toplogy. */
- 	ct_irq_enter_irqson();
-+
 +	trace_android_vh_cpuidle_psci_enter(dev, s2idle);
 +
  	if (s2idle)
  		dev_pm_genpd_suspend(pd_dev);
  	else
-@@ -87,6 +92,9 @@ static int __psci_enter_domain_idle_state(struct cpuidle_device *dev,
- 		dev_pm_genpd_resume(pd_dev);
+@@ -80,6 +83,8 @@ static __cpuidle int __psci_enter_domain_idle_state(struct cpuidle_device *dev,
  	else
  		pm_runtime_get_sync(pd_dev);
-+
+ 
 +	trace_android_vh_cpuidle_psci_exit(dev, s2idle);
 +
- 	ct_irq_exit_irqson();
- 
  	cpu_pm_exit();
+ 
+ 	/* Clear the domain state to start fresh when back from idle. */
 diff --git a/drivers/cpuidle/cpuidle.c b/drivers/cpuidle/cpuidle.c
 --- a/drivers/cpuidle/cpuidle.c
 +++ b/drivers/cpuidle/cpuidle.c
-@@ -26,6 +26,7 @@
+@@ -27,6 +27,7 @@
  #include <linux/mmu_context.h>
  #include <linux/context_tracking.h>
  #include <trace/events/power.h>
@@ -117,7 +112,7 @@ diff --git a/drivers/cpuidle/cpuidle.c b/drivers/cpuidle/cpuidle.c
  
  #include "cpuidle.h"
  
-@@ -204,10 +205,21 @@ int cpuidle_enter_state(struct cpuidle_device *dev, struct cpuidle_driver *drv,
+@@ -214,12 +215,23 @@ noinstr int cpuidle_enter_state(struct cpuidle_device *dev,
  {
  	int entered_state;
  
@@ -126,6 +121,8 @@ diff --git a/drivers/cpuidle/cpuidle.c b/drivers/cpuidle/cpuidle.c
 +	struct cpuidle_state *target_state;
 +	bool broadcast;
  	ktime_t time_start, time_end;
+ 
+ 	instrumentation_begin();
  
 +	/*
 +	 * The vendor hook may modify index, which means target_state and
@@ -141,7 +138,7 @@ diff --git a/drivers/cpuidle/cpuidle.c b/drivers/cpuidle/cpuidle.c
  	/*
  	 * Tell the time framework to switch to a broadcast timer because our
  	 * local timer will be shut down.  If a local timer is used from another
-@@ -244,6 +256,7 @@ int cpuidle_enter_state(struct cpuidle_device *dev, struct cpuidle_driver *drv,
+@@ -278,6 +290,7 @@ noinstr int cpuidle_enter_state(struct cpuidle_device *dev,
  	sched_clock_idle_wakeup_event();
  	time_end = ns_to_ktime(local_clock());
  	trace_cpu_idle(PWR_EVENT_EXIT, dev->cpu);
