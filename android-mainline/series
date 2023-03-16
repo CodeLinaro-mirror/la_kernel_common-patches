@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 560b80306782a Linux v6.2-2123-g560b80306782a
-# Matches android-mainline 882f50b889acb ("UPSTREAM: bpf: add missing header file include")
+# Matches android-mainline a32cec8e3f225 ("ANDROID: Revert "cpuidle, dt: Push RCU-idle into driver"")
 # Status: Untested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -12,6 +12,7 @@ Revert-scsi-ufs-core-Add-a-compile-time-structure-size-check.patch
 Revert-staging-remove-ashmem.patch
 ANDROID-Revert-perf-core-Use-static_call-to-optimize-perf_guest_info_callbacks.patch
 ANDROID-Revert-io_uring-use-iter_ubuf-for-single-range-imports.patch
+ANDROID-Revert-cpuidle-dt-Push-RCU-idle-into-driver.patch
 _____ANNOTATION-pending-upstream_____.patch
 FROMLIST-fs-Generic-function-to-convert-iocb-to-rw-flags.patch
 UPSTREAM-fuse-fix-matching-of-FUSE_DEV_IOC_CLONE-command.patch
