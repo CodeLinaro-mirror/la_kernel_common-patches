@@ -53,13 +53,12 @@ Signed-off-by: JianMin Liu <jian-min.liu@mediatek.com>
 Change-Id: I007a5e26f3db2adaeaf4e5ccea414ce7abfa83b8
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
- drivers/android/vendor_hooks.c      | 77 ++++++++++++++---------------
- include/trace/hooks/cgroup.h        | 37 ++++++++++++++
- include/trace/hooks/creds.h         | 34 +++++++++++++
+ drivers/android/vendor_hooks.c      | 72 +++++++++++++----------------
+ include/trace/hooks/cgroup.h        | 37 +++++++++++++++
+ include/trace/hooks/creds.h         | 34 ++++++++++++++
  include/trace/hooks/epoch.h         | 23 +++++++++
- include/trace/hooks/module.h        | 32 ++++++++++++
- include/trace/hooks/preemptirq.h    | 32 ++++++++++++
- include/trace/hooks/printk.h        | 19 +++++++
+ include/trace/hooks/module.h        | 32 +++++++++++++
+ include/trace/hooks/printk.h        | 19 ++++++++
  include/trace/hooks/sched.h         |  4 ++
  include/trace/hooks/sys.h           | 17 +++++++
  include/trace/hooks/syscall_check.h |  5 ++
@@ -69,20 +68,18 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  kernel/cgroup/cgroup.c              |  4 ++
  kernel/cred.c                       |  6 +++
  kernel/module/main.c                | 10 ++++
- kernel/printk/printk.c              |  8 +++
+ kernel/printk/printk.c              |  8 ++++
  kernel/sched/vendor_hooks.c         |  1 -
  kernel/sys.c                        |  3 ++
  kernel/time/sched_clock.c           |  3 ++
  kernel/time/tick-common.c           |  2 +
  kernel/time/tick-sched.c            |  5 +-
- kernel/trace/trace_preemptirq.c     | 40 ++++++++++++---
  kernel/workqueue.c                  |  5 ++
- 24 files changed, 342 insertions(+), 51 deletions(-)
+ 22 files changed, 273 insertions(+), 43 deletions(-)
  create mode 100644 include/trace/hooks/cgroup.h
  create mode 100644 include/trace/hooks/creds.h
  create mode 100644 include/trace/hooks/epoch.h
  create mode 100644 include/trace/hooks/module.h
- create mode 100644 include/trace/hooks/preemptirq.h
  create mode 100644 include/trace/hooks/printk.h
  create mode 100644 include/trace/hooks/sys.h
  create mode 100644 include/trace/hooks/wqlockup.h
@@ -90,7 +87,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
 --- a/drivers/android/vendor_hooks.c
 +++ b/drivers/android/vendor_hooks.c
-@@ -11,60 +11,55 @@
+@@ -11,60 +11,50 @@
  #include <linux/tracepoint.h>
  
  #include <trace/hooks/mpam.h>
@@ -98,7 +95,6 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
  #include <trace/hooks/debug.h>
 +#include <trace/hooks/printk.h>
 +#include <trace/hooks/epoch.h>
-+#include <trace/hooks/preemptirq.h>
 +#include <trace/hooks/ufshcd.h>
 +#include <trace/hooks/cgroup.h>
 +#include <trace/hooks/sys.h>
@@ -140,10 +136,6 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_printk_hotplug);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_show_suspend_epoch_val);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_show_resume_epoch_val);
-+EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_preempt_disable);
-+EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_preempt_enable);
-+EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_irqs_disable);
-+EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_irqs_enable);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_cpu_cgroup_attach);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_cpu_cgroup_online);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_ufs_fill_prdt);
@@ -331,43 +323,6 @@ new file mode 100644
 +	TP_ARGS(mod), 1);
 +
 +#endif /* _TRACE_HOOK_MODULE_H */
-+/* This part must be outside protection */
-+#include <trace/define_trace.h>
-diff --git a/include/trace/hooks/preemptirq.h b/include/trace/hooks/preemptirq.h
-new file mode 100644
---- /dev/null
-+++ b/include/trace/hooks/preemptirq.h
-@@ -0,0 +1,32 @@
-+/* SPDX-License-Identifier: GPL-2.0 */
-+#undef TRACE_SYSTEM
-+#define TRACE_SYSTEM preemptirq
-+
-+#undef TRACE_INCLUDE_PATH
-+#define TRACE_INCLUDE_PATH trace/hooks
-+
-+#if !defined(_TRACE_HOOK_PREEMPTIRQ_H) || defined(TRACE_HEADER_MULTI_READ)
-+#define _TRACE_HOOK_PREEMPTIRQ_H
-+
-+#include <linux/tracepoint.h>
-+#include <trace/hooks/vendor_hooks.h>
-+
-+DECLARE_RESTRICTED_HOOK(android_rvh_preempt_disable,
-+	TP_PROTO(unsigned long ip, unsigned long parent_ip),
-+	TP_ARGS(ip, parent_ip), 1);
-+
-+DECLARE_RESTRICTED_HOOK(android_rvh_preempt_enable,
-+	TP_PROTO(unsigned long ip, unsigned long parent_ip),
-+	TP_ARGS(ip, parent_ip), 1);
-+
-+DECLARE_RESTRICTED_HOOK(android_rvh_irqs_disable,
-+	TP_PROTO(unsigned long ip, unsigned long parent_ip),
-+	TP_ARGS(ip, parent_ip), 1);
-+
-+DECLARE_RESTRICTED_HOOK(android_rvh_irqs_enable,
-+	TP_PROTO(unsigned long ip, unsigned long parent_ip),
-+	TP_ARGS(ip, parent_ip), 1);
-+
-+#endif /* _TRACE_HOOK_PREEMPTIRQ_H */
 +/* This part must be outside protection */
 +#include <trace/define_trace.h>
 diff --git a/include/trace/hooks/printk.h b/include/trace/hooks/printk.h
@@ -763,118 +718,6 @@ diff --git a/kernel/time/tick-sched.c b/kernel/time/tick-sched.c
  
  	/*
  	 * If jiffies update stalled for too long (timekeeper in stop_machine()
-diff --git a/kernel/trace/trace_preemptirq.c b/kernel/trace/trace_preemptirq.c
---- a/kernel/trace/trace_preemptirq.c
-+++ b/kernel/trace/trace_preemptirq.c
-@@ -14,6 +14,8 @@
- 
- #define CREATE_TRACE_POINTS
- #include <trace/events/preemptirq.h>
-+#undef CREATE_TRACE_POINTS
-+#include <trace/hooks/preemptirq.h>
- 
- #ifdef CONFIG_TRACE_IRQFLAGS
- /* Per-cpu variable to prevent redundant calls when IRQs already off */
-@@ -28,8 +30,11 @@ static DEFINE_PER_CPU(int, tracing_irq_cpu);
- void trace_hardirqs_on_prepare(void)
- {
- 	if (this_cpu_read(tracing_irq_cpu)) {
--		if (!in_nmi())
-+		if (!in_nmi()) {
- 			trace_irq_enable(CALLER_ADDR0, CALLER_ADDR1);
-+			trace_android_rvh_irqs_enable(CALLER_ADDR0,
-+						      CALLER_ADDR1);
-+		}
- 		tracer_hardirqs_on(CALLER_ADDR0, CALLER_ADDR1);
- 		this_cpu_write(tracing_irq_cpu, 0);
- 	}
-@@ -40,8 +45,11 @@ NOKPROBE_SYMBOL(trace_hardirqs_on_prepare);
- void trace_hardirqs_on(void)
- {
- 	if (this_cpu_read(tracing_irq_cpu)) {
--		if (!in_nmi())
-+		if (!in_nmi()) {
- 			trace_irq_enable_rcuidle(CALLER_ADDR0, CALLER_ADDR1);
-+			trace_android_rvh_irqs_enable(CALLER_ADDR0,
-+						      CALLER_ADDR1);
-+		}
- 		tracer_hardirqs_on(CALLER_ADDR0, CALLER_ADDR1);
- 		this_cpu_write(tracing_irq_cpu, 0);
- 	}
-@@ -63,8 +71,11 @@ void trace_hardirqs_off_finish(void)
- 	if (!this_cpu_read(tracing_irq_cpu)) {
- 		this_cpu_write(tracing_irq_cpu, 1);
- 		tracer_hardirqs_off(CALLER_ADDR0, CALLER_ADDR1);
--		if (!in_nmi())
-+		if (!in_nmi()) {
- 			trace_irq_disable(CALLER_ADDR0, CALLER_ADDR1);
-+			trace_android_rvh_irqs_disable(CALLER_ADDR0,
-+						       CALLER_ADDR1);
-+		}
- 	}
- 
- }
-@@ -78,8 +89,11 @@ void trace_hardirqs_off(void)
- 	if (!this_cpu_read(tracing_irq_cpu)) {
- 		this_cpu_write(tracing_irq_cpu, 1);
- 		tracer_hardirqs_off(CALLER_ADDR0, CALLER_ADDR1);
--		if (!in_nmi())
-+		if (!in_nmi()) {
- 			trace_irq_disable_rcuidle(CALLER_ADDR0, CALLER_ADDR1);
-+			trace_android_rvh_irqs_disable(CALLER_ADDR0,
-+						       CALLER_ADDR1);
-+		}
- 	}
- }
- EXPORT_SYMBOL(trace_hardirqs_off);
-@@ -88,8 +102,11 @@ NOKPROBE_SYMBOL(trace_hardirqs_off);
- __visible void trace_hardirqs_on_caller(unsigned long caller_addr)
- {
- 	if (this_cpu_read(tracing_irq_cpu)) {
--		if (!in_nmi())
-+		if (!in_nmi()) {
- 			trace_irq_enable_rcuidle(CALLER_ADDR0, caller_addr);
-+			trace_android_rvh_irqs_enable(CALLER_ADDR0,
-+						      caller_addr);
-+		}
- 		tracer_hardirqs_on(CALLER_ADDR0, caller_addr);
- 		this_cpu_write(tracing_irq_cpu, 0);
- 	}
-@@ -107,8 +124,11 @@ __visible void trace_hardirqs_off_caller(unsigned long caller_addr)
- 	if (!this_cpu_read(tracing_irq_cpu)) {
- 		this_cpu_write(tracing_irq_cpu, 1);
- 		tracer_hardirqs_off(CALLER_ADDR0, caller_addr);
--		if (!in_nmi())
-+		if (!in_nmi()) {
- 			trace_irq_disable_rcuidle(CALLER_ADDR0, caller_addr);
-+			trace_android_rvh_irqs_enable(CALLER_ADDR0,
-+						      caller_addr);
-+		}
- 	}
- }
- EXPORT_SYMBOL(trace_hardirqs_off_caller);
-@@ -119,15 +139,19 @@ NOKPROBE_SYMBOL(trace_hardirqs_off_caller);
- 
- void trace_preempt_on(unsigned long a0, unsigned long a1)
- {
--	if (!in_nmi())
-+	if (!in_nmi()) {
- 		trace_preempt_enable_rcuidle(a0, a1);
-+		trace_android_rvh_preempt_enable(a0, a1);
-+	}
- 	tracer_preempt_on(a0, a1);
- }
- 
- void trace_preempt_off(unsigned long a0, unsigned long a1)
- {
--	if (!in_nmi())
-+	if (!in_nmi()) {
- 		trace_preempt_disable_rcuidle(a0, a1);
-+		trace_android_rvh_preempt_disable(a0, a1);
-+	}
- 	tracer_preempt_off(a0, a1);
- }
- #endif
 diff --git a/kernel/workqueue.c b/kernel/workqueue.c
 --- a/kernel/workqueue.c
 +++ b/kernel/workqueue.c

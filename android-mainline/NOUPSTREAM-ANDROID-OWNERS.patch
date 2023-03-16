@@ -26,8 +26,8 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  Documentation/ABI/testing/OWNERS              |  1 +
  Documentation/filesystems/OWNERS              |  1 +
- OWNERS                                        | 13 +++++++++++
- OWNERS_DrNo                                   | 23 +++++++++++++++++++
+ OWNERS                                        | 14 +++++++++++
+ OWNERS_DrNo                                   | 24 +++++++++++++++++++
  arch/arm/OWNERS                               |  1 +
  arch/arm64/OWNERS                             |  4 ++++
  arch/x86/OWNERS                               |  3 +++
@@ -46,7 +46,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  mm/OWNERS                                     |  3 +++
  net/OWNERS                                    |  2 ++
  .../selftests/filesystems/incfs/OWNERS        |  1 +
- 22 files changed, 79 insertions(+)
+ 22 files changed, 81 insertions(+)
  create mode 100644 Documentation/ABI/testing/OWNERS
  create mode 100644 Documentation/filesystems/OWNERS
  create mode 100644 OWNERS
@@ -86,7 +86,7 @@ diff --git a/OWNERS b/OWNERS
 new file mode 100644
 --- /dev/null
 +++ b/OWNERS
-@@ -0,0 +1,13 @@
+@@ -0,0 +1,14 @@
 +# The full list of approvers is defined in
 +# https://android.googlesource.com/kernel/common/+/refs/meta/config/OWNERS
 +
@@ -95,6 +95,7 @@ new file mode 100644
 +# can help with finding the best person to review.
 +adelva@google.com
 +gregkh@google.com
++joneslee@google.com
 +maennich@google.com
 +saravanak@google.com
 +smuckle@google.com
@@ -104,7 +105,7 @@ diff --git a/OWNERS_DrNo b/OWNERS_DrNo
 new file mode 100644
 --- /dev/null
 +++ b/OWNERS_DrNo
-@@ -0,0 +1,23 @@
+@@ -0,0 +1,24 @@
 +# Authoritative list of Dr. No reviewers to approve changes on GKI release
 +# branches, such as android12-5.10.
 +#
@@ -115,6 +116,7 @@ new file mode 100644
 +
 +# Main reviewers
 +adelva@google.com
++joneslee@google.com
 +maennich@google.com
 +saravanak@google.com
 +vmartensson@google.com

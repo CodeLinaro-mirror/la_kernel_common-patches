@@ -43,7 +43,6 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  include/trace/hooks/mpam.h          | 1 -
  include/trace/hooks/net.h           | 1 -
  include/trace/hooks/pm_domain.h     | 1 -
- include/trace/hooks/preemptirq.h    | 1 -
  include/trace/hooks/printk.h        | 1 -
  include/trace/hooks/sched.h         | 1 -
  include/trace/hooks/selinux.h       | 1 -
@@ -54,7 +53,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  include/trace/hooks/vendor_hooks.h  | 2 ++
  include/trace/hooks/vmscan.h        | 1 -
  include/trace/hooks/wqlockup.h      | 1 -
- 25 files changed, 2 insertions(+), 24 deletions(-)
+ 24 files changed, 2 insertions(+), 23 deletions(-)
 
 diff --git a/include/trace/hooks/avc.h b/include/trace/hooks/avc.h
 --- a/include/trace/hooks/avc.h
@@ -210,17 +209,6 @@ diff --git a/include/trace/hooks/pm_domain.h b/include/trace/hooks/pm_domain.h
  #include <trace/hooks/vendor_hooks.h>
  
  struct generic_pm_domain;
-diff --git a/include/trace/hooks/preemptirq.h b/include/trace/hooks/preemptirq.h
---- a/include/trace/hooks/preemptirq.h
-+++ b/include/trace/hooks/preemptirq.h
-@@ -8,7 +8,6 @@
- #if !defined(_TRACE_HOOK_PREEMPTIRQ_H) || defined(TRACE_HEADER_MULTI_READ)
- #define _TRACE_HOOK_PREEMPTIRQ_H
- 
--#include <linux/tracepoint.h>
- #include <trace/hooks/vendor_hooks.h>
- 
- DECLARE_RESTRICTED_HOOK(android_rvh_preempt_disable,
 diff --git a/include/trace/hooks/printk.h b/include/trace/hooks/printk.h
 --- a/include/trace/hooks/printk.h
 +++ b/include/trace/hooks/printk.h
