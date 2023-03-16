@@ -20,7 +20,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 diff --git a/net/core/net-traces.c b/net/core/net-traces.c
 --- a/net/core/net-traces.c
 +++ b/net/core/net-traces.c
-@@ -35,13 +35,11 @@
+@@ -35,14 +35,12 @@
  #include <trace/events/tcp.h>
  #include <trace/events/fib.h>
  #include <trace/events/qdisc.h>
@@ -30,6 +30,7 @@ diff --git a/net/core/net-traces.c b/net/core/net-traces.c
  EXPORT_TRACEPOINT_SYMBOL_GPL(br_fdb_external_learn_add);
  EXPORT_TRACEPOINT_SYMBOL_GPL(fdb_delete);
  EXPORT_TRACEPOINT_SYMBOL_GPL(br_fdb_update);
+ EXPORT_TRACEPOINT_SYMBOL_GPL(br_mdb_full);
 -#endif
  
  #if IS_ENABLED(CONFIG_PAGE_POOL)

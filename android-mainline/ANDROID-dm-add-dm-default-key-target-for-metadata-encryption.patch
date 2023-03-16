@@ -86,7 +86,7 @@ diff --git a/block/blk-crypto-fallback.c b/block/blk-crypto-fallback.c
 diff --git a/drivers/md/Kconfig b/drivers/md/Kconfig
 --- a/drivers/md/Kconfig
 +++ b/drivers/md/Kconfig
-@@ -290,6 +290,27 @@ config DM_CRYPT
+@@ -289,6 +289,27 @@ config DM_CRYPT
  
  	  If unsure, say N.
  

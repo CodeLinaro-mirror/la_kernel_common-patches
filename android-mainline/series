@@ -1,9 +1,9 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 560b80306782a Linux v6.2-2123-g560b80306782a
-# Matches android-mainline 3fbf22de81899 ("ANDROID: Drop CONFIG_LOCALVERSION/KMI_GENERATION from gki_defconfig.")
-# Status: Untested
+# Applies onto upstream 13e574b4941ee Linux v6.2-5794-g13e574b4941ee
+# Matches android-mainline 14d5cd06da48a ("Merge 13e574b4941e ("Merge tag 'spi-v6.3' of git://git.kernel.org/pub/scm/linux/kernel/git/broonie/spi") into android-mainline")
+# Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch
@@ -31,7 +31,6 @@ FROMLIST-kbuild-install-the-modules.order-for-external-modules.patch
 FROMLIST-fuse-give-wakeup-hints-to-the-scheduler.patch
 ANDROID-dma-heap-Let-dma-heap-use-dma_map_attrs-to-map-unmap-iova.patch
 FROMLIST-fs-select-mark-do_select-noinline_for_stack.patch
-UPSTREAM-bpf-add-missing-header-file-include.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 ANDROID-binder-fold-common-setup-of-node_prio.patch

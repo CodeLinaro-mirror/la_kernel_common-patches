@@ -147,7 +147,7 @@ diff --git a/Makefile b/Makefile
 diff --git a/arch/arm64/Makefile b/arch/arm64/Makefile
 --- a/arch/arm64/Makefile
 +++ b/arch/arm64/Makefile
-@@ -166,7 +166,10 @@ else
+@@ -156,7 +156,10 @@ else
  KBUILD_IMAGE	:= $(boot)/vmlinuz.efi
  endif
  
