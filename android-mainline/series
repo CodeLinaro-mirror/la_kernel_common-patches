@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 560b80306782a Linux v6.2-2123-g560b80306782a
-# Matches android-mainline f1af1c747b4a4 ("Merge 560b80306782 ("Merge tag 'timers-core-2023-02-20' of git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip") into android-mainline")
+# Matches android-mainline 2108406321052 ("ANDROID: GKI: Enable MGLRU by default")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
