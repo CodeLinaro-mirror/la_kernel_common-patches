@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream d151e8bea1509 Linux v6.2-6496-gd151e8bea1509
-# Matches android-mainline eff44426d140b ("FROMLIST: staging: greybus: drop loopback test files")
+# Matches android-mainline 2527b21f3323b ("ANDROID: Revert "mm/mmap: introduce dup_vma_anon() helper"")
 # Status: Untested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
