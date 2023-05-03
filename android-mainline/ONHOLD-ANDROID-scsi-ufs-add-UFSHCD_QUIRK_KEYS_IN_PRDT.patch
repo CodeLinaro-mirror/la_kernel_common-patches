@@ -20,8 +20,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  drivers/ufs/core/ufshcd-crypto.h | 16 ++++++++++++++++
  drivers/ufs/core/ufshcd.c        |  1 +
- include/ufs/ufshcd.h             |  7 +++++++
- 3 files changed, 24 insertions(+)
+ 2 files changed, 17 insertions(+)
 
 diff --git a/drivers/ufs/core/ufshcd-crypto.h b/drivers/ufs/core/ufshcd-crypto.h
 --- a/drivers/ufs/core/ufshcd-crypto.h
@@ -59,7 +58,7 @@ diff --git a/drivers/ufs/core/ufshcd-crypto.h b/drivers/ufs/core/ufshcd-crypto.h
 diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
 --- a/drivers/ufs/core/ufshcd.c
 +++ b/drivers/ufs/core/ufshcd.c
-@@ -5301,6 +5301,7 @@ static void ufshcd_release_scsi_cmd(struct ufs_hba *hba,
+@@ -5391,6 +5391,7 @@ static void ufshcd_release_scsi_cmd(struct ufs_hba *hba,
  	struct scsi_cmnd *cmd = lrbp->cmd;
  
  	scsi_dma_unmap(cmd);
@@ -67,20 +66,3 @@ diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
  	lrbp->cmd = NULL;	/* Mark the command as completed. */
  	ufshcd_release(hba);
  	ufshcd_clk_scaling_update_busy(hba);
-diff --git a/include/ufs/ufshcd.h b/include/ufs/ufshcd.h
---- a/include/ufs/ufshcd.h
-+++ b/include/ufs/ufshcd.h
-@@ -600,6 +600,13 @@ enum ufshcd_quirks {
- 	 * breaks the HCE sequence if used.
- 	 */
- 	UFSHCD_QUIRK_BROKEN_CRYPTO_ENABLE		= 1 << 21,
-+
-+	/*
-+	 * This quirk needs to be enabled if the host controller requires that
-+	 * the PRDT be cleared after each encrypted request because encryption
-+	 * keys were stored in it.
-+	 */
-+	UFSHCD_QUIRK_KEYS_IN_PRDT			= 1 << 22,
- };
- 
- enum ufshcd_caps {

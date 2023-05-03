@@ -27,11 +27,13 @@ Change-Id: Icd07b5e475555ef3eaa0ae9e18a1ae9a4b981679
 Signed-off-by: Eric Biggers <ebiggers@google.com>
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
- drivers/android/vendor_hooks.c |  3 ++
- drivers/ufs/core/ufs-sysfs.c   |  6 +++-
- drivers/ufs/core/ufshcd.c      | 28 +++++++++++++++--
- include/trace/hooks/ufshcd.h   | 55 ++++++++++++++++++++++++++++++++++
- 4 files changed, 89 insertions(+), 3 deletions(-)
+ drivers/android/vendor_hooks.c   |  3 ++
+ drivers/ufs/core/ufs-sysfs.c     |  6 +++-
+ drivers/ufs/core/ufshcd-crypto.h |  2 +-
+ drivers/ufs/core/ufshcd.c        | 28 ++++++++++++++--
+ include/trace/hooks/ufshcd.h     | 55 ++++++++++++++++++++++++++++++++
+ include/ufs/ufshcd.h             |  6 ++++
+ 6 files changed, 96 insertions(+), 4 deletions(-)
  create mode 100644 include/trace/hooks/ufshcd.h
 
 diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
@@ -73,6 +75,18 @@ diff --git a/drivers/ufs/core/ufs-sysfs.c b/drivers/ufs/core/ufs-sysfs.c
  }
  
  void ufs_sysfs_remove_nodes(struct device *dev)
+diff --git a/drivers/ufs/core/ufshcd-crypto.h b/drivers/ufs/core/ufshcd-crypto.h
+--- a/drivers/ufs/core/ufshcd-crypto.h
++++ b/drivers/ufs/core/ufshcd-crypto.h
+@@ -47,7 +47,7 @@ static inline void ufshcd_crypto_clear_prdt(struct ufs_hba *hba,
+ 		return;
+ 
+ 	memzero_explicit(lrbp->ucd_prdt_ptr,
+-			 hba->sg_entry_size * scsi_sg_count(lrbp->cmd));
++			 ufshcd_sg_entry_size(hba) * scsi_sg_count(lrbp->cmd));
+ }
+ 
+ bool ufshcd_crypto_enable(struct ufs_hba *hba);
 diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
 --- a/drivers/ufs/core/ufshcd.c
 +++ b/drivers/ufs/core/ufshcd.c
@@ -86,7 +100,7 @@ diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
  #define UFSHCD_ENABLE_INTRS	(UTP_TRANSFER_REQ_COMPL |\
  				 UTP_TASK_REQ_COMPL |\
  				 UFSHCD_ERROR_MASK)
-@@ -346,6 +349,8 @@ static void ufshcd_add_tm_upiu_trace(struct ufs_hba *hba, unsigned int tag,
+@@ -382,6 +385,8 @@ static void ufshcd_add_tm_upiu_trace(struct ufs_hba *hba, unsigned int tag,
  {
  	struct utp_task_req_desc *descp = &hba->utmrdl_base_addr[tag];
  
@@ -95,7 +109,7 @@ diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
  	if (!trace_ufshcd_upiu_enabled())
  		return;
  
-@@ -367,6 +372,8 @@ static void ufshcd_add_uic_command_trace(struct ufs_hba *hba,
+@@ -403,6 +408,8 @@ static void ufshcd_add_uic_command_trace(struct ufs_hba *hba,
  {
  	u32 cmd;
  
@@ -104,7 +118,7 @@ diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
  	if (!trace_ufshcd_uic_command_enabled())
  		return;
  
-@@ -2147,6 +2154,7 @@ void ufshcd_send_command(struct ufs_hba *hba, unsigned int task_tag)
+@@ -2201,6 +2208,7 @@ void ufshcd_send_command(struct ufs_hba *hba, unsigned int task_tag,
  	lrbp->issue_time_stamp_local_clock = local_clock();
  	lrbp->compl_time_stamp = ktime_set(0, 0);
  	lrbp->compl_time_stamp_local_clock = 0;
@@ -112,17 +126,16 @@ diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
  	ufshcd_add_command_trace(hba, task_tag, UFS_CMD_SEND);
  	ufshcd_clk_scaling_start_busy(hba);
  	if (unlikely(ufshcd_should_inform_monitor(hba, lrbp)))
-@@ -2410,6 +2418,7 @@ static int ufshcd_map_sg(struct ufs_hba *hba, struct ufshcd_lrb *lrbp)
- 	struct scsi_cmnd *cmd;
- 	int sg_segments;
- 	int i;
+@@ -2527,13 +2535,16 @@ static int ufshcd_map_sg(struct ufs_hba *hba, struct ufshcd_lrb *lrbp)
+ {
+ 	struct scsi_cmnd *cmd = lrbp->cmd;
+ 	int sg_segments = scsi_dma_map(cmd);
 +	int err;
  
- 	cmd = lrbp->cmd;
- 	sg_segments = scsi_dma_map(cmd);
-@@ -2448,7 +2457,9 @@ static int ufshcd_map_sg(struct ufs_hba *hba, struct ufshcd_lrb *lrbp)
- 		lrbp->utr_descriptor_ptr->prd_table_length = 0;
- 	}
+ 	if (sg_segments < 0)
+ 		return sg_segments;
+ 
+ 	ufshcd_sgl_to_prdt(hba, lrbp, sg_segments, scsi_sglist(cmd));
  
 -	return 0;
 +	err = 0;
@@ -131,7 +144,7 @@ diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
  }
  
  /**
-@@ -2836,6 +2847,14 @@ static int ufshcd_queuecommand(struct Scsi_Host *host, struct scsi_cmnd *cmd)
+@@ -2925,6 +2936,14 @@ static int ufshcd_queuecommand(struct Scsi_Host *host, struct scsi_cmnd *cmd)
  
  	ufshcd_prepare_lrbp_crypto(scsi_cmd_to_rq(cmd), lrbp);
  
@@ -146,23 +159,23 @@ diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
  	lrbp->req_abort_skip = false;
  
  	ufshpb_prep(hba, lrbp);
-@@ -5325,6 +5344,7 @@ static void __ufshcd_transfer_req_compl(struct ufs_hba *hba,
- 		lrbp->compl_time_stamp_local_clock = local_clock();
- 		cmd = lrbp->cmd;
- 		if (cmd) {
+@@ -5413,6 +5432,7 @@ void ufshcd_compl_one_cqe(struct ufs_hba *hba, int task_tag,
+ 	lrbp->compl_time_stamp = ktime_get();
+ 	cmd = lrbp->cmd;
+ 	if (cmd) {
++		trace_android_vh_ufs_compl_command(hba, lrbp);
+ 		if (unlikely(ufshcd_should_inform_monitor(hba, lrbp)))
+ 			ufshcd_update_monitor(hba, lrbp);
+ 		ufshcd_add_command_trace(hba, task_tag, UFS_CMD_COMP);
+@@ -5424,6 +5444,7 @@ void ufshcd_compl_one_cqe(struct ufs_hba *hba, int task_tag,
+ 		   lrbp->command_type == UTP_CMD_TYPE_UFS_STORAGE) {
+ 		if (hba->dev_cmd.complete) {
+ 			hba->dev_cmd.cqe = cqe;
 +			trace_android_vh_ufs_compl_command(hba, lrbp);
- 			if (unlikely(ufshcd_should_inform_monitor(hba, lrbp)))
- 				ufshcd_update_monitor(hba, lrbp);
- 			ufshcd_add_command_trace(hba, index, UFS_CMD_COMP);
-@@ -5335,6 +5355,7 @@ static void __ufshcd_transfer_req_compl(struct ufs_hba *hba,
- 		} else if (lrbp->command_type == UTP_CMD_TYPE_DEV_MANAGE ||
- 			lrbp->command_type == UTP_CMD_TYPE_UFS_STORAGE) {
- 			if (hba->dev_cmd.complete) {
-+				trace_android_vh_ufs_compl_command(hba, lrbp);
- 				ufshcd_add_command_trace(hba, index,
- 							 UFS_DEV_COMP);
- 				complete(hba->dev_cmd.complete);
-@@ -6541,6 +6562,8 @@ static irqreturn_t ufshcd_check_errors(struct ufs_hba *hba, u32 intr_status)
+ 			ufshcd_add_command_trace(hba, task_tag, UFS_DEV_COMP);
+ 			complete(hba->dev_cmd.complete);
+ 			ufshcd_clk_scaling_update_busy(hba);
+@@ -6649,6 +6670,8 @@ static irqreturn_t ufshcd_check_errors(struct ufs_hba *hba, u32 intr_status)
  		queue_eh_work = true;
  	}
  
@@ -171,7 +184,7 @@ diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
  	if (queue_eh_work) {
  		/*
  		 * update the transfer error masks to sticky bits, let's do this
-@@ -9900,7 +9923,8 @@ int ufshcd_init(struct ufs_hba *hba, void __iomem *mmio_base, unsigned int irq)
+@@ -10338,7 +10361,8 @@ int ufshcd_init(struct ufs_hba *hba, void __iomem *mmio_base, unsigned int irq)
  	ufshcd_set_ufs_dev_active(hba);
  
  	async_schedule(ufshcd_async_scan, hba);
@@ -241,3 +254,19 @@ new file mode 100644
 +#endif /* _TRACE_HOOK_UFSHCD_H */
 +/* This part must be outside protection */
 +#include <trace/define_trace.h>
+diff --git a/include/ufs/ufshcd.h b/include/ufs/ufshcd.h
+--- a/include/ufs/ufshcd.h
++++ b/include/ufs/ufshcd.h
+@@ -610,6 +610,12 @@ enum ufshcd_quirks {
+ 	 * auto-hibernate capability but it's FASTAUTO only.
+ 	 */
+ 	UFSHCD_QUIRK_HIBERN_FASTAUTO			= 1 << 18,
++
++	/*
++	 * This quirk needs to be enabled if the host controller needs
++	 * to reinit the device after switching to maximum gear.
++	 */
++	UFSHCD_QUIRK_REINIT_AFTER_MAX_GEAR_SWITCH       = 1 << 19,
+ };
+ 
+ enum ufshcd_android_quirks {

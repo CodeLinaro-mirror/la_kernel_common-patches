@@ -1,14 +1,13 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 6861eaf79155f Linux v6.2-6328-g6861eaf79155f
-# Matches android-mainline 6336a9a84b20e ("ANDROID: ufs: core: move Android quirks into separate field")
+# Applies onto upstream 8762069330316 Linux v6.2-6487-g8762069330316
+# Matches android-mainline 7cfd3fc3dbeea ("Merge 876206933031 ("Merge tag 'scsi-misc' of git://git.kernel.org/pub/scm/linux/kernel/git/jejb/scsi") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch
 Revert-of-unittest-Disable-new-dtc-node_name_vs_property_name-and-interrupt_map-warnings.patch
-Revert-scsi-ufs-core-Add-a-compile-time-structure-size-check.patch
 Revert-staging-remove-ashmem.patch
 ANDROID-Revert-perf-core-Use-static_call-to-optimize-perf_guest_info_callbacks.patch
 ANDROID-Revert-io_uring-use-iter_ubuf-for-single-range-imports.patch
@@ -114,7 +113,6 @@ _____ANNOTATION-sound-changes_____.patch
 ANDROID-SoC-core-Introduce-macro-SOC_SINGLE_MULTI_EXT.patch
 _____ANNOTATION-UFS-driver-changes_____.patch
 ONHOLD-ANDROID-scsi-ufs-add-UFSHCD_QUIRK_BROKEN_CRYPTO_ENABLE.patch
-ONHOLD-ANDROID-scsi-ufs-allow-ufs-variants-to-override-sg-entry-size.patch
 ONHOLD-ANDROID-scsi-ufs-add-UFSHCD_QUIRK_KEYS_IN_PRDT.patch
 ANDROID-scsi-ufs-allow-overriding-the-blk_crypto_profile.patch
 ANDROID-ufs-core-move-Android-quirks-into-separate-field.patch

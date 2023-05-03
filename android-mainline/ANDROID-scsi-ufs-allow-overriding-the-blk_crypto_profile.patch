@@ -25,8 +25,7 @@ Signed-off-by: Eric Biggers <ebiggers@google.com>
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  drivers/ufs/core/ufshcd-crypto.c | 10 +++++++---
- include/ufs/ufshcd.h             |  9 +++++++++
- 2 files changed, 16 insertions(+), 3 deletions(-)
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
 diff --git a/drivers/ufs/core/ufshcd-crypto.c b/drivers/ufs/core/ufshcd-crypto.c
 --- a/drivers/ufs/core/ufshcd-crypto.c
@@ -55,22 +54,3 @@ diff --git a/drivers/ufs/core/ufshcd-crypto.c b/drivers/ufs/core/ufshcd-crypto.c
  }
  
  void ufshcd_crypto_register(struct ufs_hba *hba, struct request_queue *q)
-diff --git a/include/ufs/ufshcd.h b/include/ufs/ufshcd.h
---- a/include/ufs/ufshcd.h
-+++ b/include/ufs/ufshcd.h
-@@ -594,6 +594,15 @@ enum ufshcd_quirks {
- 	 */
- 	UFSHCD_QUIRK_HIBERN_FASTAUTO			= 1 << 18,
- 
-+	/*
-+	 * This quirk needs to be enabled if the host controller supports inline
-+	 * encryption, but it needs to initialize the crypto capabilities in a
-+	 * nonstandard way and/or it needs to override blk_crypto_ll_ops.  If
-+	 * enabled, the standard code won't initialize the blk_crypto_profile;
-+	 * ufs_hba_variant_ops::init() must do it instead.
-+	 */
-+	UFSHCD_QUIRK_CUSTOM_CRYPTO_PROFILE		= 1 << 20,
-+
- 	/*
- 	 * This quirk needs to be enabled if the host controller supports inline
- 	 * encryption, but the CRYPTO_GENERAL_ENABLE bit is not implemented and
