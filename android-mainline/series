@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 8762069330316 Linux v6.2-6487-g8762069330316
-# Matches android-mainline 7cfd3fc3dbeea ("Merge 876206933031 ("Merge tag 'scsi-misc' of git://git.kernel.org/pub/scm/linux/kernel/git/jejb/scsi") into android-mainline")
+# Matches android-mainline 87828770b9480 ("ANDROID: incremental fs: Evict inodes before freeing mount data")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
