@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 13e574b4941ee Linux v6.2-5794-g13e574b4941ee
-# Matches android-mainline 14d5cd06da48a ("Merge 13e574b4941e ("Merge tag 'spi-v6.3' of git://git.kernel.org/pub/scm/linux/kernel/git/broonie/spi") into android-mainline")
+# Matches android-mainline 8283cb5b7d377 ("ANDROID: gki_config: use DWARFv5 rather than DWARFv4")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -31,6 +31,7 @@ FROMLIST-kbuild-install-the-modules.order-for-external-modules.patch
 FROMLIST-fuse-give-wakeup-hints-to-the-scheduler.patch
 ANDROID-dma-heap-Let-dma-heap-use-dma_map_attrs-to-map-unmap-iova.patch
 FROMLIST-fs-select-mark-do_select-noinline_for_stack.patch
+UPSTREAM-cpuidle-dt-Push-RCU-idle-into-driver.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 ANDROID-binder-fold-common-setup-of-node_prio.patch
@@ -62,7 +63,6 @@ NOUPSTREAM-ANDROID-sched-core-Add-a-latency-sensitive-flag-to-uclamp.patch
 NOUPSTREAM-ANDROID-sched-Allow-EAS-without-schedutil.patch
 NOUPSTREAM-ANDROID-trace-sched-add-sched-blocked-tracepoint-which-dumps-out-context-of-sleep.patch
 NOUPSTREAM-ANDROID-sched-Track-wake_q-length.patch
-ANDROID-sched-rt-Add-support-for-rt-sync-wakeups.patch
 ANDROID-add-kernel-sched-android.h.patch
 ANDROID-sched-Re-enable-removed-from-mainline-support-required-for-CPU-Pause.patch
 _____ANNOTATION-uid_sys_stats-support_____.patch
@@ -98,6 +98,7 @@ ANDROID-staging-add-debug-kinfo-driver.patch
 ANDROID-media-increase-video-max-frame-number.patch
 SUBMIT-ANDROID-Make-vsock-virtio-packet-buff-size-configurable.patch
 ANDROID-GKI-Disable-KUnit-built-in-testing.patch
+ANDROID-gpiolib-of-add-a-quirk-for-legacy-names-in-max77759_charger.patch
 _____ANNOTATION-tty-changes_____.patch
 ANDROID-tty-hvc_dcc-Add-parameter-to-enable-DCC.patch
 ANDROID-Add-more-hvc-devices-for-virtio-console.patch
