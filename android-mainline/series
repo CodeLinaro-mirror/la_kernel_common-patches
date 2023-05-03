@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream d151e8bea1509 Linux v6.2-6496-gd151e8bea1509
-# Matches android-mainline 2527b21f3323b ("ANDROID: Revert "mm/mmap: introduce dup_vma_anon() helper"")
+# Matches android-mainline 4a51b53e719f4 ("ANDROID: remove CONFIG_DEBUG_PREEMPT from arm64 gki_defconfig")
 # Status: Untested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
