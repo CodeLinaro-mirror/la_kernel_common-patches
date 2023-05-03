@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream d151e8bea1509 Linux v6.2-6496-gd151e8bea1509
-# Matches android-mainline 2241118520e68 ("Merge d151e8bea150 ("Merge tag 'iomap-6.3-merge-1' of git://git.kernel.org/pub/scm/fs/xfs/xfs-linux") into android-mainline")
+# Matches android-mainline d7eda3e7310a7 ("FROMLIST: wifi: cfg80211: Partial revert "wifi: cfg80211: Fix use after free for wext"")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -31,6 +31,7 @@ FROMLIST-fuse-give-wakeup-hints-to-the-scheduler.patch
 ANDROID-dma-heap-Let-dma-heap-use-dma_map_attrs-to-map-unmap-iova.patch
 FROMLIST-fs-select-mark-do_select-noinline_for_stack.patch
 UPSTREAM-cpuidle-dt-Push-RCU-idle-into-driver.patch
+FROMLIST-wifi-cfg80211-Partial-revert-wifi-cfg80211-Fix-use-after-free-for-wext.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 ANDROID-binder-fold-common-setup-of-node_prio.patch

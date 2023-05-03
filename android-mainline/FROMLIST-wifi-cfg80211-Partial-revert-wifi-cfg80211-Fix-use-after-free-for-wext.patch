@@ -1,0 +1,39 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Hector Martin <marcan@marcan.st>
+Date: Sat, 11 Mar 2023 23:19:14 +0900
+Subject: FROMLIST: wifi: cfg80211: Partial revert "wifi: cfg80211: Fix use
+ after free for wext"
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+This reverts part of commit 015b8cc5e7c4 ("wifi: cfg80211: Fix use after
+free for wext")
+
+This commit broke WPA offload by unconditionally clearing the crypto
+modes for non-WEP connections. Drop that part of the patch.
+
+Fixes: 015b8cc5e7c4 ("wifi: cfg80211: Fix use after free for wext")
+Cc: stable@vger.kernel.org
+Link: https://lore.kernel.org/linux-wireless/ZAx0TWRBlGfv7pNl@kroah.com/T/#m11e6e0915ab8fa19ce8bc9695ab288c0fe018edf
+Change-Id: I05ed0df12b6cc89a78ca9fad49385e98ed39fa3f
+Signed-off-by: Hector Martin <marcan@marcan.st>
+Bug: 277028065
+Link: https://lore.kernel.org/all/20230311141914.24444-1-marcan@marcan.st/
+Signed-off-by: André Draszik <draszik@google.com>
+---
+ net/wireless/sme.c | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/net/wireless/sme.c b/net/wireless/sme.c
+--- a/net/wireless/sme.c
++++ b/net/wireless/sme.c
+@@ -1500,8 +1500,6 @@ int cfg80211_connect(struct cfg80211_registered_device *rdev,
+ 		connect->key = NULL;
+ 		connect->key_len = 0;
+ 		connect->key_idx = 0;
+-		connect->crypto.cipher_group = 0;
+-		connect->crypto.n_ciphers_pairwise = 0;
+ 	}
+ 
+ 	wdev->connect_keys = connkeys;
