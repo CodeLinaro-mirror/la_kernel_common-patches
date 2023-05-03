@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 13e574b4941ee Linux v6.2-5794-g13e574b4941ee
-# Matches android-mainline 8283cb5b7d377 ("ANDROID: gki_config: use DWARFv5 rather than DWARFv4")
+# Applies onto upstream 6861eaf79155f Linux v6.2-6328-g6861eaf79155f
+# Matches android-mainline be5c52ae1f625 ("Merge 6861eaf79155 ("Merge tag 'ata-6.3-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/dlemoal/libata") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
