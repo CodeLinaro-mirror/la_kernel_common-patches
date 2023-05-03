@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 6861eaf79155f Linux v6.2-6328-g6861eaf79155f
-# Matches android-mainline be5c52ae1f625 ("Merge 6861eaf79155 ("Merge tag 'ata-6.3-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/dlemoal/libata") into android-mainline")
+# Matches android-mainline 6336a9a84b20e ("ANDROID: ufs: core: move Android quirks into separate field")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -117,6 +117,8 @@ ONHOLD-ANDROID-scsi-ufs-add-UFSHCD_QUIRK_BROKEN_CRYPTO_ENABLE.patch
 ONHOLD-ANDROID-scsi-ufs-allow-ufs-variants-to-override-sg-entry-size.patch
 ONHOLD-ANDROID-scsi-ufs-add-UFSHCD_QUIRK_KEYS_IN_PRDT.patch
 ANDROID-scsi-ufs-allow-overriding-the-blk_crypto_profile.patch
+ANDROID-ufs-core-move-Android-quirks-into-separate-field.patch
+FIXME-ufs-Merge-error-relating-to-ufshcd_read_desc_param.patch
 _____ANNOTATION-block-changes_____.patch
 ANDROID-block-add-basic-hardware-wrapped-key-support.patch
 ANDROID-fscrypt-add-support-for-hardware-wrapped-keys.patch
@@ -209,4 +211,3 @@ NOUPSTREAM-ANDROID-Kleaf-Bazel-based-GKI-kernel-build.patch
 NOUPSTREAM-ANDROID-build.config.-file-hierarchy.patch
 NOUPSTREAM-ANDROID-gki_defconfigs.patch
 _____ANNOTATION-remove-ANNOTATIONS-file_____.patch
-FIXME-ufs-Merge-error-relating-to-ufshcd_read_desc_param.patch
