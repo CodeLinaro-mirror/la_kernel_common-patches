@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 4b8c673b761e7 Linux v6.2-12320-g4b8c673b761e7
-# Matches android-mainline 171ace325c6c5 ("Revert "ANDROID: cpufreq: Add a restricted vendor hook for freq transition"")
+# Matches android-mainline 8fcaab935644b ("ANDROID: uid_sys_stat: split the global lock uid_lock to the fine-grained locks for each hlist in hash_table.")
 # Status: Untested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
