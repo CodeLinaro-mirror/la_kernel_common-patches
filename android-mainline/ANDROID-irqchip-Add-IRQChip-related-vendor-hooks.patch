@@ -25,7 +25,7 @@ Signed-off-by: Guru Das Srinagesh <quic_gurus@quicinc.com>
 diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
 --- a/drivers/android/vendor_hooks.c
 +++ b/drivers/android/vendor_hooks.c
-@@ -32,6 +32,8 @@
+@@ -31,6 +31,8 @@
  #include <trace/hooks/module.h>
  #include <trace/hooks/selinux.h>
  #include <trace/hooks/syscall_check.h>
@@ -34,7 +34,7 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
  
  /*
   * Export tracepoints that act as a bare tracehook (ie: have no trace event
-@@ -91,4 +93,6 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_set_module_permit_after_init);
+@@ -85,4 +87,6 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_set_module_permit_after_init);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_selinux_is_initialized);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_check_mmap_file);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_check_file_open);

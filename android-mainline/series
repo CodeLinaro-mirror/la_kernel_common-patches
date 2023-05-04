@@ -2,8 +2,8 @@
 # android-mainline patches
 #
 # Applies onto upstream 4b8c673b761e7 Linux v6.2-12320-g4b8c673b761e7
-# Matches android-mainline adf7c9a80241b ("Merge 4b8c673b761e ("Merge tag 'media/v6.3-1' of git://git.kernel.org/pub/scm/linux/kernel/git/mchehab/linux-media") into android-mainline")
-# Status: Tested
+# Matches android-mainline 171ace325c6c5 ("Revert "ANDROID: cpufreq: Add a restricted vendor hook for freq transition"")
+# Status: Untested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch

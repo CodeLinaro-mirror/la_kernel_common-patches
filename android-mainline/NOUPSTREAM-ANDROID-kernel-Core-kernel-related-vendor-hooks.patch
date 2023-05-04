@@ -53,31 +53,28 @@ Signed-off-by: JianMin Liu <jian-min.liu@mediatek.com>
 Change-Id: I007a5e26f3db2adaeaf4e5ccea414ce7abfa83b8
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
- drivers/android/vendor_hooks.c      | 72 +++++++++++++----------------
- include/trace/hooks/cgroup.h        | 37 +++++++++++++++
- include/trace/hooks/creds.h         | 34 ++++++++++++++
- include/trace/hooks/epoch.h         | 23 +++++++++
- include/trace/hooks/module.h        | 32 +++++++++++++
+ drivers/android/vendor_hooks.c      | 67 +++++++++++------------------
+ include/trace/hooks/cgroup.h        | 37 ++++++++++++++++
+ include/trace/hooks/epoch.h         | 23 ++++++++++
+ include/trace/hooks/module.h        | 32 ++++++++++++++
  include/trace/hooks/printk.h        | 19 ++++++++
  include/trace/hooks/sched.h         |  4 ++
- include/trace/hooks/sys.h           | 17 +++++++
- include/trace/hooks/syscall_check.h |  5 ++
- include/trace/hooks/wqlockup.h      | 20 ++++++++
+ include/trace/hooks/sys.h           | 17 ++++++++
+ include/trace/hooks/syscall_check.h |  5 +++
+ include/trace/hooks/wqlockup.h      | 20 +++++++++
  kernel/bpf/syscall.c                |  4 ++
  kernel/cgroup/cgroup-v1.c           |  2 +
  kernel/cgroup/cgroup.c              |  4 ++
- kernel/cred.c                       |  6 +++
- kernel/module/main.c                | 10 ++++
+ kernel/module/main.c                | 10 +++++
  kernel/printk/printk.c              |  8 ++++
  kernel/sched/vendor_hooks.c         |  1 -
  kernel/sys.c                        |  3 ++
  kernel/time/sched_clock.c           |  3 ++
  kernel/time/tick-common.c           |  2 +
- kernel/time/tick-sched.c            |  5 +-
- kernel/workqueue.c                  |  5 ++
- 22 files changed, 273 insertions(+), 43 deletions(-)
+ kernel/time/tick-sched.c            |  5 ++-
+ kernel/workqueue.c                  |  5 +++
+ 20 files changed, 228 insertions(+), 43 deletions(-)
  create mode 100644 include/trace/hooks/cgroup.h
- create mode 100644 include/trace/hooks/creds.h
  create mode 100644 include/trace/hooks/epoch.h
  create mode 100644 include/trace/hooks/module.h
  create mode 100644 include/trace/hooks/printk.h
@@ -87,7 +84,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
 --- a/drivers/android/vendor_hooks.c
 +++ b/drivers/android/vendor_hooks.c
-@@ -11,60 +11,50 @@
+@@ -11,60 +11,45 @@
  #include <linux/tracepoint.h>
  
  #include <trace/hooks/mpam.h>
@@ -101,7 +98,6 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
  #include <trace/hooks/iommu.h>
 +#include <trace/hooks/net.h>
  #include <trace/hooks/vmscan.h>
-+#include <trace/hooks/creds.h>
 +#include <trace/hooks/module.h>
  #include <trace/hooks/syscall_check.h>
  
@@ -165,10 +161,6 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
 -EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_enqueue_task_fair);
 -EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_dequeue_task_fair);
 -EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_set_cpus_allowed_by_task);
-+EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_commit_creds);
-+EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_exit_creds);
-+EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_override_creds);
-+EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_revert_creds);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_set_module_core_rw_nx);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_set_module_init_rw_nx);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_set_module_permit_before_init);
@@ -220,45 +212,6 @@ new file mode 100644
 +	TP_ARGS(css), 1);
 +#endif
 +
-+#include <trace/define_trace.h>
-diff --git a/include/trace/hooks/creds.h b/include/trace/hooks/creds.h
-new file mode 100644
---- /dev/null
-+++ b/include/trace/hooks/creds.h
-@@ -0,0 +1,34 @@
-+/* SPDX-License-Identifier: GPL-2.0 */
-+#undef TRACE_SYSTEM
-+#define TRACE_SYSTEM creds
-+
-+#define TRACE_INCLUDE_PATH trace/hooks
-+#if !defined(_TRACE_HOOK_CREDS_H) || defined(TRACE_HEADER_MULTI_READ)
-+#define _TRACE_HOOK_CREDS_H
-+#include <linux/tracepoint.h>
-+#include <trace/hooks/vendor_hooks.h>
-+/*
-+ * Following tracepoints are not exported in tracefs and provide a
-+ * mechanism for vendor modules to hook and extend functionality
-+ */
-+struct cred;
-+struct task_struct;
-+DECLARE_RESTRICTED_HOOK(android_rvh_commit_creds,
-+	TP_PROTO(const struct task_struct *task, const struct cred *new),
-+	TP_ARGS(task, new), 1);
-+
-+DECLARE_RESTRICTED_HOOK(android_rvh_exit_creds,
-+	TP_PROTO(const struct task_struct *task, const struct cred *cred),
-+	TP_ARGS(task, cred), 1);
-+
-+DECLARE_RESTRICTED_HOOK(android_rvh_override_creds,
-+	TP_PROTO(const struct task_struct *task, const struct cred *new),
-+	TP_ARGS(task, new), 1);
-+
-+DECLARE_RESTRICTED_HOOK(android_rvh_revert_creds,
-+	TP_PROTO(const struct task_struct *task, const struct cred *old),
-+	TP_ARGS(task, old), 1);
-+
-+#endif /* _TRACE_HOOK_CREDS_H */
-+/* This part must be outside protection */
 +#include <trace/define_trace.h>
 diff --git a/include/trace/hooks/epoch.h b/include/trace/hooks/epoch.h
 new file mode 100644
@@ -491,50 +444,6 @@ diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
  				ss->attach(tset);
  			}
  		} while_each_subsys_mask();
-diff --git a/kernel/cred.c b/kernel/cred.c
---- a/kernel/cred.c
-+++ b/kernel/cred.c
-@@ -17,6 +17,8 @@
- #include <linux/cn_proc.h>
- #include <linux/uidgid.h>
- 
-+#include <trace/hooks/creds.h>
-+
- #if 0
- #define kdebug(FMT, ...)						\
- 	printk("[%-5.5s%5u] " FMT "\n",					\
-@@ -181,6 +183,7 @@ void exit_creds(struct task_struct *tsk)
- 	key_put(tsk->cached_requested_key);
- 	tsk->cached_requested_key = NULL;
- #endif
-+	trace_android_rvh_exit_creds(tsk, cred);
- }
- 
- /**
-@@ -499,6 +502,7 @@ int commit_creds(struct cred *new)
- 		inc_rlimit_ucounts(new->ucounts, UCOUNT_RLIMIT_NPROC, 1);
- 	rcu_assign_pointer(task->real_cred, new);
- 	rcu_assign_pointer(task->cred, new);
-+	trace_android_rvh_commit_creds(task, new);
- 	if (new->user != old->user || new->user_ns != old->user_ns)
- 		dec_rlimit_ucounts(old->ucounts, UCOUNT_RLIMIT_NPROC, 1);
- 	alter_cred_subscribers(old, -2);
-@@ -576,6 +580,7 @@ const struct cred *override_creds(const struct cred *new)
- 	get_new_cred((struct cred *)new);
- 	alter_cred_subscribers(new, 1);
- 	rcu_assign_pointer(current->cred, new);
-+	trace_android_rvh_override_creds(current, new);
- 	alter_cred_subscribers(old, -1);
- 
- 	kdebug("override_creds() = %p{%d,%d}", old,
-@@ -604,6 +609,7 @@ void revert_creds(const struct cred *old)
- 	validate_creds(override);
- 	alter_cred_subscribers(old, 1);
- 	rcu_assign_pointer(current->cred, old);
-+	trace_android_rvh_revert_creds(current, old);
- 	alter_cred_subscribers(override, -1);
- 	put_cred(override);
- }
 diff --git a/kernel/module/main.c b/kernel/module/main.c
 --- a/kernel/module/main.c
 +++ b/kernel/module/main.c

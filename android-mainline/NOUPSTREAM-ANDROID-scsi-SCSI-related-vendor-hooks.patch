@@ -39,7 +39,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
 --- a/drivers/android/vendor_hooks.c
 +++ b/drivers/android/vendor_hooks.c
-@@ -58,6 +58,9 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_ufs_send_command);
+@@ -57,6 +57,9 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_ufs_send_command);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_ufs_compl_command);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_cgroup_set_task);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_syscall_prctl_finished);
