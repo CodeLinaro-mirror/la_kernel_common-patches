@@ -33,7 +33,7 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
 diff --git a/drivers/iommu/dma-iommu.c b/drivers/iommu/dma-iommu.c
 --- a/drivers/iommu/dma-iommu.c
 +++ b/drivers/iommu/dma-iommu.c
-@@ -28,6 +28,7 @@
+@@ -29,6 +29,7 @@
  #include <linux/spinlock.h>
  #include <linux/swiotlb.h>
  #include <linux/vmalloc.h>
@@ -41,7 +41,7 @@ diff --git a/drivers/iommu/dma-iommu.c b/drivers/iommu/dma-iommu.c
  
  #include "dma-iommu.h"
  
-@@ -651,6 +652,8 @@ static dma_addr_t iommu_dma_alloc_iova(struct iommu_domain *domain,
+@@ -654,6 +655,8 @@ static dma_addr_t iommu_dma_alloc_iova(struct iommu_domain *domain,
  		iova = alloc_iova_fast(iovad, iova_len, dma_limit >> shift,
  				       true);
  
@@ -50,7 +50,7 @@ diff --git a/drivers/iommu/dma-iommu.c b/drivers/iommu/dma-iommu.c
  	return (dma_addr_t)iova << shift;
  }
  
-@@ -669,6 +672,8 @@ static void iommu_dma_free_iova(struct iommu_dma_cookie *cookie,
+@@ -672,6 +675,8 @@ static void iommu_dma_free_iova(struct iommu_dma_cookie *cookie,
  	else
  		free_iova_fast(iovad, iova_pfn(iovad, iova),
  				size >> iova_shift(iovad));
