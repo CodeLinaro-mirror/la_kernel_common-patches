@@ -44,7 +44,7 @@ diff --git a/Makefile b/Makefile
  endif
  
  ifneq ($(dtstree),)
-@@ -2062,7 +2064,9 @@ $(clean-dirs):
+@@ -2069,7 +2071,9 @@ $(clean-dirs):
  
  clean: $(clean-dirs)
  	$(call cmd,rmfiles)
