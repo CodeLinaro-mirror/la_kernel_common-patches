@@ -17,11 +17,11 @@ Change-Id: I2fb83d3e00f914feb4548136ad7fd3224aa674d8
 diff --git a/arch/riscv/Kconfig b/arch/riscv/Kconfig
 --- a/arch/riscv/Kconfig
 +++ b/arch/riscv/Kconfig
-@@ -94,6 +94,7 @@ config RISCV
+@@ -96,6 +96,7 @@ config RISCV
  	select HAVE_DEBUG_KMEMLEAK
  	select HAVE_DMA_CONTIGUOUS if MMU
  	select HAVE_EBPF_JIT if MMU
 +	select HAVE_EFFICIENT_UNALIGNED_ACCESS
+ 	select HAVE_FUNCTION_ARG_ACCESS_API
  	select HAVE_FUNCTION_ERROR_INJECTION
  	select HAVE_GCC_PLUGINS
- 	select HAVE_GENERIC_VDSO if MMU && 64BIT
