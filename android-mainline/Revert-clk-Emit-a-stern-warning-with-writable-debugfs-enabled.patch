@@ -20,7 +20,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 diff --git a/drivers/clk/clk.c b/drivers/clk/clk.c
 --- a/drivers/clk/clk.c
 +++ b/drivers/clk/clk.c
-@@ -3592,24 +3592,6 @@ static int __init clk_debug_init(void)
+@@ -3603,24 +3603,6 @@ static int __init clk_debug_init(void)
  {
  	struct clk_core *core;
  
