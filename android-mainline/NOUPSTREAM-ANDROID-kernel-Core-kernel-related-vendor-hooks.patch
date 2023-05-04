@@ -538,7 +538,7 @@ diff --git a/kernel/cred.c b/kernel/cred.c
 diff --git a/kernel/module/main.c b/kernel/module/main.c
 --- a/kernel/module/main.c
 +++ b/kernel/module/main.c
-@@ -60,6 +60,9 @@
+@@ -61,6 +61,9 @@
  #define CREATE_TRACE_POINTS
  #include <trace/events/module.h>
  
@@ -548,7 +548,7 @@ diff --git a/kernel/module/main.c b/kernel/module/main.c
  /*
   * Mutex protects:
   * 1) List of modules (also safely readable with preempt_disable),
-@@ -1203,6 +1206,7 @@ static void free_module(struct module *mod)
+@@ -1204,6 +1207,7 @@ static void free_module(struct module *mod)
  
  	/* This may be empty, but that's OK */
  	module_arch_freeing_init(mod);
@@ -556,7 +556,7 @@ diff --git a/kernel/module/main.c b/kernel/module/main.c
  	module_memfree(mod->init_layout.base);
  	kfree(mod->args);
  	percpu_modfree(mod);
-@@ -1211,6 +1215,7 @@ static void free_module(struct module *mod)
+@@ -1212,6 +1216,7 @@ static void free_module(struct module *mod)
  	lockdep_free_key_range(mod->data_layout.base, mod->data_layout.size);
  
  	/* Finally, free the core (containing the module structure) */
@@ -564,7 +564,7 @@ diff --git a/kernel/module/main.c b/kernel/module/main.c
  	module_memfree(mod->core_layout.base);
  #ifdef CONFIG_ARCH_WANTS_MODULES_DATA_IN_VMALLOC
  	vfree(mod->data_layout.base);
-@@ -2378,7 +2383,9 @@ static void module_deallocate(struct module *mod, struct load_info *info)
+@@ -2379,7 +2384,9 @@ static void module_deallocate(struct module *mod, struct load_info *info)
  {
  	percpu_modfree(mod);
  	module_arch_freeing_init(mod);
@@ -574,7 +574,7 @@ diff --git a/kernel/module/main.c b/kernel/module/main.c
  	module_memfree(mod->core_layout.base);
  #ifdef CONFIG_ARCH_WANTS_MODULES_DATA_IN_VMALLOC
  	vfree(mod->data_layout.base);
-@@ -2531,8 +2538,10 @@ static noinline int do_init_module(struct module *mod)
+@@ -2532,8 +2539,10 @@ static noinline int do_init_module(struct module *mod)
  	rcu_assign_pointer(mod->kallsyms, &mod->core_kallsyms);
  #endif
  	module_enable_ro(mod, true);
@@ -585,7 +585,7 @@ diff --git a/kernel/module/main.c b/kernel/module/main.c
  	mod->init_layout.base = NULL;
  	mod->init_layout.size = 0;
  	mod->init_layout.ro_size = 0;
-@@ -2662,6 +2671,7 @@ static int complete_formation(struct module *mod, struct load_info *info)
+@@ -2663,6 +2672,7 @@ static int complete_formation(struct module *mod, struct load_info *info)
  	module_enable_ro(mod, false);
  	module_enable_nx(mod);
  	module_enable_x(mod);
@@ -605,7 +605,7 @@ diff --git a/kernel/printk/printk.c b/kernel/printk/printk.c
  
  #include "printk_ringbuffer.h"
  #include "console_cmdline.h"
-@@ -2635,6 +2637,12 @@ void resume_console(void)
+@@ -2586,6 +2588,12 @@ void resume_console(void)
   */
  static int console_cpu_notify(unsigned int cpu)
  {
@@ -641,7 +641,7 @@ diff --git a/kernel/sys.c b/kernel/sys.c
  #ifndef SET_UNALIGN_CTL
  # define SET_UNALIGN_CTL(a, b)	(-EINVAL)
  #endif
-@@ -2632,6 +2634,7 @@ SYSCALL_DEFINE5(prctl, int, option, unsigned long, arg2, unsigned long, arg3,
+@@ -2665,6 +2667,7 @@ SYSCALL_DEFINE5(prctl, int, option, unsigned long, arg2, unsigned long, arg3,
  		error = -EINVAL;
  		break;
  	}

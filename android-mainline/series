@@ -1,9 +1,9 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream d151e8bea1509 Linux v6.2-6496-gd151e8bea1509
-# Matches android-mainline 4a51b53e719f4 ("ANDROID: remove CONFIG_DEBUG_PREEMPT from arm64 gki_defconfig")
-# Status: Untested
+# Applies onto upstream a93e884edf61f Linux v6.2-10217-ga93e884edf61f
+# Matches android-mainline 78c613636f74b ("Merge a93e884edf61 ("Merge tag 'driver-core-6.3-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/gregkh/driver-core") into android-mainline")
+# Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch
@@ -12,6 +12,9 @@ Revert-staging-remove-ashmem.patch
 ANDROID-Revert-perf-core-Use-static_call-to-optimize-perf_guest_info_callbacks.patch
 ANDROID-Revert-io_uring-use-iter_ubuf-for-single-range-imports.patch
 ANDROID-Revert-cpuidle-dt-Push-RCU-idle-into-driver.patch
+ANDROID-Revert-vma_merge-set-vma-iterator-to-correct-position.patch
+ANDROID-Revert-mm-mmap-remove-__vma_adjust.patch
+ANDROID-Revert-mm-mmap-introduce-dup_vma_anon-helper.patch
 _____ANNOTATION-pending-upstream_____.patch
 FROMLIST-fs-Generic-function-to-convert-iocb-to-rw-flags.patch
 UPSTREAM-fuse-fix-matching-of-FUSE_DEV_IOC_CLONE-command.patch

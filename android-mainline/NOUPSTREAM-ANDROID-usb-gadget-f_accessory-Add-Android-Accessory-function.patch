@@ -62,7 +62,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 diff --git a/drivers/usb/gadget/Kconfig b/drivers/usb/gadget/Kconfig
 --- a/drivers/usb/gadget/Kconfig
 +++ b/drivers/usb/gadget/Kconfig
-@@ -216,6 +216,9 @@ config USB_F_PRINTER
+@@ -217,6 +217,9 @@ config USB_F_PRINTER
  config USB_F_TCM
  	tristate
  
@@ -72,7 +72,7 @@ diff --git a/drivers/usb/gadget/Kconfig b/drivers/usb/gadget/Kconfig
  # this first set of drivers all depend on bulk-capable hardware.
  
  config USB_CONFIGFS
-@@ -379,6 +382,14 @@ config USB_CONFIGFS_F_FS
+@@ -380,6 +383,14 @@ config USB_CONFIGFS_F_FS
  	  implemented in kernel space (for instance Ethernet, serial or
  	  mass storage) and other are implemented in user space.
  
@@ -90,7 +90,7 @@ diff --git a/drivers/usb/gadget/Kconfig b/drivers/usb/gadget/Kconfig
 diff --git a/drivers/usb/gadget/configfs.c b/drivers/usb/gadget/configfs.c
 --- a/drivers/usb/gadget/configfs.c
 +++ b/drivers/usb/gadget/configfs.c
-@@ -17,7 +17,7 @@
+@@ -18,7 +18,7 @@
  #include <linux/usb/ch9.h>
  
  #ifdef CONFIG_USB_CONFIGFS_F_ACC
@@ -99,7 +99,7 @@ diff --git a/drivers/usb/gadget/configfs.c b/drivers/usb/gadget/configfs.c
  				const struct usb_ctrlrequest *ctrl);
  void acc_disconnect(void);
  #endif
-@@ -1555,7 +1555,7 @@ static int android_setup(struct usb_gadget *gadget,
+@@ -1945,7 +1945,7 @@ static int android_setup(struct usb_gadget *gadget,
  
  #ifdef CONFIG_USB_CONFIGFS_F_ACC
  	if (value < 0)

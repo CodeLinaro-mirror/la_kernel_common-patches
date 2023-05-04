@@ -1,0 +1,201 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Andr=C3=A9=20Draszik?= <draszik@google.com>
+Date: Thu, 6 Apr 2023 16:07:42 +0100
+Subject: ANDROID: Revert "mm/mmap: introduce dup_vma_anon() helper"
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+This reverts commit 04241ffe3f0458d54c61cf6c9d58d703efda4dd5.
+
+This commit causes an immediate OOPS on boot:
+[    0.265516][    T1] Unable to handle kernel NULL pointer dereference at virtual address 0000000000000058
+[    0.265637][    T1] Mem abort info:
+[    0.265685][    T1]   ESR = 0x0000000096000005
+[    0.265746][    T1]   EC = 0x25: DABT (current EL), IL = 32 bits
+[    0.265824][    T1]   SET = 0, FnV = 0
+[    0.265876][    T1]   EA = 0, S1PTW = 0
+[    0.265928][    T1]   FSC = 0x05: level 1 translation fault
+[    0.266071][    T1] Data abort info:
+[    0.266208][    T1]   ISV = 0, ISS = 0x00000005
+[    0.266381][    T1]   CM = 0, WnR = 0
+[    0.266521][    T1] user pgtable: 4k pages, 39-bit VAs, pgdp=00000008870b7000
+[    0.266818][    T1] [0000000000000058] pgd=0000000000000000, p4d=0000000000000000, pud=0000000000000000
+[    0.267179][    T1] Internal error: Oops: 0000000096000005 [#1] PREEMPT SMP
+[    0.267445][    T1] Modules linked in:
+[    0.267564][    T1] CPU: 6 PID: 1 Comm: init Not tainted 6.2.0-mainline-maybe-dirty #1
+[    0.267890][    T1] Hardware name: Oriole DVT (DT)
+[    0.268048][    T1] pstate: 60400005 (nZCv daif +PAN -UAO -TCO -DIT -SSBS BTYPE=--)
+[    0.268340][    T1] pc : __vma_adjust+0x130/0x3d8
+[    0.268519][    T1] lr : __vma_adjust+0x68/0x3d8
+[    0.268696][    T1] sp : ffffffc00805b9a0
+[    0.268849][    T1] x29: ffffffc00805b9f0 x28: 0000000000000000 x27: ffffff88070b8e40
+[    0.269173][    T1] x26: ffffff88070b8ed8 x25: ffffff88070b8e40 x24: 0000007fb6ebb000
+[    0.269472][    T1] x23: 0000007fb6eb9000 x22: ffffff88070b8e40 x21: 0000007fb6eb9000
+[    0.269771][    T1] x20: ffffff88069b72c0 x19: ffffffc00805bb08 x18: ffffffc008051050
+[    0.270071][    T1] x17: ffffff880155d80c x16: 0000007fb7ebafff x15: 0000000000000000
+[    0.270370][    T1] x14: ffffffe01d4fada7 x13: ffffff88069b72c0 x12: 000000000000001f
+[    0.270669][    T1] x11: 0000000000000005 x10: 0000000000000001 x9 : bc475022ba99e600
+[    0.270969][    T1] x8 : 0000000000000000 x7 : 0000007fb6ebafff x6 : 0000000000000008
+[    0.271268][    T1] x5 : 0000007fb6eba000 x4 : 0000000000000008 x3 : 0000000000000001
+[    0.271567][    T1] x2 : 0000000000000001 x1 : 0000007fb7ebafff x0 : ffffff88070b8ed8
+[    0.271868][    T1] Call trace:
+[    0.271963][    T1]  __vma_adjust+0x130/0x3d8
+[    0.272128][    T1]  vma_merge+0x2c0/0x2ec
+[    0.272285][    T1]  madvise_update_vma+0xd4/0x2f0
+[    0.272467][    T1]  madvise_set_anon_name+0x150/0x1b0
+[    0.272663][    T1]  __arm64_sys_prctl+0x8f8/0x107c
+[    0.272850][    T1]  invoke_syscall+0x60/0x130
+[    0.273019][    T1]  el0_svc_common+0xbc/0x100
+[    0.273189][    T1]  do_el0_svc+0x38/0xb0
+[    0.273342][    T1]  el0_svc+0x34/0xc4
+[    0.273485][    T1]  el0t_64_sync_handler+0x8c/0xfc
+[    0.273671][    T1]  el0t_64_sync+0x1a8/0x1ac
+[    0.273840][    T1] Code: aa1f03fc aa1903f6 f9402ec8 b5000188 (f9402f88)
+[    0.274123][    T1] ---[ end trace 0000000000000000 ]---
+[    0.274301][    T1] Kernel panic - not syncing: Oops: Fatal exception
+[    0.274571][    T1] SMP: stopping secondary CPUs
+[    0.274734][    T1] Kernel Offset: 0x2013c00000 from 0xffffffc008000000
+[    0.275000][    T1] PHYS_OFFSET: 0x80000000
+[    0.275135][    T1] CPU features: 0x300000,00b80203,3200720b
+[    0.275375][    T1] Memory Limit: none
+[    0.275498][    T1] Reboot failed -- System halted
+
+Test: build & boot, TH
+Bug: 277214742
+Change-Id: Id75052fba48b9af7b81715fa6299516849b7c4db
+Signed-off-by: André Draszik <draszik@google.com>
+(cherry picked from commit 2527b21f3323b457872a633a3554ec9579438387)
+Signed-off-by: Lee Jones <joneslee@google.com>
+---
+ mm/mmap.c | 74 +++++++++++++++++++++++++------------------------------
+ 1 file changed, 34 insertions(+), 40 deletions(-)
+
+diff --git a/mm/mmap.c b/mm/mmap.c
+--- a/mm/mmap.c
++++ b/mm/mmap.c
+@@ -617,29 +617,6 @@ static inline void vma_complete(struct vma_prepare *vp,
+ 		uprobe_mmap(vp->insert);
+ }
+ 
+-/*
+- * dup_anon_vma() - Helper function to duplicate anon_vma
+- * @dst: The destination VMA
+- * @src: The source VMA
+- *
+- * Returns: 0 on success.
+- */
+-static inline int dup_anon_vma(struct vm_area_struct *dst,
+-			       struct vm_area_struct *src)
+-{
+-	/*
+-	 * Easily overlooked: when mprotect shifts the boundary, make sure the
+-	 * expanding vma has anon_vma set if the shrinking vma had, to cover any
+-	 * anon pages imported.
+-	 */
+-	if (src->anon_vma && !dst->anon_vma) {
+-		dst->anon_vma = src->anon_vma;
+-		return anon_vma_clone(dst, src);
+-	}
+-
+-	return 0;
+-}
+-
+ /*
+  * vma_expand - Expand an existing VMA
+  *
+@@ -665,12 +642,15 @@ int vma_expand(struct vma_iterator *vmi, struct vm_area_struct *vma,
+ 	struct vma_prepare vp;
+ 
+ 	if (next && (vma != next) && (end == next->vm_end)) {
+-		int ret;
+-
+ 		remove_next = true;
+-		ret = dup_anon_vma(vma, next);
+-		if (ret)
+-			return ret;
++		if (next->anon_vma && !vma->anon_vma) {
++			int error;
++
++			vma->anon_vma = next->anon_vma;
++			error = anon_vma_clone(vma, next);
++			if (error)
++				return error;
++		}
+ 	}
+ 
+ 	init_multi_vma_prep(&vp, vma, NULL, remove_next ? next : NULL, NULL);
+@@ -759,11 +739,10 @@ int __vma_adjust(struct vma_iterator *vmi, struct vm_area_struct *vma,
+ 	struct file *file = vma->vm_file;
+ 	bool vma_changed = false;
+ 	long adjust_next = 0;
++	struct vm_area_struct *exporter = NULL, *importer = NULL;
+ 	struct vma_prepare vma_prep;
+ 
+ 	if (next) {
+-		int error = 0;
+-
+ 		if (end >= next->vm_end) {
+ 			/*
+ 			 * vma expands, overlapping all the next, and
+@@ -798,14 +777,15 @@ int __vma_adjust(struct vma_iterator *vmi, struct vm_area_struct *vma,
+ 					   end != remove2->vm_end);
+ 			}
+ 
++			exporter = next;
++			importer = vma;
++
+ 			/*
+ 			 * If next doesn't have anon_vma, import from vma after
+ 			 * next, if the vma overlaps with it.
+ 			 */
+-			if (remove != NULL && !next->anon_vma)
+-				error = dup_anon_vma(vma, remove2);
+-			else
+-				error = dup_anon_vma(vma, remove);
++			if (remove2 != NULL && !next->anon_vma)
++				exporter = remove2;
+ 
+ 		} else if (end > next->vm_start) {
+ 			/*
+@@ -813,8 +793,9 @@ int __vma_adjust(struct vma_iterator *vmi, struct vm_area_struct *vma,
+ 			 * mprotect case 5 shifting the boundary up.
+ 			 */
+ 			adjust_next = (end - next->vm_start);
+-			VM_WARN_ON(expand != vma);
+-			error = dup_anon_vma(vma, next);
++			exporter = next;
++			importer = vma;
++			VM_WARN_ON(expand != importer);
+ 		} else if (end < vma->vm_end) {
+ 			/*
+ 			 * vma shrinks, and !insert tells it's not
+@@ -822,11 +803,24 @@ int __vma_adjust(struct vma_iterator *vmi, struct vm_area_struct *vma,
+ 			 * mprotect case 4 shifting the boundary down.
+ 			 */
+ 			adjust_next = -(vma->vm_end - end);
+-			VM_WARN_ON(expand != next);
+-			error = dup_anon_vma(next, vma);
++			exporter = vma;
++			importer = next;
++			VM_WARN_ON(expand != importer);
++		}
++
++		/*
++		 * Easily overlooked: when mprotect shifts the boundary,
++		 * make sure the expanding vma has anon_vma set if the
++		 * shrinking vma had, to cover any anon pages imported.
++		 */
++		if (exporter && exporter->anon_vma && !importer->anon_vma) {
++			int error;
++
++			importer->anon_vma = exporter->anon_vma;
++			error = anon_vma_clone(importer, exporter);
++			if (error)
++				return error;
+ 		}
+-		if (error)
+-			return error;
+ 	}
+ 
+ 	if (vma_iter_prealloc(vmi))

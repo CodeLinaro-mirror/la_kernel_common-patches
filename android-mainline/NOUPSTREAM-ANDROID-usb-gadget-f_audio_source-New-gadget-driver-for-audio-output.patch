@@ -37,7 +37,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 diff --git a/drivers/usb/gadget/Kconfig b/drivers/usb/gadget/Kconfig
 --- a/drivers/usb/gadget/Kconfig
 +++ b/drivers/usb/gadget/Kconfig
-@@ -219,6 +219,9 @@ config USB_F_TCM
+@@ -220,6 +220,9 @@ config USB_F_TCM
  config USB_F_ACC
  	tristate
  
@@ -47,7 +47,7 @@ diff --git a/drivers/usb/gadget/Kconfig b/drivers/usb/gadget/Kconfig
  # this first set of drivers all depend on bulk-capable hardware.
  
  config USB_CONFIGFS
-@@ -390,6 +393,15 @@ config USB_CONFIGFS_F_ACC
+@@ -391,6 +394,15 @@ config USB_CONFIGFS_F_ACC
  	help
  	  USB gadget Accessory support
  

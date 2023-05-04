@@ -67,7 +67,7 @@ diff --git a/drivers/android/binder.c b/drivers/android/binder.c
  }
  
  static struct binder_node *binder_get_node_ilocked(struct binder_proc *proc,
-@@ -3300,6 +3305,7 @@ static void binder_transaction(struct binder_proc *proc,
+@@ -3308,6 +3313,7 @@ static void binder_transaction(struct binder_proc *proc,
  	INIT_LIST_HEAD(&t->fd_fixups);
  	binder_stats_created(BINDER_STAT_TRANSACTION);
  	spin_lock_init(&t->lock);
@@ -75,7 +75,7 @@ diff --git a/drivers/android/binder.c b/drivers/android/binder.c
  
  	tcomplete = kzalloc(sizeof(*tcomplete), GFP_KERNEL);
  	if (tcomplete == NULL) {
-@@ -3771,6 +3777,7 @@ static void binder_transaction(struct binder_proc *proc,
+@@ -3779,6 +3785,7 @@ static void binder_transaction(struct binder_proc *proc,
  			spin_unlock(&thread->prio_lock);
  		}
  		wake_up_interruptible_sync(&target_thread->wait);
@@ -83,7 +83,7 @@ diff --git a/drivers/android/binder.c b/drivers/android/binder.c
  		binder_restore_priority(thread, &in_reply_to->saved_priority);
  		binder_free_transaction(in_reply_to);
  	} else if (!(t->flags & TF_ONE_WAY)) {
-@@ -3894,6 +3901,7 @@ static void binder_transaction(struct binder_proc *proc,
+@@ -3910,6 +3917,7 @@ static void binder_transaction(struct binder_proc *proc,
  
  	BUG_ON(thread->return_error.cmd != BR_OK);
  	if (in_reply_to) {
@@ -91,7 +91,7 @@ diff --git a/drivers/android/binder.c b/drivers/android/binder.c
  		binder_restore_priority(thread, &in_reply_to->saved_priority);
  		binder_set_txn_from_error(in_reply_to, t_debug_id,
  				return_error, return_error_param);
-@@ -4460,6 +4468,7 @@ static int binder_wait_for_work(struct binder_thread *thread,
+@@ -4476,6 +4484,7 @@ static int binder_wait_for_work(struct binder_thread *thread,
  		if (do_proc_work)
  			list_add(&thread->waiting_thread_node,
  				 &proc->waiting_threads);
@@ -99,7 +99,7 @@ diff --git a/drivers/android/binder.c b/drivers/android/binder.c
  		binder_inner_proc_unlock(proc);
  		schedule();
  		binder_inner_proc_lock(proc);
-@@ -4565,6 +4574,7 @@ static int binder_thread_read(struct binder_proc *proc,
+@@ -4581,6 +4590,7 @@ static int binder_thread_read(struct binder_proc *proc,
  			wait_event_interruptible(binder_user_error_wait,
  						 binder_stop_on_user_error < 2);
  		}
@@ -107,7 +107,7 @@ diff --git a/drivers/android/binder.c b/drivers/android/binder.c
  		binder_restore_priority(thread, &proc->default_priority);
  	}
  
-@@ -4813,6 +4823,7 @@ static int binder_thread_read(struct binder_proc *proc,
+@@ -4832,6 +4842,7 @@ static int binder_thread_read(struct binder_proc *proc,
  			trd->sender_pid =
  				task_tgid_nr_ns(sender,
  						task_active_pid_ns(current));
@@ -118,7 +118,7 @@ diff --git a/drivers/android/binder.c b/drivers/android/binder.c
 diff --git a/drivers/android/binder_internal.h b/drivers/android/binder_internal.h
 --- a/drivers/android/binder_internal.h
 +++ b/drivers/android/binder_internal.h
-@@ -576,6 +576,7 @@ struct binder_transaction {
+@@ -577,6 +577,7 @@ struct binder_transaction {
  	 * during thread teardown
  	 */
  	spinlock_t lock;
