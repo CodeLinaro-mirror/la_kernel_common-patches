@@ -19,7 +19,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  build.config.allmodconfig.aarch64 |  4 +++
  build.config.allmodconfig.arm     |  4 +++
  build.config.allmodconfig.x86_64  |  4 +++
- build.config.amlogic              | 34 +++++++++++++++++++++
+ build.config.amlogic              | 38 ++++++++++++++++++++++++
  build.config.arm                  | 13 ++++++++
  build.config.common               | 15 ++++++++++
  build.config.constants            |  4 +++
@@ -27,9 +27,9 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  build.config.gki                  |  2 ++
  build.config.gki-debug.aarch64    |  3 ++
  build.config.gki-debug.x86_64     |  3 ++
- build.config.gki.aarch64          | 27 +++++++++++++++++
+ build.config.gki.aarch64          | 29 ++++++++++++++++++
  build.config.gki.aarch64.16k      |  5 ++++
- build.config.gki.riscv64          | 30 +++++++++++++++++++
+ build.config.gki.riscv64          | 32 ++++++++++++++++++++
  build.config.gki.x86_64           | 15 ++++++++++
  build.config.gki_kasan            | 22 ++++++++++++++
  build.config.gki_kasan.aarch64    |  3 ++
@@ -39,9 +39,9 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  build.config.gki_kprobes.x86_64   |  4 +++
  build.config.khwasan              | 17 +++++++++++
  build.config.riscv64              | 14 +++++++++
- build.config.rockpi4              | 21 +++++++++++++
+ build.config.rockpi4              | 23 +++++++++++++++
  build.config.x86_64               | 16 ++++++++++
- 28 files changed, 392 insertions(+)
+ 28 files changed, 402 insertions(+)
  create mode 100644 android/gki_system_dlkm_modules
  create mode 100644 build.config.aarch64
  create mode 100644 build.config.allmodconfig
@@ -200,7 +200,7 @@ diff --git a/build.config.amlogic b/build.config.amlogic
 new file mode 100644
 --- /dev/null
 +++ b/build.config.amlogic
-@@ -0,0 +1,34 @@
+@@ -0,0 +1,38 @@
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.gki.aarch64
 +
 +DEFCONFIG=amlogic_gki_defconfig
@@ -212,7 +212,11 @@ new file mode 100644
 +# needed for DT overlay support
 +DTC_FLAGS="-@"
 +
-+MAKE_GOALS="${MAKE_GOALS}
++MAKE_GOALS="
++Image
++modules
++Image.lz4
++Image.gz
 +dtbs
 +"
 +
@@ -335,12 +339,14 @@ diff --git a/build.config.gki.aarch64 b/build.config.gki.aarch64
 new file mode 100644
 --- /dev/null
 +++ b/build.config.gki.aarch64
-@@ -0,0 +1,27 @@
+@@ -0,0 +1,29 @@
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.common
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.aarch64
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.gki
 +
-+MAKE_GOALS="${MAKE_GOALS}
++MAKE_GOALS="
++Image
++modules
 +Image.lz4
 +Image.gz
 +"
@@ -377,12 +383,14 @@ diff --git a/build.config.gki.riscv64 b/build.config.gki.riscv64
 new file mode 100644
 --- /dev/null
 +++ b/build.config.gki.riscv64
-@@ -0,0 +1,30 @@
+@@ -0,0 +1,32 @@
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.common
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.riscv64
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.gki
 +
-+MAKE_GOALS="${MAKE_GOALS}
++MAKE_GOALS="
++Image
++modules
 +Image.lz4
 +Image.gz
 +"
@@ -560,7 +568,7 @@ diff --git a/build.config.rockpi4 b/build.config.rockpi4
 new file mode 100644
 --- /dev/null
 +++ b/build.config.rockpi4
-@@ -0,0 +1,21 @@
+@@ -0,0 +1,23 @@
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.common
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.aarch64
 +TRIM_NONLISTED_KMI=""
@@ -575,7 +583,9 @@ new file mode 100644
 +
 +DTS_EXT_DIR=common-modules/virtual-device
 +DTC_INCLUDE=${ROOT_DIR}/${KERNEL_DIR}/arch/arm64/boot/dts/rockchip
-+MAKE_GOALS="${MAKE_GOALS}
++MAKE_GOALS="
++Image
++modules
 +rk3399-rock-pi-4b.dtb
 +"
 +

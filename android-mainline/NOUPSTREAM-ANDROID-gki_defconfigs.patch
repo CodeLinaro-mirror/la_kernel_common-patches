@@ -23,11 +23,11 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  arch/arm64/configs/16k_gki.fragment    |   3 +
  arch/arm64/configs/db845c_gki.fragment |  13 +-
- arch/arm64/configs/gki_defconfig       | 701 +++++++++++++++++++++++++
+ arch/arm64/configs/gki_defconfig       | 704 +++++++++++++++++++++++++
  arch/riscv/configs/gki.config          |   4 +
  arch/riscv/configs/gki_defconfig       |   1 +
- arch/x86/configs/gki_defconfig         | 652 +++++++++++++++++++++++
- 6 files changed, 1371 insertions(+), 3 deletions(-)
+ arch/x86/configs/gki_defconfig         | 655 +++++++++++++++++++++++
+ 6 files changed, 1377 insertions(+), 3 deletions(-)
  create mode 100644 arch/arm64/configs/16k_gki.fragment
  create mode 100644 arch/arm64/configs/gki_defconfig
  create mode 100644 arch/riscv/configs/gki.config
@@ -101,7 +101,7 @@ diff --git a/arch/arm64/configs/gki_defconfig b/arch/arm64/configs/gki_defconfig
 new file mode 100644
 --- /dev/null
 +++ b/arch/arm64/configs/gki_defconfig
-@@ -0,0 +1,701 @@
+@@ -0,0 +1,704 @@
 +CONFIG_UAPI_HEADER_TEST=y
 +CONFIG_AUDIT=y
 +CONFIG_NO_HZ=y
@@ -422,6 +422,7 @@ new file mode 100644
 +CONFIG_MACSEC=y
 +CONFIG_TUN=y
 +CONFIG_VETH=y
++CONFIG_AX88796B_PHY=y
 +CONFIG_CAN_VCAN=m
 +CONFIG_CAN_SLCAN=m
 +CONFIG_PPP=m
@@ -430,14 +431,15 @@ new file mode 100644
 +CONFIG_PPP_MPPE=m
 +CONFIG_PPTP=m
 +CONFIG_PPPOL2TP=m
-+CONFIG_USB_RTL8150=y
-+CONFIG_USB_RTL8152=y
-+CONFIG_USB_USBNET=y
-+CONFIG_USB_NET_CDC_EEM=y
++CONFIG_USB_NET_DRIVERS=m
++CONFIG_USB_RTL8150=m
++CONFIG_USB_RTL8152=m
++CONFIG_USB_USBNET=m
++CONFIG_USB_NET_CDC_EEM=m
 +# CONFIG_USB_NET_NET1080 is not set
 +# CONFIG_USB_NET_CDC_SUBSET is not set
 +# CONFIG_USB_NET_ZAURUS is not set
-+CONFIG_USB_NET_AQC111=y
++CONFIG_USB_NET_AQC111=m
 +# CONFIG_WLAN_VENDOR_ADMTEK is not set
 +# CONFIG_WLAN_VENDOR_ATH is not set
 +# CONFIG_WLAN_VENDOR_ATMEL is not set
@@ -468,6 +470,7 @@ new file mode 100644
 +# CONFIG_SERIAL_8250_DEPRECATED_OPTIONS is not set
 +CONFIG_SERIAL_8250_CONSOLE=y
 +# CONFIG_SERIAL_8250_EXAR is not set
++CONFIG_SERIAL_8250_NR_UARTS=32
 +CONFIG_SERIAL_8250_RUNTIME_UARTS=0
 +CONFIG_SERIAL_8250_DW=y
 +CONFIG_SERIAL_OF_PLATFORM=y
@@ -823,7 +826,7 @@ diff --git a/arch/x86/configs/gki_defconfig b/arch/x86/configs/gki_defconfig
 new file mode 100644
 --- /dev/null
 +++ b/arch/x86/configs/gki_defconfig
-@@ -0,0 +1,652 @@
+@@ -0,0 +1,655 @@
 +CONFIG_UAPI_HEADER_TEST=y
 +CONFIG_KERNEL_LZ4=y
 +CONFIG_AUDIT=y
@@ -1135,6 +1138,7 @@ new file mode 100644
 +CONFIG_MACSEC=y
 +CONFIG_TUN=y
 +CONFIG_VETH=y
++CONFIG_AX88796B_PHY=y
 +CONFIG_CAN_VCAN=m
 +CONFIG_CAN_SLCAN=m
 +CONFIG_PPP=m
@@ -1143,14 +1147,15 @@ new file mode 100644
 +CONFIG_PPP_MPPE=m
 +CONFIG_PPTP=m
 +CONFIG_PPPOL2TP=m
-+CONFIG_USB_RTL8150=y
-+CONFIG_USB_RTL8152=y
-+CONFIG_USB_USBNET=y
-+CONFIG_USB_NET_CDC_EEM=y
++CONFIG_USB_NET_DRIVERS=m
++CONFIG_USB_RTL8150=m
++CONFIG_USB_RTL8152=m
++CONFIG_USB_USBNET=m
++CONFIG_USB_NET_CDC_EEM=m
 +# CONFIG_USB_NET_NET1080 is not set
 +# CONFIG_USB_NET_CDC_SUBSET is not set
 +# CONFIG_USB_NET_ZAURUS is not set
-+CONFIG_USB_NET_AQC111=y
++CONFIG_USB_NET_AQC111=m
 +# CONFIG_WLAN_VENDOR_ADMTEK is not set
 +# CONFIG_WLAN_VENDOR_ATH is not set
 +# CONFIG_WLAN_VENDOR_ATMEL is not set
@@ -1180,6 +1185,7 @@ new file mode 100644
 +CONFIG_SERIAL_8250=y
 +# CONFIG_SERIAL_8250_DEPRECATED_OPTIONS is not set
 +CONFIG_SERIAL_8250_CONSOLE=y
++CONFIG_SERIAL_8250_NR_UARTS=32
 +CONFIG_SERIAL_8250_RUNTIME_UARTS=0
 +CONFIG_SERIAL_OF_PLATFORM=y
 +CONFIG_SERIAL_SAMSUNG=y

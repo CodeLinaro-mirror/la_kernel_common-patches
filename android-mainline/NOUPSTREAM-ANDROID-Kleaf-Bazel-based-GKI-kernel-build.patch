@@ -24,8 +24,8 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  BUILD.bazel | 535 ++++++++++++++++++++++++++++++++++++++++++++++++++++
  Makefile    |   4 +
- modules.bzl |  59 ++++++
- 3 files changed, 598 insertions(+)
+ modules.bzl |  70 +++++++
+ 3 files changed, 609 insertions(+)
  create mode 100644 BUILD.bazel
  create mode 100644 modules.bzl
 
@@ -587,7 +587,7 @@ diff --git a/modules.bzl b/modules.bzl
 new file mode 100644
 --- /dev/null
 +++ b/modules.bzl
-@@ -0,0 +1,59 @@
+@@ -0,0 +1,70 @@
 +# SPDX-License-Identifier: GPL-2.0
 +# Copyright (C) 2022 The Android Open Source Project
 +
@@ -606,6 +606,7 @@ new file mode 100644
 +    "drivers/net/can/dev/can-dev.ko",
 +    "drivers/net/can/slcan/slcan.ko",
 +    "drivers/net/can/vcan.ko",
++    "drivers/net/mii.ko",
 +    "drivers/net/ppp/bsd_comp.ko",
 +    "drivers/net/ppp/ppp_deflate.ko",
 +    "drivers/net/ppp/ppp_generic.ko",
@@ -613,6 +614,16 @@ new file mode 100644
 +    "drivers/net/ppp/pppox.ko",
 +    "drivers/net/ppp/pptp.ko",
 +    "drivers/net/slip/slhc.ko",
++    "drivers/net/usb/aqc111.ko",
++    "drivers/net/usb/asix.ko",
++    "drivers/net/usb/ax88179_178a.ko",
++    "drivers/net/usb/cdc_eem.ko",
++    "drivers/net/usb/cdc_ether.ko",
++    "drivers/net/usb/cdc_ncm.ko",
++    "drivers/net/usb/r8152.ko",
++    "drivers/net/usb/r8153_ecm.ko",
++    "drivers/net/usb/rtl8150.ko",
++    "drivers/net/usb/usbnet.ko",
 +    "drivers/usb/class/cdc-acm.ko",
 +    "drivers/usb/serial/ftdi_sio.ko",
 +    "drivers/usb/serial/usbserial.ko",
