@@ -13,6 +13,7 @@ Signed-off-by: Lee Jones <lee.jones@linaro.org>
 Change-Id: I273c3968b70daaf60fd01106fb388475a8645c97
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
+ BUILD.bazel                       | 25 ++++++++++++++++
  android/gki_system_dlkm_modules   | 49 +++++++++++++++++++++++++++++++
  build.config.aarch64              | 16 ++++++++++
  build.config.allmodconfig         | 18 ++++++++++++
@@ -22,14 +23,14 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  build.config.amlogic              | 38 ++++++++++++++++++++++++
  build.config.arm                  | 13 ++++++++
  build.config.common               | 15 ++++++++++
- build.config.constants            |  4 +++
+ build.config.constants            |  5 ++++
  build.config.db845c               | 21 +++++++++++++
  build.config.gki                  |  2 ++
  build.config.gki-debug.aarch64    |  3 ++
  build.config.gki-debug.x86_64     |  3 ++
- build.config.gki.aarch64          | 29 ++++++++++++++++++
+ build.config.gki.aarch64          | 22 ++++++++++++++
  build.config.gki.aarch64.16k      |  5 ++++
- build.config.gki.riscv64          | 32 ++++++++++++++++++++
+ build.config.gki.riscv64          | 25 ++++++++++++++++
  build.config.gki.x86_64           | 15 ++++++++++
  build.config.gki_kasan            | 22 ++++++++++++++
  build.config.gki_kasan.aarch64    |  3 ++
@@ -41,7 +42,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  build.config.riscv64              | 14 +++++++++
  build.config.rockpi4              | 23 +++++++++++++++
  build.config.x86_64               | 16 ++++++++++
- 28 files changed, 402 insertions(+)
+ 29 files changed, 414 insertions(+)
  create mode 100644 android/gki_system_dlkm_modules
  create mode 100644 build.config.aarch64
  create mode 100644 build.config.allmodconfig
@@ -71,6 +72,61 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  create mode 100644 build.config.rockpi4
  create mode 100644 build.config.x86_64
 
+diff --git a/BUILD.bazel b/BUILD.bazel
+--- a/BUILD.bazel
++++ b/BUILD.bazel
+@@ -12,26 +12,51 @@ package(
+     ],
+ )
+ 
++_GKI_AARCH64_MAKE_GOALS = [
++    "Image",
++    "Image.lz4",
++    "Image.gz",
++    "modules",
++]
++
++_GKI_RISCV64_MAKE_GOALS = [
++    "Image",
++    "Image.lz4",
++    "Image.gz",
++    "modules",
++]
++
++_GKI_X86_64_MAKE_GOALS = [
++    "bzImage",
++    "modules",
++]
++
+ define_common_kernels(target_configs = {
+     "kernel_aarch64": {
+         "module_implicit_outs": COMMON_GKI_MODULES_LIST,
++        "make_goals": _GKI_AARCH64_MAKE_GOALS,
+     },
+     "kernel_aarch64_16k": {
+         "module_implicit_outs": COMMON_GKI_MODULES_LIST,
++        "make_goals": _GKI_AARCH64_MAKE_GOALS,
+     },
+     "kernel_aarch64_debug": {
+         "module_implicit_outs": COMMON_GKI_MODULES_LIST,
++        "make_goals": _GKI_AARCH64_MAKE_GOALS,
+     },
+     "kernel_riscv64": {
+         "module_implicit_outs": COMMON_GKI_MODULES_LIST,
++        "make_goals": _GKI_RISCV64_MAKE_GOALS,
+     },
+     "kernel_x86_64": {
+         "kmi_symbol_list_strict_mode": False,
+         "module_implicit_outs": COMMON_GKI_MODULES_LIST,
++        "make_goals": _GKI_X86_64_MAKE_GOALS,
+     },
+     "kernel_x86_64_debug": {
+         "kmi_symbol_list_strict_mode": False,
+         "module_implicit_outs": COMMON_GKI_MODULES_LIST,
++        "make_goals": _GKI_X86_64_MAKE_GOALS,
+     },
+ })
+ 
 diff --git a/android/gki_system_dlkm_modules b/android/gki_system_dlkm_modules
 new file mode 100644
 --- /dev/null
@@ -256,7 +312,7 @@ new file mode 100644
 +System.map
 +"
 +
-+NDK_TRIPLE=arm-linux-androideabi31
++NDK_TRIPLE=${ARM_NDK_TRIPLE}
 diff --git a/build.config.common b/build.config.common
 new file mode 100644
 --- /dev/null
@@ -281,11 +337,12 @@ diff --git a/build.config.constants b/build.config.constants
 new file mode 100644
 --- /dev/null
 +++ b/build.config.constants
-@@ -0,0 +1,4 @@
+@@ -0,0 +1,5 @@
 +BRANCH=android-mainline
 +CLANG_VERSION=r487747
 +AARCH64_NDK_TRIPLE=aarch64-linux-android31
 +X86_64_NDK_TRIPLE=x86_64-linux-android31
++ARM_NDK_TRIPLE=arm-linux-androideabi31
 diff --git a/build.config.db845c b/build.config.db845c
 new file mode 100644
 --- /dev/null
@@ -339,17 +396,10 @@ diff --git a/build.config.gki.aarch64 b/build.config.gki.aarch64
 new file mode 100644
 --- /dev/null
 +++ b/build.config.gki.aarch64
-@@ -0,0 +1,29 @@
+@@ -0,0 +1,22 @@
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.common
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.aarch64
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.gki
-+
-+MAKE_GOALS="
-+Image
-+modules
-+Image.lz4
-+Image.gz
-+"
 +
 +FILES="${FILES}
 +arch/arm64/boot/Image.lz4
@@ -383,17 +433,10 @@ diff --git a/build.config.gki.riscv64 b/build.config.gki.riscv64
 new file mode 100644
 --- /dev/null
 +++ b/build.config.gki.riscv64
-@@ -0,0 +1,32 @@
+@@ -0,0 +1,25 @@
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.common
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.riscv64
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.gki
-+
-+MAKE_GOALS="
-+Image
-+modules
-+Image.lz4
-+Image.gz
-+"
 +
 +FILES="${FILES}
 +arch/riscv/boot/Image.lz4
