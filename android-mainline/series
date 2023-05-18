@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 4b8c673b761e7 Linux v6.2-12320-g4b8c673b761e7
-# Matches android-mainline b3bbca0dc7521 ("ANDROID: GKI: Clean up: Remove protectred lists")
+# Matches android-mainline ee1f5fc55cc7b ("FROMGIT: Input: uinput - allow injecting event times")
 # Status: Untested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -36,6 +36,7 @@ FROMLIST-fs-select-mark-do_select-noinline_for_stack.patch
 UPSTREAM-cpuidle-dt-Push-RCU-idle-into-driver.patch
 FROMLIST-wifi-cfg80211-Partial-revert-wifi-cfg80211-Fix-use-after-free-for-wext.patch
 FROMLIST-staging-greybus-drop-loopback-test-files.patch
+FROMGIT-Input-uinput-allow-injecting-event-times.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 ANDROID-binder-fold-common-setup-of-node_prio.patch
