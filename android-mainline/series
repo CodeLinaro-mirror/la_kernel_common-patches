@@ -2,8 +2,8 @@
 # android-mainline patches
 #
 # Applies onto upstream a5624566431de Linux v6.3-33-ga5624566431de
-# Matches android-mainline 91e9354a2b0f9 ("ANDROID: clang: update to 17.0.2")
-# Status: Tested
+# Matches android-mainline d3c9538cbbc5c ("ANDROID: fix up android selinux build break.")
+# Status: Untested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch
@@ -77,7 +77,6 @@ ANDROID-mm-cma-retry-allocations-in-cma_alloc.patch
 ANDROID-slab-remove-__alloc_size-attribute-from-__kmalloc_node_track_caller.patch
 _____ANNOTATION-security-changes_____.patch
 ANDROID-selinux-modify-RTM_GETLINK-permission.patch
-ANDROID-selinux-modify-RTM_GETNEIGH-TBL.patch
 _____ANNOTATION-dma-buf-changes_____.patch
 ANDROID-dma-buf-Add-support-for-partial-cache-maintenance.patch
 ANDROID-dma-buf-Add-support-for-mapping-buffers-with-DMA-attributes.patch
