@@ -13,7 +13,7 @@ Signed-off-by: Lee Jones <lee.jones@linaro.org>
 Change-Id: I273c3968b70daaf60fd01106fb388475a8645c97
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
- BUILD.bazel                       | 25 +++++++++++++
+ BUILD.bazel                       | 36 +++++++++++++++++++
  android/gki_system_dlkm_modules   | 60 +++++++++++++++++++++++++++++++
  build.config.aarch64              | 16 +++++++++
  build.config.allmodconfig         | 18 ++++++++++
@@ -24,7 +24,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  build.config.arm                  | 13 +++++++
  build.config.common               | 15 ++++++++
  build.config.constants            |  5 +++
- build.config.db845c               | 21 +++++++++++
+ build.config.db845c               | 14 ++++++++
  build.config.gki                  |  2 ++
  build.config.gki-debug.aarch64    |  3 ++
  build.config.gki-debug.x86_64     |  3 ++
@@ -40,9 +40,9 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  build.config.gki_kprobes.x86_64   |  4 +++
  build.config.khwasan              | 17 +++++++++
  build.config.riscv64              | 14 ++++++++
- build.config.rockpi4              | 23 ++++++++++++
+ build.config.rockpi4              | 18 ++++++++++
  build.config.x86_64               | 16 +++++++++
- 29 files changed, 425 insertions(+)
+ 29 files changed, 424 insertions(+)
  create mode 100644 android/gki_system_dlkm_modules
  create mode 100644 build.config.aarch64
  create mode 100644 build.config.allmodconfig
@@ -127,6 +127,31 @@ diff --git a/BUILD.bazel b/BUILD.bazel
      },
  })
  
+@@ -42,6 +67,12 @@ define_db845c(
+         "arch/arm64/boot/dts/qcom/sdm845-db845c.dtb",
+         "arch/arm64/boot/dts/qcom/sm8450-qrd.dtb",
+     ],
++    make_goals = [
++        "modules",
++        "qcom/sdm845-db845c.dtb",
++        "qcom/qrb5165-rb5.dtb",
++        "qcom/sm8450-qrd.dtb",
++    ],
+     module_outs = [
+         # keep sorted
+         "crypto/michael_mic.ko",
+@@ -243,6 +274,11 @@ kernel_build(
+     ],
+     build_config = "build.config.rockpi4",
+     dtstree = "//common-modules/virtual-device:rockpi4_dts",
++    make_goals = [
++        "Image",
++        "modules",
++        "rk3399-rock-pi-4b.dtb",
++    ],
+     module_outs = COMMON_GKI_MODULES_LIST + [
+         # keep sorted
+         "drivers/block/virtio_blk.ko",
 diff --git a/android/gki_system_dlkm_modules b/android/gki_system_dlkm_modules
 new file mode 100644
 --- /dev/null
@@ -350,7 +375,7 @@ new file mode 100644
 +++ b/build.config.constants
 @@ -0,0 +1,5 @@
 +BRANCH=android-mainline
-+CLANG_VERSION=r487747
++CLANG_VERSION=r487747c
 +AARCH64_NDK_TRIPLE=aarch64-linux-android31
 +X86_64_NDK_TRIPLE=x86_64-linux-android31
 +ARM_NDK_TRIPLE=arm-linux-androideabi31
@@ -358,7 +383,7 @@ diff --git a/build.config.db845c b/build.config.db845c
 new file mode 100644
 --- /dev/null
 +++ b/build.config.db845c
-@@ -0,0 +1,21 @@
+@@ -0,0 +1,14 @@
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.common
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.aarch64
 +
@@ -367,13 +392,6 @@ new file mode 100644
 +FRAGMENT_CONFIG=${KERNEL_DIR}/arch/arm64/configs/db845c_gki.fragment
 +PRE_DEFCONFIG_CMDS="KCONFIG_CONFIG=${ROOT_DIR}/${KERNEL_DIR}/arch/arm64/configs/${DEFCONFIG} ${ROOT_DIR}/${KERNEL_DIR}/scripts/kconfig/merge_config.sh -m -r ${ROOT_DIR}/${KERNEL_DIR}/arch/arm64/configs/gki_defconfig ${ROOT_DIR}/${FRAGMENT_CONFIG}"
 +POST_DEFCONFIG_CMDS="rm ${ROOT_DIR}/${KERNEL_DIR}/arch/arm64/configs/${DEFCONFIG}"
-+
-+MAKE_GOALS="
-+modules
-+qcom/sdm845-db845c.dtb
-+qcom/qrb5165-rb5.dtb
-+qcom/sm8450-qrd.dtb
-+"
 +
 +FILES="
 +arch/arm64/boot/dts/qcom/sdm845-db845c.dtb
@@ -622,7 +640,7 @@ diff --git a/build.config.rockpi4 b/build.config.rockpi4
 new file mode 100644
 --- /dev/null
 +++ b/build.config.rockpi4
-@@ -0,0 +1,23 @@
+@@ -0,0 +1,18 @@
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.common
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.aarch64
 +TRIM_NONLISTED_KMI=""
@@ -637,11 +655,6 @@ new file mode 100644
 +
 +DTS_EXT_DIR=common-modules/virtual-device
 +DTC_INCLUDE=${ROOT_DIR}/${KERNEL_DIR}/arch/arm64/boot/dts/rockchip
-+MAKE_GOALS="
-+Image
-+modules
-+rk3399-rock-pi-4b.dtb
-+"
 +
 +FILES="${FILES}
 +../common-modules/virtual-device/rk3399-rock-pi-4b.dtb
