@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 3f614ab563c44 Linux v6.3-531-g3f614ab563c44
-# Matches android-mainline 1ef87dde39f5f ("Merge 3f614ab563c4 ("Merge tag 'irq-core-2023-04-24' of git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip") into android-mainline")
+# Matches android-mainline 1a5787e547f73 ("ANDROID: Disable BTI_KERNEL, enable UNWIND_PATCH_PAC_INTO_SCS")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -44,7 +44,6 @@ ANDROID-binder-fix-pending-prio-state-for-early-exit.patch
 _____ANNOTATION-kbuild-changes_____.patch
 NOUPSTREAM-ANDROID-kbuild-Add-support-for-installing-out-of-tree-kernel-headers.patch
 NOUPSTREAM-ANDROID-update-the-kernel-release-format-for-GKI.patch
-ANDROID-setlocalversion-make-KMI_GENERATION-optional.patch
 ANDROID-GKI-scripts-Makefile-update-the-lz4-command.patch
 ANDROID-Clang-LTO-Only-set-fvisibility-hidden-for-x86.patch
 NOUPSTREAM-ANDROID-Kbuild-Add-support-for-KBUILD_MIXED_TREE.patch
