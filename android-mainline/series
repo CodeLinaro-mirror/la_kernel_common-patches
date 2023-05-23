@@ -1,9 +1,9 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream a5624566431de Linux v6.3-33-ga5624566431de
-# Matches android-mainline d3c9538cbbc5c ("ANDROID: fix up android selinux build break.")
-# Status: Untested
+# Applies onto upstream f7301270a29fb Linux v6.3-441-gf7301270a29fb
+# Matches android-mainline 64fd482e1aad0 ("Merge f7301270a29f ("Merge tag 'm68k-for-v6.4-tag1' of git://git.kernel.org/pub/scm/linux/kernel/git/geert/linux-m68k") into android-mainline")
+# Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch

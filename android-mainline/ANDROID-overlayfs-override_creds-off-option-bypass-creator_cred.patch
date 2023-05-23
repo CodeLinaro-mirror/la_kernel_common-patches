@@ -101,7 +101,7 @@ diff --git a/Documentation/filesystems/overlayfs.rst b/Documentation/filesystems
 diff --git a/fs/overlayfs/copy_up.c b/fs/overlayfs/copy_up.c
 --- a/fs/overlayfs/copy_up.c
 +++ b/fs/overlayfs/copy_up.c
-@@ -1097,7 +1097,7 @@ static int ovl_copy_up_flags(struct dentry *dentry, int flags)
+@@ -1096,7 +1096,7 @@ static int ovl_copy_up_flags(struct dentry *dentry, int flags)
  		dput(parent);
  		dput(next);
  	}
@@ -554,7 +554,7 @@ diff --git a/fs/overlayfs/super.c b/fs/overlayfs/super.c
  		default:
  			pr_err("unrecognized mount option \"%s\" or missing value\n",
  					p);
-@@ -2071,7 +2092,6 @@ static int ovl_fill_super(struct super_block *sb, void *data, int silent)
+@@ -2063,7 +2084,6 @@ static int ovl_fill_super(struct super_block *sb, void *data, int silent)
  	kfree(splitlower);
  
  	sb->s_root = root_dentry;

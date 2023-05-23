@@ -130,25 +130,25 @@ diff --git a/security/selinux/avc.c b/security/selinux/avc.c
  struct avc_entry {
  	u32			ssid;
  	u32			tsid;
-@@ -441,6 +444,7 @@ static void avc_node_free(struct rcu_head *rhead)
+@@ -438,6 +441,7 @@ static void avc_node_free(struct rcu_head *rhead)
  
- static void avc_node_delete(struct selinux_avc *avc, struct avc_node *node)
+ static void avc_node_delete(struct avc_node *node)
  {
 +	trace_android_rvh_selinux_avc_node_delete(node);
  	hlist_del_rcu(&node->list);
  	call_rcu(&node->rhead, avc_node_free);
- 	atomic_dec(&avc->avc_cache.active_nodes);
-@@ -457,6 +461,7 @@ static void avc_node_kill(struct selinux_avc *avc, struct avc_node *node)
- static void avc_node_replace(struct selinux_avc *avc,
- 			     struct avc_node *new, struct avc_node *old)
+ 	atomic_dec(&selinux_avc.avc_cache.active_nodes);
+@@ -453,6 +457,7 @@ static void avc_node_kill(struct avc_node *node)
+ 
+ static void avc_node_replace(struct avc_node *new, struct avc_node *old)
  {
 +	trace_android_rvh_selinux_avc_node_replace(old, new);
  	hlist_replace_rcu(&old->list, &new->list);
  	call_rcu(&old->rhead, avc_node_free);
- 	atomic_dec(&avc->avc_cache.active_nodes);
-@@ -566,8 +571,10 @@ static struct avc_node *avc_lookup(struct selinux_avc *avc,
+ 	atomic_dec(&selinux_avc.avc_cache.active_nodes);
+@@ -559,8 +564,10 @@ static struct avc_node *avc_lookup(u32 ssid, u32 tsid, u16 tclass)
  	avc_cache_stats_incr(lookups);
- 	node = avc_search_node(avc, ssid, tsid, tclass);
+ 	node = avc_search_node(ssid, tsid, tclass);
  
 -	if (node)
 +	if (node) {
@@ -158,14 +158,14 @@ diff --git a/security/selinux/avc.c b/security/selinux/avc.c
  
  	avc_cache_stats_incr(misses);
  	return NULL;
-@@ -652,6 +659,7 @@ static struct avc_node *avc_insert(struct selinux_avc *avc,
+@@ -640,6 +647,7 @@ static void avc_insert(u32 ssid, u32 tsid, u16 tclass,
  		}
  	}
  	hlist_add_head_rcu(&node->list, head);
 +	trace_android_rvh_selinux_avc_insert(node);
  found:
  	spin_unlock_irqrestore(lock, flag);
- 	return node;
+ 	return;
 diff --git a/security/selinux/ss/services.c b/security/selinux/ss/services.c
 --- a/security/selinux/ss/services.c
 +++ b/security/selinux/ss/services.c
@@ -178,9 +178,9 @@ diff --git a/security/selinux/ss/services.c b/security/selinux/ss/services.c
  struct selinux_policy_convert_data {
  	struct convert_context_args args;
  	struct sidtab_convert_params sidtab_params;
-@@ -2255,6 +2257,7 @@ void selinux_policy_commit(struct selinux_state *state,
+@@ -2219,6 +2221,7 @@ void selinux_policy_commit(struct selinux_load_state *load_state)
  		 */
- 		selinux_mark_initialized(state);
+ 		selinux_mark_initialized();
  		selinux_complete_init();
 +		trace_android_rvh_selinux_is_initialized(state);
  	}

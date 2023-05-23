@@ -227,7 +227,7 @@ diff --git a/kernel/irq_work.c b/kernel/irq_work.c
 diff --git a/kernel/kthread.c b/kernel/kthread.c
 --- a/kernel/kthread.c
 +++ b/kernel/kthread.c
-@@ -541,6 +541,7 @@ void kthread_bind_mask(struct task_struct *p, const struct cpumask *mask)
+@@ -532,6 +532,7 @@ void kthread_bind_mask(struct task_struct *p, const struct cpumask *mask)
  {
  	__kthread_bind_mask(p, mask, TASK_UNINTERRUPTIBLE);
  }
@@ -685,7 +685,7 @@ diff --git a/kernel/stop_machine.c b/kernel/stop_machine.c
 diff --git a/kernel/time/tick-sched.c b/kernel/time/tick-sched.c
 --- a/kernel/time/tick-sched.c
 +++ b/kernel/time/tick-sched.c
-@@ -1251,6 +1251,7 @@ ktime_t tick_nohz_get_sleep_length(ktime_t *delta_next)
+@@ -1261,6 +1261,7 @@ ktime_t tick_nohz_get_sleep_length(ktime_t *delta_next)
  
  	return ktime_sub(next_event, now);
  }
@@ -693,7 +693,7 @@ diff --git a/kernel/time/tick-sched.c b/kernel/time/tick-sched.c
  
  /**
   * tick_nohz_get_idle_calls_cpu - return the current idle calls counter value
-@@ -1264,6 +1265,7 @@ unsigned long tick_nohz_get_idle_calls_cpu(int cpu)
+@@ -1274,6 +1275,7 @@ unsigned long tick_nohz_get_idle_calls_cpu(int cpu)
  
  	return ts->idle_calls;
  }

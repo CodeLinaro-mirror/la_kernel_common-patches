@@ -18,12 +18,12 @@ Signed-off-by: Daniel Rosenberg <drosen@google.com>
 Signed-off-by: Alessio Balsini <balsini@google.com>
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
- fs/fuse/dev.c             | 10 +++++++++-
+ fs/fuse/dev.c             |  9 +++++++++
  fs/fuse/dir.c             | 40 +++++++++++++++++++++++++++++++++++++++
  fs/fuse/fuse_i.h          |  6 ++++--
  fs/fuse/passthrough.c     |  9 ++-------
  include/uapi/linux/fuse.h | 14 ++++----------
- 5 files changed, 59 insertions(+), 20 deletions(-)
+ 5 files changed, 59 insertions(+), 19 deletions(-)
 
 diff --git a/fs/fuse/dev.c b/fs/fuse/dev.c
 --- a/fs/fuse/dev.c
@@ -51,14 +51,6 @@ diff --git a/fs/fuse/dev.c b/fs/fuse/dev.c
  	spin_lock(&fpq->lock);
  	clear_bit(FR_LOCKED, &req->flags);
  	if (!fpq->connected)
-@@ -2260,7 +2269,6 @@ static long fuse_dev_ioctl(struct file *file, unsigned int cmd,
- 	int res;
- 	int oldfd;
- 	struct fuse_dev *fud = NULL;
--	struct fuse_passthrough_out pto;
- 
- 	switch (cmd) {
- 	case FUSE_DEV_IOC_CLONE:
 diff --git a/fs/fuse/dir.c b/fs/fuse/dir.c
 --- a/fs/fuse/dir.c
 +++ b/fs/fuse/dir.c
