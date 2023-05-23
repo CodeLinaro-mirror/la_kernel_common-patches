@@ -13,36 +13,36 @@ Signed-off-by: Lee Jones <lee.jones@linaro.org>
 Change-Id: I273c3968b70daaf60fd01106fb388475a8645c97
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
- BUILD.bazel                       | 25 ++++++++++++++++
- android/gki_system_dlkm_modules   | 49 +++++++++++++++++++++++++++++++
- build.config.aarch64              | 16 ++++++++++
- build.config.allmodconfig         | 18 ++++++++++++
+ BUILD.bazel                       | 25 +++++++++++++
+ android/gki_system_dlkm_modules   | 60 +++++++++++++++++++++++++++++++
+ build.config.aarch64              | 16 +++++++++
+ build.config.allmodconfig         | 18 ++++++++++
  build.config.allmodconfig.aarch64 |  4 +++
  build.config.allmodconfig.arm     |  4 +++
  build.config.allmodconfig.x86_64  |  4 +++
- build.config.amlogic              | 38 ++++++++++++++++++++++++
- build.config.arm                  | 13 ++++++++
- build.config.common               | 15 ++++++++++
- build.config.constants            |  5 ++++
- build.config.db845c               | 21 +++++++++++++
+ build.config.amlogic              | 38 ++++++++++++++++++++
+ build.config.arm                  | 13 +++++++
+ build.config.common               | 15 ++++++++
+ build.config.constants            |  5 +++
+ build.config.db845c               | 21 +++++++++++
  build.config.gki                  |  2 ++
  build.config.gki-debug.aarch64    |  3 ++
  build.config.gki-debug.x86_64     |  3 ++
- build.config.gki.aarch64          | 22 ++++++++++++++
- build.config.gki.aarch64.16k      |  5 ++++
- build.config.gki.riscv64          | 25 ++++++++++++++++
- build.config.gki.x86_64           | 15 ++++++++++
- build.config.gki_kasan            | 22 ++++++++++++++
+ build.config.gki.aarch64          | 22 ++++++++++++
+ build.config.gki.aarch64.16k      |  5 +++
+ build.config.gki.riscv64          | 25 +++++++++++++
+ build.config.gki.x86_64           | 15 ++++++++
+ build.config.gki_kasan            | 22 ++++++++++++
  build.config.gki_kasan.aarch64    |  3 ++
  build.config.gki_kasan.x86_64     |  4 +++
- build.config.gki_kprobes          | 20 +++++++++++++
+ build.config.gki_kprobes          | 20 +++++++++++
  build.config.gki_kprobes.aarch64  |  4 +++
  build.config.gki_kprobes.x86_64   |  4 +++
- build.config.khwasan              | 17 +++++++++++
- build.config.riscv64              | 14 +++++++++
- build.config.rockpi4              | 23 +++++++++++++++
- build.config.x86_64               | 16 ++++++++++
- 29 files changed, 414 insertions(+)
+ build.config.khwasan              | 17 +++++++++
+ build.config.riscv64              | 14 ++++++++
+ build.config.rockpi4              | 23 ++++++++++++
+ build.config.x86_64               | 16 +++++++++
+ 29 files changed, 425 insertions(+)
  create mode 100644 android/gki_system_dlkm_modules
  create mode 100644 build.config.aarch64
  create mode 100644 build.config.allmodconfig
@@ -131,7 +131,7 @@ diff --git a/android/gki_system_dlkm_modules b/android/gki_system_dlkm_modules
 new file mode 100644
 --- /dev/null
 +++ b/android/gki_system_dlkm_modules
-@@ -0,0 +1,49 @@
+@@ -0,0 +1,60 @@
 +drivers/block/zram/zram.ko
 +drivers/bluetooth/btbcm.ko
 +drivers/bluetooth/btqca.ko
@@ -140,6 +140,7 @@ new file mode 100644
 +drivers/net/can/dev/can-dev.ko
 +drivers/net/can/slcan/slcan.ko
 +drivers/net/can/vcan.ko
++drivers/net/mii.ko
 +drivers/net/ppp/bsd_comp.ko
 +drivers/net/ppp/ppp_deflate.ko
 +drivers/net/ppp/ppp_generic.ko
@@ -147,6 +148,16 @@ new file mode 100644
 +drivers/net/ppp/pppox.ko
 +drivers/net/ppp/pptp.ko
 +drivers/net/slip/slhc.ko
++drivers/net/usb/aqc111.ko
++drivers/net/usb/asix.ko
++drivers/net/usb/ax88179_178a.ko
++drivers/net/usb/cdc_eem.ko
++drivers/net/usb/cdc_ether.ko
++drivers/net/usb/cdc_ncm.ko
++drivers/net/usb/r8152.ko
++drivers/net/usb/r8153_ecm.ko
++drivers/net/usb/rtl8150.ko
++drivers/net/usb/usbnet.ko
 +drivers/usb/class/cdc-acm.ko
 +drivers/usb/serial/ftdi_sio.ko
 +drivers/usb/serial/usbserial.ko

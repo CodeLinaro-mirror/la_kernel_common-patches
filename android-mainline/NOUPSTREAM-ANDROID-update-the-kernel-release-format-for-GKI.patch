@@ -28,53 +28,41 @@ Change-Id: I33f40e424ca967b85d810cdb12c6a2c58e4197b7
 Signed-off-by: Eric Biggers <ebiggers@google.com>
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
- Makefile                |  6 ++++--
- scripts/setlocalversion | 26 +++++++++++++++++++++++++-
- 2 files changed, 29 insertions(+), 3 deletions(-)
+ Makefile                |  2 +-
+ scripts/setlocalversion | 36 ++++++++++++++++++++++++++++++++++--
+ 2 files changed, 35 insertions(+), 3 deletions(-)
 
 diff --git a/Makefile b/Makefile
 --- a/Makefile
 +++ b/Makefile
-@@ -1302,7 +1302,8 @@ vmlinux: vmlinux.o $(KBUILD_LDS) modpost
+@@ -1287,7 +1287,7 @@ vmlinux: vmlinux.o $(KBUILD_LDS) modpost
  $(sort $(KBUILD_LDS) $(KBUILD_VMLINUX_OBJS) $(KBUILD_VMLINUX_LIBS)): . ;
  
- filechk_kernel.release = \
--	echo "$(KERNELVERSION)$$($(CONFIG_SHELL) $(srctree)/scripts/setlocalversion $(srctree))"
-+	echo "$(KERNELVERSION)$$($(CONFIG_SHELL) $(srctree)/scripts/setlocalversion \
-+		$(srctree) $(BRANCH) $(KMI_GENERATION))"
- 
- # Store (new) KERNELRELEASE string in include/config/kernel.release
- include/config/kernel.release: FORCE
-@@ -2142,7 +2143,8 @@ checkstack:
- 	$(PERL) $(srctree)/scripts/checkstack.pl $(CHECKSTACK_ARCH)
- 
- kernelrelease:
--	@echo "$(KERNELVERSION)$$($(CONFIG_SHELL) $(srctree)/scripts/setlocalversion $(srctree))"
-+	@echo "$(KERNELVERSION)$$($(CONFIG_SHELL) $(srctree)/scripts/setlocalversion \
-+		$(srctree) $(BRANCH) $(KMI_GENERATION))"
- 
- kernelversion:
- 	@echo $(KERNELVERSION)
+ ifeq ($(origin KERNELRELEASE),file)
+-filechk_kernel.release = $(srctree)/scripts/setlocalversion $(srctree)
++filechk_kernel.release = $(srctree)/scripts/setlocalversion $(srctree) $(BRANCH) $(KMI_GENERATION)
+ else
+ filechk_kernel.release = echo $(KERNELRELEASE)
+ endif
 diff --git a/scripts/setlocalversion b/scripts/setlocalversion
 --- a/scripts/setlocalversion
 +++ b/scripts/setlocalversion
-@@ -11,12 +11,14 @@
+@@ -11,7 +11,7 @@
  #
  
  usage() {
--	echo "Usage: $0 [--save-scmversion] [srctree]" >&2
-+	echo "Usage: $0 [--save-scmversion] [srctree] [branch] [kmi-generation]" >&2
+-	echo "Usage: $0 [--no-local] [srctree]" >&2
++	echo "Usage: $0 [--no-local] [srctree] [branch] [kmi-generation]" >&2
  	exit 1
  }
  
- scm_only=false
+@@ -22,10 +22,30 @@ if test "$1" = "--no-local"; then
+ fi
+ 
  srctree=.
 +android_release=
 +kmi_generation=
- if test "$1" = "--save-scmversion"; then
- 	scm_only=true
- 	shift
-@@ -25,6 +27,24 @@ if test $# -gt 0; then
+ if test $# -gt 0; then
  	srctree=$1
  	shift
  fi
@@ -99,14 +87,28 @@ diff --git a/scripts/setlocalversion b/scripts/setlocalversion
  if test $# -gt 0 -o ! -d "$srctree"; then
  	usage
  fi
-@@ -47,6 +67,10 @@ scm_version()
- 	if test -z "$(git rev-parse --show-cdup 2>/dev/null)" &&
- 	   head=$(git rev-parse --verify HEAD 2>/dev/null); then
+@@ -57,6 +77,12 @@ scm_version()
+ 		return
+ 	fi
  
-+		if [ -n "$android_release" ] && [ -n "$kmi_generation" ]; then
-+			printf '%s' "-$android_release-$kmi_generation"
-+		fi
++	if [ -n "$android_release" ] && [ -n "$kmi_generation" ]; then
++		printf '%s' "-$android_release-$kmi_generation"
++	elif [ -n "$android_release" ]; then
++		printf '%s' "-$android_release"
++	fi
 +
- 		# If we are at a tagged commit (like "v2.6.30-rc6"), we ignore
- 		# it, because this version is defined in the top level Makefile.
- 		if [ -z "$(git describe --exact-match 2>/dev/null)" ]; then
+ 	# If a localversion*' file and the corresponding annotated tag exist,
+ 	# use it. This is the case in linux-next.
+ 	tag=${file_localversion#-}
+@@ -167,4 +193,10 @@ elif [ "${LOCALVERSION+set}" != "set" ]; then
+ 	scm_version="$(scm_version --short)"
+ fi
+ 
+-echo "${KERNELVERSION}${file_localversion}${config_localversion}${LOCALVERSION}${scm_version}"
++# ANDROID: add the abXXX number if BUILD_NUMBER is set
++build_num=""
++if test -n "${BUILD_NUMBER}"; then
++	build_num="-ab${BUILD_NUMBER}"
++fi
++
++echo "${KERNELVERSION}${file_localversion}${config_localversion}${LOCALVERSION}${scm_version}${build_num}"

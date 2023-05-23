@@ -44,7 +44,7 @@ diff --git a/fs/fuse/dev.c b/fs/fuse/dev.c
 --- a/fs/fuse/dev.c
 +++ b/fs/fuse/dev.c
 @@ -207,10 +207,13 @@ static unsigned int fuse_req_hash(u64 unique)
- /**
+ /*
   * A new request is available, wake fiq->waitq
   */
 -static void fuse_dev_wake_and_unlock(struct fuse_iqueue *fiq)
@@ -112,7 +112,7 @@ diff --git a/fs/fuse/dev.c b/fs/fuse/dev.c
  
  		request_wait_answer(req);
  		/* Pairs with smp_wmb() in fuse_request_end() */
-@@ -592,7 +595,7 @@ static int fuse_simple_notify_reply(struct fuse_mount *fm,
+@@ -594,7 +597,7 @@ static int fuse_simple_notify_reply(struct fuse_mount *fm,
  
  	spin_lock(&fiq->lock);
  	if (fiq->connected) {
@@ -124,7 +124,7 @@ diff --git a/fs/fuse/dev.c b/fs/fuse/dev.c
 diff --git a/fs/fuse/fuse_i.h b/fs/fuse/fuse_i.h
 --- a/fs/fuse/fuse_i.h
 +++ b/fs/fuse/fuse_i.h
-@@ -404,19 +404,19 @@ struct fuse_iqueue_ops {
+@@ -406,19 +406,19 @@ struct fuse_iqueue_ops {
  	/**
  	 * Signal that a forget has been queued
  	 */

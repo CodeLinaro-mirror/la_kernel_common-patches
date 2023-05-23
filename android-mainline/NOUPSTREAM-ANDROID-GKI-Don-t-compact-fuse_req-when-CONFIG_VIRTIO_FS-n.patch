@@ -19,7 +19,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 diff --git a/fs/fuse/fuse_i.h b/fs/fuse/fuse_i.h
 --- a/fs/fuse/fuse_i.h
 +++ b/fs/fuse/fuse_i.h
-@@ -381,10 +381,8 @@ struct fuse_req {
+@@ -383,10 +383,8 @@ struct fuse_req {
  	/** Used to wake up the task waiting for completion of request*/
  	wait_queue_head_t waitq;
  

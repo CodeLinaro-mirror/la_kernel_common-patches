@@ -38,7 +38,7 @@ diff --git a/certs/extract-cert.c b/certs/extract-cert.c
  
  #define ERR(cond, fmt, ...)				\
  	do {						\
-@@ -119,6 +121,10 @@ int main(int argc, char **argv)
+@@ -122,6 +124,10 @@ int main(int argc, char **argv)
  		fclose(f);
  		exit(0);
  	} else if (!strncmp(cert_src, "pkcs11:", 7)) {
@@ -49,7 +49,7 @@ diff --git a/certs/extract-cert.c b/certs/extract-cert.c
  		ENGINE *e;
  		struct {
  			const char *cert_id;
-@@ -141,6 +147,7 @@ int main(int argc, char **argv)
+@@ -144,6 +150,7 @@ int main(int argc, char **argv)
  		ENGINE_ctrl_cmd(e, "LOAD_CERT_CTRL", 0, &parms, NULL, 1);
  		ERR(!parms.cert, "Get X.509 from PKCS#11");
  		write_cert(parms.cert);

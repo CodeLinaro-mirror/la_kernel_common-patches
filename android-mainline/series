@@ -1,16 +1,16 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 4b8c673b761e7 Linux v6.2-12320-g4b8c673b761e7
-# Matches android-mainline 6b893a535cfa8 ("ANDROID: GKI: gen_gki_modules_headers update preprocessing")
-# Status: Untested
+# Applies onto upstream a5624566431de Linux v6.3-33-ga5624566431de
+# Matches android-mainline 4ea7f8e5290e8 ("Merge a5624566431d ("Merge branch 'x86-rep-insns': x86 user copy clarifications") into android-mainline")
+# Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch
 Revert-of-unittest-Disable-new-dtc-node_name_vs_property_name-and-interrupt_map-warnings.patch
 Revert-staging-remove-ashmem.patch
+Revert-mm-mmap-regression-fix-for-unmapped_area-_topdown.patch
 ANDROID-Revert-perf-core-Use-static_call-to-optimize-perf_guest_info_callbacks.patch
-ANDROID-Revert-io_uring-use-iter_ubuf-for-single-range-imports.patch
 ANDROID-Revert-cpuidle-dt-Push-RCU-idle-into-driver.patch
 _____ANNOTATION-pending-upstream_____.patch
 FROMLIST-fs-Generic-function-to-convert-iocb-to-rw-flags.patch
@@ -31,10 +31,8 @@ FROMLIST-fuse-give-wakeup-hints-to-the-scheduler.patch
 ANDROID-dma-heap-Let-dma-heap-use-dma_map_attrs-to-map-unmap-iova.patch
 FROMLIST-fs-select-mark-do_select-noinline_for_stack.patch
 UPSTREAM-cpuidle-dt-Push-RCU-idle-into-driver.patch
-FROMLIST-wifi-cfg80211-Partial-revert-wifi-cfg80211-Fix-use-after-free-for-wext.patch
 FROMLIST-staging-greybus-drop-loopback-test-files.patch
 FROMGIT-Input-uinput-allow-injecting-event-times.patch
-UPSTREAM-mm-mremap-fix-dup_anon_vma-in-vma_merge-case-4.patch
 UPSTREAM-mm-mremap-fix-vm_pgoff-in-vma_merge-case-3.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
@@ -46,8 +44,6 @@ ANDROID-binder-fix-pending-prio-state-for-early-exit.patch
 _____ANNOTATION-kbuild-changes_____.patch
 NOUPSTREAM-ANDROID-kbuild-Add-support-for-installing-out-of-tree-kernel-headers.patch
 NOUPSTREAM-ANDROID-update-the-kernel-release-format-for-GKI.patch
-NOUPSTREAM-ANDROID-scripts-setlocalversion-allow-running-in-a-subdir.patch
-NOUPSTREAM-ANDROID-Append-BUILD_NUMBER-to-KERNELRELEASE.patch
 ANDROID-setlocalversion-make-KMI_GENERATION-optional.patch
 ANDROID-GKI-scripts-Makefile-update-the-lz4-command.patch
 ANDROID-Clang-LTO-Only-set-fvisibility-hidden-for-x86.patch

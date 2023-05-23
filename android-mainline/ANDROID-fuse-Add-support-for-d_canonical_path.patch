@@ -36,7 +36,7 @@ diff --git a/fs/fuse/dev.c b/fs/fuse/dev.c
  #include <linux/pagemap.h>
  #include <linux/file.h>
  #include <linux/slab.h>
-@@ -1926,6 +1927,14 @@ static ssize_t fuse_dev_do_write(struct fuse_dev *fud,
+@@ -1928,6 +1929,14 @@ static ssize_t fuse_dev_do_write(struct fuse_dev *fud,
  		err = copy_out_args(cs, req->args, nbytes);
  	fuse_copy_finish(cs);
  
@@ -51,7 +51,7 @@ diff --git a/fs/fuse/dev.c b/fs/fuse/dev.c
  	spin_lock(&fpq->lock);
  	clear_bit(FR_LOCKED, &req->flags);
  	if (!fpq->connected)
-@@ -2258,7 +2267,6 @@ static long fuse_dev_ioctl(struct file *file, unsigned int cmd,
+@@ -2260,7 +2269,6 @@ static long fuse_dev_ioctl(struct file *file, unsigned int cmd,
  	int res;
  	int oldfd;
  	struct fuse_dev *fud = NULL;
@@ -119,7 +119,7 @@ diff --git a/fs/fuse/dir.c b/fs/fuse/dir.c
 diff --git a/fs/fuse/fuse_i.h b/fs/fuse/fuse_i.h
 --- a/fs/fuse/fuse_i.h
 +++ b/fs/fuse/fuse_i.h
-@@ -278,6 +278,9 @@ struct fuse_args {
+@@ -280,6 +280,9 @@ struct fuse_args {
  	struct fuse_in_arg in_args[3];
  	struct fuse_arg out_args[2];
  	void (*end)(struct fuse_mount *fm, struct fuse_args *args, int error);
@@ -129,7 +129,7 @@ diff --git a/fs/fuse/fuse_i.h b/fs/fuse/fuse_i.h
  };
  
  struct fuse_args_pages {
-@@ -1341,8 +1344,7 @@ void fuse_file_release(struct inode *inode, struct fuse_file *ff,
+@@ -1346,8 +1349,7 @@ void fuse_file_release(struct inode *inode, struct fuse_file *ff,
  		       unsigned int open_flags, fl_owner_t id, bool isdir);
  
  /* passthrough.c */
@@ -168,7 +168,7 @@ diff --git a/fs/fuse/passthrough.c b/fs/fuse/passthrough.c
 diff --git a/include/uapi/linux/fuse.h b/include/uapi/linux/fuse.h
 --- a/include/uapi/linux/fuse.h
 +++ b/include/uapi/linux/fuse.h
-@@ -565,6 +565,7 @@ enum fuse_opcode {
+@@ -584,6 +584,7 @@ enum fuse_opcode {
  	FUSE_REMOVEMAPPING	= 49,
  	FUSE_SYNCFS		= 50,
  	FUSE_TMPFILE		= 51,
@@ -176,8 +176,8 @@ diff --git a/include/uapi/linux/fuse.h b/include/uapi/linux/fuse.h
  
  	/* CUSE specific operations */
  	CUSE_INIT		= 4096,
-@@ -901,14 +902,6 @@ struct fuse_in_header {
- 	uint32_t	padding;
+@@ -921,14 +922,6 @@ struct fuse_in_header {
+ 	uint16_t	padding;
  };
  
 -/* fuse_passthrough_out for passthrough V1 */
@@ -191,7 +191,7 @@ diff --git a/include/uapi/linux/fuse.h b/include/uapi/linux/fuse.h
  struct fuse_out_header {
  	uint32_t	len;
  	int32_t		error;
-@@ -989,8 +982,9 @@ struct fuse_notify_retrieve_in {
+@@ -1009,8 +1002,9 @@ struct fuse_notify_retrieve_in {
  /* Device ioctls: */
  #define FUSE_DEV_IOC_MAGIC		229
  #define FUSE_DEV_IOC_CLONE		_IOR(FUSE_DEV_IOC_MAGIC, 0, uint32_t)

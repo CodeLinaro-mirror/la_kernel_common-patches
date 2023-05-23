@@ -39,7 +39,7 @@ diff --git a/fs/open.c b/fs/open.c
  
  int do_truncate(struct mnt_idmap *idmap, struct dentry *dentry,
  		loff_t length, unsigned int time_attrs, struct file *filp)
-@@ -867,6 +868,7 @@ static int do_dentry_open(struct file *f,
+@@ -903,6 +904,7 @@ static int do_dentry_open(struct file *f,
  		error = -ENODEV;
  		goto cleanup_all;
  	}
