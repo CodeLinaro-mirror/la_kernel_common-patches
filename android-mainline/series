@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 53b5e72b9d898 Linux v6.3-1709-g53b5e72b9d898
-# Matches android-mainline 2a4fc73f7eb9f ("Merge 53b5e72b9d89 ("Merge tag 'asm-generic-6.4' of git://git.kernel.org/pub/scm/linux/kernel/git/arnd/asm-generic") into android-mainline")
+# Matches android-mainline 988af76d52517 ("FROMLIST: kheaders: Follow symlinks to source files.")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -34,6 +34,7 @@ UPSTREAM-cpuidle-dt-Push-RCU-idle-into-driver.patch
 FROMLIST-staging-greybus-drop-loopback-test-files.patch
 FROMGIT-Input-uinput-allow-injecting-event-times.patch
 UPSTREAM-mm-mremap-fix-vm_pgoff-in-vma_merge-case-3.patch
+FROMLIST-kheaders-Follow-symlinks-to-source-files.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 ANDROID-binder-fold-common-setup-of-node_prio.patch
