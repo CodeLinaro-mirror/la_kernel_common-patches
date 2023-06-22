@@ -110,7 +110,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
 --- a/kernel/cgroup/cgroup.c
 +++ b/kernel/cgroup/cgroup.c
-@@ -2505,6 +2505,7 @@ struct task_struct *cgroup_taskset_first(struct cgroup_taskset *tset,
+@@ -2515,6 +2515,7 @@ struct task_struct *cgroup_taskset_first(struct cgroup_taskset *tset,
  
  	return cgroup_taskset_next(tset, dst_cssp);
  }
@@ -118,7 +118,7 @@ diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
  
  /**
   * cgroup_taskset_next - iterate to the next task in taskset
-@@ -2551,6 +2552,7 @@ struct task_struct *cgroup_taskset_next(struct cgroup_taskset *tset,
+@@ -2561,6 +2562,7 @@ struct task_struct *cgroup_taskset_next(struct cgroup_taskset *tset,
  
  	return NULL;
  }
@@ -126,7 +126,7 @@ diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
  
  /**
   * cgroup_migrate_execute - migrate a taskset
-@@ -4565,6 +4567,7 @@ struct cgroup_subsys_state *css_next_child(struct cgroup_subsys_state *pos,
+@@ -4575,6 +4577,7 @@ struct cgroup_subsys_state *css_next_child(struct cgroup_subsys_state *pos,
  		return next;
  	return NULL;
  }
@@ -249,7 +249,7 @@ diff --git a/kernel/pid.c b/kernel/pid.c
 diff --git a/kernel/printk/printk.c b/kernel/printk/printk.c
 --- a/kernel/printk/printk.c
 +++ b/kernel/printk/printk.c
-@@ -3855,6 +3855,7 @@ int _printk_deferred(const char *fmt, ...)
+@@ -3844,6 +3844,7 @@ int _printk_deferred(const char *fmt, ...)
  
  	return r;
  }

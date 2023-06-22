@@ -674,7 +674,7 @@ diff --git a/include/linux/blk-crypto.h b/include/linux/blk-crypto.h
 diff --git a/include/linux/blk_types.h b/include/linux/blk_types.h
 --- a/include/linux/blk_types.h
 +++ b/include/linux/blk_types.h
-@@ -281,6 +281,9 @@ struct bio {
+@@ -286,6 +286,9 @@ struct bio {
  
  #ifdef CONFIG_BLK_INLINE_ENCRYPTION
  	struct bio_crypt_ctx	*bi_crypt_context;
@@ -687,7 +687,7 @@ diff --git a/include/linux/blk_types.h b/include/linux/blk_types.h
 diff --git a/include/linux/fscrypt.h b/include/linux/fscrypt.h
 --- a/include/linux/fscrypt.h
 +++ b/include/linux/fscrypt.h
-@@ -799,6 +799,20 @@ static inline u64 fscrypt_limit_io_blocks(const struct inode *inode, u64 lblk,
+@@ -827,6 +827,20 @@ static inline u64 fscrypt_limit_io_blocks(const struct inode *inode, u64 lblk,
  }
  #endif /* !CONFIG_FS_ENCRYPTION_INLINE_CRYPT */
  

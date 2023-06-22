@@ -50,7 +50,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 diff --git a/block/blk-crypto-profile.c b/block/blk-crypto-profile.c
 --- a/block/blk-crypto-profile.c
 +++ b/block/blk-crypto-profile.c
-@@ -468,9 +468,7 @@ EXPORT_SYMBOL_GPL(blk_crypto_register);
+@@ -458,9 +458,7 @@ EXPORT_SYMBOL_GPL(blk_crypto_register);
  
  /**
   * blk_crypto_derive_sw_secret() - Derive software secret from wrapped key
@@ -61,7 +61,7 @@ diff --git a/block/blk-crypto-profile.c b/block/blk-crypto-profile.c
   * @eph_key: the hardware-wrapped key in ephemerally-wrapped form
   * @eph_key_size: size of @eph_key in bytes
   * @sw_secret: (output) the software secret
-@@ -506,20 +504,6 @@ int blk_crypto_derive_sw_secret(struct block_device *bdev,
+@@ -496,20 +494,6 @@ int blk_crypto_derive_sw_secret(struct block_device *bdev,
  	return err;
  }
  
@@ -161,7 +161,7 @@ diff --git a/fs/crypto/fscrypt_private.h b/fs/crypto/fscrypt_private.h
 +				 bool is_hw_wrapped,
  				 const struct fscrypt_info *ci)
  {
- 	WARN_ON(1);
+ 	WARN_ON_ONCE(1);
 @@ -396,6 +425,15 @@ fscrypt_destroy_inline_crypt_key(struct super_block *sb,
  {
  }
@@ -472,7 +472,7 @@ diff --git a/fs/crypto/keysetup.c b/fs/crypto/keysetup.c
 +	bool use_hw_wrapped_key = false;
  	int err;
  
- 	if (WARN_ON(mode_num > FSCRYPT_MODE_MAX))
+ 	if (WARN_ON_ONCE(mode_num > FSCRYPT_MODE_MAX))
  		return -EINVAL;
  
 +	if (mk->mk_secret.is_hw_wrapped && S_ISREG(inode->i_mode)) {

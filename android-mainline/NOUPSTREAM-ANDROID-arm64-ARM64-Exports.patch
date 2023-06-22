@@ -48,7 +48,7 @@ diff --git a/arch/arm64/include/asm/smp.h b/arch/arm64/include/asm/smp.h
 diff --git a/arch/arm64/kernel/cpufeature.c b/arch/arm64/kernel/cpufeature.c
 --- a/arch/arm64/kernel/cpufeature.c
 +++ b/arch/arm64/kernel/cpufeature.c
-@@ -1471,6 +1471,7 @@ const struct cpumask *system_32bit_el0_cpumask(void)
+@@ -1478,6 +1478,7 @@ const struct cpumask *system_32bit_el0_cpumask(void)
  
  	return cpu_possible_mask;
  }
@@ -128,7 +128,7 @@ diff --git a/arch/arm64/kernel/smp.c b/arch/arm64/kernel/smp.c
 diff --git a/arch/arm64/kernel/stacktrace.c b/arch/arm64/kernel/stacktrace.c
 --- a/arch/arm64/kernel/stacktrace.c
 +++ b/arch/arm64/kernel/stacktrace.c
-@@ -159,6 +159,7 @@ void dump_backtrace(struct pt_regs *regs, struct task_struct *tsk,
+@@ -234,6 +234,7 @@ void dump_backtrace(struct pt_regs *regs, struct task_struct *tsk,
  
  	put_task_stack(tsk);
  }

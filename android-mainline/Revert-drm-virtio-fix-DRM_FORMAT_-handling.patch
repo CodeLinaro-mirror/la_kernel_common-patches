@@ -36,7 +36,7 @@ diff --git a/drivers/gpu/drm/virtio/virtgpu_display.c b/drivers/gpu/drm/virtio/v
  	/* lookup object associated with res handle */
  	obj = drm_gem_object_lookup(file_priv, mode_cmd->handles[0]);
  	if (!obj)
-@@ -340,7 +336,6 @@ int virtio_gpu_modeset_init(struct virtio_gpu_device *vgdev)
+@@ -343,7 +339,6 @@ int virtio_gpu_modeset_init(struct virtio_gpu_device *vgdev)
  	if (ret)
  		return ret;
  

@@ -26,7 +26,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 diff --git a/block/blk-crypto.c b/block/blk-crypto.c
 --- a/block/blk-crypto.c
 +++ b/block/blk-crypto.c
-@@ -114,6 +114,7 @@ void bio_crypt_set_ctx(struct bio *bio, const struct blk_crypto_key *key,
+@@ -115,6 +115,7 @@ void bio_crypt_set_ctx(struct bio *bio, const struct blk_crypto_key *key,
  
  	bio->bi_crypt_context = bc;
  }
@@ -34,7 +34,7 @@ diff --git a/block/blk-crypto.c b/block/blk-crypto.c
  
  void __bio_crypt_free_ctx(struct bio *bio)
  {
-@@ -379,6 +380,7 @@ int blk_crypto_init_key(struct blk_crypto_key *blk_key,
+@@ -380,6 +381,7 @@ int blk_crypto_init_key(struct blk_crypto_key *blk_key,
  
  	return 0;
  }
@@ -42,11 +42,11 @@ diff --git a/block/blk-crypto.c b/block/blk-crypto.c
  
  bool blk_crypto_config_supported_natively(struct block_device *bdev,
  					  const struct blk_crypto_config *cfg)
-@@ -427,6 +429,7 @@ int blk_crypto_start_using_key(struct block_device *bdev,
+@@ -428,6 +430,7 @@ int blk_crypto_start_using_key(struct block_device *bdev,
  	}
  	return blk_crypto_fallback_start_using_mode(key->crypto_cfg.crypto_mode);
  }
 +EXPORT_SYMBOL_GPL(blk_crypto_start_using_key);
  
  /**
-  * blk_crypto_evict_key() - Evict a key from any inline encryption hardware
+  * blk_crypto_evict_key() - Evict a blk_crypto_key from a block_device

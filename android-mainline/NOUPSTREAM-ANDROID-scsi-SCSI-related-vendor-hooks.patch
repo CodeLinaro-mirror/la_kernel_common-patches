@@ -118,7 +118,7 @@ diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
  	if (!trace_ufshcd_uic_command_enabled())
  		return;
  
-@@ -2201,6 +2208,7 @@ void ufshcd_send_command(struct ufs_hba *hba, unsigned int task_tag,
+@@ -2228,6 +2235,7 @@ void ufshcd_send_command(struct ufs_hba *hba, unsigned int task_tag,
  	lrbp->issue_time_stamp_local_clock = local_clock();
  	lrbp->compl_time_stamp = ktime_set(0, 0);
  	lrbp->compl_time_stamp_local_clock = 0;
@@ -126,7 +126,7 @@ diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
  	ufshcd_add_command_trace(hba, task_tag, UFS_CMD_SEND);
  	ufshcd_clk_scaling_start_busy(hba);
  	if (unlikely(ufshcd_should_inform_monitor(hba, lrbp)))
-@@ -2527,13 +2535,16 @@ static int ufshcd_map_sg(struct ufs_hba *hba, struct ufshcd_lrb *lrbp)
+@@ -2555,13 +2563,16 @@ static int ufshcd_map_sg(struct ufs_hba *hba, struct ufshcd_lrb *lrbp)
  {
  	struct scsi_cmnd *cmd = lrbp->cmd;
  	int sg_segments = scsi_dma_map(cmd);
@@ -144,7 +144,7 @@ diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
  }
  
  /**
-@@ -2925,6 +2936,14 @@ static int ufshcd_queuecommand(struct Scsi_Host *host, struct scsi_cmnd *cmd)
+@@ -2953,6 +2964,14 @@ static int ufshcd_queuecommand(struct Scsi_Host *host, struct scsi_cmnd *cmd)
  
  	ufshcd_prepare_lrbp_crypto(scsi_cmd_to_rq(cmd), lrbp);
  
@@ -159,7 +159,7 @@ diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
  	lrbp->req_abort_skip = false;
  
  	ufshpb_prep(hba, lrbp);
-@@ -5413,6 +5432,7 @@ void ufshcd_compl_one_cqe(struct ufs_hba *hba, int task_tag,
+@@ -5444,6 +5463,7 @@ void ufshcd_compl_one_cqe(struct ufs_hba *hba, int task_tag,
  	lrbp->compl_time_stamp = ktime_get();
  	cmd = lrbp->cmd;
  	if (cmd) {
@@ -167,7 +167,7 @@ diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
  		if (unlikely(ufshcd_should_inform_monitor(hba, lrbp)))
  			ufshcd_update_monitor(hba, lrbp);
  		ufshcd_add_command_trace(hba, task_tag, UFS_CMD_COMP);
-@@ -5424,6 +5444,7 @@ void ufshcd_compl_one_cqe(struct ufs_hba *hba, int task_tag,
+@@ -5455,6 +5475,7 @@ void ufshcd_compl_one_cqe(struct ufs_hba *hba, int task_tag,
  		   lrbp->command_type == UTP_CMD_TYPE_UFS_STORAGE) {
  		if (hba->dev_cmd.complete) {
  			hba->dev_cmd.cqe = cqe;
@@ -175,7 +175,7 @@ diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
  			ufshcd_add_command_trace(hba, task_tag, UFS_DEV_COMP);
  			complete(hba->dev_cmd.complete);
  			ufshcd_clk_scaling_update_busy(hba);
-@@ -6649,6 +6670,8 @@ static irqreturn_t ufshcd_check_errors(struct ufs_hba *hba, u32 intr_status)
+@@ -6680,6 +6701,8 @@ static irqreturn_t ufshcd_check_errors(struct ufs_hba *hba, u32 intr_status)
  		queue_eh_work = true;
  	}
  
@@ -184,7 +184,7 @@ diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
  	if (queue_eh_work) {
  		/*
  		 * update the transfer error masks to sticky bits, let's do this
-@@ -10321,7 +10344,8 @@ int ufshcd_init(struct ufs_hba *hba, void __iomem *mmio_base, unsigned int irq)
+@@ -10352,7 +10375,8 @@ int ufshcd_init(struct ufs_hba *hba, void __iomem *mmio_base, unsigned int irq)
  	ufshcd_set_ufs_dev_active(hba);
  
  	async_schedule(ufshcd_async_scan, hba);
@@ -257,7 +257,7 @@ new file mode 100644
 diff --git a/include/ufs/ufshcd.h b/include/ufs/ufshcd.h
 --- a/include/ufs/ufshcd.h
 +++ b/include/ufs/ufshcd.h
-@@ -610,6 +610,12 @@ enum ufshcd_quirks {
+@@ -605,6 +605,12 @@ enum ufshcd_quirks {
  	 * auto-hibernate capability but it's FASTAUTO only.
  	 */
  	UFSHCD_QUIRK_HIBERN_FASTAUTO			= 1 << 18,

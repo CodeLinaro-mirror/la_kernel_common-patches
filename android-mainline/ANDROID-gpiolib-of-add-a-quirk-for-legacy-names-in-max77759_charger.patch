@@ -31,7 +31,7 @@ Signed-off-by: André Draszik <draszik@google.com>
 diff --git a/drivers/gpio/gpiolib-of.c b/drivers/gpio/gpiolib-of.c
 --- a/drivers/gpio/gpiolib-of.c
 +++ b/drivers/gpio/gpiolib-of.c
-@@ -483,6 +483,7 @@ static struct gpio_desc *of_find_gpio_rename(struct device_node *np,
+@@ -485,6 +485,7 @@ static struct gpio_desc *of_find_gpio_rename(struct device_node *np,
  		 * establish that GPIO properties should be named
  		 * "foo-gpios" so we have this special kludge for them.
  		 */

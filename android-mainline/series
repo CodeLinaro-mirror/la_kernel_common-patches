@@ -1,9 +1,9 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 53b5e72b9d898 Linux v6.3-1709-g53b5e72b9d898
-# Matches android-mainline 7e0806eae138a ("ANDROID: dm-default-key: update for blk_crypto_evict_key() API change")
-# Status: Untested
+# Applies onto upstream 97b2ff294381d Linux v6.3-9555-g97b2ff294381d
+# Matches android-mainline e43c2266f3b26 ("Merge 97b2ff294381 ("Merge tag 'staging-6.4-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/gregkh/staging") into android-mainline")
+# Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch
@@ -31,9 +31,7 @@ FROMLIST-fuse-give-wakeup-hints-to-the-scheduler.patch
 ANDROID-dma-heap-Let-dma-heap-use-dma_map_attrs-to-map-unmap-iova.patch
 FROMLIST-fs-select-mark-do_select-noinline_for_stack.patch
 UPSTREAM-cpuidle-dt-Push-RCU-idle-into-driver.patch
-FROMLIST-staging-greybus-drop-loopback-test-files.patch
 FROMGIT-Input-uinput-allow-injecting-event-times.patch
-UPSTREAM-mm-mremap-fix-vm_pgoff-in-vma_merge-case-3.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 ANDROID-binder-fold-common-setup-of-node_prio.patch

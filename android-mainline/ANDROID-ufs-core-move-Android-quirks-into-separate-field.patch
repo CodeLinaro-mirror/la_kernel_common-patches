@@ -52,7 +52,7 @@ diff --git a/drivers/ufs/core/ufshcd-crypto.h b/drivers/ufs/core/ufshcd-crypto.h
 diff --git a/include/ufs/ufshcd.h b/include/ufs/ufshcd.h
 --- a/include/ufs/ufshcd.h
 +++ b/include/ufs/ufshcd.h
-@@ -610,12 +610,38 @@ enum ufshcd_quirks {
+@@ -605,12 +605,38 @@ enum ufshcd_quirks {
  	 * auto-hibernate capability but it's FASTAUTO only.
  	 */
  	UFSHCD_QUIRK_HIBERN_FASTAUTO			= 1 << 18,
@@ -94,7 +94,7 @@ diff --git a/include/ufs/ufshcd.h b/include/ufs/ufshcd.h
  };
  
  enum ufshcd_caps {
-@@ -967,6 +993,8 @@ struct ufs_hba {
+@@ -962,6 +988,8 @@ struct ufs_hba {
  
  	unsigned int quirks;	/* Deviations from standard UFSHCI spec. */
  

@@ -47,7 +47,7 @@ diff --git a/net/xfrm/xfrm_algo.c b/net/xfrm/xfrm_algo.c
 diff --git a/net/xfrm/xfrm_state.c b/net/xfrm/xfrm_state.c
 --- a/net/xfrm/xfrm_state.c
 +++ b/net/xfrm/xfrm_state.c
-@@ -2608,8 +2608,10 @@ int xfrm_user_policy(struct sock *sk, int optname, sockptr_t optval, int optlen)
+@@ -2609,8 +2609,10 @@ int xfrm_user_policy(struct sock *sk, int optname, sockptr_t optval, int optlen)
  	if (IS_ERR(data))
  		return PTR_ERR(data);
  
@@ -63,7 +63,7 @@ diff --git a/net/xfrm/xfrm_state.c b/net/xfrm/xfrm_state.c
 diff --git a/net/xfrm/xfrm_user.c b/net/xfrm/xfrm_user.c
 --- a/net/xfrm/xfrm_user.c
 +++ b/net/xfrm/xfrm_user.c
-@@ -3096,8 +3096,10 @@ static int xfrm_user_rcv_msg(struct sk_buff *skb, struct nlmsghdr *nlh,
+@@ -3098,8 +3098,10 @@ static int xfrm_user_rcv_msg(struct sk_buff *skb, struct nlmsghdr *nlh,
  	if (!netlink_net_capable(skb, CAP_NET_ADMIN))
  		return -EPERM;
  
