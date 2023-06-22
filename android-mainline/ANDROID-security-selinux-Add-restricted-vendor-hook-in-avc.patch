@@ -28,17 +28,16 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
 --- a/drivers/android/vendor_hooks.c
 +++ b/drivers/android/vendor_hooks.c
-@@ -27,7 +27,9 @@
+@@ -27,6 +27,8 @@
  #include <trace/hooks/pm_domain.h>
  #include <trace/hooks/cpuidle_psci.h>
  #include <trace/hooks/vmscan.h>
 +#include <trace/hooks/avc.h>
- #include <trace/hooks/module.h>
 +#include <trace/hooks/selinux.h>
  #include <trace/hooks/syscall_check.h>
  
  /*
-@@ -72,9 +74,14 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_binder_wait_for_work);
+@@ -71,5 +73,10 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_binder_wait_for_work);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_sync_txn_recvd);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_set_balance_anon_file_reclaim);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_show_max_freq);
@@ -46,10 +45,6 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_selinux_avc_node_delete);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_selinux_avc_node_replace);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_selinux_avc_lookup);
- EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_set_module_core_rw_nx);
- EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_set_module_init_rw_nx);
- EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_set_module_permit_before_init);
- EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_set_module_permit_after_init);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_selinux_is_initialized);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_check_mmap_file);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_check_bpf_syscall);

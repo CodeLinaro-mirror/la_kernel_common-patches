@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream cec24b8b6bb84 Linux v6.3-9882-gcec24b8b6bb84
-# Matches android-mainline 03beeec52af49 ("Merge cec24b8b6bb8 ("Merge tag 'char-misc-6.4-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/gregkh/char-misc") into android-mainline")
+# Matches android-mainline f6bfcb34b30c2 ("Revert "ANDROID: module: Add vendor hooks"")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -207,3 +207,4 @@ NOUPSTREAM-ANDROID-Kleaf-Bazel-based-GKI-kernel-build.patch
 NOUPSTREAM-ANDROID-build.config.-file-hierarchy.patch
 NOUPSTREAM-ANDROID-gki_defconfigs.patch
 _____ANNOTATION-remove-ANNOTATIONS-file_____.patch
+UPSTREAM-cdx-fix-build-failure-due-to-sysfs-bus_type-argument-needing-to-be-const.patch

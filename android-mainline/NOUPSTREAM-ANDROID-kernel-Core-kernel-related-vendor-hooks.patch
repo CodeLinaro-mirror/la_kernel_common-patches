@@ -53,19 +53,17 @@ Signed-off-by: JianMin Liu <jian-min.liu@mediatek.com>
 Change-Id: I007a5e26f3db2adaeaf4e5ccea414ce7abfa83b8
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
- drivers/android/vendor_hooks.c      | 67 +++++++++++------------------
- include/trace/hooks/cgroup.h        | 37 ++++++++++++++++
- include/trace/hooks/epoch.h         | 23 ++++++++++
- include/trace/hooks/module.h        | 32 ++++++++++++++
- include/trace/hooks/printk.h        | 19 ++++++++
+ drivers/android/vendor_hooks.c      | 62 ++++++++++-------------------
+ include/trace/hooks/cgroup.h        | 37 +++++++++++++++++
+ include/trace/hooks/epoch.h         | 23 +++++++++++
+ include/trace/hooks/printk.h        | 19 +++++++++
  include/trace/hooks/sched.h         |  4 ++
  include/trace/hooks/sys.h           | 17 ++++++++
  include/trace/hooks/syscall_check.h |  5 +++
- include/trace/hooks/wqlockup.h      | 20 +++++++++
+ include/trace/hooks/wqlockup.h      | 20 ++++++++++
  kernel/bpf/syscall.c                |  4 ++
  kernel/cgroup/cgroup-v1.c           |  2 +
  kernel/cgroup/cgroup.c              |  4 ++
- kernel/module/main.c                | 10 +++++
  kernel/printk/printk.c              |  8 ++++
  kernel/sched/vendor_hooks.c         |  1 -
  kernel/sys.c                        |  3 ++
@@ -73,10 +71,9 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  kernel/time/tick-common.c           |  2 +
  kernel/time/tick-sched.c            |  5 ++-
  kernel/workqueue.c                  |  5 +++
- 20 files changed, 228 insertions(+), 43 deletions(-)
+ 18 files changed, 181 insertions(+), 43 deletions(-)
  create mode 100644 include/trace/hooks/cgroup.h
  create mode 100644 include/trace/hooks/epoch.h
- create mode 100644 include/trace/hooks/module.h
  create mode 100644 include/trace/hooks/printk.h
  create mode 100644 include/trace/hooks/sys.h
  create mode 100644 include/trace/hooks/wqlockup.h
@@ -84,7 +81,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
 --- a/drivers/android/vendor_hooks.c
 +++ b/drivers/android/vendor_hooks.c
-@@ -11,60 +11,45 @@
+@@ -11,8 +11,15 @@
  #include <linux/tracepoint.h>
  
  #include <trace/hooks/mpam.h>
@@ -98,10 +95,9 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
  #include <trace/hooks/iommu.h>
 +#include <trace/hooks/net.h>
  #include <trace/hooks/vmscan.h>
-+#include <trace/hooks/module.h>
  #include <trace/hooks/syscall_check.h>
  
- /*
+@@ -20,51 +27,24 @@
   * Export tracepoints that act as a bare tracehook (ie: have no trace event
   * associated with them) to allow external modules to probe them.
   */
@@ -161,10 +157,6 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
 -EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_enqueue_task_fair);
 -EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_dequeue_task_fair);
 -EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_set_cpus_allowed_by_task);
-+EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_set_module_core_rw_nx);
-+EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_set_module_init_rw_nx);
-+EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_set_module_permit_before_init);
-+EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_set_module_permit_after_init);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_check_mmap_file);
 -EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_post_init_entity_util_avg);
 -EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_uclamp_eff_get);
@@ -239,43 +231,6 @@ new file mode 100644
 +	TP_ARGS(resume_cycles));
 +
 +#endif /* _TRACE_HOOK_EPOCH_H */
-+/* This part must be outside protection */
-+#include <trace/define_trace.h>
-diff --git a/include/trace/hooks/module.h b/include/trace/hooks/module.h
-new file mode 100644
---- /dev/null
-+++ b/include/trace/hooks/module.h
-@@ -0,0 +1,32 @@
-+/* SPDX-License-Identifier: GPL-2.0 */
-+#undef TRACE_SYSTEM
-+#define TRACE_SYSTEM module
-+
-+#define TRACE_INCLUDE_PATH trace/hooks
-+#if !defined(_TRACE_HOOK_MODULE_H) || defined(TRACE_HEADER_MULTI_READ)
-+#define _TRACE_HOOK_MODULE_H
-+#include <trace/hooks/vendor_hooks.h>
-+/*
-+ * Following tracepoints are not exported in tracefs and provide a
-+ * mechanism for vendor modules to hook and extend functionality
-+ */
-+struct module;
-+DECLARE_RESTRICTED_HOOK(android_rvh_set_module_permit_before_init,
-+	TP_PROTO(const struct module *mod),
-+	TP_ARGS(mod), 1);
-+
-+DECLARE_RESTRICTED_HOOK(android_rvh_set_module_permit_after_init,
-+	TP_PROTO(const struct module *mod),
-+	TP_ARGS(mod), 1);
-+
-+DECLARE_RESTRICTED_HOOK(android_rvh_set_module_core_rw_nx,
-+	TP_PROTO(const struct module *mod),
-+	TP_ARGS(mod), 1);
-+
-+DECLARE_RESTRICTED_HOOK(android_rvh_set_module_init_rw_nx,
-+	TP_PROTO(const struct module *mod),
-+	TP_ARGS(mod), 1);
-+
-+#endif /* _TRACE_HOOK_MODULE_H */
 +/* This part must be outside protection */
 +#include <trace/define_trace.h>
 diff --git a/include/trace/hooks/printk.h b/include/trace/hooks/printk.h
@@ -444,64 +399,6 @@ diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
  				ss->attach(tset);
  			}
  		} while_each_subsys_mask();
-diff --git a/kernel/module/main.c b/kernel/module/main.c
---- a/kernel/module/main.c
-+++ b/kernel/module/main.c
-@@ -61,6 +61,9 @@
- #define CREATE_TRACE_POINTS
- #include <trace/events/module.h>
- 
-+#undef CREATE_TRACE_POINTS
-+#include <trace/hooks/module.h>
-+
- /*
-  * Mutex protects:
-  * 1) List of modules (also safely readable with preempt_disable),
-@@ -1206,6 +1209,7 @@ static void free_module(struct module *mod)
- 
- 	/* This may be empty, but that's OK */
- 	module_arch_freeing_init(mod);
-+	trace_android_rvh_set_module_init_rw_nx(mod);
- 	module_memfree(mod->init_layout.base);
- 	kfree(mod->args);
- 	percpu_modfree(mod);
-@@ -1214,6 +1218,7 @@ static void free_module(struct module *mod)
- 	lockdep_free_key_range(mod->data_layout.base, mod->data_layout.size);
- 
- 	/* Finally, free the core (containing the module structure) */
-+	trace_android_rvh_set_module_core_rw_nx(mod);
- 	module_memfree(mod->core_layout.base);
- #ifdef CONFIG_ARCH_WANTS_MODULES_DATA_IN_VMALLOC
- 	vfree(mod->data_layout.base);
-@@ -2381,7 +2386,9 @@ static void module_deallocate(struct module *mod, struct load_info *info)
- {
- 	percpu_modfree(mod);
- 	module_arch_freeing_init(mod);
-+	trace_android_rvh_set_module_init_rw_nx(mod);
- 	module_memfree(mod->init_layout.base);
-+	trace_android_rvh_set_module_core_rw_nx(mod);
- 	module_memfree(mod->core_layout.base);
- #ifdef CONFIG_ARCH_WANTS_MODULES_DATA_IN_VMALLOC
- 	vfree(mod->data_layout.base);
-@@ -2534,8 +2541,10 @@ static noinline int do_init_module(struct module *mod)
- 	rcu_assign_pointer(mod->kallsyms, &mod->core_kallsyms);
- #endif
- 	module_enable_ro(mod, true);
-+	trace_android_rvh_set_module_permit_after_init(mod);
- 	mod_tree_remove_init(mod);
- 	module_arch_freeing_init(mod);
-+	trace_android_rvh_set_module_init_rw_nx(mod);
- 	mod->init_layout.base = NULL;
- 	mod->init_layout.size = 0;
- 	mod->init_layout.ro_size = 0;
-@@ -2665,6 +2674,7 @@ static int complete_formation(struct module *mod, struct load_info *info)
- 	module_enable_ro(mod, false);
- 	module_enable_nx(mod);
- 	module_enable_x(mod);
-+	trace_android_rvh_set_module_permit_before_init(mod);
- 
- 	/*
- 	 * Mark state as coming so strong_try_module_get() ignores us,
 diff --git a/kernel/printk/printk.c b/kernel/printk/printk.c
 --- a/kernel/printk/printk.c
 +++ b/kernel/printk/printk.c
