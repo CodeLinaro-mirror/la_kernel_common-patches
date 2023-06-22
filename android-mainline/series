@@ -2,8 +2,8 @@
 # android-mainline patches
 #
 # Applies onto upstream 53b5e72b9d898 Linux v6.3-1709-g53b5e72b9d898
-# Matches android-mainline 3f6711f547cfd ("ANDROID: power: wakeup_reason: change abort log")
-# Status: Tested
+# Matches android-mainline 7e0806eae138a ("ANDROID: dm-default-key: update for blk_crypto_evict_key() API change")
+# Status: Untested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch

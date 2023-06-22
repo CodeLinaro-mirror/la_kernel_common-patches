@@ -56,7 +56,7 @@ diff --git a/drivers/md/dm-default-key.c b/drivers/md/dm-default-key.c
  	u64 max_dun;
  };
  
-@@ -84,7 +83,7 @@ static int default_key_ctr_optional(struct dm_target *ti,
+@@ -81,7 +80,7 @@ static int default_key_ctr_optional(struct dm_target *ti,
  	struct default_key_c *dkc = ti->private;
  	struct dm_arg_set as;
  	static const struct dm_arg _args[] = {
@@ -65,7 +65,7 @@ diff --git a/drivers/md/dm-default-key.c b/drivers/md/dm-default-key.c
  	};
  	unsigned int opt_params;
  	const char *opt_string;
-@@ -117,6 +116,8 @@ static int default_key_ctr_optional(struct dm_target *ti,
+@@ -114,6 +113,8 @@ static int default_key_ctr_optional(struct dm_target *ti,
  			}
  		} else if (!strcmp(opt_string, "iv_large_sectors")) {
  			iv_large_sectors = true;
@@ -74,7 +74,7 @@ diff --git a/drivers/md/dm-default-key.c b/drivers/md/dm-default-key.c
  		} else {
  			ti->error = "Invalid feature arguments";
  			return -EINVAL;
-@@ -144,7 +145,8 @@ static int default_key_ctr(struct dm_target *ti, unsigned int argc, char **argv)
+@@ -141,7 +142,8 @@ static int default_key_ctr(struct dm_target *ti, unsigned int argc, char **argv)
  {
  	struct default_key_c *dkc;
  	const struct dm_default_key_cipher *cipher;
@@ -84,7 +84,7 @@ diff --git a/drivers/md/dm-default-key.c b/drivers/md/dm-default-key.c
  	unsigned int dun_bytes;
  	unsigned long long tmpll;
  	char dummy;
-@@ -161,6 +163,7 @@ static int default_key_ctr(struct dm_target *ti, unsigned int argc, char **argv)
+@@ -158,6 +160,7 @@ static int default_key_ctr(struct dm_target *ti, unsigned int argc, char **argv)
  		return -ENOMEM;
  	}
  	ti->private = dkc;
@@ -92,7 +92,7 @@ diff --git a/drivers/md/dm-default-key.c b/drivers/md/dm-default-key.c
  
  	/* <cipher> */
  	dkc->cipher_string = kstrdup(argv[0], GFP_KERNEL);
-@@ -177,12 +180,15 @@ static int default_key_ctr(struct dm_target *ti, unsigned int argc, char **argv)
+@@ -174,12 +177,15 @@ static int default_key_ctr(struct dm_target *ti, unsigned int argc, char **argv)
  	}
  
  	/* <key> */
@@ -111,7 +111,7 @@ diff --git a/drivers/md/dm-default-key.c b/drivers/md/dm-default-key.c
  		ti->error = "Malformed key string";
  		err = -EINVAL;
  		goto bad;
-@@ -230,7 +236,8 @@ static int default_key_ctr(struct dm_target *ti, unsigned int argc, char **argv)
+@@ -227,7 +233,8 @@ static int default_key_ctr(struct dm_target *ti, unsigned int argc, char **argv)
  		       (dkc->sector_bits - SECTOR_SHIFT);
  	dun_bytes = DIV_ROUND_UP(fls64(dkc->max_dun), 8);
  
@@ -121,7 +121,7 @@ diff --git a/drivers/md/dm-default-key.c b/drivers/md/dm-default-key.c
  				  dun_bytes, dkc->sector_size);
  	if (err) {
  		ti->error = "Error initializing blk-crypto key";
-@@ -329,6 +336,8 @@ static void default_key_status(struct dm_target *ti, status_type_t type,
+@@ -326,6 +333,8 @@ static void default_key_status(struct dm_target *ti, status_type_t type,
  		num_feature_args += !!ti->num_discard_bios;
  		if (dkc->sector_size != SECTOR_SIZE)
  			num_feature_args += 2;
@@ -130,7 +130,7 @@ diff --git a/drivers/md/dm-default-key.c b/drivers/md/dm-default-key.c
  		if (num_feature_args != 0) {
  			DMEMIT(" %d", num_feature_args);
  			if (ti->num_discard_bios)
-@@ -337,6 +346,8 @@ static void default_key_status(struct dm_target *ti, status_type_t type,
+@@ -334,6 +343,8 @@ static void default_key_status(struct dm_target *ti, status_type_t type,
  				DMEMIT(" sector_size:%u", dkc->sector_size);
  				DMEMIT(" iv_large_sectors");
  			}
@@ -139,7 +139,7 @@ diff --git a/drivers/md/dm-default-key.c b/drivers/md/dm-default-key.c
  		}
  		break;
  	}
-@@ -381,7 +392,7 @@ static void default_key_io_hints(struct dm_target *ti,
+@@ -378,7 +389,7 @@ static void default_key_io_hints(struct dm_target *ti,
  
  static struct target_type default_key_target = {
  	.name			= "default-key",

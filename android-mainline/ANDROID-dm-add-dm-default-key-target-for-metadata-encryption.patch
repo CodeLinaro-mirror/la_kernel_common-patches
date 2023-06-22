@@ -49,13 +49,13 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  block/blk-crypto-fallback.c |   2 +
  drivers/md/Kconfig          |  21 ++
  drivers/md/Makefile         |   1 +
- drivers/md/dm-default-key.c | 413 ++++++++++++++++++++++++++++++++++++
+ drivers/md/dm-default-key.c | 410 ++++++++++++++++++++++++++++++++++++
  fs/crypto/inline_crypt.c    |  14 +-
  fs/f2fs/data.c              |   6 +-
  include/linux/blk-crypto.h  |  36 ++++
  include/linux/blk_types.h   |   3 +
  include/linux/fscrypt.h     |  14 ++
- 10 files changed, 511 insertions(+), 2 deletions(-)
+ 10 files changed, 508 insertions(+), 2 deletions(-)
  create mode 100644 drivers/md/dm-default-key.c
 
 diff --git a/block/bio.c b/block/bio.c
@@ -129,7 +129,7 @@ diff --git a/drivers/md/dm-default-key.c b/drivers/md/dm-default-key.c
 new file mode 100644
 --- /dev/null
 +++ b/drivers/md/dm-default-key.c
-@@ -0,0 +1,413 @@
+@@ -0,0 +1,410 @@
 +// SPDX-License-Identifier: GPL-2.0
 +/*
 + * Copyright (C) 2017 Google, Inc.
@@ -198,12 +198,9 @@ new file mode 100644
 +static void default_key_dtr(struct dm_target *ti)
 +{
 +	struct default_key_c *dkc = ti->private;
-+	int err;
 +
 +	if (dkc->dev) {
-+		err = blk_crypto_evict_key(dkc->dev->bdev, &dkc->key);
-+		if (err && err != -ENOKEY)
-+			DMWARN("Failed to evict crypto key: %d", err);
++		blk_crypto_evict_key(dkc->dev->bdev, &dkc->key);
 +		dm_put_device(ti, dkc->dev);
 +	}
 +	kfree_sensitive(dkc->cipher_string);

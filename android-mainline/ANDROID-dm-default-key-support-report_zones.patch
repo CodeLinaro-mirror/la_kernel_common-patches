@@ -20,7 +20,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 diff --git a/drivers/md/dm-default-key.c b/drivers/md/dm-default-key.c
 --- a/drivers/md/dm-default-key.c
 +++ b/drivers/md/dm-default-key.c
-@@ -390,10 +390,25 @@ static void default_key_io_hints(struct dm_target *ti,
+@@ -387,10 +387,25 @@ static void default_key_io_hints(struct dm_target *ti,
  	limits->io_min = max_t(unsigned int, limits->io_min, sector_size);
  }
  
