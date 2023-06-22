@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 53b5e72b9d898 Linux v6.3-1709-g53b5e72b9d898
-# Matches android-mainline 988af76d52517 ("FROMLIST: kheaders: Follow symlinks to source files.")
+# Matches android-mainline 3f6711f547cfd ("ANDROID: power: wakeup_reason: change abort log")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -34,7 +34,6 @@ UPSTREAM-cpuidle-dt-Push-RCU-idle-into-driver.patch
 FROMLIST-staging-greybus-drop-loopback-test-files.patch
 FROMGIT-Input-uinput-allow-injecting-event-times.patch
 UPSTREAM-mm-mremap-fix-vm_pgoff-in-vma_merge-case-3.patch
-FROMLIST-kheaders-Follow-symlinks-to-source-files.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 ANDROID-binder-fold-common-setup-of-node_prio.patch
@@ -47,6 +46,7 @@ NOUPSTREAM-ANDROID-kbuild-Add-support-for-installing-out-of-tree-kernel-headers.
 NOUPSTREAM-ANDROID-update-the-kernel-release-format-for-GKI.patch
 ANDROID-GKI-scripts-Makefile-update-the-lz4-command.patch
 ANDROID-Clang-LTO-Only-set-fvisibility-hidden-for-x86.patch
+ANDROID-modules-re-introduce-the-MODULE_SCMVERSION-config.patch
 NOUPSTREAM-ANDROID-Kbuild-Add-support-for-KBUILD_MIXED_TREE.patch
 ANDROID-GKI-Add-script-to-generate-symbol-protection-headers.patch
 _____ANNOTATION-core-kernel-changes_____.patch

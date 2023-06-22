@@ -457,7 +457,7 @@ diff --git a/kernel/module/main.c b/kernel/module/main.c
  /*
   * Mutex protects:
   * 1) List of modules (also safely readable with preempt_disable),
-@@ -1204,6 +1207,7 @@ static void free_module(struct module *mod)
+@@ -1206,6 +1209,7 @@ static void free_module(struct module *mod)
  
  	/* This may be empty, but that's OK */
  	module_arch_freeing_init(mod);
@@ -465,7 +465,7 @@ diff --git a/kernel/module/main.c b/kernel/module/main.c
  	module_memfree(mod->init_layout.base);
  	kfree(mod->args);
  	percpu_modfree(mod);
-@@ -1212,6 +1216,7 @@ static void free_module(struct module *mod)
+@@ -1214,6 +1218,7 @@ static void free_module(struct module *mod)
  	lockdep_free_key_range(mod->data_layout.base, mod->data_layout.size);
  
  	/* Finally, free the core (containing the module structure) */
@@ -473,7 +473,7 @@ diff --git a/kernel/module/main.c b/kernel/module/main.c
  	module_memfree(mod->core_layout.base);
  #ifdef CONFIG_ARCH_WANTS_MODULES_DATA_IN_VMALLOC
  	vfree(mod->data_layout.base);
-@@ -2379,7 +2384,9 @@ static void module_deallocate(struct module *mod, struct load_info *info)
+@@ -2381,7 +2386,9 @@ static void module_deallocate(struct module *mod, struct load_info *info)
  {
  	percpu_modfree(mod);
  	module_arch_freeing_init(mod);
@@ -483,7 +483,7 @@ diff --git a/kernel/module/main.c b/kernel/module/main.c
  	module_memfree(mod->core_layout.base);
  #ifdef CONFIG_ARCH_WANTS_MODULES_DATA_IN_VMALLOC
  	vfree(mod->data_layout.base);
-@@ -2532,8 +2539,10 @@ static noinline int do_init_module(struct module *mod)
+@@ -2534,8 +2541,10 @@ static noinline int do_init_module(struct module *mod)
  	rcu_assign_pointer(mod->kallsyms, &mod->core_kallsyms);
  #endif
  	module_enable_ro(mod, true);
@@ -494,7 +494,7 @@ diff --git a/kernel/module/main.c b/kernel/module/main.c
  	mod->init_layout.base = NULL;
  	mod->init_layout.size = 0;
  	mod->init_layout.ro_size = 0;
-@@ -2663,6 +2672,7 @@ static int complete_formation(struct module *mod, struct load_info *info)
+@@ -2665,6 +2674,7 @@ static int complete_formation(struct module *mod, struct load_info *info)
  	module_enable_ro(mod, false);
  	module_enable_nx(mod);
  	module_enable_x(mod);
