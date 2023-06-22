@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 556eb8b791901 Linux v6.3-9678-g556eb8b791901
-# Matches android-mainline cdd23c7531719 ("ANDROID: usb: gadget: configfs: follow class_create() API change")
+# Applies onto upstream cec24b8b6bb84 Linux v6.3-9882-gcec24b8b6bb84
+# Matches android-mainline 03beeec52af49 ("Merge cec24b8b6bb8 ("Merge tag 'char-misc-6.4-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/gregkh/char-misc") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
