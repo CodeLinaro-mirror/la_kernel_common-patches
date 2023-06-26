@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream e660abd551f11 Linux v6.4-rc7-41-ge660abd551f11
-# Matches android-mainline 6b05e947c7f57 ("Merge e660abd551f1 ("Merge tag 'acpi-6.4-rc8' of git://git.kernel.org/pub/scm/linux/kernel/git/rafael/linux-pm") into android-mainline")
+# Matches android-mainline c58d59e9d494a ("UPSTREAM: Revert "virtio-blk: support completion batching for the IRQ path"")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -31,6 +31,7 @@ ANDROID-dma-heap-Let-dma-heap-use-dma_map_attrs-to-map-unmap-iova.patch
 FROMLIST-fs-select-mark-do_select-noinline_for_stack.patch
 UPSTREAM-cpuidle-dt-Push-RCU-idle-into-driver.patch
 FROMGIT-Input-uinput-allow-injecting-event-times.patch
+UPSTREAM-Revert-virtio-blk-support-completion-batching-for-the-IRQ-path.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 ANDROID-binder-fold-common-setup-of-node_prio.patch
