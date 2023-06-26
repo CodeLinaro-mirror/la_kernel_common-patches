@@ -10,18 +10,19 @@ Signed-off-by: Eric Biggers <ebiggers@google.com>
 Signed-off-by: Lee Jones <joneslee@google.com>
 Change-Id: Ifdec5a1ff60dd7280e1a997a750b1b82d5981c19
 ---
- ANNOTATIONS | 26 --------------------------
- 1 file changed, 26 deletions(-)
+ ANNOTATIONS | 27 ---------------------------
+ 1 file changed, 27 deletions(-)
  delete mode 100644 ANNOTATIONS
 
 diff --git a/ANNOTATIONS b/ANNOTATIONS
 deleted file mode 100644
 --- a/ANNOTATIONS
 +++ /dev/null
-@@ -1,26 +0,0 @@
+@@ -1,27 +0,0 @@
 -pending upstream
 -binder changes
 -kbuild changes
+-riscv changes
 -core kernel changes
 -power management changes
 -scheduler changes

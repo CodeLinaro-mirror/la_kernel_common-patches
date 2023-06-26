@@ -2,14 +2,13 @@
 # android-mainline patches
 #
 # Applies onto upstream 91ec4b0d11fe1 Linux v6.3-10197-g91ec4b0d11fe1
-# Matches android-mainline 18055715b2e98 ("Merge 91ec4b0d11fe ("Merge tag 'mips_6.4' of git://git.kernel.org/pub/scm/linux/kernel/git/mips/linux") into android-mainline")
+# Matches android-mainline 0bbe66a90b4fe ("ANDROID: GKI: Include kheaders in gki_system_dlkm_modules")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch
 Revert-of-unittest-Disable-new-dtc-node_name_vs_property_name-and-interrupt_map-warnings.patch
 Revert-staging-remove-ashmem.patch
-Revert-mm-mmap-regression-fix-for-unmapped_area-_topdown.patch
 ANDROID-Revert-perf-core-Use-static_call-to-optimize-perf_guest_info_callbacks.patch
 ANDROID-Revert-cpuidle-dt-Push-RCU-idle-into-driver.patch
 _____ANNOTATION-pending-upstream_____.patch
@@ -32,6 +31,7 @@ ANDROID-dma-heap-Let-dma-heap-use-dma_map_attrs-to-map-unmap-iova.patch
 FROMLIST-fs-select-mark-do_select-noinline_for_stack.patch
 UPSTREAM-cpuidle-dt-Push-RCU-idle-into-driver.patch
 FROMGIT-Input-uinput-allow-injecting-event-times.patch
+UPSTREAM-maple_tree-make-maple-state-reusable-after-mas_empty_area.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 ANDROID-binder-fold-common-setup-of-node_prio.patch
@@ -47,6 +47,8 @@ ANDROID-Clang-LTO-Only-set-fvisibility-hidden-for-x86.patch
 ANDROID-modules-re-introduce-the-MODULE_SCMVERSION-config.patch
 NOUPSTREAM-ANDROID-Kbuild-Add-support-for-KBUILD_MIXED_TREE.patch
 ANDROID-GKI-Add-script-to-generate-symbol-protection-headers.patch
+_____ANNOTATION-riscv-changes_____.patch
+ANDROID-RISC-V-Support-32_PCREL-relocation-type-in-kernel-module.patch
 _____ANNOTATION-core-kernel-changes_____.patch
 CHROMIUM-cgroups-relax-permissions-on-moving-tasks-between-cgroups.patch
 NOUPSTREAM-ANDROID-export-Disable-symbol-trimming-on-modules.patch

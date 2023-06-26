@@ -23,11 +23,11 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  arch/arm64/configs/16k_gki.fragment    |   3 +
  arch/arm64/configs/db845c_gki.fragment |  13 +-
- arch/arm64/configs/gki_defconfig       | 706 +++++++++++++++++++++++++
+ arch/arm64/configs/gki_defconfig       | 708 +++++++++++++++++++++++++
  arch/riscv/configs/gki.config          |   4 +
  arch/riscv/configs/gki_defconfig       |   1 +
- arch/x86/configs/gki_defconfig         | 655 +++++++++++++++++++++++
- 6 files changed, 1379 insertions(+), 3 deletions(-)
+ arch/x86/configs/gki_defconfig         | 657 +++++++++++++++++++++++
+ 6 files changed, 1383 insertions(+), 3 deletions(-)
  create mode 100644 arch/arm64/configs/16k_gki.fragment
  create mode 100644 arch/arm64/configs/gki_defconfig
  create mode 100644 arch/riscv/configs/gki.config
@@ -101,7 +101,7 @@ diff --git a/arch/arm64/configs/gki_defconfig b/arch/arm64/configs/gki_defconfig
 new file mode 100644
 --- /dev/null
 +++ b/arch/arm64/configs/gki_defconfig
-@@ -0,0 +1,706 @@
+@@ -0,0 +1,708 @@
 +CONFIG_UAPI_HEADER_TEST=y
 +CONFIG_AUDIT=y
 +CONFIG_NO_HZ=y
@@ -121,7 +121,7 @@ new file mode 100644
 +CONFIG_RCU_NOCB_CPU=y
 +CONFIG_IKCONFIG=y
 +CONFIG_IKCONFIG_PROC=y
-+CONFIG_IKHEADERS=y
++CONFIG_IKHEADERS=m
 +CONFIG_UCLAMP_TASK=y
 +CONFIG_UCLAMP_BUCKETS_COUNT=20
 +CONFIG_CGROUPS=y
@@ -276,6 +276,7 @@ new file mode 100644
 +CONFIG_NETFILTER_XT_TARGET_TCPMSS=y
 +CONFIG_NETFILTER_XT_MATCH_BPF=y
 +CONFIG_NETFILTER_XT_MATCH_COMMENT=y
++CONFIG_NETFILTER_XT_MATCH_CONNBYTES=y
 +CONFIG_NETFILTER_XT_MATCH_CONNLIMIT=y
 +CONFIG_NETFILTER_XT_MATCH_CONNMARK=y
 +CONFIG_NETFILTER_XT_MATCH_CONNTRACK=y
@@ -424,6 +425,7 @@ new file mode 100644
 +CONFIG_MACSEC=y
 +CONFIG_TUN=y
 +CONFIG_VETH=y
++CONFIG_LED_TRIGGER_PHY=y
 +CONFIG_AX88796B_PHY=y
 +CONFIG_CAN_VCAN=m
 +CONFIG_CAN_SLCAN=m
@@ -828,7 +830,7 @@ diff --git a/arch/x86/configs/gki_defconfig b/arch/x86/configs/gki_defconfig
 new file mode 100644
 --- /dev/null
 +++ b/arch/x86/configs/gki_defconfig
-@@ -0,0 +1,655 @@
+@@ -0,0 +1,657 @@
 +CONFIG_UAPI_HEADER_TEST=y
 +CONFIG_KERNEL_LZ4=y
 +CONFIG_AUDIT=y
@@ -850,7 +852,7 @@ new file mode 100644
 +CONFIG_RCU_NOCB_CPU=y
 +CONFIG_IKCONFIG=y
 +CONFIG_IKCONFIG_PROC=y
-+CONFIG_IKHEADERS=y
++CONFIG_IKHEADERS=m
 +CONFIG_UCLAMP_TASK=y
 +CONFIG_UCLAMP_BUCKETS_COUNT=20
 +CONFIG_CGROUPS=y
@@ -1001,6 +1003,7 @@ new file mode 100644
 +CONFIG_NETFILTER_XT_TARGET_TCPMSS=y
 +CONFIG_NETFILTER_XT_MATCH_BPF=y
 +CONFIG_NETFILTER_XT_MATCH_COMMENT=y
++CONFIG_NETFILTER_XT_MATCH_CONNBYTES=y
 +CONFIG_NETFILTER_XT_MATCH_CONNLIMIT=y
 +CONFIG_NETFILTER_XT_MATCH_CONNMARK=y
 +CONFIG_NETFILTER_XT_MATCH_CONNTRACK=y
@@ -1140,6 +1143,7 @@ new file mode 100644
 +CONFIG_MACSEC=y
 +CONFIG_TUN=y
 +CONFIG_VETH=y
++CONFIG_LED_TRIGGER_PHY=y
 +CONFIG_AX88796B_PHY=y
 +CONFIG_CAN_VCAN=m
 +CONFIG_CAN_SLCAN=m
