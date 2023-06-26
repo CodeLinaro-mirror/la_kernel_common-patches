@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream f1fcbaa18b28d Linux v6.4-rc2
-# Matches android-mainline faed5a25d92b5 ("Merge tag 'v6.4-rc2' into android-mainline")
+# Applies onto upstream 44c026a73be80 Linux v6.4-rc3
+# Matches android-mainline a178f643ed769 ("Merge tag 'v6.4-rc3' into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -31,7 +31,6 @@ ANDROID-dma-heap-Let-dma-heap-use-dma_map_attrs-to-map-unmap-iova.patch
 FROMLIST-fs-select-mark-do_select-noinline_for_stack.patch
 UPSTREAM-cpuidle-dt-Push-RCU-idle-into-driver.patch
 FROMGIT-Input-uinput-allow-injecting-event-times.patch
-UPSTREAM-maple_tree-make-maple-state-reusable-after-mas_empty_area.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 ANDROID-binder-fold-common-setup-of-node_prio.patch
