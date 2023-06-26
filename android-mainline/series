@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 45a3e24f65e90 Linux v6.4-rc7
-# Matches android-mainline a8a61755f6773 ("ANDROID: kleaf: android/gki_system_dlkm_modules is generated.")
+# Applies onto upstream e660abd551f11 Linux v6.4-rc7-41-ge660abd551f11
+# Matches android-mainline 6b05e947c7f57 ("Merge e660abd551f1 ("Merge tag 'acpi-6.4-rc8' of git://git.kernel.org/pub/scm/linux/kernel/git/rafael/linux-pm") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
