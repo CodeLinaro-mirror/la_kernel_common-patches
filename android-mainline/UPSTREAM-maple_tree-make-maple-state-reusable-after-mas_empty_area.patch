@@ -36,7 +36,7 @@ Signed-off-by: Suren Baghdasaryan <surenb@google.com>
 diff --git a/lib/maple_tree.c b/lib/maple_tree.c
 --- a/lib/maple_tree.c
 +++ b/lib/maple_tree.c
-@@ -5340,15 +5340,9 @@ int mas_empty_area(struct ma_state *mas, unsigned long min,
+@@ -5317,15 +5317,9 @@ int mas_empty_area(struct ma_state *mas, unsigned long min,
  
  	mt = mte_node_type(mas->node);
  	pivots = ma_pivots(mas_mn(mas), mt);

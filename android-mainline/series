@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 91ec4b0d11fe1 Linux v6.3-10197-g91ec4b0d11fe1
-# Matches android-mainline 0bbe66a90b4fe ("ANDROID: GKI: Include kheaders in gki_system_dlkm_modules")
+# Applies onto upstream 7fa8a8ee9400f Linux v6.3-10569-g7fa8a8ee9400f
+# Matches android-mainline 021b9461e56c1 ("Merge 7fa8a8ee9400 ("Merge tag 'mm-stable-2023-04-27-15-30' of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
