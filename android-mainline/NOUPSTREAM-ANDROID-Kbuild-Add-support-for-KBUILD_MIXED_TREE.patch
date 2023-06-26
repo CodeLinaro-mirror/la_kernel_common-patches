@@ -72,7 +72,7 @@ diff --git a/Makefile b/Makefile
  
  CFLAGS_GCOV	:= -fprofile-arcs -ftest-coverage
  ifdef CONFIG_CC_IS_GCC
-@@ -1265,6 +1281,7 @@ targets += vmlinux.a
+@@ -1266,6 +1282,7 @@ targets += vmlinux.a
  vmlinux.a: $(KBUILD_VMLINUX_OBJS) scripts/head-object-list.txt autoksyms_recursive FORCE
  	$(call if_changed,ar_vmlinux.a)
  
@@ -80,7 +80,7 @@ diff --git a/Makefile b/Makefile
  PHONY += vmlinux_o
  vmlinux_o: vmlinux.a $(KBUILD_VMLINUX_LIBS)
  	$(Q)$(MAKE) -f $(srctree)/scripts/Makefile.vmlinux_o
-@@ -1287,6 +1304,7 @@ vmlinux: private _LDFLAGS_vmlinux := $(LDFLAGS_vmlinux)
+@@ -1288,6 +1305,7 @@ vmlinux: private _LDFLAGS_vmlinux := $(LDFLAGS_vmlinux)
  vmlinux: export LDFLAGS_vmlinux = $(_LDFLAGS_vmlinux)
  vmlinux: vmlinux.o $(KBUILD_LDS) modpost
  	$(Q)$(MAKE) -f $(srctree)/scripts/Makefile.vmlinux
@@ -88,7 +88,7 @@ diff --git a/Makefile b/Makefile
  
  # The actual objects are generated when descending,
  # make sure no implicit rule kicks in
-@@ -1551,7 +1569,7 @@ endif
+@@ -1552,7 +1570,7 @@ endif
  # is an exception.
  ifdef CONFIG_DEBUG_INFO_BTF_MODULES
  KBUILD_BUILTIN := 1
@@ -97,7 +97,7 @@ diff --git a/Makefile b/Makefile
  endif
  
  modules: modules_prepare
-@@ -1591,8 +1609,8 @@ __modinst_pre:
+@@ -1592,8 +1610,8 @@ __modinst_pre:
  		ln -s $(CURDIR) $(MODLIB)/build ; \
  	fi
  	@sed 's:^\(.*\)\.o$$:kernel/\1.ko:' modules.order > $(MODLIB)/modules.order
@@ -108,7 +108,7 @@ diff --git a/Makefile b/Makefile
  
  endif # CONFIG_MODULES
  
-@@ -1964,7 +1982,7 @@ modules_check: $(MODORDER)
+@@ -1965,7 +1983,7 @@ modules_check: $(MODORDER)
  
  quiet_cmd_depmod = DEPMOD  $(MODLIB)
        cmd_depmod = $(CONFIG_SHELL) $(srctree)/scripts/depmod.sh $(DEPMOD) \
@@ -117,7 +117,7 @@ diff --git a/Makefile b/Makefile
  
  modules_install:
  	$(Q)$(MAKE) -f $(srctree)/scripts/Makefile.modinst
-@@ -1988,7 +2006,7 @@ KBUILD_MODULES :=
+@@ -1989,7 +2007,7 @@ KBUILD_MODULES :=
  endif # CONFIG_MODULES
  
  PHONY += modpost
@@ -126,7 +126,7 @@ diff --git a/Makefile b/Makefile
  	 $(if $(KBUILD_MODULES), modules_check)
  	$(Q)$(MAKE) -f $(srctree)/scripts/Makefile.modpost
  
-@@ -2038,7 +2056,7 @@ endif
+@@ -2039,7 +2057,7 @@ endif
  # Error messages still appears in the original language
  PHONY += $(build-dir)
  $(build-dir): prepare
@@ -135,7 +135,7 @@ diff --git a/Makefile b/Makefile
  
  clean-dirs := $(addprefix _clean_, $(clean-dirs))
  PHONY += $(clean-dirs) clean
-@@ -2089,7 +2107,7 @@ quiet_cmd_gen_compile_commands = GEN     $@
+@@ -2090,7 +2108,7 @@ quiet_cmd_gen_compile_commands = GEN     $@
        cmd_gen_compile_commands = $(PYTHON3) $< -a $(AR) -o $@ $(filter-out $<, $(real-prereqs))
  
  $(extmod_prefix)compile_commands.json: scripts/clang-tools/gen_compile_commands.py \

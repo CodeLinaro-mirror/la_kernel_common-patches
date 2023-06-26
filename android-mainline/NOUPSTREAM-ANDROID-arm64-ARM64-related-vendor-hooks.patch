@@ -66,16 +66,16 @@ diff --git a/arch/arm64/kernel/process.c b/arch/arm64/kernel/process.c
 diff --git a/arch/arm64/kernel/smp.c b/arch/arm64/kernel/smp.c
 --- a/arch/arm64/kernel/smp.c
 +++ b/arch/arm64/kernel/smp.c
-@@ -53,6 +53,8 @@
+@@ -52,6 +52,8 @@
+ #include <asm/virt.h>
  
- #define CREATE_TRACE_POINTS
  #include <trace/events/ipi.h>
 +#undef CREATE_TRACE_POINTS
 +#include <trace/hooks/debug.h>
  
  DEFINE_PER_CPU_READ_MOSTLY(int, cpu_number);
  EXPORT_PER_CPU_SYMBOL(cpu_number);
-@@ -879,6 +881,7 @@ static void do_handle_IPI(int ipinr)
+@@ -878,6 +880,7 @@ static void do_handle_IPI(int ipinr)
  		break;
  
  	case IPI_CPU_STOP:

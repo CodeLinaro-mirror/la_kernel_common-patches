@@ -24,7 +24,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 diff --git a/Makefile b/Makefile
 --- a/Makefile
 +++ b/Makefile
-@@ -1212,7 +1212,7 @@ quiet_cmd_headers_install = INSTALL $(INSTALL_HDR_PATH)/include
+@@ -1213,7 +1213,7 @@ quiet_cmd_headers_install = INSTALL $(INSTALL_HDR_PATH)/include
        cmd_headers_install = \
  	mkdir -p $(INSTALL_HDR_PATH); \
  	rsync -mrl --include='*/' --include='*\.h' --exclude='*' \

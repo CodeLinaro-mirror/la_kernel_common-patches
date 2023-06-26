@@ -175,7 +175,7 @@ diff --git a/include/linux/dma-buf.h b/include/linux/dma-buf.h
 diff --git a/kernel/dma/debug.c b/kernel/dma/debug.c
 --- a/kernel/dma/debug.c
 +++ b/kernel/dma/debug.c
-@@ -1134,10 +1134,11 @@ static void check_sync(struct device *dev,
+@@ -1141,10 +1141,11 @@ static void check_sync(struct device *dev,
  				dir2name[entry->direction],
  				dir2name[ref->direction]);
  
