@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream b6a7828502dc7 Linux v6.3-10005-gb6a7828502dc7
-# Matches android-mainline 1116c8fd4e788 ("ANDROID: debug_kinfo: fix build issues due to module memory logic change")
+# Applies onto upstream 91ec4b0d11fe1 Linux v6.3-10197-g91ec4b0d11fe1
+# Matches android-mainline 18055715b2e98 ("Merge 91ec4b0d11fe ("Merge tag 'mips_6.4' of git://git.kernel.org/pub/scm/linux/kernel/git/mips/linux") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
