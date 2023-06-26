@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream dad9774deaf1c Linux v6.4-rc7-72-gdad9774deaf1c
-# Matches android-mainline e5e65575783ef ("ANDROID: GKI: Merge riscv gki.config into gki_defconfig")
+# Applies onto upstream 6995e2de6891c Linux v6.4
+# Matches android-mainline cdef824f3de0e ("Merge tag 'v6.4' into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
