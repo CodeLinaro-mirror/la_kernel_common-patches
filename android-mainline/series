@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream dad9774deaf1c Linux v6.4-rc7-72-gdad9774deaf1c
-# Matches android-mainline 30b7ec16c1175 ("Merge dad9774deaf1 ("Merge tag 'timers-urgent-2023-06-21' of git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip") into android-mainline")
+# Matches android-mainline e5e65575783ef ("ANDROID: GKI: Merge riscv gki.config into gki_defconfig")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -31,6 +31,8 @@ ANDROID-dma-heap-Let-dma-heap-use-dma_map_attrs-to-map-unmap-iova.patch
 FROMLIST-fs-select-mark-do_select-noinline_for_stack.patch
 UPSTREAM-cpuidle-dt-Push-RCU-idle-into-driver.patch
 FROMGIT-Input-uinput-allow-injecting-event-times.patch
+FROMLIST-kheaders-dereferences-the-source-tree.patch
+FROMLIST-riscv-Enable-ARCH_SUSPEND_POSSIBLE-for-s2idle.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 ANDROID-binder-fold-common-setup-of-node_prio.patch
@@ -56,6 +58,7 @@ _____ANNOTATION-power-management-changes_____.patch
 REVISIT-ANDROID-power-wakeup_reason-add-an-API-to-log-wakeup-reasons.patch
 ANDROID-power_supply-Add-a-helper-function-to-retrieve-psy-array-from-phandle.patch
 NOUPSTREAM-ANDROID-power_supply-Add-POWER_SUPPLY_CHARGE_TYPE_TAPER.patch
+ANDROID-Revert-power-supply-core-auto-exposure-of-simple-battery-data.patch
 _____ANNOTATION-scheduler-changes_____.patch
 NOUPSTREAM-ANDROID-sched-Unconditionally-honor-sync-flag-for-energy-aware-wakeups.patch
 NOUPSTREAM-ANDROID-sched-core-Add-a-latency-sensitive-flag-to-uclamp.patch
