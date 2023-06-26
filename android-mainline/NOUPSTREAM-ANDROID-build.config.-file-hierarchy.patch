@@ -13,37 +13,35 @@ Signed-off-by: Lee Jones <lee.jones@linaro.org>
 Change-Id: I273c3968b70daaf60fd01106fb388475a8645c97
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
- BUILD.bazel                       | 36 ++++++++++++++++++
- android/gki_system_dlkm_modules   | 61 +++++++++++++++++++++++++++++++
- build.config.aarch64              | 16 ++++++++
- build.config.allmodconfig         | 18 +++++++++
- build.config.allmodconfig.aarch64 |  4 ++
- build.config.allmodconfig.arm     |  4 ++
- build.config.allmodconfig.x86_64  |  4 ++
- build.config.amlogic              | 38 +++++++++++++++++++
- build.config.arm                  | 13 +++++++
- build.config.common               | 15 ++++++++
- build.config.constants            |  5 +++
- build.config.db845c               | 14 +++++++
- build.config.gki                  |  2 +
+ BUILD.bazel                       | 46 +++++++++++++++++++++++++++++++
+ build.config.aarch64              | 16 +++++++++++
+ build.config.allmodconfig         | 18 ++++++++++++
+ build.config.allmodconfig.aarch64 |  4 +++
+ build.config.allmodconfig.arm     |  4 +++
+ build.config.allmodconfig.x86_64  |  4 +++
+ build.config.amlogic              | 38 +++++++++++++++++++++++++
+ build.config.arm                  | 13 +++++++++
+ build.config.common               | 15 ++++++++++
+ build.config.constants            |  5 ++++
+ build.config.db845c               | 14 ++++++++++
+ build.config.gki                  |  2 ++
  build.config.gki-debug.aarch64    |  3 ++
  build.config.gki-debug.x86_64     |  3 ++
- build.config.gki.aarch64          | 22 +++++++++++
- build.config.gki.aarch64.16k      |  5 +++
- build.config.gki.riscv64          | 25 +++++++++++++
- build.config.gki.x86_64           | 15 ++++++++
- build.config.gki_kasan            | 22 +++++++++++
+ build.config.gki.aarch64          | 21 ++++++++++++++
+ build.config.gki.aarch64.16k      |  5 ++++
+ build.config.gki.riscv64          | 24 ++++++++++++++++
+ build.config.gki.x86_64           | 14 ++++++++++
+ build.config.gki_kasan            | 22 +++++++++++++++
  build.config.gki_kasan.aarch64    |  3 ++
- build.config.gki_kasan.x86_64     |  4 ++
- build.config.gki_kprobes          | 20 ++++++++++
- build.config.gki_kprobes.aarch64  |  4 ++
- build.config.gki_kprobes.x86_64   |  4 ++
- build.config.khwasan              | 17 +++++++++
- build.config.riscv64              | 14 +++++++
- build.config.rockpi4              | 18 +++++++++
- build.config.x86_64               | 16 ++++++++
- 29 files changed, 425 insertions(+)
- create mode 100644 android/gki_system_dlkm_modules
+ build.config.gki_kasan.x86_64     |  4 +++
+ build.config.gki_kprobes          | 20 ++++++++++++++
+ build.config.gki_kprobes.aarch64  |  4 +++
+ build.config.gki_kprobes.x86_64   |  4 +++
+ build.config.khwasan              | 17 ++++++++++++
+ build.config.riscv64              | 14 ++++++++++
+ build.config.rockpi4              | 18 ++++++++++++
+ build.config.x86_64               | 16 +++++++++++
+ 28 files changed, 371 insertions(+)
  create mode 100644 build.config.aarch64
  create mode 100644 build.config.allmodconfig
  create mode 100644 build.config.allmodconfig.aarch64
@@ -75,7 +73,15 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 diff --git a/BUILD.bazel b/BUILD.bazel
 --- a/BUILD.bazel
 +++ b/BUILD.bazel
-@@ -12,26 +12,51 @@ package(
+@@ -1,6 +1,7 @@
+ # SPDX-License-Identifier: GPL-2.0
+ # Copyright (C) 2021 The Android Open Source Project
+ 
++load("@bazel_skylib//rules:write_file.bzl", "write_file")
+ load("//build/bazel_common_rules/dist:dist.bzl", "copy_to_dist_dir")
+ load("//build/kernel/kleaf:common_kernels.bzl", "define_common_kernels", "define_db845c")
+ load("//build/kernel/kleaf:kernel.bzl", "ddk_headers", "kernel_build", "kernel_images", "kernel_modules_install")
+@@ -12,26 +13,60 @@ package(
      ],
  )
  
@@ -97,6 +103,15 @@ diff --git a/BUILD.bazel b/BUILD.bazel
 +    "bzImage",
 +    "modules",
 +]
++
++write_file(
++    name = "gki_system_dlkm_modules",
++    out = "android/gki_system_dlkm_modules",
++    content = COMMON_GKI_MODULES_LIST + [
++        # Ensure new line at the end.
++        "",
++    ],
++)
 +
  define_common_kernels(target_configs = {
      "kernel_aarch64": {
@@ -127,7 +142,7 @@ diff --git a/BUILD.bazel b/BUILD.bazel
      },
  })
  
-@@ -42,6 +67,12 @@ define_db845c(
+@@ -42,6 +77,12 @@ define_db845c(
          "arch/arm64/boot/dts/qcom/sdm845-db845c.dtb",
          "arch/arm64/boot/dts/qcom/sm8450-qrd.dtb",
      ],
@@ -140,7 +155,7 @@ diff --git a/BUILD.bazel b/BUILD.bazel
      module_outs = [
          # keep sorted
          "crypto/michael_mic.ko",
-@@ -243,6 +274,11 @@ kernel_build(
+@@ -243,6 +284,11 @@ kernel_build(
      ],
      build_config = "build.config.rockpi4",
      dtstree = "//common-modules/virtual-device:rockpi4_dts",
@@ -152,72 +167,6 @@ diff --git a/BUILD.bazel b/BUILD.bazel
      module_outs = COMMON_GKI_MODULES_LIST + [
          # keep sorted
          "drivers/block/virtio_blk.ko",
-diff --git a/android/gki_system_dlkm_modules b/android/gki_system_dlkm_modules
-new file mode 100644
---- /dev/null
-+++ b/android/gki_system_dlkm_modules
-@@ -0,0 +1,61 @@
-+drivers/block/zram/zram.ko
-+drivers/bluetooth/btbcm.ko
-+drivers/bluetooth/btqca.ko
-+drivers/bluetooth/btsdio.ko
-+drivers/bluetooth/hci_uart.ko
-+drivers/net/can/dev/can-dev.ko
-+drivers/net/can/slcan/slcan.ko
-+drivers/net/can/vcan.ko
-+drivers/net/mii.ko
-+drivers/net/ppp/bsd_comp.ko
-+drivers/net/ppp/ppp_deflate.ko
-+drivers/net/ppp/ppp_generic.ko
-+drivers/net/ppp/ppp_mppe.ko
-+drivers/net/ppp/pppox.ko
-+drivers/net/ppp/pptp.ko
-+drivers/net/slip/slhc.ko
-+drivers/net/usb/aqc111.ko
-+drivers/net/usb/asix.ko
-+drivers/net/usb/ax88179_178a.ko
-+drivers/net/usb/cdc_eem.ko
-+drivers/net/usb/cdc_ether.ko
-+drivers/net/usb/cdc_ncm.ko
-+drivers/net/usb/r8152.ko
-+drivers/net/usb/r8153_ecm.ko
-+drivers/net/usb/rtl8150.ko
-+drivers/net/usb/usbnet.ko
-+drivers/usb/class/cdc-acm.ko
-+drivers/usb/serial/ftdi_sio.ko
-+drivers/usb/serial/usbserial.ko
-+kernel/kheaders.ko
-+lib/crypto/libarc4.ko
-+mm/zsmalloc.ko
-+net/6lowpan/6lowpan.ko
-+net/6lowpan/nhc_dest.ko
-+net/6lowpan/nhc_fragment.ko
-+net/6lowpan/nhc_hop.ko
-+net/6lowpan/nhc_ipv6.ko
-+net/6lowpan/nhc_mobility.ko
-+net/6lowpan/nhc_routing.ko
-+net/6lowpan/nhc_udp.ko
-+net/8021q/8021q.ko
-+net/bluetooth/bluetooth.ko
-+net/bluetooth/hidp/hidp.ko
-+net/bluetooth/rfcomm/rfcomm.ko
-+net/can/can.ko
-+net/can/can-bcm.ko
-+net/can/can-gw.ko
-+net/can/can-raw.ko
-+net/ieee802154/6lowpan/ieee802154_6lowpan.ko
-+net/ieee802154/ieee802154.ko
-+net/ieee802154/ieee802154_socket.ko
-+net/l2tp/l2tp_core.ko
-+net/l2tp/l2tp_ppp.ko
-+net/mac80211/mac80211.ko
-+net/mac802154/mac802154.ko
-+net/nfc/nfc.ko
-+net/rfkill/rfkill.ko
-+net/tipc/diag.ko
-+net/tipc/tipc.ko
-+net/wireless/cfg80211.ko
-+
 diff --git a/build.config.aarch64 b/build.config.aarch64
 new file mode 100644
 --- /dev/null
@@ -426,7 +375,7 @@ diff --git a/build.config.gki.aarch64 b/build.config.gki.aarch64
 new file mode 100644
 --- /dev/null
 +++ b/build.config.gki.aarch64
-@@ -0,0 +1,22 @@
+@@ -0,0 +1,21 @@
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.common
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.aarch64
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.gki
@@ -437,7 +386,6 @@ new file mode 100644
 +"
 +
 +BUILD_SYSTEM_DLKM=1
-+MODULES_LIST=${ROOT_DIR}/${KERNEL_DIR}/android/gki_system_dlkm_modules
 +
 +BUILD_GKI_CERTIFICATION_TOOLS=1
 +
@@ -463,7 +411,7 @@ diff --git a/build.config.gki.riscv64 b/build.config.gki.riscv64
 new file mode 100644
 --- /dev/null
 +++ b/build.config.gki.riscv64
-@@ -0,0 +1,25 @@
+@@ -0,0 +1,24 @@
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.common
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.riscv64
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.gki
@@ -474,7 +422,6 @@ new file mode 100644
 +"
 +
 +BUILD_SYSTEM_DLKM=1
-+MODULES_LIST=${ROOT_DIR}/${KERNEL_DIR}/android/gki_system_dlkm_modules
 +
 +BUILD_GKI_CERTIFICATION_TOOLS=1
 +
@@ -493,13 +440,12 @@ diff --git a/build.config.gki.x86_64 b/build.config.gki.x86_64
 new file mode 100644
 --- /dev/null
 +++ b/build.config.gki.x86_64
-@@ -0,0 +1,15 @@
+@@ -0,0 +1,14 @@
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.common
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.x86_64
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.gki
 +
 +BUILD_SYSTEM_DLKM=1
-+MODULES_LIST=${ROOT_DIR}/${KERNEL_DIR}/android/gki_system_dlkm_modules
 +
 +BUILD_GKI_CERTIFICATION_TOOLS=1
 +
