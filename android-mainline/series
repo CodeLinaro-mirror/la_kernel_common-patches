@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 33afd4b763936 Linux v6.3-10620-g33afd4b763936
-# Matches android-mainline a873a665762e2 ("Merge 33afd4b76393 ("Merge tag 'mm-nonmm-stable-2023-04-27-16-01' of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm") into android-mainline")
+# Applies onto upstream 2aff7c706c748 Linux v6.3-10709-g2aff7c706c748
+# Matches android-mainline 968ce63988a83 ("Merge 2aff7c706c74 ("Merge tag 'objtool-core-2023-04-27' of git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
