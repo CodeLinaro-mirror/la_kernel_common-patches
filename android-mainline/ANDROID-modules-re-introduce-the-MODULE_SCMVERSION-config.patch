@@ -73,7 +73,7 @@ diff --git a/Documentation/ABI/stable/sysfs-module b/Documentation/ABI/stable/sy
 diff --git a/include/linux/module.h b/include/linux/module.h
 --- a/include/linux/module.h
 +++ b/include/linux/module.h
-@@ -387,6 +387,7 @@ struct module {
+@@ -418,6 +418,7 @@ struct module {
  	struct module_attribute *modinfo_attrs;
  	const char *version;
  	const char *srcversion;
@@ -84,7 +84,7 @@ diff --git a/include/linux/module.h b/include/linux/module.h
 diff --git a/kernel/module/Kconfig b/kernel/module/Kconfig
 --- a/kernel/module/Kconfig
 +++ b/kernel/module/Kconfig
-@@ -88,6 +88,20 @@ config MODULE_SRCVERSION_ALL
+@@ -186,6 +186,20 @@ config MODULE_SRCVERSION_ALL
  	  the version).  With this option, such a "srcversion" field
  	  will be created for all modules.  If unsure, say N.
  
@@ -108,7 +108,7 @@ diff --git a/kernel/module/Kconfig b/kernel/module/Kconfig
 diff --git a/kernel/module/main.c b/kernel/module/main.c
 --- a/kernel/module/main.c
 +++ b/kernel/module/main.c
-@@ -522,6 +522,7 @@ static struct module_attribute modinfo_##field = {                    \
+@@ -528,6 +528,7 @@ static struct module_attribute modinfo_##field = {                    \
  
  MODINFO_ATTR(version);
  MODINFO_ATTR(srcversion);
@@ -116,7 +116,7 @@ diff --git a/kernel/module/main.c b/kernel/module/main.c
  
  static struct {
  	char name[MODULE_NAME_LEN + 1];
-@@ -969,6 +970,7 @@ struct module_attribute *modinfo_attrs[] = {
+@@ -987,6 +988,7 @@ struct module_attribute *modinfo_attrs[] = {
  	&module_uevent,
  	&modinfo_version,
  	&modinfo_srcversion,
@@ -164,7 +164,7 @@ diff --git a/scripts/Makefile.modpost b/scripts/Makefile.modpost
 diff --git a/scripts/mod/modpost.c b/scripts/mod/modpost.c
 --- a/scripts/mod/modpost.c
 +++ b/scripts/mod/modpost.c
-@@ -29,6 +29,8 @@ static bool modversions;
+@@ -30,6 +30,8 @@ static bool modversions;
  static bool all_versions;
  /* If we are modposting external module set to 1 */
  static bool external_module;
@@ -173,7 +173,7 @@ diff --git a/scripts/mod/modpost.c b/scripts/mod/modpost.c
  /* Only warn about unresolved symbols */
  static bool warn_unresolved;
  
-@@ -2006,6 +2008,9 @@ static void add_header(struct buffer *b, struct module *mod)
+@@ -2000,6 +2002,9 @@ static void add_header(struct buffer *b, struct module *mod)
  	if (!external_module)
  		buf_printf(b, "\nMODULE_INFO(intree, \"Y\");\n");
  
@@ -183,7 +183,7 @@ diff --git a/scripts/mod/modpost.c b/scripts/mod/modpost.c
  	buf_printf(b,
  		   "\n"
  		   "#ifdef CONFIG_RETPOLINE\n"
-@@ -2334,7 +2339,7 @@ int main(int argc, char **argv)
+@@ -2328,7 +2333,7 @@ int main(int argc, char **argv)
  	LIST_HEAD(dump_lists);
  	struct dump_list *dl, *dl2;
  
@@ -192,7 +192,7 @@ diff --git a/scripts/mod/modpost.c b/scripts/mod/modpost.c
  		switch (opt) {
  		case 'e':
  			external_module = true;
-@@ -2371,6 +2376,9 @@ int main(int argc, char **argv)
+@@ -2365,6 +2370,9 @@ int main(int argc, char **argv)
  		case 'd':
  			missing_namespace_deps = optarg;
  			break;

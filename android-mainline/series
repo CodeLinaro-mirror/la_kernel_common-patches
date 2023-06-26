@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream cec24b8b6bb84 Linux v6.3-9882-gcec24b8b6bb84
-# Matches android-mainline f6bfcb34b30c2 ("Revert "ANDROID: module: Add vendor hooks"")
+# Applies onto upstream b6a7828502dc7 Linux v6.3-10005-gb6a7828502dc7
+# Matches android-mainline bc39b3922b53b ("Merge b6a7828502dc ("Merge tag 'modules-6.4-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/mcgrof/linux") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -207,4 +207,4 @@ NOUPSTREAM-ANDROID-Kleaf-Bazel-based-GKI-kernel-build.patch
 NOUPSTREAM-ANDROID-build.config.-file-hierarchy.patch
 NOUPSTREAM-ANDROID-gki_defconfigs.patch
 _____ANNOTATION-remove-ANNOTATIONS-file_____.patch
-UPSTREAM-cdx-fix-build-failure-due-to-sysfs-bus_type-argument-needing-to-be-const.patch
+FIXME-dma-buf-Revert-this-diff-from-android-mainline.patch

@@ -42,7 +42,7 @@ diff --git a/kernel/.gitignore b/kernel/.gitignore
 diff --git a/kernel/module/Kconfig b/kernel/module/Kconfig
 --- a/kernel/module/Kconfig
 +++ b/kernel/module/Kconfig
-@@ -131,6 +131,19 @@ config MODULE_SIG_FORCE
+@@ -229,6 +229,19 @@ config MODULE_SIG_FORCE
  	  Reject unsigned modules or signed modules for which we don't have a
  	  key.  Without this, such modules will simply taint the kernel.
  
@@ -65,18 +65,18 @@ diff --git a/kernel/module/Kconfig b/kernel/module/Kconfig
 diff --git a/kernel/module/Makefile b/kernel/module/Makefile
 --- a/kernel/module/Makefile
 +++ b/kernel/module/Makefile
-@@ -10,6 +10,7 @@ KCOV_INSTRUMENT_module.o := n
- obj-y += main.o strict_rwx.o
+@@ -13,6 +13,7 @@ obj-y += kmod.o
+ obj-$(CONFIG_MODULE_DEBUG_AUTOLOAD_DUPS) += dups.o
  obj-$(CONFIG_MODULE_DECOMPRESS) += decompress.o
  obj-$(CONFIG_MODULE_SIG) += signing.o
 +obj-$(CONFIG_MODULE_SIG_PROTECT) += gki_module.o
  obj-$(CONFIG_LIVEPATCH) += livepatch.o
  obj-$(CONFIG_MODULES_TREE_LOOKUP) += tree_lookup.o
  obj-$(CONFIG_DEBUG_KMEMLEAK) += debug_kmemleak.o
-@@ -19,3 +20,36 @@ obj-$(CONFIG_SYSFS) += sysfs.o
- obj-$(CONFIG_KGDB_KDB) += kdb.o
+@@ -23,3 +24,36 @@ obj-$(CONFIG_KGDB_KDB) += kdb.o
  obj-$(CONFIG_MODVERSIONS) += version.o
  obj-$(CONFIG_MODULE_UNLOAD_TAINT_TRACKING) += tracking.o
+ obj-$(CONFIG_MODULE_STATS) += stats.o
 +
 +#
 +# ANDROID: GKI: Generate headerfiles required for gki_module.o
@@ -186,7 +186,7 @@ new file mode 100644
 diff --git a/kernel/module/internal.h b/kernel/module/internal.h
 --- a/kernel/module/internal.h
 +++ b/kernel/module/internal.h
-@@ -302,3 +302,17 @@ static inline int same_magic(const char *amagic, const char *bmagic, bool has_cr
+@@ -392,3 +392,17 @@ static inline int same_magic(const char *amagic, const char *bmagic, bool has_cr
  	return strcmp(amagic, bmagic) == 0;
  }
  #endif /* CONFIG_MODVERSIONS */
@@ -207,7 +207,7 @@ diff --git a/kernel/module/internal.h b/kernel/module/internal.h
 diff --git a/kernel/module/main.c b/kernel/module/main.c
 --- a/kernel/module/main.c
 +++ b/kernel/module/main.c
-@@ -1095,6 +1095,21 @@ static const struct kernel_symbol *resolve_symbol(struct module *mod,
+@@ -1156,6 +1156,21 @@ static const struct kernel_symbol *resolve_symbol(struct module *mod,
  		goto getname;
  	}
  
@@ -229,7 +229,7 @@ diff --git a/kernel/module/main.c b/kernel/module/main.c
  	err = ref_module(mod, fsa.owner);
  	if (err) {
  		fsa.sym = ERR_PTR(err);
-@@ -1247,6 +1262,14 @@ static int verify_exported_symbols(struct module *mod)
+@@ -1337,6 +1352,14 @@ static int verify_exported_symbols(struct module *mod)
  				.name	= kernel_symbol_name(s),
  				.gplok	= true,
  			};
@@ -244,7 +244,7 @@ diff --git a/kernel/module/main.c b/kernel/module/main.c
  			if (find_symbol(&fsa)) {
  				pr_err("%s: exports duplicate symbol %s"
  				       " (owned by %s)\n",
-@@ -1327,9 +1350,15 @@ static int simplify_symbols(struct module *mod, const struct load_info *info)
+@@ -1417,9 +1440,15 @@ static int simplify_symbols(struct module *mod, const struct load_info *info)
  			     ignore_undef_symbol(info->hdr->e_machine, name)))
  				break;
  
@@ -263,7 +263,7 @@ diff --git a/kernel/module/main.c b/kernel/module/main.c
  			break;
  
  		default:
-@@ -2775,6 +2804,8 @@ static int load_module(struct load_info *info, const char __user *uargs,
+@@ -2049,6 +2078,8 @@ static void module_augment_kernel_taints(struct module *mod, struct load_info *i
  			       "kernel\n", mod->name);
  		add_taint_module(mod, TAINT_UNSIGNED_MODULE, LOCKDEP_STILL_OK);
  	}
@@ -271,7 +271,7 @@ diff --git a/kernel/module/main.c b/kernel/module/main.c
 +	mod->sig_ok = 0;
  #endif
  
- 	/* To avoid stressing percpu allocator, do this once we're unique. */
+ 	/*
 diff --git a/kernel/module/signing.c b/kernel/module/signing.c
 --- a/kernel/module/signing.c
 +++ b/kernel/module/signing.c
