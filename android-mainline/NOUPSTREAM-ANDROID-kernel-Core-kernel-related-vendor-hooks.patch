@@ -512,7 +512,7 @@ diff --git a/kernel/time/tick-sched.c b/kernel/time/tick-sched.c
  
  #include <asm/irq_regs.h>
  
-@@ -195,8 +196,10 @@ static void tick_sched_do_timer(struct tick_sched *ts, ktime_t now)
+@@ -206,8 +207,10 @@ static void tick_sched_do_timer(struct tick_sched *ts, ktime_t now)
  #endif
  
  	/* Check, if the jiffies need an update */
