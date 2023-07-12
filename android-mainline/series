@@ -2,8 +2,8 @@
 # android-mainline patches
 #
 # Applies onto upstream 74774e243c5ff Linux v6.4-138-g74774e243c5ff
-# Matches android-mainline 263a4f8d5a2c3 ("Revert "ANDROID: irq: Add vendor data field to struct irq_desc"")
-# Status: Tested
+# Matches android-mainline a3d08bc152d4a ("ANDROID: incfs: fix build error due to generic_file_splice_read going away.")
+# Status: Untested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch
