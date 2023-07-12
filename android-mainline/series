@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 6995e2de6891c Linux v6.4
-# Matches android-mainline 71934a02dbca7 ("ANDROID: Set arch attribute for allmodconfig builds")
+# Applies onto upstream a1257b5e3b7f8 Linux v6.4-29-ga1257b5e3b7f8
+# Matches android-mainline 69e9d17f03569 ("Merge a1257b5e3b7f ("Merge tag 'rust-6.5' of https://github.com/Rust-for-Linux/linux") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
