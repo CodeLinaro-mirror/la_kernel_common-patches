@@ -24,7 +24,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 diff --git a/fs/verity/signature.c b/fs/verity/signature.c
 --- a/fs/verity/signature.c
 +++ b/fs/verity/signature.c
-@@ -40,11 +40,38 @@ static struct key *fsverity_keyring;
+@@ -48,11 +48,38 @@ static struct key *fsverity_keyring;
  int fsverity_verify_signature(const struct fsverity_info *vi,
  			      const u8 *signature, size_t sig_size)
  {
@@ -65,7 +65,7 @@ diff --git a/fs/verity/signature.c b/fs/verity/signature.c
  	if (sig_size == 0) {
  		if (fsverity_require_signatures) {
  			fsverity_err(inode,
-@@ -60,7 +87,7 @@ int fsverity_verify_signature(const struct fsverity_info *vi,
+@@ -68,7 +95,7 @@ int fsverity_verify_signature(const struct fsverity_info *vi,
  	memcpy(d->magic, "FSVerity", 8);
  	d->digest_algorithm = cpu_to_le16(hash_alg - fsverity_hash_algs);
  	d->digest_size = cpu_to_le16(hash_alg->digest_size);
@@ -74,7 +74,7 @@ diff --git a/fs/verity/signature.c b/fs/verity/signature.c
  
  	err = verify_pkcs7_signature(d, sizeof(*d) + hash_alg->digest_size,
  				     signature, sig_size, fsverity_keyring,
-@@ -84,6 +111,7 @@ int fsverity_verify_signature(const struct fsverity_info *vi,
+@@ -92,6 +119,7 @@ int fsverity_verify_signature(const struct fsverity_info *vi,
  
  	return 0;
  }
@@ -85,7 +85,7 @@ diff --git a/fs/verity/signature.c b/fs/verity/signature.c
 diff --git a/include/linux/fsverity.h b/include/linux/fsverity.h
 --- a/include/linux/fsverity.h
 +++ b/include/linux/fsverity.h
-@@ -315,4 +315,18 @@ static inline int fsverity_prepare_setattr(struct dentry *dentry,
+@@ -319,4 +319,18 @@ static inline int fsverity_prepare_setattr(struct dentry *dentry,
  	return 0;
  }
  
