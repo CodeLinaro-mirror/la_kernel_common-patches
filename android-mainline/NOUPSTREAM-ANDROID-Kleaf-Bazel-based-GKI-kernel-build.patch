@@ -22,10 +22,10 @@ Change-Id: I2f06b2b79dbcbf197cb23d68b3c2f6786191e19d
 Signed-off-by: Matthias Maennich <maennich@google.com>
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
- BUILD.bazel | 535 ++++++++++++++++++++++++++++++++++++++++++++++++++++
+ BUILD.bazel | 537 ++++++++++++++++++++++++++++++++++++++++++++++++++++
  Makefile    |   4 +
  modules.bzl |  71 +++++++
- 3 files changed, 610 insertions(+)
+ 3 files changed, 612 insertions(+)
  create mode 100644 BUILD.bazel
  create mode 100644 modules.bzl
 
@@ -33,7 +33,7 @@ diff --git a/BUILD.bazel b/BUILD.bazel
 new file mode 100644
 --- /dev/null
 +++ b/BUILD.bazel
-@@ -0,0 +1,535 @@
+@@ -0,0 +1,537 @@
 +# SPDX-License-Identifier: GPL-2.0
 +# Copyright (C) 2021 The Android Open Source Project
 +
@@ -376,6 +376,7 @@ new file mode 100644
 +    # Hack to actually check the build.
 +    # Otherwise, Bazel thinks that there are no output files, and skip building.
 +    outs = [".config"],
++    arch = "x86_64",
 +    build_config = "build.config.allmodconfig.x86_64",
 +    visibility = ["//visibility:private"],
 +)
@@ -386,6 +387,7 @@ new file mode 100644
 +    # Hack to actually check the build.
 +    # Otherwise, Bazel thinks that there are no output files, and skip building.
 +    outs = [".config"],
++    arch = "arm",
 +    build_config = "build.config.allmodconfig.arm",
 +    visibility = ["//visibility:private"],
 +)
