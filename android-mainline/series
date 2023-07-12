@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 74774e243c5ff Linux v6.4-138-g74774e243c5ff
-# Matches android-mainline a3d08bc152d4a ("ANDROID: incfs: fix build error due to generic_file_splice_read going away.")
+# Matches android-mainline 1ad401ef290e9 ("ANDROID: rproc: Add vendor hook for recovery")
 # Status: Untested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -170,6 +170,7 @@ ANDROID-security-selinux-Add-restricted-vendor-hook-in-avc.patch
 ANDROID-syscall_check-add-vendor-hook-for-open-syscall.patch
 REVISIT-ANDROID-vendor_hooks-Reduce-pointless-modversions-CRC-churn.patch
 ANDROID-irqchip-Add-IRQChip-related-vendor-hooks.patch
+ANDROID-rproc-Add-vendor-hook-for-recovery.patch
 _____ANNOTATION-Android-exports_____.patch
 NOUPSTREAM-ANDROID-scsi-SCSI-UFS-Exports.patch
 NOUPSTREAM-ANDROID-arm64-ARM64-Exports.patch
