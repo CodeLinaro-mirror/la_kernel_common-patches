@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 74774e243c5ff Linux v6.4-138-g74774e243c5ff
-# Matches android-mainline 86f5ddeef11b3 ("Merge 74774e243c5f ("Merge tag 'fsverity-for-linus' of git://git.kernel.org/pub/scm/fs/fsverity/linux") into android-mainline")
+# Matches android-mainline 263a4f8d5a2c3 ("Revert "ANDROID: irq: Add vendor data field to struct irq_desc"")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
