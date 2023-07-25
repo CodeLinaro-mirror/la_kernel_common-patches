@@ -126,7 +126,7 @@ diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
  
  /**
   * cgroup_migrate_execute - migrate a taskset
-@@ -4589,6 +4591,7 @@ struct cgroup_subsys_state *css_next_child(struct cgroup_subsys_state *pos,
+@@ -4597,6 +4599,7 @@ struct cgroup_subsys_state *css_next_child(struct cgroup_subsys_state *pos,
  		return next;
  	return NULL;
  }
@@ -227,7 +227,7 @@ diff --git a/kernel/irq_work.c b/kernel/irq_work.c
 diff --git a/kernel/kthread.c b/kernel/kthread.c
 --- a/kernel/kthread.c
 +++ b/kernel/kthread.c
-@@ -532,6 +532,7 @@ void kthread_bind_mask(struct task_struct *p, const struct cpumask *mask)
+@@ -542,6 +542,7 @@ void kthread_bind_mask(struct task_struct *p, const struct cpumask *mask)
  {
  	__kthread_bind_mask(p, mask, TASK_UNINTERRUPTIBLE);
  }
@@ -384,9 +384,9 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  }
 +EXPORT_SYMBOL_GPL(check_preempt_curr);
  
- #ifdef CONFIG_SMP
- 
-@@ -3268,8 +3283,8 @@ void set_task_cpu(struct task_struct *p, unsigned int new_cpu)
+ static __always_inline
+ int __task_state_match(struct task_struct *p, unsigned int state)
+@@ -3417,8 +3432,8 @@ void set_task_cpu(struct task_struct *p, unsigned int new_cpu)
  
  	__set_task_cpu(p, new_cpu);
  }
@@ -396,16 +396,16 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  static void __migrate_swap_task(struct task_struct *p, int cpu)
  {
  	if (task_on_rq_queued(p)) {
-@@ -3384,7 +3399,7 @@ int migrate_swap(struct task_struct *cur, struct task_struct *p,
+@@ -3533,7 +3548,7 @@ int migrate_swap(struct task_struct *cur, struct task_struct *p,
  out:
  	return ret;
  }
 -#endif /* CONFIG_NUMA_BALANCING */
 +EXPORT_SYMBOL_GPL(migrate_swap);
  
- /*
-  * wait_task_inactive - wait for a thread to unschedule.
-@@ -3953,6 +3968,7 @@ void wake_up_if_idle(int cpu)
+ /***
+  * kick_process - kick a running thread to enter/exit the kernel
+@@ -3994,6 +4009,7 @@ void wake_up_if_idle(int cpu)
  out:
  	rcu_read_unlock();
  }
@@ -413,7 +413,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  bool cpus_share_cache(int this_cpu, int that_cpu)
  {
-@@ -5064,6 +5080,7 @@ struct balance_callback balance_push_callback = {
+@@ -5102,6 +5118,7 @@ struct balance_callback balance_push_callback = {
  	.next = NULL,
  	.func = balance_push,
  };
@@ -421,7 +421,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  static inline struct balance_callback *
  __splice_balance_callbacks(struct rq *rq, bool split)
-@@ -5095,10 +5112,11 @@ static inline struct balance_callback *splice_balance_callbacks(struct rq *rq)
+@@ -5133,10 +5150,11 @@ static inline struct balance_callback *splice_balance_callbacks(struct rq *rq)
  	return __splice_balance_callbacks(rq, true);
  }
  
@@ -434,7 +434,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  static inline void balance_callbacks(struct rq *rq, struct balance_callback *head)
  {
-@@ -7404,6 +7422,7 @@ int available_idle_cpu(int cpu)
+@@ -7442,6 +7460,7 @@ int available_idle_cpu(int cpu)
  
  	return 1;
  }
@@ -442,7 +442,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  /**
   * idle_task - return the idle task for a given CPU.
-@@ -7901,11 +7920,13 @@ int sched_setscheduler(struct task_struct *p, int policy,
+@@ -7939,11 +7958,13 @@ int sched_setscheduler(struct task_struct *p, int policy,
  {
  	return _sched_setscheduler(p, policy, param, true);
  }
@@ -456,7 +456,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  int sched_setattr_nocheck(struct task_struct *p, const struct sched_attr *attr)
  {
-@@ -7931,6 +7952,7 @@ int sched_setscheduler_nocheck(struct task_struct *p, int policy,
+@@ -7969,6 +7990,7 @@ int sched_setscheduler_nocheck(struct task_struct *p, int policy,
  {
  	return _sched_setscheduler(p, policy, param, false);
  }
@@ -464,7 +464,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  /*
   * SCHED_FIFO is a broken scheduler model; that is, it is fundamentally
-@@ -9948,7 +9970,9 @@ int in_sched_functions(unsigned long addr)
+@@ -9986,7 +10008,9 @@ int in_sched_functions(unsigned long addr)
   * Every task in system belongs to this group at bootup.
   */
  struct task_group root_task_group;
@@ -572,7 +572,7 @@ diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
  
  static int
  wakeup_preempt_entity(struct sched_entity *curr, struct sched_entity *se);
-@@ -8378,7 +8380,8 @@ static bool yield_to_task_fair(struct rq *rq, struct task_struct *p)
+@@ -8453,7 +8455,8 @@ static bool yield_to_task_fair(struct rq *rq, struct task_struct *p)
   *      rewrite all of this once again.]
   */
  
@@ -596,7 +596,7 @@ diff --git a/kernel/sched/pelt.c b/kernel/sched/pelt.c
 diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
 --- a/kernel/sched/sched.h
 +++ b/kernel/sched/sched.h
-@@ -1737,8 +1737,6 @@ enum numa_faults_stats {
+@@ -1759,8 +1759,6 @@ enum numa_faults_stats {
  };
  extern void sched_setnuma(struct task_struct *p, int node);
  extern int migrate_task_to(struct task_struct *p, int cpu);
@@ -605,7 +605,7 @@ diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
  extern void init_numa_balancing(unsigned long clone_flags, struct task_struct *p);
  #else
  static inline void
-@@ -1749,6 +1747,9 @@ init_numa_balancing(unsigned long clone_flags, struct task_struct *p)
+@@ -1771,6 +1769,9 @@ init_numa_balancing(unsigned long clone_flags, struct task_struct *p)
  
  #ifdef CONFIG_SMP
  
@@ -615,7 +615,7 @@ diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
  static inline void
  queue_balance_callback(struct rq *rq,
  		       struct balance_callback *head,
-@@ -2038,6 +2039,8 @@ static __always_inline bool static_branch_##name(struct static_key *key) \
+@@ -2076,6 +2077,8 @@ static __always_inline bool static_branch_##name(struct static_key *key) \
  #undef SCHED_FEAT
  
  extern struct static_key sched_feat_keys[__SCHED_FEAT_NR];
@@ -624,7 +624,7 @@ diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
  #define sched_feat(x) (static_branch_##x(&sched_feat_keys[__SCHED_FEAT_##x]))
  
  #else /* !CONFIG_JUMP_LABEL */
-@@ -2344,6 +2347,7 @@ static inline struct task_struct *get_push_task(struct rq *rq)
+@@ -2382,6 +2385,7 @@ static inline struct task_struct *get_push_task(struct rq *rq)
  
  extern int push_cpu_stop(void *arg);
  
