@@ -190,17 +190,17 @@ diff --git a/kernel/fork.c b/kernel/fork.c
 diff --git a/kernel/irq/irqdesc.c b/kernel/irq/irqdesc.c
 --- a/kernel/irq/irqdesc.c
 +++ b/kernel/irq/irqdesc.c
-@@ -355,9 +355,7 @@ struct irq_desc *irq_to_desc(unsigned int irq)
+@@ -380,9 +380,7 @@ struct irq_desc *irq_to_desc(unsigned int irq)
  {
- 	return radix_tree_lookup(&irq_desc_tree, irq);
+ 	return mtree_load(&sparse_irqs, irq);
  }
 -#ifdef CONFIG_KVM_BOOK3S_64_HV_MODULE
  EXPORT_SYMBOL_GPL(irq_to_desc);
 -#endif
  
- static void delete_irq_desc(unsigned int irq)
- {
-@@ -936,6 +934,7 @@ unsigned int kstat_irqs_cpu(unsigned int irq, int cpu)
+ #ifdef CONFIG_SMP
+ static void free_masks(struct irq_desc *desc)
+@@ -955,6 +953,7 @@ unsigned int kstat_irqs_cpu(unsigned int irq, int cpu)
  	return desc && desc->kstat_irqs ?
  			*per_cpu_ptr(desc->kstat_irqs, cpu) : 0;
  }
@@ -208,7 +208,7 @@ diff --git a/kernel/irq/irqdesc.c b/kernel/irq/irqdesc.c
  
  static bool irq_is_nmi(struct irq_desc *desc)
  {
-@@ -993,3 +992,4 @@ void __irq_set_lockdep_class(unsigned int irq, struct lock_class_key *lock_class
+@@ -1012,3 +1011,4 @@ void __irq_set_lockdep_class(unsigned int irq, struct lock_class_key *lock_class
  }
  EXPORT_SYMBOL_GPL(__irq_set_lockdep_class);
  #endif
