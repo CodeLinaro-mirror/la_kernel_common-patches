@@ -40,7 +40,7 @@ Change-Id: I452cc3c8779b76237b04a0afd5919d3e3d01809c
 diff --git a/drivers/acpi/processor_idle.c b/drivers/acpi/processor_idle.c
 --- a/drivers/acpi/processor_idle.c
 +++ b/drivers/acpi/processor_idle.c
-@@ -1223,6 +1223,8 @@ static int acpi_processor_setup_lpi_states(struct acpi_processor *pr)
+@@ -1219,6 +1219,8 @@ static int acpi_processor_setup_lpi_states(struct acpi_processor *pr)
  		state->target_residency = lpi->min_residency;
  		if (lpi->arch_flags)
  			state->flags |= CPUIDLE_FLAG_TIMER_STOP;

@@ -31,8 +31,8 @@ diff --git a/include/linux/mmzone.h b/include/linux/mmzone.h
  	NR_ZSPAGES,		/* allocated in zsmalloc */
 -#endif
  	NR_FREE_CMA_PAGES,
- 	NR_VM_ZONE_STAT_ITEMS };
- 
+ #ifdef CONFIG_UNACCEPTED_MEMORY
+ 	NR_UNACCEPTED,
 diff --git a/mm/vmstat.c b/mm/vmstat.c
 --- a/mm/vmstat.c
 +++ b/mm/vmstat.c
@@ -44,5 +44,5 @@ diff --git a/mm/vmstat.c b/mm/vmstat.c
  	"nr_zspages",
 -#endif
  	"nr_free_cma",
- 
- 	/* enum numa_stat_item counters */
+ #ifdef CONFIG_UNACCEPTED_MEMORY
+ 	"nr_unaccepted",

@@ -25,7 +25,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
 --- a/Documentation/admin-guide/kernel-parameters.txt
 +++ b/Documentation/admin-guide/kernel-parameters.txt
-@@ -2492,7 +2492,7 @@
+@@ -2484,7 +2484,7 @@
  			CONFIG_KUNIT to be set to be fully enabled. The
  			default value can be overridden via
  			KUNIT_DEFAULT_ENABLED.
@@ -56,7 +56,7 @@ diff --git a/Documentation/dev-tools/kunit/index.rst b/Documentation/dev-tools/k
 diff --git a/init/main.c b/init/main.c
 --- a/init/main.c
 +++ b/init/main.c
-@@ -111,8 +111,6 @@
+@@ -109,8 +109,6 @@
  #define CREATE_TRACE_POINTS
  #include <trace/events/initcall.h>
  
@@ -65,7 +65,7 @@ diff --git a/init/main.c b/init/main.c
  static int kernel_init(void *);
  
  extern void init_IRQ(void);
-@@ -1570,8 +1568,6 @@ static noinline void __init kernel_init_freeable(void)
+@@ -1556,8 +1554,6 @@ static noinline void __init kernel_init_freeable(void)
  
  	do_basic_setup();
  
