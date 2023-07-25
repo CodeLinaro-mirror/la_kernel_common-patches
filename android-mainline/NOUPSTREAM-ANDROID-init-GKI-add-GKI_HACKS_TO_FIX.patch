@@ -21,11 +21,11 @@ Signed-off-by: Lee Jones <lee.jones@linaro.org>
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  init/Kconfig          |   2 +
- init/Kconfig.gki      | 291 ++++++++++++++++++++++++++++++++++++++++++
+ init/Kconfig.gki      | 292 ++++++++++++++++++++++++++++++++++++++++++
  net/xfrm/xfrm_algo.c  |   2 +-
  net/xfrm/xfrm_state.c |   2 +-
  net/xfrm/xfrm_user.c  |   2 +-
- 5 files changed, 296 insertions(+), 3 deletions(-)
+ 5 files changed, 297 insertions(+), 3 deletions(-)
  create mode 100644 init/Kconfig.gki
 
 diff --git a/init/Kconfig b/init/Kconfig
@@ -41,7 +41,7 @@ diff --git a/init/Kconfig.gki b/init/Kconfig.gki
 new file mode 100644
 --- /dev/null
 +++ b/init/Kconfig.gki
-@@ -0,0 +1,291 @@
+@@ -0,0 +1,292 @@
 +config GKI_HIDDEN_DRM_CONFIGS
 +	bool "Hidden DRM configs needed for GKI"
 +	select DRM_KMS_HELPER if (HAS_IOMEM && DRM)
@@ -139,6 +139,7 @@ new file mode 100644
 +	select QCOM_GDSC if (ARCH_QCOM)
 +	select IOMMU_IO_PGTABLE_LPAE if (ARCH_QCOM)
 +	select INTERCONNECT_QCOM if (ARCH_QCOM)
++	select AUXILIARY_BUS if (ARCH_QCOM)
 +
 +	help
 +	  Dummy config option used to enable hidden QCOM configs.
