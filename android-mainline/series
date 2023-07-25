@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream f810c182366ac Linux v6.4-948-gf810c182366ac
-# Matches android-mainline 8f7e7b71c4207 ("ANDROID: GKI: disable the android debug symbols "driver"")
+# Applies onto upstream e8f75c0270d93 Linux v6.4-1406-ge8f75c0270d93
+# Matches android-mainline 44ebbd0b859e5 ("Merge e8f75c0270d9 ("Merge tag 'x86_sgx_for_v6.5' of git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
