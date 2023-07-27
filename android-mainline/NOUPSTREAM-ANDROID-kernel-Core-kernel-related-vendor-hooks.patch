@@ -466,7 +466,7 @@ diff --git a/kernel/time/sched_clock.c b/kernel/time/sched_clock.c
  
  #include "timekeeping.h"
  
-@@ -269,6 +270,7 @@ int sched_clock_suspend(void)
+@@ -279,6 +280,7 @@ int sched_clock_suspend(void)
  	update_sched_clock();
  	hrtimer_cancel(&sched_clock_timer);
  	rd->read_sched_clock = suspended_sched_clock_read;
@@ -474,7 +474,7 @@ diff --git a/kernel/time/sched_clock.c b/kernel/time/sched_clock.c
  
  	return 0;
  }
-@@ -280,6 +282,7 @@ void sched_clock_resume(void)
+@@ -290,6 +292,7 @@ void sched_clock_resume(void)
  	rd->epoch_cyc = cd.actual_read_sched_clock();
  	hrtimer_start(&sched_clock_timer, cd.wrap_kt, HRTIMER_MODE_REL_HARD);
  	rd->read_sched_clock = cd.actual_read_sched_clock;
@@ -538,7 +538,7 @@ diff --git a/kernel/workqueue.c b/kernel/workqueue.c
  enum {
  	/*
  	 * worker_pool flags
-@@ -6121,6 +6125,7 @@ static void wq_watchdog_timer_fn(struct timer_list *unused)
+@@ -6315,6 +6319,7 @@ static void wq_watchdog_timer_fn(struct timer_list *unused)
  			pr_cont_pool_info(pool);
  			pr_cont(" stuck for %us!\n",
  				jiffies_to_msecs(now - pool_ts) / 1000);
