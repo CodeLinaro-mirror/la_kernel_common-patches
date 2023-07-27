@@ -24,8 +24,8 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  BUILD.bazel | 527 ++++++++++++++++++++++++++++++++++++++++++++++++++++
  Makefile    |   4 +
- modules.bzl |  72 +++++++
- 3 files changed, 603 insertions(+)
+ modules.bzl |  73 ++++++++
+ 3 files changed, 604 insertions(+)
  create mode 100644 BUILD.bazel
  create mode 100644 modules.bzl
 
@@ -579,7 +579,7 @@ diff --git a/modules.bzl b/modules.bzl
 new file mode 100644
 --- /dev/null
 +++ b/modules.bzl
-@@ -0,0 +1,72 @@
+@@ -0,0 +1,73 @@
 +# SPDX-License-Identifier: GPL-2.0
 +# Copyright (C) 2022 The Android Open Source Project
 +
@@ -598,6 +598,7 @@ new file mode 100644
 +    "drivers/net/can/dev/can-dev.ko",
 +    "drivers/net/can/slcan/slcan.ko",
 +    "drivers/net/can/vcan.ko",
++    "drivers/net/macsec.ko",
 +    "drivers/net/mii.ko",
 +    "drivers/net/ppp/bsd_comp.ko",
 +    "drivers/net/ppp/ppp_deflate.ko",
