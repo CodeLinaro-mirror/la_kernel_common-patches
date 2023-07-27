@@ -35,7 +35,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 diff --git a/fs/fuse/file.c b/fs/fuse/file.c
 --- a/fs/fuse/file.c
 +++ b/fs/fuse/file.c
-@@ -2514,6 +2514,9 @@ static int fuse_file_mmap(struct file *file, struct vm_area_struct *vma)
+@@ -2489,6 +2489,9 @@ static int fuse_file_mmap(struct file *file, struct vm_area_struct *vma)
  	if (FUSE_IS_DAX(file_inode(file)))
  		return fuse_dax_mmap(file, vma);
  

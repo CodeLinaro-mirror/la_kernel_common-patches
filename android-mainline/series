@@ -1,9 +1,9 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 72dc6db7e3b69 Linux v6.4-1627-g72dc6db7e3b69
-# Matches android-mainline e98e78b52a5c3 ("ANDROID: Revert "kbuild: Enable -fstrict-flex-arrays=3"")
-# Status: Untested
+# Applies onto upstream 6e17c6de3ddf3 Linux v6.4-2143-g6e17c6de3ddf3
+# Matches android-mainline 8812957ce5ddb ("Merge 6e17c6de3ddf ("Merge tag 'mm-stable-2023-06-24-19-15' of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm") into android-mainline")
+# Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch
@@ -217,3 +217,4 @@ NOUPSTREAM-ANDROID-build.config.-file-hierarchy.patch
 NOUPSTREAM-ANDROID-gki_defconfigs.patch
 _____ANNOTATION-remove-ANNOTATIONS-file_____.patch
 FIXME-dma-buf-Revert-this-diff-from-android-mainline.patch
+FIXME-Makefile-Unexpected-diff-found-when-updating-common-patches.patch

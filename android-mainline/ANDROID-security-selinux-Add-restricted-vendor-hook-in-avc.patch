@@ -160,7 +160,7 @@ diff --git a/security/selinux/avc.c b/security/selinux/avc.c
 +	trace_android_rvh_selinux_avc_insert(node);
  found:
  	spin_unlock_irqrestore(lock, flag);
- 	return;
+ }
 diff --git a/security/selinux/ss/services.c b/security/selinux/ss/services.c
 --- a/security/selinux/ss/services.c
 +++ b/security/selinux/ss/services.c
