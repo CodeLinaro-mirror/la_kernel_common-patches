@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 72dc6db7e3b69 Linux v6.4-1627-g72dc6db7e3b69
-# Matches android-mainline d8077a744288a ("Merge 72dc6db7e3b6 ("Merge tag 'wq-for-6.5-cleanup-ordered' of git://git.kernel.org/pub/scm/linux/kernel/git/tj/wq") into android-mainline")
+# Matches android-mainline 7f2bfb86500c2 ("Revert "ANDROID: fs-verity: Export function to check signatures"")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -37,6 +37,8 @@ FROMGIT-Input-uinput-allow-injecting-event-times.patch
 FROMLIST-kheaders-dereferences-the-source-tree.patch
 FROMLIST-riscv-Enable-ARCH_SUSPEND_POSSIBLE-for-s2idle.patch
 FROMLIST-scsi-sg-fix-checking-return-value-of-blk_get_queue.patch
+FROMLIST-fsverity-simplify-handling-of-errors-during-initcall.patch
+FROMLIST-fsverity-move-sysctl-registration-out-of-signature.c.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 ANDROID-binder-fold-common-setup-of-node_prio.patch
@@ -136,7 +138,6 @@ NOUPSTREAM-ANDROID-GKI-Don-t-compact-fuse_req-when-CONFIG_VIRTIO_FS-n.patch
 ANDROID-vfs-d_canonical_path-for-stacked-FS.patch
 ANDROID-fuse-Add-support-for-d_canonical_path.patch
 ANDROID-fs-fuse-Keep-FUSE-file-times-consistent-with-lower-file.patch
-NOUPSTREAM-ANDROID-fs-verity-Export-function-to-check-signatures.patch
 ANDROID-overlayfs-override_creds-off-option-bypass-creator_cred.patch
 _____ANNOTATION-Incremental-filesystem_____.patch
 ANDROID-Initial-commit-of-Incremental-FS.patch
@@ -174,7 +175,7 @@ ANDROID-security-selinux-Add-restricted-vendor-hook-in-avc.patch
 ANDROID-syscall_check-add-vendor-hook-for-open-syscall.patch
 REVISIT-ANDROID-vendor_hooks-Reduce-pointless-modversions-CRC-churn.patch
 ANDROID-irqchip-Add-IRQChip-related-vendor-hooks.patch
-ANDROID-rproc-Add-vendor-hook-for-recovery.patch
+ANDROID-rproc-Add-vendor-hook-when-setting-recovery-mode.patch
 _____ANNOTATION-Android-exports_____.patch
 NOUPSTREAM-ANDROID-scsi-SCSI-UFS-Exports.patch
 NOUPSTREAM-ANDROID-arm64-ARM64-Exports.patch
