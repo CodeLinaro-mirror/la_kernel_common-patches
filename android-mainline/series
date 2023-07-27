@@ -2,8 +2,8 @@
 # android-mainline patches
 #
 # Applies onto upstream 72dc6db7e3b69 Linux v6.4-1627-g72dc6db7e3b69
-# Matches android-mainline 7f2bfb86500c2 ("Revert "ANDROID: fs-verity: Export function to check signatures"")
-# Status: Tested
+# Matches android-mainline b0445fb6ccddf ("ANDROID: Delete build.config.gki-debug.*.")
+# Status: Untested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch

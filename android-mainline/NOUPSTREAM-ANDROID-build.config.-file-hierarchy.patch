@@ -13,7 +13,7 @@ Signed-off-by: Lee Jones <lee.jones@linaro.org>
 Change-Id: I273c3968b70daaf60fd01106fb388475a8645c97
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
- BUILD.bazel                       | 644 +++++++++++++++++++-----------
+ BUILD.bazel                       | 641 +++++++++++++++++++-----------
  build.config.aarch64              |  16 +
  build.config.allmodconfig         |  18 +
  build.config.allmodconfig.aarch64 |   4 +
@@ -25,10 +25,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  build.config.constants            |   5 +
  build.config.db845c               |  14 +
  build.config.gki                  |   2 +
- build.config.gki-debug.aarch64    |   3 +
- build.config.gki-debug.x86_64     |   3 +
  build.config.gki.aarch64          |  21 +
- build.config.gki.aarch64.16k      |   5 +
  build.config.gki.riscv64          |  21 +
  build.config.gki.x86_64           |  14 +
  build.config.gki_kasan            |  22 +
@@ -41,7 +38,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  build.config.riscv64              |  14 +
  build.config.rockpi4              |  18 +
  build.config.x86_64               |  16 +
- 28 files changed, 725 insertions(+), 241 deletions(-)
+ 25 files changed, 711 insertions(+), 241 deletions(-)
  create mode 100644 build.config.aarch64
  create mode 100644 build.config.allmodconfig
  create mode 100644 build.config.allmodconfig.aarch64
@@ -53,10 +50,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  create mode 100644 build.config.constants
  create mode 100644 build.config.db845c
  create mode 100644 build.config.gki
- create mode 100644 build.config.gki-debug.aarch64
- create mode 100644 build.config.gki-debug.x86_64
  create mode 100644 build.config.gki.aarch64
- create mode 100644 build.config.gki.aarch64.16k
  create mode 100644 build.config.gki.riscv64
  create mode 100644 build.config.gki.x86_64
  create mode 100644 build.config.gki_kasan
@@ -93,7 +87,7 @@ diff --git a/BUILD.bazel b/BUILD.bazel
  load(":modules.bzl", "COMMON_GKI_MODULES_LIST")
  
  package(
-@@ -12,226 +20,415 @@ package(
+@@ -12,216 +20,402 @@ package(
      ],
  )
  
@@ -130,24 +124,11 @@ diff --git a/BUILD.bazel b/BUILD.bazel
          "module_implicit_outs": COMMON_GKI_MODULES_LIST,
 +        "make_goals": _GKI_AARCH64_MAKE_GOALS,
      },
-     "kernel_aarch64_16k": {
-         "module_implicit_outs": COMMON_GKI_MODULES_LIST,
-+        "make_goals": _GKI_AARCH64_MAKE_GOALS,
-     },
-     "kernel_aarch64_debug": {
-         "module_implicit_outs": COMMON_GKI_MODULES_LIST,
-+        "make_goals": _GKI_AARCH64_MAKE_GOALS,
-     },
      "kernel_riscv64": {
          "module_implicit_outs": COMMON_GKI_MODULES_LIST,
 +        "make_goals": _GKI_RISCV64_MAKE_GOALS,
      },
      "kernel_x86_64": {
-         "kmi_symbol_list_strict_mode": False,
-         "module_implicit_outs": COMMON_GKI_MODULES_LIST,
-+        "make_goals": _GKI_X86_64_MAKE_GOALS,
-     },
-     "kernel_x86_64_debug": {
          "kmi_symbol_list_strict_mode": False,
          "module_implicit_outs": COMMON_GKI_MODULES_LIST,
 +        "make_goals": _GKI_X86_64_MAKE_GOALS,
@@ -696,7 +677,7 @@ diff --git a/BUILD.bazel b/BUILD.bazel
      outs = [
          "Image",
          "System.map",
-@@ -243,68 +440,33 @@ kernel_build(
+@@ -233,68 +427,33 @@ kernel_build(
      ],
      build_config = "build.config.rockpi4",
      dtstree = "//common-modules/virtual-device:rockpi4_dts",
@@ -970,22 +951,6 @@ new file mode 100644
 @@ -0,0 +1,2 @@
 +DEFCONFIG=gki_defconfig
 +POST_DEFCONFIG_CMDS="check_defconfig"
-diff --git a/build.config.gki-debug.aarch64 b/build.config.gki-debug.aarch64
-new file mode 100644
---- /dev/null
-+++ b/build.config.gki-debug.aarch64
-@@ -0,0 +1,3 @@
-+. ${ROOT_DIR}/${KERNEL_DIR}/build.config.gki.aarch64
-+TRIM_NONLISTED_KMI=""
-+KMI_SYMBOL_LIST_STRICT_MODE=""
-diff --git a/build.config.gki-debug.x86_64 b/build.config.gki-debug.x86_64
-new file mode 100644
---- /dev/null
-+++ b/build.config.gki-debug.x86_64
-@@ -0,0 +1,3 @@
-+. ${ROOT_DIR}/${KERNEL_DIR}/build.config.gki.x86_64
-+TRIM_NONLISTED_KMI=""
-+KMI_SYMBOL_LIST_STRICT_MODE=""
 diff --git a/build.config.gki.aarch64 b/build.config.gki.aarch64
 new file mode 100644
 --- /dev/null
@@ -1012,16 +977,6 @@ new file mode 100644
 +if [ -n "${GKI_BUILD_CONFIG_FRAGMENT}" ]; then
 +source ${GKI_BUILD_CONFIG_FRAGMENT}
 +fi
-diff --git a/build.config.gki.aarch64.16k b/build.config.gki.aarch64.16k
-new file mode 100644
---- /dev/null
-+++ b/build.config.gki.aarch64.16k
-@@ -0,0 +1,5 @@
-+. ${ROOT_DIR}/${KERNEL_DIR}/build.config.gki.aarch64
-+
-+DEFCONFIG=16k_gki_defconfig
-+PRE_DEFCONFIG_CMDS="mkdir -p \${OUT_DIR}/arch/arm64/configs/ && cat ${ROOT_DIR}/${KERNEL_DIR}/arch/arm64/configs/gki_defconfig ${ROOT_DIR}/${KERNEL_DIR}/arch/arm64/configs/16k_gki.fragment > \${OUT_DIR}/arch/arm64/configs/${DEFCONFIG};"
-+POST_DEFCONFIG_CMDS=""
 diff --git a/build.config.gki.riscv64 b/build.config.gki.riscv64
 new file mode 100644
 --- /dev/null
