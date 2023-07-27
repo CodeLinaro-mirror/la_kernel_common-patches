@@ -26,13 +26,13 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  drivers/cpufreq/Kconfig         |   7 ++
  drivers/cpufreq/Makefile        |   5 +-
  drivers/cpufreq/cpufreq.c       |   3 +
- drivers/cpufreq/cpufreq_times.c | 211 ++++++++++++++++++++++++++++++++
+ drivers/cpufreq/cpufreq_times.c | 210 ++++++++++++++++++++++++++++++++
  fs/proc/base.c                  |   7 ++
  include/linux/cpufreq_times.h   |  42 +++++++
  include/linux/sched.h           |   4 +
  kernel/fork.c                   |   6 +
  kernel/sched/cputime.c          |   7 ++
- 9 files changed, 291 insertions(+), 1 deletion(-)
+ 9 files changed, 290 insertions(+), 1 deletion(-)
  create mode 100644 drivers/cpufreq/cpufreq_times.c
  create mode 100644 include/linux/cpufreq_times.h
 
@@ -99,7 +99,7 @@ diff --git a/drivers/cpufreq/cpufreq_times.c b/drivers/cpufreq/cpufreq_times.c
 new file mode 100644
 --- /dev/null
 +++ b/drivers/cpufreq/cpufreq_times.c
-@@ -0,0 +1,211 @@
+@@ -0,0 +1,210 @@
 +/* drivers/cpufreq/cpufreq_times.c
 + *
 + * Copyright (C) 2018 Google, Inc.
@@ -137,7 +137,7 @@ new file mode 100644
 +	unsigned int offset;
 +	unsigned int max_state;
 +	unsigned int last_index;
-+	unsigned int freq_table[0];
++	unsigned int freq_table[];
 +};
 +
 +static struct cpu_freqs *all_freqs[NR_CPUS];
@@ -278,8 +278,7 @@ new file mode 100644
 +	cpufreq_for_each_valid_entry(pos, table)
 +		count++;
 +
-+	tmp =  kzalloc(sizeof(*freqs) + sizeof(freqs->freq_table[0]) * count,
-+		       GFP_KERNEL);
++	tmp = kzalloc(struct_size(freqs, freq_table, count), GFP_KERNEL);
 +	if (!tmp)
 +		return;
 +
