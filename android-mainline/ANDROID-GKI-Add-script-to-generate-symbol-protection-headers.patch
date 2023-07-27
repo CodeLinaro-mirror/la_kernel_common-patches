@@ -21,12 +21,12 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  kernel/.gitignore                  |   2 +
  kernel/module/Kconfig              |  13 +++
  kernel/module/Makefile             |  34 ++++++++
- kernel/module/gki_module.c         |  68 ++++++++++++++++
+ kernel/module/gki_module.c         |  68 +++++++++++++++
  kernel/module/internal.h           |  14 ++++
  kernel/module/main.c               |  37 ++++++++-
  kernel/module/signing.c            |  25 ++++--
- scripts/gen_gki_modules_headers.sh | 123 +++++++++++++++++++++++++++++
- 8 files changed, 308 insertions(+), 8 deletions(-)
+ scripts/gen_gki_modules_headers.sh | 128 +++++++++++++++++++++++++++++
+ 8 files changed, 313 insertions(+), 8 deletions(-)
  create mode 100644 kernel/module/gki_module.c
  create mode 100755 scripts/gen_gki_modules_headers.sh
 
@@ -82,12 +82,12 @@ diff --git a/kernel/module/Makefile b/kernel/module/Makefile
 +# ANDROID: GKI: Generate headerfiles required for gki_module.o
 +#
 +# Dependencies on generated files need to be listed explicitly
-+$(obj)/gki_module.o: $(obj)/gki_module_protected_exports.h \
-+			$(obj)/gki_module_unprotected.h
++$(obj)/gki_module.o: include/generated/gki_module_protected_exports.h \
++			include/generated/gki_module_unprotected.h
 +
 +ALL_KMI_SYMBOLS := all_kmi_symbols
 +
-+$(obj)/gki_module_unprotected.h: $(ALL_KMI_SYMBOLS) \
++include/generated/gki_module_unprotected.h: $(ALL_KMI_SYMBOLS) \
 +				$(srctree)/scripts/gen_gki_modules_headers.sh
 +	$(Q)$(CONFIG_SHELL) $(srctree)/scripts/gen_gki_modules_headers.sh $@ \
 +	"$(srctree)" \
@@ -105,7 +105,7 @@ diff --git a/kernel/module/Makefile b/kernel/module/Makefile
 +	ABI_PROTECTED_EXPORTS_FILE := $(wildcard $(srctree)/android/abi_gki_protected_exports_$(ARCH))
 +endif
 +
-+$(obj)/gki_module_protected_exports.h: $(ABI_PROTECTED_EXPORTS_FILE) \
++include/generated/gki_module_protected_exports.h: $(ABI_PROTECTED_EXPORTS_FILE) \
 +				$(srctree)/scripts/gen_gki_modules_headers.sh
 +	$(Q)$(CONFIG_SHELL) $(srctree)/scripts/gen_gki_modules_headers.sh $@ \
 +	"$(srctree)" \
@@ -133,8 +133,8 @@ new file mode 100644
 + * gki_module_protected_exports.h -- Symbols protected from _export_ by unsigned modules
 + * gki_module_unprotected.h -- Symbols allowed to _access_ by unsigned modules
 + */
-+#include "gki_module_protected_exports.h"
-+#include "gki_module_unprotected.h"
++#include <generated/gki_module_protected_exports.h>
++#include <generated/gki_module_unprotected.h>
 +
 +#define MAX_STRCMP_LEN (max(MAX_UNPROTECTED_NAME_LEN, MAX_PROTECTED_EXPORTS_NAME_LEN))
 +
@@ -326,7 +326,7 @@ diff --git a/scripts/gen_gki_modules_headers.sh b/scripts/gen_gki_modules_header
 new file mode 100755
 --- /dev/null
 +++ b/scripts/gen_gki_modules_headers.sh
-@@ -0,0 +1,123 @@
+@@ -0,0 +1,128 @@
 +#!/bin/bash
 +# SPDX-License-Identifier: GPL-2.0-only
 +#
@@ -448,5 +448,10 @@ new file mode 100755
 +	fi
 +
 +	generate_header "${TARGET}" "${GKI_EXPORTED_SYMBOLS}" "protected_exports"
++
++	# Remove temp file
++	if [ -f "${GKI_EXPORTED_SYMBOLS}" ]; then
++		rm -f -- "${GKI_EXPORTED_SYMBOLS}"
++	fi
 +fi
 +
