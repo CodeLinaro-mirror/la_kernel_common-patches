@@ -24,8 +24,8 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  BUILD.bazel | 537 ++++++++++++++++++++++++++++++++++++++++++++++++++++
  Makefile    |   4 +
- modules.bzl |  71 +++++++
- 3 files changed, 612 insertions(+)
+ modules.bzl |  72 +++++++
+ 3 files changed, 613 insertions(+)
  create mode 100644 BUILD.bazel
  create mode 100644 modules.bzl
 
@@ -589,7 +589,7 @@ diff --git a/modules.bzl b/modules.bzl
 new file mode 100644
 --- /dev/null
 +++ b/modules.bzl
-@@ -0,0 +1,71 @@
+@@ -0,0 +1,72 @@
 +# SPDX-License-Identifier: GPL-2.0
 +# Copyright (C) 2022 The Android Open Source Project
 +
@@ -626,6 +626,7 @@ new file mode 100644
 +    "drivers/net/usb/r8153_ecm.ko",
 +    "drivers/net/usb/rtl8150.ko",
 +    "drivers/net/usb/usbnet.ko",
++    "drivers/net/wwan/wwan.ko",
 +    "drivers/usb/class/cdc-acm.ko",
 +    "drivers/usb/serial/ftdi_sio.ko",
 +    "drivers/usb/serial/usbserial.ko",

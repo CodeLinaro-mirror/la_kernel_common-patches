@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream f810c182366ac Linux v6.4-948-gf810c182366ac
-# Matches android-mainline 7214a4f7916fd ("Merge f810c182366a ("Merge tag 'm68k-for-v6.5-tag1' of git://git.kernel.org/pub/scm/linux/kernel/git/geert/linux-m68k") into android-mainline")
+# Matches android-mainline 8f7e7b71c4207 ("ANDROID: GKI: disable the android debug symbols "driver"")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -10,6 +10,9 @@ Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch
 Revert-of-unittest-Disable-new-dtc-node_name_vs_property_name-and-interrupt_map-warnings.patch
 Revert-staging-remove-ashmem.patch
 ANDROID-Revert-perf-core-Use-static_call-to-optimize-perf_guest_info_callbacks.patch
+ANDROID-Revert-io_uring-remove-the-mode-variable-in-io_file_get_flags.patch
+ANDROID-Revert-io_uring-remove-__io_file_supports_nowait.patch
+ANDROID-Revert-io_uring-rely-solely-on-FMODE_NOWAIT.patch
 ANDROID-Revert-cpuidle-dt-Push-RCU-idle-into-driver.patch
 _____ANNOTATION-pending-upstream_____.patch
 FROMLIST-fs-Generic-function-to-convert-iocb-to-rw-flags.patch
@@ -33,6 +36,7 @@ UPSTREAM-cpuidle-dt-Push-RCU-idle-into-driver.patch
 FROMGIT-Input-uinput-allow-injecting-event-times.patch
 FROMLIST-kheaders-dereferences-the-source-tree.patch
 FROMLIST-riscv-Enable-ARCH_SUSPEND_POSSIBLE-for-s2idle.patch
+FROMLIST-scsi-sg-fix-checking-return-value-of-blk_get_queue.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 ANDROID-binder-fold-common-setup-of-node_prio.patch
@@ -170,6 +174,7 @@ ANDROID-security-selinux-Add-restricted-vendor-hook-in-avc.patch
 ANDROID-syscall_check-add-vendor-hook-for-open-syscall.patch
 REVISIT-ANDROID-vendor_hooks-Reduce-pointless-modversions-CRC-churn.patch
 ANDROID-irqchip-Add-IRQChip-related-vendor-hooks.patch
+ANDROID-rproc-Add-vendor-hook-for-recovery.patch
 _____ANNOTATION-Android-exports_____.patch
 NOUPSTREAM-ANDROID-scsi-SCSI-UFS-Exports.patch
 NOUPSTREAM-ANDROID-arm64-ARM64-Exports.patch
@@ -211,9 +216,3 @@ NOUPSTREAM-ANDROID-build.config.-file-hierarchy.patch
 NOUPSTREAM-ANDROID-gki_defconfigs.patch
 _____ANNOTATION-remove-ANNOTATIONS-file_____.patch
 FIXME-dma-buf-Revert-this-diff-from-android-mainline.patch
-ANDROID-rproc-Add-vendor-hook-for-recovery.patch
-ANDROID-OWNERS-kernel-sched-Remove-unresolvable-code-owner-email.patch
-ANDROID-Kconfig.gki-Enable-AUXILIARY_BUS-for-QCOM-platforms.patch
-ANDROID-GKI-Add-WWAN-as-GKI-protected-module.patch
-FROMLIST-scsi-sg-fix-checking-return-value-of-blk_get_queue.patch
-FIXME-Attempting-to-claw-out-of-a-broken-common-patches-situation.patch

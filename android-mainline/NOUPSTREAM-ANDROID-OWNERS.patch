@@ -42,11 +42,11 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  include/linux/OWNERS                          |  4 ++++
  include/trace/events/OWNERS                   |  1 +
  include/uapi/linux/OWNERS                     |  3 +++
- kernel/sched/OWNERS                           |  4 ++++
+ kernel/sched/OWNERS                           |  3 +++
  mm/OWNERS                                     |  3 +++
  net/OWNERS                                    |  2 ++
  .../selftests/filesystems/incfs/OWNERS        |  1 +
- 22 files changed, 81 insertions(+)
+ 22 files changed, 80 insertions(+)
  create mode 100644 Documentation/ABI/testing/OWNERS
  create mode 100644 Documentation/filesystems/OWNERS
  create mode 100644 OWNERS
@@ -235,8 +235,7 @@ diff --git a/kernel/sched/OWNERS b/kernel/sched/OWNERS
 new file mode 100644
 --- /dev/null
 +++ b/kernel/sched/OWNERS
-@@ -0,0 +1,4 @@
-+connoro@google.com
+@@ -0,0 +1,3 @@
 +elavila@google.com
 +qperret@google.com
 +tkjos@google.com
