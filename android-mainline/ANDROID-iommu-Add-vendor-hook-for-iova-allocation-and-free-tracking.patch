@@ -21,7 +21,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
 --- a/drivers/android/vendor_hooks.c
 +++ b/drivers/android/vendor_hooks.c
-@@ -61,6 +61,8 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_ufs_send_tm_command);
+@@ -62,6 +62,8 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_ufs_send_tm_command);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_ufs_check_int_errors);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_cgroup_attach);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_iommu_setup_dma_ops);
@@ -41,7 +41,7 @@ diff --git a/drivers/iommu/dma-iommu.c b/drivers/iommu/dma-iommu.c
  
  #include "dma-iommu.h"
  
-@@ -654,6 +655,8 @@ static dma_addr_t iommu_dma_alloc_iova(struct iommu_domain *domain,
+@@ -683,6 +684,8 @@ static dma_addr_t iommu_dma_alloc_iova(struct iommu_domain *domain,
  		iova = alloc_iova_fast(iovad, iova_len, dma_limit >> shift,
  				       true);
  
@@ -50,7 +50,7 @@ diff --git a/drivers/iommu/dma-iommu.c b/drivers/iommu/dma-iommu.c
  	return (dma_addr_t)iova << shift;
  }
  
-@@ -672,6 +675,8 @@ static void iommu_dma_free_iova(struct iommu_dma_cookie *cookie,
+@@ -701,6 +704,8 @@ static void iommu_dma_free_iova(struct iommu_dma_cookie *cookie,
  	else
  		free_iova_fast(iovad, iova_pfn(iovad, iova),
  				size >> iova_shift(iovad));

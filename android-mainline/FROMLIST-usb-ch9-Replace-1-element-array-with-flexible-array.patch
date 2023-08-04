@@ -1,0 +1,46 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Kees Cook <keescook@chromium.org>
+Date: Tue, 13 Jun 2023 14:04:04 -0700
+Subject: FROMLIST: usb: ch9: Replace 1-element array with flexible array
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+With "-fstrict-flex-arrays=3" enabled, UBSAN_BOUNDS no longer pretends
+1-element arrays are unbounded. Walking wData will trigger a warning,
+so make it a proper flexible array. Add a union to keep the struct size
+identical for userspace in case anything was depending on the old size.
+
+Reported-by: kernel test robot <oliver.sang@intel.com>
+Closes: https://lore.kernel.org/oe-lkp/202306102333.8f5a7443-oliver.sang@intel.com
+Fixes: df8fc4e934c1 ("kbuild: Enable -fstrict-flex-arrays=3")
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: kernel test robot <lkp@intel.com>
+Cc: "Gustavo A. R. Silva" <gustavoars@kernel.org>
+Cc: Dan Williams <dan.j.williams@intel.com>
+Cc: "Jó Ágila Bitsch" <jgilab@gmail.com>
+Signed-off-by: Kees Cook <keescook@chromium.org>
+Test: TH
+Bug: 292213903
+Link: https://lore.kernel.org/lkml/20230613210400.never.078-kees@kernel.org/
+Change-Id: Idb8fff5427382424e473dfc8345e153ed4f31074
+Signed-off-by: André Draszik <draszik@google.com>
+---
+ include/uapi/linux/usb/ch9.h | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/include/uapi/linux/usb/ch9.h b/include/uapi/linux/usb/ch9.h
+--- a/include/uapi/linux/usb/ch9.h
++++ b/include/uapi/linux/usb/ch9.h
+@@ -376,7 +376,10 @@ struct usb_string_descriptor {
+ 	__u8  bLength;
+ 	__u8  bDescriptorType;
+ 
+-	__le16 wData[1];		/* UTF-16LE encoded */
++	union {
++		__le16 legacy_padding;
++		__DECLARE_FLEX_ARRAY(__le16, wData);	/* UTF-16LE encoded */
++	};
+ } __attribute__ ((packed));
+ 
+ /* note that "string" zero is special, it holds language codes that

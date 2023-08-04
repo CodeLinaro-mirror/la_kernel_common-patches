@@ -26,13 +26,12 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  include/linux/sched.h        | 1 +
  include/linux/sched/wake_q.h | 2 ++
- kernel/sched/core.c          | 3 +++
- 3 files changed, 6 insertions(+)
+ 2 files changed, 3 insertions(+)
 
 diff --git a/include/linux/sched.h b/include/linux/sched.h
 --- a/include/linux/sched.h
 +++ b/include/linux/sched.h
-@@ -1131,6 +1131,7 @@ struct task_struct {
+@@ -1130,6 +1130,7 @@ struct task_struct {
  	raw_spinlock_t			pi_lock;
  
  	struct wake_q_node		wake_q;
@@ -59,29 +58,3 @@ diff --git a/include/linux/sched/wake_q.h b/include/linux/sched/wake_q.h
  }
  
  static inline bool wake_q_empty(struct wake_q_head *head)
-diff --git a/kernel/sched/core.c b/kernel/sched/core.c
---- a/kernel/sched/core.c
-+++ b/kernel/sched/core.c
-@@ -966,6 +966,7 @@ static bool __wake_q_add(struct wake_q_head *head, struct task_struct *task)
- 	 */
- 	*head->lastp = node;
- 	head->lastp = &node->next;
-+	head->count++;
- 	return true;
- }
- 
-@@ -1021,12 +1022,14 @@ void wake_up_q(struct wake_q_head *head)
- 		/* Task can safely be re-inserted now: */
- 		node = node->next;
- 		task->wake_q.next = NULL;
-+		task->wake_q_count = head->count;
- 
- 		/*
- 		 * wake_up_process() executes a full barrier, which pairs with
- 		 * the queueing in wake_q_add() so as not to miss wakeups.
- 		 */
- 		wake_up_process(task);
-+		task->wake_q_count = 0;
- 		put_task_struct(task);
- 	}
- }

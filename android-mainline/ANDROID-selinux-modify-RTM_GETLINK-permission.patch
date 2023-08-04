@@ -64,7 +64,7 @@ diff --git a/security/selinux/include/classmap.h b/security/selinux/include/clas
 diff --git a/security/selinux/include/security.h b/security/selinux/include/security.h
 --- a/security/selinux/include/security.h
 +++ b/security/selinux/include/security.h
-@@ -94,6 +94,8 @@ struct selinux_state {
+@@ -95,6 +95,8 @@ struct selinux_state {
  #endif
  	bool initialized;
  	bool policycap[__POLICYDB_CAP_MAX];
@@ -73,7 +73,7 @@ diff --git a/security/selinux/include/security.h b/security/selinux/include/secu
  
  	struct page *status_page;
  	struct mutex status_lock;
-@@ -201,6 +203,20 @@ static inline bool selinux_policycap_ioctl_skip_cloexec(void)
+@@ -202,6 +204,20 @@ static inline bool selinux_policycap_ioctl_skip_cloexec(void)
  	return READ_ONCE(state->policycap[POLICYDB_CAP_IOCTL_SKIP_CLOEXEC]);
  }
  
@@ -160,7 +160,7 @@ diff --git a/security/selinux/nlmsgtab.c b/security/selinux/nlmsgtab.c
 diff --git a/security/selinux/ss/policydb.c b/security/selinux/ss/policydb.c
 --- a/security/selinux/ss/policydb.c
 +++ b/security/selinux/ss/policydb.c
-@@ -2485,6 +2485,14 @@ int policydb_read(struct policydb *p, void *fp)
+@@ -2489,6 +2489,14 @@ int policydb_read(struct policydb *p, void *fp)
  	p->reject_unknown = !!(le32_to_cpu(buf[1]) & REJECT_UNKNOWN);
  	p->allow_unknown = !!(le32_to_cpu(buf[1]) & ALLOW_UNKNOWN);
  
