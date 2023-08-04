@@ -121,10 +121,9 @@ NOUPSTREAM-ANDROID-include-drm-increase-DRM-max-property-count-to-64.patch
 _____ANNOTATION-sound-changes_____.patch
 ANDROID-SoC-core-Introduce-macro-SOC_SINGLE_MULTI_EXT.patch
 _____ANNOTATION-UFS-driver-changes_____.patch
-ONHOLD-ANDROID-scsi-ufs-add-UFSHCD_QUIRK_BROKEN_CRYPTO_ENABLE.patch
-ONHOLD-ANDROID-scsi-ufs-add-UFSHCD_QUIRK_KEYS_IN_PRDT.patch
 ANDROID-scsi-ufs-allow-overriding-the-blk_crypto_profile.patch
-ANDROID-ufs-core-move-Android-quirks-into-separate-field.patch
+ANDROID-scsi-ufs-add-UFSHCD_ANDROID_QUIRK_BROKEN_CRYPTO_ENABLE.patch
+ANDROID-scsi-ufs-add-UFSHCD_ANDROID_QUIRK_KEYS_IN_PRDT.patch
 FIXME-ufs-Merge-error-relating-to-ufshcd_read_desc_param.patch
 _____ANNOTATION-block-changes_____.patch
 ANDROID-block-add-basic-hardware-wrapped-key-support.patch
