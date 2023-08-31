@@ -1,9 +1,9 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 4171a9aa23598 Linux v6.4-2247-g4171a9aa23598
-# Matches android-mainline d4221dcddcdce ("Revert "ANDROID: GKI: Remove temp build file abi_gki_protected_exports"")
-# Status: Untested
+# Applies onto upstream 84fccbba93103 Linux v6.4-2377-g84fccbba93103
+# Matches android-mainline a5f4711ba9fce ("Merge 84fccbba9310 ("Merge tag 'spi-v6.5' of git://git.kernel.org/pub/scm/linux/kernel/git/broonie/spi") into android-mainline")
+# Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch
