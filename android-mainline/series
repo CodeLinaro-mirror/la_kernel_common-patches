@@ -2,8 +2,8 @@
 # android-mainline patches
 #
 # Applies onto upstream 4171a9aa23598 Linux v6.4-2247-g4171a9aa23598
-# Matches android-mainline 5ae616b4a60de ("ANDROID: timer: Add vendor hook for timer calc index")
-# Status: Tested
+# Matches android-mainline d4221dcddcdce ("Revert "ANDROID: GKI: Remove temp build file abi_gki_protected_exports"")
+# Status: Untested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch
