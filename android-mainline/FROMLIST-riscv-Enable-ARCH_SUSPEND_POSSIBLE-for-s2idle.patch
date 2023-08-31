@@ -25,7 +25,7 @@ Signed-off-by: Samuel Holland <samuel.holland@sifive.com>
 diff --git a/arch/riscv/Kconfig b/arch/riscv/Kconfig
 --- a/arch/riscv/Kconfig
 +++ b/arch/riscv/Kconfig
-@@ -810,6 +810,9 @@ config ARCH_HIBERNATION_POSSIBLE
+@@ -811,6 +811,9 @@ config ARCH_HIBERNATION_POSSIBLE
  config ARCH_HIBERNATION_HEADER
  	def_bool HIBERNATION
  
