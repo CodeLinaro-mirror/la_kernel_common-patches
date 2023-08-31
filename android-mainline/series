@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream be3c213150dc4 Linux v6.4-7094-gbe3c213150dc4
-# Matches android-mainline 657450d968e3f ("Merge be3c213150dc ("Merge tag 'ovl-update-6.5' of git://git.kernel.org/pub/scm/linux/kernel/git/overlayfs/vfs") into android-mainline")
+# Applies onto upstream 82a2a51055895 Linux v6.4-8542-g82a2a51055895
+# Matches android-mainline 09d894c76c932 ("Merge 82a2a5105589 ("Merge tag 'sysctl-6.5-rc1-fixes' of git://git.kernel.org/pub/scm/linux/kernel/git/mcgrof/linux") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
