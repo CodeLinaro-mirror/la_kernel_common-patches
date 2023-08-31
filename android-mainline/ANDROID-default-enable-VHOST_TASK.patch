@@ -1,0 +1,27 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Ram Muthiah <rammuthiah@google.com>
+Date: Tue, 15 Aug 2023 07:06:15 -0700
+Subject: ANDROID: default enable VHOST_TASK
+
+VHOST_TASK cannot be manually enabled from any defconfig.
+To workaround this, make it a default builtin.
+
+Bug: 182417593
+Change-Id: Ia1e5d42dbbcb324c85e89164e6c50eed24b400d9
+Signed-off-by: Ram Muthiah <rammuthiah@google.com>
+---
+ drivers/vhost/Kconfig | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/vhost/Kconfig b/drivers/vhost/Kconfig
+--- a/drivers/vhost/Kconfig
++++ b/drivers/vhost/Kconfig
+@@ -15,7 +15,7 @@ config VHOST_RING
+ 
+ config VHOST_TASK
+ 	bool
+-	default n
++	default y
+ 
+ config VHOST
+ 	tristate
