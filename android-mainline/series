@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 9471f1f2f5028 Linux v6.4-4261-g9471f1f2f5028
-# Matches android-mainline 2161937912de0 ("Merge 9471f1f2f502 ("Merge branch 'expand-stack'") into android-mainline")
+# Applies onto upstream 0e382fa72bbf0 Linux v6.4-4588-g0e382fa72bbf0
+# Matches android-mainline cd13a45dc9f84 ("Merge 0e382fa72bbf ("Merge tag 'for-linus-2023062701' of git://git.kernel.org/pub/scm/linux/kernel/git/hid/hid") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
