@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 1b722407a13b7 Linux v6.4-7066-g1b722407a13b7
-# Matches android-mainline ce8d296d41759 ("Revert "ANDROID: overlayfs: override_creds=off option bypass creator_cred"")
+# Applies onto upstream be3c213150dc4 Linux v6.4-7094-gbe3c213150dc4
+# Matches android-mainline 657450d968e3f ("Merge be3c213150dc ("Merge tag 'ovl-update-6.5' of git://git.kernel.org/pub/scm/linux/kernel/git/overlayfs/vfs") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
