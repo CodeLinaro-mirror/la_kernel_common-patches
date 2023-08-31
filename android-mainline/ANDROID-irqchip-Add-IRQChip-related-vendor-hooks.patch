@@ -25,7 +25,7 @@ Signed-off-by: Guru Das Srinagesh <quic_gurus@quicinc.com>
 diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
 --- a/drivers/android/vendor_hooks.c
 +++ b/drivers/android/vendor_hooks.c
-@@ -30,6 +30,8 @@
+@@ -29,6 +29,8 @@
  #include <trace/hooks/avc.h>
  #include <trace/hooks/selinux.h>
  #include <trace/hooks/syscall_check.h>
@@ -34,7 +34,7 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
  #include <trace/hooks/timer.h>
  
  /*
-@@ -81,5 +83,7 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_selinux_avc_lookup);
+@@ -74,5 +76,7 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_selinux_avc_lookup);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_selinux_is_initialized);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_check_mmap_file);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_check_file_open);
