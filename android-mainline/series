@@ -2,8 +2,8 @@
 # android-mainline patches
 #
 # Applies onto upstream 1546cd4bfda49 Linux v6.4-9216-g1546cd4bfda49
-# Matches android-mainline 6c25e06df41a2 ("ANDROID: gki_defconfig: enable CONFIG_BLK_CGROUP_IOPRIO")
-# Status: Tested
+# Matches android-mainline 108c31cb88308 ("ANDROID: gki_defconfig: enable CONFIG_CFG80211_CERTIFICATION_ONUS and CONFIG_CFG80211_REG_CELLULAR_HINTS")
+# Status: Untested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch
@@ -40,6 +40,7 @@ FROMLIST-fsverity-simplify-handling-of-errors-during-initcall.patch
 FROMLIST-fsverity-move-sysctl-registration-out-of-signature.c.patch
 FROMLIST-usb-ch9-Replace-bmSublinkSpeedAttr-1-element-array-with-flexible-array.patch
 FROMLIST-usb-ch9-Replace-1-element-array-with-flexible-array.patch
+FROMLIST-riscv-signal-fix-sigaltstack-frame-size-checking.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 ANDROID-binder-fold-common-setup-of-node_prio.patch
