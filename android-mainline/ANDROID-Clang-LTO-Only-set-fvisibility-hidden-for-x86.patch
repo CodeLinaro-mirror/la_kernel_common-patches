@@ -20,7 +20,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 diff --git a/Makefile b/Makefile
 --- a/Makefile
 +++ b/Makefile
-@@ -979,7 +979,13 @@ KBUILD_LDFLAGS	+= --thinlto-cache-dir=$(extmod_prefix).thinlto-cache
+@@ -981,7 +981,13 @@ KBUILD_LDFLAGS	+= --thinlto-cache-dir=$(extmod_prefix).thinlto-cache
  else
  CC_FLAGS_LTO	:= -flto
  endif

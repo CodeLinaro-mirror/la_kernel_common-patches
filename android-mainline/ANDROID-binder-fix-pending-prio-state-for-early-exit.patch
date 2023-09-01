@@ -22,7 +22,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 diff --git a/drivers/android/binder.c b/drivers/android/binder.c
 --- a/drivers/android/binder.c
 +++ b/drivers/android/binder.c
-@@ -704,8 +704,13 @@ static void binder_do_set_priority(struct binder_thread *thread,
+@@ -705,8 +705,13 @@ static void binder_do_set_priority(struct binder_thread *thread,
  	bool has_cap_nice;
  	unsigned int policy = desired->sched_policy;
  

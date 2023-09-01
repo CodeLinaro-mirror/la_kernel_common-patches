@@ -64,8 +64,8 @@ diff --git a/drivers/ufs/core/ufshcd-crypto.c b/drivers/ufs/core/ufshcd-crypto.c
 diff --git a/include/ufs/ufshcd.h b/include/ufs/ufshcd.h
 --- a/include/ufs/ufshcd.h
 +++ b/include/ufs/ufshcd.h
-@@ -613,6 +613,20 @@ enum ufshcd_quirks {
- 	UFSHCD_QUIRK_REINIT_AFTER_MAX_GEAR_SWITCH       = 1 << 19,
+@@ -625,6 +625,20 @@ enum ufshcd_quirks {
+ 	UFSHCD_QUIRK_MCQ_BROKEN_RTC			= 1 << 21,
  };
  
 +enum ufshcd_android_quirks {
@@ -85,7 +85,7 @@ diff --git a/include/ufs/ufshcd.h b/include/ufs/ufshcd.h
  enum ufshcd_caps {
  	/* Allow dynamic clk gating */
  	UFSHCD_CAP_CLK_GATING				= 1 << 0,
-@@ -962,6 +976,8 @@ struct ufs_hba {
+@@ -974,6 +988,8 @@ struct ufs_hba {
  
  	unsigned int quirks;	/* Deviations from standard UFSHCI spec. */
  

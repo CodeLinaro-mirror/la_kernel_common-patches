@@ -1,0 +1,22 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Lee Jones <joneslee@google.com>
+Date: Fri, 1 Sep 2023 11:29:37 +0100
+Subject: bazel
+
+Change-Id: I377f51323ed63cb5706f9c818027848fa657c708
+---
+ BUILD.bazel | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/BUILD.bazel b/BUILD.bazel
+--- a/BUILD.bazel
++++ b/BUILD.bazel
+@@ -252,7 +252,7 @@ _DB845C_MODULE_OUTS = [
+     "drivers/thermal/qcom/qcom-spmi-temp-alarm.ko",
+     "drivers/thermal/qcom/qcom_tsens.ko",
+     "drivers/tty/serial/msm_serial.ko",
+-    "drivers/ufs/host/ufs_qcom.ko",
++    "drivers/ufs/host/ufs-qcom.ko",
+     "drivers/usb/common/ulpi.ko",
+     "drivers/usb/host/ohci-hcd.ko",
+     "drivers/usb/host/ohci-pci.ko",

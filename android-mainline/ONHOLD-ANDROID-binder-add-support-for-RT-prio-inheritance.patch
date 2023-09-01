@@ -41,15 +41,15 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 diff --git a/drivers/android/binder.c b/drivers/android/binder.c
 --- a/drivers/android/binder.c
 +++ b/drivers/android/binder.c
-@@ -67,6 +67,7 @@
- #include <linux/task_work.h>
+@@ -68,6 +68,7 @@
  #include <linux/sizes.h>
+ #include <linux/ktime.h>
  
 +#include <uapi/linux/sched/types.h>
  #include <uapi/linux/android/binder.h>
  
  #include <linux/cacheflush.h>
-@@ -663,22 +664,145 @@ static void binder_wakeup_proc_ilocked(struct binder_proc *proc)
+@@ -664,22 +665,145 @@ static void binder_wakeup_proc_ilocked(struct binder_proc *proc)
  	binder_wakeup_thread_ilocked(proc, thread, /* sync = */false);
  }
  
@@ -206,7 +206,7 @@ diff --git a/drivers/android/binder.c b/drivers/android/binder.c
  }
  
  static struct binder_node *binder_get_node_ilocked(struct binder_proc *proc,
-@@ -731,6 +855,7 @@ static struct binder_node *binder_init_node_ilocked(
+@@ -732,6 +856,7 @@ static struct binder_node *binder_init_node_ilocked(
  	binder_uintptr_t ptr = fp ? fp->binder : 0;
  	binder_uintptr_t cookie = fp ? fp->cookie : 0;
  	__u32 flags = fp ? fp->flags : 0;
@@ -214,7 +214,7 @@ diff --git a/drivers/android/binder.c b/drivers/android/binder.c
  
  	assert_spin_locked(&proc->inner_lock);
  
-@@ -763,8 +888,12 @@ static struct binder_node *binder_init_node_ilocked(
+@@ -764,8 +889,12 @@ static struct binder_node *binder_init_node_ilocked(
  	node->ptr = ptr;
  	node->cookie = cookie;
  	node->work.type = BINDER_WORK_NODE;
@@ -228,7 +228,7 @@ diff --git a/drivers/android/binder.c b/drivers/android/binder.c
  	node->txn_security_ctx = !!(flags & FLAT_BINDER_FLAG_TXN_SECURITY_CTX);
  	spin_lock_init(&node->lock);
  	INIT_LIST_HEAD(&node->work.entry);
-@@ -2752,6 +2881,7 @@ static int binder_proc_transaction(struct binder_transaction *t,
+@@ -2753,6 +2882,7 @@ static int binder_proc_transaction(struct binder_transaction *t,
  				    struct binder_thread *thread)
  {
  	struct binder_node *node = t->buffer->target_node;
@@ -236,7 +236,7 @@ diff --git a/drivers/android/binder.c b/drivers/android/binder.c
  	bool oneway = !!(t->flags & TF_ONE_WAY);
  	bool pending_async = false;
  	struct binder_transaction *t_outdated = NULL;
-@@ -2759,6 +2889,9 @@ static int binder_proc_transaction(struct binder_transaction *t,
+@@ -2760,6 +2890,9 @@ static int binder_proc_transaction(struct binder_transaction *t,
  
  	BUG_ON(!node);
  	binder_node_lock(node);
@@ -246,7 +246,7 @@ diff --git a/drivers/android/binder.c b/drivers/android/binder.c
  	if (oneway) {
  		BUG_ON(thread);
  		if (node->has_async_transaction)
-@@ -2785,6 +2918,8 @@ static int binder_proc_transaction(struct binder_transaction *t,
+@@ -2786,6 +2919,8 @@ static int binder_proc_transaction(struct binder_transaction *t,
  		thread = binder_select_thread_ilocked(proc);
  
  	if (thread) {
@@ -255,7 +255,7 @@ diff --git a/drivers/android/binder.c b/drivers/android/binder.c
  		binder_enqueue_thread_work_ilocked(thread, &t->work);
  	} else if (!pending_async) {
  		binder_enqueue_work_ilocked(&t->work, &proc->todo);
-@@ -2971,7 +3106,6 @@ static void binder_transaction(struct binder_proc *proc,
+@@ -2973,7 +3108,6 @@ static void binder_transaction(struct binder_proc *proc,
  		}
  		thread->transaction_stack = in_reply_to->to_parent;
  		binder_inner_proc_unlock(proc);
@@ -263,7 +263,7 @@ diff --git a/drivers/android/binder.c b/drivers/android/binder.c
  		target_thread = binder_get_txn_from_and_acq_inner(in_reply_to);
  		if (target_thread == NULL) {
  			/* annotation for sparse */
-@@ -3188,7 +3322,15 @@ static void binder_transaction(struct binder_proc *proc,
+@@ -3193,7 +3327,15 @@ static void binder_transaction(struct binder_proc *proc,
  	t->to_thread = target_thread;
  	t->code = tr->code;
  	t->flags = tr->flags;
@@ -280,7 +280,7 @@ diff --git a/drivers/android/binder.c b/drivers/android/binder.c
  
  	if (target_node && target_node->txn_security_ctx) {
  		u32 secid;
-@@ -3602,6 +3744,7 @@ static void binder_transaction(struct binder_proc *proc,
+@@ -3607,6 +3749,7 @@ static void binder_transaction(struct binder_proc *proc,
  		target_proc->outstanding_txns++;
  		binder_inner_proc_unlock(target_proc);
  		wake_up_interruptible_sync(&target_thread->wait);
@@ -288,7 +288,7 @@ diff --git a/drivers/android/binder.c b/drivers/android/binder.c
  		binder_free_transaction(in_reply_to);
  	} else if (!(t->flags & TF_ONE_WAY)) {
  		BUG_ON(t->buffer->async_transaction != 0);
-@@ -3732,6 +3875,7 @@ static void binder_transaction(struct binder_proc *proc,
+@@ -3737,6 +3880,7 @@ static void binder_transaction(struct binder_proc *proc,
  
  	BUG_ON(thread->return_error.cmd != BR_OK);
  	if (in_reply_to) {
@@ -296,7 +296,7 @@ diff --git a/drivers/android/binder.c b/drivers/android/binder.c
  		binder_set_txn_from_error(in_reply_to, t_debug_id,
  				return_error, return_error_param);
  		thread->return_error.cmd = BR_TRANSACTION_COMPLETE;
-@@ -4402,7 +4546,7 @@ static int binder_thread_read(struct binder_proc *proc,
+@@ -4407,7 +4551,7 @@ static int binder_thread_read(struct binder_proc *proc,
  			wait_event_interruptible(binder_user_error_wait,
  						 binder_stop_on_user_error < 2);
  		}
@@ -305,7 +305,7 @@ diff --git a/drivers/android/binder.c b/drivers/android/binder.c
  	}
  
  	if (non_block) {
-@@ -4632,16 +4776,14 @@ static int binder_thread_read(struct binder_proc *proc,
+@@ -4637,16 +4781,14 @@ static int binder_thread_read(struct binder_proc *proc,
  		BUG_ON(t->buffer == NULL);
  		if (t->buffer->target_node) {
  			struct binder_node *target_node = t->buffer->target_node;
@@ -327,7 +327,7 @@ diff --git a/drivers/android/binder.c b/drivers/android/binder.c
  			cmd = BR_TRANSACTION;
  		} else {
  			trd->target.ptr = 0;
-@@ -4859,6 +5001,8 @@ static struct binder_thread *binder_get_thread_ilocked(
+@@ -4864,6 +5006,8 @@ static struct binder_thread *binder_get_thread_ilocked(
  	binder_stats_created(BINDER_STAT_THREAD);
  	thread->proc = proc;
  	thread->pid = current->pid;
@@ -336,7 +336,7 @@ diff --git a/drivers/android/binder.c b/drivers/android/binder.c
  	atomic_set(&thread->tmp_ref, 0);
  	init_waitqueue_head(&thread->wait);
  	INIT_LIST_HEAD(&thread->todo);
-@@ -4921,6 +5065,7 @@ static void binder_free_thread(struct binder_thread *thread)
+@@ -4926,6 +5070,7 @@ static void binder_free_thread(struct binder_thread *thread)
  	BUG_ON(!list_empty(&thread->todo));
  	binder_stats_deleted(BINDER_STAT_THREAD);
  	binder_proc_dec_tmpref(thread->proc);
@@ -344,7 +344,7 @@ diff --git a/drivers/android/binder.c b/drivers/android/binder.c
  	kfree(thread);
  }
  
-@@ -5623,7 +5768,14 @@ static int binder_open(struct inode *nodp, struct file *filp)
+@@ -5628,7 +5773,14 @@ static int binder_open(struct inode *nodp, struct file *filp)
  	proc->cred = get_cred(filp->f_cred);
  	INIT_LIST_HEAD(&proc->todo);
  	init_waitqueue_head(&proc->freeze_wait);
@@ -360,24 +360,24 @@ diff --git a/drivers/android/binder.c b/drivers/android/binder.c
  	/* binderfs stashes devices in i_private */
  	if (is_binderfs_device(nodp)) {
  		binder_dev = nodp->i_private;
-@@ -5948,13 +6100,14 @@ static void print_binder_transaction_ilocked(struct seq_file *m,
+@@ -5954,13 +6106,14 @@ static void print_binder_transaction_ilocked(struct seq_file *m,
  	spin_lock(&t->lock);
  	to_proc = t->to_proc;
  	seq_printf(m,
--		   "%s %d: %pK from %d:%d to %d:%d code %x flags %x pri %ld r%d",
-+		   "%s %d: %pK from %d:%d to %d:%d code %x flags %x pri %d:%d r%d",
+-		   "%s %d: %pK from %d:%d to %d:%d code %x flags %x pri %ld r%d elapsed %lldms",
++		   "%s %d: %pK from %d:%d to %d:%d code %x flags %x pri %d:%d r%d elapsed %lldms",
  		   prefix, t->debug_id, t,
- 		   t->from ? t->from->proc->pid : 0,
- 		   t->from ? t->from->pid : 0,
+ 		   t->from_pid,
+ 		   t->from_tid,
  		   to_proc ? to_proc->pid : 0,
  		   t->to_thread ? t->to_thread->pid : 0,
--		   t->code, t->flags, t->priority, t->need_reply);
+-		   t->code, t->flags, t->priority, t->need_reply,
 +		   t->code, t->flags, t->priority.sched_policy,
-+		   t->priority.prio, t->need_reply);
++		   t->priority.prio, t->need_reply,
+ 		   ktime_ms_delta(current_time, t->start_time));
  	spin_unlock(&t->lock);
  
- 	if (proc != to_proc) {
-@@ -6072,8 +6225,9 @@ static void print_binder_node_nilocked(struct seq_file *m,
+@@ -6079,8 +6232,9 @@ static void print_binder_node_nilocked(struct seq_file *m,
  	hlist_for_each_entry(ref, &node->refs, node_entry)
  		count++;
  
@@ -462,7 +462,7 @@ diff --git a/drivers/android/binder_internal.h b/drivers/android/binder_internal
  };
  
  /**
-@@ -525,8 +548,9 @@ struct binder_transaction {
+@@ -527,8 +550,9 @@ struct binder_transaction {
  	struct binder_buffer *buffer;
  	unsigned int    code;
  	unsigned int    flags;
@@ -472,8 +472,8 @@ diff --git a/drivers/android/binder_internal.h b/drivers/android/binder_internal
 +	struct binder_priority saved_priority;
 +	bool set_priority_called;
  	kuid_t  sender_euid;
+ 	ktime_t start_time;
  	struct list_head fd_fixups;
- 	binder_uintptr_t security_ctx;
 diff --git a/drivers/android/binder_trace.h b/drivers/android/binder_trace.h
 --- a/drivers/android/binder_trace.h
 +++ b/drivers/android/binder_trace.h
