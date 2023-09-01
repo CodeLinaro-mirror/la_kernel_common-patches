@@ -186,7 +186,7 @@ new file mode 100644
 diff --git a/kernel/module/internal.h b/kernel/module/internal.h
 --- a/kernel/module/internal.h
 +++ b/kernel/module/internal.h
-@@ -392,3 +392,17 @@ static inline int same_magic(const char *amagic, const char *bmagic, bool has_cr
+@@ -404,3 +404,17 @@ static inline int same_magic(const char *amagic, const char *bmagic, bool has_cr
  	return strcmp(amagic, bmagic) == 0;
  }
  #endif /* CONFIG_MODVERSIONS */

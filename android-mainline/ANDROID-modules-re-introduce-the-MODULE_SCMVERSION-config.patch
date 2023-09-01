@@ -127,7 +127,7 @@ diff --git a/kernel/module/main.c b/kernel/module/main.c
 diff --git a/scripts/Makefile.modpost b/scripts/Makefile.modpost
 --- a/scripts/Makefile.modpost
 +++ b/scripts/Makefile.modpost
-@@ -63,6 +63,33 @@ modpost-args += -T $(MODORDER)
+@@ -64,6 +64,33 @@ modpost-args += -T $(MODORDER)
  modpost-deps += $(MODORDER)
  endif
  
@@ -173,7 +173,7 @@ diff --git a/scripts/mod/modpost.c b/scripts/mod/modpost.c
  /* Only warn about unresolved symbols */
  static bool warn_unresolved;
  
-@@ -2005,6 +2007,9 @@ static void add_header(struct buffer *b, struct module *mod)
+@@ -1930,6 +1932,9 @@ static void add_header(struct buffer *b, struct module *mod)
  	if (!external_module)
  		buf_printf(b, "\nMODULE_INFO(intree, \"Y\");\n");
  
@@ -183,16 +183,16 @@ diff --git a/scripts/mod/modpost.c b/scripts/mod/modpost.c
  	buf_printf(b,
  		   "\n"
  		   "#ifdef CONFIG_RETPOLINE\n"
-@@ -2333,7 +2338,7 @@ int main(int argc, char **argv)
+@@ -2272,7 +2277,7 @@ int main(int argc, char **argv)
  	LIST_HEAD(dump_lists);
  	struct dump_list *dl, *dl2;
  
--	while ((opt = getopt(argc, argv, "ei:mnT:o:awENd:")) != -1) {
-+	while ((opt = getopt(argc, argv, "ei:mnT:o:awENd:v:")) != -1) {
+-	while ((opt = getopt(argc, argv, "ei:mnT:to:au:WwENd:")) != -1) {
++	while ((opt = getopt(argc, argv, "ei:mnT:to:au:WwENd:v:")) != -1) {
  		switch (opt) {
  		case 'e':
  			external_module = true;
-@@ -2370,6 +2375,9 @@ int main(int argc, char **argv)
+@@ -2318,6 +2323,9 @@ int main(int argc, char **argv)
  		case 'd':
  			missing_namespace_deps = optarg;
  			break;

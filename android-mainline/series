@@ -1,9 +1,9 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 1546cd4bfda49 Linux v6.4-9216-g1546cd4bfda49
-# Matches android-mainline 108c31cb88308 ("ANDROID: gki_defconfig: enable CONFIG_CFG80211_CERTIFICATION_ONUS and CONFIG_CFG80211_REG_CELLULAR_HINTS")
-# Status: Untested
+# Applies onto upstream 868a9fd948078 Linux v6.4-10721-g868a9fd948078
+# Matches android-mainline 587d5d6afd93c ("Merge 868a9fd94807 ("Merge tag 'tty-6.5-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/gregkh/tty") into android-mainline")
+# Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch
@@ -59,7 +59,6 @@ _____ANNOTATION-riscv-changes_____.patch
 ANDROID-RISC-V-Support-32_PCREL-relocation-type-in-kernel-module.patch
 _____ANNOTATION-core-kernel-changes_____.patch
 CHROMIUM-cgroups-relax-permissions-on-moving-tasks-between-cgroups.patch
-NOUPSTREAM-ANDROID-export-Disable-symbol-trimming-on-modules.patch
 ANDROID-unconditionally-compile-sig_ok-in-struct-module.patch
 _____ANNOTATION-power-management-changes_____.patch
 REVISIT-ANDROID-power-wakeup_reason-add-an-API-to-log-wakeup-reasons.patch
@@ -217,3 +216,4 @@ NOUPSTREAM-ANDROID-build.config.-file-hierarchy.patch
 NOUPSTREAM-ANDROID-gki_defconfigs.patch
 _____ANNOTATION-remove-ANNOTATIONS-file_____.patch
 FIXME-dma-buf-Revert-this-diff-from-android-mainline.patch
+bazel.patch
