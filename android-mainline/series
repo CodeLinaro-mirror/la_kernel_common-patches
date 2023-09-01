@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 1364b4068a421 Linux v6.4-2417-g1364b4068a421
-# Matches android-mainline 223880cf5c4a1 ("Merge 1364b4068a42 ("Merge tag 'mtd/for-6.5' of git://git.kernel.org/pub/scm/linux/kernel/git/mtd/linux") into android-mainline")
+# Matches android-mainline b2a768fc82c8c ("ANDROID: GKI: Create symbol files in include/config")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
