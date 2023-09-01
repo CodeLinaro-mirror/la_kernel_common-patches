@@ -22,10 +22,10 @@ Change-Id: I2f06b2b79dbcbf197cb23d68b3c2f6786191e19d
 Signed-off-by: Matthias Maennich <maennich@google.com>
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
- BUILD.bazel | 688 ++++++++++++++++++++++++++++++++++++++++++++++++++++
+ BUILD.bazel | 733 ++++++++++++++++++++++++++++++++++++++++++++++++++++
  Makefile    |   4 +
- modules.bzl |  73 ++++++
- 3 files changed, 765 insertions(+)
+ modules.bzl | 117 +++++++++
+ 3 files changed, 854 insertions(+)
  create mode 100644 BUILD.bazel
  create mode 100644 modules.bzl
 
@@ -33,7 +33,7 @@ diff --git a/BUILD.bazel b/BUILD.bazel
 new file mode 100644
 --- /dev/null
 +++ b/BUILD.bazel
-@@ -0,0 +1,688 @@
+@@ -0,0 +1,733 @@
 +# SPDX-License-Identifier: GPL-2.0
 +# Copyright (C) 2021 The Android Open Source Project
 +
@@ -42,13 +42,14 @@ new file mode 100644
 +load("//build/kernel/kleaf:common_kernels.bzl", "define_common_kernels")
 +load(
 +    "//build/kernel/kleaf:kernel.bzl",
++    "checkpatch",
 +    "ddk_headers",
 +    "kernel_build",
 +    "kernel_images",
 +    "kernel_modules_install",
 +    "merged_kernel_uapi_headers",
 +)
-+load(":modules.bzl", "COMMON_GKI_MODULES_LIST")
++load(":modules.bzl", "get_gki_modules_list")
 +
 +package(
 +    default_visibility = [
@@ -75,10 +76,54 @@ new file mode 100644
 +    "modules",
 +]
 +
-+write_file(
++checkpatch(
++    name = "checkpatch",
++    checkpatch_pl = "scripts/checkpatch.pl",
++)
++
++# Deprecated - Use arch specific files from below.
++alias(
 +    name = "gki_system_dlkm_modules",
-+    out = "android/gki_system_dlkm_modules",
-+    content = COMMON_GKI_MODULES_LIST + [
++    actual = "gki_system_dlkm_modules_arm64",
++    deprecation = """
++    Common list for all architectures is deprecated.
++    Instead use the file corresponding to the architecture used:
++    i.e. `gki_system_dlkm_modules_{arch}`
++    """,
++)
++
++alias(
++    name = "android/gki_system_dlkm_modules",
++    actual = "android/gki_system_dlkm_modules_arm64",
++    deprecation = """
++    Common list for all architectures is deprecated.
++    Instead use the file corresponding to the architecture used:
++    i.e. `gki_system_dlkm_modules_{arch}`
++    """,
++)
++
++write_file(
++    name = "gki_system_dlkm_modules_arm64",
++    out = "android/gki_system_dlkm_modules_arm64",
++    content = get_gki_modules_list("arm64") + [
++        # Ensure new line at the end.
++        "",
++    ],
++)
++
++write_file(
++    name = "gki_system_dlkm_modules_x86_64",
++    out = "android/gki_system_dlkm_modules_x86_64",
++    content = get_gki_modules_list("x86_64") + [
++        # Ensure new line at the end.
++        "",
++    ],
++)
++
++write_file(
++    name = "gki_system_dlkm_modules_risc64",
++    out = "android/gki_system_dlkm_modules_riscv64",
++    content = get_gki_modules_list("riscv64") + [
 +        # Ensure new line at the end.
 +        "",
 +    ],
@@ -86,16 +131,16 @@ new file mode 100644
 +
 +define_common_kernels(target_configs = {
 +    "kernel_aarch64": {
-+        "module_implicit_outs": COMMON_GKI_MODULES_LIST,
++        "module_implicit_outs": get_gki_modules_list("arm64"),
 +        "make_goals": _GKI_AARCH64_MAKE_GOALS,
 +    },
 +    "kernel_riscv64": {
-+        "module_implicit_outs": COMMON_GKI_MODULES_LIST,
++        "module_implicit_outs": get_gki_modules_list("riscv64"),
 +        "make_goals": _GKI_RISCV64_MAKE_GOALS,
 +    },
 +    "kernel_x86_64": {
 +        "kmi_symbol_list_strict_mode": False,
-+        "module_implicit_outs": COMMON_GKI_MODULES_LIST,
++        "module_implicit_outs": get_gki_modules_list("x86_64"),
 +        "make_goals": _GKI_X86_64_MAKE_GOALS,
 +    },
 +})
@@ -447,7 +492,7 @@ new file mode 100644
 +        "modules",
 +        "rk3399-rock-pi-4b.dtb",
 +    ],
-+    module_outs = COMMON_GKI_MODULES_LIST + _ROCKPI4_MODULE_OUTS + _ROCKPI4_WATCHDOG_MODULE_OUTS,
++    module_outs = get_gki_modules_list("arm64") + _ROCKPI4_MODULE_OUTS + _ROCKPI4_WATCHDOG_MODULE_OUTS,
 +    visibility = ["//visibility:private"],
 +)
 +
@@ -470,7 +515,7 @@ new file mode 100644
 +        "modules",
 +        "rk3399-rock-pi-4b.dtb",
 +    ],
-+    module_outs = COMMON_GKI_MODULES_LIST + _ROCKPI4_MODULE_OUTS,
++    module_outs = get_gki_modules_list("arm64") + _ROCKPI4_MODULE_OUTS,
 +    visibility = ["//visibility:private"],
 +)
 +
@@ -740,7 +785,7 @@ diff --git a/modules.bzl b/modules.bzl
 new file mode 100644
 --- /dev/null
 +++ b/modules.bzl
-@@ -0,0 +1,73 @@
+@@ -0,0 +1,117 @@
 +# SPDX-License-Identifier: GPL-2.0
 +# Copyright (C) 2022 The Android Open Source Project
 +
@@ -749,7 +794,7 @@ new file mode 100644
 + compiled by GKI.
 +"""
 +
-+COMMON_GKI_MODULES_LIST = [
++_COMMON_GKI_MODULES_LIST = [
 +    # keep sorted
 +    "drivers/block/zram/zram.ko",
 +    "drivers/bluetooth/btbcm.ko",
@@ -779,6 +824,8 @@ new file mode 100644
 +    "drivers/net/usb/rtl8150.ko",
 +    "drivers/net/usb/usbnet.ko",
 +    "drivers/net/wwan/wwan.ko",
++    "drivers/pps/pps_core.ko",
++    "drivers/ptp/ptp.ko",
 +    "drivers/usb/class/cdc-acm.ko",
 +    "drivers/usb/serial/ftdi_sio.ko",
 +    "drivers/usb/serial/usbserial.ko",
@@ -814,3 +861,45 @@ new file mode 100644
 +    "net/tipc/tipc.ko",
 +    "net/wireless/cfg80211.ko",
 +]
++
++# Deprecated - Use `get_gki_modules_list` function instead.
++COMMON_GKI_MODULES_LIST = _COMMON_GKI_MODULES_LIST
++
++_ARM64_GKI_MODULES_LIST = [
++    # keep sorted
++    "drivers/ptp/ptp_kvm.ko",
++]
++
++_RISCV64_GKI_MODULES_LIST = [
++    # keep sorted
++]
++
++_X86_64_GKI_MODULES_LIST = [
++    # keep sorted
++    "drivers/ptp/ptp_kvm.ko",
++]
++
++# buildifier: disable=unnamed-macro
++def get_gki_modules_list(arch = None):
++    """ Provides the list of GKI modules.
++
++    Args:
++      arch: One of [arm64, x86_64, riscv64].
++
++    Returns:
++      The list of GKI modules for the given |arch|.
++    """
++    gki_modules_list = [] + _COMMON_GKI_MODULES_LIST
++    if arch == "arm64":
++        gki_modules_list += _ARM64_GKI_MODULES_LIST
++    elif arch == "x86_64":
++        gki_modules_list += _X86_64_GKI_MODULES_LIST
++    elif arch == "riscv64":
++        gki_modules_list += _RISCV64_GKI_MODULES_LIST
++    else:
++        fail("{}: arch {} not supported. Use one of [arm64, x86_64, riscv64]".format(
++            str(native.package_relative_label(":x")).removesuffix(":x"),
++            arch,
++        ))
++
++    return gki_modules_list
