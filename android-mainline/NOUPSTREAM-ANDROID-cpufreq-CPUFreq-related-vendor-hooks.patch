@@ -27,7 +27,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
 --- a/drivers/android/vendor_hooks.c
 +++ b/drivers/android/vendor_hooks.c
-@@ -17,6 +17,7 @@
+@@ -16,6 +16,7 @@
  #include <trace/hooks/debug.h>
  #include <trace/hooks/printk.h>
  #include <trace/hooks/epoch.h>
@@ -35,7 +35,7 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
  #include <trace/hooks/ufshcd.h>
  #include <trace/hooks/cgroup.h>
  #include <trace/hooks/sys.h>
-@@ -41,9 +42,11 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_cpu_idle_exit);
+@@ -36,9 +37,11 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_cpu_idle_exit);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_mpam_set);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_wq_lockup_pool);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_ipi_stop);
@@ -47,9 +47,9 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_cpu_cgroup_attach);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_cpu_cgroup_online);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_ufs_fill_prdt);
-@@ -62,6 +65,7 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_cpuidle_psci_exit);
- EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_binder_wait_for_work);
- EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_sync_txn_recvd);
+@@ -55,6 +58,7 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_allow_domain_state);
+ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_cpuidle_psci_enter);
+ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_cpuidle_psci_exit);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_set_balance_anon_file_reclaim);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_show_max_freq);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_check_mmap_file);
