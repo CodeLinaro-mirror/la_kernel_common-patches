@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 1b722407a13b7 Linux v6.4-7066-g1b722407a13b7
-# Matches android-mainline d43cf1e539baf ("Merge 1b722407a13b ("Merge tag 'drm-next-2023-06-29' of git://anongit.freedesktop.org/drm/drm") into android-mainline")
+# Matches android-mainline ce8d296d41759 ("Revert "ANDROID: overlayfs: override_creds=off option bypass creator_cred"")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -138,7 +138,6 @@ NOUPSTREAM-ANDROID-GKI-Don-t-compact-fuse_req-when-CONFIG_VIRTIO_FS-n.patch
 ANDROID-vfs-d_canonical_path-for-stacked-FS.patch
 ANDROID-fuse-Add-support-for-d_canonical_path.patch
 ANDROID-fs-fuse-Keep-FUSE-file-times-consistent-with-lower-file.patch
-ANDROID-overlayfs-override_creds-off-option-bypass-creator_cred.patch
 _____ANNOTATION-Incremental-filesystem_____.patch
 ANDROID-Initial-commit-of-Incremental-FS.patch
 ANDROID-Incremental-fs-Provide-self-tests.patch
