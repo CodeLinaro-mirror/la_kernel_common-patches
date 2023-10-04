@@ -1,9 +1,9 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 56cbceab928d7 Linux v6.4-10992-g56cbceab928d7
-# Matches android-mainline e889063fe5abf ("ANDROID: add cpufreq-dt-platdev.ko to the rockpi target")
-# Status: Untested
+# Applies onto upstream 6eaae19807608 Linux v6.5-rc3
+# Matches android-mainline 959c2c7981b34 ("Merge tag 'v6.5-rc3' into 'android-mainline'")
+# Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch
@@ -35,11 +35,9 @@ ANDROID-dma-heap-Let-dma-heap-use-dma_map_attrs-to-map-unmap-iova.patch
 FROMLIST-fs-select-mark-do_select-noinline_for_stack.patch
 UPSTREAM-cpuidle-dt-Push-RCU-idle-into-driver.patch
 FROMLIST-kheaders-dereferences-the-source-tree.patch
-FROMLIST-riscv-Enable-ARCH_SUSPEND_POSSIBLE-for-s2idle.patch
 FROMLIST-scsi-sg-fix-checking-return-value-of-blk_get_queue.patch
 FROMLIST-fsverity-simplify-handling-of-errors-during-initcall.patch
 FROMLIST-fsverity-move-sysctl-registration-out-of-signature.c.patch
-FROMLIST-usb-ch9-Replace-bmSublinkSpeedAttr-1-element-array-with-flexible-array.patch
 FROMLIST-riscv-signal-fix-sigaltstack-frame-size-checking.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch

@@ -107,7 +107,7 @@ diff --git a/net/ipv6/addrconf.c b/net/ipv6/addrconf.c
  	.proxy_ndp		= 0,
  	.accept_source_route	= 0,	/* we do not accept RH0 by default. */
  	.disable_ipv6		= 0,
-@@ -2390,6 +2392,26 @@ static void ipv6_gen_rnd_iid(struct in6_addr *addr)
+@@ -2389,6 +2391,26 @@ static void ipv6_gen_rnd_iid(struct in6_addr *addr)
  		goto regen;
  }
  
@@ -134,7 +134,7 @@ diff --git a/net/ipv6/addrconf.c b/net/ipv6/addrconf.c
  /*
   *	Add prefix route.
   */
-@@ -2400,7 +2422,7 @@ addrconf_prefix_route(struct in6_addr *pfx, int plen, u32 metric,
+@@ -2399,7 +2421,7 @@ addrconf_prefix_route(struct in6_addr *pfx, int plen, u32 metric,
  		      u32 flags, gfp_t gfp_flags)
  {
  	struct fib6_config cfg = {
@@ -143,7 +143,7 @@ diff --git a/net/ipv6/addrconf.c b/net/ipv6/addrconf.c
  		.fc_metric = metric ? : IP6_RT_PRIO_ADDRCONF,
  		.fc_ifindex = dev->ifindex,
  		.fc_expires = expires,
-@@ -2435,7 +2457,7 @@ static struct fib6_info *addrconf_get_prefix_route(const struct in6_addr *pfx,
+@@ -2434,7 +2456,7 @@ static struct fib6_info *addrconf_get_prefix_route(const struct in6_addr *pfx,
  	struct fib6_node *fn;
  	struct fib6_info *rt = NULL;
  	struct fib6_table *table;
@@ -152,7 +152,7 @@ diff --git a/net/ipv6/addrconf.c b/net/ipv6/addrconf.c
  
  	table = fib6_get_table(dev_net(dev), tb_id);
  	if (!table)
-@@ -6829,6 +6851,13 @@ static const struct ctl_table addrconf_sysctl[] = {
+@@ -6828,6 +6850,13 @@ static const struct ctl_table addrconf_sysctl[] = {
  	},
  #endif
  #endif

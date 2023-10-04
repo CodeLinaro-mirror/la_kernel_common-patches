@@ -50,7 +50,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 diff --git a/block/blk-crypto-profile.c b/block/blk-crypto-profile.c
 --- a/block/blk-crypto-profile.c
 +++ b/block/blk-crypto-profile.c
-@@ -458,9 +458,7 @@ EXPORT_SYMBOL_GPL(blk_crypto_register);
+@@ -466,9 +466,7 @@ EXPORT_SYMBOL_GPL(blk_crypto_register);
  
  /**
   * blk_crypto_derive_sw_secret() - Derive software secret from wrapped key
@@ -61,7 +61,7 @@ diff --git a/block/blk-crypto-profile.c b/block/blk-crypto-profile.c
   * @eph_key: the hardware-wrapped key in ephemerally-wrapped form
   * @eph_key_size: size of @eph_key in bytes
   * @sw_secret: (output) the software secret
-@@ -496,20 +494,6 @@ int blk_crypto_derive_sw_secret(struct block_device *bdev,
+@@ -504,20 +502,6 @@ int blk_crypto_derive_sw_secret(struct block_device *bdev,
  	return err;
  }
  

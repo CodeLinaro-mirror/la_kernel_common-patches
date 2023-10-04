@@ -327,7 +327,7 @@ diff --git a/block/blk-crypto-internal.h b/block/blk-crypto-internal.h
 diff --git a/block/blk-crypto-profile.c b/block/blk-crypto-profile.c
 --- a/block/blk-crypto-profile.c
 +++ b/block/blk-crypto-profile.c
-@@ -345,6 +345,8 @@ bool __blk_crypto_cfg_supported(struct blk_crypto_profile *profile,
+@@ -352,6 +352,8 @@ bool __blk_crypto_cfg_supported(struct blk_crypto_profile *profile,
  		return false;
  	if (profile->max_dun_bytes_supported < cfg->dun_bytes)
  		return false;
@@ -336,7 +336,7 @@ diff --git a/block/blk-crypto-profile.c b/block/blk-crypto-profile.c
  	return true;
  }
  
-@@ -454,6 +456,60 @@ bool blk_crypto_register(struct blk_crypto_profile *profile,
+@@ -462,6 +464,60 @@ bool blk_crypto_register(struct blk_crypto_profile *profile,
  }
  EXPORT_SYMBOL_GPL(blk_crypto_register);
  
@@ -397,7 +397,7 @@ diff --git a/block/blk-crypto-profile.c b/block/blk-crypto-profile.c
  /**
   * blk_crypto_intersect_capabilities() - restrict supported crypto capabilities
   *					 by child device
-@@ -477,10 +533,12 @@ void blk_crypto_intersect_capabilities(struct blk_crypto_profile *parent,
+@@ -485,10 +541,12 @@ void blk_crypto_intersect_capabilities(struct blk_crypto_profile *parent,
  			    child->max_dun_bytes_supported);
  		for (i = 0; i < ARRAY_SIZE(child->modes_supported); i++)
  			parent->modes_supported[i] &= child->modes_supported[i];
@@ -410,7 +410,7 @@ diff --git a/block/blk-crypto-profile.c b/block/blk-crypto-profile.c
  	}
  }
  EXPORT_SYMBOL_GPL(blk_crypto_intersect_capabilities);
-@@ -513,6 +571,9 @@ bool blk_crypto_has_capabilities(const struct blk_crypto_profile *target,
+@@ -521,6 +579,9 @@ bool blk_crypto_has_capabilities(const struct blk_crypto_profile *target,
  	    target->max_dun_bytes_supported)
  		return false;
  
@@ -420,7 +420,7 @@ diff --git a/block/blk-crypto-profile.c b/block/blk-crypto-profile.c
  	return true;
  }
  EXPORT_SYMBOL_GPL(blk_crypto_has_capabilities);
-@@ -547,5 +608,6 @@ void blk_crypto_update_capabilities(struct blk_crypto_profile *dst,
+@@ -555,5 +616,6 @@ void blk_crypto_update_capabilities(struct blk_crypto_profile *dst,
  	       sizeof(dst->modes_supported));
  
  	dst->max_dun_bytes_supported = src->max_dun_bytes_supported;

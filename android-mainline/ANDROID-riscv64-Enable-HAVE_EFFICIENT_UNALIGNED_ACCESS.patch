@@ -17,9 +17,9 @@ Change-Id: I2fb83d3e00f914feb4548136ad7fd3224aa674d8
 diff --git a/arch/riscv/Kconfig b/arch/riscv/Kconfig
 --- a/arch/riscv/Kconfig
 +++ b/arch/riscv/Kconfig
-@@ -106,6 +106,7 @@ config RISCV
- 	select HAVE_DEBUG_KMEMLEAK
- 	select HAVE_DMA_CONTIGUOUS if MMU
+@@ -113,6 +113,7 @@ config RISCV
+ 	select HAVE_FUNCTION_GRAPH_RETVAL if HAVE_FUNCTION_GRAPH_TRACER
+ 	select HAVE_FUNCTION_TRACER if !XIP_KERNEL && !PREEMPTION
  	select HAVE_EBPF_JIT if MMU
 +	select HAVE_EFFICIENT_UNALIGNED_ACCESS
  	select HAVE_FUNCTION_ARG_ACCESS_API
