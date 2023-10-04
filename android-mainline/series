@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 6eaae19807608 Linux v6.5-rc3
-# Matches android-mainline bdf5a5a3ec684 ("ANDROID: mm: Memory health driver")
+# Matches android-mainline 8a3c247822937 ("ANDROID: Add kunit targets.")
 # Status: Untested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -191,6 +191,7 @@ ANDROID-binder-Export-binder_transaction_received-trace-point.patch
 ANDROID-cpufreq-Export-cpu_frequency_limits-tracepoint.patch
 ANDROID-remoteproc-core-Export-the-rproc-coredump-APIs.patch
 _____ANNOTATION-Android-kconfigs-and-build-scripts_____.patch
+fixup-ANDROID-Add-kunit-targets.patch
 ANDROID-GKI-Android-KABI-and-Android-Vendor.patch
 ANDROID-GKI-enable-CONFIG_SUN4I_TIMER.patch
 ANDROID-GKI-Unhide-VIRTIO_DMA_SHARED_BUFFER.patch

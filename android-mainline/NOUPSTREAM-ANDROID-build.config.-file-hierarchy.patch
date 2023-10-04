@@ -34,10 +34,13 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  build.config.gki_kprobes.aarch64  |  4 ++++
  build.config.gki_kprobes.x86_64   |  4 ++++
  build.config.khwasan              | 17 ++++++++++++++
+ build.config.kunit.aarch64        |  4 ++++
+ build.config.kunit.riscv64        |  4 ++++
+ build.config.kunit.x86_64         |  4 ++++
  build.config.riscv64              | 14 ++++++++++++
  build.config.rockpi4              | 18 +++++++++++++++
  build.config.x86_64               | 16 +++++++++++++
- 24 files changed, 316 insertions(+)
+ 27 files changed, 328 insertions(+)
  create mode 100644 build.config.aarch64
  create mode 100644 build.config.allmodconfig
  create mode 100644 build.config.allmodconfig.aarch64
@@ -59,6 +62,9 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  create mode 100644 build.config.gki_kprobes.aarch64
  create mode 100644 build.config.gki_kprobes.x86_64
  create mode 100644 build.config.khwasan
+ create mode 100644 build.config.kunit.aarch64
+ create mode 100644 build.config.kunit.riscv64
+ create mode 100644 build.config.kunit.x86_64
  create mode 100644 build.config.riscv64
  create mode 100644 build.config.rockpi4
  create mode 100644 build.config.x86_64
@@ -226,7 +232,7 @@ new file mode 100644
 +++ b/build.config.constants
 @@ -0,0 +1,5 @@
 +BRANCH=android-mainline
-+CLANG_VERSION=r498229
++CLANG_VERSION=r498229b
 +AARCH64_NDK_TRIPLE=aarch64-linux-android31
 +X86_64_NDK_TRIPLE=x86_64-linux-android31
 +ARM_NDK_TRIPLE=arm-linux-androideabi31
@@ -436,6 +442,33 @@ new file mode 100644
 +  (cd ${OUT_DIR} && \
 +   make O=${OUT_DIR} "${TOOL_ARGS[@]}" ${MAKE_ARGS} olddefconfig)
 +}
+diff --git a/build.config.kunit.aarch64 b/build.config.kunit.aarch64
+new file mode 100644
+--- /dev/null
++++ b/build.config.kunit.aarch64
+@@ -0,0 +1,4 @@
++. ${ROOT_DIR}/${KERNEL_DIR}/build.config.common
++. ${ROOT_DIR}/${KERNEL_DIR}/build.config.aarch64
++
++DEFCONFIG=gki_defconfig
+diff --git a/build.config.kunit.riscv64 b/build.config.kunit.riscv64
+new file mode 100644
+--- /dev/null
++++ b/build.config.kunit.riscv64
+@@ -0,0 +1,4 @@
++. ${ROOT_DIR}/${KERNEL_DIR}/build.config.common
++. ${ROOT_DIR}/${KERNEL_DIR}/build.config.riscv64
++
++DEFCONFIG=gki_defconfig
+diff --git a/build.config.kunit.x86_64 b/build.config.kunit.x86_64
+new file mode 100644
+--- /dev/null
++++ b/build.config.kunit.x86_64
+@@ -0,0 +1,4 @@
++. ${ROOT_DIR}/${KERNEL_DIR}/build.config.common
++. ${ROOT_DIR}/${KERNEL_DIR}/build.config.x86_64
++
++DEFCONFIG=gki_defconfig
 diff --git a/build.config.riscv64 b/build.config.riscv64
 new file mode 100644
 --- /dev/null
