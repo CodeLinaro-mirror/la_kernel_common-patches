@@ -22,10 +22,10 @@ Change-Id: I2f06b2b79dbcbf197cb23d68b3c2f6786191e19d
 Signed-off-by: Matthias Maennich <maennich@google.com>
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
- BUILD.bazel | 733 ++++++++++++++++++++++++++++++++++++++++++++++++++++
+ BUILD.bazel | 734 ++++++++++++++++++++++++++++++++++++++++++++++++++++
  Makefile    |   4 +
  modules.bzl | 131 ++++++++++
- 3 files changed, 868 insertions(+)
+ 3 files changed, 869 insertions(+)
  create mode 100644 BUILD.bazel
  create mode 100644 modules.bzl
 
@@ -33,7 +33,7 @@ diff --git a/BUILD.bazel b/BUILD.bazel
 new file mode 100644
 --- /dev/null
 +++ b/BUILD.bazel
-@@ -0,0 +1,733 @@
+@@ -0,0 +1,734 @@
 +# SPDX-License-Identifier: GPL-2.0
 +# Copyright (C) 2021 The Android Open Source Project
 +
@@ -423,6 +423,7 @@ new file mode 100644
 +    "drivers/char/hw_random/virtio-rng.ko",
 +    "drivers/clk/clk-rk808.ko",
 +    "drivers/cpufreq/cpufreq-dt.ko",
++    "drivers/cpufreq/cpufreq-dt-platdev.ko",
 +    "drivers/dma/pl330.ko",
 +    "drivers/gpu/drm/bridge/analogix/analogix_dp.ko",
 +    "drivers/gpu/drm/bridge/synopsys/dw-hdmi.ko",
