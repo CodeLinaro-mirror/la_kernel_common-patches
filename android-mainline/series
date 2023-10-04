@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 6eaae19807608 Linux v6.5-rc3
-# Matches android-mainline 2e36d0f991d20 ("ANDROID: incfs: fix build error due to ->iterate going away.")
+# Matches android-mainline a033eee6b8017 ("ANDROID: uid_sys_stats: Use llist for deferred work")
 # Status: Untested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
