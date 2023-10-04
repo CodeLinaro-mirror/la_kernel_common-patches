@@ -55,8 +55,8 @@ diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
  	/*
  	 * Energy-aware wake-up happens on the lowest sched_domain starting
  	 * from sd_asym_cpucapacity spanning over this_cpu and prev_cpu.
-@@ -7742,7 +7750,7 @@ select_task_rq_fair(struct task_struct *p, int prev_cpu, int wake_flags)
- 		record_wakee(p);
+@@ -7746,7 +7754,7 @@ select_task_rq_fair(struct task_struct *p, int prev_cpu, int wake_flags)
+ 			return cpu;
  
  		if (sched_energy_enabled()) {
 -			new_cpu = find_energy_efficient_cpu(p, prev_cpu);
