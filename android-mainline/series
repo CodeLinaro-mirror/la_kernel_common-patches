@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream cc0a38d0f638d Linux v6.5-293-gcc0a38d0f638d
-# Matches android-mainline 511d07adb9b84 ("Merge cc0a38d0f638 ("Merge tag 'fscrypt-for-linus' of git://git.kernel.org/pub/scm/fs/fscrypt/linux") into android-mainline")
+# Applies onto upstream 3bb156a556688 Linux v6.5-298-g3bb156a556688
+# Matches android-mainline 4398b27e61ba2 ("Merge 3bb156a55668 ("Merge tag 'fsverity-for-linus' of git://git.kernel.org/pub/scm/fs/fsverity/linux") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -35,8 +35,6 @@ ANDROID-dma-heap-Let-dma-heap-use-dma_map_attrs-to-map-unmap-iova.patch
 FROMLIST-fs-select-mark-do_select-noinline_for_stack.patch
 UPSTREAM-cpuidle-dt-Push-RCU-idle-into-driver.patch
 FROMLIST-kheaders-dereferences-the-source-tree.patch
-FROMLIST-fsverity-simplify-handling-of-errors-during-initcall.patch
-FROMLIST-fsverity-move-sysctl-registration-out-of-signature.c.patch
 FROMLIST-riscv-signal-fix-sigaltstack-frame-size-checking.patch
 FROMLIST-Revert-fuse-Apply-flags2-only-when-userspace-set-the-FUSE_INIT_EXT.patch
 _____ANNOTATION-binder-changes_____.patch
