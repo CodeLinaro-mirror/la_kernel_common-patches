@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 6eaae19807608 Linux v6.5-rc3
-# Matches android-mainline 8a3c247822937 ("ANDROID: Add kunit targets.")
+# Matches android-mainline 4f9b4aec2e861 ("ANDROID: fuse: fix up build errors after upstream vfs changes")
 # Status: Untested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch

@@ -30,7 +30,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  fs/incfs/integrity.h                     |   56 +
  fs/incfs/internal.h                      |   23 +
  fs/incfs/main.c                          |   48 +
- fs/incfs/pseudo_files.c                  | 1394 +++++++++++++++
+ fs/incfs/pseudo_files.c                  | 1392 +++++++++++++++
  fs/incfs/pseudo_files.h                  |   20 +
  fs/incfs/sysfs.c                         |  205 +++
  fs/incfs/sysfs.h                         |   22 +
@@ -39,7 +39,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  fs/incfs/vfs.c                           | 1994 ++++++++++++++++++++++
  fs/incfs/vfs.h                           |   33 +
  include/uapi/linux/incrementalfs.h       |  590 +++++++
- 24 files changed, 9282 insertions(+)
+ 24 files changed, 9280 insertions(+)
  create mode 100644 Documentation/ABI/testing/sysfs-fs-incfs
  create mode 100644 Documentation/filesystems/incfs.rst
  create mode 100644 fs/incfs/Kconfig
@@ -4310,7 +4310,7 @@ diff --git a/fs/incfs/pseudo_files.c b/fs/incfs/pseudo_files.c
 new file mode 100644
 --- /dev/null
 +++ b/fs/incfs/pseudo_files.c
-@@ -0,0 +1,1394 @@
+@@ -0,0 +1,1392 @@
 +// SPDX-License-Identifier: GPL-2.0
 +/*
 + * Copyright 2020 Google LLC
@@ -5616,9 +5616,7 @@ new file mode 100644
 +	if (i == ARRAY_SIZE(incfs_pseudo_file_inodes))
 +		return false;
 +
-+	inode->i_ctime = (struct timespec64){};
-+	inode->i_mtime = inode->i_ctime;
-+	inode->i_atime = inode->i_ctime;
++	inode->i_mtime = inode->i_atime = inode_set_ctime(inode, 0, 0);
 +	inode->i_size = 0;
 +	inode->i_ino = ino;
 +	inode->i_private = NULL;
@@ -7214,7 +7212,7 @@ new file mode 100644
 +	ihold(backing_inode);
 +	node->n_backing_inode = backing_inode;
 +	node->n_mount_info = get_mount_info(inode->i_sb);
-+	inode->i_ctime = backing_inode->i_ctime;
++	inode_set_ctime_to_ts(inode, inode_get_ctime(backing_inode));
 +	inode->i_mtime = backing_inode->i_mtime;
 +	inode->i_atime = backing_inode->i_atime;
 +	inode->i_ino = backing_inode->i_ino;
@@ -8524,7 +8522,7 @@ new file mode 100644
 +{
 +	struct inode *inode = d_inode(path->dentry);
 +
-+	generic_fillattr(idmap, inode, stat);
++	generic_fillattr(idmap, request_mask, inode, stat);
 +
 +	if (inode->i_ino < INCFS_START_INO_RANGE)
 +		return 0;
