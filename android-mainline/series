@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 6eaae19807608 Linux v6.5-rc3
-# Matches android-mainline a033eee6b8017 ("ANDROID: uid_sys_stats: Use llist for deferred work")
+# Matches android-mainline bdf5a5a3ec684 ("ANDROID: mm: Memory health driver")
 # Status: Untested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -82,6 +82,7 @@ _____ANNOTATION-mm-memory-management-changes_____.patch
 NOUPSTREAM-ANDROID-GKI-Don-t-compact-data-structures-when-CONFIG_ZSMALLOC-n.patch
 ANDROID-mm-cma-retry-allocations-in-cma_alloc.patch
 ANDROID-slab-remove-__alloc_size-attribute-from-__kmalloc_node_track_caller.patch
+ANDROID-mm-Memory-health-driver.patch
 _____ANNOTATION-security-changes_____.patch
 ANDROID-selinux-modify-RTM_GETLINK-permission.patch
 _____ANNOTATION-dma-buf-changes_____.patch
