@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream f20ae9cf5b074 Linux v6.5-243-gf20ae9cf5b074
-# Matches android-mainline ee3310b871bef ("Merge f20ae9cf5b07 ("Merge tag 'filelock-v6.6' of git://git.kernel.org/pub/scm/linux/kernel/git/jlayton/linux") into android-mainline")
+# Applies onto upstream dd2c0198a8365 Linux v6.5-261-gdd2c0198a8365
+# Matches android-mainline 7400f96f4cb7c ("Merge dd2c0198a836 ("Merge tag 'erofs-for-6.6-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/xiang/erofs") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
