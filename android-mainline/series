@@ -1,9 +1,9 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 6eaae19807608 Linux v6.5-rc3
-# Matches android-mainline 4f9b4aec2e861 ("ANDROID: fuse: fix up build errors after upstream vfs changes")
-# Status: Untested
+# Applies onto upstream ecd7db20474c3 Linux v6.5-134-gecd7db20474c3
+# Matches android-mainline c2ddf3431e22a ("Merge ecd7db20474c ("Merge tag 'v6.6-vfs.tmpfs' of git://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs") into android-mainline")
+# Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch
@@ -35,7 +35,6 @@ ANDROID-dma-heap-Let-dma-heap-use-dma_map_attrs-to-map-unmap-iova.patch
 FROMLIST-fs-select-mark-do_select-noinline_for_stack.patch
 UPSTREAM-cpuidle-dt-Push-RCU-idle-into-driver.patch
 FROMLIST-kheaders-dereferences-the-source-tree.patch
-FROMLIST-scsi-sg-fix-checking-return-value-of-blk_get_queue.patch
 FROMLIST-fsverity-simplify-handling-of-errors-during-initcall.patch
 FROMLIST-fsverity-move-sysctl-registration-out-of-signature.c.patch
 FROMLIST-riscv-signal-fix-sigaltstack-frame-size-checking.patch

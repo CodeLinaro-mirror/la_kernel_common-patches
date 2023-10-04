@@ -349,7 +349,7 @@ diff --git a/net/xfrm/xfrm_algo.c b/net/xfrm/xfrm_algo.c
 diff --git a/net/xfrm/xfrm_state.c b/net/xfrm/xfrm_state.c
 --- a/net/xfrm/xfrm_state.c
 +++ b/net/xfrm/xfrm_state.c
-@@ -2610,7 +2610,7 @@ int xfrm_user_policy(struct sock *sk, int optname, sockptr_t optval, int optlen)
+@@ -2606,7 +2606,7 @@ int xfrm_user_policy(struct sock *sk, int optname, sockptr_t optval, int optlen)
  		return PTR_ERR(data);
  
  	/* Use the 64-bit / untranslated format on Android, even for compat */
@@ -361,7 +361,7 @@ diff --git a/net/xfrm/xfrm_state.c b/net/xfrm/xfrm_state.c
 diff --git a/net/xfrm/xfrm_user.c b/net/xfrm/xfrm_user.c
 --- a/net/xfrm/xfrm_user.c
 +++ b/net/xfrm/xfrm_user.c
-@@ -3104,7 +3104,7 @@ static int xfrm_user_rcv_msg(struct sk_buff *skb, struct nlmsghdr *nlh,
+@@ -3115,7 +3115,7 @@ static int xfrm_user_rcv_msg(struct sk_buff *skb, struct nlmsghdr *nlh,
  		return -EPERM;
  
  	/* Use the 64-bit / untranslated format on Android, even for compat */
