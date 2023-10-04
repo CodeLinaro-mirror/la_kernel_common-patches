@@ -2,8 +2,8 @@
 # android-mainline patches
 #
 # Applies onto upstream 6eaae19807608 Linux v6.5-rc3
-# Matches android-mainline 9615d2aacac52 ("FROMLIST: Revert "fuse: Apply flags2 only when userspace set the FUSE_INIT_EXT"")
-# Status: Tested
+# Matches android-mainline 2e36d0f991d20 ("ANDROID: incfs: fix build error due to ->iterate going away.")
+# Status: Untested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch
