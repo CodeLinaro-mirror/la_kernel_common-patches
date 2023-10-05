@@ -2,8 +2,8 @@
 # android-mainline patches
 #
 # Applies onto upstream 6f49693a6c85e Linux v6.5-559-g6f49693a6c85e
-# Matches android-mainline 46112c304156d ("ANDROID: uid_sys_stat: instead update_io_stats_uid_locked to update_io_stats_uid")
-# Status: Tested
+# Matches android-mainline 19919fb4e58ce ("ANDROID: Add a vendor hook that allow a module to modify the wake flag")
+# Status: Untested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch
@@ -136,6 +136,7 @@ NOUPSTREAM-ANDROID-GKI-Don-t-compact-fuse_req-when-CONFIG_VIRTIO_FS-n.patch
 ANDROID-vfs-d_canonical_path-for-stacked-FS.patch
 ANDROID-fuse-Add-support-for-d_canonical_path.patch
 ANDROID-fs-fuse-Keep-FUSE-file-times-consistent-with-lower-file.patch
+ANDROID-overlayfs-override_creds-off-option-bypass-creator_cred.patch
 _____ANNOTATION-Incremental-filesystem_____.patch
 ANDROID-Initial-commit-of-Incremental-FS.patch
 ANDROID-Incremental-fs-Provide-self-tests.patch
