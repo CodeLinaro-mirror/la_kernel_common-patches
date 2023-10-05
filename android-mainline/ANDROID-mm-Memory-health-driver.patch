@@ -20,9 +20,9 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  .../ABI/testing/procfs-driver-memhealth       |  28 ++
  drivers/android/Kconfig                       |  12 +
  drivers/android/Makefile                      |   1 +
- drivers/android/memhealth.c                   | 313 ++++++++++++++++++
+ drivers/android/memhealth.c                   | 317 ++++++++++++++++++
  mm/oom_kill.c                                 |   6 +
- 5 files changed, 360 insertions(+)
+ 5 files changed, 364 insertions(+)
  create mode 100644 Documentation/ABI/testing/procfs-driver-memhealth
  create mode 100644 drivers/android/memhealth.c
 
@@ -91,7 +91,7 @@ diff --git a/drivers/android/memhealth.c b/drivers/android/memhealth.c
 new file mode 100644
 --- /dev/null
 +++ b/drivers/android/memhealth.c
-@@ -0,0 +1,313 @@
+@@ -0,0 +1,317 @@
 +// SPDX-License-Identifier: GPL-2.0
 +/*
 + * Copyright (C) 2023 Google, Inc.
@@ -130,7 +130,8 @@ new file mode 100644
 +static DEFINE_MUTEX(memhealth_mutex);
 +/* List of new oom victims not yet added into oom_victim_list */
 +static struct list_head new_oom_victims_list;
-+/* Lock protecting new_oom_victims_list */
++static size_t new_oom_victims_count;
++/* Lock protecting new_oom_victims_list and  new_oom_victims_count */
 +static DEFINE_SPINLOCK(memhealth_spin_lock);
 +
 +struct oom_victim {
@@ -158,8 +159,9 @@ new file mode 100644
 +		return;
 +	}
 +
-+	total_new_nodes = list_count_nodes(&new_oom_victims_list);
++	total_new_nodes = new_oom_victims_count;
 +	list_splice_tail_init(&new_oom_victims_list, &oom_victim_list);
++	new_oom_victims_count = 0;
 +
 +	spin_unlock(&memhealth_spin_lock);
 +
@@ -237,6 +239,7 @@ new file mode 100644
 +	 * block the caller of mark victim
 +	 */
 +	list_add_tail(&new_node->list, &new_oom_victims_list);
++	new_oom_victims_count++;
 +	spin_unlock(&memhealth_spin_lock);
 +
 +	schedule_work(&memhealth_oom_work);
@@ -368,6 +371,7 @@ new file mode 100644
 +	init_waitqueue_head(&memhealth_wq);
 +	oom_victim_count = 0;
 +	oom_victim_removed_count = 0;
++	new_oom_victims_count = 0;
 +
 +	ret = register_trace_mark_victim(mark_victim_probe, NULL);
 +	if (ret) {

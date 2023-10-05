@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 6f49693a6c85e Linux v6.5-559-g6f49693a6c85e
-# Matches android-mainline 66b110d271789 ("Merge 6f49693a6c85 ("Merge tag 'smp-core-2023-08-28' of git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip") into android-mainline")
+# Matches android-mainline 46112c304156d ("ANDROID: uid_sys_stat: instead update_io_stats_uid_locked to update_io_stats_uid")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -37,6 +37,7 @@ UPSTREAM-cpuidle-dt-Push-RCU-idle-into-driver.patch
 FROMLIST-kheaders-dereferences-the-source-tree.patch
 FROMLIST-riscv-signal-fix-sigaltstack-frame-size-checking.patch
 FROMLIST-Revert-fuse-Apply-flags2-only-when-userspace-set-the-FUSE_INIT_EXT.patch
+FROMGIT-bpf-Fix-BTF_ID-symbol-generation-collision.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 ANDROID-binder-fold-common-setup-of-node_prio.patch
@@ -70,7 +71,7 @@ NOUPSTREAM-ANDROID-sched-Track-wake_q-length.patch
 ANDROID-add-kernel-sched-android.h.patch
 ANDROID-sched-Re-enable-removed-from-mainline-support-required-for-CPU-Pause.patch
 _____ANNOTATION-uid_sys_stats-support_____.patch
-ANDROID-uid_cputime-Adds-accounting-for-the-cputimes-per-uid.patch
+ANDROID-uid_sys_stats-Adds-accounting-for-the-cputimes-per-uid.patch
 ANDROID-taskstats-track-fsync-syscalls.patch
 _____ANNOTATION-cpufreq-changes_____.patch
 ANDROID-cpufreq-track-per-task-time-in-state.patch
