@@ -63,7 +63,7 @@ diff --git a/Documentation/kbuild/modules.rst b/Documentation/kbuild/modules.rst
 diff --git a/Makefile b/Makefile
 --- a/Makefile
 +++ b/Makefile
-@@ -1186,6 +1186,40 @@ export extmod_prefix = $(if $(KBUILD_EXTMOD),$(KBUILD_EXTMOD)/)
+@@ -1187,6 +1187,40 @@ export extmod_prefix = $(if $(KBUILD_EXTMOD),$(KBUILD_EXTMOD)/)
  export MODORDER := $(extmod_prefix)modules.order
  export MODULES_NSDEPS := $(extmod_prefix)modules.nsdeps
  
@@ -104,7 +104,7 @@ diff --git a/Makefile b/Makefile
  ifeq ($(KBUILD_EXTMOD),)
  
  build-dir	:= .
-@@ -1357,32 +1391,6 @@ headerdep:
+@@ -1358,32 +1392,6 @@ headerdep:
  	$(Q)find $(srctree)/include/ -name '*.h' | xargs --max-args 1 \
  	$(srctree)/scripts/headerdep.pl -I$(srctree)/include
  
@@ -137,12 +137,12 @@ diff --git a/Makefile b/Makefile
  ifdef CONFIG_HEADERS_INSTALL
  prepare: headers
  endif
-@@ -1923,6 +1931,8 @@ help:
+@@ -1919,6 +1927,8 @@ help:
  	@echo  ''
  	@echo  '  modules         - default target, build the module(s)'
  	@echo  '  modules_install - install the module'
 +	@echo  '  headers_install - Install sanitised kernel headers to INSTALL_HDR_PATH'
 +	@echo  '                    (default: $(abspath $(INSTALL_HDR_PATH)))'
  	@echo  '  clean           - remove generated files in module directory only'
+ 	@echo  '  rust-analyzer	  - generate rust-project.json rust-analyzer support file'
  	@echo  ''
- 
