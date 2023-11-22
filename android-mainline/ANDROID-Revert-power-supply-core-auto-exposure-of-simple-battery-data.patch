@@ -231,7 +231,7 @@ diff --git a/drivers/power/supply/power_supply_core.c b/drivers/power/supply/pow
  #ifdef CONFIG_THERMAL
  static int power_supply_read_temp(struct thermal_zone_device *tzd,
  		int *temp)
-@@ -1472,17 +1340,6 @@ __power_supply_register(struct device *parent,
+@@ -1476,17 +1344,6 @@ __power_supply_register(struct device *parent,
  		goto check_supplies_failed;
  	}
  
