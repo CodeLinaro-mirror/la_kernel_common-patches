@@ -80,30 +80,30 @@ Change-Id: I9667d55296a0c73115a7a55d27e406b1291104ef
 Signed-off-by: Lee Jones <lee.jones@linaro.org>
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
- kernel/cgroup/cgroup.c      | 3 +++
- kernel/dma/contiguous.c     | 1 +
- kernel/events/core.c        | 1 +
- kernel/fork.c               | 3 +++
- kernel/irq/irqdesc.c        | 4 ++--
- kernel/irq_work.c           | 1 +
- kernel/kthread.c            | 1 +
- kernel/pid.c                | 1 +
- kernel/printk/printk.c      | 1 +
- kernel/reboot.c             | 1 +
- kernel/sched/cpufreq.c      | 1 +
- kernel/sched/cpupri.c       | 1 +
- kernel/sched/cputime.c      | 4 ++++
- kernel/sched/debug.c        | 4 +++-
- kernel/sched/fair.c         | 7 +++++--
- kernel/sched/pelt.c         | 1 +
- kernel/sched/sched.h        | 8 ++++++--
- kernel/softirq.c            | 3 +++
- kernel/stacktrace.c         | 2 ++
- kernel/stop_machine.c       | 1 +
- kernel/time/tick-sched.c    | 2 ++
- kernel/time/time.c          | 1 +
- kernel/trace/power-traces.c | 4 +++-
- 23 files changed, 48 insertions(+), 8 deletions(-)
+ kernel/cgroup/cgroup.c      |  3 +++
+ kernel/dma/contiguous.c     |  1 +
+ kernel/events/core.c        |  1 +
+ kernel/fork.c               |  3 +++
+ kernel/irq/irqdesc.c        |  4 ++--
+ kernel/irq_work.c           |  1 +
+ kernel/kthread.c            |  1 +
+ kernel/pid.c                |  1 +
+ kernel/printk/printk.c      |  1 +
+ kernel/reboot.c             |  1 +
+ kernel/sched/cpufreq.c      |  1 +
+ kernel/sched/cpupri.c       |  1 +
+ kernel/sched/cputime.c      |  4 ++++
+ kernel/sched/debug.c        |  4 +++-
+ kernel/sched/fair.c         | 23 ++++++++++++++++++++---
+ kernel/sched/pelt.c         |  1 +
+ kernel/sched/sched.h        |  8 ++++++--
+ kernel/softirq.c            |  3 +++
+ kernel/stacktrace.c         |  2 ++
+ kernel/stop_machine.c       |  1 +
+ kernel/time/tick-sched.c    |  2 ++
+ kernel/time/time.c          |  1 +
+ kernel/trace/power-traces.c |  4 +++-
+ 23 files changed, 63 insertions(+), 9 deletions(-)
 
 diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
 --- a/kernel/cgroup/cgroup.c
@@ -124,7 +124,7 @@ diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
  
  /**
   * cgroup_migrate_execute - migrate a taskset
-@@ -4542,6 +4544,7 @@ struct cgroup_subsys_state *css_next_child(struct cgroup_subsys_state *pos,
+@@ -4572,6 +4574,7 @@ struct cgroup_subsys_state *css_next_child(struct cgroup_subsys_state *pos,
  		return next;
  	return NULL;
  }
@@ -328,32 +328,48 @@ diff --git a/kernel/sched/debug.c b/kernel/sched/debug.c
 diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
 --- a/kernel/sched/fair.c
 +++ b/kernel/sched/fair.c
-@@ -72,6 +72,7 @@
-  * (default: 6ms * (1 + ilog(ncpus)), units: nanoseconds)
-  */
- unsigned int sysctl_sched_latency			= 6000000ULL;
-+EXPORT_SYMBOL_GPL(sysctl_sched_latency);
- static unsigned int normalized_sysctl_sched_latency	= 6000000ULL;
+@@ -59,6 +59,22 @@
  
+ #include <trace/hooks/sched.h>
+ 
++/*
++ * Targeted preemption latency for CPU-bound tasks:
++ *
++ * NOTE: this latency value is not the same as the concept of
++ * 'timeslice length' - timeslices in CFS are of variable length
++ * and have no persistent notion like in traditional, time-slice
++ * based scheduling concepts.
++ *
++ * (to see the precise effective timeslice length of your workload,
++ *  run vmstat and monitor the context-switches (cs) field)
++ *
++ * (default: 6ms * (1 + ilog(ncpus)), units: nanoseconds)
++ */
++unsigned int sysctl_sched_latency			= 6000000ULL;
++EXPORT_SYMBOL_GPL(sysctl_sched_latency);
++
  /*
-@@ -5046,7 +5047,7 @@ check_preempt_tick(struct cfs_rq *cfs_rq, struct sched_entity *curr)
- 		resched_curr(rq_of(cfs_rq));
+  * The initial- and re-scaling of tunables is configurable
+  *
+@@ -5168,8 +5184,7 @@ dequeue_entity(struct cfs_rq *cfs_rq, struct sched_entity *se, int flags)
+ 		update_idle_cfs_rq_clock_pelt(cfs_rq);
  }
  
--static void set_next_entity(struct cfs_rq *cfs_rq, struct sched_entity *se)
+-static void
+-set_next_entity(struct cfs_rq *cfs_rq, struct sched_entity *se)
 +void set_next_entity(struct cfs_rq *cfs_rq, struct sched_entity *se)
  {
  	clear_buddies(cfs_rq, se);
  
-@@ -5082,6 +5083,7 @@ static void set_next_entity(struct cfs_rq *cfs_rq, struct sched_entity *se)
+@@ -5210,6 +5225,7 @@ set_next_entity(struct cfs_rq *cfs_rq, struct sched_entity *se)
  
  	se->prev_sum_exec_runtime = se->sum_exec_runtime;
  }
 +EXPORT_SYMBOL_GPL(set_next_entity);
  
- static int
- wakeup_preempt_entity(struct sched_entity *curr, struct sched_entity *se);
-@@ -8457,7 +8459,8 @@ static bool yield_to_task_fair(struct rq *rq, struct task_struct *p)
+ /*
+  * Pick the next process, keeping these things in mind, in this order:
+@@ -8484,7 +8500,8 @@ static bool yield_to_task_fair(struct rq *rq, struct task_struct *p)
   *      rewrite all of this once again.]
   */
  
@@ -377,7 +393,7 @@ diff --git a/kernel/sched/pelt.c b/kernel/sched/pelt.c
 diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
 --- a/kernel/sched/sched.h
 +++ b/kernel/sched/sched.h
-@@ -1759,8 +1759,6 @@ enum numa_faults_stats {
+@@ -1779,8 +1779,6 @@ enum numa_faults_stats {
  };
  extern void sched_setnuma(struct task_struct *p, int node);
  extern int migrate_task_to(struct task_struct *p, int cpu);
@@ -386,7 +402,7 @@ diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
  extern void init_numa_balancing(unsigned long clone_flags, struct task_struct *p);
  #else
  static inline void
-@@ -1771,6 +1769,9 @@ init_numa_balancing(unsigned long clone_flags, struct task_struct *p)
+@@ -1791,6 +1789,9 @@ init_numa_balancing(unsigned long clone_flags, struct task_struct *p)
  
  #ifdef CONFIG_SMP
  
@@ -396,7 +412,7 @@ diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
  static inline void
  queue_balance_callback(struct rq *rq,
  		       struct balance_callback *head,
-@@ -2076,6 +2077,8 @@ static __always_inline bool static_branch_##name(struct static_key *key) \
+@@ -2097,6 +2098,8 @@ static __always_inline bool static_branch_##name(struct static_key *key) \
  #undef SCHED_FEAT
  
  extern struct static_key sched_feat_keys[__SCHED_FEAT_NR];
@@ -405,7 +421,7 @@ diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
  #define sched_feat(x) (static_branch_##x(&sched_feat_keys[__SCHED_FEAT_##x]))
  
  #else /* !CONFIG_JUMP_LABEL */
-@@ -2383,6 +2386,7 @@ static inline struct task_struct *get_push_task(struct rq *rq)
+@@ -2405,6 +2408,7 @@ static inline struct task_struct *get_push_task(struct rq *rq)
  
  extern int push_cpu_stop(void *arg);
  
