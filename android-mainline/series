@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream d68b4b6f307d1 Linux v6.5-4592-gd68b4b6f307d1
-# Matches android-mainline 3fff543645328 ("Merge d68b4b6f307d ("Merge tag 'mm-nonmm-stable-2023-08-28-22-48' of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm") into android-mainline")
+# Matches android-mainline b898575c704e0 ("ANDROID: GKI: Drop CONFIG_EMBEDDED from gki defconfigs")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
