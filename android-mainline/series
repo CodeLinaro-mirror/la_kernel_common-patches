@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream bd6c11bc43c49 Linux v6.5-3967-gbd6c11bc43c49
-# Matches android-mainline 0bc0301aedb6a ("Merge bd6c11bc43c4 ("Merge tag 'net-next-6.6' of git://git.kernel.org/pub/scm/linux/kernel/git/netdev/net-next") into android-mainline")
+# Applies onto upstream d68b4b6f307d1 Linux v6.5-4592-gd68b4b6f307d1
+# Matches android-mainline 3fff543645328 ("Merge d68b4b6f307d ("Merge tag 'mm-nonmm-stable-2023-08-28-22-48' of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch

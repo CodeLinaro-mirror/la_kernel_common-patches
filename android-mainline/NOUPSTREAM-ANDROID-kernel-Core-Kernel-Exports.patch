@@ -214,7 +214,7 @@ diff --git a/kernel/irq_work.c b/kernel/irq_work.c
 diff --git a/kernel/kthread.c b/kernel/kthread.c
 --- a/kernel/kthread.c
 +++ b/kernel/kthread.c
-@@ -542,6 +542,7 @@ void kthread_bind_mask(struct task_struct *p, const struct cpumask *mask)
+@@ -541,6 +541,7 @@ void kthread_bind_mask(struct task_struct *p, const struct cpumask *mask)
  {
  	__kthread_bind_mask(p, mask, TASK_UNINTERRUPTIBLE);
  }
@@ -225,7 +225,7 @@ diff --git a/kernel/kthread.c b/kernel/kthread.c
 diff --git a/kernel/pid.c b/kernel/pid.c
 --- a/kernel/pid.c
 +++ b/kernel/pid.c
-@@ -421,6 +421,7 @@ struct task_struct *find_task_by_vpid(pid_t vnr)
+@@ -424,6 +424,7 @@ struct task_struct *find_task_by_vpid(pid_t vnr)
  {
  	return find_task_by_pid_ns(vnr, task_active_pid_ns(current));
  }
