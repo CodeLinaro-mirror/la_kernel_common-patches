@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream d68b4b6f307d1 Linux v6.5-4592-gd68b4b6f307d1
-# Matches android-mainline b898575c704e0 ("ANDROID: GKI: Drop CONFIG_EMBEDDED from gki defconfigs")
+# Applies onto upstream daa22f5a78c27 Linux v6.5-4609-gdaa22f5a78c27
+# Matches android-mainline fa56173411a82 ("Merge daa22f5a78c2 ("Merge tag 'modules-6.6-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/mcgrof/linux") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
