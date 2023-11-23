@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream e2c874f999f07 Linux v6.5-9445-ge2c874f999f07
-# Matches android-mainline 92cf42e60a16d ("Merge e2c874f999f0 ("Merge tag 'platform-drivers-x86-v6.6-1' of git://git.kernel.org/pub/scm/linux/kernel/git/pdx86/platform-drivers-x86") into android-mainline")
+# Matches android-mainline 64d0ed8425084 ("ANDROID: sched: Export sched_domains_mutex for lockdep")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
