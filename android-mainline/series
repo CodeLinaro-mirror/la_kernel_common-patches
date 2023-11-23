@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 1c9f8dff62d85 Linux v6.5-10198-g1c9f8dff62d85
-# Matches android-mainline 6f8de8407b732 ("ANDROID: GKI: fix rockpi4 build (rk8xx-core.ko)")
+# Matches android-mainline ec0b9c28afb08 ("ANDROID: GKI: Enable CONFIG_CFI_CLANG for RISC-V")
 # Status: Untested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -39,6 +39,7 @@ FROMLIST-riscv-signal-fix-sigaltstack-frame-size-checking.patch
 FROMLIST-Revert-fuse-Apply-flags2-only-when-userspace-set-the-FUSE_INIT_EXT.patch
 FROMGIT-bpf-Fix-BTF_ID-symbol-generation-collision.patch
 UPSTREAM-Linux-6.6-rc1.patch
+UPSTREAM-Revert-dma-contiguous-check-for-memory-region-overlap.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 ANDROID-binder-fold-common-setup-of-node_prio.patch

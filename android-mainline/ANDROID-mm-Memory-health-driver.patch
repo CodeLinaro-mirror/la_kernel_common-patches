@@ -20,9 +20,9 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  .../ABI/testing/procfs-driver-memhealth       |  28 ++
  drivers/android/Kconfig                       |  12 +
  drivers/android/Makefile                      |   1 +
- drivers/android/memhealth.c                   | 317 ++++++++++++++++++
+ drivers/android/memhealth.c                   | 323 ++++++++++++++++++
  mm/oom_kill.c                                 |   6 +
- 5 files changed, 364 insertions(+)
+ 5 files changed, 370 insertions(+)
  create mode 100644 Documentation/ABI/testing/procfs-driver-memhealth
  create mode 100644 drivers/android/memhealth.c
 
@@ -91,7 +91,7 @@ diff --git a/drivers/android/memhealth.c b/drivers/android/memhealth.c
 new file mode 100644
 --- /dev/null
 +++ b/drivers/android/memhealth.c
-@@ -0,0 +1,317 @@
+@@ -0,0 +1,323 @@
 +// SPDX-License-Identifier: GPL-2.0
 +/*
 + * Copyright (C) 2023 Google, Inc.
@@ -192,6 +192,11 @@ new file mode 100644
 +	 * prevent blocking while allocating for the new node
 +	 */
 +	new_node = kmalloc(sizeof(*new_node), GFP_ATOMIC);
++	if (!new_node) {
++		pr_err("memhealth failed to create new oom node for pid %d\n", pid);
++		ret = -ENOMEM;
++		goto err_create_oom_node;
++	}
 +
 +	pid_struct = find_get_pid(pid);
 +	if (!pid_struct) {
@@ -253,6 +258,7 @@ new file mode 100644
 +err_get_task:
 +err_get_pid:
 +	kfree(new_node);
++err_create_oom_node:
 +	return ret;
 +}
 +
