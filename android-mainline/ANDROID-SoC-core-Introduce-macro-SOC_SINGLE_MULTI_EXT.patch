@@ -46,7 +46,7 @@ diff --git a/include/sound/soc.h b/include/sound/soc.h
  
  enum snd_soc_trigger_order {
  						/* start			stop		     */
-@@ -1191,6 +1201,11 @@ struct soc_mreg_control {
+@@ -1192,6 +1202,11 @@ struct soc_mreg_control {
  	unsigned int regbase, regcount, nbits, invert;
  };
  
@@ -61,7 +61,7 @@ diff --git a/include/sound/soc.h b/include/sound/soc.h
 diff --git a/sound/soc/soc-core.c b/sound/soc/soc-core.c
 --- a/sound/soc/soc-core.c
 +++ b/sound/soc/soc-core.c
-@@ -3259,6 +3259,39 @@ int snd_soc_get_dai_id(struct device_node *ep)
+@@ -3356,6 +3356,39 @@ int snd_soc_get_dai_id(struct device_node *ep)
  }
  EXPORT_SYMBOL_GPL(snd_soc_get_dai_id);
  

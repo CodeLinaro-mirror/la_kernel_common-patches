@@ -47,7 +47,7 @@ diff --git a/drivers/clk/qcom/dispcc-sdm845.c b/drivers/clk/qcom/dispcc-sdm845.c
 diff --git a/drivers/clk/qcom/gcc-msm8998.c b/drivers/clk/qcom/gcc-msm8998.c
 --- a/drivers/clk/qcom/gcc-msm8998.c
 +++ b/drivers/clk/qcom/gcc-msm8998.c
-@@ -3249,6 +3249,7 @@ static struct platform_driver gcc_msm8998_driver = {
+@@ -3306,6 +3306,7 @@ static struct platform_driver gcc_msm8998_driver = {
  	.driver		= {
  		.name	= "gcc-msm8998",
  		.of_match_table = gcc_msm8998_match_table,
@@ -58,7 +58,7 @@ diff --git a/drivers/clk/qcom/gcc-msm8998.c b/drivers/clk/qcom/gcc-msm8998.c
 diff --git a/drivers/clk/qcom/gcc-sdm845.c b/drivers/clk/qcom/gcc-sdm845.c
 --- a/drivers/clk/qcom/gcc-sdm845.c
 +++ b/drivers/clk/qcom/gcc-sdm845.c
-@@ -4020,6 +4020,7 @@ static struct platform_driver gcc_sdm845_driver = {
+@@ -4019,6 +4019,7 @@ static struct platform_driver gcc_sdm845_driver = {
  	.driver		= {
  		.name	= "gcc-sdm845",
  		.of_match_table = gcc_sdm845_match_table,

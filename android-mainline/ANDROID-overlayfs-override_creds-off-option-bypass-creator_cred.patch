@@ -43,7 +43,7 @@ Signed-off-by: Mark Salyzyn <salyzyn@android.com>
 Signed-off-by: Daniel Rosenberg <drosen@google.com>
 Test: adb-remount-test.sh
 ---
- Documentation/filesystems/overlayfs.rst | 26 ++++++++++++++++++++++-
+ Documentation/filesystems/overlayfs.rst | 24 +++++++++++++++++++++
  fs/overlayfs/copy_up.c                  |  2 +-
  fs/overlayfs/dir.c                      | 17 ++++++++-------
  fs/overlayfs/file.c                     | 27 ++++++++++++------------
@@ -54,20 +54,11 @@ Test: adb-remount-test.sh
  fs/overlayfs/params.c                   | 10 +++++++++
  fs/overlayfs/readdir.c                  |  8 +++----
  fs/overlayfs/util.c                     | 13 ++++++++++--
- 11 files changed, 95 insertions(+), 46 deletions(-)
+ 11 files changed, 94 insertions(+), 45 deletions(-)
 
 diff --git a/Documentation/filesystems/overlayfs.rst b/Documentation/filesystems/overlayfs.rst
 --- a/Documentation/filesystems/overlayfs.rst
 +++ b/Documentation/filesystems/overlayfs.rst
-@@ -195,7 +195,7 @@ handle it in two different ways:
- 
- 1. return EXDEV error: this error is returned by rename(2) when trying to
-    move a file or directory across filesystem boundaries.  Hence
--   applications are usually prepared to hande this error (mv(1) for example
-+   applications are usually prepared to handle this error (mv(1) for example
-    recursively copies the directory tree).  This is the default behavior.
- 
- 2. If the "redirect_dir" feature is enabled, then the directory will be
 @@ -323,6 +323,30 @@ and
  The resulting access permissions should be the same.  The difference is in
  the time of copy (on-demand vs. up-front).
@@ -102,7 +93,7 @@ diff --git a/Documentation/filesystems/overlayfs.rst b/Documentation/filesystems
 diff --git a/fs/overlayfs/copy_up.c b/fs/overlayfs/copy_up.c
 --- a/fs/overlayfs/copy_up.c
 +++ b/fs/overlayfs/copy_up.c
-@@ -1107,7 +1107,7 @@ static int ovl_copy_up_flags(struct dentry *dentry, int flags)
+@@ -1147,7 +1147,7 @@ static int ovl_copy_up_flags(struct dentry *dentry, int flags)
  		dput(parent);
  		dput(next);
  	}
@@ -429,7 +420,7 @@ diff --git a/fs/overlayfs/inode.c b/fs/overlayfs/inode.c
 diff --git a/fs/overlayfs/namei.c b/fs/overlayfs/namei.c
 --- a/fs/overlayfs/namei.c
 +++ b/fs/overlayfs/namei.c
-@@ -915,7 +915,7 @@ int ovl_maybe_lookup_lowerdata(struct dentry *dentry)
+@@ -966,7 +966,7 @@ static int ovl_maybe_lookup_lowerdata(struct dentry *dentry)
  
  	old_cred = ovl_override_creds(dentry->d_sb);
  	err = ovl_lookup_data_layers(dentry, redirect, &datapath);
@@ -438,7 +429,7 @@ diff --git a/fs/overlayfs/namei.c b/fs/overlayfs/namei.c
  	if (err)
  		goto out_err;
  
-@@ -1240,7 +1240,7 @@ struct dentry *ovl_lookup(struct inode *dir, struct dentry *dentry,
+@@ -1311,7 +1311,7 @@ struct dentry *ovl_lookup(struct inode *dir, struct dentry *dentry,
  
  	ovl_dentry_init_reval(dentry, upperdentry, OVL_I_E(inode));
  
@@ -447,7 +438,7 @@ diff --git a/fs/overlayfs/namei.c b/fs/overlayfs/namei.c
  	if (origin_path) {
  		dput(origin_path->dentry);
  		kfree(origin_path);
-@@ -1264,7 +1264,7 @@ struct dentry *ovl_lookup(struct inode *dir, struct dentry *dentry,
+@@ -1335,7 +1335,7 @@ struct dentry *ovl_lookup(struct inode *dir, struct dentry *dentry,
  	kfree(upperredirect);
  out:
  	kfree(d.redirect);
@@ -456,7 +447,7 @@ diff --git a/fs/overlayfs/namei.c b/fs/overlayfs/namei.c
  	return ERR_PTR(err);
  }
  
-@@ -1317,7 +1317,7 @@ bool ovl_lower_positive(struct dentry *dentry)
+@@ -1388,7 +1388,7 @@ bool ovl_lower_positive(struct dentry *dentry)
  			dput(this);
  		}
  	}
@@ -468,7 +459,7 @@ diff --git a/fs/overlayfs/namei.c b/fs/overlayfs/namei.c
 diff --git a/fs/overlayfs/overlayfs.h b/fs/overlayfs/overlayfs.h
 --- a/fs/overlayfs/overlayfs.h
 +++ b/fs/overlayfs/overlayfs.h
-@@ -365,6 +365,7 @@ int ovl_want_write(struct dentry *dentry);
+@@ -402,6 +402,7 @@ int ovl_want_write(struct dentry *dentry);
  void ovl_drop_write(struct dentry *dentry);
  struct dentry *ovl_workdir(struct dentry *dentry);
  const struct cred *ovl_override_creds(struct super_block *sb);
@@ -479,7 +470,7 @@ diff --git a/fs/overlayfs/overlayfs.h b/fs/overlayfs/overlayfs.h
 diff --git a/fs/overlayfs/ovl_entry.h b/fs/overlayfs/ovl_entry.h
 --- a/fs/overlayfs/ovl_entry.h
 +++ b/fs/overlayfs/ovl_entry.h
-@@ -17,6 +17,7 @@ struct ovl_config {
+@@ -18,6 +18,7 @@ struct ovl_config {
  	bool metacopy;
  	bool userxattr;
  	bool ovl_volatile;
@@ -502,23 +493,23 @@ diff --git a/fs/overlayfs/params.c b/fs/overlayfs/params.c
  enum {
  	Opt_lowerdir,
  	Opt_upperdir,
-@@ -56,6 +61,7 @@ enum {
- 	Opt_xino,
+@@ -57,6 +62,7 @@ enum {
  	Opt_metacopy,
+ 	Opt_verity,
  	Opt_volatile,
 +	Opt_override_creds,
  };
  
  static const struct constant_table ovl_parameter_bool[] = {
-@@ -117,6 +123,7 @@ const struct fs_parameter_spec ovl_parameter_spec[] = {
- 	fsparam_enum("xino",                Opt_xino, ovl_parameter_xino),
+@@ -154,6 +160,7 @@ const struct fs_parameter_spec ovl_parameter_spec[] = {
  	fsparam_enum("metacopy",            Opt_metacopy, ovl_parameter_bool),
+ 	fsparam_enum("verity",              Opt_verity, ovl_parameter_verity),
  	fsparam_flag("volatile",            Opt_volatile),
 +	fsparam_enum("override_creds",      Opt_override_creds, ovl_parameter_bool),
  	{}
  };
  
-@@ -578,6 +585,9 @@ static int ovl_parse_param(struct fs_context *fc, struct fs_parameter *param)
+@@ -618,6 +625,9 @@ static int ovl_parse_param(struct fs_context *fc, struct fs_parameter *param)
  	case Opt_userxattr:
  		config->userxattr = true;
  		break;
@@ -570,9 +561,9 @@ diff --git a/fs/overlayfs/readdir.c b/fs/overlayfs/readdir.c
 diff --git a/fs/overlayfs/util.c b/fs/overlayfs/util.c
 --- a/fs/overlayfs/util.c
 +++ b/fs/overlayfs/util.c
-@@ -38,9 +38,18 @@ const struct cred *ovl_override_creds(struct super_block *sb)
+@@ -39,9 +39,18 @@ const struct cred *ovl_override_creds(struct super_block *sb)
  {
- 	struct ovl_fs *ofs = sb->s_fs_info;
+ 	struct ovl_fs *ofs = OVL_FS(sb);
  
 +	if (!ofs->config.override_creds)
 +		return NULL;
@@ -589,7 +580,7 @@ diff --git a/fs/overlayfs/util.c b/fs/overlayfs/util.c
  /*
   * Check if underlying fs supports file handles and try to determine encoding
   * type, in order to deduce maximum inode number used by fs.
-@@ -1011,7 +1020,7 @@ int ovl_nlink_start(struct dentry *dentry)
+@@ -1073,7 +1082,7 @@ int ovl_nlink_start(struct dentry *dentry)
  	 * value relative to the upper inode nlink in an upper inode xattr.
  	 */
  	err = ovl_set_nlink_upper(dentry);
@@ -598,7 +589,7 @@ diff --git a/fs/overlayfs/util.c b/fs/overlayfs/util.c
  
  out:
  	if (err)
-@@ -1029,7 +1038,7 @@ void ovl_nlink_end(struct dentry *dentry)
+@@ -1091,7 +1100,7 @@ void ovl_nlink_end(struct dentry *dentry)
  
  		old_cred = ovl_override_creds(dentry->d_sb);
  		ovl_cleanup_index(dentry);

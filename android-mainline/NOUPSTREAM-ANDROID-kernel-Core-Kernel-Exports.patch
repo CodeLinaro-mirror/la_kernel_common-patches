@@ -501,14 +501,14 @@ diff --git a/kernel/time/tick-sched.c b/kernel/time/tick-sched.c
 diff --git a/kernel/time/time.c b/kernel/time/time.c
 --- a/kernel/time/time.c
 +++ b/kernel/time/time.c
-@@ -686,6 +686,7 @@ u64 nsec_to_clock_t(u64 x)
+@@ -745,6 +745,7 @@ u64 nsec_to_clock_t(u64 x)
  	return div_u64(x * 9, (9ull * NSEC_PER_SEC + (USER_HZ / 2)) / USER_HZ);
  #endif
  }
 +EXPORT_SYMBOL_GPL(nsec_to_clock_t);
  
- u64 jiffies64_to_nsecs(u64 j)
- {
+ /**
+  * jiffies64_to_nsecs - Convert jiffies64 to nanoseconds
 diff --git a/kernel/trace/power-traces.c b/kernel/trace/power-traces.c
 --- a/kernel/trace/power-traces.c
 +++ b/kernel/trace/power-traces.c
