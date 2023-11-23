@@ -2,8 +2,8 @@
 # android-mainline patches
 #
 # Applies onto upstream 1c9f8dff62d85 Linux v6.5-10198-g1c9f8dff62d85
-# Matches android-mainline c5ca38cec0359 ("Merge 1c9f8dff62d8 ("Merge tag 'char-misc-6.6-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/gregkh/char-misc") into android-mainline")
-# Status: Tested
+# Matches android-mainline 6f8de8407b732 ("ANDROID: GKI: fix rockpi4 build (rk8xx-core.ko)")
+# Status: Untested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch

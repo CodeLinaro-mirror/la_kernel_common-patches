@@ -13,7 +13,7 @@ Signed-off-by: Lee Jones <lee.jones@linaro.org>
 Change-Id: I273c3968b70daaf60fd01106fb388475a8645c97
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
- BUILD.bazel                       |  4 ++--
+ BUILD.bazel                       |  5 ++--
  build.config.aarch64              | 16 +++++++++++++
  build.config.allmodconfig         | 18 +++++++++++++++
  build.config.allmodconfig.aarch64 |  4 ++++
@@ -41,7 +41,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  build.config.riscv64              | 14 ++++++++++++
  build.config.rockpi4              | 18 +++++++++++++++
  build.config.x86_64               | 16 +++++++++++++
- 28 files changed, 330 insertions(+), 2 deletions(-)
+ 28 files changed, 331 insertions(+), 2 deletions(-)
  create mode 100644 build.config.aarch64
  create mode 100644 build.config.allmodconfig
  create mode 100644 build.config.allmodconfig.aarch64
@@ -98,6 +98,14 @@ diff --git a/BUILD.bazel b/BUILD.bazel
      "drivers/soc/qcom/smem.ko",
      "drivers/soc/qcom/smp2p.ko",
      "drivers/soc/qcom/smsm.ko",
+@@ -399,6 +399,7 @@ _ROCKPI4_MODULE_OUTS = [
+     "drivers/iio/adc/rockchip_saradc.ko",
+     "drivers/iio/buffer/industrialio-triggered-buffer.ko",
+     "drivers/iio/buffer/kfifo_buf.ko",
++    "drivers/mfd/rk8xx-core.ko",
+     "drivers/mfd/rk8xx-i2c.ko",
+     "drivers/mfd/rk8xx-spi.ko",
+     "drivers/mmc/core/pwrseq_simple.ko",
 diff --git a/build.config.aarch64 b/build.config.aarch64
 new file mode 100644
 --- /dev/null
