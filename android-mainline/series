@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream e2c874f999f07 Linux v6.5-9445-ge2c874f999f07
-# Matches android-mainline 64d0ed8425084 ("ANDROID: sched: Export sched_domains_mutex for lockdep")
+# Applies onto upstream 51e7accbe8ab5 Linux v6.5-9604-g51e7accbe8ab5
+# Matches android-mainline e0c0d62c51f20 ("Merge 51e7accbe8ab ("Merge tag 'usb-6.6-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/gregkh/usb") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch

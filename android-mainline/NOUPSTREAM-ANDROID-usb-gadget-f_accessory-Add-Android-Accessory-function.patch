@@ -62,7 +62,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 diff --git a/drivers/usb/gadget/Kconfig b/drivers/usb/gadget/Kconfig
 --- a/drivers/usb/gadget/Kconfig
 +++ b/drivers/usb/gadget/Kconfig
-@@ -217,6 +217,9 @@ config USB_F_PRINTER
+@@ -220,6 +220,9 @@ config USB_F_PRINTER
  config USB_F_TCM
  	tristate
  
@@ -72,7 +72,7 @@ diff --git a/drivers/usb/gadget/Kconfig b/drivers/usb/gadget/Kconfig
  # this first set of drivers all depend on bulk-capable hardware.
  
  config USB_CONFIGFS
-@@ -380,6 +383,14 @@ config USB_CONFIGFS_F_FS
+@@ -383,6 +386,14 @@ config USB_CONFIGFS_F_FS
  	  implemented in kernel space (for instance Ethernet, serial or
  	  mass storage) and other are implemented in user space.
  
@@ -111,7 +111,7 @@ diff --git a/drivers/usb/gadget/configfs.c b/drivers/usb/gadget/configfs.c
 diff --git a/drivers/usb/gadget/function/Makefile b/drivers/usb/gadget/function/Makefile
 --- a/drivers/usb/gadget/function/Makefile
 +++ b/drivers/usb/gadget/function/Makefile
-@@ -50,3 +50,5 @@ usb_f_printer-y			:= f_printer.o
+@@ -52,3 +52,5 @@ usb_f_printer-y			:= f_printer.o
  obj-$(CONFIG_USB_F_PRINTER)	+= usb_f_printer.o
  usb_f_tcm-y			:= f_tcm.o
  obj-$(CONFIG_USB_F_TCM)		+= usb_f_tcm.o

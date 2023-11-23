@@ -40,7 +40,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 diff --git a/drivers/usb/gadget/Kconfig b/drivers/usb/gadget/Kconfig
 --- a/drivers/usb/gadget/Kconfig
 +++ b/drivers/usb/gadget/Kconfig
-@@ -231,6 +231,14 @@ config USB_CONFIGFS
+@@ -234,6 +234,14 @@ config USB_CONFIGFS
  	  appropriate symbolic links.
  	  For more information see Documentation/usb/gadget_configfs.rst.
  
@@ -414,7 +414,7 @@ diff --git a/drivers/usb/gadget/configfs.c b/drivers/usb/gadget/configfs.c
 diff --git a/include/linux/usb/composite.h b/include/linux/usb/composite.h
 --- a/include/linux/usb/composite.h
 +++ b/include/linux/usb/composite.h
-@@ -598,6 +598,7 @@ struct usb_function_instance {
+@@ -575,6 +575,7 @@ struct usb_function_instance {
  	struct config_group group;
  	struct list_head cfs_list;
  	struct usb_function_driver *fd;
