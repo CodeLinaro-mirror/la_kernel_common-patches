@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 1c9f8dff62d85 Linux v6.5-10198-g1c9f8dff62d85
-# Matches android-mainline ec0b9c28afb08 ("ANDROID: GKI: Enable CONFIG_CFI_CLANG for RISC-V")
+# Matches android-mainline 3420cae8dda2f ("ANDROID: Revert "usb: typec: tcpm: not sink vbus if operational current is 0mA"")
 # Status: Untested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -15,6 +15,7 @@ ANDROID-Revert-io_uring-remove-the-mode-variable-in-io_file_get_flags.patch
 ANDROID-Revert-io_uring-remove-__io_file_supports_nowait.patch
 ANDROID-Revert-io_uring-rely-solely-on-FMODE_NOWAIT.patch
 ANDROID-Revert-cpuidle-dt-Push-RCU-idle-into-driver.patch
+ANDROID-Revert-usb-typec-tcpm-not-sink-vbus-if-operational-current-is-0mA.patch
 _____ANNOTATION-pending-upstream_____.patch
 FROMLIST-fs-Generic-function-to-convert-iocb-to-rw-flags.patch
 UPSTREAM-fuse-fix-matching-of-FUSE_DEV_IOC_CLONE-command.patch
