@@ -13,16 +13,16 @@ Signed-off-by: Lee Jones <lee.jones@linaro.org>
 Change-Id: I273c3968b70daaf60fd01106fb388475a8645c97
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
- BUILD.bazel                                   | 105 +++++++++++++++++-
- abi.bzl                                       |  74 ++++++++++++
+ BUILD.bazel                                   | 116 +++++++++++++++++-
+ abi.bzl                                       |  74 +++++++++++
  build.config.aarch64                          |  16 +++
  build.config.allmodconfig                     |  18 +++
  build.config.allmodconfig.aarch64             |   4 +
  build.config.allmodconfig.arm                 |   4 +
  build.config.allmodconfig.x86_64              |   4 +
- build.config.amlogic                          |  38 +++++++
- build.config.arm                              |  13 +++
- build.config.common                           |  20 ++++
+ build.config.amlogic                          |  38 ++++++
+ build.config.arm                              |  13 ++
+ build.config.common                           |  20 +++
  build.config.constants                        |   5 +
  build.config.db845c                           |  14 +++
  build.config.gki                              |   2 +
@@ -32,7 +32,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  build.config.gki_kasan                        |  22 ++++
  build.config.gki_kasan.aarch64                |   3 +
  build.config.gki_kasan.x86_64                 |   4 +
- build.config.gki_kprobes                      |  20 ++++
+ build.config.gki_kprobes                      |  20 +++
  build.config.gki_kprobes.aarch64              |   4 +
  build.config.gki_kprobes.x86_64               |   4 +
  build.config.khwasan                          |  17 +++
@@ -44,7 +44,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  build.config.x86_64                           |  16 +++
  .../selftests/android/config_arm64.xml        |  29 +++++
  .../selftests/android/config_x86_64.xml       |  29 +++++
- 31 files changed, 563 insertions(+), 2 deletions(-)
+ 31 files changed, 574 insertions(+), 2 deletions(-)
  create mode 100644 abi.bzl
  create mode 100644 build.config.aarch64
  create mode 100644 build.config.allmodconfig
@@ -127,7 +127,23 @@ diff --git a/BUILD.bazel b/BUILD.bazel
      "drivers/soc/qcom/smem.ko",
      "drivers/soc/qcom/smp2p.ko",
      "drivers/soc/qcom/smsm.ko",
-@@ -399,6 +403,7 @@ _ROCKPI4_MODULE_OUTS = [
+@@ -301,6 +305,7 @@ _DB845C_WATCHDOG_MODULE_OUTS = [
+ 
+ kernel_build(
+     name = "db845c_no_kgdb",
++    srcs = [":kernel_aarch64_sources"],
+     outs = [
+         "arch/arm64/boot/dts/qcom/qrb5165-rb5.dtb",
+         "arch/arm64/boot/dts/qcom/sdm845-db845c.dtb",
+@@ -321,6 +326,7 @@ kernel_build(
+ 
+ kernel_build(
+     name = "db845c_with_kgdb",
++    srcs = [":kernel_aarch64_sources"],
+     outs = [
+         "arch/arm64/boot/dts/qcom/qrb5165-rb5.dtb",
+         "arch/arm64/boot/dts/qcom/sdm845-db845c.dtb",
+@@ -399,6 +405,7 @@ _ROCKPI4_MODULE_OUTS = [
      "drivers/iio/adc/rockchip_saradc.ko",
      "drivers/iio/buffer/industrialio-triggered-buffer.ko",
      "drivers/iio/buffer/kfifo_buf.ko",
@@ -135,7 +151,72 @@ diff --git a/BUILD.bazel b/BUILD.bazel
      "drivers/mfd/rk8xx-i2c.ko",
      "drivers/mfd/rk8xx-spi.ko",
      "drivers/mmc/core/pwrseq_simple.ko",
-@@ -826,3 +831,99 @@ ddk_headers(
+@@ -441,6 +448,7 @@ _ROCKPI4_WATCHDOG_MODULE_OUTS = [
+ # TODO(b/258259749): Convert rockpi4 to mixed build
+ kernel_build(
+     name = "rockpi4_no_kgdb",
++    srcs = [":kernel_aarch64_sources"],
+     outs = [
+         "Image",
+         "System.map",
+@@ -464,6 +472,7 @@ kernel_build(
+ # TODO(b/258259749): Convert rockpi4 to mixed build
+ kernel_build(
+     name = "rockpi4_with_kgdb",
++    srcs = [":kernel_aarch64_sources"],
+     outs = [
+         "Image",
+         "System.map",
+@@ -524,6 +533,7 @@ copy_to_dist_dir(
+ # tools/bazel build --allow_undeclared_modules //common:kernel_aarch64_allmodconfig
+ kernel_build(
+     name = "kernel_aarch64_allmodconfig",
++    srcs = [":kernel_aarch64_sources"],
+     # Hack to actually check the build.
+     # Otherwise, Bazel thinks that there are no output files, and skip building.
+     outs = [".config"],
+@@ -534,6 +544,7 @@ kernel_build(
+ # tools/bazel build --allow_undeclared_modules //common:kernel_x86_64_allmodconfig
+ kernel_build(
+     name = "kernel_x86_64_allmodconfig",
++    srcs = [":kernel_x86_64_sources"],
+     # Hack to actually check the build.
+     # Otherwise, Bazel thinks that there are no output files, and skip building.
+     outs = [".config"],
+@@ -545,6 +556,8 @@ kernel_build(
+ # tools/bazel build --allow_undeclared_modules //common:kernel_arm_allmodconfig
+ kernel_build(
+     name = "kernel_arm_allmodconfig",
++    # We don't have an arm-specific source list, so use the common one.
++    srcs = [":common_kernel_sources"],
+     # Hack to actually check the build.
+     # Otherwise, Bazel thinks that there are no output files, and skip building.
+     outs = [".config"],
+@@ -583,6 +596,7 @@ _KUNIT_CLK_MODULES = [
+ 
+ kernel_build(
+     name = "kunit_aarch64",
++    srcs = [":kernel_aarch64_sources"],
+     outs = [],
+     arch = "arm64",
+     base_kernel = ":kernel_aarch64",
+@@ -605,6 +619,7 @@ copy_to_dist_dir(
+ 
+ kernel_build(
+     name = "kunit_x86_64",
++    srcs = [":kernel_x86_64_sources"],
+     outs = [],
+     arch = "x86_64",
+     base_kernel = ":kernel_x86_64",
+@@ -627,6 +642,7 @@ copy_to_dist_dir(
+ 
+ kernel_build(
+     name = "kunit_riscv64",
++    srcs = [":kernel_riscv64_sources"],
+     outs = [],
+     arch = "riscv64",
+     base_kernel = ":kernel_riscv64",
+@@ -826,3 +842,99 @@ ddk_headers(
      includes = [],
      visibility = ["//visibility:private"],
  )

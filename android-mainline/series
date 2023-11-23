@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 1c9f8dff62d85 Linux v6.5-10198-g1c9f8dff62d85
-# Matches android-mainline 3420cae8dda2f ("ANDROID: Revert "usb: typec: tcpm: not sink vbus if operational current is 0mA"")
+# Matches android-mainline dd0992425ebc0 ("ANDROID: don't glob() multiple times.")
 # Status: Untested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
