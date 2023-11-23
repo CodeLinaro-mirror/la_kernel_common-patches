@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream e7e9423db4594 Linux v6.5-9100-ge7e9423db4594
-# Matches android-mainline ea2c5c741ff8e ("Merge e7e9423db459 ("Merge tag 'v6.6-vfs.super.fixes.2' of git://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs") into android-mainline")
+# Matches android-mainline 068c18fd7ea34 ("ANDROID: GKI: fix db845c build (move power-domain drivers)")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
