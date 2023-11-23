@@ -54,7 +54,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 diff --git a/include/linux/perf_event.h b/include/linux/perf_event.h
 --- a/include/linux/perf_event.h
 +++ b/include/linux/perf_event.h
-@@ -1491,22 +1491,40 @@ extern void perf_event_bpf_event(struct bpf_prog *prog,
+@@ -1492,22 +1492,40 @@ extern void perf_event_bpf_event(struct bpf_prog *prog,
  
  #ifdef CONFIG_GUEST_PERF_EVENTS
  extern struct perf_guest_info_callbacks __rcu *perf_guest_cbs;
