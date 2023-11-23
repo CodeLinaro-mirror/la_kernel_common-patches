@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream e7e9423db4594 Linux v6.5-9100-ge7e9423db4594
-# Matches android-mainline 068c18fd7ea34 ("ANDROID: GKI: fix db845c build (move power-domain drivers)")
+# Applies onto upstream 659b3613fc635 Linux v6.5-9118-g659b3613fc635
+# Matches android-mainline 7f478b04c35ab ("Merge 659b3613fc63 ("Merge tag 'dlm-6.6' of git://git.kernel.org/pub/scm/linux/kernel/git/teigland/linux-dlm") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
