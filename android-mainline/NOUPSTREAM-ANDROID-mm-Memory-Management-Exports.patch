@@ -47,7 +47,7 @@ diff --git a/mm/cma.c b/mm/cma.c
  
  static unsigned long cma_bitmap_aligned_mask(const struct cma *cma,
  					     unsigned int align_order)
-@@ -547,6 +549,7 @@ struct page *cma_alloc(struct cma *cma, unsigned long count,
+@@ -551,6 +553,7 @@ struct page *cma_alloc(struct cma *cma, unsigned long count,
  
  	return page;
  }
@@ -55,7 +55,7 @@ diff --git a/mm/cma.c b/mm/cma.c
  
  bool cma_pages_valid(struct cma *cma, const struct page *pages,
  		     unsigned long count)
-@@ -597,6 +600,7 @@ bool cma_release(struct cma *cma, const struct page *pages,
+@@ -601,6 +604,7 @@ bool cma_release(struct cma *cma, const struct page *pages,
  
  	return true;
  }
@@ -63,7 +63,7 @@ diff --git a/mm/cma.c b/mm/cma.c
  
  int cma_for_each_area(int (*it)(struct cma *cma, void *data), void *data)
  {
-@@ -611,3 +615,4 @@ int cma_for_each_area(int (*it)(struct cma *cma, void *data), void *data)
+@@ -615,3 +619,4 @@ int cma_for_each_area(int (*it)(struct cma *cma, void *data), void *data)
  
  	return 0;
  }

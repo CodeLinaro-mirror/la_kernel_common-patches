@@ -135,7 +135,7 @@ diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
 diff --git a/kernel/dma/contiguous.c b/kernel/dma/contiguous.c
 --- a/kernel/dma/contiguous.c
 +++ b/kernel/dma/contiguous.c
-@@ -58,6 +58,7 @@
+@@ -59,6 +59,7 @@
  #endif
  
  struct cma *dma_contiguous_default_area;
