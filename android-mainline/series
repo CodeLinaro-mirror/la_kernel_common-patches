@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 68cf01760bc08 Linux v6.5-1960-g68cf01760bc08
-# Matches android-mainline 0bc09600fbb54 ("UPSTREAM: Linux 6.6-rc1")
+# Applies onto upstream bd6c11bc43c49 Linux v6.5-3967-gbd6c11bc43c49
+# Matches android-mainline 0bc0301aedb6a ("Merge bd6c11bc43c4 ("Merge tag 'net-next-6.6' of git://git.kernel.org/pub/scm/linux/kernel/git/netdev/net-next") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
