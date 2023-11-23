@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 68cf01760bc08 Linux v6.5-1960-g68cf01760bc08
-# Matches android-mainline ebdd06a2e36f6 ("Merge 68cf01760bc0 ("Merge tag 'v6.6-p1' of git://git.kernel.org/pub/scm/linux/kernel/git/herbert/crypto-2.6") into android-mainline")
+# Matches android-mainline 0bc09600fbb54 ("UPSTREAM: Linux 6.6-rc1")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -38,6 +38,9 @@ FROMLIST-kheaders-dereferences-the-source-tree.patch
 FROMLIST-riscv-signal-fix-sigaltstack-frame-size-checking.patch
 FROMLIST-Revert-fuse-Apply-flags2-only-when-userspace-set-the-FUSE_INIT_EXT.patch
 FROMGIT-bpf-Fix-BTF_ID-symbol-generation-collision.patch
+UPSTREAM-firmware-arm_scmi-Harden-perf-domain-info-access.patch
+UPSTREAM-firmware-arm_scmi-Add-v3.2-perf-level-indexing-mode-support.patch
+UPSTREAM-Linux-6.6-rc1.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 ANDROID-binder-fold-common-setup-of-node_prio.patch
