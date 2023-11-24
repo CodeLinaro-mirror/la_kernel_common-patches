@@ -35,7 +35,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 diff --git a/scripts/Makefile.modinst b/scripts/Makefile.modinst
 --- a/scripts/Makefile.modinst
 +++ b/scripts/Makefile.modinst
-@@ -27,6 +27,10 @@ suffix-$(CONFIG_MODULE_COMPRESS_XZ)	:= .xz
+@@ -56,6 +56,10 @@ suffix-$(CONFIG_MODULE_COMPRESS_XZ)	:= .xz
  suffix-$(CONFIG_MODULE_COMPRESS_ZSTD)	:= .zst
  
  modules := $(patsubst $(extmod_prefix)%.o, $(dst)/%.ko$(suffix-y), $(modules))
@@ -43,10 +43,10 @@ diff --git a/scripts/Makefile.modinst b/scripts/Makefile.modinst
 +extmod_suffix := $(shell echo "${KBUILD_EXTMOD}" | md5sum | cut -d " " -f 1)
 +modules += $(dst)/modules.order.$(extmod_suffix)
 +endif
+ install-$(CONFIG_MODULES) += $(modules)
  
- __modinst: $(modules)
- 	@:
-@@ -86,6 +90,14 @@ $(dst)/%.ko: $(extmod_prefix)%.ko FORCE
+ __modinst: $(install-y)
+@@ -120,6 +124,14 @@ $(dst)/%.ko: $(extmod_prefix)%.ko FORCE
  	$(call cmd,strip)
  	$(call cmd,sign)
  
@@ -58,6 +58,6 @@ diff --git a/scripts/Makefile.modinst b/scripts/Makefile.modinst
 +	     -i $@
 +endif
 +
- else
+ ifdef CONFIG_MODULES
+ __modinst: depmod
  
- $(dst)/%.ko: FORCE

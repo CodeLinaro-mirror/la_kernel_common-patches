@@ -35,7 +35,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 diff --git a/fs/fuse/file.c b/fs/fuse/file.c
 --- a/fs/fuse/file.c
 +++ b/fs/fuse/file.c
-@@ -2489,6 +2489,9 @@ static int fuse_file_mmap(struct file *file, struct vm_area_struct *vma)
+@@ -2470,6 +2470,9 @@ static int fuse_file_mmap(struct file *file, struct vm_area_struct *vma)
  	if (FUSE_IS_DAX(file_inode(file)))
  		return fuse_dax_mmap(file, vma);
  
@@ -43,12 +43,12 @@ diff --git a/fs/fuse/file.c b/fs/fuse/file.c
 +		return fuse_passthrough_mmap(file, vma);
 +
  	if (ff->open_flags & FOPEN_DIRECT_IO) {
- 		/* Can't provide the coherency needed for MAP_SHARED */
- 		if (vma->vm_flags & VM_MAYSHARE)
+ 		/* Can't provide the coherency needed for MAP_SHARED
+ 		 * if FUSE_DIRECT_IO_RELAX isn't set.
 diff --git a/fs/fuse/fuse_i.h b/fs/fuse/fuse_i.h
 --- a/fs/fuse/fuse_i.h
 +++ b/fs/fuse/fuse_i.h
-@@ -1355,5 +1355,6 @@ int fuse_passthrough_setup(struct fuse_conn *fc, struct fuse_file *ff,
+@@ -1371,5 +1371,6 @@ int fuse_passthrough_setup(struct fuse_conn *fc, struct fuse_file *ff,
  void fuse_passthrough_release(struct fuse_passthrough *passthrough);
  ssize_t fuse_passthrough_read_iter(struct kiocb *iocb, struct iov_iter *to);
  ssize_t fuse_passthrough_write_iter(struct kiocb *iocb, struct iov_iter *from);

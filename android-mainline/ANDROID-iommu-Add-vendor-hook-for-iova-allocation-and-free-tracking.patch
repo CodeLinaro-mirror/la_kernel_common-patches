@@ -14,9 +14,9 @@ Signed-off-by: Guangming Cao <Guangming.Cao@mediatek.com>
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  drivers/android/vendor_hooks.c |  2 ++
- drivers/iommu/dma-iommu.c      |  5 +++++
+ drivers/iommu/dma-iommu.c      |  4 ++++
  include/trace/hooks/iommu.h    | 12 +++++++-----
- 3 files changed, 14 insertions(+), 5 deletions(-)
+ 3 files changed, 13 insertions(+), 5 deletions(-)
 
 diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
 --- a/drivers/android/vendor_hooks.c
@@ -41,16 +41,15 @@ diff --git a/drivers/iommu/dma-iommu.c b/drivers/iommu/dma-iommu.c
  
  #include "dma-iommu.h"
  
-@@ -684,6 +685,8 @@ static dma_addr_t iommu_dma_alloc_iova(struct iommu_domain *domain,
- 		iova = alloc_iova_fast(iovad, iova_len, dma_limit >> shift,
- 				       true);
+@@ -698,6 +699,7 @@ static dma_addr_t iommu_dma_alloc_iova(struct iommu_domain *domain,
  
+ 	iova = alloc_iova_fast(iovad, iova_len, dma_limit >> shift, true);
+ done:
 +	trace_android_vh_iommu_iovad_alloc_iova(dev, iovad, (dma_addr_t)iova << shift, size);
-+
  	return (dma_addr_t)iova << shift;
  }
  
-@@ -702,6 +705,8 @@ static void iommu_dma_free_iova(struct iommu_dma_cookie *cookie,
+@@ -716,6 +718,8 @@ static void iommu_dma_free_iova(struct iommu_dma_cookie *cookie,
  	else
  		free_iova_fast(iovad, iova_pfn(iovad, iova),
  				size >> iova_shift(iovad));

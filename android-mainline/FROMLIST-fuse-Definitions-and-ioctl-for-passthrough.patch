@@ -50,7 +50,7 @@ diff --git a/fs/fuse/Makefile b/fs/fuse/Makefile
 diff --git a/fs/fuse/dir.c b/fs/fuse/dir.c
 --- a/fs/fuse/dir.c
 +++ b/fs/fuse/dir.c
-@@ -617,6 +617,7 @@ static int fuse_create_open(struct inode *dir, struct dentry *entry,
+@@ -611,6 +611,7 @@ static int fuse_create_open(struct inode *dir, struct dentry *entry,
  {
  	int err;
  	struct inode *inode;
@@ -58,18 +58,18 @@ diff --git a/fs/fuse/dir.c b/fs/fuse/dir.c
  	struct fuse_mount *fm = get_fuse_mount(dir);
  	FUSE_ARGS(args);
  	struct fuse_forget_link *forget;
-@@ -685,6 +686,7 @@ static int fuse_create_open(struct inode *dir, struct dentry *entry,
+@@ -679,6 +680,7 @@ static int fuse_create_open(struct inode *dir, struct dentry *entry,
  	ff->fh = outopen.fh;
  	ff->nodeid = outentry.nodeid;
  	ff->open_flags = outopen.open_flags;
 +	fuse_passthrough_setup(fc, ff, &outopen);
  	inode = fuse_iget(dir->i_sb, outentry.nodeid, outentry.generation,
- 			  &outentry.attr, entry_attr_timeout(&outentry), 0);
+ 			  &outentry.attr, ATTR_TIMEOUT(&outentry), 0);
  	if (!inode) {
 diff --git a/fs/fuse/file.c b/fs/fuse/file.c
 --- a/fs/fuse/file.c
 +++ b/fs/fuse/file.c
-@@ -148,7 +148,7 @@ struct fuse_file *fuse_file_open(struct fuse_mount *fm, u64 nodeid,
+@@ -147,7 +147,7 @@ struct fuse_file *fuse_file_open(struct fuse_mount *fm, u64 nodeid,
  		if (!err) {
  			ff->fh = outarg.fh;
  			ff->open_flags = outarg.open_flags;
@@ -78,7 +78,7 @@ diff --git a/fs/fuse/file.c b/fs/fuse/file.c
  		} else if (err != -ENOSYS) {
  			fuse_file_free(ff);
  			return ERR_PTR(err);
-@@ -310,6 +310,8 @@ void fuse_file_release(struct inode *inode, struct fuse_file *ff,
+@@ -309,6 +309,8 @@ void fuse_file_release(struct inode *inode, struct fuse_file *ff,
  	struct fuse_release_args *ra = ff->release_args;
  	int opcode = isdir ? FUSE_RELEASEDIR : FUSE_RELEASE;
  
@@ -90,7 +90,7 @@ diff --git a/fs/fuse/file.c b/fs/fuse/file.c
 diff --git a/fs/fuse/fuse_i.h b/fs/fuse/fuse_i.h
 --- a/fs/fuse/fuse_i.h
 +++ b/fs/fuse/fuse_i.h
-@@ -173,6 +173,14 @@ struct fuse_conn;
+@@ -178,6 +178,14 @@ struct fuse_conn;
  struct fuse_mount;
  struct fuse_release_args;
  
@@ -105,7 +105,7 @@ diff --git a/fs/fuse/fuse_i.h b/fs/fuse/fuse_i.h
  /** FUSE specific file data */
  struct fuse_file {
  	/** Fuse connection for this file */
-@@ -218,6 +226,9 @@ struct fuse_file {
+@@ -223,6 +231,9 @@ struct fuse_file {
  
  	} readdir;
  
@@ -115,7 +115,7 @@ diff --git a/fs/fuse/fuse_i.h b/fs/fuse/fuse_i.h
  	/** RB node to be linked on fuse_conn->polled_files */
  	struct rb_node polled_node;
  
-@@ -777,6 +788,9 @@ struct fuse_conn {
+@@ -782,6 +793,9 @@ struct fuse_conn {
  	/* Auto-mount submounts announced by the server */
  	unsigned int auto_submounts:1;
  
@@ -125,7 +125,7 @@ diff --git a/fs/fuse/fuse_i.h b/fs/fuse/fuse_i.h
  	/* Propagate syncfs() to server */
  	unsigned int sync_fs:1;
  
-@@ -841,6 +855,12 @@ struct fuse_conn {
+@@ -852,6 +866,12 @@ struct fuse_conn {
  
  	/* New writepages go into this bucket */
  	struct fuse_sync_bucket __rcu *curr_bucket;
@@ -138,7 +138,7 @@ diff --git a/fs/fuse/fuse_i.h b/fs/fuse/fuse_i.h
  };
  
  /*
-@@ -1324,4 +1344,11 @@ struct fuse_file *fuse_file_open(struct fuse_mount *fm, u64 nodeid,
+@@ -1340,4 +1360,11 @@ struct fuse_file *fuse_file_open(struct fuse_mount *fm, u64 nodeid,
  void fuse_file_release(struct inode *inode, struct fuse_file *ff,
  		       unsigned int open_flags, fl_owner_t id, bool isdir);
  
@@ -153,7 +153,7 @@ diff --git a/fs/fuse/fuse_i.h b/fs/fuse/fuse_i.h
 diff --git a/fs/fuse/inode.c b/fs/fuse/inode.c
 --- a/fs/fuse/inode.c
 +++ b/fs/fuse/inode.c
-@@ -830,6 +830,7 @@ void fuse_conn_init(struct fuse_conn *fc, struct fuse_mount *fm,
+@@ -852,6 +852,7 @@ void fuse_conn_init(struct fuse_conn *fc, struct fuse_mount *fm,
  	memset(fc, 0, sizeof(*fc));
  	spin_lock_init(&fc->lock);
  	spin_lock_init(&fc->bg_lock);
@@ -161,7 +161,7 @@ diff --git a/fs/fuse/inode.c b/fs/fuse/inode.c
  	init_rwsem(&fc->killsb);
  	refcount_set(&fc->count, 1);
  	atomic_set(&fc->dev_count, 1);
-@@ -838,6 +839,7 @@ void fuse_conn_init(struct fuse_conn *fc, struct fuse_mount *fm,
+@@ -860,6 +861,7 @@ void fuse_conn_init(struct fuse_conn *fc, struct fuse_mount *fm,
  	INIT_LIST_HEAD(&fc->bg_queue);
  	INIT_LIST_HEAD(&fc->entry);
  	INIT_LIST_HEAD(&fc->devices);
@@ -169,7 +169,7 @@ diff --git a/fs/fuse/inode.c b/fs/fuse/inode.c
  	atomic_set(&fc->num_waiting, 0);
  	fc->max_background = FUSE_DEFAULT_MAX_BACKGROUND;
  	fc->congestion_threshold = FUSE_DEFAULT_CONGESTION_THRESHOLD;
-@@ -1204,6 +1206,12 @@ static void process_init_reply(struct fuse_mount *fm, struct fuse_args *args,
+@@ -1226,6 +1228,12 @@ static void process_init_reply(struct fuse_mount *fm, struct fuse_args *args,
  				fc->handle_killpriv_v2 = 1;
  				fm->sb->s_flags |= SB_NOSEC;
  			}
@@ -182,7 +182,7 @@ diff --git a/fs/fuse/inode.c b/fs/fuse/inode.c
  			if (flags & FUSE_SETXATTR_EXT)
  				fc->setxattr_ext = 1;
  			if (flags & FUSE_SECURITY_CTX)
-@@ -1289,9 +1297,16 @@ void fuse_send_init(struct fuse_mount *fm)
+@@ -1313,9 +1321,16 @@ void fuse_send_init(struct fuse_mount *fm)
  }
  EXPORT_SYMBOL_GPL(fuse_send_init);
  
@@ -228,7 +228,7 @@ new file mode 100644
 diff --git a/include/uapi/linux/fuse.h b/include/uapi/linux/fuse.h
 --- a/include/uapi/linux/fuse.h
 +++ b/include/uapi/linux/fuse.h
-@@ -701,7 +701,7 @@ struct fuse_create_in {
+@@ -759,7 +759,7 @@ struct fuse_create_in {
  struct fuse_open_out {
  	uint64_t	fh;
  	uint32_t	open_flags;
@@ -237,7 +237,7 @@ diff --git a/include/uapi/linux/fuse.h b/include/uapi/linux/fuse.h
  };
  
  struct fuse_release_in {
-@@ -912,6 +912,13 @@ struct fuse_in_header {
+@@ -970,6 +970,13 @@ struct fuse_in_header {
  	uint16_t	padding;
  };
  
@@ -251,7 +251,7 @@ diff --git a/include/uapi/linux/fuse.h b/include/uapi/linux/fuse.h
  struct fuse_out_header {
  	uint32_t	len;
  	int32_t		error;
-@@ -992,6 +999,7 @@ struct fuse_notify_retrieve_in {
+@@ -1050,6 +1057,7 @@ struct fuse_notify_retrieve_in {
  /* Device ioctls: */
  #define FUSE_DEV_IOC_MAGIC		229
  #define FUSE_DEV_IOC_CLONE		_IOR(FUSE_DEV_IOC_MAGIC, 0, uint32_t)

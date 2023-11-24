@@ -198,7 +198,7 @@ diff --git a/drivers/base/arch_topology.c b/drivers/base/arch_topology.c
 diff --git a/drivers/cpufreq/cpufreq.c b/drivers/cpufreq/cpufreq.c
 --- a/drivers/cpufreq/cpufreq.c
 +++ b/drivers/cpufreq/cpufreq.c
-@@ -696,6 +696,14 @@ static ssize_t show_##file_name				\
+@@ -733,6 +733,14 @@ static ssize_t show_##file_name				\
  	return sprintf(buf, "%u\n", policy->object);	\
  }
  
@@ -552,7 +552,7 @@ diff --git a/kernel/fork.c b/kernel/fork.c
  #ifndef CONFIG_THREAD_INFO_IN_TASK
  	/*
  	 * The task is finally done with both the stack and thread_info,
-@@ -1202,6 +1205,9 @@ static struct task_struct *dup_task_struct(struct task_struct *orig, int node)
+@@ -1199,6 +1202,9 @@ static struct task_struct *dup_task_struct(struct task_struct *orig, int node)
  	tsk->mm_cid_active = 0;
  	tsk->migrate_from_cpu = -1;
  #endif
@@ -1141,7 +1141,7 @@ diff --git a/net/core/sock.c b/net/core/sock.c
  
  #include <net/tcp.h>
  #include <net/busy_poll.h>
-@@ -3319,9 +3320,19 @@ void sock_def_readable(struct sock *sk)
+@@ -3320,9 +3321,19 @@ void sock_def_readable(struct sock *sk)
  
  	rcu_read_lock();
  	wq = rcu_dereference(sk->sk_wq);

@@ -26,8 +26,8 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 diff --git a/drivers/ufs/core/ufshcd-crypto.h b/drivers/ufs/core/ufshcd-crypto.h
 --- a/drivers/ufs/core/ufshcd-crypto.h
 +++ b/drivers/ufs/core/ufshcd-crypto.h
-@@ -37,6 +37,19 @@ ufshcd_prepare_req_desc_hdr_crypto(struct ufshcd_lrb *lrbp, u32 *dword_0,
- 	}
+@@ -37,6 +37,19 @@ ufshcd_prepare_req_desc_hdr_crypto(struct ufshcd_lrb *lrbp,
+ 	h->dunu = cpu_to_le32(upper_32_bits(lrbp->data_unit_num));
  }
  
 +static inline void ufshcd_crypto_clear_prdt(struct ufs_hba *hba,
@@ -47,8 +47,8 @@ diff --git a/drivers/ufs/core/ufshcd-crypto.h b/drivers/ufs/core/ufshcd-crypto.h
  
  int ufshcd_hba_init_crypto_capabilities(struct ufs_hba *hba);
 @@ -54,6 +67,9 @@ static inline void
- ufshcd_prepare_req_desc_hdr_crypto(struct ufshcd_lrb *lrbp, u32 *dword_0,
- 				   u32 *dword_1, u32 *dword_3) { }
+ ufshcd_prepare_req_desc_hdr_crypto(struct ufshcd_lrb *lrbp,
+ 				   struct request_desc_header *h) { }
  
 +static inline void ufshcd_crypto_clear_prdt(struct ufs_hba *hba,
 +					    struct ufshcd_lrb *lrbp) { }
@@ -59,7 +59,7 @@ diff --git a/drivers/ufs/core/ufshcd-crypto.h b/drivers/ufs/core/ufshcd-crypto.h
 diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
 --- a/drivers/ufs/core/ufshcd.c
 +++ b/drivers/ufs/core/ufshcd.c
-@@ -5415,6 +5415,7 @@ void ufshcd_release_scsi_cmd(struct ufs_hba *hba,
+@@ -5368,6 +5368,7 @@ void ufshcd_release_scsi_cmd(struct ufs_hba *hba,
  	struct scsi_cmnd *cmd = lrbp->cmd;
  
  	scsi_dma_unmap(cmd);
@@ -70,7 +70,7 @@ diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
 diff --git a/include/ufs/ufshcd.h b/include/ufs/ufshcd.h
 --- a/include/ufs/ufshcd.h
 +++ b/include/ufs/ufshcd.h
-@@ -646,6 +646,15 @@ enum ufshcd_android_quirks {
+@@ -666,6 +666,15 @@ enum ufshcd_android_quirks {
  	 * breaks the HCE sequence if used.
  	 */
  	UFSHCD_ANDROID_QUIRK_BROKEN_CRYPTO_ENABLE	= 1 << 1,

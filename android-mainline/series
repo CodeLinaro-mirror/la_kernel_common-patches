@@ -1,9 +1,9 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 1c9f8dff62d85 Linux v6.5-10198-g1c9f8dff62d85
-# Matches android-mainline dd0992425ebc0 ("ANDROID: don't glob() multiple times.")
-# Status: Untested
+# Applies onto upstream 0bb80ecc33a8f Linux v6.6-rc1
+# Matches android-mainline 61bbfc86500d5 ("Merge tag 'v6.6-rc1' into android-mainline")
+# Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch
@@ -39,8 +39,6 @@ FROMLIST-kheaders-dereferences-the-source-tree.patch
 FROMLIST-riscv-signal-fix-sigaltstack-frame-size-checking.patch
 FROMLIST-Revert-fuse-Apply-flags2-only-when-userspace-set-the-FUSE_INIT_EXT.patch
 FROMGIT-bpf-Fix-BTF_ID-symbol-generation-collision.patch
-UPSTREAM-Linux-6.6-rc1.patch
-UPSTREAM-Revert-dma-contiguous-check-for-memory-region-overlap.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 ANDROID-binder-fold-common-setup-of-node_prio.patch
@@ -191,7 +189,6 @@ NOUPSTREAM-ANDROID-block-export-symbols-needed-for-modules-to-use-inline-crypto.
 ANDROID-GKI-export-thermal_cdev_update.patch
 ANDROID-binder-Export-binder_transaction_received-trace-point.patch
 ANDROID-cpufreq-Export-cpu_frequency_limits-tracepoint.patch
-ANDROID-remoteproc-core-Export-the-rproc-coredump-APIs.patch
 _____ANNOTATION-Android-kconfigs-and-build-scripts_____.patch
 fixup-ANDROID-Add-kunit-targets.patch
 ANDROID-GKI-Android-KABI-and-Android-Vendor.patch

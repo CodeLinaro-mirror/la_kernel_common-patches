@@ -32,7 +32,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 diff --git a/fs/fuse/inode.c b/fs/fuse/inode.c
 --- a/fs/fuse/inode.c
 +++ b/fs/fuse/inode.c
-@@ -1274,6 +1274,8 @@ void fuse_send_init(struct fuse_mount *fm)
+@@ -1298,6 +1298,8 @@ void fuse_send_init(struct fuse_mount *fm)
  	if (fm->fc->auto_submounts)
  		flags |= FUSE_SUBMOUNTS;
  
@@ -44,9 +44,9 @@ diff --git a/fs/fuse/inode.c b/fs/fuse/inode.c
 diff --git a/include/uapi/linux/fuse.h b/include/uapi/linux/fuse.h
 --- a/include/uapi/linux/fuse.h
 +++ b/include/uapi/linux/fuse.h
-@@ -410,6 +410,18 @@ struct fuse_file_lock {
- #define FUSE_CREATE_SUPP_GROUP	(1ULL << 34)
+@@ -451,6 +451,18 @@ struct fuse_file_lock {
  #define FUSE_HAS_EXPIRE_ONLY	(1ULL << 35)
+ #define FUSE_DIRECT_IO_RELAX	(1ULL << 36)
  
 +/*
 + * For FUSE < 7.36 FUSE_PASSTHROUGH has value (1 << 31).
