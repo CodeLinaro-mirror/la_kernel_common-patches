@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 3b3f874cc1d07 Linux v6.6-76-g3b3f874cc1d07
-# Matches android-mainline e8d607cfb01e7 ("Merge 3b3f874cc1d0 ("Merge tag 'vfs-6.7.misc' of gitolite.kernel.org:pub/scm/linux/kernel/git/vfs/vfs") into android-mainline")
+# Applies onto upstream df9c65b5fc7ef Linux v6.6-89-gdf9c65b5fc7ef
+# Matches android-mainline 9d4f70e4ab6e6 ("Merge df9c65b5fc7e ("Merge tag 'vfs-6.7.iov_iter' of gitolite.kernel.org:pub/scm/linux/kernel/git/vfs/vfs") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
