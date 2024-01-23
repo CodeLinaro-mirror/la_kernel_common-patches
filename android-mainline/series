@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream ffc253263a137 Linux v6.6
-# Matches android-mainline e0391abf71834 ("ANDROID: kleaf: Add make_goals to _allmodconfig targets.")
+# Applies onto upstream d4e175f2c460f Linux v6.6-38-gd4e175f2c460f
+# Matches android-mainline 974b7f45117e2 ("Merge d4e175f2c460 ("Merge tag 'vfs-6.7.super' of gitolite.kernel.org:pub/scm/linux/kernel/git/vfs/vfs") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
