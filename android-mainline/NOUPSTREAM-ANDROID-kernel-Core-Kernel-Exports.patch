@@ -267,7 +267,7 @@ diff --git a/kernel/sched/cpufreq.c b/kernel/sched/cpufreq.c
 diff --git a/kernel/sched/cpupri.c b/kernel/sched/cpupri.c
 --- a/kernel/sched/cpupri.c
 +++ b/kernel/sched/cpupri.c
-@@ -195,6 +195,7 @@ int cpupri_find_fitness(struct cpupri *cp, struct task_struct *p,
+@@ -196,6 +196,7 @@ int cpupri_find_fitness(struct cpupri *cp, struct task_struct *p,
  
  	return 0;
  }
