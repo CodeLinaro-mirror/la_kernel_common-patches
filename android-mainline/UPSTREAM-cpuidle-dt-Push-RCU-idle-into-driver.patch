@@ -32,23 +32,10 @@ Signed-off-by: Alexey Klimov <klimova@google.com>
 
 Change-Id: I452cc3c8779b76237b04a0afd5919d3e3d01809c
 ---
- drivers/acpi/processor_idle.c        |  2 ++
  drivers/cpuidle/cpuidle-big_little.c | 12 ++++++++----
  drivers/cpuidle/dt_idle_states.c     |  2 +-
- 3 files changed, 11 insertions(+), 5 deletions(-)
+ 2 files changed, 9 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/acpi/processor_idle.c b/drivers/acpi/processor_idle.c
---- a/drivers/acpi/processor_idle.c
-+++ b/drivers/acpi/processor_idle.c
-@@ -1219,6 +1219,8 @@ static int acpi_processor_setup_lpi_states(struct acpi_processor *pr)
- 		state->target_residency = lpi->min_residency;
- 		if (lpi->arch_flags)
- 			state->flags |= CPUIDLE_FLAG_TIMER_STOP;
-+		if (i != 0 && lpi->entry_method == ACPI_CSTATE_FFH)
-+			state->flags |= CPUIDLE_FLAG_RCU_IDLE;
- 		state->enter = acpi_idle_lpi_enter;
- 		drv->safe_state_index = i;
- 	}
 diff --git a/drivers/cpuidle/cpuidle-big_little.c b/drivers/cpuidle/cpuidle-big_little.c
 --- a/drivers/cpuidle/cpuidle-big_little.c
 +++ b/drivers/cpuidle/cpuidle-big_little.c

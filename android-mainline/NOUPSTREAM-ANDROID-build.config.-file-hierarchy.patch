@@ -1,6 +1,6 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
-From: Amit Pundir <amit.pundir@linaro.org>
-Date: Tue, 1 Oct 2019 12:39:08 +0530
+From: Lee Jones <joneslee@google.com>
+Date: Tue, 23 Jan 2024 16:14:27 +0000
 Subject: NOUPSTREAM: ANDROID: build.config.* file hierarchy
 
 This is a squashed commit containing all build.config.* files.
@@ -13,39 +13,36 @@ Signed-off-by: Lee Jones <lee.jones@linaro.org>
 Change-Id: I273c3968b70daaf60fd01106fb388475a8645c97
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
- BUILD.bazel                                   | 116 +++++++++++++++++-
- abi.bzl                                       |  74 +++++++++++
- build.config.aarch64                          |  16 +++
- build.config.allmodconfig                     |  18 +++
- build.config.allmodconfig.aarch64             |   4 +
- build.config.allmodconfig.arm                 |   4 +
- build.config.allmodconfig.x86_64              |   4 +
- build.config.amlogic                          |  38 ++++++
- build.config.arm                              |  13 ++
- build.config.common                           |  20 +++
- build.config.constants                        |   5 +
- build.config.db845c                           |  14 +++
- build.config.gki                              |   2 +
- build.config.gki.aarch64                      |  21 ++++
- build.config.gki.riscv64                      |  21 ++++
- build.config.gki.x86_64                       |  14 +++
- build.config.gki_kasan                        |  22 ++++
- build.config.gki_kasan.aarch64                |   3 +
- build.config.gki_kasan.x86_64                 |   4 +
- build.config.gki_kprobes                      |  20 +++
- build.config.gki_kprobes.aarch64              |   4 +
- build.config.gki_kprobes.x86_64               |   4 +
- build.config.khwasan                          |  17 +++
- build.config.kunit.aarch64                    |   4 +
- build.config.kunit.riscv64                    |   4 +
- build.config.kunit.x86_64                     |   4 +
- build.config.riscv64                          |  14 +++
- build.config.rockpi4                          |  18 +++
- build.config.x86_64                           |  16 +++
- .../selftests/android/config_arm64.xml        |  29 +++++
- .../selftests/android/config_x86_64.xml       |  29 +++++
- 31 files changed, 574 insertions(+), 2 deletions(-)
- create mode 100644 abi.bzl
+ build.config.aarch64                          | 16 ++++++++
+ build.config.allmodconfig                     | 18 +++++++++
+ build.config.allmodconfig.aarch64             |  4 ++
+ build.config.allmodconfig.arm                 |  4 ++
+ build.config.allmodconfig.x86_64              |  4 ++
+ build.config.amlogic                          | 38 +++++++++++++++++++
+ build.config.arm                              | 13 +++++++
+ build.config.common                           | 20 ++++++++++
+ build.config.constants                        |  5 +++
+ build.config.db845c                           | 14 +++++++
+ build.config.gki                              |  2 +
+ build.config.gki.aarch64                      | 21 ++++++++++
+ build.config.gki.riscv64                      | 21 ++++++++++
+ build.config.gki.x86_64                       | 14 +++++++
+ build.config.gki_kasan                        | 22 +++++++++++
+ build.config.gki_kasan.aarch64                |  3 ++
+ build.config.gki_kasan.x86_64                 |  4 ++
+ build.config.gki_kprobes                      | 20 ++++++++++
+ build.config.gki_kprobes.aarch64              |  4 ++
+ build.config.gki_kprobes.x86_64               |  4 ++
+ build.config.khwasan                          | 17 +++++++++
+ build.config.kunit.aarch64                    |  4 ++
+ build.config.kunit.riscv64                    |  4 ++
+ build.config.kunit.x86_64                     |  4 ++
+ build.config.riscv64                          | 14 +++++++
+ build.config.rockpi4                          | 18 +++++++++
+ build.config.x86_64                           | 16 ++++++++
+ .../selftests/android/config_arm64.xml        | 29 ++++++++++++++
+ .../selftests/android/config_x86_64.xml       | 29 ++++++++++++++
+ 29 files changed, 386 insertions(+)
  create mode 100644 build.config.aarch64
  create mode 100644 build.config.allmodconfig
  create mode 100644 build.config.allmodconfig.aarch64
@@ -76,325 +73,6 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  create mode 100644 tools/testing/selftests/android/config_arm64.xml
  create mode 100644 tools/testing/selftests/android/config_x86_64.xml
 
-diff --git a/BUILD.bazel b/BUILD.bazel
---- a/BUILD.bazel
-+++ b/BUILD.bazel
-@@ -1,11 +1,14 @@
- # SPDX-License-Identifier: GPL-2.0
- # Copyright (C) 2021 The Android Open Source Project
- 
-+load("@bazel_skylib//rules:copy_file.bzl", "copy_file")
- load("@bazel_skylib//rules:write_file.bzl", "write_file")
- load("//build/bazel_common_rules/dist:dist.bzl", "copy_to_dist_dir")
-+load("//build/bazel_common_rules/zip:zip.bzl", "zip_archive")
- load("//build/kernel/kleaf:common_kernels.bzl", "define_common_kernels")
- load(
-     "//build/kernel/kleaf:kernel.bzl",
-+    "android_filegroup",
-     "checkpatch",
-     "ddk_headers",
-     "kernel_build",
-@@ -13,6 +16,7 @@ load(
-     "kernel_modules_install",
-     "merged_kernel_uapi_headers",
- )
-+load(":abi.bzl", "cc_binary_with_abi")
- load(":modules.bzl", "get_gki_modules_list")
- 
- package(
-@@ -134,6 +138,8 @@ _DB845C_MODULE_OUTS = [
-     "drivers/dma/qcom/gpi.ko",
-     "drivers/extcon/extcon-usb-gpio.ko",
-     "drivers/firmware/qcom-scm.ko",
-+    "drivers/genpd/qcom/cpr.ko",
-+    "drivers/genpd/qcom/rpmhpd.ko",
-     "drivers/gpio/gpio-wcd934x.ko",
-     "drivers/gpu/drm/bridge/display-connector.ko",
-     "drivers/gpu/drm/bridge/lontium-lt9611.ko",
-@@ -227,7 +233,6 @@ _DB845C_MODULE_OUTS = [
-     "drivers/slimbus/slimbus.ko",
-     "drivers/soc/qcom/apr.ko",
-     "drivers/soc/qcom/cmd-db.ko",
--    "drivers/soc/qcom/cpr.ko",
-     "drivers/soc/qcom/llcc-qcom.ko",
-     "drivers/soc/qcom/mdt_loader.ko",
-     "drivers/soc/qcom/pdr_interface.ko",
-@@ -236,7 +241,6 @@ _DB845C_MODULE_OUTS = [
-     "drivers/soc/qcom/qcom_rpmh.ko",
-     "drivers/soc/qcom/qmi_helpers.ko",
-     "drivers/soc/qcom/rmtfs_mem.ko",
--    "drivers/soc/qcom/rpmhpd.ko",
-     "drivers/soc/qcom/smem.ko",
-     "drivers/soc/qcom/smp2p.ko",
-     "drivers/soc/qcom/smsm.ko",
-@@ -304,6 +308,7 @@ _DB845C_WATCHDOG_MODULE_OUTS = [
- 
- kernel_build(
-     name = "db845c_no_kgdb",
-+    srcs = [":kernel_aarch64_sources"],
-     outs = [
-         "arch/arm64/boot/dts/qcom/qrb5165-rb5.dtb",
-         "arch/arm64/boot/dts/qcom/sdm845-db845c.dtb",
-@@ -324,6 +329,7 @@ kernel_build(
- 
- kernel_build(
-     name = "db845c_with_kgdb",
-+    srcs = [":kernel_aarch64_sources"],
-     outs = [
-         "arch/arm64/boot/dts/qcom/qrb5165-rb5.dtb",
-         "arch/arm64/boot/dts/qcom/sdm845-db845c.dtb",
-@@ -402,6 +408,7 @@ _ROCKPI4_MODULE_OUTS = [
-     "drivers/iio/adc/rockchip_saradc.ko",
-     "drivers/iio/buffer/industrialio-triggered-buffer.ko",
-     "drivers/iio/buffer/kfifo_buf.ko",
-+    "drivers/mfd/rk8xx-core.ko",
-     "drivers/mfd/rk8xx-i2c.ko",
-     "drivers/mfd/rk8xx-spi.ko",
-     "drivers/mmc/core/pwrseq_simple.ko",
-@@ -444,6 +451,7 @@ _ROCKPI4_WATCHDOG_MODULE_OUTS = [
- # TODO(b/258259749): Convert rockpi4 to mixed build
- kernel_build(
-     name = "rockpi4_no_kgdb",
-+    srcs = [":kernel_aarch64_sources"],
-     outs = [
-         "Image",
-         "System.map",
-@@ -467,6 +475,7 @@ kernel_build(
- # TODO(b/258259749): Convert rockpi4 to mixed build
- kernel_build(
-     name = "rockpi4_with_kgdb",
-+    srcs = [":kernel_aarch64_sources"],
-     outs = [
-         "Image",
-         "System.map",
-@@ -527,6 +536,7 @@ copy_to_dist_dir(
- # tools/bazel build --allow_undeclared_modules //common:kernel_aarch64_allmodconfig
- kernel_build(
-     name = "kernel_aarch64_allmodconfig",
-+    srcs = [":kernel_aarch64_sources"],
-     # Hack to actually check the build.
-     # Otherwise, Bazel thinks that there are no output files, and skip building.
-     outs = [".config"],
-@@ -537,6 +547,7 @@ kernel_build(
- # tools/bazel build --allow_undeclared_modules //common:kernel_x86_64_allmodconfig
- kernel_build(
-     name = "kernel_x86_64_allmodconfig",
-+    srcs = [":kernel_x86_64_sources"],
-     # Hack to actually check the build.
-     # Otherwise, Bazel thinks that there are no output files, and skip building.
-     outs = [".config"],
-@@ -548,6 +559,8 @@ kernel_build(
- # tools/bazel build --allow_undeclared_modules //common:kernel_arm_allmodconfig
- kernel_build(
-     name = "kernel_arm_allmodconfig",
-+    # We don't have an arm-specific source list, so use the common one.
-+    srcs = [":common_kernel_sources"],
-     # Hack to actually check the build.
-     # Otherwise, Bazel thinks that there are no output files, and skip building.
-     outs = [".config"],
-@@ -586,6 +599,7 @@ _KUNIT_CLK_MODULES = [
- 
- kernel_build(
-     name = "kunit_aarch64",
-+    srcs = [":kernel_aarch64_sources"],
-     outs = [],
-     arch = "arm64",
-     base_kernel = ":kernel_aarch64",
-@@ -608,6 +622,7 @@ copy_to_dist_dir(
- 
- kernel_build(
-     name = "kunit_x86_64",
-+    srcs = [":kernel_x86_64_sources"],
-     outs = [],
-     arch = "x86_64",
-     base_kernel = ":kernel_x86_64",
-@@ -630,6 +645,7 @@ copy_to_dist_dir(
- 
- kernel_build(
-     name = "kunit_riscv64",
-+    srcs = [":kernel_riscv64_sources"],
-     outs = [],
-     arch = "riscv64",
-     base_kernel = ":kernel_riscv64",
-@@ -829,3 +845,99 @@ ddk_headers(
-     includes = [],
-     visibility = ["//visibility:private"],
- )
-+
-+_KSELFTEST_DIR = "testcases/selftests"
-+
-+config_setting(
-+    name = "x86_64",
-+    values = {"platforms": "//build/kernel/kleaf/impl:android_x86_64"},
-+    visibility = ["//visibility:private"],
-+)
-+
-+config_setting(
-+    name = "arm64",
-+    values = {"platforms": "//build/kernel/kleaf/impl:android_arm64"},
-+    visibility = ["//visibility:private"],
-+)
-+
-+cc_library(
-+    name = "kselftest_headers_lib",
-+    hdrs = glob(["tools/testing/selftests/*.h"]),
-+    visibility = ["//visibility:private"],
-+)
-+
-+cc_binary_with_abi(
-+    name = "kselftest_binderfs_test",
-+    srcs = ["tools/testing/selftests/filesystems/binderfs/binderfs_test.c"],
-+    path_prefix = _KSELFTEST_DIR,
-+    target_compatible_with = ["@platforms//os:android"],
-+    visibility = ["//visibility:private"],
-+    deps = [":kselftest_headers_lib"],
-+)
-+
-+cc_binary_with_abi(
-+    name = "kselftest_breakpoints_tests_step_after_suspend_test",
-+    srcs = ["tools/testing/selftests/breakpoints/step_after_suspend_test.c"],
-+    path_prefix = _KSELFTEST_DIR,
-+    target_compatible_with = ["@platforms//os:android"],
-+    visibility = ["//visibility:private"],
-+    deps = [":kselftest_headers_lib"],
-+)
-+
-+cc_binary_with_abi(
-+    name = "kselftest_breakpoints_tests_breakpoint_test",
-+    srcs = select({
-+        ":x86_64": ["tools/testing/selftests/breakpoints/breakpoint_test.c"],
-+        ":arm64": ["tools/testing/selftests/breakpoints/breakpoint_test_arm64.c"],
-+    }),
-+    path_prefix = _KSELFTEST_DIR,
-+    target_compatible_with = ["@platforms//os:android"],
-+    visibility = ["//visibility:private"],
-+    deps = [":kselftest_headers_lib"],
-+)
-+
-+copy_file(
-+    name = "kselftest_gen_config",
-+    src = select({
-+        ":x86_64": "tools/testing/selftests/android/config_x86_64.xml",
-+        ":arm64": "tools/testing/selftests/android/config_arm64.xml",
-+    }),
-+    out = _KSELFTEST_DIR + "/selftests.config",
-+    visibility = ["//visibility:private"],
-+)
-+
-+android_filegroup(
-+    name = "kselftest_tests_x86_64",
-+    srcs = [
-+        ":kselftest_binderfs_test_x86_64",
-+        ":kselftest_breakpoints_tests_breakpoint_test_x86_64",
-+        ":kselftest_breakpoints_tests_step_after_suspend_test_x86_64",
-+        ":kselftest_gen_config",
-+    ],
-+    cpu = "x86_64",
-+    visibility = ["//visibility:private"],
-+)
-+
-+android_filegroup(
-+    name = "kselftest_tests_arm64",
-+    srcs = [
-+        ":kselftest_binderfs_test_arm64",
-+        ":kselftest_breakpoints_tests_breakpoint_test_arm64",
-+        ":kselftest_breakpoints_tests_step_after_suspend_test_arm64",
-+        ":kselftest_gen_config",
-+    ],
-+    cpu = "arm64",
-+    visibility = ["//visibility:private"],
-+)
-+
-+zip_archive(
-+    name = "tests_zip_x86_64",
-+    srcs = [":kselftest_tests_x86_64"],
-+    out = "tests.zip",
-+)
-+
-+zip_archive(
-+    name = "tests_zip_arm64",
-+    srcs = [":kselftest_tests_arm64"],
-+    out = "tests.zip",
-+)
-diff --git a/abi.bzl b/abi.bzl
-new file mode 100644
---- /dev/null
-+++ b/abi.bzl
-@@ -0,0 +1,74 @@
-+# Copyright (C) 2023 The Android Open Source Project
-+#
-+# Licensed under the Apache License, Version 2.0 (the "License");
-+# you may not use this file except in compliance with the License.
-+# You may obtain a copy of the License at
-+#
-+#       http://www.apache.org/licenses/LICENSE-2.0
-+#
-+# Unless required by applicable law or agreed to in writing, software
-+# distributed under the License is distributed on an "AS IS" BASIS,
-+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+# See the License for the specific language governing permissions and
-+# limitations under the License.
-+"""
-+ABI aware build rules.
-+"""
-+
-+load("@bazel_skylib//lib:paths.bzl", "paths")
-+load("@bazel_skylib//rules:copy_file.bzl", "copy_file")
-+
-+visibility("private")
-+
-+_ALL_ABIS = ["arm64", "x86_64"]
-+
-+def _build_with_abi(name, build_rule, path_prefix, abis, visibility, **kwargs):
-+    build_rule(name = name, visibility = visibility, **kwargs)
-+
-+    for abi in abis:
-+        copy_file(
-+            name = "{name}_{abi}".format(name = name, abi = abi),
-+            src = ":{name}".format(name = name),
-+            out = paths.join(path_prefix, abi, name),
-+            allow_symlink = True,
-+            visibility = visibility,
-+        )
-+
-+def cc_binary_with_abi(name, path_prefix = None, abis = None, visibility = None, **kwargs):
-+    """A cc_binary replacement that generates output in each subdirectory named by abi.
-+
-+    For example:
-+    ```
-+      cc_binary_with_abi(
-+        name = "a_binary",
-+        abis = ["x86_64", "arm64"],
-+        path_prefix = "my/path",
-+      )
-+    ```
-+    generates 2 rules:
-+    * Rule a_binary_x86_64: Builds the cc_binary and put output in my/path/x86_64/a_binary.
-+    * Rule a_binary_arm64: Builds the cc_binary and put output in my/path/arm64/a_binary.
-+
-+    Args:
-+        name: the name of the build rule.
-+        path_prefix: [Nonconfigurable](https://bazel.build/reference/be/common-definitions#configurable-attributes).
-+          The path prefix to attach to output.
-+        abis: [Nonconfigurable](https://bazel.build/reference/be/common-definitions#configurable-attributes).
-+          The intended abis to generate.
-+        visibility: [Nonconfigurable](https://bazel.build/reference/be/common-definitions#configurable-attributes).
-+          The visibility attribute on a target controls whether the target can be used in other packages.
-+        **kwargs: the rest args that cc_binary uses.
-+    """
-+    if not path_prefix:
-+        path_prefix = ""
-+    if not abis:
-+        abis = _ALL_ABIS
-+
-+    _build_with_abi(
-+        name = name,
-+        build_rule = native.cc_binary,
-+        path_prefix = path_prefix,
-+        abis = abis,
-+        visibility = visibility,
-+        **kwargs
-+    )
 diff --git a/build.config.aarch64 b/build.config.aarch64
 new file mode 100644
 --- /dev/null
