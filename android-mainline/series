@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream ffc253263a137 Linux v6.6
-# Matches android-mainline 2534b5ca8dfe3 ("Merge tag 'v6.6' into android-mainline")
+# Matches android-mainline e0391abf71834 ("ANDROID: kleaf: Add make_goals to _allmodconfig targets.")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -212,6 +212,7 @@ NOUPSTREAM-ANDROID-OWNERS.patch
 NOUPSTREAM-ANDROID-Kleaf-Bazel-based-GKI-kernel-build.patch
 NOUPSTREAM-ANDROID-build.config.-file-hierarchy.patch
 NOUPSTREAM-ANDROID-gki_defconfigs.patch
+ANDROID-tools-Miscellaneous.patch
 _____ANNOTATION-remove-ANNOTATIONS-file_____.patch
 FIXME-dma-buf-Revert-this-diff-from-android-mainline.patch
 FIXME-Fix-up-into-NOUPSTREAM-ANDROID-Kleaf-Bazel-based-GKI-kernel-build.patch

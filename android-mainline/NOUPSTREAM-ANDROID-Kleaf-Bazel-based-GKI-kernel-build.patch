@@ -22,11 +22,11 @@ Change-Id: I2f06b2b79dbcbf197cb23d68b3c2f6786191e19d
 Signed-off-by: Matthias Maennich <maennich@google.com>
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
- BUILD.bazel | 943 ++++++++++++++++++++++++++++++++++++++++++++++++++++
+ BUILD.bazel | 955 ++++++++++++++++++++++++++++++++++++++++++++++++++++
  Makefile    |   4 +
- abi.bzl     |  74 +++++
+ abi.bzl     |  74 ++++
  modules.bzl | 132 ++++++++
- 4 files changed, 1153 insertions(+)
+ 4 files changed, 1165 insertions(+)
  create mode 100644 BUILD.bazel
  create mode 100644 abi.bzl
  create mode 100644 modules.bzl
@@ -35,7 +35,7 @@ diff --git a/BUILD.bazel b/BUILD.bazel
 new file mode 100644
 --- /dev/null
 +++ b/BUILD.bazel
-@@ -0,0 +1,943 @@
+@@ -0,0 +1,955 @@
 +# SPDX-License-Identifier: GPL-2.0
 +# Copyright (C) 2021 The Android Open Source Project
 +
@@ -579,6 +579,10 @@ new file mode 100644
 +    # Otherwise, Bazel thinks that there are no output files, and skip building.
 +    outs = [".config"],
 +    build_config = "build.config.allmodconfig.aarch64",
++    make_goals = [
++        "Image",
++        "modules",
++    ],
 +    visibility = ["//visibility:private"],
 +)
 +
@@ -591,6 +595,10 @@ new file mode 100644
 +    outs = [".config"],
 +    arch = "x86_64",
 +    build_config = "build.config.allmodconfig.x86_64",
++    make_goals = [
++        "bzImage",
++        "modules",
++    ],
 +    visibility = ["//visibility:private"],
 +)
 +
@@ -604,6 +612,10 @@ new file mode 100644
 +    outs = [".config"],
 +    arch = "arm",
 +    build_config = "build.config.allmodconfig.arm",
++    make_goals = [
++        "zImage",
++        "modules",
++    ],
 +    visibility = ["//visibility:private"],
 +)
 +
