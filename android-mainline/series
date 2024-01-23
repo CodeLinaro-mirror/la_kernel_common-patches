@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream ce9ecca0238b1 Linux v6.6-rc2
-# Matches android-mainline ad28f367c1491 ("ANDROID: handle rename of genpd subsystem to pmdomain")
+# Applies onto upstream 6465e260f4879 Linux v6.6-rc3
+# Matches android-mainline acb56c0a4941e ("Merge tag 'v6.6-rc3' into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -38,7 +38,6 @@ UPSTREAM-cpuidle-dt-Push-RCU-idle-into-driver.patch
 FROMLIST-kheaders-dereferences-the-source-tree.patch
 FROMLIST-riscv-signal-fix-sigaltstack-frame-size-checking.patch
 FROMLIST-Revert-fuse-Apply-flags2-only-when-userspace-set-the-FUSE_INIT_EXT.patch
-FROMGIT-bpf-Fix-BTF_ID-symbol-generation-collision.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 ANDROID-binder-fold-common-setup-of-node_prio.patch
@@ -216,3 +215,4 @@ NOUPSTREAM-ANDROID-build.config.-file-hierarchy.patch
 NOUPSTREAM-ANDROID-gki_defconfigs.patch
 _____ANNOTATION-remove-ANNOTATIONS-file_____.patch
 FIXME-dma-buf-Revert-this-diff-from-android-mainline.patch
+FIXME-Fix-up-into-NOUPSTREAM-ANDROID-Kleaf-Bazel-based-GKI-kernel-build.patch

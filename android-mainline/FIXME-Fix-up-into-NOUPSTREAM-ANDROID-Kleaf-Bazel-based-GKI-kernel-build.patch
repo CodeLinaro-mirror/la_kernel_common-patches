@@ -1,0 +1,24 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Lee Jones <joneslee@google.com>
+Date: Tue, 23 Jan 2024 16:07:39 +0000
+Subject: FIXME: Fix-up into "NOUPSTREAM: ANDROID: Kleaf: Bazel based GKI
+ kernel build"
+
+Signed-off-by: Lee Jones <joneslee@google.com>
+Change-Id: I7c96d47b24c805d998448ec5054693b6d09e6db7
+---
+ BUILD.bazel | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/BUILD.bazel b/BUILD.bazel
+--- a/BUILD.bazel
++++ b/BUILD.bazel
+@@ -138,8 +138,6 @@ _DB845C_MODULE_OUTS = [
+     "drivers/dma/qcom/gpi.ko",
+     "drivers/extcon/extcon-usb-gpio.ko",
+     "drivers/firmware/qcom-scm.ko",
+-    "drivers/genpd/qcom/cpr.ko",
+-    "drivers/genpd/qcom/rpmhpd.ko",
+     "drivers/gpio/gpio-wcd934x.ko",
+     "drivers/gpu/drm/bridge/display-connector.ko",
+     "drivers/gpu/drm/bridge/lontium-lt9611.ko",
