@@ -111,7 +111,7 @@ diff --git a/BUILD.bazel b/BUILD.bazel
      "drivers/gpio/gpio-wcd934x.ko",
      "drivers/gpu/drm/bridge/display-connector.ko",
      "drivers/gpu/drm/bridge/lontium-lt9611.ko",
-@@ -225,7 +231,6 @@ _DB845C_MODULE_OUTS = [
+@@ -227,7 +233,6 @@ _DB845C_MODULE_OUTS = [
      "drivers/slimbus/slimbus.ko",
      "drivers/soc/qcom/apr.ko",
      "drivers/soc/qcom/cmd-db.ko",
@@ -119,7 +119,7 @@ diff --git a/BUILD.bazel b/BUILD.bazel
      "drivers/soc/qcom/llcc-qcom.ko",
      "drivers/soc/qcom/mdt_loader.ko",
      "drivers/soc/qcom/pdr_interface.ko",
-@@ -234,7 +239,6 @@ _DB845C_MODULE_OUTS = [
+@@ -236,7 +241,6 @@ _DB845C_MODULE_OUTS = [
      "drivers/soc/qcom/qcom_rpmh.ko",
      "drivers/soc/qcom/qmi_helpers.ko",
      "drivers/soc/qcom/rmtfs_mem.ko",
@@ -127,7 +127,7 @@ diff --git a/BUILD.bazel b/BUILD.bazel
      "drivers/soc/qcom/smem.ko",
      "drivers/soc/qcom/smp2p.ko",
      "drivers/soc/qcom/smsm.ko",
-@@ -302,6 +306,7 @@ _DB845C_WATCHDOG_MODULE_OUTS = [
+@@ -304,6 +308,7 @@ _DB845C_WATCHDOG_MODULE_OUTS = [
  
  kernel_build(
      name = "db845c_no_kgdb",
@@ -135,7 +135,7 @@ diff --git a/BUILD.bazel b/BUILD.bazel
      outs = [
          "arch/arm64/boot/dts/qcom/qrb5165-rb5.dtb",
          "arch/arm64/boot/dts/qcom/sdm845-db845c.dtb",
-@@ -322,6 +327,7 @@ kernel_build(
+@@ -324,6 +329,7 @@ kernel_build(
  
  kernel_build(
      name = "db845c_with_kgdb",
@@ -143,7 +143,7 @@ diff --git a/BUILD.bazel b/BUILD.bazel
      outs = [
          "arch/arm64/boot/dts/qcom/qrb5165-rb5.dtb",
          "arch/arm64/boot/dts/qcom/sdm845-db845c.dtb",
-@@ -400,6 +406,7 @@ _ROCKPI4_MODULE_OUTS = [
+@@ -402,6 +408,7 @@ _ROCKPI4_MODULE_OUTS = [
      "drivers/iio/adc/rockchip_saradc.ko",
      "drivers/iio/buffer/industrialio-triggered-buffer.ko",
      "drivers/iio/buffer/kfifo_buf.ko",
@@ -151,7 +151,7 @@ diff --git a/BUILD.bazel b/BUILD.bazel
      "drivers/mfd/rk8xx-i2c.ko",
      "drivers/mfd/rk8xx-spi.ko",
      "drivers/mmc/core/pwrseq_simple.ko",
-@@ -442,6 +449,7 @@ _ROCKPI4_WATCHDOG_MODULE_OUTS = [
+@@ -444,6 +451,7 @@ _ROCKPI4_WATCHDOG_MODULE_OUTS = [
  # TODO(b/258259749): Convert rockpi4 to mixed build
  kernel_build(
      name = "rockpi4_no_kgdb",
@@ -159,7 +159,7 @@ diff --git a/BUILD.bazel b/BUILD.bazel
      outs = [
          "Image",
          "System.map",
-@@ -465,6 +473,7 @@ kernel_build(
+@@ -467,6 +475,7 @@ kernel_build(
  # TODO(b/258259749): Convert rockpi4 to mixed build
  kernel_build(
      name = "rockpi4_with_kgdb",
@@ -167,7 +167,7 @@ diff --git a/BUILD.bazel b/BUILD.bazel
      outs = [
          "Image",
          "System.map",
-@@ -525,6 +534,7 @@ copy_to_dist_dir(
+@@ -527,6 +536,7 @@ copy_to_dist_dir(
  # tools/bazel build --allow_undeclared_modules //common:kernel_aarch64_allmodconfig
  kernel_build(
      name = "kernel_aarch64_allmodconfig",
@@ -175,7 +175,7 @@ diff --git a/BUILD.bazel b/BUILD.bazel
      # Hack to actually check the build.
      # Otherwise, Bazel thinks that there are no output files, and skip building.
      outs = [".config"],
-@@ -535,6 +545,7 @@ kernel_build(
+@@ -537,6 +547,7 @@ kernel_build(
  # tools/bazel build --allow_undeclared_modules //common:kernel_x86_64_allmodconfig
  kernel_build(
      name = "kernel_x86_64_allmodconfig",
@@ -183,7 +183,7 @@ diff --git a/BUILD.bazel b/BUILD.bazel
      # Hack to actually check the build.
      # Otherwise, Bazel thinks that there are no output files, and skip building.
      outs = [".config"],
-@@ -546,6 +557,8 @@ kernel_build(
+@@ -548,6 +559,8 @@ kernel_build(
  # tools/bazel build --allow_undeclared_modules //common:kernel_arm_allmodconfig
  kernel_build(
      name = "kernel_arm_allmodconfig",
@@ -192,7 +192,7 @@ diff --git a/BUILD.bazel b/BUILD.bazel
      # Hack to actually check the build.
      # Otherwise, Bazel thinks that there are no output files, and skip building.
      outs = [".config"],
-@@ -584,6 +597,7 @@ _KUNIT_CLK_MODULES = [
+@@ -586,6 +599,7 @@ _KUNIT_CLK_MODULES = [
  
  kernel_build(
      name = "kunit_aarch64",
@@ -200,7 +200,7 @@ diff --git a/BUILD.bazel b/BUILD.bazel
      outs = [],
      arch = "arm64",
      base_kernel = ":kernel_aarch64",
-@@ -606,6 +620,7 @@ copy_to_dist_dir(
+@@ -608,6 +622,7 @@ copy_to_dist_dir(
  
  kernel_build(
      name = "kunit_x86_64",
@@ -208,7 +208,7 @@ diff --git a/BUILD.bazel b/BUILD.bazel
      outs = [],
      arch = "x86_64",
      base_kernel = ":kernel_x86_64",
-@@ -628,6 +643,7 @@ copy_to_dist_dir(
+@@ -630,6 +645,7 @@ copy_to_dist_dir(
  
  kernel_build(
      name = "kunit_riscv64",
@@ -216,7 +216,7 @@ diff --git a/BUILD.bazel b/BUILD.bazel
      outs = [],
      arch = "riscv64",
      base_kernel = ":kernel_riscv64",
-@@ -827,3 +843,99 @@ ddk_headers(
+@@ -829,3 +845,99 @@ ddk_headers(
      includes = [],
      visibility = ["//visibility:private"],
  )
