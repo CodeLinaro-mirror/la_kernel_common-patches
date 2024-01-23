@@ -370,7 +370,7 @@ diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
  
  /*
   * Pick the next process, keeping these things in mind, in this order:
-@@ -8484,7 +8500,8 @@ static bool yield_to_task_fair(struct rq *rq, struct task_struct *p)
+@@ -8485,7 +8501,8 @@ static bool yield_to_task_fair(struct rq *rq, struct task_struct *p)
   *      rewrite all of this once again.]
   */
  
