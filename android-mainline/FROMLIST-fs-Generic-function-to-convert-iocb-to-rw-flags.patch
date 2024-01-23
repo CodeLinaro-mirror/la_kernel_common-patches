@@ -37,7 +37,7 @@ diff --git a/fs/overlayfs/file.c b/fs/overlayfs/file.c
  struct ovl_aio_req {
  	struct kiocb iocb;
  	refcount_t ref;
-@@ -260,22 +262,6 @@ static void ovl_file_accessed(struct file *file)
+@@ -263,22 +265,6 @@ static void ovl_file_accessed(struct file *file)
  	touch_atime(&file->f_path);
  }
  
@@ -60,7 +60,7 @@ diff --git a/fs/overlayfs/file.c b/fs/overlayfs/file.c
  static inline void ovl_aio_put(struct ovl_aio_req *aio_req)
  {
  	if (refcount_dec_and_test(&aio_req->ref)) {
-@@ -332,7 +318,8 @@ static ssize_t ovl_read_iter(struct kiocb *iocb, struct iov_iter *iter)
+@@ -335,7 +321,8 @@ static ssize_t ovl_read_iter(struct kiocb *iocb, struct iov_iter *iter)
  	old_cred = ovl_override_creds(file_inode(file)->i_sb);
  	if (is_sync_kiocb(iocb)) {
  		ret = vfs_iter_read(real.file, iter, &iocb->ki_pos,
@@ -70,7 +70,7 @@ diff --git a/fs/overlayfs/file.c b/fs/overlayfs/file.c
  	} else {
  		struct ovl_aio_req *aio_req;
  
-@@ -400,7 +387,7 @@ static ssize_t ovl_write_iter(struct kiocb *iocb, struct iov_iter *iter)
+@@ -403,7 +390,7 @@ static ssize_t ovl_write_iter(struct kiocb *iocb, struct iov_iter *iter)
  	if (is_sync_kiocb(iocb)) {
  		file_start_write(real.file);
  		ret = vfs_iter_write(real.file, iter, &iocb->ki_pos,
@@ -82,7 +82,7 @@ diff --git a/fs/overlayfs/file.c b/fs/overlayfs/file.c
 diff --git a/include/linux/fs.h b/include/linux/fs.h
 --- a/include/linux/fs.h
 +++ b/include/linux/fs.h
-@@ -3211,6 +3211,11 @@ static inline int kiocb_set_rw_flags(struct kiocb *ki, rwf_t flags)
+@@ -3270,6 +3270,11 @@ static inline int kiocb_set_rw_flags(struct kiocb *ki, rwf_t flags)
  	return 0;
  }
  
