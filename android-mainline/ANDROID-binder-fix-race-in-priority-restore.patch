@@ -132,7 +132,7 @@ diff --git a/drivers/android/binder.c b/drivers/android/binder.c
  		wake_up_interruptible_sync(&target_thread->wait);
  		binder_restore_priority(thread, &in_reply_to->saved_priority);
  		binder_free_transaction(in_reply_to);
-@@ -5015,6 +5058,8 @@ static struct binder_thread *binder_get_thread_ilocked(
+@@ -5017,6 +5060,8 @@ static struct binder_thread *binder_get_thread_ilocked(
  	thread->return_error.cmd = BR_OK;
  	thread->reply_error.work.type = BINDER_WORK_RETURN_ERROR;
  	thread->reply_error.cmd = BR_OK;

@@ -327,7 +327,7 @@ diff --git a/drivers/android/binder.c b/drivers/android/binder.c
  			cmd = BR_TRANSACTION;
  		} else {
  			trd->target.ptr = 0;
-@@ -4864,6 +5006,8 @@ static struct binder_thread *binder_get_thread_ilocked(
+@@ -4866,6 +5008,8 @@ static struct binder_thread *binder_get_thread_ilocked(
  	binder_stats_created(BINDER_STAT_THREAD);
  	thread->proc = proc;
  	thread->pid = current->pid;
@@ -336,7 +336,7 @@ diff --git a/drivers/android/binder.c b/drivers/android/binder.c
  	atomic_set(&thread->tmp_ref, 0);
  	init_waitqueue_head(&thread->wait);
  	INIT_LIST_HEAD(&thread->todo);
-@@ -4926,6 +5070,7 @@ static void binder_free_thread(struct binder_thread *thread)
+@@ -4928,6 +5072,7 @@ static void binder_free_thread(struct binder_thread *thread)
  	BUG_ON(!list_empty(&thread->todo));
  	binder_stats_deleted(BINDER_STAT_THREAD);
  	binder_proc_dec_tmpref(thread->proc);
@@ -344,7 +344,7 @@ diff --git a/drivers/android/binder.c b/drivers/android/binder.c
  	kfree(thread);
  }
  
-@@ -5628,7 +5773,14 @@ static int binder_open(struct inode *nodp, struct file *filp)
+@@ -5630,7 +5775,14 @@ static int binder_open(struct inode *nodp, struct file *filp)
  	proc->cred = get_cred(filp->f_cred);
  	INIT_LIST_HEAD(&proc->todo);
  	init_waitqueue_head(&proc->freeze_wait);
@@ -360,7 +360,7 @@ diff --git a/drivers/android/binder.c b/drivers/android/binder.c
  	/* binderfs stashes devices in i_private */
  	if (is_binderfs_device(nodp)) {
  		binder_dev = nodp->i_private;
-@@ -5954,13 +6106,14 @@ static void print_binder_transaction_ilocked(struct seq_file *m,
+@@ -5956,13 +6108,14 @@ static void print_binder_transaction_ilocked(struct seq_file *m,
  	spin_lock(&t->lock);
  	to_proc = t->to_proc;
  	seq_printf(m,
@@ -377,7 +377,7 @@ diff --git a/drivers/android/binder.c b/drivers/android/binder.c
  		   ktime_ms_delta(current_time, t->start_time));
  	spin_unlock(&t->lock);
  
-@@ -6079,8 +6232,9 @@ static void print_binder_node_nilocked(struct seq_file *m,
+@@ -6081,8 +6234,9 @@ static void print_binder_node_nilocked(struct seq_file *m,
  	hlist_for_each_entry(ref, &node->refs, node_entry)
  		count++;
  
