@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream c891e98ab32d5 Linux v6.6-3594-gc891e98ab32d5
-# Matches android-mainline 1ab056fdeb862 ("Merge c891e98ab32d ("Merge tag 'smp-core-2023-10-29-v2' of git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip") into android-mainline")
+# Applies onto upstream 63a3f11975997 Linux v6.6-3613-g63a3f11975997
+# Matches android-mainline e74c36b6214bd ("Merge 63a3f1197599 ("Merge tag 'timers-core-2023-10-29-v2' of git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
