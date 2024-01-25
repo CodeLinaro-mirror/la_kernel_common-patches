@@ -99,12 +99,12 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  kernel/sched/sched.h        |  8 ++++++--
  kernel/sched/topology.c     |  3 +++
  kernel/softirq.c            |  3 +++
- kernel/stacktrace.c         |  2 ++
+ kernel/stacktrace.c         |  1 +
  kernel/stop_machine.c       |  1 +
  kernel/time/tick-sched.c    |  2 ++
  kernel/time/time.c          |  1 +
  kernel/trace/power-traces.c |  4 +++-
- 24 files changed, 66 insertions(+), 9 deletions(-)
+ 24 files changed, 65 insertions(+), 9 deletions(-)
 
 diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
 --- a/kernel/cgroup/cgroup.c
@@ -466,15 +466,7 @@ diff --git a/kernel/softirq.c b/kernel/softirq.c
 diff --git a/kernel/stacktrace.c b/kernel/stacktrace.c
 --- a/kernel/stacktrace.c
 +++ b/kernel/stacktrace.c
-@@ -151,6 +151,7 @@ unsigned int stack_trace_save_tsk(struct task_struct *tsk, unsigned long *store,
- 	put_task_stack(tsk);
- 	return c.len;
- }
-+EXPORT_SYMBOL_GPL(stack_trace_save_tsk);
- 
- /**
-  * stack_trace_save_regs - Save a stack trace based on pt_regs into a storage array
-@@ -174,6 +175,7 @@ unsigned int stack_trace_save_regs(struct pt_regs *regs, unsigned long *store,
+@@ -175,6 +175,7 @@ unsigned int stack_trace_save_regs(struct pt_regs *regs, unsigned long *store,
  	arch_stack_walk(consume_entry, &c, current, regs);
  	return c.len;
  }

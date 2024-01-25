@@ -224,7 +224,7 @@ diff --git a/include/linux/sched.h b/include/linux/sched.h
  #include <asm/kmap_size.h>
  
  /* task_struct member predeclarations (sorted alphabetically): */
-@@ -1511,6 +1512,8 @@ struct task_struct {
+@@ -1512,6 +1513,8 @@ struct task_struct {
  	struct callback_head		mce_kill_me;
  	int				mce_count;
  #endif
@@ -523,7 +523,7 @@ diff --git a/include/trace/hooks/vendor_hooks.h b/include/trace/hooks/vendor_hoo
 diff --git a/init/init_task.c b/init/init_task.c
 --- a/init/init_task.c
 +++ b/init/init_task.c
-@@ -210,6 +210,8 @@ struct task_struct init_task
+@@ -211,6 +211,8 @@ struct task_struct init_task
  #ifdef CONFIG_SECCOMP_FILTER
  	.seccomp	= { .filter_count = ATOMIC_INIT(0) },
  #endif
