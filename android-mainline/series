@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 6750f0de53b7d Linux v6.6-3660-g6750f0de53b7d
-# Matches android-mainline 9110bda90e88e ("Merge 6750f0de53b7 ("Merge tag 'lkmm.2023.10.28a' of git://git.kernel.org/pub/scm/linux/kernel/git/paulmck/linux-rcu") into android-mainline")
+# Applies onto upstream fdce8bd38037a Linux v6.6-3726-gfdce8bd38037a
+# Matches android-mainline 9186090683c3e ("Merge fdce8bd38037 ("Merge tag 'slab-for-6.7' of git://git.kernel.org/pub/scm/linux/kernel/git/vbabka/slab") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
