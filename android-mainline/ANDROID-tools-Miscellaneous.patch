@@ -9,12 +9,14 @@ Change-Id: Ic155709fbf07ec0575fa2fa954ee199e63051a97
  tools/testing/android/OWNERS                  |  4 ++
  tools/testing/android/bin/acloudb.sh          | 43 ++++++++++++
  tools/testing/android/bin/kselftest.sh        | 70 +++++++++++++++++++
- .../selftests/android/config_arm64.xml        |  7 +-
- .../selftests/android/config_x86_64.xml       |  7 +-
- 5 files changed, 125 insertions(+), 6 deletions(-)
+ .../selftests/android/config_arm64.xml        | 38 ++++++++++
+ .../selftests/android/config_x86_64.xml       | 37 ++++++++++
+ 5 files changed, 192 insertions(+)
  create mode 100644 tools/testing/android/OWNERS
  create mode 100755 tools/testing/android/bin/acloudb.sh
  create mode 100755 tools/testing/android/bin/kselftest.sh
+ create mode 100644 tools/testing/selftests/android/config_arm64.xml
+ create mode 100644 tools/testing/selftests/android/config_x86_64.xml
 
 diff --git a/tools/testing/android/OWNERS b/tools/testing/android/OWNERS
 new file mode 100644
@@ -149,40 +151,87 @@ new file mode 100755
 +    $ACLOUD delete --instance-names $INSTANCE_NAME
 +fi
 diff --git a/tools/testing/selftests/android/config_arm64.xml b/tools/testing/selftests/android/config_arm64.xml
---- a/tools/testing/selftests/android/config_arm64.xml
+new file mode 100644
+--- /dev/null
 +++ b/tools/testing/selftests/android/config_arm64.xml
-@@ -19,11 +19,12 @@
-         <option name="cleanup" value="true" />
-         <option name="push-file" key="selftests" value="/data/selftests" />
-         <option name="skip-abi-filtering" value="true" />
+@@ -0,0 +1,38 @@
++<?xml version="1.0" encoding="utf-8"?>
++<!-- Copyright (C) 2023 The Android Open Source Project
++     Licensed under the Apache License, Version 2.0 (the "License");
++     you may not use this file except in compliance with the License.
++     You may obtain a copy of the License at
++          http://www.apache.org/licenses/LICENSE-2.0
++     Unless required by applicable law or agreed to in writing, software
++     distributed under the License is distributed on an "AS IS" BASIS,
++     WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++     See the License for the specific language governing permissions and
++     limitations under the License.
++-->
++<configuration description="kselftest">
++    <option name="test-suite-tag" value="kernel-test" />
++    <target_preparer class="com.android.tradefed.targetprep.RootTargetPreparer" />
++    <target_preparer class="com.android.tradefed.targetprep.StopServicesSetup" />
++
++    <target_preparer class="com.android.tradefed.targetprep.PushFilePreparer">
++        <option name="cleanup" value="true" />
++        <option name="push-file" key="selftests" value="/data/selftests" />
++        <option name="skip-abi-filtering" value="true" />
 +        <option name="post-push" value='chmod -R 755 /data/selftests; find /data/selftests; -type f | xargs grep -l -e "bin/sh" -e "bin/bash" | xargs sed -i -e "s?/bin/echo?echo?" -i -e "s?#!/bin/sh?#!/system/bin/sh?" -i -e "s?#!/bin/bash?#!/system/bin/sh?" || echo "There were no files to process"' />
-     </target_preparer>
- 
-     <test class="com.android.tradefed.testtype.binary.ExecutableTargetTest" >
--        <option name="test-command-line" key="kselftest_binderfs_test" value="chmod 755 /data/selftests/arm64/kselftest_binderfs_test;/data/selftests/arm64/kselftest_binderfs_test;" />
--        <option name="test-command-line" key="kselftest_breakpoints_tests_breakpoint_test" value="chmod 755 /data/selftests/arm64/kselftest_breakpoints_tests_breakpoint_test;/data/selftests/arm64/kselftest_breakpoints_tests_breakpoint_test;" />
--        <option name="test-command-line" key="kselftest_breakpoints_tests_step_after_suspend_test" value="chmod 755 /data/selftests/arm64/kselftest_breakpoints_tests_step_after_suspend_test;/data/selftests/arm64/kselftest_breakpoints_tests_step_after_suspend_test;" />
-+        <option name="test-command-line" key="kselftest_binderfs_test" value="/data/selftests/arm64/kselftest_binderfs_test" />
-+        <option name="test-command-line" key="kselftest_breakpoints_tests_breakpoint_test" value="/data/selftests/arm64/kselftest_breakpoints_tests_breakpoint_test" />
-+        <option name="test-command-line" key="kselftest_breakpoints_tests_step_after_suspend_test" value="/data/selftests/arm64/kselftest_breakpoints_tests_step_after_suspend_test" />
-     </test>
- </configuration>
++    </target_preparer>
++
++    <test class="com.android.tradefed.testtype.binary.ExecutableTargetTest" >
++        <option name="test-command-line" key="kselftest_binderfs_binderfs_test" value="/data/selftests/arm64/kselftest_binderfs_binderfs_test" />
++        <option name="test-command-line" key="kselftest_breakpoints_breakpoint_test" value="/data/selftests/arm64/kselftest_breakpoints_breakpoint_test" />
++        <option name="test-command-line" key="kselftest_breakpoints_step_after_suspend_test" value="/data/selftests/arm64/kselftest_breakpoints_step_after_suspend_test" />
++        <option name="test-command-line" key="kselftest_kcmp_kcmp_test" value="/data/selftests/arm64/kselftest_kcmp_kcmp_test" />
++        <option name="test-command-line" key="kselftest_ptrace_peeksiginfo" value="/data/selftests/arm64/kselftest_ptrace_peeksiginfo" />
++        <option name="test-command-line" key="kselftest_rtc_rtctest" value="/data/selftests/arm64/kselftest_rtc_rtctest" />
++        <option name="test-command-line" key="kselftest_vdso_vdso_test_abi" value="/data/selftests/arm64/kselftest_vdso_vdso_test_abi" />
++        <option name="test-command-line" key="kselftest_vdso_vdso_test_clock_getres" value="/data/selftests/arm64/kselftest_vdso_vdso_test_clock_getres" />
++        <option name="test-command-line" key="kselftest_vdso_vdso_test_getcpu" value="/data/selftests/arm64/kselftest_vdso_vdso_test_getcpu" />
++        <option name="test-command-line" key="kselftest_vdso_vdso_test_gettimeofday" value="/data/selftests/arm64/kselftest_vdso_vdso_test_gettimeofday" />
++        <option name="test-command-line" key="kselftest_size_test_get_size" value="/data/selftests/arm64/kselftest_size_test_get_size" />
++    </test>
++</configuration>
 diff --git a/tools/testing/selftests/android/config_x86_64.xml b/tools/testing/selftests/android/config_x86_64.xml
---- a/tools/testing/selftests/android/config_x86_64.xml
+new file mode 100644
+--- /dev/null
 +++ b/tools/testing/selftests/android/config_x86_64.xml
-@@ -19,11 +19,12 @@
-         <option name="cleanup" value="true" />
-         <option name="push-file" key="selftests" value="/data/selftests" />
-         <option name="skip-abi-filtering" value="true" />
+@@ -0,0 +1,37 @@
++<?xml version="1.0" encoding="utf-8"?>
++<!-- Copyright (C) 2023 The Android Open Source Project
++     Licensed under the Apache License, Version 2.0 (the "License");
++     you may not use this file except in compliance with the License.
++     You may obtain a copy of the License at
++          http://www.apache.org/licenses/LICENSE-2.0
++     Unless required by applicable law or agreed to in writing, software
++     distributed under the License is distributed on an "AS IS" BASIS,
++     WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++     See the License for the specific language governing permissions and
++     limitations under the License.
++-->
++<configuration description="kselftest">
++    <option name="test-suite-tag" value="kernel-test" />
++    <target_preparer class="com.android.tradefed.targetprep.RootTargetPreparer" />
++    <target_preparer class="com.android.tradefed.targetprep.StopServicesSetup" />
++
++    <target_preparer class="com.android.tradefed.targetprep.PushFilePreparer">
++        <option name="cleanup" value="true" />
++        <option name="push-file" key="selftests" value="/data/selftests" />
++        <option name="skip-abi-filtering" value="true" />
 +        <option name="post-push" value='chmod -R 755 /data/selftests; find /data/selftests; -type f | xargs grep -l -e "bin/sh" -e "bin/bash" | xargs sed -i -e "s?/bin/echo?echo?" -i -e "s?#!/bin/sh?#!/system/bin/sh?" -i -e "s?#!/bin/bash?#!/system/bin/sh?" || echo "There were no files to process"' />
-     </target_preparer>
- 
-     <test class="com.android.tradefed.testtype.binary.ExecutableTargetTest" >
--        <option name="test-command-line" key="kselftest_binderfs_test" value="chmod 755 /data/selftests/x86_64/kselftest_binderfs_test;/data/selftests/x86_64/kselftest_binderfs_test;" />
--        <option name="test-command-line" key="kselftest_breakpoints_tests_breakpoint_test" value="chmod 755 /data/selftests/x86_64/kselftest_breakpoints_tests_breakpoint_test;/data/selftests/x86_64/kselftest_breakpoints_tests_breakpoint_test;" />
--        <option name="test-command-line" key="kselftest_breakpoints_tests_step_after_suspend_test" value="chmod 755 /data/selftests/x86_64/kselftest_breakpoints_tests_step_after_suspend_test;/data/selftests/x86_64/kselftest_breakpoints_tests_step_after_suspend_test;" />
-+        <option name="test-command-line" key="kselftest_binderfs_test" value="/data/selftests/x86_64/kselftest_binderfs_test" />
-+        <option name="test-command-line" key="kselftest_breakpoints_tests_breakpoint_test" value="/data/selftests/x86_64/kselftest_breakpoints_tests_breakpoint_test" />
-+        <option name="test-command-line" key="kselftest_breakpoints_tests_step_after_suspend_test" value="/data/selftests/x86_64/kselftest_breakpoints_tests_step_after_suspend_test" />
-     </test>
- </configuration>
++    </target_preparer>
++
++    <test class="com.android.tradefed.testtype.binary.ExecutableTargetTest" >
++        <option name="test-command-line" key="kselftest_binderfs_binderfs_test" value="/data/selftests/x86_64/kselftest_binderfs_binderfs_test" />
++        <option name="test-command-line" key="kselftest_breakpoints_breakpoint_test" value="/data/selftests/x86_64/kselftest_breakpoints_breakpoint_test" />
++        <option name="test-command-line" key="kselftest_breakpoints_step_after_suspend_test" value="/data/selftests/x86_64/kselftest_breakpoints_step_after_suspend_test" />
++        <option name="test-command-line" key="kselftest_kcmp_kcmp_test" value="/data/selftests/x86_64/kselftest_kcmp_kcmp_test" />
++        <option name="test-command-line" key="kselftest_ptrace_peeksiginfo" value="/data/selftests/x86_64/kselftest_ptrace_peeksiginfo" />
++        <option name="test-command-line" key="kselftest_rtc_rtctest" value="/data/selftests/x86_64/kselftest_rtc_rtctest" />
++        <option name="test-command-line" key="kselftest_vdso_vdso_test_abi" value="/data/selftests/x86_64/kselftest_vdso_vdso_test_abi" />
++        <option name="test-command-line" key="kselftest_vdso_vdso_test_clock_getres" value="/data/selftests/x86_64/kselftest_vdso_vdso_test_clock_getres" />
++        <option name="test-command-line" key="kselftest_vdso_vdso_test_getcpu" value="/data/selftests/x86_64/kselftest_vdso_vdso_test_getcpu" />
++        <option name="test-command-line" key="kselftest_vdso_vdso_test_gettimeofday" value="/data/selftests/x86_64/kselftest_vdso_vdso_test_gettimeofday" />
++        <option name="test-command-line" key="kselftest_size_test_get_size" value="/data/selftests/x86_64/kselftest_size_test_get_size" />
++</configuration>

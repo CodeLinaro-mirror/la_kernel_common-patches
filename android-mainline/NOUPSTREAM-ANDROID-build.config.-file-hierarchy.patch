@@ -1,6 +1,6 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Lee Jones <joneslee@google.com>
-Date: Tue, 23 Jan 2024 16:14:27 +0000
+Date: Thu, 25 Jan 2024 15:35:44 +0000
 Subject: NOUPSTREAM: ANDROID: build.config.* file hierarchy
 
 This is a squashed commit containing all build.config.* files.
@@ -13,36 +13,34 @@ Signed-off-by: Lee Jones <lee.jones@linaro.org>
 Change-Id: I273c3968b70daaf60fd01106fb388475a8645c97
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
- build.config.aarch64                          | 16 ++++++++
- build.config.allmodconfig                     | 18 +++++++++
- build.config.allmodconfig.aarch64             |  4 ++
- build.config.allmodconfig.arm                 |  4 ++
- build.config.allmodconfig.x86_64              |  4 ++
- build.config.amlogic                          | 38 +++++++++++++++++++
- build.config.arm                              | 13 +++++++
- build.config.common                           | 20 ++++++++++
- build.config.constants                        |  5 +++
- build.config.db845c                           | 14 +++++++
- build.config.gki                              |  2 +
- build.config.gki.aarch64                      | 21 ++++++++++
- build.config.gki.riscv64                      | 21 ++++++++++
- build.config.gki.x86_64                       | 14 +++++++
- build.config.gki_kasan                        | 22 +++++++++++
- build.config.gki_kasan.aarch64                |  3 ++
- build.config.gki_kasan.x86_64                 |  4 ++
- build.config.gki_kprobes                      | 20 ++++++++++
- build.config.gki_kprobes.aarch64              |  4 ++
- build.config.gki_kprobes.x86_64               |  4 ++
- build.config.khwasan                          | 17 +++++++++
- build.config.kunit.aarch64                    |  4 ++
- build.config.kunit.riscv64                    |  4 ++
- build.config.kunit.x86_64                     |  4 ++
- build.config.riscv64                          | 14 +++++++
- build.config.rockpi4                          | 18 +++++++++
- build.config.x86_64                           | 16 ++++++++
- .../selftests/android/config_arm64.xml        | 29 ++++++++++++++
- .../selftests/android/config_x86_64.xml       | 29 ++++++++++++++
- 29 files changed, 386 insertions(+)
+ build.config.aarch64              | 16 +++++++++++++
+ build.config.allmodconfig         | 18 +++++++++++++++
+ build.config.allmodconfig.aarch64 |  4 ++++
+ build.config.allmodconfig.arm     |  4 ++++
+ build.config.allmodconfig.x86_64  |  4 ++++
+ build.config.amlogic              | 38 +++++++++++++++++++++++++++++++
+ build.config.arm                  | 13 +++++++++++
+ build.config.common               | 20 ++++++++++++++++
+ build.config.constants            |  5 ++++
+ build.config.db845c               | 14 ++++++++++++
+ build.config.gki                  |  2 ++
+ build.config.gki.aarch64          | 21 +++++++++++++++++
+ build.config.gki.riscv64          | 21 +++++++++++++++++
+ build.config.gki.x86_64           | 14 ++++++++++++
+ build.config.gki_kasan            | 22 ++++++++++++++++++
+ build.config.gki_kasan.aarch64    |  3 +++
+ build.config.gki_kasan.x86_64     |  4 ++++
+ build.config.gki_kprobes          | 20 ++++++++++++++++
+ build.config.gki_kprobes.aarch64  |  4 ++++
+ build.config.gki_kprobes.x86_64   |  4 ++++
+ build.config.khwasan              | 17 ++++++++++++++
+ build.config.kunit.aarch64        |  4 ++++
+ build.config.kunit.riscv64        |  4 ++++
+ build.config.kunit.x86_64         |  4 ++++
+ build.config.riscv64              | 14 ++++++++++++
+ build.config.rockpi4              | 18 +++++++++++++++
+ build.config.x86_64               | 16 +++++++++++++
+ 27 files changed, 328 insertions(+)
  create mode 100644 build.config.aarch64
  create mode 100644 build.config.allmodconfig
  create mode 100644 build.config.allmodconfig.aarch64
@@ -70,8 +68,6 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  create mode 100644 build.config.riscv64
  create mode 100644 build.config.rockpi4
  create mode 100644 build.config.x86_64
- create mode 100644 tools/testing/selftests/android/config_arm64.xml
- create mode 100644 tools/testing/selftests/android/config_x86_64.xml
 
 diff --git a/build.config.aarch64 b/build.config.aarch64
 new file mode 100644
@@ -536,71 +532,3 @@ new file mode 100644
 +"
 +
 +NDK_TRIPLE=${X86_64_NDK_TRIPLE}
-diff --git a/tools/testing/selftests/android/config_arm64.xml b/tools/testing/selftests/android/config_arm64.xml
-new file mode 100644
---- /dev/null
-+++ b/tools/testing/selftests/android/config_arm64.xml
-@@ -0,0 +1,29 @@
-+<?xml version="1.0" encoding="utf-8"?>
-+<!-- Copyright (C) 2023 The Android Open Source Project
-+     Licensed under the Apache License, Version 2.0 (the "License");
-+     you may not use this file except in compliance with the License.
-+     You may obtain a copy of the License at
-+          http://www.apache.org/licenses/LICENSE-2.0
-+     Unless required by applicable law or agreed to in writing, software
-+     distributed under the License is distributed on an "AS IS" BASIS,
-+     WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+     See the License for the specific language governing permissions and
-+     limitations under the License.
-+-->
-+<configuration description="kselftest">
-+    <option name="test-suite-tag" value="kernel-test" />
-+    <target_preparer class="com.android.tradefed.targetprep.RootTargetPreparer" />
-+    <target_preparer class="com.android.tradefed.targetprep.StopServicesSetup" />
-+
-+    <target_preparer class="com.android.tradefed.targetprep.PushFilePreparer">
-+        <option name="cleanup" value="true" />
-+        <option name="push-file" key="selftests" value="/data/selftests" />
-+        <option name="skip-abi-filtering" value="true" />
-+    </target_preparer>
-+
-+    <test class="com.android.tradefed.testtype.binary.ExecutableTargetTest" >
-+        <option name="test-command-line" key="kselftest_binderfs_test" value="chmod 755 /data/selftests/arm64/kselftest_binderfs_test;/data/selftests/arm64/kselftest_binderfs_test;" />
-+        <option name="test-command-line" key="kselftest_breakpoints_tests_breakpoint_test" value="chmod 755 /data/selftests/arm64/kselftest_breakpoints_tests_breakpoint_test;/data/selftests/arm64/kselftest_breakpoints_tests_breakpoint_test;" />
-+        <option name="test-command-line" key="kselftest_breakpoints_tests_step_after_suspend_test" value="chmod 755 /data/selftests/arm64/kselftest_breakpoints_tests_step_after_suspend_test;/data/selftests/arm64/kselftest_breakpoints_tests_step_after_suspend_test;" />
-+    </test>
-+</configuration>
-diff --git a/tools/testing/selftests/android/config_x86_64.xml b/tools/testing/selftests/android/config_x86_64.xml
-new file mode 100644
---- /dev/null
-+++ b/tools/testing/selftests/android/config_x86_64.xml
-@@ -0,0 +1,29 @@
-+<?xml version="1.0" encoding="utf-8"?>
-+<!-- Copyright (C) 2023 The Android Open Source Project
-+     Licensed under the Apache License, Version 2.0 (the "License");
-+     you may not use this file except in compliance with the License.
-+     You may obtain a copy of the License at
-+          http://www.apache.org/licenses/LICENSE-2.0
-+     Unless required by applicable law or agreed to in writing, software
-+     distributed under the License is distributed on an "AS IS" BASIS,
-+     WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+     See the License for the specific language governing permissions and
-+     limitations under the License.
-+-->
-+<configuration description="kselftest">
-+    <option name="test-suite-tag" value="kernel-test" />
-+    <target_preparer class="com.android.tradefed.targetprep.RootTargetPreparer" />
-+    <target_preparer class="com.android.tradefed.targetprep.StopServicesSetup" />
-+
-+    <target_preparer class="com.android.tradefed.targetprep.PushFilePreparer">
-+        <option name="cleanup" value="true" />
-+        <option name="push-file" key="selftests" value="/data/selftests" />
-+        <option name="skip-abi-filtering" value="true" />
-+    </target_preparer>
-+
-+    <test class="com.android.tradefed.testtype.binary.ExecutableTargetTest" >
-+        <option name="test-command-line" key="kselftest_binderfs_test" value="chmod 755 /data/selftests/x86_64/kselftest_binderfs_test;/data/selftests/x86_64/kselftest_binderfs_test;" />
-+        <option name="test-command-line" key="kselftest_breakpoints_tests_breakpoint_test" value="chmod 755 /data/selftests/x86_64/kselftest_breakpoints_tests_breakpoint_test;/data/selftests/x86_64/kselftest_breakpoints_tests_breakpoint_test;" />
-+        <option name="test-command-line" key="kselftest_breakpoints_tests_step_after_suspend_test" value="chmod 755 /data/selftests/x86_64/kselftest_breakpoints_tests_step_after_suspend_test;/data/selftests/x86_64/kselftest_breakpoints_tests_step_after_suspend_test;" />
-+    </test>
-+</configuration>
