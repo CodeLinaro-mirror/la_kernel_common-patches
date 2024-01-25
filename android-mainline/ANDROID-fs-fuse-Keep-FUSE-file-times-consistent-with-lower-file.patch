@@ -17,52 +17,13 @@ Signed-off-by: Alessio Balsini <balsini@google.com>
 Change-Id: I35b72196b2cc1d79a9f62ddb32e2cfa934c3b6d3
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
- fs/fuse/passthrough.c | 45 ++++++++++++++++++++++++++++++-------------
- 1 file changed, 32 insertions(+), 13 deletions(-)
+ fs/fuse/passthrough.c | 18 +++++-------------
+ 1 file changed, 5 insertions(+), 13 deletions(-)
 
 diff --git a/fs/fuse/passthrough.c b/fs/fuse/passthrough.c
 --- a/fs/fuse/passthrough.c
 +++ b/fs/fuse/passthrough.c
-@@ -15,11 +15,38 @@ struct fuse_aio_req {
- 	struct kiocb *iocb_fuse;
- };
- 
-+static void fuse_file_accessed(struct file *dst_file, struct file *src_file)
-+{
-+	struct inode *dst_inode;
-+	struct inode *src_inode;
-+	struct timespec64 dst_ts;
-+	struct timespec64 src_ts;
-+
-+	if (dst_file->f_flags & O_NOATIME)
-+		return;
-+
-+	dst_inode = file_inode(dst_file);
-+	src_inode = file_inode(src_file);
-+	dst_ts = inode_get_ctime(dst_inode);
-+	src_ts = inode_get_ctime(src_inode);
-+
-+	if ((!timespec64_equal(&dst_inode->i_mtime, &src_inode->i_mtime) ||
-+	     !timespec64_equal(&dst_ts, &src_ts))) {
-+		dst_inode->i_mtime = src_inode->i_mtime;
-+		inode_set_ctime_to_ts(dst_inode, inode_get_ctime(src_inode));
-+	}
-+
-+	touch_atime(&dst_file->f_path);
-+}
-+
- static void fuse_copyattr(struct file *dst_file, struct file *src_file)
- {
- 	struct inode *dst = file_inode(dst_file);
- 	struct inode *src = file_inode(src_file);
- 
-+	dst->i_atime = src->i_atime;
-+	dst->i_mtime = src->i_mtime;
-+	inode_set_ctime_to_ts(dst, inode_get_ctime(src));
- 	i_size_write(dst, i_size_read(src));
- }
- 
-@@ -85,6 +112,8 @@ ssize_t fuse_passthrough_read_iter(struct kiocb *iocb_fuse,
+@@ -117,6 +117,8 @@ ssize_t fuse_passthrough_read_iter(struct kiocb *iocb_fuse,
  out:
  	revert_creds(old_cred);
  
@@ -71,7 +32,7 @@ diff --git a/fs/fuse/passthrough.c b/fs/fuse/passthrough.c
  	return ret;
  }
  
-@@ -104,6 +133,8 @@ ssize_t fuse_passthrough_write_iter(struct kiocb *iocb_fuse,
+@@ -136,6 +138,8 @@ ssize_t fuse_passthrough_write_iter(struct kiocb *iocb_fuse,
  
  	inode_lock(fuse_inode);
  
@@ -80,7 +41,7 @@ diff --git a/fs/fuse/passthrough.c b/fs/fuse/passthrough.c
  	old_cred = override_creds(ff->passthrough.cred);
  	if (is_sync_kiocb(iocb_fuse)) {
  		file_start_write(passthrough_filp);
-@@ -144,9 +175,7 @@ ssize_t fuse_passthrough_mmap(struct file *file, struct vm_area_struct *vma)
+@@ -176,9 +180,7 @@ ssize_t fuse_passthrough_mmap(struct file *file, struct vm_area_struct *vma)
  	int ret;
  	const struct cred *old_cred;
  	struct fuse_file *ff = file->private_data;
@@ -90,7 +51,7 @@ diff --git a/fs/fuse/passthrough.c b/fs/fuse/passthrough.c
  
  	if (!passthrough_filp->f_op->mmap)
  		return -ENODEV;
-@@ -165,17 +194,7 @@ ssize_t fuse_passthrough_mmap(struct file *file, struct vm_area_struct *vma)
+@@ -197,17 +199,7 @@ ssize_t fuse_passthrough_mmap(struct file *file, struct vm_area_struct *vma)
  	else
  		fput(file);
  
