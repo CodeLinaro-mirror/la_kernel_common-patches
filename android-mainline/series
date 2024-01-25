@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 14ab6d425e806 Linux v6.6-207-g14ab6d425e806
-# Matches android-mainline d7a345d8a919b ("ANDROID: fuse: passthrough: convert to new timestamp accessors")
+# Applies onto upstream 8b16da681eb0c Linux v6.6-335-g8b16da681eb0c
+# Matches android-mainline ffc2ccfacbb40 ("Merge 8b16da681eb0 ("Merge tag 'nfsd-6.7' of git://git.kernel.org/pub/scm/linux/kernel/git/cel/linux") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
