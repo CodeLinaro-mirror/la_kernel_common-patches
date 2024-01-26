@@ -1,9 +1,9 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 455cdcb45f8fa Linux v6.6-3835-g455cdcb45f8fa
-# Matches android-mainline db07b9d659ae4 ("ANDROID: Fix selftest x86_64 config and add --skip-cvd-kill option to kselftest.sh")
-# Status: Untested
+# Applies onto upstream 4ac4677fdb76f Linux v6.6-5964-g4ac4677fdb76f
+# Matches android-mainline fb304193afe0f ("Merge 4ac4677fdb76 ("Merge tag 'thermal-6.7-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/rafael/linux-pm") into android-mainline")
+# Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch
