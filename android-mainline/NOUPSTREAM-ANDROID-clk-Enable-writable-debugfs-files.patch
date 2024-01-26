@@ -16,8 +16,9 @@ Change-Id: I68bd54cfe3765e2b3cbb208383c6117e662054b7
 Signed-off-by: Mike Tipton <mdtipton@codeaurora.org>
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
- drivers/clk/clk.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/clk/clk.c                     | 2 +-
+ drivers/interconnect/debugfs-client.c | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/clk/clk.c b/drivers/clk/clk.c
 --- a/drivers/clk/clk.c
@@ -31,3 +32,15 @@ diff --git a/drivers/clk/clk.c b/drivers/clk/clk.c
  #ifdef CLOCK_ALLOW_WRITE_DEBUGFS
  /*
   * This can be dangerous, therefore don't provide any real compile time
+diff --git a/drivers/interconnect/debugfs-client.c b/drivers/interconnect/debugfs-client.c
+--- a/drivers/interconnect/debugfs-client.c
++++ b/drivers/interconnect/debugfs-client.c
+@@ -13,7 +13,7 @@
+  * configuration option for this feature.
+  * People who want to use this will need to modify the source code directly.
+  */
+-#undef INTERCONNECT_ALLOW_WRITE_DEBUGFS
++#define INTERCONNECT_ALLOW_WRITE_DEBUGFS
+ 
+ #if defined(INTERCONNECT_ALLOW_WRITE_DEBUGFS) && defined(CONFIG_DEBUG_FS)
+ 
