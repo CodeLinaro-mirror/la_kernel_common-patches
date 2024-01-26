@@ -45,10 +45,41 @@ Co-developed-by: Vinayak Menon <vinmenon@codeaurora.org>
 Signed-off-by: Vinayak Menon <vinmenon@codeaurora.org>
 Change-Id: I2f0c8388f9163e0decd631d9ae07bb6ad9ab79c8
 Signed-off-by: Lee Jones <joneslee@google.com>
----
- mm/cma.c | 28 ++++++++++++++++++++++++++--
- 1 file changed, 26 insertions(+), 2 deletions(-)
 
+ANDROID: mm: cma: introduce __cma_alloc API
+
+This patch enhances the CMA API with support for failfast mode,
+utilizing the __GFP_NORETRY flag. This mode is specifically designed
+for high-order bulk allocation scenarios, enabling the CMA API to
+avoid prolonged stalls resulting from blocking pages such as those
+undergoing page writeback or page locking. Instead of stalling, the
+API will continue searching for readily migratable pages across
+different pageblocks.
+
+The original patch link:
+Link: https://lore.kernel.org/linux-mm/YAnM5PbNJZlk%2F%2FiX@google.com/T/#m36b144ff81fe0a8f0ecaf6813de4819ecc41f8fe
+
+Bug: 308881290
+Change-Id: I1c623f17fb49c26005aaffc17330cf820ce6585c
+Signed-off-by: Richard Chang <richardycc@google.com>
+---
+ include/linux/cma.h |  2 ++
+ mm/cma.c            | 69 +++++++++++++++++++++++++++++++++++++--------
+ mm/page_alloc.c     | 14 +++++++--
+ 3 files changed, 71 insertions(+), 14 deletions(-)
+
+diff --git a/include/linux/cma.h b/include/linux/cma.h
+--- a/include/linux/cma.h
++++ b/include/linux/cma.h
+@@ -48,6 +48,8 @@ extern int cma_init_reserved_mem(phys_addr_t base, phys_addr_t size,
+ 					unsigned int order_per_bit,
+ 					const char *name,
+ 					struct cma **res_cma);
++extern struct page *__cma_alloc(struct cma *cma, unsigned long count, unsigned int align,
++				gfp_t gfp_mask);
+ extern struct page *cma_alloc(struct cma *cma, unsigned long count, unsigned int align,
+ 			      bool no_warn);
+ extern bool cma_pages_valid(struct cma *cma, const struct page *pages, unsigned long count);
 diff --git a/mm/cma.c b/mm/cma.c
 --- a/mm/cma.c
 +++ b/mm/cma.c
@@ -61,16 +92,45 @@ diff --git a/mm/cma.c b/mm/cma.c
  #include <trace/events/cma.h>
  
  #include "internal.h"
-@@ -436,6 +438,8 @@ struct page *cma_alloc(struct cma *cma, unsigned long count,
+@@ -417,17 +419,18 @@ static inline void cma_debug_show_areas(struct cma *cma) { }
+ #endif
+ 
+ /**
+- * cma_alloc() - allocate pages from contiguous area
++ * __cma_alloc() - allocate pages from contiguous area
+  * @cma:   Contiguous memory region for which the allocation is performed.
+  * @count: Requested number of pages.
+  * @align: Requested alignment of pages (in PAGE_SIZE order).
+- * @no_warn: Avoid printing message about failed allocation
++ * @gfp_mask: GFP mask to use during the cma allocation.
+  *
+- * This function allocates part of contiguous memory on specific
+- * contiguous memory area.
++ * This function is same with cma_alloc but supports gfp_mask.
++ * Currently, the gfp_mask supports only __GFP_NOWARN and __GFP_NORETRY.
++ * If user passes other flags, it fails the allocation.
+  */
+-struct page *cma_alloc(struct cma *cma, unsigned long count,
+-		       unsigned int align, bool no_warn)
++struct page *__cma_alloc(struct cma *cma, unsigned long count,
++		       unsigned int align, gfp_t gfp_mask)
+ {
+ 	unsigned long mask, offset;
+ 	unsigned long pfn = -1;
+@@ -436,6 +439,12 @@ struct page *cma_alloc(struct cma *cma, unsigned long count,
  	unsigned long i;
  	struct page *page = NULL;
  	int ret = -ENOMEM;
 +	int num_attempts = 0;
 +	int max_retries = 5;
++
++	if (WARN_ON_ONCE((gfp_mask & GFP_KERNEL) == 0 ||
++		(gfp_mask & ~(GFP_KERNEL|__GFP_NOWARN|__GFP_NORETRY)) != 0))
++		goto out;
  
  	if (!cma || !cma->count || !cma->bitmap)
  		goto out;
-@@ -462,8 +466,28 @@ struct page *cma_alloc(struct cma *cma, unsigned long count,
+@@ -462,8 +471,29 @@ struct page *cma_alloc(struct cma *cma, unsigned long count,
  				bitmap_maxno, start, bitmap_count, mask,
  				offset);
  		if (bitmap_no >= bitmap_maxno) {
@@ -79,7 +139,8 @@ diff --git a/mm/cma.c b/mm/cma.c
 +			if ((num_attempts < max_retries) && (ret == -EBUSY)) {
 +				spin_unlock_irq(&cma->lock);
 +
-+				if (fatal_signal_pending(current))
++				if (fatal_signal_pending(current) ||
++				    (gfp_mask & __GFP_NORETRY))
 +					break;
 +
 +				/*
@@ -101,3 +162,98 @@ diff --git a/mm/cma.c b/mm/cma.c
  		}
  		bitmap_set(cma->bitmap, bitmap_no, bitmap_count);
  		/*
+@@ -475,8 +505,7 @@ struct page *cma_alloc(struct cma *cma, unsigned long count,
+ 
+ 		pfn = cma->base_pfn + (bitmap_no << cma->order_per_bit);
+ 		mutex_lock(&cma_mutex);
+-		ret = alloc_contig_range(pfn, pfn + count, MIGRATE_CMA,
+-				     GFP_KERNEL | (no_warn ? __GFP_NOWARN : 0));
++		ret = alloc_contig_range(pfn, pfn + count, MIGRATE_CMA, gfp_mask);
+ 		mutex_unlock(&cma_mutex);
+ 		if (ret == 0) {
+ 			page = pfn_to_page(pfn);
+@@ -508,7 +537,7 @@ struct page *cma_alloc(struct cma *cma, unsigned long count,
+ 			page_kasan_tag_reset(page + i);
+ 	}
+ 
+-	if (ret && !no_warn) {
++	if (ret && !(gfp_mask & __GFP_NOWARN)) {
+ 		pr_err_ratelimited("%s: %s: alloc failed, req-size: %lu pages, ret: %d\n",
+ 				   __func__, cma->name, count, ret);
+ 		cma_debug_show_areas(cma);
+@@ -527,6 +556,24 @@ struct page *cma_alloc(struct cma *cma, unsigned long count,
+ 
+ 	return page;
+ }
++EXPORT_SYMBOL_GPL(__cma_alloc);
++
++/**
++ * cma_alloc() - allocate pages from contiguous area
++ * @cma:   Contiguous memory region for which the allocation is performed.
++ * @count: Requested number of pages.
++ * @align: Requested alignment of pages (in PAGE_SIZE order).
++ * @no_warn: Avoid printing message about failed allocation
++ *
++ * This function allocates part of contiguous memory on specific
++ * contiguous memory area.
++ */
++struct page *cma_alloc(struct cma *cma, unsigned long count,
++		       unsigned int align, bool no_warn)
++{
++	return __cma_alloc(cma, count, align, GFP_KERNEL |
++				(no_warn ? __GFP_NOWARN : 0));
++}
+ 
+ bool cma_pages_valid(struct cma *cma, const struct page *pages,
+ 		     unsigned long count)
+diff --git a/mm/page_alloc.c b/mm/page_alloc.c
+--- a/mm/page_alloc.c
++++ b/mm/page_alloc.c
+@@ -6034,12 +6034,16 @@ int __alloc_contig_migrate_range(struct compact_control *cc,
+ 	unsigned int nr_reclaimed;
+ 	unsigned long pfn = start;
+ 	unsigned int tries = 0;
++	unsigned int max_tries = 5;
+ 	int ret = 0;
+ 	struct migration_target_control mtc = {
+ 		.nid = zone_to_nid(cc->zone),
+ 		.gfp_mask = GFP_USER | __GFP_MOVABLE | __GFP_RETRY_MAYFAIL,
+ 	};
+ 
++	if (cc->gfp_mask & __GFP_NORETRY)
++		max_tries = 1;
++
+ 	lru_cache_disable();
+ 
+ 	while (pfn < end || !list_empty(&cc->migratepages)) {
+@@ -6055,7 +6059,7 @@ int __alloc_contig_migrate_range(struct compact_control *cc,
+ 				break;
+ 			pfn = cc->migrate_pfn;
+ 			tries = 0;
+-		} else if (++tries == 5) {
++		} else if (++tries == max_tries) {
+ 			ret = -EBUSY;
+ 			break;
+ 		}
+@@ -6117,7 +6121,11 @@ int alloc_contig_range(unsigned long start, unsigned long end,
+ 		.nr_migratepages = 0,
+ 		.order = -1,
+ 		.zone = page_zone(pfn_to_page(start)),
+-		.mode = MIGRATE_SYNC,
++		/*
++		 * Use MIGRATE_ASYNC for __GFP_NORETRY requests as it never
++		 * blocks.
++		 */
++		.mode = gfp_mask & __GFP_NORETRY ? MIGRATE_ASYNC : MIGRATE_SYNC,
+ 		.ignore_skip_hint = true,
+ 		.no_set_skip_hint = true,
+ 		.gfp_mask = current_gfp_context(gfp_mask),
+@@ -6163,7 +6171,7 @@ int alloc_contig_range(unsigned long start, unsigned long end,
+ 	 * -EBUSY is not accidentally used or returned to caller.
+ 	 */
+ 	ret = __alloc_contig_migrate_range(&cc, start, end);
+-	if (ret && ret != -EBUSY)
++	if (ret && (ret != -EBUSY || (gfp_mask & __GFP_NORETRY)))
+ 		goto done;
+ 	ret = 0;
+ 

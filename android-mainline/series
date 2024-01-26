@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 4ac4677fdb76f Linux v6.6-5964-g4ac4677fdb76f
-# Matches android-mainline fb304193afe0f ("Merge 4ac4677fdb76 ("Merge tag 'thermal-6.7-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/rafael/linux-pm") into android-mainline")
+# Matches android-mainline 0e4e05eaf87ad ("ANDROID: Add mm self tests")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -81,6 +81,7 @@ NOUPSTREAM-ANDROID-GKI-Don-t-compact-data-structures-when-CONFIG_ZSMALLOC-n.patc
 ANDROID-mm-cma-retry-allocations-in-cma_alloc.patch
 ANDROID-slab-remove-__alloc_size-attribute-from-__kmalloc_node_track_caller.patch
 ANDROID-mm-Memory-health-driver.patch
+ANDROID-mm-lru_cache_disable-skips-lru-cache-drainnig.patch
 _____ANNOTATION-security-changes_____.patch
 ANDROID-selinux-modify-RTM_GETLINK-permission.patch
 _____ANNOTATION-dma-buf-changes_____.patch
@@ -198,7 +199,6 @@ ANDROID-default-enable-VHOST_TASK.patch
 REVISIT-ANDROID-Revert-Revert-tty-serial-samsung_tty-build-it-for-any-platform.patch
 NOUPSTREAM-ANDROID-Re-enable-menus-hidden-by-disabling-MEDIA_SUPPORT_FILTER.patch
 NOUPSTREAM-ANDROID-init-GKI-add-GKI_HACKS_TO_FIX.patch
-NOUPSTREAM-ANDROID-kbuild-Copy-out-of-tree-kernel-headers-to-INSTALL_HDR_PATH.patch
 ANDROID-riscv64-Enable-HAVE_EFFICIENT_UNALIGNED_ACCESS.patch
 ANDROID-kbuild-add-Kconfig-support-for-external-modules.patch
 ANDROID-kbuild-add-support-for-compiling-external-device-trees.patch

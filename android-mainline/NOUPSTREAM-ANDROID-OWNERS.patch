@@ -45,8 +45,9 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  kernel/sched/OWNERS                           |  3 +++
  mm/OWNERS                                     |  3 +++
  net/OWNERS                                    |  2 ++
+ tools/testing/selftests/OWNERS                |  4 ++++
  .../selftests/filesystems/incfs/OWNERS        |  1 +
- 22 files changed, 80 insertions(+)
+ 23 files changed, 84 insertions(+)
  create mode 100644 Documentation/ABI/testing/OWNERS
  create mode 100644 Documentation/filesystems/OWNERS
  create mode 100644 OWNERS
@@ -68,6 +69,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  create mode 100644 kernel/sched/OWNERS
  create mode 100644 mm/OWNERS
  create mode 100644 net/OWNERS
+ create mode 100644 tools/testing/selftests/OWNERS
  create mode 100644 tools/testing/selftests/filesystems/incfs/OWNERS
 
 diff --git a/Documentation/ABI/testing/OWNERS b/Documentation/ABI/testing/OWNERS
@@ -254,6 +256,15 @@ new file mode 100644
 @@ -0,0 +1,2 @@
 +lorenzo@google.com
 +maze@google.com
+diff --git a/tools/testing/selftests/OWNERS b/tools/testing/selftests/OWNERS
+new file mode 100644
+--- /dev/null
++++ b/tools/testing/selftests/OWNERS
+@@ -0,0 +1,4 @@
++bettyzhou@google.com
++edliaw@google.com
++hwj@google.com
++joefradley@google.com
 diff --git a/tools/testing/selftests/filesystems/incfs/OWNERS b/tools/testing/selftests/filesystems/incfs/OWNERS
 new file mode 100644
 --- /dev/null
