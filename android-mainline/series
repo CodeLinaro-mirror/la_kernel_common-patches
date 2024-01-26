@@ -2,8 +2,8 @@
 # android-mainline patches
 #
 # Applies onto upstream 455cdcb45f8fa Linux v6.6-3835-g455cdcb45f8fa
-# Matches android-mainline 4439db7b8f941 ("ANDROID: interconnect: Enable debugfs client")
-# Status: Tested
+# Matches android-mainline db07b9d659ae4 ("ANDROID: Fix selftest x86_64 config and add --skip-cvd-kill option to kselftest.sh")
+# Status: Untested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch
