@@ -32,7 +32,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 diff --git a/include/linux/virtio_vsock.h b/include/linux/virtio_vsock.h
 --- a/include/linux/virtio_vsock.h
 +++ b/include/linux/virtio_vsock.h
-@@ -112,7 +112,8 @@ static inline size_t virtio_vsock_skb_len(struct sk_buff *skb)
+@@ -113,7 +113,8 @@ static inline size_t virtio_vsock_skb_len(struct sk_buff *skb)
  
  #define VIRTIO_VSOCK_DEFAULT_RX_BUF_SIZE	(1024 * 4)
  #define VIRTIO_VSOCK_MAX_BUF_SIZE		0xFFFFFFFFUL
