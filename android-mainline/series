@@ -1,9 +1,9 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream e9806ff8a0f9e Linux v6.6-10372-ge9806ff8a0f9e
-# Matches android-mainline d23db69132acd ("ANDROID: revert out-of-tree Android USB gadget changes")
-# Status: Untested
+# Applies onto upstream edd8e84ae9514 Linux v6.6-11104-gedd8e84ae9514
+# Matches android-mainline cdadc37d501d0 ("Merge edd8e84ae951 ("Merge tag 'sound-6.7-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/tiwai/sound") into android-mainline")
+# Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch
