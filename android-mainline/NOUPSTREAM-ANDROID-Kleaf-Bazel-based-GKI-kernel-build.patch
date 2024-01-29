@@ -24,9 +24,9 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  BUILD.bazel | 1947 +++++++++++++++++++++++++++++++++++++++++++++++++++
  Makefile    |    4 +
- abi.bzl     |  146 ++++
+ abi.bzl     |  136 ++++
  modules.bzl |  132 ++++
- 4 files changed, 2229 insertions(+)
+ 4 files changed, 2219 insertions(+)
  create mode 100644 BUILD.bazel
  create mode 100644 abi.bzl
  create mode 100644 modules.bzl
@@ -2001,20 +2001,10 @@ diff --git a/abi.bzl b/abi.bzl
 new file mode 100644
 --- /dev/null
 +++ b/abi.bzl
-@@ -0,0 +1,146 @@
+@@ -0,0 +1,136 @@
++# SPDX-License-Identifier: GPL-2.0 OR Apache-2.0
 +# Copyright (C) 2023 The Android Open Source Project
-+#
-+# Licensed under the Apache License, Version 2.0 (the "License");
-+# you may not use this file except in compliance with the License.
-+# You may obtain a copy of the License at
-+#
-+#       http://www.apache.org/licenses/LICENSE-2.0
-+#
-+# Unless required by applicable law or agreed to in writing, software
-+# distributed under the License is distributed on an "AS IS" BASIS,
-+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+# See the License for the specific language governing permissions and
-+# limitations under the License.
++
 +"""
 +ABI aware build rules.
 +"""
