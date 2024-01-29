@@ -22,11 +22,11 @@ Change-Id: I2f06b2b79dbcbf197cb23d68b3c2f6786191e19d
 Signed-off-by: Matthias Maennich <maennich@google.com>
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
- BUILD.bazel | 1911 +++++++++++++++++++++++++++++++++++++++++++++++++++
+ BUILD.bazel | 2174 +++++++++++++++++++++++++++++++++++++++++++++++++++
  Makefile    |    4 +
  abi.bzl     |  136 ++++
  modules.bzl |  132 ++++
- 4 files changed, 2183 insertions(+)
+ 4 files changed, 2446 insertions(+)
  create mode 100644 BUILD.bazel
  create mode 100644 abi.bzl
  create mode 100644 modules.bzl
@@ -35,7 +35,7 @@ diff --git a/BUILD.bazel b/BUILD.bazel
 new file mode 100644
 --- /dev/null
 +++ b/BUILD.bazel
-@@ -0,0 +1,1911 @@
+@@ -0,0 +1,2174 @@
 +# SPDX-License-Identifier: GPL-2.0
 +# Copyright (C) 2021 The Android Open Source Project
 +
@@ -1546,7 +1546,6 @@ new file mode 100644
 +    }),
 +    includes = [
 +        "tools/testing/selftests",
-+        "tools/testing/selftests/mm",
 +    ],
 +    linkopts = ["-nostartfiles"],
 +    path_prefix = _KSELFTEST_DIR,
@@ -1591,7 +1590,12 @@ new file mode 100644
 +    path_prefix = _KSELFTEST_DIR,
 +    target_compatible_with = ["@platforms//os:android"],
 +    visibility = ["//visibility:private"],
-+    deps = [":kselftest_headers_lib"],
++    deps = [
++        ":kselftest_headers_lib",
++        ":kselftest_timers_inconsistency_check",
++        ":kselftest_timers_nanosleep",
++        ":kselftest_timers_tests_raw_skew",
++    ],
 +)
 +
 +cc_binary_with_abi(
@@ -1604,7 +1608,11 @@ new file mode 100644
 +    path_prefix = _KSELFTEST_DIR,
 +    target_compatible_with = ["@platforms//os:android"],
 +    visibility = ["//visibility:private"],
-+    deps = [":kselftest_headers_lib"],
++    deps = [
++        ":kselftest_headers_lib",
++        ":kselftest_timers_inconsistency_check",
++        ":kselftest_timers_nanosleep",
++    ],
 +)
 +
 +cc_binary_with_abi(
@@ -1623,7 +1631,6 @@ new file mode 100644
 +cc_binary_with_abi(
 +    name = "kselftest_timers_inconsistency_check",
 +    srcs = ["tools/testing/selftests/timers/inconsistency-check.c"],
-+    # Called by set-2038, skew_consistency, change_skew, clocksource-switch
 +    out = "inconsistency-check",
 +    copts = [
 +        "-O3",
@@ -1664,7 +1671,6 @@ new file mode 100644
 +cc_binary_with_abi(
 +    name = "kselftest_timers_nanosleep",
 +    srcs = ["tools/testing/selftests/timers/nanosleep.c"],
-+    # Called by clocksource-switch, change_skew, set-2038
 +    out = "nanosleep",
 +    copts = [
 +        "-O3",
@@ -1679,6 +1685,7 @@ new file mode 100644
 +cc_binary_with_abi(
 +    name = "kselftest_timers_nsleep_lat",
 +    srcs = ["tools/testing/selftests/timers/nsleep-lat.c"],
++    out = "nsleep-lat",
 +    copts = [
 +        "-O3",
 +        "-DKTEST",
@@ -1705,7 +1712,6 @@ new file mode 100644
 +cc_binary_with_abi(
 +    name = "kselftest_timers_tests_raw_skew",
 +    srcs = ["tools/testing/selftests/timers/raw_skew.c"],
-+    # Called by change_skew
 +    out = "raw_skew",
 +    copts = [
 +        "-O3",
@@ -1727,7 +1733,12 @@ new file mode 100644
 +    path_prefix = _KSELFTEST_DIR,
 +    target_compatible_with = ["@platforms//os:android"],
 +    visibility = ["//visibility:private"],
-+    deps = [":kselftest_headers_lib"],
++    deps = [
++        ":kselftest_headers_lib",
++        ":kselftest_timers_inconsistency_check",
++        ":kselftest_timers_nanosleep",
++        ":kselftest_timers_nsleep_lat",
++    ],
 +)
 +
 +cc_binary_with_abi(
@@ -1779,7 +1790,10 @@ new file mode 100644
 +    path_prefix = _KSELFTEST_DIR,
 +    target_compatible_with = ["@platforms//os:android"],
 +    visibility = ["//visibility:private"],
-+    deps = [":kselftest_headers_lib"],
++    deps = [
++        ":kselftest_headers_lib",
++        ":kselftest_timers_inconsistency_check",
++    ],
 +)
 +
 +cc_binary_with_abi(
@@ -1808,6 +1822,223 @@ new file mode 100644
 +    deps = [":kselftest_headers_lib"],
 +)
 +
++cc_binary_with_abi(
++    name = "kselftest_net_socket",
++    srcs = ["tools/testing/selftests/net/socket.c"],
++    copts = ["-Wno-gnu-variable-sized-type-not-at-end"],
++    includes = ["tools/testing/selftests"],
++    path_prefix = _KSELFTEST_DIR,
++    target_compatible_with = ["@platforms//os:android"],
++    visibility = ["//visibility:private"],
++    deps = [":kselftest_headers_lib"],
++)
++
++cc_binary_with_abi(
++    name = "kselftest_net_reuseaddr_conflict",
++    srcs = ["tools/testing/selftests/net/reuseaddr_conflict.c"],
++    includes = ["tools/testing/selftests"],
++    path_prefix = _KSELFTEST_DIR,
++    target_compatible_with = ["@platforms//os:android"],
++    visibility = ["//visibility:private"],
++    deps = [":kselftest_headers_lib"],
++)
++
++cc_binary_with_abi(
++    name = "kselftest_net_psock_tpacket",
++    srcs = [
++        "tools/testing/selftests/net/psock_lib.h",
++        "tools/testing/selftests/net/psock_tpacket.c",
++    ],
++    copts = ["-Wno-gnu-variable-sized-type-not-at-end"],
++    includes = ["tools/testing/selftests"],
++    path_prefix = _KSELFTEST_DIR,
++    target_compatible_with = ["@platforms//os:android"],
++    visibility = ["//visibility:private"],
++    deps = [":kselftest_headers_lib"],
++)
++
++cc_binary_with_abi(
++    name = "kselftest_capabilities_test_execve",
++    srcs = ["tools/testing/selftests/capabilities/test_execve.c"],
++    path_prefix = _KSELFTEST_DIR,
++    target_compatible_with = ["@platforms//os:android"],
++    visibility = ["//visibility:private"],
++    deps = [
++        ":kselftest_capabilities_validate_cap",
++        ":kselftest_headers_lib",
++        "@libcap_ng//:libcap-ng",
++    ],
++)
++
++cc_binary_with_abi(
++    name = "kselftest_capabilities_validate_cap",
++    srcs = ["tools/testing/selftests/capabilities/validate_cap.c"],
++    out = "validate_cap",
++    path_prefix = _KSELFTEST_DIR,
++    target_compatible_with = ["@platforms//os:android"],
++    visibility = ["//visibility:private"],
++    deps = [
++        ":kselftest_headers_lib",
++        "@libcap_ng//:libcap-ng",
++    ],
++)
++
++cc_binary_with_abi(
++    name = "kselftest_seccomp_seccomp_bpf",
++    srcs = [
++        "tools/testing/selftests/clone3/clone3_selftests.h",
++        "tools/testing/selftests/seccomp/seccomp_bpf.c",
++    ],
++    copts = [
++        "-Wno-unused-function",
++        "-D__GLIBC_PREREQ(a,b)",
++    ],
++    includes = ["tools/testing/selftests"],
++    path_prefix = _KSELFTEST_DIR,
++    target_compatible_with = ["@platforms//os:android"],
++    visibility = ["//visibility:private"],
++    deps = [
++        ":kselftest_headers_lib",
++        "@libcap",
++    ],
++)
++
++cc_binary_with_abi(
++    name = "kselftest_x86_single_step_syscall",
++    srcs = [
++        "tools/testing/selftests/x86/helpers.h",
++        "tools/testing/selftests/x86/single_step_syscall.c",
++    ],
++    abis = ["x86_64"],
++    copts = [
++        "-std=gnu99",
++        "-O2",
++        "-pthread",
++    ],
++    includes = ["tools/testing/selftests"],
++    linkopts = ["-static"],
++    path_prefix = _KSELFTEST_DIR,
++    target_compatible_with = ["@platforms//os:android"],
++    visibility = ["//visibility:private"],
++    deps = [
++        ":kselftest_headers_lib",
++    ],
++)
++
++cc_binary_with_abi(
++    name = "kselftest_x86_syscall_nt",
++    srcs = [
++        "tools/testing/selftests/x86/helpers.h",
++        "tools/testing/selftests/x86/syscall_nt.c",
++    ],
++    abis = ["x86_64"],
++    copts = [
++        "-std=gnu99",
++        "-O2",
++        "-pthread",
++    ],
++    includes = ["tools/testing/selftests"],
++    linkopts = ["-static"],
++    path_prefix = _KSELFTEST_DIR,
++    target_compatible_with = ["@platforms//os:android"],
++    visibility = ["//visibility:private"],
++    deps = [
++        ":kselftest_headers_lib",
++    ],
++)
++
++cc_binary_with_abi(
++    name = "kselftest_x86_ptrace_syscall",
++    srcs = [
++        "tools/testing/selftests/x86/helpers.h",
++        "tools/testing/selftests/x86/ptrace_syscall.c",
++    ],
++    abis = ["x86_64"],
++    copts = [
++        "-std=gnu99",
++        "-O2",
++        "-pthread",
++    ],
++    includes = ["tools/testing/selftests"],
++    linkopts = ["-static"],
++    path_prefix = _KSELFTEST_DIR,
++    target_compatible_with = ["@platforms//os:android"],
++    visibility = ["//visibility:private"],
++    deps = [
++        ":kselftest_headers_lib",
++    ],
++)
++
++cc_binary_with_abi(
++    name = "kselftest_x86_test_mremap_vdso",
++    srcs = [
++        "tools/testing/selftests/x86/helpers.h",
++        "tools/testing/selftests/x86/test_mremap_vdso.c",
++    ],
++    abis = ["x86_64"],
++    copts = [
++        "-std=gnu99",
++        "-O2",
++        "-pthread",
++    ],
++    includes = ["tools/testing/selftests"],
++    linkopts = ["-static"],
++    path_prefix = _KSELFTEST_DIR,
++    target_compatible_with = ["@platforms//os:android"],
++    visibility = ["//visibility:private"],
++    deps = [
++        ":kselftest_headers_lib",
++    ],
++)
++
++cc_binary_with_abi(
++    name = "kselftest_x86_check_initial_reg_state",
++    srcs = [
++        "tools/testing/selftests/x86/check_initial_reg_state.c",
++        "tools/testing/selftests/x86/helpers.h",
++    ],
++    abis = ["x86_64"],
++    copts = [
++        "-std=gnu99",
++        "-O2",
++        "-pthread",
++    ],
++    includes = ["tools/testing/selftests"],
++    linkopts = [
++        "-static",
++        "-Wl",
++        "-ereal_start",
++    ],
++    path_prefix = _KSELFTEST_DIR,
++    target_compatible_with = ["@platforms//os:android"],
++    visibility = ["//visibility:private"],
++    deps = [
++        ":kselftest_headers_lib",
++    ],
++)
++
++cc_binary_with_abi(
++    name = "kselftest_x86_ldt_gdt",
++    srcs = [
++        "tools/testing/selftests/x86/helpers.h",
++        "tools/testing/selftests/x86/ldt_gdt.c",
++    ],
++    abis = ["x86_64"],
++    copts = [
++        "-std=gnu99",
++        "-O2",
++        "-pthread",
++    ],
++    includes = ["tools/testing/selftests"],
++    linkopts = ["-static"],
++    path_prefix = _KSELFTEST_DIR,
++    target_compatible_with = ["@platforms//os:android"],
++    visibility = ["//visibility:private"],
++    deps = [
++        ":kselftest_headers_lib",
++    ],
++)
++
 +copy_file(
 +    name = "kselftest_gen_config",
 +    src = select({
@@ -1823,6 +2054,8 @@ new file mode 100644
 +    srcs = [
 +        ":kselftest_binderfs_binderfs_test_x86_64",
 +        ":kselftest_breakpoints_breakpoint_test_x86_64",
++        ":kselftest_capabilities_test_execve_x86_64",
++        ":kselftest_capabilities_validate_cap_x86_64",
 +        ":kselftest_futex_futex_requeue_pi_mismatched_ops_x86_64",
 +        ":kselftest_futex_futex_requeue_pi_signal_restart_x86_64",
 +        ":kselftest_futex_futex_requeue_pi_x86_64",
@@ -1846,8 +2079,12 @@ new file mode 100644
 +        ":kselftest_mm_thuge_gen_x86_64",
 +        ":kselftest_mm_transhuge_stress_x86_64",
 +        ":kselftest_mm_uffd_unit_tests_x86_64",
++        ":kselftest_net_psock_tpacket_x86_64",
++        ":kselftest_net_reuseaddr_conflict_x86_64",
++        ":kselftest_net_socket_x86_64",
 +        ":kselftest_ptrace_peeksiginfo_x86_64",
 +        ":kselftest_rtc_rtctest_x86_64",
++        ":kselftest_seccomp_seccomp_bpf_x86_64",
 +        ":kselftest_size_test_get_size_x86_64",
 +        ":kselftest_timers_adjtick_x86_64",
 +        ":kselftest_timers_alarmtimer_suspend_x86_64",
@@ -1872,6 +2109,12 @@ new file mode 100644
 +        ":kselftest_vdso_vdso_test_clock_getres_x86_64",
 +        ":kselftest_vdso_vdso_test_getcpu_x86_64",
 +        ":kselftest_vdso_vdso_test_gettimeofday_x86_64",
++        ":kselftest_x86_check_initial_reg_state_x86_64",
++        ":kselftest_x86_ldt_gdt_x86_64",
++        ":kselftest_x86_ptrace_syscall_x86_64",
++        ":kselftest_x86_single_step_syscall_x86_64",
++        ":kselftest_x86_syscall_nt_x86_64",
++        ":kselftest_x86_test_mremap_vdso_x86_64",
 +    ],
 +    cpu = "x86_64",
 +    visibility = ["//visibility:private"],
@@ -1882,6 +2125,8 @@ new file mode 100644
 +    srcs = [
 +        ":kselftest_binderfs_binderfs_test_arm64",
 +        ":kselftest_breakpoints_breakpoint_test_arm64",
++        ":kselftest_capabilities_test_execve_arm64",
++        ":kselftest_capabilities_validate_cap_arm64",
 +        ":kselftest_futex_futex_requeue_arm64",
 +        ":kselftest_futex_futex_requeue_pi_arm64",
 +        ":kselftest_futex_futex_requeue_pi_mismatched_ops_arm64",
@@ -1905,8 +2150,12 @@ new file mode 100644
 +        ":kselftest_mm_thuge_gen_arm64",
 +        ":kselftest_mm_transhuge_stress_arm64",
 +        ":kselftest_mm_uffd_unit_tests_arm64",
++        ":kselftest_net_psock_tpacket_arm64",
++        ":kselftest_net_reuseaddr_conflict_arm64",
++        ":kselftest_net_socket_arm64",
 +        ":kselftest_ptrace_peeksiginfo_arm64",
 +        ":kselftest_rtc_rtctest_arm64",
++        ":kselftest_seccomp_seccomp_bpf_arm64",
 +        ":kselftest_size_test_get_size_arm64",
 +        ":kselftest_timers_adjtick_arm64",
 +        ":kselftest_timers_alarmtimer_suspend_arm64",
@@ -1946,6 +2195,20 @@ new file mode 100644
 +    name = "tests_zip_arm64",
 +    srcs = [":kselftest_tests_arm64"],
 +    out = "tests.zip",
++)
++
++copy_to_dist_dir(
++    name = "tests_zip_x86_64_dist",
++    data = [":tests_zip_x86_64"],
++    dist_dir = "out/tests_x86_64/dist",
++    flat = True,
++)
++
++copy_to_dist_dir(
++    name = "tests_zip_arm64_dist",
++    data = [":tests_zip_arm64"],
++    dist_dir = "out/tests_arm64/dist",
++    flat = True,
 +)
 diff --git a/Makefile b/Makefile
 --- a/Makefile

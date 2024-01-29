@@ -90,7 +90,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  kernel/pid.c                |  1 +
  kernel/printk/printk.c      |  1 +
  kernel/reboot.c             |  1 +
- kernel/sched/cpufreq.c      |  1 +
+ kernel/sched/cpufreq.c      |  2 ++
  kernel/sched/cpupri.c       |  1 +
  kernel/sched/cputime.c      |  4 ++++
  kernel/sched/debug.c        |  4 +++-
@@ -104,7 +104,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  kernel/time/tick-sched.c    |  2 ++
  kernel/time/time.c          |  1 +
  kernel/trace/power-traces.c |  4 +++-
- 24 files changed, 65 insertions(+), 9 deletions(-)
+ 24 files changed, 66 insertions(+), 9 deletions(-)
 
 diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
 --- a/kernel/cgroup/cgroup.c
@@ -259,7 +259,15 @@ diff --git a/kernel/reboot.c b/kernel/reboot.c
 diff --git a/kernel/sched/cpufreq.c b/kernel/sched/cpufreq.c
 --- a/kernel/sched/cpufreq.c
 +++ b/kernel/sched/cpufreq.c
-@@ -72,3 +72,4 @@ bool cpufreq_this_cpu_can_update(struct cpufreq_policy *policy)
+@@ -7,6 +7,7 @@
+  */
+ 
+ DEFINE_PER_CPU(struct update_util_data __rcu *, cpufreq_update_util_data);
++EXPORT_PER_CPU_SYMBOL_GPL(cpufreq_update_util_data);
+ 
+ /**
+  * cpufreq_add_update_util_hook - Populate the CPU's update_util_data pointer.
+@@ -72,3 +73,4 @@ bool cpufreq_this_cpu_can_update(struct cpufreq_policy *policy)
  		(policy->dvfs_possible_from_any_cpu &&
  		 rcu_dereference_sched(*this_cpu_ptr(&cpufreq_update_util_data)));
  }
