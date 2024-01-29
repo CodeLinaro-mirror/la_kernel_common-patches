@@ -2,8 +2,8 @@
 # android-mainline patches
 #
 # Applies onto upstream e9806ff8a0f9e Linux v6.6-10372-ge9806ff8a0f9e
-# Matches android-mainline 3851c83bf23ba ("ANDROID: timers: Use original names for outputs of some timer binaries")
-# Status: Tested
+# Matches android-mainline d23db69132acd ("ANDROID: revert out-of-tree Android USB gadget changes")
+# Status: Untested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch
@@ -15,7 +15,7 @@ ANDROID-Revert-io_uring-remove-the-mode-variable-in-io_file_get_flags.patch
 ANDROID-Revert-io_uring-remove-__io_file_supports_nowait.patch
 ANDROID-Revert-io_uring-rely-solely-on-FMODE_NOWAIT.patch
 ANDROID-Revert-cpuidle-dt-Push-RCU-idle-into-driver.patch
-ANDROID-Revert-usb-typec-tcpm-not-sink-vbus-if-operational-current-is-0mA.patch
+TODO-LEE-ANDROID-Revert-usb-typec-tcpm-not-sink-vbus-if-operational-current-is-0mA.patch
 Revert-sched-debug-Remove-the-proc-sys-kernel-sched_child_runs_first-sysctl.patch
 _____ANNOTATION-pending-upstream_____.patch
 FROMLIST-fs-Generic-function-to-convert-iocb-to-rw-flags.patch
@@ -108,16 +108,10 @@ ANDROID-gpiolib-of-add-a-quirk-for-legacy-names-in-max77759_charger.patch
 _____ANNOTATION-tty-changes_____.patch
 ANDROID-tty-hvc_dcc-Add-parameter-to-enable-DCC.patch
 ANDROID-Add-more-hvc-devices-for-virtio-console.patch
-_____ANNOTATION-USB-changes_____.patch
-NOUPSTREAM-ANDROID-usb-gadget-configfs-Add-Uevent-to-notify-userspace.patch
-NOUPSTREAM-ANDROID-usb-gadget-f_accessory-Add-Android-Accessory-function.patch
-NOUPSTREAM-ANDROID-usb-gadget-f_midi-create-F_midi-device.patch
-NOUPSTREAM-ANDROID-usb-gadget-f_audio_source-New-gadget-driver-for-audio-output.patch
 _____ANNOTATION-graphics-changes_____.patch
 ANDROID-Allow-DRM_IOCTL_MODE_-_DUMB-for-render-clients.patch
 NOUPSTREAM-ANDROID-include-drm-increase-DRM-max-property-count-to-64.patch
 _____ANNOTATION-sound-changes_____.patch
-ANDROID-SoC-core-Introduce-macro-SOC_SINGLE_MULTI_EXT.patch
 _____ANNOTATION-UFS-driver-changes_____.patch
 ANDROID-scsi-ufs-allow-overriding-the-blk_crypto_profile.patch
 ANDROID-scsi-ufs-add-UFSHCD_ANDROID_QUIRK_BROKEN_CRYPTO_ENABLE.patch
