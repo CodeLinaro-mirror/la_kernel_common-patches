@@ -2,8 +2,8 @@
 # android-mainline patches
 #
 # Applies onto upstream f9ae180416e04 Linux v6.6-6789-gf9ae180416e04
-# Matches android-mainline 2597aed6bcec2 ("ANDROID: Update license for selftest build and configs")
-# Status: Tested
+# Matches android-mainline ed08eac104d17 ("ANDROID: fix up location of qcom-scm.ko module")
+# Status: Untested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch
