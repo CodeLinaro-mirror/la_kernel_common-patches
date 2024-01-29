@@ -236,7 +236,7 @@ diff --git a/include/linux/android_vendor.h b/include/linux/android_vendor.h
 diff --git a/init/init_task.c b/init/init_task.c
 --- a/init/init_task.c
 +++ b/init/init_task.c
-@@ -210,8 +210,10 @@ struct task_struct init_task
+@@ -211,8 +211,10 @@ struct task_struct init_task
  #ifdef CONFIG_SECCOMP_FILTER
  	.seccomp	= { .filter_count = ATOMIC_INIT(0) },
  #endif
