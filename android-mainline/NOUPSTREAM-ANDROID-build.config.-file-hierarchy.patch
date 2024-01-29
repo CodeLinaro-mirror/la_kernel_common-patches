@@ -22,6 +22,9 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  build.config.arm                  | 13 +++++++++++
  build.config.common               | 20 ++++++++++++++++
  build.config.constants            |  5 ++++
+ build.config.crashdump            |  1 +
+ build.config.crashdump.aarch64    |  7 ++++++
+ build.config.crashdump.x86_64     |  7 ++++++
  build.config.db845c               | 14 ++++++++++++
  build.config.gki                  |  2 ++
  build.config.gki.aarch64          | 21 +++++++++++++++++
@@ -37,10 +40,13 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  build.config.kunit.aarch64        |  4 ++++
  build.config.kunit.riscv64        |  4 ++++
  build.config.kunit.x86_64         |  4 ++++
+ build.config.microdroid           |  1 +
+ build.config.microdroid.aarch64   |  7 ++++++
+ build.config.microdroid.x86_64    |  7 ++++++
  build.config.riscv64              | 14 ++++++++++++
  build.config.rockpi4              | 18 +++++++++++++++
  build.config.x86_64               | 16 +++++++++++++
- 27 files changed, 328 insertions(+)
+ 33 files changed, 358 insertions(+)
  create mode 100644 build.config.aarch64
  create mode 100644 build.config.allmodconfig
  create mode 100644 build.config.allmodconfig.aarch64
@@ -50,6 +56,9 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  create mode 100644 build.config.arm
  create mode 100644 build.config.common
  create mode 100644 build.config.constants
+ create mode 100644 build.config.crashdump
+ create mode 100644 build.config.crashdump.aarch64
+ create mode 100644 build.config.crashdump.x86_64
  create mode 100644 build.config.db845c
  create mode 100644 build.config.gki
  create mode 100644 build.config.gki.aarch64
@@ -65,6 +74,9 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  create mode 100644 build.config.kunit.aarch64
  create mode 100644 build.config.kunit.riscv64
  create mode 100644 build.config.kunit.x86_64
+ create mode 100644 build.config.microdroid
+ create mode 100644 build.config.microdroid.aarch64
+ create mode 100644 build.config.microdroid.x86_64
  create mode 100644 build.config.riscv64
  create mode 100644 build.config.rockpi4
  create mode 100644 build.config.x86_64
@@ -236,6 +248,36 @@ new file mode 100644
 +AARCH64_NDK_TRIPLE=aarch64-linux-android31
 +X86_64_NDK_TRIPLE=x86_64-linux-android31
 +ARM_NDK_TRIPLE=arm-linux-androideabi31
+diff --git a/build.config.crashdump b/build.config.crashdump
+new file mode 100644
+--- /dev/null
++++ b/build.config.crashdump
+@@ -0,0 +1 @@
++DEFCONFIG=crashdump_defconfig
+diff --git a/build.config.crashdump.aarch64 b/build.config.crashdump.aarch64
+new file mode 100644
+--- /dev/null
++++ b/build.config.crashdump.aarch64
+@@ -0,0 +1,7 @@
++KERNEL_DIR=common
++. ${ROOT_DIR}/${KERNEL_DIR}/build.config.common
++. ${ROOT_DIR}/${KERNEL_DIR}/build.config.aarch64
++. ${ROOT_DIR}/${KERNEL_DIR}/build.config.crashdump
++
++# No modules
++IN_KERNEL_MODULES=
+diff --git a/build.config.crashdump.x86_64 b/build.config.crashdump.x86_64
+new file mode 100644
+--- /dev/null
++++ b/build.config.crashdump.x86_64
+@@ -0,0 +1,7 @@
++KERNEL_DIR=common
++. ${ROOT_DIR}/${KERNEL_DIR}/build.config.common
++. ${ROOT_DIR}/${KERNEL_DIR}/build.config.x86_64
++. ${ROOT_DIR}/${KERNEL_DIR}/build.config.crashdump
++
++# No modules
++IN_KERNEL_MODULES=
 diff --git a/build.config.db845c b/build.config.db845c
 new file mode 100644
 --- /dev/null
@@ -469,6 +511,36 @@ new file mode 100644
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.x86_64
 +
 +DEFCONFIG=gki_defconfig
+diff --git a/build.config.microdroid b/build.config.microdroid
+new file mode 100644
+--- /dev/null
++++ b/build.config.microdroid
+@@ -0,0 +1 @@
++DEFCONFIG=microdroid_defconfig
+diff --git a/build.config.microdroid.aarch64 b/build.config.microdroid.aarch64
+new file mode 100644
+--- /dev/null
++++ b/build.config.microdroid.aarch64
+@@ -0,0 +1,7 @@
++KERNEL_DIR=common
++. ${ROOT_DIR}/${KERNEL_DIR}/build.config.common
++. ${ROOT_DIR}/${KERNEL_DIR}/build.config.aarch64
++. ${ROOT_DIR}/${KERNEL_DIR}/build.config.microdroid
++
++# No modules
++IN_KERNEL_MODULES=
+diff --git a/build.config.microdroid.x86_64 b/build.config.microdroid.x86_64
+new file mode 100644
+--- /dev/null
++++ b/build.config.microdroid.x86_64
+@@ -0,0 +1,7 @@
++KERNEL_DIR=common
++. ${ROOT_DIR}/${KERNEL_DIR}/build.config.common
++. ${ROOT_DIR}/${KERNEL_DIR}/build.config.x86_64
++. ${ROOT_DIR}/${KERNEL_DIR}/build.config.microdroid
++
++# No modules
++IN_KERNEL_MODULES=
 diff --git a/build.config.riscv64 b/build.config.riscv64
 new file mode 100644
 --- /dev/null
