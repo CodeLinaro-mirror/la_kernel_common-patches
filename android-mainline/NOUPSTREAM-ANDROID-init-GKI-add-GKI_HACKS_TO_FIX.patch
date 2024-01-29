@@ -338,7 +338,7 @@ new file mode 100644
 diff --git a/net/xfrm/xfrm_algo.c b/net/xfrm/xfrm_algo.c
 --- a/net/xfrm/xfrm_algo.c
 +++ b/net/xfrm/xfrm_algo.c
-@@ -237,7 +237,7 @@ static struct xfrm_algo_desc aalg_list[] = {
+@@ -238,7 +238,7 @@ static struct xfrm_algo_desc aalg_list[] = {
  
  	.uinfo = {
  		.auth = {
