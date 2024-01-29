@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream edd8e84ae9514 Linux v6.6-11104-gedd8e84ae9514
-# Matches android-mainline 3ee387be6b610 ("Revert "ALSA: hda: cirrus_scodec: Add KUnit test"")
+# Applies onto upstream 90a300dc0553c Linux v6.6-11236-g90a300dc0553c
+# Matches android-mainline 634f767cf898b ("Merge 90a300dc0553 ("Merge tag 'libnvdimm-for-6.7' of git://git.kernel.org/pub/scm/linux/kernel/git/nvdimm/nvdimm") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
