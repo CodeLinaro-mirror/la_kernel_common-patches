@@ -535,10 +535,10 @@ diff --git a/kernel/time/tick-sched.c b/kernel/time/tick-sched.c
  
  #include <asm/irq_regs.h>
  
-@@ -206,8 +207,10 @@ static void tick_sched_do_timer(struct tick_sched *ts, ktime_t now)
+@@ -207,8 +208,10 @@ static void tick_sched_do_timer(struct tick_sched *ts, ktime_t now)
  #endif
  
- 	/* Check, if the jiffies need an update */
+ 	/* Check if jiffies need an update */
 -	if (tick_do_timer_cpu == cpu)
 +	if (tick_do_timer_cpu == cpu) {
  		tick_do_update_jiffies64(now);
@@ -546,7 +546,7 @@ diff --git a/kernel/time/tick-sched.c b/kernel/time/tick-sched.c
 +	}
  
  	/*
- 	 * If jiffies update stalled for too long (timekeeper in stop_machine()
+ 	 * If the jiffies update stalled for too long (timekeeper in stop_machine()
 diff --git a/kernel/time/timer.c b/kernel/time/timer.c
 --- a/kernel/time/timer.c
 +++ b/kernel/time/timer.c
