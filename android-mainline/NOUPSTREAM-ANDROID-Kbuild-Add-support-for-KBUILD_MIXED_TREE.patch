@@ -142,7 +142,7 @@ diff --git a/arch/arm64/Makefile b/arch/arm64/Makefile
 diff --git a/arch/x86/Makefile b/arch/x86/Makefile
 --- a/arch/x86/Makefile
 +++ b/arch/x86/Makefile
-@@ -270,8 +270,11 @@ BOOT_TARGETS = bzdisk fdimage fdimage144 fdimage288 hdimage isoimage
+@@ -271,8 +271,11 @@ BOOT_TARGETS = bzdisk fdimage fdimage144 fdimage288 hdimage isoimage
  
  PHONY += bzImage $(BOOT_TARGETS)
  
