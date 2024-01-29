@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream edd8e84ae9514 Linux v6.6-11104-gedd8e84ae9514
-# Matches android-mainline cdadc37d501d0 ("Merge edd8e84ae951 ("Merge tag 'sound-6.7-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/tiwai/sound") into android-mainline")
+# Matches android-mainline 3ee387be6b610 ("Revert "ALSA: hda: cirrus_scodec: Add KUnit test"")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -10,6 +10,7 @@ Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch
 Revert-of-unittest-Disable-new-dtc-node_name_vs_property_name-and-interrupt_map-warnings.patch
 Revert-staging-remove-ashmem.patch
 Revert-usb-typec-tcpm-fix-cc-role-at-port-reset.patch
+Revert-ALSA-hda-cirrus_scodec-Add-KUnit-test.patch
 ANDROID-Revert-perf-core-Use-static_call-to-optimize-perf_guest_info_callbacks.patch
 ANDROID-Revert-io_uring-remove-the-mode-variable-in-io_file_get_flags.patch
 ANDROID-Revert-io_uring-remove-__io_file_supports_nowait.patch
@@ -38,6 +39,8 @@ FROMLIST-fs-select-mark-do_select-noinline_for_stack.patch
 UPSTREAM-cpuidle-dt-Push-RCU-idle-into-driver.patch
 FROMLIST-kheaders-dereferences-the-source-tree.patch
 FROMLIST-Revert-fuse-Apply-flags2-only-when-userspace-set-the-FUSE_INIT_EXT.patch
+UPSTREAM-ASoC-codecs-aw88399-Fix-Wuninitialized-in-aw_dev_set_vcalb.patch
+UPSTREAM-drm-amd-display-Increase-frame-warning-limit-with-KASAN-or-KCSAN-in-dml2.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 ANDROID-binder-fold-common-setup-of-node_prio.patch
