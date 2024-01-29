@@ -28,7 +28,7 @@ Signed-off-by: André Draszik <draszik@google.com>
 diff --git a/drivers/power/supply/power_supply_core.c b/drivers/power/supply/power_supply_core.c
 --- a/drivers/power/supply/power_supply_core.c
 +++ b/drivers/power/supply/power_supply_core.c
-@@ -399,7 +399,7 @@ static int __power_supply_get_supplier_property(struct device *dev, void *_data)
+@@ -398,7 +398,7 @@ static int __power_supply_get_supplier_property(struct device *dev, void *_data)
  	struct psy_get_supplier_prop_data *data = _data;
  
  	if (__power_supply_is_supplied_by(epsy, data->psy))
@@ -37,7 +37,7 @@ diff --git a/drivers/power/supply/power_supply_core.c b/drivers/power/supply/pow
  			return 1; /* Success */
  
  	return 0; /* Continue iterating */
-@@ -917,133 +917,6 @@ void power_supply_put_battery_info(struct power_supply *psy,
+@@ -916,133 +916,6 @@ void power_supply_put_battery_info(struct power_supply *psy,
  }
  EXPORT_SYMBOL_GPL(power_supply_put_battery_info);
  
@@ -171,7 +171,7 @@ diff --git a/drivers/power/supply/power_supply_core.c b/drivers/power/supply/pow
  /**
   * power_supply_temp2resist_simple() - find the battery internal resistance
   * percent from temperature
-@@ -1258,22 +1131,6 @@ bool power_supply_battery_bti_in_range(struct power_supply_battery_info *info,
+@@ -1257,22 +1130,6 @@ bool power_supply_battery_bti_in_range(struct power_supply_battery_info *info,
  }
  EXPORT_SYMBOL_GPL(power_supply_battery_bti_in_range);
  
@@ -194,7 +194,7 @@ diff --git a/drivers/power/supply/power_supply_core.c b/drivers/power/supply/pow
  int power_supply_get_property(struct power_supply *psy,
  			    enum power_supply_property psp,
  			    union power_supply_propval *val)
-@@ -1284,12 +1141,7 @@ int power_supply_get_property(struct power_supply *psy,
+@@ -1283,12 +1140,7 @@ int power_supply_get_property(struct power_supply *psy,
  		return -ENODEV;
  	}
  
@@ -208,7 +208,7 @@ diff --git a/drivers/power/supply/power_supply_core.c b/drivers/power/supply/pow
  }
  EXPORT_SYMBOL_GPL(power_supply_get_property);
  
-@@ -1350,6 +1202,22 @@ void power_supply_unreg_notifier(struct notifier_block *nb)
+@@ -1349,6 +1201,22 @@ void power_supply_unreg_notifier(struct notifier_block *nb)
  }
  EXPORT_SYMBOL_GPL(power_supply_unreg_notifier);
  
@@ -252,7 +252,7 @@ diff --git a/drivers/power/supply/power_supply_core.c b/drivers/power/supply/pow
 diff --git a/drivers/power/supply/power_supply_sysfs.c b/drivers/power/supply/power_supply_sysfs.c
 --- a/drivers/power/supply/power_supply_sysfs.c
 +++ b/drivers/power/supply/power_supply_sysfs.c
-@@ -222,10 +222,9 @@ static struct power_supply_attr power_supply_attrs[] = {
+@@ -223,10 +223,9 @@ static struct power_supply_attr power_supply_attrs[] = {
  	POWER_SUPPLY_ATTR(MANUFACTURER),
  	POWER_SUPPLY_ATTR(SERIAL_NUMBER),
  };
@@ -264,7 +264,7 @@ diff --git a/drivers/power/supply/power_supply_sysfs.c b/drivers/power/supply/po
  
  static struct power_supply_attr *to_ps_attr(struct device_attribute *attr)
  {
-@@ -383,9 +382,6 @@ static umode_t power_supply_attr_is_visible(struct kobject *kobj,
+@@ -384,9 +383,6 @@ static umode_t power_supply_attr_is_visible(struct kobject *kobj,
  		}
  	}
  
@@ -274,7 +274,7 @@ diff --git a/drivers/power/supply/power_supply_sysfs.c b/drivers/power/supply/po
  	return 0;
  }
  
-@@ -467,10 +463,6 @@ static int add_prop_uevent(const struct device *dev, struct kobj_uevent_env *env
+@@ -461,10 +457,6 @@ static int add_prop_uevent(const struct device *dev, struct kobj_uevent_env *env
  int power_supply_uevent(const struct device *dev, struct kobj_uevent_env *env)
  {
  	const struct power_supply *psy = dev_get_drvdata(dev);
@@ -285,7 +285,7 @@ diff --git a/drivers/power/supply/power_supply_sysfs.c b/drivers/power/supply/po
  	int ret = 0, j;
  	char *prop_buf;
  
-@@ -499,25 +491,12 @@ int power_supply_uevent(const struct device *dev, struct kobj_uevent_env *env)
+@@ -493,25 +485,12 @@ int power_supply_uevent(const struct device *dev, struct kobj_uevent_env *env)
  		goto out;
  
  	for (j = 0; j < psy->desc->num_properties; j++) {
@@ -322,7 +322,7 @@ diff --git a/include/linux/power_supply.h b/include/linux/power_supply.h
  #ifdef CONFIG_THERMAL
  	struct thermal_zone_device *tzd;
  	struct thermal_cooling_device *tcd;
-@@ -808,17 +807,10 @@ devm_power_supply_get_by_phandle(struct device *dev, const char *property)
+@@ -807,17 +806,10 @@ devm_power_supply_get_by_phandle(struct device *dev, const char *property)
  { return NULL; }
  #endif /* CONFIG_OF */
  
