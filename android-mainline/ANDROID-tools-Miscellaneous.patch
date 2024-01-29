@@ -6,12 +6,12 @@ Subject: ANDROID: tools: Miscellaneous
 Signed-off-by: Lee Jones <joneslee@google.com>
 Change-Id: Ic155709fbf07ec0575fa2fa954ee199e63051a97
 ---
- tools/testing/android/OWNERS                  |  4 ++
- tools/testing/android/bin/acloudb.sh          | 43 ++++++++++++
- tools/testing/android/bin/kselftest.sh        | 70 +++++++++++++++++++
+ tools/testing/android/OWNERS                  |  4 +
+ tools/testing/android/bin/acloudb.sh          | 43 +++++++++++
+ tools/testing/android/bin/kselftest.sh        | 76 +++++++++++++++++++
  .../selftests/android/config_arm64.xml        | 38 ++++++++++
- .../selftests/android/config_x86_64.xml       | 37 ++++++++++
- 5 files changed, 192 insertions(+)
+ .../selftests/android/config_x86_64.xml       | 38 ++++++++++
+ 5 files changed, 199 insertions(+)
  create mode 100644 tools/testing/android/OWNERS
  create mode 100755 tools/testing/android/bin/acloudb.sh
  create mode 100755 tools/testing/android/bin/kselftest.sh
@@ -79,7 +79,7 @@ diff --git a/tools/testing/android/bin/kselftest.sh b/tools/testing/android/bin/
 new file mode 100755
 --- /dev/null
 +++ b/tools/testing/android/bin/kselftest.sh
-@@ -0,0 +1,70 @@
+@@ -0,0 +1,76 @@
 +#!/usr/bin/env bash
 +# SPDX-License-Identifier: GPL-2.0
 +
@@ -96,6 +96,7 @@ new file mode 100755
 +    echo "Available options:"
 +    echo "  --skip-kernel-build    Skip the kernel building step"
 +    echo "  --skip-cvd-launch      Skip the CVD launch step"
++    echo "  --skip-cvd-kill        Do not kill CVD launched by running this script"
 +    echo "  --dist-dir             The kernel dist dir (default is /tmp/kernel_dist)"
 +    echo "  --help                 Display this help message and exit"
 +    echo ""
@@ -104,6 +105,7 @@ new file mode 100755
 +
 +BUILD_KERNEL=true
 +LAUNCH_CVD=true
++KILL_CVD=true
 +DIST_DIR=/tmp/kernel_dist
 +
 +for arg in "$@"; do
@@ -114,6 +116,10 @@ new file mode 100755
 +            ;;
 +        --skip-cvd-launch)
 +            LAUNCH_CVD=false
++            shift
++            ;;
++        --skip-cvd-kill)
++            KILL_CVD=false
 +            shift
 +            ;;
 +        --dist-dir)
@@ -146,7 +152,7 @@ new file mode 100755
 +$TRADEFED run commandAndExit template/local_min --template:map test=suite/test_mapping_suite \
 +--include-filter selftests --extra-file testsdir=$TESTSDIR --primary-abi-only
 +
-+if $LAUNCH_CVD; then
++if $LAUNCH_CVD && $KILL_CVD; then
 +    echo "Test finished. Deleting cvd..."
 +    $ACLOUD delete --instance-names $INSTANCE_NAME
 +fi
@@ -197,7 +203,7 @@ diff --git a/tools/testing/selftests/android/config_x86_64.xml b/tools/testing/s
 new file mode 100644
 --- /dev/null
 +++ b/tools/testing/selftests/android/config_x86_64.xml
-@@ -0,0 +1,37 @@
+@@ -0,0 +1,38 @@
 +<?xml version="1.0" encoding="utf-8"?>
 +<!-- Copyright (C) 2023 The Android Open Source Project
 +     Licensed under the Apache License, Version 2.0 (the "License");
@@ -234,4 +240,5 @@ new file mode 100644
 +        <option name="test-command-line" key="kselftest_vdso_vdso_test_getcpu" value="/data/selftests/x86_64/kselftest_vdso_vdso_test_getcpu" />
 +        <option name="test-command-line" key="kselftest_vdso_vdso_test_gettimeofday" value="/data/selftests/x86_64/kselftest_vdso_vdso_test_gettimeofday" />
 +        <option name="test-command-line" key="kselftest_size_test_get_size" value="/data/selftests/x86_64/kselftest_size_test_get_size" />
++    </test>
 +</configuration>
