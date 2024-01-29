@@ -23,14 +23,14 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  arch/arm64/configs/16k_gki.fragment     |   3 +
  arch/arm64/configs/crashdump_defconfig  |  81 +++
- arch/arm64/configs/db845c_gki.fragment  |  13 +-
+ arch/arm64/configs/db845c_gki.fragment  |  14 +-
  arch/arm64/configs/gki_defconfig        | 709 ++++++++++++++++++++++++
  arch/arm64/configs/microdroid_defconfig | 216 ++++++++
  arch/riscv/configs/gki_defconfig        | 651 ++++++++++++++++++++++
  arch/x86/configs/crashdump_defconfig    |  87 +++
  arch/x86/configs/gki_defconfig          | 657 ++++++++++++++++++++++
  arch/x86/configs/microdroid_defconfig   | 290 ++++++++++
- 9 files changed, 2704 insertions(+), 3 deletions(-)
+ 9 files changed, 2705 insertions(+), 3 deletions(-)
  create mode 100644 arch/arm64/configs/16k_gki.fragment
  create mode 100644 arch/arm64/configs/crashdump_defconfig
  create mode 100644 arch/arm64/configs/gki_defconfig
@@ -179,12 +179,13 @@ diff --git a/arch/arm64/configs/db845c_gki.fragment b/arch/arm64/configs/db845c_
  CONFIG_LEDS_QCOM_LPG=m
  CONFIG_SM_GPUCC_8250=m
  CONFIG_SM_DISPCC_8250=m
-@@ -301,3 +302,9 @@ CONFIG_CLK_GFM_LPASS_SM8250=m
+@@ -301,3 +302,10 @@ CONFIG_CLK_GFM_LPASS_SM8250=m
  CONFIG_PHY_QCOM_USB_SNPS_FEMTO_V2=m
  CONFIG_INTERCONNECT_QCOM_SM8250=m
  CONFIG_CRYPTO_MICHAEL_MIC=m
 +CONFIG_QCOM_CPR=m
 +CONFIG_QCOM_SPM=m
++CONFIG_TYPEC_MUX_NB7VPQ904M=m
 +# XXX SM8450 bits start here
 +CONFIG_PINCTRL_SM8450=m
 +CONFIG_SM_GCC_8450=m

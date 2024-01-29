@@ -22,11 +22,11 @@ Change-Id: I2f06b2b79dbcbf197cb23d68b3c2f6786191e19d
 Signed-off-by: Matthias Maennich <maennich@google.com>
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
- BUILD.bazel | 1947 +++++++++++++++++++++++++++++++++++++++++++++++++++
+ BUILD.bazel | 1911 +++++++++++++++++++++++++++++++++++++++++++++++++++
  Makefile    |    4 +
  abi.bzl     |  136 ++++
  modules.bzl |  132 ++++
- 4 files changed, 2219 insertions(+)
+ 4 files changed, 2183 insertions(+)
  create mode 100644 BUILD.bazel
  create mode 100644 abi.bzl
  create mode 100644 modules.bzl
@@ -35,7 +35,7 @@ diff --git a/BUILD.bazel b/BUILD.bazel
 new file mode 100644
 --- /dev/null
 +++ b/BUILD.bazel
-@@ -0,0 +1,1947 @@
+@@ -0,0 +1,1911 @@
 +# SPDX-License-Identifier: GPL-2.0
 +# Copyright (C) 2021 The Android Open Source Project
 +
@@ -55,7 +55,7 @@ new file mode 100644
 +    "kernel_modules_install",
 +    "merged_kernel_uapi_headers",
 +)
-+load(":abi.bzl", "cc_binary_with_abi", "sh_binary_with_abi")
++load(":abi.bzl", "cc_binary_with_abi")
 +load(":modules.bzl", "get_gki_modules_list")
 +
 +package(
@@ -395,6 +395,7 @@ new file mode 100644
 +    "drivers/usb/host/ohci-hcd.ko",
 +    "drivers/usb/host/ohci-pci.ko",
 +    "drivers/usb/host/ohci-platform.ko",
++    "drivers/usb/typec/mux/nb7vpq904m.ko",
 +    "drivers/usb/typec/tcpm/qcom/qcom_pmic_tcpm.ko",
 +    "net/qrtr/qrtr.ko",
 +    "net/qrtr/qrtr-mhi.ko",
@@ -1020,15 +1021,6 @@ new file mode 100644
 +)
 +
 +cc_binary_with_abi(
-+    name = "kselftest_breakpoints_step_after_suspend_test",
-+    srcs = ["tools/testing/selftests/breakpoints/step_after_suspend_test.c"],
-+    path_prefix = _KSELFTEST_DIR,
-+    target_compatible_with = ["@platforms//os:android"],
-+    visibility = ["//visibility:private"],
-+    deps = [":kselftest_headers_lib"],
-+)
-+
-+cc_binary_with_abi(
 +    name = "kselftest_breakpoints_breakpoint_test",
 +    srcs = select({
 +        ":x86_64": ["tools/testing/selftests/breakpoints/breakpoint_test.c"],
@@ -1321,36 +1313,6 @@ new file mode 100644
 +)
 +
 +cc_binary_with_abi(
-+    name = "kselftest_futex_futex_waitv",
-+    srcs = ["tools/testing/selftests/futex/functional/futex_waitv.c"],
-+    out = "futex_waitv",
-+    copts = [
-+        "-D_GNU_SOURCE",
-+        "-pthread",
-+    ],
-+    includes = [
-+        "tools/testing/selftests",
-+        "tools/testing/selftests/futex/include",
-+    ],
-+    path_prefix = _KSELFTEST_DIR,
-+    target_compatible_with = ["@platforms//os:android"],
-+    visibility = ["//visibility:private"],
-+    deps = [
-+        ":kselftest_futex_headers_lib",
-+        ":kselftest_headers_lib",
-+    ],
-+)
-+
-+sh_binary_with_abi(
-+    name = "kselftest_futex_run",
-+    src = "tools/testing/selftests/futex/functional/run.sh",
-+    out = "kselftest_futex_run",
-+    path_prefix = _KSELFTEST_DIR,
-+    target_compatible_with = ["@platforms//os:android"],
-+    visibility = ["//visibility:private"],
-+)
-+
-+cc_binary_with_abi(
 +    name = "kselftest_mm_compaction_test",
 +    srcs = ["tools/testing/selftests/mm/compaction_test.c"],
 +    includes = ["tools/testing/selftests"],
@@ -1584,7 +1546,7 @@ new file mode 100644
 +    }),
 +    includes = [
 +        "tools/testing/selftests",
-+        "tools/testing/selftests/mm/",
++        "tools/testing/selftests/mm",
 +    ],
 +    linkopts = ["-nostartfiles"],
 +    path_prefix = _KSELFTEST_DIR,
@@ -1661,6 +1623,8 @@ new file mode 100644
 +cc_binary_with_abi(
 +    name = "kselftest_timers_inconsistency_check",
 +    srcs = ["tools/testing/selftests/timers/inconsistency-check.c"],
++    # Called by set-2038, skew_consistency, change_skew, clocksource-switch
++    out = "inconsistency-check",
 +    copts = [
 +        "-O3",
 +        "-DKTEST",
@@ -1700,6 +1664,8 @@ new file mode 100644
 +cc_binary_with_abi(
 +    name = "kselftest_timers_nanosleep",
 +    srcs = ["tools/testing/selftests/timers/nanosleep.c"],
++    # Called by clocksource-switch, change_skew, set-2038
++    out = "nanosleep",
 +    copts = [
 +        "-O3",
 +        "-DKTEST",
@@ -1739,6 +1705,8 @@ new file mode 100644
 +cc_binary_with_abi(
 +    name = "kselftest_timers_tests_raw_skew",
 +    srcs = ["tools/testing/selftests/timers/raw_skew.c"],
++    # Called by change_skew
++    out = "raw_skew",
 +    copts = [
 +        "-O3",
 +        "-DKTEST",
@@ -1855,7 +1823,6 @@ new file mode 100644
 +    srcs = [
 +        ":kselftest_binderfs_binderfs_test_x86_64",
 +        ":kselftest_breakpoints_breakpoint_test_x86_64",
-+        ":kselftest_breakpoints_step_after_suspend_test_x86_64",
 +        ":kselftest_futex_futex_requeue_pi_mismatched_ops_x86_64",
 +        ":kselftest_futex_futex_requeue_pi_signal_restart_x86_64",
 +        ":kselftest_futex_futex_requeue_pi_x86_64",
@@ -1865,8 +1832,6 @@ new file mode 100644
 +        ":kselftest_futex_futex_wait_uninitialized_heap_x86_64",
 +        ":kselftest_futex_futex_wait_wouldblock_x86_64",
 +        ":kselftest_futex_futex_wait_x86_64",
-+        ":kselftest_futex_futex_waitv_x86_64",
-+        ":kselftest_futex_run_x86_64",
 +        ":kselftest_gen_config",
 +        ":kselftest_kcmp_kcmp_test_x86_64",
 +        ":kselftest_mm_compaction_test_x86_64",
@@ -1883,6 +1848,7 @@ new file mode 100644
 +        ":kselftest_mm_uffd_unit_tests_x86_64",
 +        ":kselftest_ptrace_peeksiginfo_x86_64",
 +        ":kselftest_rtc_rtctest_x86_64",
++        ":kselftest_size_test_get_size_x86_64",
 +        ":kselftest_timers_adjtick_x86_64",
 +        ":kselftest_timers_alarmtimer_suspend_x86_64",
 +        ":kselftest_timers_change_skew_x86_64",
@@ -1916,7 +1882,6 @@ new file mode 100644
 +    srcs = [
 +        ":kselftest_binderfs_binderfs_test_arm64",
 +        ":kselftest_breakpoints_breakpoint_test_arm64",
-+        ":kselftest_breakpoints_step_after_suspend_test_arm64",
 +        ":kselftest_futex_futex_requeue_arm64",
 +        ":kselftest_futex_futex_requeue_pi_arm64",
 +        ":kselftest_futex_futex_requeue_pi_mismatched_ops_arm64",
@@ -1926,8 +1891,6 @@ new file mode 100644
 +        ":kselftest_futex_futex_wait_timeout_arm64",
 +        ":kselftest_futex_futex_wait_uninitialized_heap_arm64",
 +        ":kselftest_futex_futex_wait_wouldblock_arm64",
-+        ":kselftest_futex_futex_waitv_arm64",
-+        ":kselftest_futex_run_arm64",
 +        ":kselftest_gen_config",
 +        ":kselftest_kcmp_kcmp_test_arm64",
 +        ":kselftest_mm_compaction_test_arm64",
@@ -1944,6 +1907,7 @@ new file mode 100644
 +        ":kselftest_mm_uffd_unit_tests_arm64",
 +        ":kselftest_ptrace_peeksiginfo_arm64",
 +        ":kselftest_rtc_rtctest_arm64",
++        ":kselftest_size_test_get_size_arm64",
 +        ":kselftest_timers_adjtick_arm64",
 +        ":kselftest_timers_alarmtimer_suspend_arm64",
 +        ":kselftest_timers_change_skew_arm64",
