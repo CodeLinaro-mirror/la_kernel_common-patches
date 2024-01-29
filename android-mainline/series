@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 63a3f11975997 Linux v6.6-3613-g63a3f11975997
-# Matches android-mainline e74c36b6214bd ("Merge 63a3f1197599 ("Merge tag 'timers-core-2023-10-29-v2' of git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip") into android-mainline")
+# Applies onto upstream fdce8bd38037a Linux v6.6-3726-gfdce8bd38037a
+# Matches android-mainline 9186090683c3e ("Merge fdce8bd38037 ("Merge tag 'slab-for-6.7' of git://git.kernel.org/pub/scm/linux/kernel/git/vbabka/slab") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
