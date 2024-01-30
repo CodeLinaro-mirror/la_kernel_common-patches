@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream c9d01179e185f Linux v6.6-15100-gc9d01179e185f
-# Matches android-mainline dea76525f98d8 ("ANDROID: gki_defconfig: Set CONFIG_IDLE_INJECT and CONFIG_CPU_IDLE_THERMAL into y")
+# Applies onto upstream 7f851936a0ca4 Linux v6.6-15119-g7f851936a0ca4
+# Matches android-mainline 1b38c775af768 ("Merge 7f851936a0ca ("Merge tag 'ovl-update-6.7' of git://git.kernel.org/pub/scm/linux/kernel/git/overlayfs/vfs") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -217,3 +217,4 @@ NOUPSTREAM-ANDROID-gki_defconfigs.patch
 ANDROID-tools-Miscellaneous.patch
 _____ANNOTATION-remove-ANNOTATIONS-file_____.patch
 FIXME-dma-buf-Revert-this-diff-from-android-mainline.patch
+FIXME-ovl-Leftover-from-Merge-tag-v6.7-into-android-mainline.patch
