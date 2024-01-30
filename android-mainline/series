@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 95c8a35f1c017 Linux v6.7-rc8-174-g95c8a35f1c017
-# Matches android-mainline 34bd5a3324056 ("Merge 95c8a35f1c01 ("Merge tag 'mm-hotfixes-stable-2024-01-05-11-35' of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm") into android-mainline")
+# Applies onto upstream 52b1853b080a0 Linux v6.7-rc8-177-g52b1853b080a0
+# Matches android-mainline 564c96e25b892 ("Merge 52b1853b080a ("Merge tag 'i2c-for-6.7-final' of git://git.kernel.org/pub/scm/linux/kernel/git/wsa/linux") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -21,6 +21,7 @@ Revert-sched-debug-Remove-the-proc-sys-kernel-sched_child_runs_first-sysctl.patc
 Revert-crypto-pkcs7-remove-sha1-support.patch
 Revert-usb-typec-tcpm-fix-cc-role-at-port-reset-2.patch
 ANDROID-Revert-gen_compile_commands.py-fix-path-resolve-with-symlinks-in-it.patch
+Revert-mm-align-larger-anonymous-mappings-on-THP-boundaries.patch
 _____ANNOTATION-pending-upstream_____.patch
 UPSTREAM-fuse-fix-matching-of-FUSE_DEV_IOC_CLONE-command.patch
 FROMLIST-fuse-Definitions-and-ioctl-for-passthrough.patch
