@@ -2,8 +2,8 @@
 # android-mainline patches
 #
 # Applies onto upstream d934aef6bb9ec Linux v6.6-13985-gd934aef6bb9ec
-# Matches android-mainline ec2e16e5160b3 ("ANDROID: update binary names for timer tests")
-# Status: Tested
+# Matches android-mainline 68ae8f5f4fdba ("ANDROID: GKI: Remove GENERIC_PHY from gki_defconfig")
+# Status: Untested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch
