@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream d99b91a99be43 Linux v6.6-13233-gd99b91a99be43
-# Matches android-mainline afb85200e5512 ("Merge d99b91a99be4 ("Merge tag 'char-misc-6.7-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/gregkh/char-misc") into android-mainline")
+# Applies onto upstream b06f58ad8e8c4 Linux v6.6-13255-gb06f58ad8e8c4
+# Matches android-mainline 8ea8f83d675c5 ("Merge b06f58ad8e8c ("Merge tag 'driver-core-6.7-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/gregkh/driver-core") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
