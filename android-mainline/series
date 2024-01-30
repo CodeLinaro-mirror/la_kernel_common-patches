@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 2cc14f52aeb78 Linux v6.7-rc3
-# Matches android-mainline 30460eebfd6df ("Merge tag 'v6.7-rc3' into android-mainline")
+# Matches android-mainline af8564b53bb48 ("ANDROID: GKI: Revert "default enable VHOST_TASK"")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -192,7 +192,6 @@ ANDROID-GKI-Android-KABI-and-Android-Vendor.patch
 ANDROID-GKI-enable-CONFIG_SUN4I_TIMER.patch
 ANDROID-GKI-Unhide-VIRTIO_DMA_SHARED_BUFFER.patch
 ANDROID-disble-the-UID_SYS_STATS-driver.patch
-ANDROID-default-enable-VHOST_TASK.patch
 REVISIT-ANDROID-Revert-Revert-tty-serial-samsung_tty-build-it-for-any-platform.patch
 NOUPSTREAM-ANDROID-Re-enable-menus-hidden-by-disabling-MEDIA_SUPPORT_FILTER.patch
 NOUPSTREAM-ANDROID-init-GKI-add-GKI_HACKS_TO_FIX.patch
