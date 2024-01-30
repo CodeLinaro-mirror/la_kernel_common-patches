@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 3eca89454aec4 Linux v6.7-rc8-123-g3eca89454aec4
-# Matches android-mainline bf7cf4b92c292 ("Merge 3eca89454aec ("Merge tag '6.7-rc8-smb3-mchan-fixes' of git://git.samba.org/sfrench/cifs-2.6") into android-mainline")
+# Applies onto upstream 6d0dc8559c847 Linux v6.7-rc8-130-g6d0dc8559c847
+# Matches android-mainline 753463b582bc4 ("Merge 6d0dc8559c84 ("Merge tag 'soc-fixes-6.7-3a' of git://git.kernel.org/pub/scm/linux/kernel/git/soc/soc") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
