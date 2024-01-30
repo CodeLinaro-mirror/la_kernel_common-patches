@@ -25,8 +25,9 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  mm/memblock.c | 1 +
  mm/memory.c   | 1 +
  mm/mmap.c     | 1 +
+ mm/oom_kill.c | 3 ++-
  mm/percpu.c   | 1 +
- 5 files changed, 9 insertions(+)
+ 6 files changed, 11 insertions(+), 1 deletion(-)
 
 diff --git a/mm/cma.c b/mm/cma.c
 --- a/mm/cma.c
@@ -101,6 +102,26 @@ diff --git a/mm/mmap.c b/mm/mmap.c
  
  /* Get an address range which is currently unmapped.
   * For shmat() with addr=0.
+diff --git a/mm/oom_kill.c b/mm/oom_kill.c
+--- a/mm/oom_kill.c
++++ b/mm/oom_kill.c
+@@ -420,7 +420,7 @@ static int dump_task(struct task_struct *p, void *arg)
+  * State information includes task's pid, uid, tgid, vm size, rss,
+  * pgtables_bytes, swapents, oom_score_adj value, and name.
+  */
+-static void dump_tasks(struct oom_control *oc)
++void dump_tasks(struct oom_control *oc)
+ {
+ 	pr_info("Tasks state (memory values in pages):\n");
+ 	pr_info("[  pid  ]   uid  tgid total_vm      rss pgtables_bytes swapents oom_score_adj name\n");
+@@ -436,6 +436,7 @@ static void dump_tasks(struct oom_control *oc)
+ 		rcu_read_unlock();
+ 	}
+ }
++EXPORT_SYMBOL_GPL(dump_tasks);
+ 
+ static void dump_oom_victim(struct oom_control *oc, struct task_struct *victim)
+ {
 diff --git a/mm/percpu.c b/mm/percpu.c
 --- a/mm/percpu.c
 +++ b/mm/percpu.c
