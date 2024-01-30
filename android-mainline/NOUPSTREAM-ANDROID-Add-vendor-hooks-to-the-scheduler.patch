@@ -89,6 +89,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  init/init_task.c                   |   2 +
  kernel/fork.c                      |   6 +
  kernel/sched/Makefile              |   1 +
+ kernel/sched/core.c                |   9 +-
  kernel/sched/fair.c                |  92 +++++++++-
  kernel/sched/rt.c                  |  35 +++-
  kernel/sched/sched.h               |   3 +
@@ -96,7 +97,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  kernel/sched/vendor_hooks.c        |  70 ++++++++
  kernel/sched/wait.c                |   6 +-
  net/core/sock.c                    |  13 +-
- 16 files changed, 550 insertions(+), 12 deletions(-)
+ 17 files changed, 556 insertions(+), 15 deletions(-)
  create mode 100644 include/trace/hooks/sched.h
  create mode 100644 kernel/sched/vendor_hooks.c
 
@@ -309,7 +310,7 @@ new file mode 100644
 +	TP_PROTO(int *cpu, bool *done),
 +	TP_ARGS(cpu, done), 1);
 +
-+DECLARE_RESTRICTED_HOOK(android_rvh_set_user_nice,
++DECLARE_RESTRICTED_HOOK(android_rvh_set_user_nice_locked,
 +	TP_PROTO(struct task_struct *p, long *nice, bool *allowed),
 +	TP_ARGS(p, nice, allowed), 1);
 +
@@ -570,6 +571,35 @@ diff --git a/kernel/sched/Makefile b/kernel/sched/Makefile
  obj-y += build_policy.o
  obj-y += build_utility.o
 +obj-$(CONFIG_ANDROID_VENDOR_HOOKS) += vendor_hooks.o
+diff --git a/kernel/sched/core.c b/kernel/sched/core.c
+--- a/kernel/sched/core.c
++++ b/kernel/sched/core.c
+@@ -7303,12 +7303,11 @@ static inline int rt_effective_prio(struct task_struct *p, int prio)
+ 
+ void set_user_nice(struct task_struct *p, long nice)
+ {
+-	bool queued, running, allowed = false;
++	bool queued, running, allowed = true;
+ 	struct rq *rq;
+ 	int old_prio;
+ 
+-	trace_android_rvh_set_user_nice(p, &nice, &allowed);
+-	if ((task_nice(p) == nice || nice < MIN_NICE || nice > MAX_NICE) && !allowed)
++	if (task_nice(p) == nice || nice < MIN_NICE || nice > MAX_NICE)
+ 		return;
+ 	/*
+ 	 * We have to be careful, if called from sys_setpriority(),
+@@ -7319,6 +7318,10 @@ void set_user_nice(struct task_struct *p, long nice)
+ 
+ 	update_rq_clock(rq);
+ 
++	trace_android_rvh_set_user_nice_locked(p, &nice, &allowed);
++	if (!allowed)
++		return;
++
+ 	/*
+ 	 * The RT priorities are set via sched_setscheduler(), but we still
+ 	 * allow the 'normal' nice value to be set - but as expected
 diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
 --- a/kernel/sched/fair.c
 +++ b/kernel/sched/fair.c
@@ -1040,7 +1070,7 @@ new file mode 100644
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_prepare_prio_fork);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_finish_prio_fork);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_rtmutex_prepare_setprio);
-+EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_set_user_nice);
++EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_set_user_nice_locked);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_setscheduler);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_find_busiest_group);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_dump_throttled_rt_tasks);

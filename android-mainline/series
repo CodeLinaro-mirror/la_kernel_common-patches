@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 4ac4677fdb76f Linux v6.6-5964-g4ac4677fdb76f
-# Matches android-mainline 0e4e05eaf87ad ("ANDROID: Add mm self tests")
+# Applies onto upstream f9ae180416e04 Linux v6.6-6789-gf9ae180416e04
+# Matches android-mainline 2597aed6bcec2 ("ANDROID: Update license for selftest build and configs")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -199,6 +199,7 @@ ANDROID-default-enable-VHOST_TASK.patch
 REVISIT-ANDROID-Revert-Revert-tty-serial-samsung_tty-build-it-for-any-platform.patch
 NOUPSTREAM-ANDROID-Re-enable-menus-hidden-by-disabling-MEDIA_SUPPORT_FILTER.patch
 NOUPSTREAM-ANDROID-init-GKI-add-GKI_HACKS_TO_FIX.patch
+NOUPSTREAM-ANDROID-kbuild-Copy-out-of-tree-kernel-headers-to-INSTALL_HDR_PATH.patch
 ANDROID-riscv64-Enable-HAVE_EFFICIENT_UNALIGNED_ACCESS.patch
 ANDROID-kbuild-add-Kconfig-support-for-external-modules.patch
 ANDROID-kbuild-add-support-for-compiling-external-device-trees.patch

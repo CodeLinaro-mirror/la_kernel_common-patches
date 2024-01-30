@@ -22,7 +22,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 diff --git a/drivers/power/supply/power_supply_sysfs.c b/drivers/power/supply/power_supply_sysfs.c
 --- a/drivers/power/supply/power_supply_sysfs.c
 +++ b/drivers/power/supply/power_supply_sysfs.c
-@@ -90,6 +90,7 @@ static const char * const POWER_SUPPLY_CHARGE_TYPE_TEXT[] = {
+@@ -91,6 +91,7 @@ static const char * const POWER_SUPPLY_CHARGE_TYPE_TEXT[] = {
  	[POWER_SUPPLY_CHARGE_TYPE_CUSTOM]	= "Custom",
  	[POWER_SUPPLY_CHARGE_TYPE_LONGLIFE]	= "Long Life",
  	[POWER_SUPPLY_CHARGE_TYPE_BYPASS]	= "Bypass",
