@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream c9d01179e185f Linux v6.6-15100-gc9d01179e185f
-# Matches android-mainline 7b33d5fab923d ("Merge c9d01179e185 ("Merge tag 'bcachefs-2023-11-5' of https://evilpiepirate.org/git/bcachefs") into android-mainline")
+# Matches android-mainline dea76525f98d8 ("ANDROID: gki_defconfig: Set CONFIG_IDLE_INJECT and CONFIG_CPU_IDLE_THERMAL into y")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -19,9 +19,8 @@ ANDROID-Revert-cpuidle-dt-Push-RCU-idle-into-driver.patch
 TODO-LEE-ANDROID-Revert-usb-typec-tcpm-not-sink-vbus-if-operational-current-is-0mA.patch
 Revert-sched-debug-Remove-the-proc-sys-kernel-sched_child_runs_first-sysctl.patch
 Revert-crypto-pkcs7-remove-sha1-support.patch
-ANDROID-Revert-mm-handle-read-faults-under-the-VMA-lock.patch
+Revert-usb-typec-tcpm-fix-cc-role-at-port-reset-2.patch
 _____ANNOTATION-pending-upstream_____.patch
-FROMLIST-fs-Generic-function-to-convert-iocb-to-rw-flags.patch
 UPSTREAM-fuse-fix-matching-of-FUSE_DEV_IOC_CLONE-command.patch
 FROMLIST-fuse-Definitions-and-ioctl-for-passthrough.patch
 FROMLIST-fuse-Passthrough-initialization-and-release.patch
@@ -41,8 +40,10 @@ FROMLIST-fs-select-mark-do_select-noinline_for_stack.patch
 UPSTREAM-cpuidle-dt-Push-RCU-idle-into-driver.patch
 FROMLIST-kheaders-dereferences-the-source-tree.patch
 FROMLIST-Revert-fuse-Apply-flags2-only-when-userspace-set-the-FUSE_INIT_EXT.patch
+ANDROID-fs-Move-iocb_to_rw_flags-to-fuse-passthrough.patch
 UPSTREAM-ASoC-codecs-aw88399-Fix-Wuninitialized-in-aw_dev_set_vcalb.patch
 UPSTREAM-drm-amd-display-Increase-frame-warning-limit-with-KASAN-or-KCSAN-in-dml2.patch
+FROMGIT-arch-mm-fault-fix-major-fault-accounting-when-retrying-under-per-VMA-lock.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 ANDROID-binder-fold-common-setup-of-node_prio.patch

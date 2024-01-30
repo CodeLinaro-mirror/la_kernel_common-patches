@@ -24,13 +24,13 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  arch/arm64/configs/16k_gki.fragment     |   3 +
  arch/arm64/configs/crashdump_defconfig  |  81 +++
  arch/arm64/configs/db845c_gki.fragment  |  14 +-
- arch/arm64/configs/gki_defconfig        | 705 ++++++++++++++++++++++++
+ arch/arm64/configs/gki_defconfig        | 708 ++++++++++++++++++++++++
  arch/arm64/configs/microdroid_defconfig | 216 ++++++++
  arch/riscv/configs/gki_defconfig        | 647 ++++++++++++++++++++++
  arch/x86/configs/crashdump_defconfig    |  87 +++
- arch/x86/configs/gki_defconfig          | 654 ++++++++++++++++++++++
+ arch/x86/configs/gki_defconfig          | 657 ++++++++++++++++++++++
  arch/x86/configs/microdroid_defconfig   | 290 ++++++++++
- 9 files changed, 2694 insertions(+), 3 deletions(-)
+ 9 files changed, 2700 insertions(+), 3 deletions(-)
  create mode 100644 arch/arm64/configs/16k_gki.fragment
  create mode 100644 arch/arm64/configs/crashdump_defconfig
  create mode 100644 arch/arm64/configs/gki_defconfig
@@ -194,7 +194,7 @@ diff --git a/arch/arm64/configs/gki_defconfig b/arch/arm64/configs/gki_defconfig
 new file mode 100644
 --- /dev/null
 +++ b/arch/arm64/configs/gki_defconfig
-@@ -0,0 +1,705 @@
+@@ -0,0 +1,708 @@
 +CONFIG_UAPI_HEADER_TEST=y
 +CONFIG_AUDIT=y
 +CONFIG_NO_HZ=y
@@ -498,6 +498,7 @@ new file mode 100644
 +CONFIG_BLK_DEV_LOOP_MIN_COUNT=16
 +CONFIG_BLK_DEV_RAM=y
 +CONFIG_BLK_DEV_RAM_SIZE=8192
++CONFIG_BLK_DEV_UBLK=y
 +CONFIG_SRAM=y
 +CONFIG_SCSI=y
 +# CONFIG_SCSI_PROC_FS is not set
@@ -616,6 +617,7 @@ new file mode 100644
 +CONFIG_THERMAL_GOV_USER_SPACE=y
 +CONFIG_THERMAL_GOV_POWER_ALLOCATOR=y
 +CONFIG_CPU_THERMAL=y
++CONFIG_CPU_IDLE_THERMAL=y
 +CONFIG_DEVFREQ_THERMAL=y
 +CONFIG_THERMAL_EMULATION=y
 +CONFIG_WATCHDOG=y
@@ -750,6 +752,7 @@ new file mode 100644
 +CONFIG_IIO_TRIGGER=y
 +CONFIG_PWM=y
 +CONFIG_POWERCAP=y
++CONFIG_IDLE_INJECT=y
 +CONFIG_ANDROID_BINDER_IPC=y
 +CONFIG_ANDROID_BINDERFS=y
 +CONFIG_ANDROID_VENDOR_HOOKS=y
@@ -1869,7 +1872,7 @@ diff --git a/arch/x86/configs/gki_defconfig b/arch/x86/configs/gki_defconfig
 new file mode 100644
 --- /dev/null
 +++ b/arch/x86/configs/gki_defconfig
-@@ -0,0 +1,654 @@
+@@ -0,0 +1,657 @@
 +CONFIG_UAPI_HEADER_TEST=y
 +CONFIG_KERNEL_LZ4=y
 +CONFIG_AUDIT=y
@@ -2161,6 +2164,7 @@ new file mode 100644
 +CONFIG_BLK_DEV_LOOP_MIN_COUNT=16
 +CONFIG_BLK_DEV_RAM=y
 +CONFIG_BLK_DEV_RAM_SIZE=8192
++CONFIG_BLK_DEV_UBLK=y
 +CONFIG_SRAM=y
 +CONFIG_SCSI=y
 +# CONFIG_SCSI_PROC_FS is not set
@@ -2258,6 +2262,7 @@ new file mode 100644
 +CONFIG_THERMAL_GOV_BANG_BANG=y
 +CONFIG_THERMAL_GOV_USER_SPACE=y
 +CONFIG_CPU_THERMAL=y
++CONFIG_CPU_IDLE_THERMAL=y
 +CONFIG_DEVFREQ_THERMAL=y
 +CONFIG_THERMAL_EMULATION=y
 +# CONFIG_X86_PKG_TEMP_THERMAL is not set
@@ -2378,6 +2383,7 @@ new file mode 100644
 +CONFIG_IIO_BUFFER=y
 +CONFIG_IIO_TRIGGER=y
 +CONFIG_POWERCAP=y
++CONFIG_IDLE_INJECT=y
 +CONFIG_ANDROID_BINDER_IPC=y
 +CONFIG_ANDROID_BINDERFS=y
 +CONFIG_ANDROID_VENDOR_HOOKS=y

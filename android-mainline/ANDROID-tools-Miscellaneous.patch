@@ -9,15 +9,15 @@ Change-Id: Ic155709fbf07ec0575fa2fa954ee199e63051a97
  tools/testing/android/OWNERS                  |  4 +
  tools/testing/android/bin/acloudb.sh          | 43 +++++++++
  tools/testing/android/bin/kselftest.sh        | 88 +++++++++++++++++++
- .../selftests/android/config_arm64.xml        | 78 ++++++++++++++++
- .../selftests/android/config_x86_64.xml       | 84 ++++++++++++++++++
+ .../selftests/android/config_arm64.xml        | 82 +++++++++++++++++
+ .../selftests/android/config_x86_64.xml       | 88 +++++++++++++++++++
  .../filesystems/binderfs/binderfs_test.c      | 10 +++
  .../selftests/futex/functional/futex_wait.c   |  6 ++
  .../futex/functional/futex_wait_timeout.c     | 11 ++-
  .../futex/functional/futex_wait_wouldblock.c  | 13 ++-
  tools/testing/selftests/net/psock_tpacket.c   |  2 +
  tools/testing/selftests/rtc/rtctest.c         |  2 +
- 11 files changed, 334 insertions(+), 7 deletions(-)
+ 11 files changed, 342 insertions(+), 7 deletions(-)
  create mode 100644 tools/testing/android/OWNERS
  create mode 100755 tools/testing/android/bin/acloudb.sh
  create mode 100755 tools/testing/android/bin/kselftest.sh
@@ -178,7 +178,7 @@ diff --git a/tools/testing/selftests/android/config_arm64.xml b/tools/testing/se
 new file mode 100644
 --- /dev/null
 +++ b/tools/testing/selftests/android/config_arm64.xml
-@@ -0,0 +1,78 @@
+@@ -0,0 +1,82 @@
 +<?xml version="1.0" encoding="utf-8"?>
 +<!-- Copyright (C) 2023 The Android Open Source Project
 +SPDX-License-Identifier: GPL-2.0 OR Apache-2.0
@@ -190,6 +190,10 @@ new file mode 100644
 +    <option name="test-suite-tag" value="kernel-test" />
 +    <target_preparer class="com.android.tradefed.targetprep.RootTargetPreparer" />
 +    <target_preparer class="com.android.tradefed.targetprep.StopServicesSetup" />
++
++    <object type="module_controller" class="com.android.tradefed.testtype.suite.module.KernelTestModuleController" >
++        <option name="arch" value="arm64"/>
++    </object>
 +
 +    <target_preparer class="com.android.tradefed.targetprep.PushFilePreparer">
 +        <option name="cleanup" value="true" />
@@ -261,7 +265,7 @@ diff --git a/tools/testing/selftests/android/config_x86_64.xml b/tools/testing/s
 new file mode 100644
 --- /dev/null
 +++ b/tools/testing/selftests/android/config_x86_64.xml
-@@ -0,0 +1,84 @@
+@@ -0,0 +1,88 @@
 +<?xml version="1.0" encoding="utf-8"?>
 +<!-- Copyright (C) 2023 The Android Open Source Project
 +SPDX-License-Identifier: GPL-2.0 OR Apache-2.0
@@ -273,6 +277,10 @@ new file mode 100644
 +    <option name="test-suite-tag" value="kernel-test" />
 +    <target_preparer class="com.android.tradefed.targetprep.RootTargetPreparer" />
 +    <target_preparer class="com.android.tradefed.targetprep.StopServicesSetup" />
++
++    <object type="module_controller" class="com.android.tradefed.testtype.suite.module.KernelTestModuleController" >
++        <option name="arch" value="x86_64"/>
++    </object>
 +
 +    <target_preparer class="com.android.tradefed.targetprep.PushFilePreparer">
 +        <option name="cleanup" value="true" />
