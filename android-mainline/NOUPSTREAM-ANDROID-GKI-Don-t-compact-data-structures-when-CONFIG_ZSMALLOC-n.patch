@@ -36,7 +36,7 @@ diff --git a/include/linux/mmzone.h b/include/linux/mmzone.h
 diff --git a/mm/vmstat.c b/mm/vmstat.c
 --- a/mm/vmstat.c
 +++ b/mm/vmstat.c
-@@ -1176,9 +1176,7 @@ const char * const vmstat_text[] = {
+@@ -1180,9 +1180,7 @@ const char * const vmstat_text[] = {
  	"nr_zone_write_pending",
  	"nr_mlock",
  	"nr_bounce",

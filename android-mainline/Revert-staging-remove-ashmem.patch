@@ -11,15 +11,15 @@ Signed-off-by: Greg Kroah-Hartman <gregkh@google.com>
 Change-Id: Ie0a443d55e6e72df97c3d3eabb7358ae3a12548a
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
- drivers/staging/Kconfig               |   2 +
- drivers/staging/Makefile              |   1 +
- drivers/staging/android/Kconfig       |  15 +
- drivers/staging/android/Makefile      |   4 +
- drivers/staging/android/TODO          |   8 +
- drivers/staging/android/ashmem.c      | 991 ++++++++++++++++++++++++++
- drivers/staging/android/ashmem.h      |  24 +
- drivers/staging/android/uapi/ashmem.h |  44 ++
- 8 files changed, 1089 insertions(+)
+ drivers/staging/Kconfig               |    2 +
+ drivers/staging/Makefile              |    1 +
+ drivers/staging/android/Kconfig       |   15 +
+ drivers/staging/android/Makefile      |    4 +
+ drivers/staging/android/TODO          |    8 +
+ drivers/staging/android/ashmem.c      | 1002 +++++++++++++++++++++++++
+ drivers/staging/android/ashmem.h      |   24 +
+ drivers/staging/android/uapi/ashmem.h |   44 ++
+ 8 files changed, 1100 insertions(+)
  create mode 100644 drivers/staging/android/Kconfig
  create mode 100644 drivers/staging/android/Makefile
  create mode 100644 drivers/staging/android/TODO
@@ -30,7 +30,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 diff --git a/drivers/staging/Kconfig b/drivers/staging/Kconfig
 --- a/drivers/staging/Kconfig
 +++ b/drivers/staging/Kconfig
-@@ -54,6 +54,8 @@ source "drivers/staging/nvec/Kconfig"
+@@ -52,6 +52,8 @@ source "drivers/staging/nvec/Kconfig"
  
  source "drivers/staging/media/Kconfig"
  
@@ -42,7 +42,7 @@ diff --git a/drivers/staging/Kconfig b/drivers/staging/Kconfig
 diff --git a/drivers/staging/Makefile b/drivers/staging/Makefile
 --- a/drivers/staging/Makefile
 +++ b/drivers/staging/Makefile
-@@ -17,6 +17,7 @@ obj-$(CONFIG_IIO)		+= iio/
+@@ -16,6 +16,7 @@ obj-$(CONFIG_IIO)		+= iio/
  obj-$(CONFIG_FB_SM750)		+= sm750fb/
  obj-$(CONFIG_USB_EMXX)		+= emxx_udc/
  obj-$(CONFIG_MFD_NVEC)		+= nvec/
@@ -96,7 +96,7 @@ diff --git a/drivers/staging/android/ashmem.c b/drivers/staging/android/ashmem.c
 new file mode 100644
 --- /dev/null
 +++ b/drivers/staging/android/ashmem.c
-@@ -0,0 +1,991 @@
+@@ -0,0 +1,1002 @@
 +// SPDX-License-Identifier: GPL-2.0
 +/* mm/ashmem.c
 + *
@@ -626,15 +626,26 @@ new file mode 100644
 +	return lru_count;
 +}
 +
-+static struct shrinker ashmem_shrinker = {
-+	.count_objects = ashmem_shrink_count,
-+	.scan_objects = ashmem_shrink_scan,
++static struct shrinker *ashmem_shrinker;
++
++static int __init ashmem_init_shrinker(void)
++{
++	ashmem_shrinker = shrinker_alloc(0, "android-ashmem");
++	if (!ashmem_shrinker)
++		return -ENOMEM;
++
++	ashmem_shrinker->count_objects = ashmem_shrink_count;
++	ashmem_shrinker->scan_objects = ashmem_shrink_scan;
 +	/*
 +	 * XXX (dchinner): I wish people would comment on why they need on
 +	 * significant changes to the default value here
 +	 */
-+	.seeks = DEFAULT_SEEKS * 4,
-+};
++	ashmem_shrinker->seeks = DEFAULT_SEEKS * 4;
++
++	shrinker_register(ashmem_shrinker);
++
++	return 0;
++}
 +
 +static int set_prot_mask(struct ashmem_area *asma, unsigned long prot)
 +{
@@ -959,8 +970,8 @@ new file mode 100644
 +				.gfp_mask = GFP_KERNEL,
 +				.nr_to_scan = LONG_MAX,
 +			};
-+			ret = ashmem_shrink_count(&ashmem_shrinker, &sc);
-+			ashmem_shrink_scan(&ashmem_shrinker, &sc);
++			ret = ashmem_shrink_count(ashmem_shrinker, &sc);
++			ashmem_shrink_scan(ashmem_shrinker, &sc);
 +		}
 +		break;
 +	case ASHMEM_GET_FILE_ID:
@@ -1068,7 +1079,7 @@ new file mode 100644
 +		goto out_free2;
 +	}
 +
-+	ret = register_shrinker(&ashmem_shrinker, "android-ashmem");
++	ret = ashmem_init_shrinker();
 +	if (ret) {
 +		pr_err("failed to register shrinker!\n");
 +		goto out_demisc;

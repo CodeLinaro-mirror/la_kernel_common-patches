@@ -90,7 +90,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  kernel/pid.c                |  1 +
  kernel/printk/printk.c      |  1 +
  kernel/reboot.c             |  1 +
- kernel/sched/cpufreq.c      |  1 +
+ kernel/sched/cpufreq.c      |  2 ++
  kernel/sched/cpupri.c       |  1 +
  kernel/sched/cputime.c      |  4 ++++
  kernel/sched/debug.c        |  4 +++-
@@ -104,12 +104,12 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  kernel/time/tick-sched.c    |  2 ++
  kernel/time/time.c          |  1 +
  kernel/trace/power-traces.c |  4 +++-
- 24 files changed, 65 insertions(+), 9 deletions(-)
+ 24 files changed, 66 insertions(+), 9 deletions(-)
 
 diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
 --- a/kernel/cgroup/cgroup.c
 +++ b/kernel/cgroup/cgroup.c
-@@ -2458,6 +2458,7 @@ struct task_struct *cgroup_taskset_first(struct cgroup_taskset *tset,
+@@ -2470,6 +2470,7 @@ struct task_struct *cgroup_taskset_first(struct cgroup_taskset *tset,
  
  	return cgroup_taskset_next(tset, dst_cssp);
  }
@@ -117,7 +117,7 @@ diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
  
  /**
   * cgroup_taskset_next - iterate to the next task in taskset
-@@ -2504,6 +2505,7 @@ struct task_struct *cgroup_taskset_next(struct cgroup_taskset *tset,
+@@ -2516,6 +2517,7 @@ struct task_struct *cgroup_taskset_next(struct cgroup_taskset *tset,
  
  	return NULL;
  }
@@ -125,7 +125,7 @@ diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
  
  /**
   * cgroup_migrate_execute - migrate a taskset
-@@ -4576,6 +4578,7 @@ struct cgroup_subsys_state *css_next_child(struct cgroup_subsys_state *pos,
+@@ -4580,6 +4582,7 @@ struct cgroup_subsys_state *css_next_child(struct cgroup_subsys_state *pos,
  		return next;
  	return NULL;
  }
@@ -237,7 +237,7 @@ diff --git a/kernel/pid.c b/kernel/pid.c
 diff --git a/kernel/printk/printk.c b/kernel/printk/printk.c
 --- a/kernel/printk/printk.c
 +++ b/kernel/printk/printk.c
-@@ -3933,6 +3933,7 @@ int _printk_deferred(const char *fmt, ...)
+@@ -3964,6 +3964,7 @@ int _printk_deferred(const char *fmt, ...)
  
  	return r;
  }
@@ -259,7 +259,15 @@ diff --git a/kernel/reboot.c b/kernel/reboot.c
 diff --git a/kernel/sched/cpufreq.c b/kernel/sched/cpufreq.c
 --- a/kernel/sched/cpufreq.c
 +++ b/kernel/sched/cpufreq.c
-@@ -72,3 +72,4 @@ bool cpufreq_this_cpu_can_update(struct cpufreq_policy *policy)
+@@ -7,6 +7,7 @@
+  */
+ 
+ DEFINE_PER_CPU(struct update_util_data __rcu *, cpufreq_update_util_data);
++EXPORT_PER_CPU_SYMBOL_GPL(cpufreq_update_util_data);
+ 
+ /**
+  * cpufreq_add_update_util_hook - Populate the CPU's update_util_data pointer.
+@@ -72,3 +73,4 @@ bool cpufreq_this_cpu_can_update(struct cpufreq_policy *policy)
  		(policy->dvfs_possible_from_any_cpu &&
  		 rcu_dereference_sched(*this_cpu_ptr(&cpufreq_update_util_data)));
  }
@@ -352,7 +360,7 @@ diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
  /*
   * The initial- and re-scaling of tunables is configurable
   *
-@@ -5273,8 +5289,7 @@ dequeue_entity(struct cfs_rq *cfs_rq, struct sched_entity *se, int flags)
+@@ -5378,8 +5394,7 @@ dequeue_entity(struct cfs_rq *cfs_rq, struct sched_entity *se, int flags)
  		update_idle_cfs_rq_clock_pelt(cfs_rq);
  }
  
@@ -362,7 +370,7 @@ diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
  {
  	clear_buddies(cfs_rq, se);
  
-@@ -5315,6 +5330,7 @@ set_next_entity(struct cfs_rq *cfs_rq, struct sched_entity *se)
+@@ -5420,6 +5435,7 @@ set_next_entity(struct cfs_rq *cfs_rq, struct sched_entity *se)
  
  	se->prev_sum_exec_runtime = se->sum_exec_runtime;
  }
@@ -370,7 +378,7 @@ diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
  
  /*
   * Pick the next process, keeping these things in mind, in this order:
-@@ -8602,7 +8618,8 @@ static bool yield_to_task_fair(struct rq *rq, struct task_struct *p)
+@@ -8707,7 +8723,8 @@ static bool yield_to_task_fair(struct rq *rq, struct task_struct *p)
   *      rewrite all of this once again.]
   */
  

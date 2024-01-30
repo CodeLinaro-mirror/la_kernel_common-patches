@@ -1,0 +1,49 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Andr=C3=A9=20Draszik?= <draszik@google.com>
+Date: Wed, 25 Oct 2023 14:26:51 +0100
+Subject: TODO: LEE: ANDROID: Revert "usb: typec: tcpm: not sink vbus if
+ operational current is 0mA"
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+This reverts commit 803b1c8a0cea58cccde16eba31d285956f4c920c.
+
+Prevents Pixel from charging. Revert while we investigate the issue.
+
+[CPNOTE: 24/01/29] Lee: Greg reverted some of this, but leaves some diff
+
+Test: adb shell cat /sys/class/power_supply/battery/status
+Bug: 307718635
+Change-Id: I9e8c6c62aac25cf41ac37c1d6bda696d8ecaf4aa
+Signed-off-by: André Draszik <draszik@google.com>
+
+ANDROID: bring back typec charger changes.
+
+This file was originally touched to revert an upstream change that broke
+the Pixel from charging, but it has now been resolved properly upstream
+and the real fix will come in through the USB tree correctly.  Revert
+the out-of-tree changes to allow the merge to happen properly.
+
+Bug: 307718635
+Bug: 298207935
+Cc: André Draszik <draszik@google.com>
+Change-Id: Icaba3965ad54d2eecf5a851520613b35770dccee
+Signed-off-by: Greg Kroah-Hartman <gregkh@google.com>
+---
+ drivers/usb/typec/tcpm/tcpm.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/usb/typec/tcpm/tcpm.c b/drivers/usb/typec/tcpm/tcpm.c
+--- a/drivers/usb/typec/tcpm/tcpm.c
++++ b/drivers/usb/typec/tcpm/tcpm.c
+@@ -4862,7 +4862,8 @@ static void run_state_machine(struct tcpm_port *port)
+ 		break;
+ 	case PORT_RESET:
+ 		tcpm_reset_port(port);
+-		tcpm_set_cc(port, TYPEC_CC_OPEN);
++		tcpm_set_cc(port, tcpm_default_state(port) == SNK_UNATTACHED ?
++			    TYPEC_CC_RD : tcpm_rp_cc(port));
+ 		tcpm_set_state(port, PORT_RESET_WAIT_OFF,
+ 			       PD_T_ERROR_RECOVERY);
+ 		break;

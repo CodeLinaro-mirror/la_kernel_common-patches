@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream e9806ff8a0f9e Linux v6.6-10372-ge9806ff8a0f9e
-# Matches android-mainline 3851c83bf23ba ("ANDROID: timers: Use original names for outputs of some timer binaries")
+# Applies onto upstream 33cc938e65a98 Linux v6.7-rc4
+# Matches android-mainline c16f17d26433a ("Merge tag 'v6.7-rc4' into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -10,15 +10,17 @@ Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch
 Revert-of-unittest-Disable-new-dtc-node_name_vs_property_name-and-interrupt_map-warnings.patch
 Revert-staging-remove-ashmem.patch
 Revert-usb-typec-tcpm-fix-cc-role-at-port-reset.patch
+Revert-ALSA-hda-cirrus_scodec-Add-KUnit-test.patch
 ANDROID-Revert-perf-core-Use-static_call-to-optimize-perf_guest_info_callbacks.patch
 ANDROID-Revert-io_uring-remove-the-mode-variable-in-io_file_get_flags.patch
 ANDROID-Revert-io_uring-remove-__io_file_supports_nowait.patch
 ANDROID-Revert-io_uring-rely-solely-on-FMODE_NOWAIT.patch
 ANDROID-Revert-cpuidle-dt-Push-RCU-idle-into-driver.patch
-ANDROID-Revert-usb-typec-tcpm-not-sink-vbus-if-operational-current-is-0mA.patch
+TODO-LEE-ANDROID-Revert-usb-typec-tcpm-not-sink-vbus-if-operational-current-is-0mA.patch
 Revert-sched-debug-Remove-the-proc-sys-kernel-sched_child_runs_first-sysctl.patch
+Revert-crypto-pkcs7-remove-sha1-support.patch
+Revert-usb-typec-tcpm-fix-cc-role-at-port-reset-2.patch
 _____ANNOTATION-pending-upstream_____.patch
-FROMLIST-fs-Generic-function-to-convert-iocb-to-rw-flags.patch
 UPSTREAM-fuse-fix-matching-of-FUSE_DEV_IOC_CLONE-command.patch
 FROMLIST-fuse-Definitions-and-ioctl-for-passthrough.patch
 FROMLIST-fuse-Passthrough-initialization-and-release.patch
@@ -38,6 +40,8 @@ FROMLIST-fs-select-mark-do_select-noinline_for_stack.patch
 UPSTREAM-cpuidle-dt-Push-RCU-idle-into-driver.patch
 FROMLIST-kheaders-dereferences-the-source-tree.patch
 FROMLIST-Revert-fuse-Apply-flags2-only-when-userspace-set-the-FUSE_INIT_EXT.patch
+ANDROID-fs-Move-iocb_to_rw_flags-to-fuse-passthrough.patch
+FROMGIT-arch-mm-fault-fix-major-fault-accounting-when-retrying-under-per-VMA-lock.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 ANDROID-binder-fold-common-setup-of-node_prio.patch
@@ -53,7 +57,6 @@ ANDROID-modules-re-introduce-the-MODULE_SCMVERSION-config.patch
 NOUPSTREAM-ANDROID-Kbuild-Add-support-for-KBUILD_MIXED_TREE.patch
 ANDROID-GKI-Add-script-to-generate-symbol-protection-headers.patch
 _____ANNOTATION-riscv-changes_____.patch
-ANDROID-RISC-V-Support-32_PCREL-relocation-type-in-kernel-module.patch
 _____ANNOTATION-core-kernel-changes_____.patch
 CHROMIUM-cgroups-relax-permissions-on-moving-tasks-between-cgroups.patch
 ANDROID-unconditionally-compile-sig_ok-in-struct-module.patch
@@ -108,16 +111,10 @@ ANDROID-gpiolib-of-add-a-quirk-for-legacy-names-in-max77759_charger.patch
 _____ANNOTATION-tty-changes_____.patch
 ANDROID-tty-hvc_dcc-Add-parameter-to-enable-DCC.patch
 ANDROID-Add-more-hvc-devices-for-virtio-console.patch
-_____ANNOTATION-USB-changes_____.patch
-NOUPSTREAM-ANDROID-usb-gadget-configfs-Add-Uevent-to-notify-userspace.patch
-NOUPSTREAM-ANDROID-usb-gadget-f_accessory-Add-Android-Accessory-function.patch
-NOUPSTREAM-ANDROID-usb-gadget-f_midi-create-F_midi-device.patch
-NOUPSTREAM-ANDROID-usb-gadget-f_audio_source-New-gadget-driver-for-audio-output.patch
 _____ANNOTATION-graphics-changes_____.patch
 ANDROID-Allow-DRM_IOCTL_MODE_-_DUMB-for-render-clients.patch
 NOUPSTREAM-ANDROID-include-drm-increase-DRM-max-property-count-to-64.patch
 _____ANNOTATION-sound-changes_____.patch
-ANDROID-SoC-core-Introduce-macro-SOC_SINGLE_MULTI_EXT.patch
 _____ANNOTATION-UFS-driver-changes_____.patch
 ANDROID-scsi-ufs-allow-overriding-the-blk_crypto_profile.patch
 ANDROID-scsi-ufs-add-UFSHCD_ANDROID_QUIRK_BROKEN_CRYPTO_ENABLE.patch
@@ -195,7 +192,6 @@ ANDROID-GKI-Android-KABI-and-Android-Vendor.patch
 ANDROID-GKI-enable-CONFIG_SUN4I_TIMER.patch
 ANDROID-GKI-Unhide-VIRTIO_DMA_SHARED_BUFFER.patch
 ANDROID-disble-the-UID_SYS_STATS-driver.patch
-ANDROID-default-enable-VHOST_TASK.patch
 REVISIT-ANDROID-Revert-Revert-tty-serial-samsung_tty-build-it-for-any-platform.patch
 NOUPSTREAM-ANDROID-Re-enable-menus-hidden-by-disabling-MEDIA_SUPPORT_FILTER.patch
 NOUPSTREAM-ANDROID-init-GKI-add-GKI_HACKS_TO_FIX.patch
@@ -217,3 +213,4 @@ NOUPSTREAM-ANDROID-gki_defconfigs.patch
 ANDROID-tools-Miscellaneous.patch
 _____ANNOTATION-remove-ANNOTATIONS-file_____.patch
 FIXME-dma-buf-Revert-this-diff-from-android-mainline.patch
+FIXME-ovl-Leftover-from-Merge-tag-v6.7-into-android-mainline.patch

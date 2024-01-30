@@ -64,7 +64,7 @@ diff --git a/drivers/ufs/core/ufshcd-crypto.c b/drivers/ufs/core/ufshcd-crypto.c
 diff --git a/include/ufs/ufshcd.h b/include/ufs/ufshcd.h
 --- a/include/ufs/ufshcd.h
 +++ b/include/ufs/ufshcd.h
-@@ -645,6 +645,20 @@ enum ufshcd_quirks {
+@@ -644,6 +644,20 @@ enum ufshcd_quirks {
  	UFSHCD_QUIRK_MCQ_BROKEN_RTC			= 1 << 21,
  };
  

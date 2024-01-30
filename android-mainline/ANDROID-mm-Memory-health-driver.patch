@@ -534,7 +534,7 @@ new file mode 100644
 diff --git a/mm/oom_kill.c b/mm/oom_kill.c
 --- a/mm/oom_kill.c
 +++ b/mm/oom_kill.c
-@@ -777,6 +777,12 @@ static void mark_oom_victim(struct task_struct *tsk)
+@@ -775,6 +775,12 @@ static void mark_oom_victim(struct task_struct *tsk)
  	trace_mark_victim(tsk->pid);
  }
  
@@ -550,7 +550,7 @@ diff --git a/mm/oom_kill.c b/mm/oom_kill.c
 diff --git a/mm/vmscan.c b/mm/vmscan.c
 --- a/mm/vmscan.c
 +++ b/mm/vmscan.c
-@@ -7081,6 +7081,13 @@ unsigned long try_to_free_pages(struct zonelist *zonelist, int order,
+@@ -6388,6 +6388,13 @@ unsigned long try_to_free_pages(struct zonelist *zonelist, int order,
  	return nr_reclaimed;
  }
  

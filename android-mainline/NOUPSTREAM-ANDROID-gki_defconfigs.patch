@@ -24,13 +24,13 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  arch/arm64/configs/16k_gki.fragment     |   3 +
  arch/arm64/configs/crashdump_defconfig  |  81 +++
  arch/arm64/configs/db845c_gki.fragment  |  14 +-
- arch/arm64/configs/gki_defconfig        | 709 ++++++++++++++++++++++++
- arch/arm64/configs/microdroid_defconfig | 216 ++++++++
- arch/riscv/configs/gki_defconfig        | 651 ++++++++++++++++++++++
+ arch/arm64/configs/gki_defconfig        | 711 ++++++++++++++++++++++++
+ arch/arm64/configs/microdroid_defconfig | 216 +++++++
+ arch/riscv/configs/gki_defconfig        | 649 +++++++++++++++++++++
  arch/x86/configs/crashdump_defconfig    |  87 +++
- arch/x86/configs/gki_defconfig          | 657 ++++++++++++++++++++++
+ arch/x86/configs/gki_defconfig          | 659 ++++++++++++++++++++++
  arch/x86/configs/microdroid_defconfig   | 290 ++++++++++
- 9 files changed, 2705 insertions(+), 3 deletions(-)
+ 9 files changed, 2707 insertions(+), 3 deletions(-)
  create mode 100644 arch/arm64/configs/16k_gki.fragment
  create mode 100644 arch/arm64/configs/crashdump_defconfig
  create mode 100644 arch/arm64/configs/gki_defconfig
@@ -194,7 +194,7 @@ diff --git a/arch/arm64/configs/gki_defconfig b/arch/arm64/configs/gki_defconfig
 new file mode 100644
 --- /dev/null
 +++ b/arch/arm64/configs/gki_defconfig
-@@ -0,0 +1,709 @@
+@@ -0,0 +1,711 @@
 +CONFIG_UAPI_HEADER_TEST=y
 +CONFIG_AUDIT=y
 +CONFIG_NO_HZ=y
@@ -455,6 +455,7 @@ new file mode 100644
 +CONFIG_NET_ACT_MIRRED=y
 +CONFIG_NET_ACT_SKBEDIT=y
 +CONFIG_NET_ACT_BPF=y
++CONFIG_VSOCKETS=y
 +CONFIG_CGROUP_NET_PRIO=y
 +CONFIG_CAN=m
 +CONFIG_BT=m
@@ -498,6 +499,7 @@ new file mode 100644
 +CONFIG_BLK_DEV_LOOP_MIN_COUNT=16
 +CONFIG_BLK_DEV_RAM=y
 +CONFIG_BLK_DEV_RAM_SIZE=8192
++CONFIG_BLK_DEV_UBLK=y
 +CONFIG_SRAM=y
 +CONFIG_SCSI=y
 +# CONFIG_SCSI_PROC_FS is not set
@@ -616,6 +618,7 @@ new file mode 100644
 +CONFIG_THERMAL_GOV_USER_SPACE=y
 +CONFIG_THERMAL_GOV_POWER_ALLOCATOR=y
 +CONFIG_CPU_THERMAL=y
++CONFIG_CPU_IDLE_THERMAL=y
 +CONFIG_DEVFREQ_THERMAL=y
 +CONFIG_THERMAL_EMULATION=y
 +CONFIG_WATCHDOG=y
@@ -689,7 +692,6 @@ new file mode 100644
 +CONFIG_USB_SERIAL_FTDI_SIO=m
 +CONFIG_USB_GADGET=y
 +CONFIG_USB_CONFIGFS=y
-+CONFIG_USB_CONFIGFS_UEVENT=y
 +CONFIG_USB_CONFIGFS_SERIAL=y
 +CONFIG_USB_CONFIGFS_ACM=y
 +CONFIG_USB_CONFIGFS_NCM=y
@@ -697,8 +699,6 @@ new file mode 100644
 +CONFIG_USB_CONFIGFS_EEM=y
 +CONFIG_USB_CONFIGFS_MASS_STORAGE=y
 +CONFIG_USB_CONFIGFS_F_FS=y
-+CONFIG_USB_CONFIGFS_F_ACC=y
-+CONFIG_USB_CONFIGFS_F_AUDIO_SRC=y
 +CONFIG_USB_CONFIGFS_F_UAC2=y
 +CONFIG_USB_CONFIGFS_F_MIDI=y
 +CONFIG_USB_CONFIGFS_F_HID=y
@@ -731,6 +731,7 @@ new file mode 100644
 +CONFIG_RTC_DRV_PL031=y
 +CONFIG_DMABUF_HEAPS=y
 +CONFIG_UIO=y
++CONFIG_VHOST_VSOCK=y
 +CONFIG_STAGING=y
 +CONFIG_ASHMEM=y
 +CONFIG_COMMON_CLK_SCPI=y
@@ -752,11 +753,12 @@ new file mode 100644
 +CONFIG_IIO_BUFFER=y
 +CONFIG_IIO_TRIGGER=y
 +CONFIG_PWM=y
-+CONFIG_GENERIC_PHY=y
 +CONFIG_POWERCAP=y
++CONFIG_IDLE_INJECT=y
 +CONFIG_ANDROID_BINDER_IPC=y
 +CONFIG_ANDROID_BINDERFS=y
 +CONFIG_ANDROID_VENDOR_HOOKS=y
++CONFIG_ANDROID_DEBUG_KINFO=y
 +CONFIG_ANDROID_MEMHEALTH=m
 +CONFIG_LIBNVDIMM=y
 +CONFIG_INTERCONNECT=y
@@ -1129,7 +1131,7 @@ diff --git a/arch/riscv/configs/gki_defconfig b/arch/riscv/configs/gki_defconfig
 new file mode 100644
 --- /dev/null
 +++ b/arch/riscv/configs/gki_defconfig
-@@ -0,0 +1,651 @@
+@@ -0,0 +1,649 @@
 +CONFIG_AUDIT=y
 +CONFIG_NO_HZ=y
 +CONFIG_HIGH_RES_TIMERS=y
@@ -1371,6 +1373,7 @@ new file mode 100644
 +CONFIG_NET_ACT_MIRRED=y
 +CONFIG_NET_ACT_SKBEDIT=y
 +CONFIG_NET_ACT_BPF=y
++CONFIG_VSOCKETS=y
 +CONFIG_CGROUP_NET_PRIO=y
 +CONFIG_CAN=m
 +CONFIG_BT=m
@@ -1581,7 +1584,6 @@ new file mode 100644
 +CONFIG_USB_SERIAL_FTDI_SIO=m
 +CONFIG_USB_GADGET=y
 +CONFIG_USB_CONFIGFS=y
-+CONFIG_USB_CONFIGFS_UEVENT=y
 +CONFIG_USB_CONFIGFS_SERIAL=y
 +CONFIG_USB_CONFIGFS_ACM=y
 +CONFIG_USB_CONFIGFS_NCM=y
@@ -1589,8 +1591,6 @@ new file mode 100644
 +CONFIG_USB_CONFIGFS_EEM=y
 +CONFIG_USB_CONFIGFS_MASS_STORAGE=y
 +CONFIG_USB_CONFIGFS_F_FS=y
-+CONFIG_USB_CONFIGFS_F_ACC=y
-+CONFIG_USB_CONFIGFS_F_AUDIO_SRC=y
 +CONFIG_USB_CONFIGFS_F_UAC2=y
 +CONFIG_USB_CONFIGFS_F_MIDI=y
 +CONFIG_USB_CONFIGFS_F_HID=y
@@ -1620,6 +1620,7 @@ new file mode 100644
 +CONFIG_RTC_CLASS=y
 +CONFIG_DMABUF_HEAPS=y
 +CONFIG_UIO=y
++CONFIG_VHOST_VSOCK=y
 +CONFIG_STAGING=y
 +CONFIG_ASHMEM=y
 +# CONFIG_SUNXI_CCU is not set
@@ -1638,7 +1639,6 @@ new file mode 100644
 +CONFIG_IIO_TRIGGER=y
 +CONFIG_PWM=y
 +CONFIG_RESET_CONTROLLER=y
-+CONFIG_GENERIC_PHY=y
 +CONFIG_POWERCAP=y
 +CONFIG_ANDROID_BINDER_IPC=y
 +CONFIG_ANDROID_BINDERFS=y
@@ -1877,7 +1877,7 @@ diff --git a/arch/x86/configs/gki_defconfig b/arch/x86/configs/gki_defconfig
 new file mode 100644
 --- /dev/null
 +++ b/arch/x86/configs/gki_defconfig
-@@ -0,0 +1,657 @@
+@@ -0,0 +1,659 @@
 +CONFIG_UAPI_HEADER_TEST=y
 +CONFIG_KERNEL_LZ4=y
 +CONFIG_AUDIT=y
@@ -2135,6 +2135,7 @@ new file mode 100644
 +CONFIG_NET_ACT_MIRRED=y
 +CONFIG_NET_ACT_SKBEDIT=y
 +CONFIG_NET_ACT_BPF=y
++CONFIG_VSOCKETS=y
 +CONFIG_CGROUP_NET_PRIO=y
 +CONFIG_CAN=m
 +CONFIG_BT=m
@@ -2169,6 +2170,7 @@ new file mode 100644
 +CONFIG_BLK_DEV_LOOP_MIN_COUNT=16
 +CONFIG_BLK_DEV_RAM=y
 +CONFIG_BLK_DEV_RAM_SIZE=8192
++CONFIG_BLK_DEV_UBLK=y
 +CONFIG_SRAM=y
 +CONFIG_SCSI=y
 +# CONFIG_SCSI_PROC_FS is not set
@@ -2266,6 +2268,7 @@ new file mode 100644
 +CONFIG_THERMAL_GOV_BANG_BANG=y
 +CONFIG_THERMAL_GOV_USER_SPACE=y
 +CONFIG_CPU_THERMAL=y
++CONFIG_CPU_IDLE_THERMAL=y
 +CONFIG_DEVFREQ_THERMAL=y
 +CONFIG_THERMAL_EMULATION=y
 +# CONFIG_X86_PKG_TEMP_THERMAL is not set
@@ -2339,7 +2342,6 @@ new file mode 100644
 +CONFIG_USB_SERIAL_FTDI_SIO=m
 +CONFIG_USB_GADGET=y
 +CONFIG_USB_CONFIGFS=y
-+CONFIG_USB_CONFIGFS_UEVENT=y
 +CONFIG_USB_CONFIGFS_SERIAL=y
 +CONFIG_USB_CONFIGFS_ACM=y
 +CONFIG_USB_CONFIGFS_NCM=y
@@ -2347,8 +2349,6 @@ new file mode 100644
 +CONFIG_USB_CONFIGFS_EEM=y
 +CONFIG_USB_CONFIGFS_MASS_STORAGE=y
 +CONFIG_USB_CONFIGFS_F_FS=y
-+CONFIG_USB_CONFIGFS_F_ACC=y
-+CONFIG_USB_CONFIGFS_F_AUDIO_SRC=y
 +CONFIG_USB_CONFIGFS_F_UAC2=y
 +CONFIG_USB_CONFIGFS_F_MIDI=y
 +CONFIG_USB_CONFIGFS_F_HID=y
@@ -2379,6 +2379,7 @@ new file mode 100644
 +# CONFIG_RTC_HCTOSYS is not set
 +CONFIG_DMABUF_HEAPS=y
 +CONFIG_UIO=y
++CONFIG_VHOST_VSOCK=y
 +CONFIG_STAGING=y
 +CONFIG_ASHMEM=y
 +CONFIG_REMOTEPROC=y
@@ -2389,6 +2390,7 @@ new file mode 100644
 +CONFIG_IIO_BUFFER=y
 +CONFIG_IIO_TRIGGER=y
 +CONFIG_POWERCAP=y
++CONFIG_IDLE_INJECT=y
 +CONFIG_ANDROID_BINDER_IPC=y
 +CONFIG_ANDROID_BINDERFS=y
 +CONFIG_ANDROID_VENDOR_HOOKS=y
