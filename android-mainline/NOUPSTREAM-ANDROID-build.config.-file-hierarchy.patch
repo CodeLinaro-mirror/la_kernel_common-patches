@@ -25,7 +25,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  build.config.crashdump            |  1 +
  build.config.crashdump.aarch64    |  7 ++++++
  build.config.crashdump.x86_64     |  7 ++++++
- build.config.db845c               | 14 ++++++++++++
+ build.config.db845c               | 16 +++++++++++++
  build.config.gki                  |  2 ++
  build.config.gki.aarch64          | 21 +++++++++++++++++
  build.config.gki.riscv64          | 21 +++++++++++++++++
@@ -46,7 +46,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  build.config.riscv64              | 14 ++++++++++++
  build.config.rockpi4              | 18 +++++++++++++++
  build.config.x86_64               | 16 +++++++++++++
- 33 files changed, 358 insertions(+)
+ 33 files changed, 360 insertions(+)
  create mode 100644 build.config.aarch64
  create mode 100644 build.config.allmodconfig
  create mode 100644 build.config.allmodconfig.aarch64
@@ -282,7 +282,7 @@ diff --git a/build.config.db845c b/build.config.db845c
 new file mode 100644
 --- /dev/null
 +++ b/build.config.db845c
-@@ -0,0 +1,14 @@
+@@ -0,0 +1,16 @@
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.common
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.aarch64
 +
@@ -291,6 +291,8 @@ new file mode 100644
 +FRAGMENT_CONFIG=${KERNEL_DIR}/arch/arm64/configs/db845c_gki.fragment
 +PRE_DEFCONFIG_CMDS="KCONFIG_CONFIG=${ROOT_DIR}/${KERNEL_DIR}/arch/arm64/configs/${DEFCONFIG} ${ROOT_DIR}/${KERNEL_DIR}/scripts/kconfig/merge_config.sh -m -r ${ROOT_DIR}/${KERNEL_DIR}/arch/arm64/configs/gki_defconfig ${ROOT_DIR}/${FRAGMENT_CONFIG}"
 +POST_DEFCONFIG_CMDS="rm ${ROOT_DIR}/${KERNEL_DIR}/arch/arm64/configs/${DEFCONFIG}"
++
++DTC_FLAGS="${DTC_FLAGS} -@"
 +
 +FILES="
 +arch/arm64/boot/dts/qcom/sdm845-db845c.dtb
