@@ -1,0 +1,32 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Lee Jones <joneslee@google.com>
+Date: Tue, 30 Jan 2024 08:15:41 +0000
+Subject: ANDROID: Revert "mm: handle read faults under the VMA lock"
+
+This reverts commit faab0a6453d49aee6fa5a871e2b44991a1dff6ab. This is
+causing the test drop_caches#set_perf_property to fail.
+
+Bug: 317385399
+Change-Id: I1d1e5483650cd59f633760bdeeed8c3123c7b415
+Signed-off-by: Will McVicker <willmcvicker@google.com>
+---
+ mm/memory.c | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/mm/memory.c b/mm/memory.c
+--- a/mm/memory.c
++++ b/mm/memory.c
+@@ -4621,9 +4621,10 @@ static vm_fault_t do_read_fault(struct vm_fault *vmf)
+ 			return ret;
+ 	}
+ 
+-	ret = vmf_can_call_fault(vmf);
+-	if (ret)
+-		return ret;
++	if (vmf->flags & FAULT_FLAG_VMA_LOCK) {
++		vma_end_read(vmf->vma);
++		return VM_FAULT_RETRY;
++	}
+ 
+ 	ret = __do_fault(vmf);
+ 	if (unlikely(ret & (VM_FAULT_ERROR | VM_FAULT_NOPAGE | VM_FAULT_RETRY)))

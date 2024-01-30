@@ -605,7 +605,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
 +EXPORT_SYMBOL_GPL(task_groups);
  
  /* Cacheline aligned slab cache for task_group */
- static struct kmem_cache *task_group_cache __read_mostly;
+ static struct kmem_cache *task_group_cache __ro_after_init;
 @@ -10148,6 +10267,8 @@ void __might_resched(const char *file, int line, unsigned int offsets)
  	print_preempt_disable_ip(offsets & MIGHT_RESCHED_PREEMPT_MASK,
  				 preempt_disable_ip);

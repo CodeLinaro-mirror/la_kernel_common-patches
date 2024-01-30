@@ -1,9 +1,9 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream bc3012f4e3a97 Linux v6.6-11928-gbc3012f4e3a97
-# Matches android-mainline 6ed7417924f2a ("ANDROID: Revert "mm: handle read faults under the VMA lock"")
-# Status: Untested
+# Applies onto upstream 8f6f76a6a29f3 Linux v6.6-12401-g8f6f76a6a29f3
+# Matches android-mainline 8246e3171b49c ("Merge 8f6f76a6a29f ("Merge tag 'mm-nonmm-stable-2023-11-02-14-08' of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm") into android-mainline")
+# Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch
@@ -19,6 +19,7 @@ ANDROID-Revert-cpuidle-dt-Push-RCU-idle-into-driver.patch
 TODO-LEE-ANDROID-Revert-usb-typec-tcpm-not-sink-vbus-if-operational-current-is-0mA.patch
 Revert-sched-debug-Remove-the-proc-sys-kernel-sched_child_runs_first-sysctl.patch
 Revert-crypto-pkcs7-remove-sha1-support.patch
+ANDROID-Revert-mm-handle-read-faults-under-the-VMA-lock.patch
 _____ANNOTATION-pending-upstream_____.patch
 FROMLIST-fs-Generic-function-to-convert-iocb-to-rw-flags.patch
 UPSTREAM-fuse-fix-matching-of-FUSE_DEV_IOC_CLONE-command.patch

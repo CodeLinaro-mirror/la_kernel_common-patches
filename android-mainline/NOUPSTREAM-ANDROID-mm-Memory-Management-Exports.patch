@@ -71,7 +71,7 @@ diff --git a/mm/cma.c b/mm/cma.c
 diff --git a/mm/memblock.c b/mm/memblock.c
 --- a/mm/memblock.c
 +++ b/mm/memblock.c
-@@ -1698,6 +1698,7 @@ phys_addr_t __init_memblock memblock_end_of_DRAM(void)
+@@ -1716,6 +1716,7 @@ phys_addr_t __init_memblock memblock_end_of_DRAM(void)
  
  	return (memblock.memory.regions[idx].base + memblock.memory.regions[idx].size);
  }
@@ -82,7 +82,7 @@ diff --git a/mm/memblock.c b/mm/memblock.c
 diff --git a/mm/memory.c b/mm/memory.c
 --- a/mm/memory.c
 +++ b/mm/memory.c
-@@ -180,6 +180,7 @@ void mm_trace_rss_stat(struct mm_struct *mm, int member)
+@@ -181,6 +181,7 @@ void mm_trace_rss_stat(struct mm_struct *mm, int member)
  {
  	trace_rss_stat(mm, member);
  }
@@ -93,7 +93,7 @@ diff --git a/mm/memory.c b/mm/memory.c
 diff --git a/mm/mmap.c b/mm/mmap.c
 --- a/mm/mmap.c
 +++ b/mm/mmap.c
-@@ -1675,6 +1675,7 @@ unsigned long vm_unmapped_area(struct vm_unmapped_area_info *info)
+@@ -1680,6 +1680,7 @@ unsigned long vm_unmapped_area(struct vm_unmapped_area_info *info)
  	trace_vm_unmapped_area(addr, info);
  	return addr;
  }
@@ -104,7 +104,7 @@ diff --git a/mm/mmap.c b/mm/mmap.c
 diff --git a/mm/percpu.c b/mm/percpu.c
 --- a/mm/percpu.c
 +++ b/mm/percpu.c
-@@ -2440,6 +2440,7 @@ phys_addr_t per_cpu_ptr_to_phys(void *addr)
+@@ -2438,6 +2438,7 @@ phys_addr_t per_cpu_ptr_to_phys(void *addr)
  		return page_to_phys(pcpu_addr_to_page(addr)) +
  		       offset_in_page(addr);
  }
