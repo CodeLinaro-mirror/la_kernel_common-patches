@@ -26,7 +26,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 diff --git a/include/uapi/linux/fuse.h b/include/uapi/linux/fuse.h
 --- a/include/uapi/linux/fuse.h
 +++ b/include/uapi/linux/fuse.h
-@@ -970,6 +970,7 @@ struct fuse_in_header {
+@@ -972,6 +972,7 @@ struct fuse_in_header {
  	uint16_t	padding;
  };
  
@@ -34,7 +34,7 @@ diff --git a/include/uapi/linux/fuse.h b/include/uapi/linux/fuse.h
  struct fuse_passthrough_out {
  	uint32_t	fd;
  	/* For future implementation */
-@@ -1057,7 +1058,8 @@ struct fuse_notify_retrieve_in {
+@@ -1059,7 +1060,8 @@ struct fuse_notify_retrieve_in {
  /* Device ioctls: */
  #define FUSE_DEV_IOC_MAGIC		229
  #define FUSE_DEV_IOC_CLONE		_IOR(FUSE_DEV_IOC_MAGIC, 0, uint32_t)

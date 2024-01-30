@@ -124,7 +124,7 @@ diff --git a/fs/fuse/dev.c b/fs/fuse/dev.c
 diff --git a/fs/fuse/fuse_i.h b/fs/fuse/fuse_i.h
 --- a/fs/fuse/fuse_i.h
 +++ b/fs/fuse/fuse_i.h
-@@ -411,19 +411,19 @@ struct fuse_iqueue_ops {
+@@ -426,19 +426,19 @@ struct fuse_iqueue_ops {
  	/**
  	 * Signal that a forget has been queued
  	 */

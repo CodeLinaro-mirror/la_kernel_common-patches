@@ -49,7 +49,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 diff --git a/fs/fuse/fuse_i.h b/fs/fuse/fuse_i.h
 --- a/fs/fuse/fuse_i.h
 +++ b/fs/fuse/fuse_i.h
-@@ -180,10 +180,13 @@ struct fuse_release_args;
+@@ -195,10 +195,13 @@ struct fuse_release_args;
  
  /**
   * Reference to lower filesystem file for read/write operations handled in

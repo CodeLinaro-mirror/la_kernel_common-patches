@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream a39b6ac3781d4 Linux v6.7-rc5
-# Matches android-mainline b5f0c45652ff9 ("Merge tag 'v6.7-rc5' into android-mainline")
+# Applies onto upstream 08bd31ece0820 Linux v6.7-rc8-53-g08bd31ece0820
+# Matches android-mainline 818858f54a3c1 ("Merge 08bd31ece082 ("Merge tag 'sound-6.7-final' of git://git.kernel.org/pub/scm/linux/kernel/git/tiwai/sound") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch

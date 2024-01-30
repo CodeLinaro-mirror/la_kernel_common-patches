@@ -111,7 +111,7 @@ diff --git a/fs/fuse/dir.c b/fs/fuse/dir.c
 diff --git a/fs/fuse/fuse_i.h b/fs/fuse/fuse_i.h
 --- a/fs/fuse/fuse_i.h
 +++ b/fs/fuse/fuse_i.h
-@@ -285,6 +285,9 @@ struct fuse_args {
+@@ -300,6 +300,9 @@ struct fuse_args {
  	struct fuse_in_arg in_args[3];
  	struct fuse_arg out_args[2];
  	void (*end)(struct fuse_mount *fm, struct fuse_args *args, int error);
@@ -121,7 +121,7 @@ diff --git a/fs/fuse/fuse_i.h b/fs/fuse/fuse_i.h
  };
  
  struct fuse_args_pages {
-@@ -1362,8 +1365,7 @@ void fuse_file_release(struct inode *inode, struct fuse_file *ff,
+@@ -1377,8 +1380,7 @@ void fuse_file_release(struct inode *inode, struct fuse_file *ff,
  		       unsigned int open_flags, fl_owner_t id, bool isdir);
  
  /* passthrough.c */
@@ -160,7 +160,7 @@ diff --git a/fs/fuse/passthrough.c b/fs/fuse/passthrough.c
 diff --git a/include/uapi/linux/fuse.h b/include/uapi/linux/fuse.h
 --- a/include/uapi/linux/fuse.h
 +++ b/include/uapi/linux/fuse.h
-@@ -629,6 +629,7 @@ enum fuse_opcode {
+@@ -631,6 +631,7 @@ enum fuse_opcode {
  	FUSE_SYNCFS		= 50,
  	FUSE_TMPFILE		= 51,
  	FUSE_STATX		= 52,
@@ -168,7 +168,7 @@ diff --git a/include/uapi/linux/fuse.h b/include/uapi/linux/fuse.h
  
  	/* CUSE specific operations */
  	CUSE_INIT		= 4096,
-@@ -982,14 +983,6 @@ struct fuse_in_header {
+@@ -984,14 +985,6 @@ struct fuse_in_header {
  	uint16_t	padding;
  };
  
@@ -183,7 +183,7 @@ diff --git a/include/uapi/linux/fuse.h b/include/uapi/linux/fuse.h
  struct fuse_out_header {
  	uint32_t	len;
  	int32_t		error;
-@@ -1070,8 +1063,9 @@ struct fuse_notify_retrieve_in {
+@@ -1072,8 +1065,9 @@ struct fuse_notify_retrieve_in {
  /* Device ioctls: */
  #define FUSE_DEV_IOC_MAGIC		229
  #define FUSE_DEV_IOC_CLONE		_IOR(FUSE_DEV_IOC_MAGIC, 0, uint32_t)
