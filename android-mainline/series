@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 08bd31ece0820 Linux v6.7-rc8-53-g08bd31ece0820
-# Matches android-mainline 818858f54a3c1 ("Merge 08bd31ece082 ("Merge tag 'sound-6.7-final' of git://git.kernel.org/pub/scm/linux/kernel/git/tiwai/sound") into android-mainline")
+# Applies onto upstream 3eca89454aec4 Linux v6.7-rc8-123-g3eca89454aec4
+# Matches android-mainline bf7cf4b92c292 ("Merge 3eca89454aec ("Merge tag '6.7-rc8-smb3-mchan-fixes' of git://git.samba.org/sfrench/cifs-2.6") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
