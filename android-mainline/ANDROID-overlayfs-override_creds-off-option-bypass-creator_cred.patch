@@ -473,7 +473,7 @@ diff --git a/fs/overlayfs/params.c b/fs/overlayfs/params.c
  	{}
  };
  
-@@ -620,6 +627,9 @@ static int ovl_parse_param(struct fs_context *fc, struct fs_parameter *param)
+@@ -619,6 +626,9 @@ static int ovl_parse_param(struct fs_context *fc, struct fs_parameter *param)
  	case Opt_userxattr:
  		config->userxattr = true;
  		break;

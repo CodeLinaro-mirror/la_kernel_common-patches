@@ -48,7 +48,7 @@ diff --git a/arch/arm64/include/asm/smp.h b/arch/arm64/include/asm/smp.h
 diff --git a/arch/arm64/kernel/cpufeature.c b/arch/arm64/kernel/cpufeature.c
 --- a/arch/arm64/kernel/cpufeature.c
 +++ b/arch/arm64/kernel/cpufeature.c
-@@ -1486,6 +1486,7 @@ const struct cpumask *system_32bit_el0_cpumask(void)
+@@ -1524,6 +1524,7 @@ const struct cpumask *system_32bit_el0_cpumask(void)
  
  	return cpu_possible_mask;
  }
@@ -109,7 +109,7 @@ diff --git a/arch/arm64/kernel/smp.c b/arch/arm64/kernel/smp.c
  
  /*
   * as from 2.5, kernels no longer have an init_tasks structure
-@@ -1184,3 +1187,15 @@ bool cpus_are_stuck_in_kernel(void)
+@@ -1181,3 +1184,15 @@ bool cpus_are_stuck_in_kernel(void)
  	return !!cpus_stuck_in_kernel || smp_spin_tables ||
  		is_protected_kvm_enabled();
  }
