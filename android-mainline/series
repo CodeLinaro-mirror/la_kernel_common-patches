@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream e392ea4d4d008 Linux v6.6-12893-ge392ea4d4d008
-# Matches android-mainline e7d9a0a6ed4ac ("Merge e392ea4d4d00 ("Merge tag 's390-6.7-1' of git://git.kernel.org/pub/scm/linux/kernel/git/s390/linux") into android-mainline")
+# Applies onto upstream d99b91a99be43 Linux v6.6-13233-gd99b91a99be43
+# Matches android-mainline afb85200e5512 ("Merge d99b91a99be4 ("Merge tag 'char-misc-6.7-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/gregkh/char-misc") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
