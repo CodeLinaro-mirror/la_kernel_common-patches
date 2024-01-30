@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 52b1853b080a0 Linux v6.7-rc8-177-g52b1853b080a0
-# Matches android-mainline 564c96e25b892 ("Merge 52b1853b080a ("Merge tag 'i2c-for-6.7-final' of git://git.kernel.org/pub/scm/linux/kernel/git/wsa/linux") into android-mainline")
+# Applies onto upstream 0dd3ee3112550 Linux v6.7
+# Matches android-mainline cb4cf525e1279 ("Merge tag 'v6.7' into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -188,7 +188,6 @@ ANDROID-GKI-export-thermal_cdev_update.patch
 ANDROID-binder-Export-binder_transaction_received-trace-point.patch
 ANDROID-cpufreq-Export-cpu_frequency_limits-tracepoint.patch
 _____ANNOTATION-Android-kconfigs-and-build-scripts_____.patch
-fixup-ANDROID-Add-kunit-targets.patch
 ANDROID-GKI-Android-KABI-and-Android-Vendor.patch
 ANDROID-GKI-enable-CONFIG_SUN4I_TIMER.patch
 ANDROID-GKI-Unhide-VIRTIO_DMA_SHARED_BUFFER.patch
