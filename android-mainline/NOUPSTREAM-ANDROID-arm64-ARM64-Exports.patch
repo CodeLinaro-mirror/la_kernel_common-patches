@@ -44,11 +44,11 @@ diff --git a/arch/arm64/include/asm/smp.h b/arch/arm64/include/asm/smp.h
 +extern struct irq_desc **ipi_desc_get(void);
  
  #ifdef CONFIG_ARM64_ACPI_PARKING_PROTOCOL
- extern void arch_send_wakeup_ipi_mask(const struct cpumask *mask);
+ extern void arch_send_wakeup_ipi(unsigned int cpu);
 diff --git a/arch/arm64/kernel/cpufeature.c b/arch/arm64/kernel/cpufeature.c
 --- a/arch/arm64/kernel/cpufeature.c
 +++ b/arch/arm64/kernel/cpufeature.c
-@@ -1494,6 +1494,7 @@ const struct cpumask *system_32bit_el0_cpumask(void)
+@@ -1486,6 +1486,7 @@ const struct cpumask *system_32bit_el0_cpumask(void)
  
  	return cpu_possible_mask;
  }
@@ -99,7 +99,7 @@ diff --git a/arch/arm64/kernel/process.c b/arch/arm64/kernel/process.c
 diff --git a/arch/arm64/kernel/smp.c b/arch/arm64/kernel/smp.c
 --- a/arch/arm64/kernel/smp.c
 +++ b/arch/arm64/kernel/smp.c
-@@ -57,6 +57,9 @@
+@@ -59,6 +59,9 @@
  
  DEFINE_PER_CPU_READ_MOSTLY(int, cpu_number);
  EXPORT_PER_CPU_SYMBOL(cpu_number);
@@ -109,7 +109,7 @@ diff --git a/arch/arm64/kernel/smp.c b/arch/arm64/kernel/smp.c
  
  /*
   * as from 2.5, kernels no longer have an init_tasks structure
-@@ -1097,3 +1100,15 @@ bool cpus_are_stuck_in_kernel(void)
+@@ -1184,3 +1187,15 @@ bool cpus_are_stuck_in_kernel(void)
  	return !!cpus_stuck_in_kernel || smp_spin_tables ||
  		is_protected_kvm_enabled();
  }

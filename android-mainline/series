@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream f9ae180416e04 Linux v6.6-6789-gf9ae180416e04
-# Matches android-mainline 2597aed6bcec2 ("ANDROID: Update license for selftest build and configs")
+# Applies onto upstream e9806ff8a0f9e Linux v6.6-10372-ge9806ff8a0f9e
+# Matches android-mainline 3851c83bf23ba ("ANDROID: timers: Use original names for outputs of some timer binaries")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
