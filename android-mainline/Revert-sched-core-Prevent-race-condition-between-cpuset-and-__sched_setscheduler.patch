@@ -36,7 +36,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
 --- a/kernel/cgroup/cpuset.c
 +++ b/kernel/cgroup/cpuset.c
-@@ -1261,6 +1261,7 @@ void rebuild_sched_domains(void)
+@@ -1268,6 +1268,7 @@ void rebuild_sched_domains(void)
  	mutex_unlock(&cpuset_mutex);
  	cpus_read_unlock();
  }
@@ -167,7 +167,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  	if (housekeeping_cpu(cpu, HK_TYPE_TIMER)) {
  		if (!idle_cpu(cpu))
-@@ -1385,6 +1406,7 @@ static struct uclamp_se uclamp_default[UCLAMP_CNT];
+@@ -1407,6 +1428,7 @@ static struct uclamp_se uclamp_default[UCLAMP_CNT];
   *   * An admin modifying the cgroup cpu.uclamp.{min, max}
   */
  DEFINE_STATIC_KEY_FALSE(sched_uclamp_used);
@@ -175,7 +175,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  /* Integer rounded range for each bucket */
  #define UCLAMP_BUCKET_DELTA DIV_ROUND_CLOSEST(SCHED_CAPACITY_SCALE, UCLAMP_BUCKETS)
-@@ -1527,6 +1549,12 @@ uclamp_eff_get(struct task_struct *p, enum uclamp_id clamp_id)
+@@ -1549,6 +1571,12 @@ uclamp_eff_get(struct task_struct *p, enum uclamp_id clamp_id)
  {
  	struct uclamp_se uc_req = uclamp_tg_restrict(p, clamp_id);
  	struct uclamp_se uc_max = uclamp_default[clamp_id];
@@ -188,7 +188,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  	/* System default restrictions always apply */
  	if (unlikely(uc_req.value > uc_max.value))
-@@ -1547,6 +1575,7 @@ unsigned long uclamp_eff_value(struct task_struct *p, enum uclamp_id clamp_id)
+@@ -1569,6 +1597,7 @@ unsigned long uclamp_eff_value(struct task_struct *p, enum uclamp_id clamp_id)
  
  	return (unsigned long)uc_eff.value;
  }
@@ -196,7 +196,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  /*
   * When a task is enqueued on a rq, the clamp bucket currently defined by the
-@@ -1969,12 +1998,14 @@ static void __setscheduler_uclamp(struct task_struct *p,
+@@ -1991,12 +2020,14 @@ static void __setscheduler_uclamp(struct task_struct *p,
  	    attr->sched_util_min != -1) {
  		uclamp_se_set(&p->uclamp_req[UCLAMP_MIN],
  			      attr->sched_util_min, true);
@@ -211,7 +211,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  	}
  }
  
-@@ -2092,7 +2123,9 @@ static inline void enqueue_task(struct rq *rq, struct task_struct *p, int flags)
+@@ -2114,7 +2145,9 @@ static inline void enqueue_task(struct rq *rq, struct task_struct *p, int flags)
  	}
  
  	uclamp_rq_inc(rq, p);
@@ -221,7 +221,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  	if (sched_core_enabled(rq))
  		sched_core_enqueue(rq, p);
-@@ -2112,7 +2145,9 @@ static inline void dequeue_task(struct rq *rq, struct task_struct *p, int flags)
+@@ -2134,7 +2167,9 @@ static inline void dequeue_task(struct rq *rq, struct task_struct *p, int flags)
  	}
  
  	uclamp_rq_dec(rq, p);
@@ -231,15 +231,15 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  }
  
  void activate_task(struct rq *rq, struct task_struct *p, int flags)
-@@ -2126,6 +2161,7 @@ void activate_task(struct rq *rq, struct task_struct *p, int flags)
- 
- 	p->on_rq = TASK_ON_RQ_QUEUED;
+@@ -2149,6 +2184,7 @@ void activate_task(struct rq *rq, struct task_struct *p, int flags)
+ 	WRITE_ONCE(p->on_rq, TASK_ON_RQ_QUEUED);
+ 	ASSERT_EXCLUSIVE_WRITER(p->on_rq);
  }
 +EXPORT_SYMBOL_GPL(activate_task);
  
  void deactivate_task(struct rq *rq, struct task_struct *p, int flags)
  {
-@@ -2133,6 +2169,7 @@ void deactivate_task(struct rq *rq, struct task_struct *p, int flags)
+@@ -2157,6 +2193,7 @@ void deactivate_task(struct rq *rq, struct task_struct *p, int flags)
  
  	dequeue_task(rq, p, flags);
  }
@@ -247,7 +247,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  static inline int __normal_prio(int policy, int rt_prio, int nice)
  {
-@@ -2451,6 +2488,8 @@ static inline bool rq_has_pinned_tasks(struct rq *rq)
+@@ -2475,6 +2512,8 @@ static inline bool rq_has_pinned_tasks(struct rq *rq)
   */
  static inline bool is_cpu_allowed(struct task_struct *p, int cpu)
  {
@@ -256,7 +256,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  	/* When not in the task's cpumask, no point in looking further. */
  	if (!cpumask_test_cpu(cpu, p->cpus_ptr))
  		return false;
-@@ -2459,14 +2498,20 @@ static inline bool is_cpu_allowed(struct task_struct *p, int cpu)
+@@ -2483,14 +2522,20 @@ static inline bool is_cpu_allowed(struct task_struct *p, int cpu)
  	if (is_migration_disabled(p))
  		return cpu_online(cpu);
  
@@ -278,7 +278,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  	/* Regular kernel threads don't get to stay during offline. */
  	if (cpu_dying(cpu))
  		return false;
-@@ -2497,12 +2542,24 @@ static inline bool is_cpu_allowed(struct task_struct *p, int cpu)
+@@ -2521,12 +2566,24 @@ static inline bool is_cpu_allowed(struct task_struct *p, int cpu)
  static struct rq *move_queued_task(struct rq *rq, struct rq_flags *rf,
  				   struct task_struct *p, int new_cpu)
  {
@@ -304,7 +304,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  	rq = cpu_rq(new_cpu);
  
  	rq_lock(rq, rf);
-@@ -2540,8 +2597,8 @@ struct set_affinity_pending {
+@@ -2564,8 +2621,8 @@ struct set_affinity_pending {
   * So we race with normal scheduler movements, but that's OK, as long
   * as the task is no longer on this CPU.
   */
@@ -315,7 +315,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  {
  	/* Affinity changed (again). */
  	if (!is_cpu_allowed(p, dest_cpu))
-@@ -2551,6 +2608,7 @@ static struct rq *__migrate_task(struct rq *rq, struct rq_flags *rf,
+@@ -2575,6 +2632,7 @@ static struct rq *__migrate_task(struct rq *rq, struct rq_flags *rf,
  
  	return rq;
  }
@@ -323,7 +323,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  /*
   * migration_cpu_stop - this will be executed by a highprio stopper thread
-@@ -3152,6 +3210,7 @@ static int __set_cpus_allowed_ptr_locked(struct task_struct *p,
+@@ -3176,6 +3234,7 @@ static int __set_cpus_allowed_ptr_locked(struct task_struct *p,
  	 * immediately required to distribute the tasks within their new mask.
  	 */
  	dest_cpu = cpumask_any_and_distribute(cpu_valid_mask, ctx->new_mask);
@@ -331,7 +331,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  	if (dest_cpu >= nr_cpu_ids) {
  		ret = -EINVAL;
  		goto out;
-@@ -3377,8 +3436,8 @@ void set_task_cpu(struct task_struct *p, unsigned int new_cpu)
+@@ -3401,8 +3460,8 @@ void set_task_cpu(struct task_struct *p, unsigned int new_cpu)
  
  	__set_task_cpu(p, new_cpu);
  }
@@ -341,7 +341,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  static void __migrate_swap_task(struct task_struct *p, int cpu)
  {
  	if (task_on_rq_queued(p)) {
-@@ -3484,7 +3543,7 @@ int migrate_swap(struct task_struct *cur, struct task_struct *p,
+@@ -3508,7 +3567,7 @@ int migrate_swap(struct task_struct *cur, struct task_struct *p,
  out:
  	return ret;
  }
@@ -350,7 +350,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  /***
   * kick_process - kick a running thread to enter/exit the kernel
-@@ -3531,12 +3590,16 @@ EXPORT_SYMBOL_GPL(kick_process);
+@@ -3555,12 +3614,16 @@ EXPORT_SYMBOL_GPL(kick_process);
   * select_task_rq() below may allow selection of !active CPUs in order
   * to satisfy the above rules.
   */
@@ -369,7 +369,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  	/*
  	 * If the node that the CPU is on has been offlined, cpu_to_node()
-@@ -3601,6 +3664,7 @@ static int select_fallback_rq(int cpu, struct task_struct *p)
+@@ -3625,6 +3688,7 @@ static int select_fallback_rq(int cpu, struct task_struct *p)
  
  	return dest_cpu;
  }
@@ -377,7 +377,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  /*
   * The caller (fork, wakeup) owns p->pi_lock, ->cpus_ptr is stable.
-@@ -3927,6 +3991,7 @@ void wake_up_if_idle(int cpu)
+@@ -3953,6 +4017,7 @@ void wake_up_if_idle(int cpu)
  			resched_curr(rq);
  	}
  }
@@ -385,7 +385,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  bool cpus_share_cache(int this_cpu, int that_cpu)
  {
-@@ -3990,7 +4055,12 @@ static inline bool ttwu_queue_cond(struct task_struct *p, int cpu)
+@@ -4016,7 +4081,12 @@ static inline bool ttwu_queue_cond(struct task_struct *p, int cpu)
  
  static bool ttwu_queue_wakelist(struct task_struct *p, int cpu, int wake_flags)
  {
@@ -399,7 +399,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  		sched_clock_cpu(cpu); /* Sync clocks across CPUs */
  		__ttwu_queue_wakelist(p, cpu, wake_flags);
  		return true;
-@@ -4256,6 +4326,9 @@ int try_to_wake_up(struct task_struct *p, unsigned int state, int wake_flags)
+@@ -4282,6 +4352,9 @@ int try_to_wake_up(struct task_struct *p, unsigned int state, int wake_flags)
  		if (READ_ONCE(p->on_rq) && ttwu_runnable(p, wake_flags))
  			break;
  
@@ -409,7 +409,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  #ifdef CONFIG_SMP
  		/*
  		 * Ensure we load p->on_cpu _after_ p->on_rq, otherwise it would be
-@@ -4504,6 +4577,8 @@ static void __sched_fork(unsigned long clone_flags, struct task_struct *p)
+@@ -4530,6 +4603,8 @@ static void __sched_fork(unsigned long clone_flags, struct task_struct *p)
  	p->se.cfs_rq			= NULL;
  #endif
  
@@ -418,7 +418,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  #ifdef CONFIG_SCHEDSTATS
  	/* Even if schedstat is disabled, there should not be garbage */
  	memset(&p->stats, 0, sizeof(p->stats));
-@@ -4735,6 +4810,7 @@ int sched_fork(unsigned long clone_flags, struct task_struct *p)
+@@ -4758,6 +4833,7 @@ int sched_fork(unsigned long clone_flags, struct task_struct *p)
  	 * Make sure we do not leak PI boosting priority to the child.
  	 */
  	p->prio = current->normal_prio;
@@ -426,7 +426,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  	uclamp_fork(p);
  
-@@ -4767,6 +4843,7 @@ int sched_fork(unsigned long clone_flags, struct task_struct *p)
+@@ -4790,6 +4866,7 @@ int sched_fork(unsigned long clone_flags, struct task_struct *p)
  		p->sched_class = &fair_sched_class;
  
  	init_entity_runnable_average(&p->se);
@@ -434,7 +434,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  
  #ifdef CONFIG_SCHED_INFO
-@@ -5037,6 +5114,7 @@ struct balance_callback balance_push_callback = {
+@@ -5060,6 +5137,7 @@ struct balance_callback balance_push_callback = {
  	.next = NULL,
  	.func = balance_push,
  };
@@ -442,7 +442,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  static inline struct balance_callback *
  __splice_balance_callbacks(struct rq *rq, bool split)
-@@ -5068,10 +5146,11 @@ static inline struct balance_callback *splice_balance_callbacks(struct rq *rq)
+@@ -5091,10 +5169,11 @@ static inline struct balance_callback *splice_balance_callbacks(struct rq *rq)
  	return __splice_balance_callbacks(rq, true);
  }
  
@@ -455,7 +455,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  static inline void balance_callbacks(struct rq *rq, struct balance_callback *head)
  {
-@@ -5493,6 +5572,11 @@ void sched_exec(void)
+@@ -5516,6 +5595,11 @@ void sched_exec(void)
  	struct task_struct *p = current;
  	struct migration_arg arg;
  	int dest_cpu;
@@ -467,7 +467,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  	scoped_guard (raw_spinlock_irqsave, &p->pi_lock) {
  		dest_cpu = p->sched_class->select_task_rq(p, task_cpu(p), WF_EXEC);
-@@ -5646,6 +5730,7 @@ void scheduler_tick(void)
+@@ -5669,6 +5753,7 @@ void scheduler_tick(void)
  	rq_lock(rq, &rf);
  
  	update_rq_clock(rq);
@@ -475,7 +475,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  	thermal_pressure = arch_scale_thermal_pressure(cpu_of(rq));
  	update_thermal_load_avg(rq_clock_thermal(rq), rq, thermal_pressure);
  	curr->sched_class->task_tick(rq, curr, 0);
-@@ -5669,6 +5754,8 @@ void scheduler_tick(void)
+@@ -5692,6 +5777,8 @@ void scheduler_tick(void)
  	rq->idle_balance = idle_cpu(cpu);
  	trigger_load_balance(rq);
  #endif
@@ -484,7 +484,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  }
  
  #ifdef CONFIG_NO_HZ_FULL
-@@ -5916,6 +6003,8 @@ static noinline void __schedule_bug(struct task_struct *prev)
+@@ -5939,6 +6026,8 @@ static noinline void __schedule_bug(struct task_struct *prev)
  	}
  	check_panic_on_warn("scheduling while atomic");
  
@@ -493,7 +493,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  	dump_stack();
  	add_taint(TAINT_WARN, LOCKDEP_STILL_OK);
  }
-@@ -7095,6 +7184,7 @@ void rt_mutex_setprio(struct task_struct *p, struct task_struct *pi_task)
+@@ -7133,6 +7222,7 @@ void rt_mutex_setprio(struct task_struct *p, struct task_struct *pi_task)
  	struct rq_flags rf;
  	struct rq *rq;
  
@@ -501,7 +501,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  	/* XXX used to be waiter->prio, not waiter->task->prio */
  	prio = __rt_effective_prio(pi_task, p->normal_prio);
  
-@@ -7213,11 +7303,12 @@ static inline int rt_effective_prio(struct task_struct *p, int prio)
+@@ -7251,11 +7341,12 @@ static inline int rt_effective_prio(struct task_struct *p, int prio)
  
  void set_user_nice(struct task_struct *p, long nice)
  {
@@ -516,7 +516,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  		return;
  	/*
  	 * We have to be careful, if called from sys_setpriority(),
-@@ -7382,6 +7473,7 @@ int available_idle_cpu(int cpu)
+@@ -7420,6 +7511,7 @@ int available_idle_cpu(int cpu)
  
  	return 1;
  }
@@ -524,7 +524,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  /**
   * idle_task - return the idle task for a given CPU.
-@@ -7921,11 +8013,13 @@ int sched_setscheduler(struct task_struct *p, int policy,
+@@ -7945,11 +8037,13 @@ int sched_setscheduler(struct task_struct *p, int policy,
  {
  	return _sched_setscheduler(p, policy, param, true);
  }
@@ -538,7 +538,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  int sched_setattr_nocheck(struct task_struct *p, const struct sched_attr *attr)
  {
-@@ -7951,6 +8045,7 @@ int sched_setscheduler_nocheck(struct task_struct *p, int policy,
+@@ -7975,6 +8069,7 @@ int sched_setscheduler_nocheck(struct task_struct *p, int policy,
  {
  	return _sched_setscheduler(p, policy, param, false);
  }
@@ -546,7 +546,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  /*
   * SCHED_FIFO is a broken scheduler model; that is, it is fundamentally
-@@ -8409,6 +8504,7 @@ long sched_setaffinity(pid_t pid, const struct cpumask *in_mask)
+@@ -8433,6 +8528,7 @@ long sched_setaffinity(pid_t pid, const struct cpumask *in_mask)
  	};
  
  	retval = __sched_setaffinity(p, &ac);
@@ -554,7 +554,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  	kfree(ac.user_mask);
  
  	return retval;
-@@ -8465,6 +8561,7 @@ long sched_getaffinity(pid_t pid, struct cpumask *mask)
+@@ -8489,6 +8585,7 @@ long sched_getaffinity(pid_t pid, struct cpumask *mask)
  
  	guard(raw_spinlock_irqsave)(&p->pi_lock);
  	cpumask_and(mask, &p->cpus_mask, cpu_active_mask);
@@ -562,7 +562,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  	return 0;
  }
-@@ -8516,6 +8613,8 @@ static void do_sched_yield(void)
+@@ -8540,6 +8637,8 @@ static void do_sched_yield(void)
  	schedstat_inc(rq->yld_count);
  	current->sched_class->yield_task(rq);
  
@@ -571,7 +571,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  	preempt_disable();
  	rq_unlock_irq(rq, &rf);
  	sched_preempt_enable_no_resched();
-@@ -9386,6 +9485,24 @@ void idle_task_exit(void)
+@@ -9410,6 +9509,24 @@ void idle_task_exit(void)
  	/* finish_cpu(), as ran on the BP, will clean up the active_mm state */
  }
  
@@ -596,7 +596,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  static int __balance_push_cpu_stop(void *arg)
  {
  	struct task_struct *p = arg;
-@@ -9866,7 +9983,9 @@ int in_sched_functions(unsigned long addr)
+@@ -9890,7 +10007,9 @@ int in_sched_functions(unsigned long addr)
   * Every task in system belongs to this group at bootup.
   */
  struct task_group root_task_group;
@@ -606,7 +606,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  /* Cacheline aligned slab cache for task_group */
  static struct kmem_cache *task_group_cache __ro_after_init;
-@@ -10148,6 +10267,8 @@ void __might_resched(const char *file, int line, unsigned int offsets)
+@@ -10172,6 +10291,8 @@ void __might_resched(const char *file, int line, unsigned int offsets)
  	print_preempt_disable_ip(offsets & MIGHT_RESCHED_PREEMPT_MASK,
  				 preempt_disable_ip);
  
@@ -615,7 +615,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  	dump_stack();
  	add_taint(TAINT_WARN, LOCKDEP_STILL_OK);
  }
-@@ -10516,6 +10637,7 @@ static int cpu_cgroup_css_online(struct cgroup_subsys_state *css)
+@@ -10540,6 +10661,7 @@ static int cpu_cgroup_css_online(struct cgroup_subsys_state *css)
  	cpu_util_update_eff(css);
  #endif
  
@@ -623,7 +623,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  	return 0;
  }
  
-@@ -10557,6 +10679,8 @@ static void cpu_cgroup_attach(struct cgroup_taskset *tset)
+@@ -10581,6 +10703,8 @@ static void cpu_cgroup_attach(struct cgroup_taskset *tset)
  
  	cgroup_taskset_for_each(task, css, tset)
  		sched_move_task(task);
@@ -632,7 +632,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  }
  
  #ifdef CONFIG_UCLAMP_TASK_GROUP
-@@ -10731,6 +10855,27 @@ static int cpu_uclamp_max_show(struct seq_file *sf, void *v)
+@@ -10755,6 +10879,27 @@ static int cpu_uclamp_max_show(struct seq_file *sf, void *v)
  	cpu_uclamp_print(sf, UCLAMP_MAX);
  	return 0;
  }
@@ -660,7 +660,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  #endif /* CONFIG_UCLAMP_TASK_GROUP */
  
  #ifdef CONFIG_FAIR_GROUP_SCHED
-@@ -11199,6 +11344,12 @@ static struct cftype cpu_legacy_files[] = {
+@@ -11223,6 +11368,12 @@ static struct cftype cpu_legacy_files[] = {
  		.seq_show = cpu_uclamp_max_show,
  		.write = cpu_uclamp_max_write,
  	},
@@ -673,7 +673,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  #endif
  	{ }	/* Terminate */
  };
-@@ -11415,6 +11566,12 @@ static struct cftype cpu_files[] = {
+@@ -11439,6 +11590,12 @@ static struct cftype cpu_files[] = {
  		.seq_show = cpu_uclamp_max_show,
  		.write = cpu_uclamp_max_write,
  	},

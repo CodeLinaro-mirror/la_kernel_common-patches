@@ -45,7 +45,7 @@ diff --git a/mm/huge_memory.c b/mm/huge_memory.c
  
  #include <asm/tlb.h>
  #include <asm/pgalloc.h>
-@@ -634,6 +635,9 @@ static unsigned long __thp_get_unmapped_area(struct file *filp,
+@@ -811,6 +812,9 @@ static unsigned long __thp_get_unmapped_area(struct file *filp,
  	loff_t off_align = round_up(off, size);
  	unsigned long len_pad, ret;
  

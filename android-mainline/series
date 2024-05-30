@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 6cbf5b3105f3 Linux v6.7-452-g6cbf5b3105f3
-# Matches android-mainline e72fc1229b2f ("Merge 6cbf5b3105f31 ("Merge tag 'locking-core-2024-01-08' of git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip") into aosp-android-mainline")
+# Applies onto upstream 0507d2526f84 Linux v6.7-2110-g0507d2526f84
+# Matches android-mainline 6e0df9b365b7 ("Merge 0507d2526f843 ("Merge tag 'erofs-for-6.8-rc1-2' of git://git.kernel.org/pub/scm/linux/kernel/git/xiang/erofs") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch

@@ -27,7 +27,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 diff --git a/drivers/base/arch_topology.c b/drivers/base/arch_topology.c
 --- a/drivers/base/arch_topology.c
 +++ b/drivers/base/arch_topology.c
-@@ -162,6 +162,7 @@ void topology_set_cpu_scale(unsigned int cpu, unsigned long capacity)
+@@ -164,6 +164,7 @@ void topology_set_cpu_scale(unsigned int cpu, unsigned long capacity)
  }
  
  DEFINE_PER_CPU(unsigned long, thermal_pressure);
@@ -35,7 +35,7 @@ diff --git a/drivers/base/arch_topology.c b/drivers/base/arch_topology.c
  
  /**
   * topology_update_thermal_pressure() - Update thermal pressure for CPUs
-@@ -246,6 +247,8 @@ static int register_cpu_capacity_sysctl(void)
+@@ -245,6 +246,8 @@ static int register_cpu_capacity_sysctl(void)
  subsys_initcall(register_cpu_capacity_sysctl);
  
  static int update_topology;
@@ -44,7 +44,7 @@ diff --git a/drivers/base/arch_topology.c b/drivers/base/arch_topology.c
  
  int topology_update_cpu_topology(void)
  {
-@@ -260,6 +263,7 @@ static void update_topology_flags_workfn(struct work_struct *work)
+@@ -259,6 +262,7 @@ static void update_topology_flags_workfn(struct work_struct *work)
  {
  	update_topology = 1;
  	rebuild_sched_domains();
@@ -66,9 +66,9 @@ diff --git a/drivers/base/power/qos.c b/drivers/base/power/qos.c
 diff --git a/include/linux/arch_topology.h b/include/linux/arch_topology.h
 --- a/include/linux/arch_topology.h
 +++ b/include/linux/arch_topology.h
-@@ -93,5 +93,6 @@ void remove_cpu_topology(unsigned int cpuid);
- void reset_cpu_topology(void);
+@@ -101,5 +101,6 @@ void reset_cpu_topology(void);
  int parse_acpi_topology(void);
+ void freq_inv_set_max_ratio(int cpu, u64 max_rate);
  #endif
 +extern bool topology_update_done;
  

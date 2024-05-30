@@ -109,7 +109,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
 --- a/kernel/cgroup/cgroup.c
 +++ b/kernel/cgroup/cgroup.c
-@@ -2470,6 +2470,7 @@ struct task_struct *cgroup_taskset_first(struct cgroup_taskset *tset,
+@@ -2483,6 +2483,7 @@ struct task_struct *cgroup_taskset_first(struct cgroup_taskset *tset,
  
  	return cgroup_taskset_next(tset, dst_cssp);
  }
@@ -117,7 +117,7 @@ diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
  
  /**
   * cgroup_taskset_next - iterate to the next task in taskset
-@@ -2516,6 +2517,7 @@ struct task_struct *cgroup_taskset_next(struct cgroup_taskset *tset,
+@@ -2529,6 +2530,7 @@ struct task_struct *cgroup_taskset_next(struct cgroup_taskset *tset,
  
  	return NULL;
  }
@@ -125,7 +125,7 @@ diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
  
  /**
   * cgroup_migrate_execute - migrate a taskset
-@@ -4580,6 +4582,7 @@ struct cgroup_subsys_state *css_next_child(struct cgroup_subsys_state *pos,
+@@ -4593,6 +4595,7 @@ struct cgroup_subsys_state *css_next_child(struct cgroup_subsys_state *pos,
  		return next;
  	return NULL;
  }
@@ -368,7 +368,7 @@ diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
  /*
   * The initial- and re-scaling of tunables is configurable
   *
-@@ -5068,7 +5084,7 @@ static inline int task_fits_cpu(struct task_struct *p, int cpu)
+@@ -5112,7 +5128,7 @@ static inline int task_fits_cpu(struct task_struct *p, int cpu)
  	return (util_fits_cpu(util, uclamp_min, uclamp_max, cpu) > 0);
  }
  
@@ -377,7 +377,7 @@ diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
  {
  	if (!sched_asym_cpucap_active())
  		return;
-@@ -5089,6 +5105,7 @@ static inline void update_misfit_status(struct task_struct *p, struct rq *rq)
+@@ -5133,6 +5149,7 @@ static inline void update_misfit_status(struct task_struct *p, struct rq *rq)
  	 */
  	rq->misfit_task_load = max_t(unsigned long, task_h_load(p), 1);
  }
@@ -385,7 +385,7 @@ diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
  
  #else /* CONFIG_SMP */
  
-@@ -5378,8 +5395,7 @@ dequeue_entity(struct cfs_rq *cfs_rq, struct sched_entity *se, int flags)
+@@ -5422,8 +5439,7 @@ dequeue_entity(struct cfs_rq *cfs_rq, struct sched_entity *se, int flags)
  		update_idle_cfs_rq_clock_pelt(cfs_rq);
  }
  
@@ -395,7 +395,7 @@ diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
  {
  	clear_buddies(cfs_rq, se);
  
-@@ -5420,6 +5436,7 @@ set_next_entity(struct cfs_rq *cfs_rq, struct sched_entity *se)
+@@ -5464,6 +5480,7 @@ set_next_entity(struct cfs_rq *cfs_rq, struct sched_entity *se)
  
  	se->prev_sum_exec_runtime = se->sum_exec_runtime;
  }
@@ -403,7 +403,7 @@ diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
  
  /*
   * Pick the next process, keeping these things in mind, in this order:
-@@ -8707,7 +8724,8 @@ static bool yield_to_task_fair(struct rq *rq, struct task_struct *p)
+@@ -8765,7 +8782,8 @@ static bool yield_to_task_fair(struct rq *rq, struct task_struct *p)
   *      rewrite all of this once again.]
   */
  
@@ -427,7 +427,7 @@ diff --git a/kernel/sched/pelt.c b/kernel/sched/pelt.c
 diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
 --- a/kernel/sched/sched.h
 +++ b/kernel/sched/sched.h
-@@ -1764,8 +1764,6 @@ enum numa_faults_stats {
+@@ -1800,8 +1800,6 @@ enum numa_faults_stats {
  };
  extern void sched_setnuma(struct task_struct *p, int node);
  extern int migrate_task_to(struct task_struct *p, int cpu);
@@ -436,7 +436,7 @@ diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
  extern void init_numa_balancing(unsigned long clone_flags, struct task_struct *p);
  #else
  static inline void
-@@ -1776,6 +1774,9 @@ init_numa_balancing(unsigned long clone_flags, struct task_struct *p)
+@@ -1812,6 +1810,9 @@ init_numa_balancing(unsigned long clone_flags, struct task_struct *p)
  
  #ifdef CONFIG_SMP
  
@@ -446,7 +446,7 @@ diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
  static inline void
  queue_balance_callback(struct rq *rq,
  		       struct balance_callback *head,
-@@ -2084,6 +2085,8 @@ static __always_inline bool static_branch_##name(struct static_key *key) \
+@@ -2120,6 +2121,8 @@ static __always_inline bool static_branch_##name(struct static_key *key) \
  #undef SCHED_FEAT
  
  extern struct static_key sched_feat_keys[__SCHED_FEAT_NR];
@@ -455,7 +455,7 @@ diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
  #define sched_feat(x) (static_branch_##x(&sched_feat_keys[__SCHED_FEAT_##x]))
  
  #else /* !CONFIG_JUMP_LABEL */
-@@ -2392,6 +2395,7 @@ static inline struct task_struct *get_push_task(struct rq *rq)
+@@ -2436,6 +2439,7 @@ static inline struct task_struct *get_push_task(struct rq *rq)
  
  extern int push_cpu_stop(void *arg);
  
@@ -521,7 +521,7 @@ diff --git a/kernel/stop_machine.c b/kernel/stop_machine.c
 diff --git a/kernel/time/tick-sched.c b/kernel/time/tick-sched.c
 --- a/kernel/time/tick-sched.c
 +++ b/kernel/time/tick-sched.c
-@@ -1274,6 +1274,7 @@ ktime_t tick_nohz_get_sleep_length(ktime_t *delta_next)
+@@ -1277,6 +1277,7 @@ ktime_t tick_nohz_get_sleep_length(ktime_t *delta_next)
  
  	return ktime_sub(next_event, now);
  }
@@ -529,7 +529,7 @@ diff --git a/kernel/time/tick-sched.c b/kernel/time/tick-sched.c
  
  /**
   * tick_nohz_get_idle_calls_cpu - return the current idle calls counter value
-@@ -1287,6 +1288,7 @@ unsigned long tick_nohz_get_idle_calls_cpu(int cpu)
+@@ -1290,6 +1291,7 @@ unsigned long tick_nohz_get_idle_calls_cpu(int cpu)
  
  	return ts->idle_calls;
  }

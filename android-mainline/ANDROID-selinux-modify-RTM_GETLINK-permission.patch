@@ -40,27 +40,28 @@ Change-Id: I7b44ce60ad98f858c412722d41b9842f8577151f
 Signed-off-by: Jeff Vander Stoep <jeffv@google.com>
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
- security/selinux/include/classmap.h |  3 ++-
+ security/selinux/include/classmap.h |  4 ++-
  security/selinux/include/security.h | 17 ++++++++++++
  security/selinux/nlmsgtab.c         | 42 ++++++++++++++++++++++++++++-
  security/selinux/ss/policydb.c      |  8 ++++++
  security/selinux/ss/policydb.h      |  4 +++
  security/selinux/ss/services.c      |  4 +++
- 6 files changed, 76 insertions(+), 2 deletions(-)
+ 6 files changed, 77 insertions(+), 2 deletions(-)
 
 diff --git a/security/selinux/include/classmap.h b/security/selinux/include/classmap.h
 --- a/security/selinux/include/classmap.h
 +++ b/security/selinux/include/classmap.h
-@@ -117,7 +117,8 @@ const struct security_class_mapping secclass_map[] = {
- 	  { COMMON_IPC_PERMS, NULL } },
+@@ -96,7 +96,9 @@ const struct security_class_mapping secclass_map[] = {
+ 	{ "shm", { COMMON_IPC_PERMS, "lock", NULL } },
+ 	{ "ipc", { COMMON_IPC_PERMS, NULL } },
  	{ "netlink_route_socket",
- 	  { COMMON_SOCK_PERMS,
--	    "nlmsg_read", "nlmsg_write", NULL } },
+-	  { COMMON_SOCK_PERMS, "nlmsg_read", "nlmsg_write", NULL } },
++	  { COMMON_SOCK_PERMS,
 +	    "nlmsg_read", "nlmsg_write", "nlmsg_readpriv", "nlmsg_getneigh",
 +	    NULL } },
  	{ "netlink_tcpdiag_socket",
- 	  { COMMON_SOCK_PERMS,
- 	    "nlmsg_read", "nlmsg_write", NULL } },
+ 	  { COMMON_SOCK_PERMS, "nlmsg_read", "nlmsg_write", NULL } },
+ 	{ "netlink_nflog_socket", { COMMON_SOCK_PERMS, NULL } },
 diff --git a/security/selinux/include/security.h b/security/selinux/include/security.h
 --- a/security/selinux/include/security.h
 +++ b/security/selinux/include/security.h
@@ -73,8 +74,8 @@ diff --git a/security/selinux/include/security.h b/security/selinux/include/secu
  
  	struct page *status_page;
  	struct mutex status_lock;
-@@ -189,6 +191,20 @@ static inline bool selinux_policycap_ioctl_skip_cloexec(void)
- 		selinux_state.policycap[POLICYDB_CAP_IOCTL_SKIP_CLOEXEC]);
+@@ -195,6 +197,20 @@ static inline bool selinux_policycap_userspace_initial_context(void)
+ 		selinux_state.policycap[POLICYDB_CAP_USERSPACE_INITIAL_CONTEXT]);
  }
  
 +static inline bool selinux_android_nlroute_getlink(void)
@@ -94,7 +95,7 @@ diff --git a/security/selinux/include/security.h b/security/selinux/include/secu
  struct selinux_policy_convert_data;
  
  struct selinux_load_state {
-@@ -381,5 +397,6 @@ extern void avtab_cache_init(void);
+@@ -382,5 +398,6 @@ extern void avtab_cache_init(void);
  extern void ebitmap_cache_init(void);
  extern void hashtab_cache_init(void);
  extern int security_sidtab_hash_stats(char *page);
@@ -160,7 +161,7 @@ diff --git a/security/selinux/nlmsgtab.c b/security/selinux/nlmsgtab.c
 diff --git a/security/selinux/ss/policydb.c b/security/selinux/ss/policydb.c
 --- a/security/selinux/ss/policydb.c
 +++ b/security/selinux/ss/policydb.c
-@@ -2494,6 +2494,14 @@ int policydb_read(struct policydb *p, void *fp)
+@@ -2514,6 +2514,14 @@ int policydb_read(struct policydb *p, void *fp)
  	p->reject_unknown = !!(le32_to_cpu(buf[1]) & REJECT_UNKNOWN);
  	p->allow_unknown = !!(le32_to_cpu(buf[1]) & ALLOW_UNKNOWN);
  
@@ -199,7 +200,7 @@ diff --git a/security/selinux/ss/policydb.h b/security/selinux/ss/policydb.h
 diff --git a/security/selinux/ss/services.c b/security/selinux/ss/services.c
 --- a/security/selinux/ss/services.c
 +++ b/security/selinux/ss/services.c
-@@ -2122,6 +2122,10 @@ static void security_load_policycaps(struct selinux_policy *policy)
+@@ -2133,6 +2133,10 @@ static void security_load_policycaps(struct selinux_policy *policy)
  			pr_info("SELinux:  unknown policy capability %u\n",
  				i);
  	}
