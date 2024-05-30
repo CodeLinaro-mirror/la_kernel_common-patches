@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 0dd3ee311255 Linux v6.7
-# Matches android-mainline d279e8dfa7aa ("ANDROID: Disable arm64 clk KUnit tests.")
+# Matches android-mainline 6b71a75d4904 ("ANDROID: fix up __NR_compat_syscalls number due to build breakage.")
 # Status: Untested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -220,3 +220,4 @@ ANDROID-tools-Miscellaneous.patch
 _____ANNOTATION-remove-ANNOTATIONS-file_____.patch
 FIXME-dma-buf-Revert-this-diff-from-android-mainline.patch
 FIXME-ovl-Leftover-from-Merge-tag-v6.7-into-android-mainline.patch
+LEE_TEMP-ANDROID-fix-up-__NR_compat_syscalls-number-due-to-build-breakage.patch
