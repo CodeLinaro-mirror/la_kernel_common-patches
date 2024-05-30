@@ -21,12 +21,12 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  kernel/.gitignore                  |   2 +
  kernel/module/Kconfig              |  13 +++
  kernel/module/Makefile             |  34 ++++++++
- kernel/module/gki_module.c         |  68 ++++++++++++++++
+ kernel/module/gki_module.c         |  70 ++++++++++++++++
  kernel/module/internal.h           |  14 ++++
  kernel/module/main.c               |  37 ++++++++-
  kernel/module/signing.c            |  25 ++++--
  scripts/gen_gki_modules_headers.sh | 123 +++++++++++++++++++++++++++++
- 8 files changed, 308 insertions(+), 8 deletions(-)
+ 8 files changed, 310 insertions(+), 8 deletions(-)
  create mode 100644 kernel/module/gki_module.c
  create mode 100755 scripts/gen_gki_modules_headers.sh
 
@@ -114,7 +114,7 @@ diff --git a/kernel/module/gki_module.c b/kernel/module/gki_module.c
 new file mode 100644
 --- /dev/null
 +++ b/kernel/module/gki_module.c
-@@ -0,0 +1,68 @@
+@@ -0,0 +1,70 @@
 +// SPDX-License-Identifier: GPL-2.0-only
 +/*
 + * Copyright 2022 Google LLC
@@ -126,6 +126,8 @@ new file mode 100644
 +#include <linux/kernel.h>
 +#include <linux/printk.h>
 +#include <linux/string.h>
++
++#include "internal.h"
 +
 +/*
 + * Build time generated header files
@@ -139,7 +141,7 @@ new file mode 100644
 +#define MAX_STRCMP_LEN (max(MAX_UNPROTECTED_NAME_LEN, MAX_PROTECTED_EXPORTS_NAME_LEN))
 +
 +/* bsearch() comparision callback */
-+static int cmp_name(const void *sym, const void *protected_sym)
++static int gki_cmp_name(const void *sym, const void *protected_sym)
 +{
 +	return strncmp(sym, protected_sym, MAX_STRCMP_LEN);
 +}
@@ -153,7 +155,7 @@ new file mode 100644
 +{
 +	if (NR_UNPROTECTED_SYMBOLS) {
 +		return bsearch(name, gki_protected_exports_symbols, NR_PROTECTED_EXPORTS_SYMBOLS,
-+		       MAX_PROTECTED_EXPORTS_NAME_LEN, cmp_name) != NULL;
++		       MAX_PROTECTED_EXPORTS_NAME_LEN, gki_cmp_name) != NULL;
 +	} else {
 +		/*
 +		 * If there are no symbols in unprotected list; We don't need to
@@ -173,7 +175,7 @@ new file mode 100644
 +{
 +	if (NR_UNPROTECTED_SYMBOLS) {
 +		return bsearch(name, gki_unprotected_symbols, NR_UNPROTECTED_SYMBOLS,
-+				MAX_UNPROTECTED_NAME_LEN, cmp_name) != NULL;
++				MAX_UNPROTECTED_NAME_LEN, gki_cmp_name) != NULL;
 +	} else {
 +		/*
 +		 * If there are no symbols in unprotected list;

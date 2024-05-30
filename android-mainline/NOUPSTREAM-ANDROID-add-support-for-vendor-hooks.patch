@@ -93,8 +93,8 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  drivers/android/Makefile           |   1 +
  drivers/android/vendor_hooks.c     |  16 +++++
  include/trace/hooks/vendor_hooks.h | 111 +++++++++++++++++++++++++++++
- kernel/tracepoint.c                |  79 ++++++++++++++++++++
- 5 files changed, 216 insertions(+)
+ kernel/tracepoint.c                |  80 +++++++++++++++++++++
+ 5 files changed, 217 insertions(+)
  create mode 100644 drivers/android/vendor_hooks.c
  create mode 100644 include/trace/hooks/vendor_hooks.h
 
@@ -266,7 +266,15 @@ new file mode 100644
 diff --git a/kernel/tracepoint.c b/kernel/tracepoint.c
 --- a/kernel/tracepoint.c
 +++ b/kernel/tracepoint.c
-@@ -785,3 +785,82 @@ void syscall_unregfunc(void)
+@@ -14,6 +14,7 @@
+ #include <linux/sched/signal.h>
+ #include <linux/sched/task.h>
+ #include <linux/static_key.h>
++#include <trace/hooks/vendor_hooks.h>
+ 
+ enum tp_func_state {
+ 	TP_FUNC_0,
+@@ -785,3 +786,82 @@ void syscall_unregfunc(void)
  	}
  }
  #endif

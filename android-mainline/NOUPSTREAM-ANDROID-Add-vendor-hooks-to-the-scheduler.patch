@@ -574,7 +574,7 @@ diff --git a/kernel/sched/Makefile b/kernel/sched/Makefile
 diff --git a/kernel/sched/core.c b/kernel/sched/core.c
 --- a/kernel/sched/core.c
 +++ b/kernel/sched/core.c
-@@ -7341,12 +7341,11 @@ static inline int rt_effective_prio(struct task_struct *p, int prio)
+@@ -7340,12 +7340,11 @@ static inline int rt_effective_prio(struct task_struct *p, int prio)
  
  void set_user_nice(struct task_struct *p, long nice)
  {
@@ -589,7 +589,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  		return;
  	/*
  	 * We have to be careful, if called from sys_setpriority(),
-@@ -7357,6 +7356,10 @@ void set_user_nice(struct task_struct *p, long nice)
+@@ -7356,6 +7355,10 @@ void set_user_nice(struct task_struct *p, long nice)
  
  	update_rq_clock(rq);
  

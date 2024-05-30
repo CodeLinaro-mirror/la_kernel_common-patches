@@ -94,7 +94,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  kernel/sched/cpupri.c       |  1 +
  kernel/sched/cputime.c      |  4 ++++
  kernel/sched/debug.c        |  4 +++-
- kernel/sched/fair.c         | 26 ++++++++++++++++++++++----
+ kernel/sched/fair.c         | 25 +++++++++++++++++++++----
  kernel/sched/pelt.c         |  1 +
  kernel/sched/sched.h        |  8 ++++++--
  kernel/sched/topology.c     |  3 +++
@@ -104,7 +104,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  kernel/time/tick-sched.c    |  2 ++
  kernel/time/time.c          |  1 +
  kernel/trace/power-traces.c |  4 +++-
- 24 files changed, 69 insertions(+), 10 deletions(-)
+ 24 files changed, 68 insertions(+), 10 deletions(-)
 
 diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
 --- a/kernel/cgroup/cgroup.c
@@ -391,19 +391,11 @@ diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
  
 -static void
 -set_next_entity(struct cfs_rq *cfs_rq, struct sched_entity *se)
-+void set_next_entity(struct cfs_rq *cfs_rq, struct sched_entity *se)
++static void set_next_entity(struct cfs_rq *cfs_rq, struct sched_entity *se)
  {
  	clear_buddies(cfs_rq, se);
  
-@@ -5464,6 +5480,7 @@ set_next_entity(struct cfs_rq *cfs_rq, struct sched_entity *se)
- 
- 	se->prev_sum_exec_runtime = se->sum_exec_runtime;
- }
-+EXPORT_SYMBOL_GPL(set_next_entity);
- 
- /*
-  * Pick the next process, keeping these things in mind, in this order:
-@@ -8765,7 +8782,8 @@ static bool yield_to_task_fair(struct rq *rq, struct task_struct *p)
+@@ -8765,7 +8781,8 @@ static bool yield_to_task_fair(struct rq *rq, struct task_struct *p)
   *      rewrite all of this once again.]
   */
  

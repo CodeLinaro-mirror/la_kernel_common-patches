@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 0507d2526f84 Linux v6.7-2110-g0507d2526f84
-# Matches android-mainline 6e0df9b365b7 ("Merge 0507d2526f843 ("Merge tag 'erofs-for-6.8-rc1-2' of git://git.kernel.org/pub/scm/linux/kernel/git/xiang/erofs") into android-mainline")
+# Matches android-mainline 9f44f942a597 ("ANDROID: Create code coverage helper script and doc.")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -21,6 +21,7 @@ Revert-sched-debug-Remove-the-proc-sys-kernel-sched_child_runs_first-sysctl.patc
 Revert-crypto-pkcs7-remove-sha1-support.patch
 Revert-usb-typec-tcpm-fix-cc-role-at-port-reset-2.patch
 Revert-exit-Remove-profile_task_exit-profile_munmap.patch
+TODO-Revert-Makefile.extrawarn-turn-on-missing-prototypes-globally.patch
 _____ANNOTATION-pending-upstream_____.patch
 UPSTREAM-fuse-fix-matching-of-FUSE_DEV_IOC_CLONE-command.patch
 FROMLIST-fuse-Definitions-and-ioctl-for-passthrough.patch
@@ -46,6 +47,7 @@ UPSTREAM-mm-huge_memory-don-t-force-huge-page-alignment-on-32-bit.patch
 UPSTREAM-virtio-Add-support-for-no-reset-virtio-PCI-PM.patch
 FROMLIST-rust-don-t-select-CONSTRUCTORS.patch
 FROMLIST-rust-add-flags-for-shadow-call-stack-sanitizer.patch
+UPSTREAM-f2fs-fix-double-free-of-f2fs_sb_info.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 ANDROID-binder-fold-common-setup-of-node_prio.patch
