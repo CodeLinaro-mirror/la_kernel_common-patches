@@ -1,9 +1,9 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 8c9440fea774 Linux v6.7-78-g8c9440fea774
-# Matches android-mainline d7e60ad27c5d ("Revert "ANDROID: overlayfs: override_creds=off option bypass creator_cred"")
-# Status: Untested
+# Applies onto upstream 6cbf5b3105f3 Linux v6.7-452-g6cbf5b3105f3
+# Matches android-mainline e72fc1229b2f ("Merge 6cbf5b3105f31 ("Merge tag 'locking-core-2024-01-08' of git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip") into aosp-android-mainline")
+# Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch
@@ -214,6 +214,3 @@ NOUPSTREAM-ANDROID-gki_defconfigs.patch
 ANDROID-tools-Miscellaneous.patch
 _____ANNOTATION-remove-ANNOTATIONS-file_____.patch
 FIXME-dma-buf-Revert-this-diff-from-android-mainline.patch
-FIXME-ovl-Leftover-from-Merge-tag-v6.7-into-android-mainline.patch
-LEE_TEMP-ANDROID-fix-up-__NR_compat_syscalls-number-due-to-build-breakage.patch
-fixup-NOUPSTREAM-ANDROID-gki_defconfigs.patch

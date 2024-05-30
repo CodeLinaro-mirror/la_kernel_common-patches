@@ -45,7 +45,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 diff --git a/fs/fuse/file.c b/fs/fuse/file.c
 --- a/fs/fuse/file.c
 +++ b/fs/fuse/file.c
-@@ -1632,7 +1632,9 @@ static ssize_t fuse_file_read_iter(struct kiocb *iocb, struct iov_iter *to)
+@@ -1633,7 +1633,9 @@ static ssize_t fuse_file_read_iter(struct kiocb *iocb, struct iov_iter *to)
  	if (FUSE_IS_DAX(inode))
  		return fuse_dax_read_iter(iocb, to);
  
@@ -56,7 +56,7 @@ diff --git a/fs/fuse/file.c b/fs/fuse/file.c
  		return fuse_cache_read_iter(iocb, to);
  	else
  		return fuse_direct_read_iter(iocb, to);
-@@ -1650,7 +1652,9 @@ static ssize_t fuse_file_write_iter(struct kiocb *iocb, struct iov_iter *from)
+@@ -1651,7 +1653,9 @@ static ssize_t fuse_file_write_iter(struct kiocb *iocb, struct iov_iter *from)
  	if (FUSE_IS_DAX(inode))
  		return fuse_dax_write_iter(iocb, from);
  
