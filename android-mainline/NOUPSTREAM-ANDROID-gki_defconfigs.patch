@@ -24,13 +24,13 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  arch/arm64/configs/16k_gki.fragment     |   3 +
  arch/arm64/configs/crashdump_defconfig  |  81 +++
  arch/arm64/configs/db845c_gki.fragment  |  14 +-
- arch/arm64/configs/gki_defconfig        | 712 ++++++++++++++++++++++++
+ arch/arm64/configs/gki_defconfig        | 716 ++++++++++++++++++++++++
  arch/arm64/configs/microdroid_defconfig | 216 +++++++
- arch/riscv/configs/gki_defconfig        | 651 ++++++++++++++++++++++
+ arch/riscv/configs/gki_defconfig        | 653 +++++++++++++++++++++
  arch/x86/configs/crashdump_defconfig    |  87 +++
- arch/x86/configs/gki_defconfig          | 660 ++++++++++++++++++++++
+ arch/x86/configs/gki_defconfig          | 664 ++++++++++++++++++++++
  arch/x86/configs/microdroid_defconfig   | 290 ++++++++++
- 9 files changed, 2711 insertions(+), 3 deletions(-)
+ 9 files changed, 2721 insertions(+), 3 deletions(-)
  create mode 100644 arch/arm64/configs/16k_gki.fragment
  create mode 100644 arch/arm64/configs/crashdump_defconfig
  create mode 100644 arch/arm64/configs/gki_defconfig
@@ -194,7 +194,7 @@ diff --git a/arch/arm64/configs/gki_defconfig b/arch/arm64/configs/gki_defconfig
 new file mode 100644
 --- /dev/null
 +++ b/arch/arm64/configs/gki_defconfig
-@@ -0,0 +1,712 @@
+@@ -0,0 +1,716 @@
 +CONFIG_UAPI_HEADER_TEST=y
 +CONFIG_AUDIT=y
 +CONFIG_NO_HZ=y
@@ -206,6 +206,7 @@ new file mode 100644
 +CONFIG_PREEMPT=y
 +CONFIG_IRQ_TIME_ACCOUNTING=y
 +CONFIG_TASKSTATS=y
++CONFIG_TASK_DELAY_ACCT=y
 +CONFIG_TASK_XACCT=y
 +CONFIG_TASK_IO_ACCOUNTING=y
 +CONFIG_PSI=y
@@ -500,6 +501,8 @@ new file mode 100644
 +CONFIG_BLK_DEV_RAM=y
 +CONFIG_BLK_DEV_RAM_SIZE=8192
 +CONFIG_BLK_DEV_UBLK=y
++CONFIG_BLK_DEV_NVME=y
++CONFIG_NVME_MULTIPATH=y
 +CONFIG_SRAM=y
 +CONFIG_SCSI=y
 +# CONFIG_SCSI_PROC_FS is not set
@@ -593,6 +596,7 @@ new file mode 100644
 +CONFIG_I3C=y
 +CONFIG_SPI=y
 +CONFIG_SPI_MEM=y
++CONFIG_SPI_SLAVE=y
 +# CONFIG_SPMI_MSM_PMIC_ARB is not set
 +CONFIG_PTP_1588_CLOCK=m
 +# CONFIG_PINCTRL_SUN8I_H3_R is not set
@@ -759,7 +763,6 @@ new file mode 100644
 +CONFIG_ANDROID_BINDERFS=y
 +CONFIG_ANDROID_VENDOR_HOOKS=y
 +CONFIG_ANDROID_DEBUG_KINFO=y
-+CONFIG_ANDROID_MEMHEALTH=m
 +CONFIG_LIBNVDIMM=y
 +CONFIG_INTERCONNECT=y
 +CONFIG_EXT4_FS=y
@@ -789,6 +792,7 @@ new file mode 100644
 +CONFIG_PSTORE_PMSG=y
 +CONFIG_PSTORE_RAM=y
 +CONFIG_EROFS_FS=y
++CONFIG_EROFS_FS_PCPU_KTHREAD=y
 +CONFIG_NLS_CODEPAGE_437=y
 +CONFIG_NLS_CODEPAGE_737=y
 +CONFIG_NLS_CODEPAGE_775=y
@@ -1132,7 +1136,7 @@ diff --git a/arch/riscv/configs/gki_defconfig b/arch/riscv/configs/gki_defconfig
 new file mode 100644
 --- /dev/null
 +++ b/arch/riscv/configs/gki_defconfig
-@@ -0,0 +1,651 @@
+@@ -0,0 +1,653 @@
 +CONFIG_AUDIT=y
 +CONFIG_NO_HZ=y
 +CONFIG_HIGH_RES_TIMERS=y
@@ -1143,6 +1147,7 @@ new file mode 100644
 +CONFIG_PREEMPT=y
 +CONFIG_IRQ_TIME_ACCOUNTING=y
 +CONFIG_TASKSTATS=y
++CONFIG_TASK_DELAY_ACCT=y
 +CONFIG_TASK_XACCT=y
 +CONFIG_TASK_IO_ACCOUNTING=y
 +CONFIG_PSI=y
@@ -1498,6 +1503,7 @@ new file mode 100644
 +CONFIG_I3C=y
 +CONFIG_SPI=y
 +CONFIG_SPI_MEM=y
++CONFIG_SPI_SLAVE=y
 +CONFIG_PTP_1588_CLOCK=m
 +CONFIG_PINCTRL=y
 +CONFIG_GPIO_GENERIC_PLATFORM=y
@@ -1645,7 +1651,6 @@ new file mode 100644
 +CONFIG_ANDROID_BINDER_IPC=y
 +CONFIG_ANDROID_BINDERFS=y
 +CONFIG_ANDROID_VENDOR_HOOKS=y
-+CONFIG_ANDROID_MEMHEALTH=m
 +CONFIG_LIBNVDIMM=y
 +CONFIG_INTERCONNECT=y
 +CONFIG_EXT4_FS=y
@@ -1675,6 +1680,7 @@ new file mode 100644
 +CONFIG_PSTORE_PMSG=y
 +CONFIG_PSTORE_RAM=y
 +CONFIG_EROFS_FS=y
++CONFIG_EROFS_FS_PCPU_KTHREAD=y
 +CONFIG_NLS_CODEPAGE_437=y
 +CONFIG_NLS_CODEPAGE_737=y
 +CONFIG_NLS_CODEPAGE_775=y
@@ -1880,7 +1886,7 @@ diff --git a/arch/x86/configs/gki_defconfig b/arch/x86/configs/gki_defconfig
 new file mode 100644
 --- /dev/null
 +++ b/arch/x86/configs/gki_defconfig
-@@ -0,0 +1,660 @@
+@@ -0,0 +1,664 @@
 +CONFIG_UAPI_HEADER_TEST=y
 +CONFIG_KERNEL_LZ4=y
 +CONFIG_AUDIT=y
@@ -1894,6 +1900,7 @@ new file mode 100644
 +# CONFIG_PREEMPT_DYNAMIC is not set
 +CONFIG_IRQ_TIME_ACCOUNTING=y
 +CONFIG_TASKSTATS=y
++CONFIG_TASK_DELAY_ACCT=y
 +CONFIG_TASK_XACCT=y
 +CONFIG_TASK_IO_ACCOUNTING=y
 +CONFIG_PSI=y
@@ -2174,6 +2181,8 @@ new file mode 100644
 +CONFIG_BLK_DEV_RAM=y
 +CONFIG_BLK_DEV_RAM_SIZE=8192
 +CONFIG_BLK_DEV_UBLK=y
++CONFIG_BLK_DEV_NVME=y
++CONFIG_NVME_MULTIPATH=y
 +CONFIG_SRAM=y
 +CONFIG_SCSI=y
 +# CONFIG_SCSI_PROC_FS is not set
@@ -2260,6 +2269,7 @@ new file mode 100644
 +CONFIG_I3C=y
 +CONFIG_SPI=y
 +CONFIG_SPI_MEM=y
++CONFIG_SPI_SLAVE=y
 +CONFIG_PTP_1588_CLOCK=m
 +CONFIG_GPIOLIB=y
 +CONFIG_GPIO_GENERIC_PLATFORM=y
@@ -2397,7 +2407,6 @@ new file mode 100644
 +CONFIG_ANDROID_BINDER_IPC=y
 +CONFIG_ANDROID_BINDERFS=y
 +CONFIG_ANDROID_VENDOR_HOOKS=y
-+CONFIG_ANDROID_MEMHEALTH=m
 +CONFIG_LIBNVDIMM=y
 +CONFIG_INTERCONNECT=y
 +CONFIG_EXT4_FS=y
@@ -2428,6 +2437,7 @@ new file mode 100644
 +CONFIG_PSTORE_PMSG=y
 +CONFIG_PSTORE_RAM=y
 +CONFIG_EROFS_FS=y
++CONFIG_EROFS_FS_PCPU_KTHREAD=y
 +CONFIG_NLS_CODEPAGE_437=y
 +CONFIG_NLS_CODEPAGE_737=y
 +CONFIG_NLS_CODEPAGE_775=y

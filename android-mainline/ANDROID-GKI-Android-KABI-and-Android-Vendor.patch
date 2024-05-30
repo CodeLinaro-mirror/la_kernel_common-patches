@@ -40,7 +40,7 @@ Signed-off-by: Jaskaran Singh <quic_jasksing@quicinc.com>
 diff --git a/drivers/android/Kconfig b/drivers/android/Kconfig
 --- a/drivers/android/Kconfig
 +++ b/drivers/android/Kconfig
-@@ -67,6 +67,41 @@ config ANDROID_DEBUG_KINFO
+@@ -67,5 +67,40 @@ config ANDROID_DEBUG_KINFO
  	   - UTS_RELEASE
  	   - BUILD_INFO(ro.build.fingerprint)
  
@@ -79,9 +79,8 @@ diff --git a/drivers/android/Kconfig b/drivers/android/Kconfig
 +
 +	  If even slightly unsure, say Y.
 +
- config ANDROID_MEMHEALTH
- 	tristate "Android memory health module"
- 	depends on MMU && TRACEPOINTS
+ 
+ endmenu
 diff --git a/include/linux/android_kabi.h b/include/linux/android_kabi.h
 new file mode 100644
 --- /dev/null

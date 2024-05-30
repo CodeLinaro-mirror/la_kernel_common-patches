@@ -559,14 +559,14 @@ diff --git a/kernel/time/timer.c b/kernel/time/timer.c
  
  __visible u64 jiffies_64 __cacheline_aligned_in_smp = INITIAL_JIFFIES;
  
-@@ -526,6 +528,7 @@ static inline unsigned calc_index(unsigned long expires, unsigned lvl,
+@@ -525,6 +527,7 @@ static inline unsigned calc_index(unsigned long expires, unsigned lvl,
+ 	 *
  	 * Round up with level granularity to prevent this.
  	 */
- 	expires = (expires >> LVL_SHIFT(lvl)) + 1;
 +	trace_android_vh_timer_calc_index(lvl, &expires);
+ 	expires = (expires >> LVL_SHIFT(lvl)) + 1;
  	*bucket_expiry = expires << LVL_SHIFT(lvl);
  	return LVL_OFFS(lvl) + (expires & LVL_MASK);
- }
 diff --git a/kernel/workqueue.c b/kernel/workqueue.c
 --- a/kernel/workqueue.c
 +++ b/kernel/workqueue.c

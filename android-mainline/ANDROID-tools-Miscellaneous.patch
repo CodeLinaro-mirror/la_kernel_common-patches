@@ -6,22 +6,22 @@ Subject: ANDROID: tools: Miscellaneous
 Signed-off-by: Lee Jones <joneslee@google.com>
 Change-Id: Ic155709fbf07ec0575fa2fa954ee199e63051a97
 ---
- tools/testing/android/OWNERS                  |  4 +
- tools/testing/android/bin/acloudb.sh          | 43 +++++++++
- tools/testing/android/bin/kselftest.sh        | 88 +++++++++++++++++++
- .../kunit/configs/android/kunit_clk_defconfig |  3 +
- .../kunit/configs/android/kunit_defconfig     | 37 ++++++++
- .../testing/selftests/android/config_arm.xml  | 82 +++++++++++++++++
- .../selftests/android/config_arm64.xml        | 82 +++++++++++++++++
- .../testing/selftests/android/config_x86.xml  | 88 +++++++++++++++++++
- .../selftests/android/config_x86_64.xml       | 88 +++++++++++++++++++
- .../filesystems/binderfs/binderfs_test.c      | 10 +++
- .../selftests/futex/functional/futex_wait.c   |  6 ++
- .../futex/functional/futex_wait_timeout.c     | 11 ++-
- .../futex/functional/futex_wait_wouldblock.c  | 13 ++-
- tools/testing/selftests/net/psock_tpacket.c   |  2 +
- tools/testing/selftests/rtc/rtctest.c         |  2 +
- 15 files changed, 552 insertions(+), 7 deletions(-)
+ tools/testing/android/OWNERS                  |   4 +
+ tools/testing/android/bin/acloudb.sh          |  43 +++++
+ tools/testing/android/bin/kselftest.sh        | 173 ++++++++++++++++++
+ .../kunit/configs/android/kunit_clk_defconfig |   3 +
+ .../kunit/configs/android/kunit_defconfig     |  37 ++++
+ .../testing/selftests/android/config_arm.xml  |  82 +++++++++
+ .../selftests/android/config_arm64.xml        |  82 +++++++++
+ .../testing/selftests/android/config_x86.xml  |  88 +++++++++
+ .../selftests/android/config_x86_64.xml       |  88 +++++++++
+ .../filesystems/binderfs/binderfs_test.c      |  10 +
+ .../selftests/futex/functional/futex_wait.c   |   6 +
+ .../futex/functional/futex_wait_timeout.c     |  11 +-
+ .../futex/functional/futex_wait_wouldblock.c  |  13 +-
+ tools/testing/selftests/net/psock_tpacket.c   |   2 +
+ tools/testing/selftests/rtc/rtctest.c         |   2 +
+ 15 files changed, 637 insertions(+), 7 deletions(-)
  create mode 100644 tools/testing/android/OWNERS
  create mode 100755 tools/testing/android/bin/acloudb.sh
  create mode 100755 tools/testing/android/bin/kselftest.sh
@@ -93,7 +93,7 @@ diff --git a/tools/testing/android/bin/kselftest.sh b/tools/testing/android/bin/
 new file mode 100755
 --- /dev/null
 +++ b/tools/testing/android/bin/kselftest.sh
-@@ -0,0 +1,88 @@
+@@ -0,0 +1,173 @@
 +#!/usr/bin/env bash
 +# SPDX-License-Identifier: GPL-2.0
 +
@@ -101,18 +101,27 @@ new file mode 100755
 +BIN_DIR=common/tools/testing/android/bin
 +ACLOUD=$BIN_DIR/acloudb.sh
 +TRADEFED=prebuilts/tradefed/filegroups/tradefed/tradefed.sh
-+TESTSDIR=bazel-bin/common/testcases
++TESTSDIR=bazel-bin/common/
 +
 +print_help() {
 +    echo "Usage: $0 [OPTIONS]"
 +    echo ""
 +    echo "This script builds kernel, launches cvd and runs selftests on it."
 +    echo "Available options:"
-+    echo "  --skip-kernel-build    Skip the kernel building step"
-+    echo "  --skip-cvd-launch      Skip the CVD launch step"
-+    echo "  --skip-cvd-kill        Do not kill CVD launched by running this script"
-+    echo "  --dist-dir             The kernel dist dir (default is /tmp/kernel_dist)"
-+    echo "  --help                 Display this help message and exit"
++    echo "  --skip-kernel-build   Skip the kernel building step"
++    echo "  --skip-cvd-launch     Skip the CVD launch step"
++    echo "  --skip-cvd-kill       Do not kill CVD launched by running this script"
++    echo "  -d, --dist-dir=DIR    The kernel dist dir (default is /tmp/kernel_dist)"
++    echo "  -s, --serial=SERIAL   The device serial number."
++    echo "                        If serial is specified, cuttlefish device launch will be skipped"
++    echo "  -t, --test=TEST_NAME  The test target name. Can be repeated"
++    echo "                        If test is not specified, all kselftests will be run"
++    echo "  -h, --help            Display this help message and exit"
++    echo ""
++    echo "Examples:"
++    echo "$0"
++    echo "$0 -t kselftest_size_test_get_size -t kselftest_binderfs_binderfs_test"
++    echo "$0 -s 127.0.0.1:45549"
 +    echo ""
 +    exit 0
 +}
@@ -121,9 +130,16 @@ new file mode 100755
 +LAUNCH_CVD=true
 +KILL_CVD=true
 +DIST_DIR=/tmp/kernel_dist
++SERIAL_NUMBER=
++MODULE_NAME="selftests"
++TEST_FILTERS=
++SELECTED_TESTS=
 +
-+for arg in "$@"; do
-+    case $arg in
++while test $# -gt 0; do
++    case "$1" in
++        -h|--help)
++            print_help
++            ;;
 +        --skip-kernel-build)
 +            BUILD_KERNEL=false
 +            shift
@@ -136,12 +152,57 @@ new file mode 100755
 +            KILL_CVD=false
 +            shift
 +            ;;
-+        --dist-dir)
-+            DIST_DIR="${arg#*=}"
++        -d)
++            shift
++            if test $# -gt 0; then
++                DIST_DIR=$1
++            else
++                echo "kernel distribution directory is not specified"
++                exit 1
++            fi
 +            shift
 +            ;;
-+        --help)
-+            print_help
++        --dist-dir*)
++            DIST_DIR=$(echo $1 | sed -e "s/^[^=]*=//g")
++            shift
++            ;;
++        -s)
++            shift
++            if test $# -gt 0; then
++                SERIAL_NUMBER=$1
++                BUILD_KERNEL=false
++                LAUNCH_CVD=false
++                KILL_CVD=false
++            else
++                echo "device serial is not specified"
++                exit 1
++            fi
++            shift
++            ;;
++        --serial*)
++            BUILD_KERNEL=false
++            LAUNCH_CVD=false
++            KILL_CVD=false
++            SERIAL_NUMBER=$(echo $1 | sed -e "s/^[^=]*=//g")
++            shift
++            ;;
++        -t)
++            shift
++            if test $# -gt 0; then
++                TEST_NAME=$1
++                SELECTED_TESTS+="$TEST_NAME "
++                TEST_FILTERS+="--include-filter '$MODULE_NAME $TEST_NAME' "
++            else
++                echo "test name is not specified"
++                exit 1
++            fi
++            shift
++            ;;
++        --test*)
++            TEST_NAME=$(echo $1 | sed -e "s/^[^=]*=//g")
++            SELECTED_TESTS+="$TEST_NAME "
++            TEST_FILTERS+="--include-filter '$MODULE_NAME $TEST_NAME'"
++            shift
 +            ;;
 +        *)
 +            ;;
@@ -150,6 +211,7 @@ new file mode 100755
 +
 +if $BUILD_KERNEL; then
 +    echo "Building kernel..."
++    # TODO: add support to build kernel for physical device
 +    $BAZEL run //common-modules/virtual-device:virtual_device_x86_64_dist --  --dist_dir=$DIST_DIR
 +fi
 +
@@ -157,11 +219,22 @@ new file mode 100755
 +    echo "Launching cvd..."
 +    CVD_OUT=$($ACLOUD create --local-kernel-image $DIST_DIR)
 +    echo $CVD_OUT
-+    INSTANCE_NAME=$(echo $CVD_OUT|grep -o "ins-[^\[]*")
++    INSTANCE_NAME=$(echo "$CVD_OUT" | grep -o "ins-[^\[]*")
++    SERIAL_STRING=$(echo "$CVD_OUT" | grep -oE 'device serial: ([0-9]+\.){3}[0-9]+:[0-9]+')
++    SERIAL_NUMBER=$(echo "$SERIAL_STRING" | sed 's/device serial: //')
++    echo "acloud launched device $SERIAL_NUMBER with instance $INSTANCE_NAME"
 +fi
 +
-+echo "Building selftests..."
-+ABI=$(adb shell getprop ro.product.cpu.abi)
++if [ -z "$SERIAL_NUMBER" ]; then
++    echo "Device serial is not provided by acloud or by command line flag -s|--serial flag"
++    exit 1
++else
++    echo "Test with device: $SERIAL_NUMBER"
++fi
++
++echo "Get abi from device $SERIAL_NUMBER"
++ABI=$(adb -s $SERIAL_NUMBER shell getprop ro.product.cpu.abi)
++echo "Building kselftests according to device $SERIAL_NUMBER ro.product.cpu.abi $ABI ..."
 +case $ABI in
 +	arm64*)
 +		$BAZEL build //common:kselftest_tests_arm64
@@ -175,11 +248,23 @@ new file mode 100755
 +		;;
 +esac
 +
-+$TRADEFED run commandAndExit template/local_min --template:map test=suite/test_mapping_suite \
-+--include-filter selftests --tests-dir=$TESTSDIR --primary-abi-only
++if [ -z "$SELECTED_TESTS" ]; then
++    echo "Running all kselftests with device $SERIAL_NUMBER..."
++    TEST_FILTERS="--include-filter $MODULE_NAME"
++else
++    echo "Running $SELECTED_TESTS with device $SERIAL_NUMBER ..."
++fi
++
++tf_cli="$TRADEFED run commandAndExit template/local_min \
++--template:map test=suite/test_mapping_suite \
++$TEST_FILTERS --tests-dir=$TESTSDIR --primary-abi-only -s $SERIAL_NUMBER"
++
++echo "Runing tradefed command: $tf_cli"
++
++eval $tf_cli
 +
 +if $LAUNCH_CVD && $KILL_CVD; then
-+    echo "Test finished. Deleting cvd..."
++    echo "Test finished. Deleting cvd instance $INSTANCE_NAME ..."
 +    $ACLOUD delete --instance-names $INSTANCE_NAME
 +fi
 diff --git a/tools/testing/kunit/configs/android/kunit_clk_defconfig b/tools/testing/kunit/configs/android/kunit_clk_defconfig
