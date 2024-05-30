@@ -1,9 +1,9 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 0dd3ee311255 Linux v6.7
-# Matches android-mainline 6b71a75d4904 ("ANDROID: fix up __NR_compat_syscalls number due to build breakage.")
-# Status: Untested
+# Applies onto upstream 8c9440fea774 Linux v6.7-78-g8c9440fea774
+# Matches android-mainline 95424d7f5e6e ("Merge 8c9440fea774 ("Merge tag 'vfs-6.8.mount' of git://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs") into android-mainline")
+# Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch
@@ -43,13 +43,6 @@ FROMLIST-Revert-fuse-Apply-flags2-only-when-userspace-set-the-FUSE_INIT_EXT.patc
 ANDROID-fs-Move-iocb_to_rw_flags-to-fuse-passthrough.patch
 UPSTREAM-mm-huge_memory-don-t-force-huge-page-alignment-on-32-bit.patch
 UPSTREAM-virtio-Add-support-for-no-reset-virtio-PCI-PM.patch
-UPSTREAM-add-unique-mount-ID.patch
-UPSTREAM-mounts-keep-list-of-mounts-in-an-rbtree.patch
-UPSTREAM-namespace-extract-show_path-helper.patch
-UPSTREAM-add-statmount-2-syscall.patch
-UPSTREAM-statmount-simplify-numeric-option-retrieval.patch
-UPSTREAM-statmount-simplify-string-option-retrieval.patch
-UPSTREAM-add-listmount-2-syscall.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 ANDROID-binder-fold-common-setup-of-node_prio.patch
