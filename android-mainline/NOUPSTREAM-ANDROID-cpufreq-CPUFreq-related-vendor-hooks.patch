@@ -35,7 +35,7 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
  #include <trace/hooks/ufshcd.h>
  #include <trace/hooks/cgroup.h>
  #include <trace/hooks/sys.h>
-@@ -36,9 +37,11 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_cpu_idle_exit);
+@@ -37,9 +38,11 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_cpu_idle_exit);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_mpam_set);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_wq_lockup_pool);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_ipi_stop);
@@ -47,14 +47,14 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_cpu_cgroup_attach);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_cpu_cgroup_online);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_ufs_fill_prdt);
-@@ -55,6 +58,7 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_allow_domain_state);
+@@ -56,6 +59,7 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_allow_domain_state);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_cpuidle_psci_enter);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_cpuidle_psci_exit);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_set_balance_anon_file_reclaim);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_show_max_freq);
- EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_check_mmap_file);
- EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_check_bpf_syscall);
- EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_timer_calc_index);
+ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_commit_creds);
+ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_exit_creds);
+ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_override_creds);
 diff --git a/drivers/cpufreq/cpufreq.c b/drivers/cpufreq/cpufreq.c
 --- a/drivers/cpufreq/cpufreq.c
 +++ b/drivers/cpufreq/cpufreq.c

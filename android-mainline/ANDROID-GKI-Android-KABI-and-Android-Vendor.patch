@@ -31,10 +31,10 @@ Change-Id: I77038cc251c819c3ed22a9cb8843b185416b6727
 Signed-off-by: Jaskaran Singh <quic_jasksing@quicinc.com>
 ---
  drivers/android/Kconfig        |  35 ++++++++++
- include/linux/android_kabi.h   | 117 +++++++++++++++++++++++++++++++++
+ include/linux/android_kabi.h   | 118 +++++++++++++++++++++++++++++++++
  include/linux/android_vendor.h |  15 +++++
  init/init_task.c               |   2 +
- 4 files changed, 169 insertions(+)
+ 4 files changed, 170 insertions(+)
  create mode 100644 include/linux/android_kabi.h
 
 diff --git a/drivers/android/Kconfig b/drivers/android/Kconfig
@@ -85,7 +85,7 @@ diff --git a/include/linux/android_kabi.h b/include/linux/android_kabi.h
 new file mode 100644
 --- /dev/null
 +++ b/include/linux/android_kabi.h
-@@ -0,0 +1,117 @@
+@@ -0,0 +1,118 @@
 +/* SPDX-License-Identifier: GPL-2.0-only */
 +/*
 + * android_kabi.h - Android kernel abi abstraction header
@@ -121,6 +121,7 @@ new file mode 100644
 +#define _ANDROID_KABI_H
 +
 +#include <linux/compiler.h>
++#include <linux/stringify.h>
 +
 +/*
 + * Worker macros, don't use these, use the ones without a leading '_'

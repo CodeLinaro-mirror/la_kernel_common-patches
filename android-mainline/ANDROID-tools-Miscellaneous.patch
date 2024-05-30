@@ -9,6 +9,11 @@ Change-Id: Ic155709fbf07ec0575fa2fa954ee199e63051a97
  tools/testing/android/OWNERS                  |   4 +
  tools/testing/android/bin/acloudb.sh          |  43 +++++
  tools/testing/android/bin/kselftest.sh        | 173 ++++++++++++++++++
+ tools/testing/kunit/android/README            |  90 +++++++++
+ tools/testing/kunit/android/config_arm64.xml  |  32 ++++
+ tools/testing/kunit/android/config_x86_64.xml |  29 +++
+ .../android/tradefed_configs/config_arm64.xml |  32 ++++
+ .../tradefed_configs/config_x86_64.xml        |  29 +++
  .../kunit/configs/android/kunit_clk_defconfig |   3 +
  .../kunit/configs/android/kunit_defconfig     |  37 ++++
  .../testing/selftests/android/config_arm.xml  |  82 +++++++++
@@ -21,10 +26,15 @@ Change-Id: Ic155709fbf07ec0575fa2fa954ee199e63051a97
  .../futex/functional/futex_wait_wouldblock.c  |  13 +-
  tools/testing/selftests/net/psock_tpacket.c   |   2 +
  tools/testing/selftests/rtc/rtctest.c         |   2 +
- 15 files changed, 637 insertions(+), 7 deletions(-)
+ 20 files changed, 849 insertions(+), 7 deletions(-)
  create mode 100644 tools/testing/android/OWNERS
  create mode 100755 tools/testing/android/bin/acloudb.sh
  create mode 100755 tools/testing/android/bin/kselftest.sh
+ create mode 100644 tools/testing/kunit/android/README
+ create mode 100644 tools/testing/kunit/android/config_arm64.xml
+ create mode 100644 tools/testing/kunit/android/config_x86_64.xml
+ create mode 100644 tools/testing/kunit/android/tradefed_configs/config_arm64.xml
+ create mode 100644 tools/testing/kunit/android/tradefed_configs/config_x86_64.xml
  create mode 100644 tools/testing/kunit/configs/android/kunit_clk_defconfig
  create mode 100644 tools/testing/kunit/configs/android/kunit_defconfig
  create mode 100644 tools/testing/selftests/android/config_arm.xml
@@ -267,6 +277,243 @@ new file mode 100755
 +    echo "Test finished. Deleting cvd instance $INSTANCE_NAME ..."
 +    $ACLOUD delete --instance-names $INSTANCE_NAME
 +fi
+diff --git a/tools/testing/kunit/android/README b/tools/testing/kunit/android/README
+new file mode 100644
+--- /dev/null
++++ b/tools/testing/kunit/android/README
+@@ -0,0 +1,90 @@
++HOW TO RUN KUNIT TESTS IN ANDROID
++=================================
++
++Prerequisites
++ * Pass kunit.enable=1 as a kernel command line argument
++   * This should be done in either userdebug or eng build configs. See
++     the following examples:
++       * https://android-review.git.corp.google.com/c/device/google/cuttlefish/+/2085612
++       * https://android-review.git.corp.google.com/c/kernel/google-modules/raviole-device/+/2095369
++   * For a local device you can run the following:
++      $ fastboot oem cmdline add "kunit.enable=1"
++ * Run a "no trim" kernel (e.g. add `--notrim` to bazel build command)
++
++Run a test module
++ * Push the KUnit test module over to the device. For example using adb:
++   $ adb push kunit-test-example.ko /data
++
++ * (Optional) - Mount debugfs on device:
++    $ mount -t debugfs debugfs /sys/kernel/debug
++
++ * Load test module on device:
++    $ cd /data
++    $ insmod kunit-test-example.ko
++
++View test results
++ * If debugfs is mounted:
++    $ cat /sys/kernel/debug/kunit/<test name>/results
++    KTAP version 1
++    1..1
++        KTAP version 1
++        # Subtest: example
++        1..4
++        # example_simple_test: initializing
++
++        ok 1 example_simple_test
++    <truncated>
++
++ * Via dmesg (check before log cycles out):
++    $ dmesg
++    ....
++    [172434.032618] 1..1
++    [172434.032618]    KTAP version 1
++    [172434.032618]    # Subtest: example
++    [172434.032618]    1..4
++    [172434.032618]    # example_simple_test: initializing
++    [172434.032618]
++    [172434.032618]    ok 1 example_simple_test
++    <truncated>
++    ....
++
++Run ACK KUnit tests via tradefed
++ * Build ACK KUnit tests:
++   $ tools/bazel build //common:tests_zip_arm64_dist
++
++ * Unzip tests.zip (e.g. in local tmp directory):
++   $ unzip bazel-bin/common/arm64/tests.zip -d tmp
++
++ * With device connected and accessible via adb run the tests:
++   $ prebuilts/tradefed/filegroups/tradefed/tradefed.sh run commandAndExit \
++         template/local_min --template:map test=suite/test_mapping_suite   \
++         --include-filter kunit --tests-dir=tmp/testcases --primary-abi-only
++   ....
++   =======================================================
++   =============== Summary ===============
++   Total Run time: 23s
++   1/1 modules completed
++   Total Tests       : 9
++   PASSED            : 9
++   FAILED            : 0
++   ============== End of Results ==============
++   ============================================
++   ....
++
++
++TROUBLESHOOTING
++===============
++
++1. Test module fails to load.
++
++Check dmesg for load errors. If undefined symbol errors are shown, you're
++likely running with a trimmed kernel where the symbols are not available.
++Run with a "no trim" kernel.
++
++2. Test module loaded but no test results
++
++Check dmesg for KUnit errors.
++ $ dmesg | grep kunit
++
++If "kunit: disabled" is shown then `kunit.enable=1` has not been set.
++
+diff --git a/tools/testing/kunit/android/config_arm64.xml b/tools/testing/kunit/android/config_arm64.xml
+new file mode 100644
+--- /dev/null
++++ b/tools/testing/kunit/android/config_arm64.xml
+@@ -0,0 +1,32 @@
++<configuration description="kunit">
++    <target_preparer class="com.android.tradefed.targetprep.RootTargetPreparer"/>
++
++    <target_preparer class="com.android.tradefed.targetprep.PushFilePreparer">
++        <option name="cleanup" value="true" />
++        <option name="push-file" key="kunit" value="/data/kunit" />
++    </target_preparer>
++
++    <!-- Modules that leave the OS in an unstable state have been temporarily commented out. -->
++    <test class="com.android.tradefed.testtype.binary.KUnitModuleTest" >
++        <option name="skip-binary-check" value="true" />
++        <!-- <option name='binary' key='drivers/base/regmap/regmap-kunit' value='/data/kunit/arm64/drivers/base/regmap/regmap-kunit.ko' /> -->
++        <!-- <option name='binary' key='drivers/base/regmap/regmap-ram' value='/data/kunit/arm64/drivers/base/regmap/regmap-ram.ko' /> -->
++        <!-- <option name='binary' key='drivers/base/regmap/regmap-raw-ram' value='/data/kunit/arm64/drivers/base/regmap/regmap-raw-ram.ko' /> -->
++        <option name='binary' key='drivers/hid/hid-uclogic-test' value='/data/kunit/arm64/drivers/hid/hid-uclogic-test.ko' />
++        <!-- <option name='binary' key='drivers/iio/test/iio-test-format' value='/data/kunit/arm64/drivers/iio/test/iio-test-format.ko' /> -->
++        <option name='binary' key='drivers/input/tests/input_test' value='/data/kunit/arm64/drivers/input/tests/input_test.ko' />
++        <option name='binary' key='drivers/rtc/lib_test' value='/data/kunit/arm64/drivers/rtc/lib_test.ko' />
++        <option name='binary' key='fs/ext4/ext4-inode-test' value='/data/kunit/arm64/fs/ext4/ext4-inode-test.ko' />
++        <option name='binary' key='fs/fat/fat_test' value='/data/kunit/arm64/fs/fat/fat_test.ko' />
++        <option name='binary' key='kernel/time/time_test' value='/data/kunit/arm64/kernel/time/time_test.ko' />
++        <option name='binary' key='lib/kunit/kunit-example-test' value='/data/kunit/arm64/lib/kunit/kunit-example-test.ko' />
++        <!-- <option name='binary' key='lib/kunit/kunit-test' value='/data/kunit/arm64/lib/kunit/kunit-test.ko' /> -->
++        <!-- <option name='binary' key='mm/kfence/kfence_test' value='/data/kunit/arm64/mm/kfence/kfence_test.ko' /> -->
++        <option name='binary' key='net/core/dev_addr_lists_test' value='/data/kunit/arm64/net/core/dev_addr_lists_test.ko' />
++        <!-- <option name='binary' key='sound/soc/soc-topology-test' value='/data/kunit/arm64/sound/soc/soc-topology-test.ko' /> -->
++	<option name='binary' key='sound/soc/soc-utils-test' value='/data/kunit/arm64/sound/soc/soc-utils-test.ko' />
++
++	<option name='binary' key='drivers/clk/clk-gate_test' value='/data/kunit/arm64/drivers/clk/clk-gate_test.ko' />
++        <option name='binary' key='drivers/clk/clk_test' value='/data/kunit/arm64/drivers/clk/clk_test.ko' />
++    </test>
++</configuration>
+diff --git a/tools/testing/kunit/android/config_x86_64.xml b/tools/testing/kunit/android/config_x86_64.xml
+new file mode 100644
+--- /dev/null
++++ b/tools/testing/kunit/android/config_x86_64.xml
+@@ -0,0 +1,29 @@
++<configuration description="kunit">
++    <target_preparer class="com.android.tradefed.targetprep.RootTargetPreparer"/>
++
++    <target_preparer class="com.android.tradefed.targetprep.PushFilePreparer">
++        <option name="cleanup" value="true" />
++        <option name="push-file" key="kunit" value="/data/kunit" />
++    </target_preparer>
++
++    <!-- Modules that leave the OS in an unstable state have been temporarily commented out. -->
++    <test class="com.android.tradefed.testtype.binary.KUnitModuleTest" >
++        <option name="skip-binary-check" value="true" />
++        <!-- <option name='binary' key='drivers/base/regmap/regmap-kunit' value='/data/kunit/x86_64/drivers/base/regmap/regmap-kunit.ko' /> -->
++        <!-- <option name='binary' key='drivers/base/regmap/regmap-ram' value='/data/kunit/x86_64/drivers/base/regmap/regmap-ram.ko' /> -->
++        <!-- <option name='binary' key='drivers/base/regmap/regmap-raw-ram' value='/data/kunit/x86_64/drivers/base/regmap/regmap-raw-ram.ko' /> -->
++        <option name='binary' key='drivers/hid/hid-uclogic-test' value='/data/kunit/x86_64/drivers/hid/hid-uclogic-test.ko' />
++        <!-- <option name='binary' key='drivers/iio/test/iio-test-format' value='/data/kunit/x86_64/drivers/iio/test/iio-test-format.ko' /> -->
++        <option name='binary' key='drivers/input/tests/input_test' value='/data/kunit/x86_64/drivers/input/tests/input_test.ko' />
++        <option name='binary' key='drivers/rtc/lib_test' value='/data/kunit/x86_64/drivers/rtc/lib_test.ko' />
++        <option name='binary' key='fs/ext4/ext4-inode-test' value='/data/kunit/x86_64/fs/ext4/ext4-inode-test.ko' />
++        <option name='binary' key='fs/fat/fat_test' value='/data/kunit/x86_64/fs/fat/fat_test.ko' />
++        <option name='binary' key='kernel/time/time_test' value='/data/kunit/x86_64/kernel/time/time_test.ko' />
++        <option name='binary' key='lib/kunit/kunit-example-test' value='/data/kunit/x86_64/lib/kunit/kunit-example-test.ko' />
++        <!-- <option name='binary' key='lib/kunit/kunit-test' value='/data/kunit/x86_64/lib/kunit/kunit-test.ko' /> -->
++        <!-- <option name='binary' key='mm/kfence/kfence_test' value='/data/kunit/x86_64/mm/kfence/kfence_test.ko' /> -->
++        <option name='binary' key='net/core/dev_addr_lists_test' value='/data/kunit/x86_64/net/core/dev_addr_lists_test.ko' />
++        <!-- <option name='binary' key='sound/soc/soc-topology-test' value='/data/kunit/x86_64/sound/soc/soc-topology-test.ko' /> -->
++        <option name='binary' key='sound/soc/soc-utils-test' value='/data/kunit/x86_64/sound/soc/soc-utils-test.ko' />
++    </test>
++</configuration>
+diff --git a/tools/testing/kunit/android/tradefed_configs/config_arm64.xml b/tools/testing/kunit/android/tradefed_configs/config_arm64.xml
+new file mode 100644
+--- /dev/null
++++ b/tools/testing/kunit/android/tradefed_configs/config_arm64.xml
+@@ -0,0 +1,32 @@
++<configuration description="kunit">
++    <target_preparer class="com.android.tradefed.targetprep.RootTargetPreparer"/>
++
++    <target_preparer class="com.android.tradefed.targetprep.PushFilePreparer">
++        <option name="cleanup" value="true" />
++        <option name="push-file" key="kunit" value="/data/kunit" />
++    </target_preparer>
++
++    <!-- Modules that leave the OS in an unstable state have been temporarily commented out. -->
++    <test class="com.android.tradefed.testtype.binary.KUnitModuleTest" >
++        <option name="skip-binary-check" value="true" />
++        <!-- <option name='binary' key='drivers/base/regmap/regmap-kunit' value='/data/kunit/arm64/drivers/base/regmap/regmap-kunit.ko' /> -->
++        <!-- <option name='binary' key='drivers/base/regmap/regmap-ram' value='/data/kunit/arm64/drivers/base/regmap/regmap-ram.ko' /> -->
++        <!-- <option name='binary' key='drivers/base/regmap/regmap-raw-ram' value='/data/kunit/arm64/drivers/base/regmap/regmap-raw-ram.ko' /> -->
++        <option name='binary' key='drivers/hid/hid-uclogic-test' value='/data/kunit/arm64/drivers/hid/hid-uclogic-test.ko' />
++        <!-- <option name='binary' key='drivers/iio/test/iio-test-format' value='/data/kunit/arm64/drivers/iio/test/iio-test-format.ko' /> -->
++        <option name='binary' key='drivers/input/tests/input_test' value='/data/kunit/arm64/drivers/input/tests/input_test.ko' />
++        <option name='binary' key='drivers/rtc/lib_test' value='/data/kunit/arm64/drivers/rtc/lib_test.ko' />
++        <option name='binary' key='fs/ext4/ext4-inode-test' value='/data/kunit/arm64/fs/ext4/ext4-inode-test.ko' />
++        <option name='binary' key='fs/fat/fat_test' value='/data/kunit/arm64/fs/fat/fat_test.ko' />
++        <option name='binary' key='kernel/time/time_test' value='/data/kunit/arm64/kernel/time/time_test.ko' />
++        <option name='binary' key='lib/kunit/kunit-example-test' value='/data/kunit/arm64/lib/kunit/kunit-example-test.ko' />
++        <!-- <option name='binary' key='lib/kunit/kunit-test' value='/data/kunit/arm64/lib/kunit/kunit-test.ko' /> -->
++        <!-- <option name='binary' key='mm/kfence/kfence_test' value='/data/kunit/arm64/mm/kfence/kfence_test.ko' /> -->
++        <option name='binary' key='net/core/dev_addr_lists_test' value='/data/kunit/arm64/net/core/dev_addr_lists_test.ko' />
++        <!-- <option name='binary' key='sound/soc/soc-topology-test' value='/data/kunit/arm64/sound/soc/soc-topology-test.ko' /> -->
++	<option name='binary' key='sound/soc/soc-utils-test' value='/data/kunit/arm64/sound/soc/soc-utils-test.ko' />
++
++	<option name='binary' key='drivers/clk/clk-gate_test' value='/data/kunit/arm64/drivers/clk/clk-gate_test.ko' />
++        <option name='binary' key='drivers/clk/clk_test' value='/data/kunit/arm64/drivers/clk/clk_test.ko' />
++    </test>
++</configuration>
+diff --git a/tools/testing/kunit/android/tradefed_configs/config_x86_64.xml b/tools/testing/kunit/android/tradefed_configs/config_x86_64.xml
+new file mode 100644
+--- /dev/null
++++ b/tools/testing/kunit/android/tradefed_configs/config_x86_64.xml
+@@ -0,0 +1,29 @@
++<configuration description="kunit">
++    <target_preparer class="com.android.tradefed.targetprep.RootTargetPreparer"/>
++
++    <target_preparer class="com.android.tradefed.targetprep.PushFilePreparer">
++        <option name="cleanup" value="true" />
++        <option name="push-file" key="kunit" value="/data/kunit" />
++    </target_preparer>
++
++    <!-- Modules that leave the OS in an unstable state have been temporarily commented out. -->
++    <test class="com.android.tradefed.testtype.binary.KUnitModuleTest" >
++        <option name="skip-binary-check" value="true" />
++        <!-- <option name='binary' key='drivers/base/regmap/regmap-kunit' value='/data/kunit/x86_64/drivers/base/regmap/regmap-kunit.ko' /> -->
++        <!-- <option name='binary' key='drivers/base/regmap/regmap-ram' value='/data/kunit/x86_64/drivers/base/regmap/regmap-ram.ko' /> -->
++        <!-- <option name='binary' key='drivers/base/regmap/regmap-raw-ram' value='/data/kunit/x86_64/drivers/base/regmap/regmap-raw-ram.ko' /> -->
++        <option name='binary' key='drivers/hid/hid-uclogic-test' value='/data/kunit/x86_64/drivers/hid/hid-uclogic-test.ko' />
++        <!-- <option name='binary' key='drivers/iio/test/iio-test-format' value='/data/kunit/x86_64/drivers/iio/test/iio-test-format.ko' /> -->
++        <option name='binary' key='drivers/input/tests/input_test' value='/data/kunit/x86_64/drivers/input/tests/input_test.ko' />
++        <option name='binary' key='drivers/rtc/lib_test' value='/data/kunit/x86_64/drivers/rtc/lib_test.ko' />
++        <option name='binary' key='fs/ext4/ext4-inode-test' value='/data/kunit/x86_64/fs/ext4/ext4-inode-test.ko' />
++        <option name='binary' key='fs/fat/fat_test' value='/data/kunit/x86_64/fs/fat/fat_test.ko' />
++        <option name='binary' key='kernel/time/time_test' value='/data/kunit/x86_64/kernel/time/time_test.ko' />
++        <option name='binary' key='lib/kunit/kunit-example-test' value='/data/kunit/x86_64/lib/kunit/kunit-example-test.ko' />
++        <!-- <option name='binary' key='lib/kunit/kunit-test' value='/data/kunit/x86_64/lib/kunit/kunit-test.ko' /> -->
++        <!-- <option name='binary' key='mm/kfence/kfence_test' value='/data/kunit/x86_64/mm/kfence/kfence_test.ko' /> -->
++        <option name='binary' key='net/core/dev_addr_lists_test' value='/data/kunit/x86_64/net/core/dev_addr_lists_test.ko' />
++        <!-- <option name='binary' key='sound/soc/soc-topology-test' value='/data/kunit/x86_64/sound/soc/soc-topology-test.ko' /> -->
++        <option name='binary' key='sound/soc/soc-utils-test' value='/data/kunit/x86_64/sound/soc/soc-utils-test.ko' />
++    </test>
++</configuration>
 diff --git a/tools/testing/kunit/configs/android/kunit_clk_defconfig b/tools/testing/kunit/configs/android/kunit_clk_defconfig
 new file mode 100644
 --- /dev/null

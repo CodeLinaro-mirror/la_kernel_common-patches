@@ -22,18 +22,18 @@ Change-Id: Ida76bf90315652b8debc081a010bc5720a5a186e
 Signed-off-by: Lee Jones <lee.jones@linaro.org>
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
- drivers/android/Kconfig       |  11 ++
+ drivers/android/Kconfig       |  12 +++
  drivers/android/Makefile      |   1 +
  drivers/android/debug_kinfo.c | 187 ++++++++++++++++++++++++++++++++++
  drivers/android/debug_kinfo.h |  67 ++++++++++++
- 4 files changed, 266 insertions(+)
+ 4 files changed, 267 insertions(+)
  create mode 100644 drivers/android/debug_kinfo.c
  create mode 100644 drivers/android/debug_kinfo.h
 
 diff --git a/drivers/android/Kconfig b/drivers/android/Kconfig
 --- a/drivers/android/Kconfig
 +++ b/drivers/android/Kconfig
-@@ -47,5 +47,16 @@ config ANDROID_BINDER_IPC_SELFTEST
+@@ -47,4 +47,16 @@ config ANDROID_BINDER_IPC_SELFTEST
  	  exhaustively with combinations of various buffer sizes and
  	  alignments.
  
@@ -48,7 +48,7 @@ diff --git a/drivers/android/Kconfig b/drivers/android/Kconfig
 +	   - UTS_RELEASE
 +	   - BUILD_INFO(ro.build.fingerprint)
 +
- 
++
  endmenu
 diff --git a/drivers/android/Makefile b/drivers/android/Makefile
 --- a/drivers/android/Makefile

@@ -2,8 +2,8 @@
 # android-mainline patches
 #
 # Applies onto upstream 0dd3ee311255 Linux v6.7
-# Matches android-mainline b1b26a65b20e ("ANDROID: Enable percpu high priority kthreads for erofs")
-# Status: Tested
+# Matches android-mainline d279e8dfa7aa ("ANDROID: Disable arm64 clk KUnit tests.")
+# Status: Untested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch
@@ -20,8 +20,6 @@ TODO-LEE-ANDROID-Revert-usb-typec-tcpm-not-sink-vbus-if-operational-current-is-0
 Revert-sched-debug-Remove-the-proc-sys-kernel-sched_child_runs_first-sysctl.patch
 Revert-crypto-pkcs7-remove-sha1-support.patch
 Revert-usb-typec-tcpm-fix-cc-role-at-port-reset-2.patch
-ANDROID-Revert-gen_compile_commands.py-fix-path-resolve-with-symlinks-in-it.patch
-Revert-mm-align-larger-anonymous-mappings-on-THP-boundaries.patch
 _____ANNOTATION-pending-upstream_____.patch
 UPSTREAM-fuse-fix-matching-of-FUSE_DEV_IOC_CLONE-command.patch
 FROMLIST-fuse-Definitions-and-ioctl-for-passthrough.patch
@@ -43,6 +41,15 @@ UPSTREAM-cpuidle-dt-Push-RCU-idle-into-driver.patch
 FROMLIST-kheaders-dereferences-the-source-tree.patch
 FROMLIST-Revert-fuse-Apply-flags2-only-when-userspace-set-the-FUSE_INIT_EXT.patch
 ANDROID-fs-Move-iocb_to_rw_flags-to-fuse-passthrough.patch
+UPSTREAM-mm-huge_memory-don-t-force-huge-page-alignment-on-32-bit.patch
+UPSTREAM-virtio-Add-support-for-no-reset-virtio-PCI-PM.patch
+UPSTREAM-add-unique-mount-ID.patch
+UPSTREAM-mounts-keep-list-of-mounts-in-an-rbtree.patch
+UPSTREAM-namespace-extract-show_path-helper.patch
+UPSTREAM-add-statmount-2-syscall.patch
+UPSTREAM-statmount-simplify-numeric-option-retrieval.patch
+UPSTREAM-statmount-simplify-string-option-retrieval.patch
+UPSTREAM-add-listmount-2-syscall.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 ANDROID-binder-fold-common-setup-of-node_prio.patch
@@ -84,7 +91,6 @@ _____ANNOTATION-mm-memory-management-changes_____.patch
 NOUPSTREAM-ANDROID-GKI-Don-t-compact-data-structures-when-CONFIG_ZSMALLOC-n.patch
 ANDROID-mm-cma-retry-allocations-in-cma_alloc.patch
 ANDROID-slab-remove-__alloc_size-attribute-from-__kmalloc_node_track_caller.patch
-ANDROID-mm-Memory-health-driver.patch
 ANDROID-mm-lru_cache_disable-skips-lru-cache-drainnig.patch
 _____ANNOTATION-security-changes_____.patch
 ANDROID-selinux-modify-RTM_GETLINK-permission.patch
