@@ -94,7 +94,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  kernel/sched/cpupri.c       |  1 +
  kernel/sched/cputime.c      |  4 ++++
  kernel/sched/debug.c        |  4 +++-
- kernel/sched/fair.c         | 23 ++++++++++++++++++++---
+ kernel/sched/fair.c         | 26 ++++++++++++++++++++++----
  kernel/sched/pelt.c         |  1 +
  kernel/sched/sched.h        |  8 ++++++--
  kernel/sched/topology.c     |  3 +++
@@ -104,7 +104,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  kernel/time/tick-sched.c    |  2 ++
  kernel/time/time.c          |  1 +
  kernel/trace/power-traces.c |  4 +++-
- 24 files changed, 67 insertions(+), 9 deletions(-)
+ 24 files changed, 69 insertions(+), 10 deletions(-)
 
 diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
 --- a/kernel/cgroup/cgroup.c
@@ -368,7 +368,24 @@ diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
  /*
   * The initial- and re-scaling of tunables is configurable
   *
-@@ -5378,8 +5394,7 @@ dequeue_entity(struct cfs_rq *cfs_rq, struct sched_entity *se, int flags)
+@@ -5068,7 +5084,7 @@ static inline int task_fits_cpu(struct task_struct *p, int cpu)
+ 	return (util_fits_cpu(util, uclamp_min, uclamp_max, cpu) > 0);
+ }
+ 
+-static inline void update_misfit_status(struct task_struct *p, struct rq *rq)
++inline void update_misfit_status(struct task_struct *p, struct rq *rq)
+ {
+ 	if (!sched_asym_cpucap_active())
+ 		return;
+@@ -5089,6 +5105,7 @@ static inline void update_misfit_status(struct task_struct *p, struct rq *rq)
+ 	 */
+ 	rq->misfit_task_load = max_t(unsigned long, task_h_load(p), 1);
+ }
++EXPORT_SYMBOL_GPL(update_misfit_status);
+ 
+ #else /* CONFIG_SMP */
+ 
+@@ -5378,8 +5395,7 @@ dequeue_entity(struct cfs_rq *cfs_rq, struct sched_entity *se, int flags)
  		update_idle_cfs_rq_clock_pelt(cfs_rq);
  }
  
@@ -378,7 +395,7 @@ diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
  {
  	clear_buddies(cfs_rq, se);
  
-@@ -5420,6 +5435,7 @@ set_next_entity(struct cfs_rq *cfs_rq, struct sched_entity *se)
+@@ -5420,6 +5436,7 @@ set_next_entity(struct cfs_rq *cfs_rq, struct sched_entity *se)
  
  	se->prev_sum_exec_runtime = se->sum_exec_runtime;
  }
@@ -386,7 +403,7 @@ diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
  
  /*
   * Pick the next process, keeping these things in mind, in this order:
-@@ -8707,7 +8723,8 @@ static bool yield_to_task_fair(struct rq *rq, struct task_struct *p)
+@@ -8707,7 +8724,8 @@ static bool yield_to_task_fair(struct rq *rq, struct task_struct *p)
   *      rewrite all of this once again.]
   */
  

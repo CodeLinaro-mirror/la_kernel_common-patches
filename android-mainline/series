@@ -2,8 +2,8 @@
 # android-mainline patches
 #
 # Applies onto upstream 8c9440fea774 Linux v6.7-78-g8c9440fea774
-# Matches android-mainline 95424d7f5e6e ("Merge 8c9440fea774 ("Merge tag 'vfs-6.8.mount' of git://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs") into android-mainline")
-# Status: Tested
+# Matches android-mainline d7e60ad27c5d ("Revert "ANDROID: overlayfs: override_creds=off option bypass creator_cred"")
+# Status: Untested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch
@@ -20,6 +20,7 @@ TODO-LEE-ANDROID-Revert-usb-typec-tcpm-not-sink-vbus-if-operational-current-is-0
 Revert-sched-debug-Remove-the-proc-sys-kernel-sched_child_runs_first-sysctl.patch
 Revert-crypto-pkcs7-remove-sha1-support.patch
 Revert-usb-typec-tcpm-fix-cc-role-at-port-reset-2.patch
+Revert-exit-Remove-profile_task_exit-profile_munmap.patch
 _____ANNOTATION-pending-upstream_____.patch
 UPSTREAM-fuse-fix-matching-of-FUSE_DEV_IOC_CLONE-command.patch
 FROMLIST-fuse-Definitions-and-ioctl-for-passthrough.patch
@@ -43,6 +44,8 @@ FROMLIST-Revert-fuse-Apply-flags2-only-when-userspace-set-the-FUSE_INIT_EXT.patc
 ANDROID-fs-Move-iocb_to_rw_flags-to-fuse-passthrough.patch
 UPSTREAM-mm-huge_memory-don-t-force-huge-page-alignment-on-32-bit.patch
 UPSTREAM-virtio-Add-support-for-no-reset-virtio-PCI-PM.patch
+FROMLIST-rust-don-t-select-CONSTRUCTORS.patch
+FROMLIST-rust-add-flags-for-shadow-call-stack-sanitizer.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 ANDROID-binder-fold-common-setup-of-node_prio.patch
@@ -190,7 +193,6 @@ _____ANNOTATION-Android-kconfigs-and-build-scripts_____.patch
 ANDROID-GKI-Android-KABI-and-Android-Vendor.patch
 ANDROID-GKI-enable-CONFIG_SUN4I_TIMER.patch
 ANDROID-GKI-Unhide-VIRTIO_DMA_SHARED_BUFFER.patch
-ANDROID-disble-the-UID_SYS_STATS-driver.patch
 REVISIT-ANDROID-Revert-Revert-tty-serial-samsung_tty-build-it-for-any-platform.patch
 NOUPSTREAM-ANDROID-Re-enable-menus-hidden-by-disabling-MEDIA_SUPPORT_FILTER.patch
 NOUPSTREAM-ANDROID-init-GKI-add-GKI_HACKS_TO_FIX.patch
@@ -204,7 +206,7 @@ NOUPSTREAM-ANDROID-GKI-Supply-Amlogic-SoCs-Config-Fragment-everything-as-modules
 NOUPSTREAM-ANDROID-GKI-Supply-Qualcomm-DragonBoard-845c-Config-Fragment.patch
 NOUPSTREAM-ANDROID-GKI-Supply-RockPi-4-Config-Fragment.patch
 NOUPSTREAM-ANDROID-README.md.patch
-NOUPSTREAM-ANDROID-TEST_MAPPING-for-net-and-include-net.patch
+NOUPSTREAM-ANDROID-TEST_MAPPING.patch
 NOUPSTREAM-ANDROID-OWNERS.patch
 NOUPSTREAM-ANDROID-Kleaf-Bazel-based-GKI-kernel-build.patch
 NOUPSTREAM-ANDROID-build.config.-file-hierarchy.patch
@@ -214,3 +216,4 @@ _____ANNOTATION-remove-ANNOTATIONS-file_____.patch
 FIXME-dma-buf-Revert-this-diff-from-android-mainline.patch
 FIXME-ovl-Leftover-from-Merge-tag-v6.7-into-android-mainline.patch
 LEE_TEMP-ANDROID-fix-up-__NR_compat_syscalls-number-due-to-build-breakage.patch
+fixup-NOUPSTREAM-ANDROID-gki_defconfigs.patch

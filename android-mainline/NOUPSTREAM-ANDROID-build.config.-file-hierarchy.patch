@@ -20,8 +20,8 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  build.config.allmodconfig.x86_64  |  4 ++++
  build.config.amlogic              | 38 +++++++++++++++++++++++++++++++
  build.config.arm                  | 13 +++++++++++
- build.config.common               | 20 ++++++++++++++++
- build.config.constants            |  5 ++++
+ build.config.common               | 21 +++++++++++++++++
+ build.config.constants            |  4 ++++
  build.config.crashdump            |  1 +
  build.config.crashdump.aarch64    |  7 ++++++
  build.config.crashdump.x86_64     |  7 ++++++
@@ -217,9 +217,10 @@ diff --git a/build.config.common b/build.config.common
 new file mode 100644
 --- /dev/null
 +++ b/build.config.common
-@@ -0,0 +1,20 @@
+@@ -0,0 +1,21 @@
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.constants
 +
++BRANCH=android-mainline
 +LLVM=1
 +DEPMOD=depmod
 +CLANG_PREBUILT_BIN=prebuilts/clang/host/linux-x86/clang-${CLANG_VERSION}/bin
@@ -242,8 +243,7 @@ diff --git a/build.config.constants b/build.config.constants
 new file mode 100644
 --- /dev/null
 +++ b/build.config.constants
-@@ -0,0 +1,5 @@
-+BRANCH=android-mainline
+@@ -0,0 +1,4 @@
 +CLANG_VERSION=r510928
 +AARCH64_NDK_TRIPLE=aarch64-linux-android31
 +X86_64_NDK_TRIPLE=x86_64-linux-android31
