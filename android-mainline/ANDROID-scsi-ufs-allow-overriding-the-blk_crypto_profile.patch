@@ -64,7 +64,7 @@ diff --git a/drivers/ufs/core/ufshcd-crypto.c b/drivers/ufs/core/ufshcd-crypto.c
 diff --git a/include/ufs/ufshcd.h b/include/ufs/ufshcd.h
 --- a/include/ufs/ufshcd.h
 +++ b/include/ufs/ufshcd.h
-@@ -644,6 +644,20 @@ enum ufshcd_quirks {
+@@ -645,6 +645,20 @@ enum ufshcd_quirks {
  	UFSHCD_QUIRK_MCQ_BROKEN_RTC			= 1 << 21,
  };
  
@@ -85,7 +85,7 @@ diff --git a/include/ufs/ufshcd.h b/include/ufs/ufshcd.h
  enum ufshcd_caps {
  	/* Allow dynamic clk gating */
  	UFSHCD_CAP_CLK_GATING				= 1 << 0,
-@@ -968,6 +982,8 @@ struct ufs_hba {
+@@ -971,6 +985,8 @@ struct ufs_hba {
  
  	unsigned int quirks;	/* Deviations from standard UFSHCI spec. */
  

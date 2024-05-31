@@ -209,7 +209,7 @@ diff --git a/mm/cma.c b/mm/cma.c
 diff --git a/mm/page_alloc.c b/mm/page_alloc.c
 --- a/mm/page_alloc.c
 +++ b/mm/page_alloc.c
-@@ -6220,12 +6220,16 @@ int __alloc_contig_migrate_range(struct compact_control *cc,
+@@ -6227,12 +6227,16 @@ int __alloc_contig_migrate_range(struct compact_control *cc,
  	unsigned int nr_reclaimed;
  	unsigned long pfn = start;
  	unsigned int tries = 0;
@@ -226,7 +226,7 @@ diff --git a/mm/page_alloc.c b/mm/page_alloc.c
  	lru_cache_disable();
  
  	while (pfn < end || !list_empty(&cc->migratepages)) {
-@@ -6241,7 +6245,7 @@ int __alloc_contig_migrate_range(struct compact_control *cc,
+@@ -6248,7 +6252,7 @@ int __alloc_contig_migrate_range(struct compact_control *cc,
  				break;
  			pfn = cc->migrate_pfn;
  			tries = 0;
@@ -235,7 +235,7 @@ diff --git a/mm/page_alloc.c b/mm/page_alloc.c
  			ret = -EBUSY;
  			break;
  		}
-@@ -6303,7 +6307,11 @@ int alloc_contig_range(unsigned long start, unsigned long end,
+@@ -6310,7 +6314,11 @@ int alloc_contig_range(unsigned long start, unsigned long end,
  		.nr_migratepages = 0,
  		.order = -1,
  		.zone = page_zone(pfn_to_page(start)),
@@ -248,7 +248,7 @@ diff --git a/mm/page_alloc.c b/mm/page_alloc.c
  		.ignore_skip_hint = true,
  		.no_set_skip_hint = true,
  		.gfp_mask = current_gfp_context(gfp_mask),
-@@ -6349,7 +6357,7 @@ int alloc_contig_range(unsigned long start, unsigned long end,
+@@ -6356,7 +6364,7 @@ int alloc_contig_range(unsigned long start, unsigned long end,
  	 * -EBUSY is not accidentally used or returned to caller.
  	 */
  	ret = __alloc_contig_migrate_range(&cc, start, end);

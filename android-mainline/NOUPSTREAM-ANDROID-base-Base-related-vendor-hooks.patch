@@ -29,14 +29,14 @@ Change-Id: I054740a7f60301d5a3b085bfa540d52853f5eec5
 Signed-off-by: Eric Biggers <ebiggers@google.com>
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
- drivers/base/power/domain_governor.c |  7 +++++++
- include/trace/hooks/pm_domain.h      | 21 +++++++++++++++++++++
+ drivers/pmdomain/governor.c     |  7 +++++++
+ include/trace/hooks/pm_domain.h | 21 +++++++++++++++++++++
  2 files changed, 28 insertions(+)
  create mode 100644 include/trace/hooks/pm_domain.h
 
-diff --git a/drivers/base/power/domain_governor.c b/drivers/base/power/domain_governor.c
---- a/drivers/base/power/domain_governor.c
-+++ b/drivers/base/power/domain_governor.c
+diff --git a/drivers/pmdomain/governor.c b/drivers/pmdomain/governor.c
+--- a/drivers/pmdomain/governor.c
++++ b/drivers/pmdomain/governor.c
 @@ -12,6 +12,8 @@
  #include <linux/cpumask.h>
  #include <linux/ktime.h>
@@ -46,7 +46,7 @@ diff --git a/drivers/base/power/domain_governor.c b/drivers/base/power/domain_go
  static int dev_update_qos_constraint(struct device *dev, void *data)
  {
  	s64 *constraint_ns_p = data;
-@@ -179,6 +181,11 @@ static bool __default_power_down_ok(struct dev_pm_domain *pd,
+@@ -181,6 +183,11 @@ static bool __default_power_down_ok(struct dev_pm_domain *pd,
  	struct pm_domain_data *pdd;
  	s64 min_off_time_ns;
  	s64 off_on_time_ns;

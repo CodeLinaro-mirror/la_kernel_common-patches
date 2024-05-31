@@ -217,15 +217,15 @@ diff --git a/drivers/cpufreq/cpufreq.c b/drivers/cpufreq/cpufreq.c
 diff --git a/include/linux/sched.h b/include/linux/sched.h
 --- a/include/linux/sched.h
 +++ b/include/linux/sched.h
-@@ -37,6 +37,7 @@
- #include <linux/kcsan.h>
+@@ -45,6 +45,7 @@
  #include <linux/rv.h>
  #include <linux/livepatch_sched.h>
+ #include <linux/uidgid_types.h>
 +#include <linux/android_vendor.h>
  #include <asm/kmap_size.h>
  
  /* task_struct member predeclarations (sorted alphabetically): */
-@@ -1514,6 +1515,8 @@ struct task_struct {
+@@ -1522,6 +1523,8 @@ struct task_struct {
  	struct callback_head		mce_kill_me;
  	int				mce_count;
  #endif
@@ -524,7 +524,7 @@ diff --git a/include/trace/hooks/vendor_hooks.h b/include/trace/hooks/vendor_hoo
 diff --git a/init/init_task.c b/init/init_task.c
 --- a/init/init_task.c
 +++ b/init/init_task.c
-@@ -204,6 +204,8 @@ struct task_struct init_task __aligned(L1_CACHE_BYTES) = {
+@@ -205,6 +205,8 @@ struct task_struct init_task __aligned(L1_CACHE_BYTES) = {
  #ifdef CONFIG_SECCOMP_FILTER
  	.seccomp	= { .filter_count = ATOMIC_INIT(0) },
  #endif
@@ -536,7 +536,7 @@ diff --git a/init/init_task.c b/init/init_task.c
 diff --git a/kernel/fork.c b/kernel/fork.c
 --- a/kernel/fork.c
 +++ b/kernel/fork.c
-@@ -112,6 +112,8 @@
+@@ -114,6 +114,8 @@
  #define CREATE_TRACE_POINTS
  #include <trace/events/task.h>
  
@@ -545,7 +545,7 @@ diff --git a/kernel/fork.c b/kernel/fork.c
  /*
   * Minimum number of threads to boot the kernel
   */
-@@ -585,6 +587,7 @@ void free_task(struct task_struct *tsk)
+@@ -587,6 +589,7 @@ void free_task(struct task_struct *tsk)
  	release_user_cpus_ptr(tsk);
  	scs_release(tsk);
  
@@ -553,7 +553,7 @@ diff --git a/kernel/fork.c b/kernel/fork.c
  #ifndef CONFIG_THREAD_INFO_IN_TASK
  	/*
  	 * The task is finally done with both the stack and thread_info,
-@@ -1191,6 +1194,9 @@ static struct task_struct *dup_task_struct(struct task_struct *orig, int node)
+@@ -1193,6 +1196,9 @@ static struct task_struct *dup_task_struct(struct task_struct *orig, int node)
  	tsk->mm_cid_active = 0;
  	tsk->migrate_from_cpu = -1;
  #endif
@@ -574,7 +574,7 @@ diff --git a/kernel/sched/Makefile b/kernel/sched/Makefile
 diff --git a/kernel/sched/core.c b/kernel/sched/core.c
 --- a/kernel/sched/core.c
 +++ b/kernel/sched/core.c
-@@ -7340,12 +7340,11 @@ static inline int rt_effective_prio(struct task_struct *p, int prio)
+@@ -7341,12 +7341,11 @@ static inline int rt_effective_prio(struct task_struct *p, int prio)
  
  void set_user_nice(struct task_struct *p, long nice)
  {
@@ -589,7 +589,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  		return;
  	/*
  	 * We have to be careful, if called from sys_setpriority(),
-@@ -7356,6 +7355,10 @@ void set_user_nice(struct task_struct *p, long nice)
+@@ -7357,6 +7356,10 @@ void set_user_nice(struct task_struct *p, long nice)
  
  	update_rq_clock(rq);
  
@@ -1152,7 +1152,7 @@ diff --git a/net/core/sock.c b/net/core/sock.c
  
  #include <net/tcp.h>
  #include <net/busy_poll.h>
-@@ -3342,9 +3343,19 @@ void sock_def_readable(struct sock *sk)
+@@ -3338,9 +3339,19 @@ void sock_def_readable(struct sock *sk)
  
  	rcu_read_lock();
  	wq = rcu_dereference(sk->sk_wq);

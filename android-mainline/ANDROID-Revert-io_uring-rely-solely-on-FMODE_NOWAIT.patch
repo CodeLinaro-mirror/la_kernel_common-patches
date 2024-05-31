@@ -27,7 +27,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 diff --git a/io_uring/io_uring.c b/io_uring/io_uring.c
 --- a/io_uring/io_uring.c
 +++ b/io_uring/io_uring.c
-@@ -1763,6 +1763,11 @@ static void io_iopoll_req_issued(struct io_kiocb *req, unsigned int issue_flags)
+@@ -1742,6 +1742,11 @@ static void io_iopoll_req_issued(struct io_kiocb *req, unsigned int issue_flags)
  	}
  }
  
@@ -39,7 +39,7 @@ diff --git a/io_uring/io_uring.c b/io_uring/io_uring.c
  /*
   * If we tracked the file through the SCM inflight mechanism, we could support
   * any file. For now, just ensure that anything potentially problematic is done
-@@ -1770,6 +1775,22 @@ static void io_iopoll_req_issued(struct io_kiocb *req, unsigned int issue_flags)
+@@ -1749,6 +1754,22 @@ static void io_iopoll_req_issued(struct io_kiocb *req, unsigned int issue_flags)
   */
  static bool __io_file_supports_nowait(struct file *file, umode_t mode)
  {

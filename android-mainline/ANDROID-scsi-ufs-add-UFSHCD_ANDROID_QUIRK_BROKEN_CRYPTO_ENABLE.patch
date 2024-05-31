@@ -40,7 +40,7 @@ diff --git a/drivers/ufs/core/ufshcd-crypto.c b/drivers/ufs/core/ufshcd-crypto.c
 diff --git a/include/ufs/ufshcd.h b/include/ufs/ufshcd.h
 --- a/include/ufs/ufshcd.h
 +++ b/include/ufs/ufshcd.h
-@@ -656,6 +656,15 @@ enum ufshcd_android_quirks {
+@@ -657,6 +657,15 @@ enum ufshcd_android_quirks {
  	 * ufs_hba_variant_ops::init() must do it instead.
  	 */
  	UFSHCD_ANDROID_QUIRK_CUSTOM_CRYPTO_PROFILE	= 1 << 0,
