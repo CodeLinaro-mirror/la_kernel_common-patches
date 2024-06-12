@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 0c6bc3725592 Linux mm-hotfixes-stable-2024-01-12-16-52-8221-g0c6bc3725592
-# Matches android-mainline cefb5c96f328 ("Merge 0c6bc3725592 ("Merge tag 'ubifs-for-linus-6.8-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/rw/ubifs") into android-mainline")
+# Matches android-mainline b1dacbb15792 ("ANDROID: Fix spelling/wording in coverage doc.")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -47,6 +47,7 @@ UPSTREAM-mm-huge_memory-don-t-force-huge-page-alignment-on-32-bit.patch
 UPSTREAM-virtio-Add-support-for-no-reset-virtio-PCI-PM.patch
 FROMLIST-rust-don-t-select-CONSTRUCTORS.patch
 FROMLIST-rust-add-flags-for-shadow-call-stack-sanitizer.patch
+UPSTREAM-libbpf-Call-memfd_create-syscall-directly.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 ANDROID-binder-fold-common-setup-of-node_prio.patch
@@ -213,5 +214,4 @@ NOUPSTREAM-ANDROID-gki_defconfigs.patch
 ANDROID-tools-Miscellaneous.patch
 _____ANNOTATION-remove-ANNOTATIONS-file_____.patch
 FIXME-dma-buf-Revert-this-diff-from-android-mainline.patch
-fixup-NOUPSTREAM-ANDROID-scsi-SCSI-UFS-Exports.patch
 FIXME-Remove-ufshcd_auto_hibern8_enable-prototype-from-android-mainline.patch

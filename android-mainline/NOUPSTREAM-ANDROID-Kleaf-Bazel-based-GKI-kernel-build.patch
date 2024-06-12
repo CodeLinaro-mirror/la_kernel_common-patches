@@ -22,11 +22,11 @@ Change-Id: I2f06b2b79dbcbf197cb23d68b3c2f6786191e19d
 Signed-off-by: Matthias Maennich <maennich@google.com>
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
- BUILD.bazel | 2436 +++++++++++++++++++++++++++++++++++++++++++++++++++
+ BUILD.bazel | 2446 +++++++++++++++++++++++++++++++++++++++++++++++++++
  Makefile    |    4 +
  abi.bzl     |  136 +++
  modules.bzl |  131 +++
- 4 files changed, 2707 insertions(+)
+ 4 files changed, 2717 insertions(+)
  create mode 100644 BUILD.bazel
  create mode 100644 abi.bzl
  create mode 100644 modules.bzl
@@ -35,7 +35,7 @@ diff --git a/BUILD.bazel b/BUILD.bazel
 new file mode 100644
 --- /dev/null
 +++ b/BUILD.bazel
-@@ -0,0 +1,2436 @@
+@@ -0,0 +1,2446 @@
 +# SPDX-License-Identifier: GPL-2.0
 +# Copyright (C) 2021 The Android Open Source Project
 +
@@ -280,11 +280,14 @@ new file mode 100644
 +    "drivers/extcon/extcon-usb-gpio.ko",
 +    "drivers/firmware/qcom/qcom-scm.ko",
 +    "drivers/gpio/gpio-wcd934x.ko",
++    "drivers/gpu/drm/bridge/aux-bridge.ko",
++    "drivers/gpu/drm/bridge/aux-hpd-bridge.ko",
 +    "drivers/gpu/drm/bridge/display-connector.ko",
 +    "drivers/gpu/drm/bridge/lontium-lt9611.ko",
 +    "drivers/gpu/drm/bridge/lontium-lt9611uxc.ko",
 +    "drivers/gpu/drm/display/drm_display_helper.ko",
 +    "drivers/gpu/drm/display/drm_dp_aux_bus.ko",
++    "drivers/gpu/drm/drm_exec.ko",
 +    "drivers/gpu/drm/msm/msm.ko",
 +    "drivers/gpu/drm/scheduler/gpu-sched.ko",
 +    "drivers/hwspinlock/qcom_hwspinlock.ko",
@@ -1527,9 +1530,16 @@ new file mode 100644
 +cc_library(
 +    name = "kselftest_mm_vm_util",
 +    srcs = ["tools/testing/selftests/mm/vm_util.c"],
-+    hdrs = ["tools/testing/selftests/mm/vm_util.h"],
++    hdrs = [
++        "include/uapi/linux/fs.h",
++        "tools/testing/selftests/mm/vm_util.h",
++    ],
 +    copts = [
 +        "-D_GNU_SOURCE",
++    ],
++    includes = [
++        "include/uapi/",
++        "tools/testing/selftests",
 +    ],
 +    visibility = ["//visibility:private"],
 +    deps = [

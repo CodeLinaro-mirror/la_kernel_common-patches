@@ -21,11 +21,11 @@ Signed-off-by: Lee Jones <lee.jones@linaro.org>
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  init/Kconfig          |   2 +
- init/Kconfig.gki      | 293 ++++++++++++++++++++++++++++++++++++++++++
+ init/Kconfig.gki      | 294 ++++++++++++++++++++++++++++++++++++++++++
  net/xfrm/xfrm_algo.c  |   2 +-
  net/xfrm/xfrm_state.c |   2 +-
  net/xfrm/xfrm_user.c  |   2 +-
- 5 files changed, 298 insertions(+), 3 deletions(-)
+ 5 files changed, 299 insertions(+), 3 deletions(-)
  create mode 100644 init/Kconfig.gki
 
 diff --git a/init/Kconfig b/init/Kconfig
@@ -41,7 +41,7 @@ diff --git a/init/Kconfig.gki b/init/Kconfig.gki
 new file mode 100644
 --- /dev/null
 +++ b/init/Kconfig.gki
-@@ -0,0 +1,293 @@
+@@ -0,0 +1,294 @@
 +config GKI_HIDDEN_DRM_CONFIGS
 +	bool "Hidden DRM configs needed for GKI"
 +	select DRM_KMS_HELPER if (HAS_IOMEM && DRM)
@@ -168,6 +168,7 @@ new file mode 100644
 +config GKI_HIDDEN_VIRTUAL_CONFIGS
 +	bool "Hidden Virtual configs needed for GKI"
 +	select HVC_DRIVER
++	select DIMLIB
 +	help
 +	  Dummy config option used to enable hidden virtual device configs.
 +	  These are normally selected implicitly when a module
