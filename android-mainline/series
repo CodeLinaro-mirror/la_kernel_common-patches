@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream ed6c23b17547 Linux mm-hotfixes-stable-2024-01-12-16-52-8852-ged6c23b17547
-# Matches android-mainline 849c5e00b910 ("Merge ed6c23b17547 ("Merge tag 'pinctrl-v6.8-1' of git://git.kernel.org/pub/scm/linux/kernel/git/linusw/linux-pinctrl") into android-mainline")
+# Applies onto upstream a3f4a07b5027 Linux mm-hotfixes-stable-2024-01-12-16-52-8868-ga3f4a07b5027
+# Matches android-mainline 7397d3698f96 ("Merge a3f4a07b5027 ("Merge tag 'i3c/for-6.8' of git://git.kernel.org/pub/scm/linux/kernel/git/i3c/linux") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
