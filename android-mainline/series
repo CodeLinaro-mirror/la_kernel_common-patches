@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 0c6bc3725592 Linux mm-hotfixes-stable-2024-01-12-16-52-8221-g0c6bc3725592
-# Matches android-mainline b1dacbb15792 ("ANDROID: Fix spelling/wording in coverage doc.")
+# Applies onto upstream e88481f74fee Linux mm-hotfixes-stable-2024-01-12-16-52-8605-ge88481f74fee
+# Matches android-mainline 66fd9f6e518e ("Merge e88481f74fee ("Merge tag 'rproc-v6.8' of git://git.kernel.org/pub/scm/linux/kernel/git/remoteproc/linux") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
