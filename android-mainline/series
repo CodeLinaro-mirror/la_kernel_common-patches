@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream e1aa9df440186 Linux mm-hotfixes-stable-2024-01-12-16-52-8990-ge1aa9df440186
-# Matches android-mainline f98163de33c67 ("Merge e1aa9df44018 ("Merge tag 'pci-v6.8-changes' of git://git.kernel.org/pub/scm/linux/kernel/git/pci/pci") into android-mainline")
+# Applies onto upstream 296455ade1fdc Linux mm-hotfixes-stable-2024-01-12-16-52-9348-g296455ade1fdc
+# Matches android-mainline 3de52a531e0d5 ("Merge 296455ade1fd ("Merge tag 'char-misc-6.8-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/gregkh/char-misc") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
