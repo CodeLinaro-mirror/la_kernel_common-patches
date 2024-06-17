@@ -35,7 +35,7 @@ diff --git a/drivers/base/arch_topology.c b/drivers/base/arch_topology.c
  
  /**
   * topology_update_thermal_pressure() - Update thermal pressure for CPUs
-@@ -245,6 +246,8 @@ static int register_cpu_capacity_sysctl(void)
+@@ -259,6 +260,8 @@ static int register_cpu_capacity_sysctl(void)
  subsys_initcall(register_cpu_capacity_sysctl);
  
  static int update_topology;
@@ -44,7 +44,7 @@ diff --git a/drivers/base/arch_topology.c b/drivers/base/arch_topology.c
  
  int topology_update_cpu_topology(void)
  {
-@@ -259,6 +262,7 @@ static void update_topology_flags_workfn(struct work_struct *work)
+@@ -273,6 +276,7 @@ static void update_topology_flags_workfn(struct work_struct *work)
  {
  	update_topology = 1;
  	rebuild_sched_domains();

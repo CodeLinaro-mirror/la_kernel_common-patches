@@ -188,7 +188,7 @@ diff --git a/drivers/base/arch_topology.c b/drivers/base/arch_topology.c
  }
  EXPORT_SYMBOL_GPL(topology_update_thermal_pressure);
  
-@@ -253,6 +259,7 @@ static void update_topology_flags_workfn(struct work_struct *work)
+@@ -267,6 +273,7 @@ static void update_topology_flags_workfn(struct work_struct *work)
  {
  	update_topology = 1;
  	rebuild_sched_domains();

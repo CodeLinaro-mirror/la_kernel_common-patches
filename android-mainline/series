@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 296455ade1fdc Linux mm-hotfixes-stable-2024-01-12-16-52-9348-g296455ade1fdc
-# Matches android-mainline b8ed6629a340b ("Revert "mei: rework Kconfig dependencies"")
+# Applies onto upstream e38f734add21d Linux mm-hotfixes-stable-2024-01-12-16-52-9588-ge38f734add21d
+# Matches android-mainline 26c3fa82859ba ("Merge e38f734add21 ("Merge tag 'staging-6.8-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/gregkh/staging") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
