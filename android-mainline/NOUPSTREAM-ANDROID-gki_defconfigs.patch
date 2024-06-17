@@ -24,13 +24,13 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  arch/arm64/configs/16k_gki.fragment     |   3 +
  arch/arm64/configs/crashdump_defconfig  |  81 +++
  arch/arm64/configs/db845c_gki.fragment  |  14 +-
- arch/arm64/configs/gki_defconfig        | 719 ++++++++++++++++++++++++
+ arch/arm64/configs/gki_defconfig        | 721 ++++++++++++++++++++++++
  arch/arm64/configs/microdroid_defconfig | 216 +++++++
- arch/riscv/configs/gki_defconfig        | 655 +++++++++++++++++++++
+ arch/riscv/configs/gki_defconfig        | 657 +++++++++++++++++++++
  arch/x86/configs/crashdump_defconfig    |  87 +++
- arch/x86/configs/gki_defconfig          | 667 ++++++++++++++++++++++
+ arch/x86/configs/gki_defconfig          | 669 ++++++++++++++++++++++
  arch/x86/configs/microdroid_defconfig   | 290 ++++++++++
- 9 files changed, 2729 insertions(+), 3 deletions(-)
+ 9 files changed, 2735 insertions(+), 3 deletions(-)
  create mode 100644 arch/arm64/configs/16k_gki.fragment
  create mode 100644 arch/arm64/configs/crashdump_defconfig
  create mode 100644 arch/arm64/configs/gki_defconfig
@@ -194,7 +194,7 @@ diff --git a/arch/arm64/configs/gki_defconfig b/arch/arm64/configs/gki_defconfig
 new file mode 100644
 --- /dev/null
 +++ b/arch/arm64/configs/gki_defconfig
-@@ -0,0 +1,719 @@
+@@ -0,0 +1,721 @@
 +CONFIG_UAPI_HEADER_TEST=y
 +CONFIG_AUDIT=y
 +CONFIG_NO_HZ=y
@@ -278,6 +278,8 @@ new file mode 100644
 +CONFIG_JUMP_LABEL=y
 +CONFIG_SHADOW_CALL_STACK=y
 +CONFIG_CFI_CLANG=y
++CONFIG_ARCH_MMAP_RND_BITS=18
++CONFIG_ARCH_MMAP_RND_COMPAT_BITS=11
 +CONFIG_MODULES=y
 +CONFIG_MODULE_UNLOAD=y
 +CONFIG_MODVERSIONS=y
@@ -1139,7 +1141,7 @@ diff --git a/arch/riscv/configs/gki_defconfig b/arch/riscv/configs/gki_defconfig
 new file mode 100644
 --- /dev/null
 +++ b/arch/riscv/configs/gki_defconfig
-@@ -0,0 +1,655 @@
+@@ -0,0 +1,657 @@
 +CONFIG_AUDIT=y
 +CONFIG_NO_HZ=y
 +CONFIG_HIGH_RES_TIMERS=y
@@ -1208,6 +1210,8 @@ new file mode 100644
 +CONFIG_JUMP_LABEL=y
 +CONFIG_SHADOW_CALL_STACK=y
 +CONFIG_CFI_CLANG=y
++CONFIG_ARCH_MMAP_RND_BITS=18
++CONFIG_ARCH_MMAP_RND_COMPAT_BITS=8
 +CONFIG_MODULES=y
 +CONFIG_MODULE_UNLOAD=y
 +CONFIG_MODVERSIONS=y
@@ -1891,7 +1895,7 @@ diff --git a/arch/x86/configs/gki_defconfig b/arch/x86/configs/gki_defconfig
 new file mode 100644
 --- /dev/null
 +++ b/arch/x86/configs/gki_defconfig
-@@ -0,0 +1,667 @@
+@@ -0,0 +1,669 @@
 +CONFIG_UAPI_HEADER_TEST=y
 +CONFIG_KERNEL_LZ4=y
 +CONFIG_AUDIT=y
@@ -1972,6 +1976,8 @@ new file mode 100644
 +CONFIG_KPROBES=y
 +CONFIG_JUMP_LABEL=y
 +CONFIG_CFI_CLANG=y
++CONFIG_ARCH_MMAP_RND_BITS=28
++CONFIG_ARCH_MMAP_RND_COMPAT_BITS=8
 +CONFIG_MODULES=y
 +CONFIG_MODULE_UNLOAD=y
 +CONFIG_MODVERSIONS=y

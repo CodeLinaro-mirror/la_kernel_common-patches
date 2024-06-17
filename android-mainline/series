@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream d1bba17e20d51 Linux v6.8-rc1-321-gd1bba17e20d51
-# Matches android-mainline cc0a229b61179 ("Merge d1bba17e20d5 ("Merge tag '6.8-rc1-smb3-client-fixes' of git://git.samba.org/sfrench/cifs-2.6") into android-mainline")
+# Matches android-mainline 2cfc63c17a8c7 ("ANDROID: gki_defconfig: Re-align defconfigs with saveconfig after latest merge")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
