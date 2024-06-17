@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 97ec9715a84e6 Linux v6.8-72-g97ec9715a84e6
-# Matches android-mainline a5ed8b92e9f63 ("ANDROID: riscv64: Enable RISCV_EFFICIENT_UNALIGNED_ACCESS")
+# Applies onto upstream 7ea65c89d864f Linux v6.8-146-g7ea65c89d864f
+# Matches android-mainline dcfb11aad2b4f ("Merge 7ea65c89d864 ("Merge tag 'vfs-6.9.misc' of git://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -206,3 +206,4 @@ _____ANNOTATION-remove-ANNOTATIONS-file_____.patch
 FIXME-dma-buf-Revert-this-diff-from-android-mainline.patch
 FIXME-Remove-ufshcd_auto_hibern8_enable-prototype-from-android-mainline.patch
 FIXME-ANDROID-mm-huge_memory-Remove-superfluous-sanity-checks.patch
+Reapply-power-supply-Fix-indentation-and-some-other-warnings.patch
