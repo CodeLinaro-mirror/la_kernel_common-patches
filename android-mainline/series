@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream e8f897f4afef0 Linux v6.8
-# Matches android-mainline 830a3b57edc68 ("FROMLIST: selftests/mm: include strings.h for ffsl")
+# Applies onto upstream 97ec9715a84e6 Linux v6.8-72-g97ec9715a84e6
+# Matches android-mainline 6280546f68b30 ("Merge 97ec9715a84e ("Merge tag 'linux_kselftest-kunit-6.9-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/shuah/linux-kselftest") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -211,5 +211,3 @@ _____ANNOTATION-remove-ANNOTATIONS-file_____.patch
 FIXME-dma-buf-Revert-this-diff-from-android-mainline.patch
 FIXME-Remove-ufshcd_auto_hibern8_enable-prototype-from-android-mainline.patch
 FIXME-ANDROID-mm-huge_memory-Remove-superfluous-sanity-checks.patch
-Bazel.patch
-build.config.patch

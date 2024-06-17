@@ -22,11 +22,11 @@ Change-Id: I2f06b2b79dbcbf197cb23d68b3c2f6786191e19d
 Signed-off-by: Matthias Maennich <maennich@google.com>
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
- BUILD.bazel | 2457 +++++++++++++++++++++++++++++++++++++++++++++++++++
+ BUILD.bazel | 2496 +++++++++++++++++++++++++++++++++++++++++++++++++++
  Makefile    |    4 +
  abi.bzl     |  136 +++
  modules.bzl |  131 +++
- 4 files changed, 2728 insertions(+)
+ 4 files changed, 2767 insertions(+)
  create mode 100644 BUILD.bazel
  create mode 100644 abi.bzl
  create mode 100644 modules.bzl
@@ -35,7 +35,7 @@ diff --git a/BUILD.bazel b/BUILD.bazel
 new file mode 100644
 --- /dev/null
 +++ b/BUILD.bazel
-@@ -0,0 +1,2457 @@
+@@ -0,0 +1,2496 @@
 +# SPDX-License-Identifier: GPL-2.0
 +# Copyright (C) 2021 The Android Open Source Project
 +
@@ -260,19 +260,29 @@ new file mode 100644
 +    "drivers/base/regmap/regmap-sdw.ko",
 +    "drivers/base/regmap/regmap-slimbus.ko",
 +    "drivers/bus/mhi/host/mhi.ko",
++    "drivers/clk/qcom/camcc-sm8550.ko",
 +    "drivers/clk/qcom/clk-qcom.ko",
 +    "drivers/clk/qcom/clk-rpmh.ko",
 +    "drivers/clk/qcom/clk-spmi-pmic-div.ko",
 +    "drivers/clk/qcom/dispcc-sdm845.ko",
 +    "drivers/clk/qcom/dispcc-sm8250.ko",
++    "drivers/clk/qcom/dispcc-sm8550.ko",
++    "drivers/clk/qcom/dispcc-sm8650.ko",
 +    "drivers/clk/qcom/gcc-sdm845.ko",
 +    "drivers/clk/qcom/gcc-sm8250.ko",
 +    "drivers/clk/qcom/gcc-sm8450.ko",
++    "drivers/clk/qcom/gcc-sm8550.ko",
++    "drivers/clk/qcom/gcc-sm8650.ko",
 +    "drivers/clk/qcom/gpucc-sdm845.ko",
 +    "drivers/clk/qcom/gpucc-sm8250.ko",
++    "drivers/clk/qcom/gpucc-sm8550.ko",
++    "drivers/clk/qcom/gpucc-sm8650.ko",
 +    "drivers/clk/qcom/lpass-gfm-sm8250.ko",
++    "drivers/clk/qcom/tcsrcc-sm8550.ko",
++    "drivers/clk/qcom/tcsrcc-sm8650.ko",
 +    "drivers/clk/qcom/videocc-sdm845.ko",
 +    "drivers/clk/qcom/videocc-sm8250.ko",
++    "drivers/clk/qcom/videocc-sm8550.ko",
 +    "drivers/cpufreq/qcom-cpufreq-hw.ko",
 +    "drivers/dma-buf/heaps/system_heap.ko",
 +    "drivers/dma/qcom/bam_dma.ko",
@@ -289,6 +299,7 @@ new file mode 100644
 +    "drivers/gpu/drm/display/drm_dp_aux_bus.ko",
 +    "drivers/gpu/drm/drm_exec.ko",
 +    "drivers/gpu/drm/msm/msm.ko",
++    "drivers/gpu/drm/panel/panel-visionox-vtdr6130.ko",
 +    "drivers/gpu/drm/scheduler/gpu-sched.ko",
 +    "drivers/hwspinlock/qcom_hwspinlock.ko",
 +    "drivers/i2c/busses/i2c-designware-core.ko",
@@ -308,6 +319,8 @@ new file mode 100644
 +    "drivers/interconnect/qcom/qnoc-sdm845.ko",
 +    "drivers/interconnect/qcom/qnoc-sm8250.ko",
 +    "drivers/interconnect/qcom/qnoc-sm8450.ko",
++    "drivers/interconnect/qcom/qnoc-sm8550.ko",
++    "drivers/interconnect/qcom/qnoc-sm8650.ko",
 +    "drivers/iommu/arm/arm-smmu/arm_smmu.ko",
 +    "drivers/irqchip/qcom-pdc.ko",
 +    "drivers/leds/rgb/leds-qcom-lpg.ko",
@@ -329,13 +342,16 @@ new file mode 100644
 +    "drivers/net/wireless/ath/ath11k/ath11k.ko",
 +    "drivers/net/wireless/ath/ath11k/ath11k_ahb.ko",
 +    "drivers/net/wireless/ath/ath11k/ath11k_pci.ko",
++    "drivers/net/wireless/ath/ath12k/ath12k.ko",
 +    "drivers/nvmem/nvmem_qfprom.ko",
++    "drivers/phy/qualcomm/phy-qcom-eusb2-repeater.ko",
 +    "drivers/phy/qualcomm/phy-qcom-qmp-combo.ko",
 +    "drivers/phy/qualcomm/phy-qcom-qmp-pcie.ko",
 +    "drivers/phy/qualcomm/phy-qcom-qmp-pcie-msm8996.ko",
 +    "drivers/phy/qualcomm/phy-qcom-qmp-ufs.ko",
 +    "drivers/phy/qualcomm/phy-qcom-qmp-usb.ko",
 +    "drivers/phy/qualcomm/phy-qcom-qusb2.ko",
++    "drivers/phy/qualcomm/phy-qcom-snps-eusb2.ko",
 +    "drivers/phy/qualcomm/phy-qcom-snps-femto-v2.ko",
 +    "drivers/phy/qualcomm/phy-qcom-usb-hs.ko",
 +    "drivers/pinctrl/qcom/pinctrl-lpass-lpi.ko",
@@ -344,6 +360,10 @@ new file mode 100644
 +    "drivers/pinctrl/qcom/pinctrl-sm8250.ko",
 +    "drivers/pinctrl/qcom/pinctrl-sm8250-lpass-lpi.ko",
 +    "drivers/pinctrl/qcom/pinctrl-sm8450.ko",
++    "drivers/pinctrl/qcom/pinctrl-sm8550.ko",
++    "drivers/pinctrl/qcom/pinctrl-sm8550-lpass-lpi.ko",
++    "drivers/pinctrl/qcom/pinctrl-sm8650.ko",
++    "drivers/pinctrl/qcom/pinctrl-sm8650-lpass-lpi.ko",
 +    "drivers/pinctrl/qcom/pinctrl-spmi-gpio.ko",
 +    "drivers/pinctrl/qcom/pinctrl-spmi-mpp.ko",
 +    "drivers/pmdomain/qcom/cpr.ko",
@@ -351,6 +371,7 @@ new file mode 100644
 +    "drivers/power/reset/qcom-pon.ko",
 +    "drivers/power/reset/reboot-mode.ko",
 +    "drivers/power/reset/syscon-reboot-mode.ko",
++    "drivers/power/supply/qcom_battmgr.ko",
 +    "drivers/regulator/gpio-regulator.ko",
 +    "drivers/regulator/qcom-rpmh-regulator.ko",
 +    "drivers/regulator/qcom_spmi-regulator.ko",
@@ -378,6 +399,8 @@ new file mode 100644
 +    "drivers/soc/qcom/llcc-qcom.ko",
 +    "drivers/soc/qcom/mdt_loader.ko",
 +    "drivers/soc/qcom/pdr_interface.ko",
++    "drivers/soc/qcom/pmic_glink.ko",
++    "drivers/soc/qcom/pmic_glink_altmode.ko",
 +    "drivers/soc/qcom/qcom_aoss.ko",
 +    "drivers/soc/qcom/qcom_ice.ko",
 +    "drivers/soc/qcom/qcom_rpmh.ko",
@@ -405,7 +428,9 @@ new file mode 100644
 +    "drivers/usb/host/ohci-hcd.ko",
 +    "drivers/usb/host/ohci-pci.ko",
 +    "drivers/usb/host/ohci-platform.ko",
++    "drivers/usb/typec/mux/fsa4480.ko",
 +    "drivers/usb/typec/mux/nb7vpq904m.ko",
++    "drivers/usb/typec/mux/wcd939x-usbss.ko",
 +    "drivers/usb/typec/tcpm/qcom/qcom_pmic_tcpm.ko",
 +    "net/qrtr/qrtr.ko",
 +    "net/qrtr/qrtr-mhi.ko",
@@ -423,6 +448,8 @@ new file mode 100644
 +    "sound/soc/codecs/snd-soc-wcd-mbhc.ko",
 +    "sound/soc/codecs/snd-soc-wcd9335.ko",
 +    "sound/soc/codecs/snd-soc-wcd934x.ko",
++    "sound/soc/codecs/snd-soc-wcd938x.ko",
++    "sound/soc/codecs/snd-soc-wcd938x-sdw.ko",
 +    "sound/soc/codecs/snd-soc-wsa881x.ko",
 +    "sound/soc/qcom/qdsp6/q6adm.ko",
 +    "sound/soc/qcom/qdsp6/q6afe.ko",
@@ -456,15 +483,21 @@ new file mode 100644
 +        "arch/arm64/boot/dts/qcom/qrb5165-rb5.dtb",
 +        "arch/arm64/boot/dts/qcom/sdm845-db845c.dtb",
 +        "arch/arm64/boot/dts/qcom/sm8450-qrd.dtb",
++        "arch/arm64/boot/dts/qcom/sm8550-hdk.dtb",
++        "arch/arm64/boot/dts/qcom/sm8550-qrd.dtb",
++        "arch/arm64/boot/dts/qcom/sm8650-qrd.dtb",
 +    ],
 +    # Enable mixed build.
 +    base_kernel = ":kernel_aarch64",
 +    build_config = "build.config.db845c",
 +    make_goals = [
 +        "modules",
-+        "qcom/sdm845-db845c.dtb",
 +        "qcom/qrb5165-rb5.dtb",
++        "qcom/sdm845-db845c.dtb",
 +        "qcom/sm8450-qrd.dtb",
++        "qcom/sm8550-hdk.dtb",
++        "qcom/sm8550-qrd.dtb",
++        "qcom/sm8650-qrd.dtb",
 +    ],
 +    module_outs = _DB845C_MODULE_OUTS + _DB845C_WATCHDOG_MODULE_OUTS,
 +    strip_modules = True,
@@ -477,15 +510,21 @@ new file mode 100644
 +        "arch/arm64/boot/dts/qcom/qrb5165-rb5.dtb",
 +        "arch/arm64/boot/dts/qcom/sdm845-db845c.dtb",
 +        "arch/arm64/boot/dts/qcom/sm8450-qrd.dtb",
++        "arch/arm64/boot/dts/qcom/sm8550-hdk.dtb",
++        "arch/arm64/boot/dts/qcom/sm8550-qrd.dtb",
++        "arch/arm64/boot/dts/qcom/sm8650-qrd.dtb",
 +    ],
 +    # Enable mixed build.
 +    base_kernel = ":kernel_aarch64",
 +    build_config = "build.config.db845c",
 +    make_goals = [
 +        "modules",
-+        "qcom/sdm845-db845c.dtb",
 +        "qcom/qrb5165-rb5.dtb",
++        "qcom/sdm845-db845c.dtb",
 +        "qcom/sm8450-qrd.dtb",
++        "qcom/sm8550-hdk.dtb",
++        "qcom/sm8550-qrd.dtb",
++        "qcom/sm8650-qrd.dtb",
 +    ],
 +    module_outs = _DB845C_MODULE_OUTS,
 +    strip_modules = True,
