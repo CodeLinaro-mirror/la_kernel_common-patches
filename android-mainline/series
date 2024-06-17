@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream e8f897f4afef0 Linux v6.8
-# Matches android-mainline b61b6f74f9055 ("Merge e8f897f4afef ("Linux 6.8") into android-mainline")
+# Matches android-mainline 830a3b57edc68 ("FROMLIST: selftests/mm: include strings.h for ffsl")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -44,6 +44,8 @@ ANDROID-fs-Move-iocb_to_rw_flags-to-fuse-passthrough.patch
 FROMLIST-rust-don-t-select-CONSTRUCTORS.patch
 FROMLIST-rust-add-flags-for-shadow-call-stack-sanitizer.patch
 UPSTREAM-libbpf-Call-memfd_create-syscall-directly.patch
+UPSTREAM-arm64-dts-qcom-sm8550-add-support-for-the-SM8550-HDK-board.patch
+FROMLIST-selftests-mm-include-strings.h-for-ffsl.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 ANDROID-binder-fold-common-setup-of-node_prio.patch
@@ -198,9 +200,6 @@ ANDROID-kbuild-add-Kconfig-support-for-external-modules.patch
 ANDROID-kbuild-add-support-for-compiling-external-device-trees.patch
 REVISIT-ANDROID-extract-cert-omit-PKCS-11-support-if-building-against-BoringSSL.patch
 Revert-kbuild-Only-default-to-Werror-if-COMPILE_TEST.patch
-NOUPSTREAM-ANDROID-GKI-Supply-Amlogic-SoCs-Config-Fragment-everything-as-modules.patch
-NOUPSTREAM-ANDROID-GKI-Supply-Qualcomm-DragonBoard-845c-Config-Fragment.patch
-NOUPSTREAM-ANDROID-GKI-Supply-RockPi-4-Config-Fragment.patch
 NOUPSTREAM-ANDROID-README.md.patch
 NOUPSTREAM-ANDROID-TEST_MAPPING.patch
 NOUPSTREAM-ANDROID-OWNERS.patch
@@ -211,4 +210,6 @@ ANDROID-tools-Miscellaneous.patch
 _____ANNOTATION-remove-ANNOTATIONS-file_____.patch
 FIXME-dma-buf-Revert-this-diff-from-android-mainline.patch
 FIXME-Remove-ufshcd_auto_hibern8_enable-prototype-from-android-mainline.patch
-ANDROID-mm-huge_memory-Remove-superfluous-sanity-checks.patch
+FIXME-ANDROID-mm-huge_memory-Remove-superfluous-sanity-checks.patch
+Bazel.patch
+build.config.patch

@@ -22,11 +22,11 @@ Change-Id: I2f06b2b79dbcbf197cb23d68b3c2f6786191e19d
 Signed-off-by: Matthias Maennich <maennich@google.com>
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
- BUILD.bazel | 2446 +++++++++++++++++++++++++++++++++++++++++++++++++++
+ BUILD.bazel | 2457 +++++++++++++++++++++++++++++++++++++++++++++++++++
  Makefile    |    4 +
  abi.bzl     |  136 +++
  modules.bzl |  131 +++
- 4 files changed, 2717 insertions(+)
+ 4 files changed, 2728 insertions(+)
  create mode 100644 BUILD.bazel
  create mode 100644 abi.bzl
  create mode 100644 modules.bzl
@@ -35,7 +35,7 @@ diff --git a/BUILD.bazel b/BUILD.bazel
 new file mode 100644
 --- /dev/null
 +++ b/BUILD.bazel
-@@ -0,0 +1,2446 @@
+@@ -0,0 +1,2457 @@
 +# SPDX-License-Identifier: GPL-2.0
 +# Copyright (C) 2021 The Android Open Source Project
 +
@@ -1446,6 +1446,7 @@ new file mode 100644
 +    visibility = ["//visibility:private"],
 +    deps = [
 +        ":kselftest_headers_lib",
++        ":kselftest_mm_vm_util",
 +        "@libcap",
 +    ],
 +)
@@ -2481,6 +2482,16 @@ new file mode 100644
 +    data = [":tests_zip_arm64"],
 +    dist_dir = "out/tests_arm64/dist",
 +    flat = True,
++)
++
++_TEST_MAPPINGS = glob(["**/TEST_MAPPING"])
++
++pkg_files(
++    name = "test_mappings",
++    srcs = _TEST_MAPPINGS,
++    prefix = package_name(),
++    renames = {file: file for file in _TEST_MAPPINGS},
++    visibility = ["//kernel/tests/test_mappings:__pkg__"],
 +)
 diff --git a/Makefile b/Makefile
 --- a/Makefile
