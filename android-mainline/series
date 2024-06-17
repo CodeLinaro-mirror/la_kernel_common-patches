@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 296455ade1fdc Linux mm-hotfixes-stable-2024-01-12-16-52-9348-g296455ade1fdc
-# Matches android-mainline 3de52a531e0d5 ("Merge 296455ade1fd ("Merge tag 'char-misc-6.8-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/gregkh/char-misc") into android-mainline")
+# Matches android-mainline b8ed6629a340b ("Revert "mei: rework Kconfig dependencies"")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -11,6 +11,7 @@ Revert-of-unittest-Disable-new-dtc-node_name_vs_property_name-and-interrupt_map-
 Revert-staging-remove-ashmem.patch
 Revert-usb-typec-tcpm-fix-cc-role-at-port-reset.patch
 Revert-ALSA-hda-cirrus_scodec-Add-KUnit-test.patch
+Revert-mei-rework-Kconfig-dependencies.patch
 ANDROID-Revert-perf-core-Use-static_call-to-optimize-perf_guest_info_callbacks.patch
 ANDROID-Revert-io_uring-remove-the-mode-variable-in-io_file_get_flags.patch
 ANDROID-Revert-io_uring-remove-__io_file_supports_nowait.patch
