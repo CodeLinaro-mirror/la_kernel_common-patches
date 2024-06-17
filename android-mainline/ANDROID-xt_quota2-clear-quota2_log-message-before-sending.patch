@@ -14,13 +14,13 @@ Signed-off-by: Todd Kjos <tkjos@google.com>
 Change-Id: Ic9f34aaa2593809b375fc649b74567190c99dc62
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
- net/netfilter/xt_quota2.c | 9 +--------
- 1 file changed, 1 insertion(+), 8 deletions(-)
+ net/netfilter/xt_quota2.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/net/netfilter/xt_quota2.c b/net/netfilter/xt_quota2.c
 --- a/net/netfilter/xt_quota2.c
 +++ b/net/netfilter/xt_quota2.c
-@@ -106,23 +106,16 @@ static void quota2_log(unsigned int hooknum,
+@@ -106,9 +106,9 @@ static void quota2_log(unsigned int hooknum,
  		return;
  	}
  	pm = nlmsg_data(nlh);
@@ -31,17 +31,3 @@ diff --git a/net/netfilter/xt_quota2.c b/net/netfilter/xt_quota2.c
  	pm->hook = hooknum;
  	if (prefix != NULL)
  		strlcpy(pm->prefix, prefix, sizeof(pm->prefix));
--	else
--		*(pm->prefix) = '\0';
- 	if (in)
- 		strlcpy(pm->indev_name, in->name, sizeof(pm->indev_name));
--	else
--		pm->indev_name[0] = '\0';
--
- 	if (out)
- 		strlcpy(pm->outdev_name, out->name, sizeof(pm->outdev_name));
--	else
--		pm->outdev_name[0] = '\0';
- 
- 	NETLINK_CB(log_skb).dst_group = 1;
- 	pr_debug("throwing 1 packets to netlink group 1\n");

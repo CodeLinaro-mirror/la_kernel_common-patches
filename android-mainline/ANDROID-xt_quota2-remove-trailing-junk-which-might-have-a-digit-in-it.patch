@@ -25,7 +25,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 diff --git a/net/netfilter/xt_quota2.c b/net/netfilter/xt_quota2.c
 --- a/net/netfilter/xt_quota2.c
 +++ b/net/netfilter/xt_quota2.c
-@@ -162,6 +162,8 @@ static ssize_t quota_proc_write(struct file *file, const char __user *input,
+@@ -155,6 +155,8 @@ static ssize_t quota_proc_write(struct file *file, const char __user *input,
  	if (copy_from_user(buf, input, size) != 0)
  		return -EFAULT;
  	buf[sizeof(buf)-1] = '\0';
