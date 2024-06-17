@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 8c94ccc7cd691 Linux mm-hotfixes-stable-2024-01-12-16-52-9960-g8c94ccc7cd691
-# Matches android-mainline 20039e646de33 ("ANDROID: debug_kinfo: Replace strlcpy() with compatible and safer variant strscpy()")
+# Applies onto upstream 3cb9871f8160a Linux v6.8-rc1-51-g3cb9871f8160a
+# Matches android-mainline 6fe236d7fa3a6 ("Merge 3cb9871f8160 ("Merge tag 'urgent-rcu.2024.01.24a' of https://github.com/neeraju/linux") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -45,7 +45,6 @@ FROMLIST-kheaders-dereferences-the-source-tree.patch
 FROMLIST-Revert-fuse-Apply-flags2-only-when-userspace-set-the-FUSE_INIT_EXT.patch
 ANDROID-fs-Move-iocb_to_rw_flags-to-fuse-passthrough.patch
 UPSTREAM-mm-huge_memory-don-t-force-huge-page-alignment-on-32-bit.patch
-UPSTREAM-virtio-Add-support-for-no-reset-virtio-PCI-PM.patch
 FROMLIST-rust-don-t-select-CONSTRUCTORS.patch
 FROMLIST-rust-add-flags-for-shadow-call-stack-sanitizer.patch
 UPSTREAM-libbpf-Call-memfd_create-syscall-directly.patch

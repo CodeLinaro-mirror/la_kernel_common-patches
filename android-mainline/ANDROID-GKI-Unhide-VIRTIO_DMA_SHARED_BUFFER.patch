@@ -20,7 +20,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 diff --git a/drivers/virtio/Kconfig b/drivers/virtio/Kconfig
 --- a/drivers/virtio/Kconfig
 +++ b/drivers/virtio/Kconfig
-@@ -167,7 +167,7 @@ config VIRTIO_MMIO_CMDLINE_DEVICES
+@@ -172,7 +172,7 @@ config VIRTIO_MMIO_CMDLINE_DEVICES
  	 If unsure, say 'N'.
  
  config VIRTIO_DMA_SHARED_BUFFER

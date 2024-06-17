@@ -23,7 +23,7 @@ diff --git a/arch/arm64/mm/dma-mapping.c b/arch/arm64/mm/dma-mapping.c
 +++ b/arch/arm64/mm/dma-mapping.c
 @@ -61,7 +61,7 @@ void arch_setup_dma_ops(struct device *dev, u64 dma_base, u64 size,
  	dev->dma_coherent = coherent;
- 	if (iommu) {
+ 	if (device_iommu_mapped(dev)) {
  		iommu_setup_dma_ops(dev, dma_base, dma_base + size - 1);
 -		trace_android_vh_iommu_setup_dma_ops(dev, dma_base, dma_base + size - 1);
 +		trace_android_rvh_iommu_setup_dma_ops(dev, dma_base, dma_base + size - 1);

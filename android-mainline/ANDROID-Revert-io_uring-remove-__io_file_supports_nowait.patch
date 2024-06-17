@@ -25,7 +25,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 diff --git a/io_uring/io_uring.c b/io_uring/io_uring.c
 --- a/io_uring/io_uring.c
 +++ b/io_uring/io_uring.c
-@@ -1742,6 +1742,19 @@ static void io_iopoll_req_issued(struct io_kiocb *req, unsigned int issue_flags)
+@@ -1768,6 +1768,19 @@ static void io_iopoll_req_issued(struct io_kiocb *req, unsigned int issue_flags)
  	}
  }
  
@@ -45,7 +45,7 @@ diff --git a/io_uring/io_uring.c b/io_uring/io_uring.c
  unsigned int io_file_get_flags(struct file *file)
  {
  	umode_t mode = file_inode(file)->i_mode;
-@@ -1749,7 +1762,7 @@ unsigned int io_file_get_flags(struct file *file)
+@@ -1775,7 +1788,7 @@ unsigned int io_file_get_flags(struct file *file)
  
  	if (S_ISREG(mode))
  		res |= REQ_F_ISREG;

@@ -30,4 +30,4 @@ diff --git a/net/netfilter/xt_quota2.c b/net/netfilter/xt_quota2.c
 -	pm->data_len = 0;
  	pm->hook = hooknum;
  	if (prefix != NULL)
- 		strlcpy(pm->prefix, prefix, sizeof(pm->prefix));
+ 		strscpy(pm->prefix, prefix, sizeof(pm->prefix));
