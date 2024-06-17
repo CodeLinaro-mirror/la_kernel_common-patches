@@ -31,7 +31,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 diff --git a/init/Kconfig b/init/Kconfig
 --- a/init/Kconfig
 +++ b/init/Kconfig
-@@ -1993,3 +1993,5 @@ config ARCH_HAS_SYNC_CORE_BEFORE_USERMODE
+@@ -2002,3 +2002,5 @@ config ARCH_HAS_SYNC_CORE_BEFORE_USERMODE
  # <asm/syscall_wrapper.h>.
  config ARCH_HAS_SYSCALL_WRAPPER
  	def_bool n
@@ -363,7 +363,7 @@ diff --git a/net/xfrm/xfrm_state.c b/net/xfrm/xfrm_state.c
 diff --git a/net/xfrm/xfrm_user.c b/net/xfrm/xfrm_user.c
 --- a/net/xfrm/xfrm_user.c
 +++ b/net/xfrm/xfrm_user.c
-@@ -3115,7 +3115,7 @@ static int xfrm_user_rcv_msg(struct sk_buff *skb, struct nlmsghdr *nlh,
+@@ -3118,7 +3118,7 @@ static int xfrm_user_rcv_msg(struct sk_buff *skb, struct nlmsghdr *nlh,
  		return -EPERM;
  
  	/* Use the 64-bit / untranslated format on Android, even for compat */

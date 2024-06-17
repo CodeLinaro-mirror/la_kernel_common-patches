@@ -85,7 +85,7 @@ diff --git a/mm/cma.c b/mm/cma.c
 diff --git a/mm/memblock.c b/mm/memblock.c
 --- a/mm/memblock.c
 +++ b/mm/memblock.c
-@@ -1750,6 +1750,7 @@ phys_addr_t __init_memblock memblock_end_of_DRAM(void)
+@@ -1751,6 +1751,7 @@ phys_addr_t __init_memblock memblock_end_of_DRAM(void)
  
  	return (memblock.memory.regions[idx].base + memblock.memory.regions[idx].size);
  }
@@ -107,7 +107,7 @@ diff --git a/mm/memory.c b/mm/memory.c
 diff --git a/mm/mmap.c b/mm/mmap.c
 --- a/mm/mmap.c
 +++ b/mm/mmap.c
-@@ -1680,6 +1680,7 @@ unsigned long vm_unmapped_area(struct vm_unmapped_area_info *info)
+@@ -1688,6 +1688,7 @@ unsigned long vm_unmapped_area(struct vm_unmapped_area_info *info)
  	trace_vm_unmapped_area(addr, info);
  	return addr;
  }

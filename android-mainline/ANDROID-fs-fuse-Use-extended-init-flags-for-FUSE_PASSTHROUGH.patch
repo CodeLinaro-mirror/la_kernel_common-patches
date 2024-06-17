@@ -33,7 +33,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 diff --git a/fs/fuse/inode.c b/fs/fuse/inode.c
 --- a/fs/fuse/inode.c
 +++ b/fs/fuse/inode.c
-@@ -1348,6 +1348,8 @@ void fuse_send_init(struct fuse_mount *fm)
+@@ -1355,6 +1355,8 @@ void fuse_send_init(struct fuse_mount *fm)
  	if (fm->fc->auto_submounts)
  		flags |= FUSE_SUBMOUNTS;
  

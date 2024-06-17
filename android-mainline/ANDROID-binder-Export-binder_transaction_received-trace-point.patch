@@ -17,7 +17,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 diff --git a/drivers/android/binder.c b/drivers/android/binder.c
 --- a/drivers/android/binder.c
 +++ b/drivers/android/binder.c
-@@ -6826,5 +6826,6 @@ device_initcall(binder_init);
+@@ -6836,5 +6836,6 @@ device_initcall(binder_init);
  
  #define CREATE_TRACE_POINTS
  #include "binder_trace.h"

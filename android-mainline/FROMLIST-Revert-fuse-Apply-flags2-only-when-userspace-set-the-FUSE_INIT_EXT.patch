@@ -31,7 +31,7 @@ Signed-off-by: André Draszik <draszik@google.com>
 diff --git a/fs/fuse/inode.c b/fs/fuse/inode.c
 --- a/fs/fuse/inode.c
 +++ b/fs/fuse/inode.c
-@@ -1206,10 +1206,7 @@ static void process_init_reply(struct fuse_mount *fm, struct fuse_args *args,
+@@ -1213,10 +1213,7 @@ static void process_init_reply(struct fuse_mount *fm, struct fuse_args *args,
  		process_init_limits(fc, arg);
  
  		if (arg->minor >= 6) {

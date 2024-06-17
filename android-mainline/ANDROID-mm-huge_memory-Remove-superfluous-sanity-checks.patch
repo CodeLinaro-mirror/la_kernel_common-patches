@@ -1,0 +1,27 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Lee Jones <joneslee@google.com>
+Date: Mon, 17 Jun 2024 14:05:59 +0100
+Subject: ANDROID: mm: huge_memory: Remove superfluous sanity checks
+
+Most likely a merge-conflict resolution error.
+
+Fixes: 58dd6e42a8f9a ("Merge 103fb219cf57 ("Merge tag 'vfs-6.10.mount' of git://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs") into android-mainline")
+Signed-off-by: Lee Jones <joneslee@google.com>
+Change-Id: I9c4d86033a16dcf95903f0d2a09e5cd61cd8df54
+---
+ mm/huge_memory.c | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/mm/huge_memory.c b/mm/huge_memory.c
+--- a/mm/huge_memory.c
++++ b/mm/huge_memory.c
+@@ -812,6 +812,9 @@ static unsigned long __thp_get_unmapped_area(struct file *filp,
+ 	loff_t off_align = round_up(off, size);
+ 	unsigned long len_pad, ret, off_sub;
+ 
++	if (IS_ENABLED(CONFIG_32BIT) || in_compat_syscall())
++		return 0;
++
+ 	if (IS_ENABLED(CONFIG_32BIT) || in_compat_syscall())
+ 		return 0;
+ 

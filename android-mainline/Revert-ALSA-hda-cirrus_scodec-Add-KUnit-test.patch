@@ -16,8 +16,7 @@ Signed-off-by: Greg Kroah-Hartman <gregkh@google.com>
  sound/pci/hda/Kconfig              |  13 -
  sound/pci/hda/Makefile             |   2 -
  sound/pci/hda/cirrus_scodec_test.c | 370 -----------------------------
- sound/pci/hda/cs35l56_hda.c        |  10 -
- 4 files changed, 395 deletions(-)
+ 3 files changed, 385 deletions(-)
  delete mode 100644 sound/pci/hda/cirrus_scodec_test.c
 
 diff --git a/sound/pci/hda/Kconfig b/sound/pci/hda/Kconfig
@@ -437,23 +436,3 @@ deleted file mode 100644
 -MODULE_IMPORT_NS(SND_HDA_CIRRUS_SCODEC);
 -MODULE_AUTHOR("Richard Fitzgerald <rf@opensource.cirrus.com>");
 -MODULE_LICENSE("GPL");
-diff --git a/sound/pci/hda/cs35l56_hda.c b/sound/pci/hda/cs35l56_hda.c
---- a/sound/pci/hda/cs35l56_hda.c
-+++ b/sound/pci/hda/cs35l56_hda.c
-@@ -1035,16 +1035,6 @@ const struct dev_pm_ops cs35l56_hda_pm_ops = {
- };
- EXPORT_SYMBOL_NS_GPL(cs35l56_hda_pm_ops, SND_HDA_SCODEC_CS35L56);
- 
--#if IS_ENABLED(CONFIG_SND_HDA_SCODEC_CS35L56_KUNIT_TEST)
--/* Hooks to export static function to KUnit test */
--
--int cs35l56_hda_test_hook_get_speaker_id(struct device *dev, int amp_index, int num_amps)
--{
--	return cs35l56_hda_get_speaker_id(dev, amp_index, num_amps);
--}
--EXPORT_SYMBOL_NS_GPL(cs35l56_hda_test_hook_get_speaker_id, SND_HDA_SCODEC_CS35L56);
--#endif
--
- MODULE_DESCRIPTION("CS35L56 HDA Driver");
- MODULE_IMPORT_NS(SND_HDA_CIRRUS_SCODEC);
- MODULE_IMPORT_NS(SND_HDA_CS_DSP_CONTROLS);

@@ -24,7 +24,7 @@ Change-Id: I69ba0e2316f2671029dd6b9b98421e8ce694635c
 diff --git a/drivers/dma-buf/heaps/cma_heap.c b/drivers/dma-buf/heaps/cma_heap.c
 --- a/drivers/dma-buf/heaps/cma_heap.c
 +++ b/drivers/dma-buf/heaps/cma_heap.c
-@@ -406,4 +406,5 @@ static int add_default_cma_heap(void)
+@@ -405,4 +405,5 @@ static int add_default_cma_heap(void)
  }
  module_init(add_default_cma_heap);
  MODULE_DESCRIPTION("DMA-BUF CMA Heap");

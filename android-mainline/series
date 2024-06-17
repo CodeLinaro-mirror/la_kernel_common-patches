@@ -1,15 +1,14 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream d1bba17e20d51 Linux v6.8-rc1-321-gd1bba17e20d51
-# Matches android-mainline 2cfc63c17a8c7 ("ANDROID: gki_defconfig: Re-align defconfigs with saveconfig after latest merge")
+# Applies onto upstream e8f897f4afef0 Linux v6.8
+# Matches android-mainline b61b6f74f9055 ("Merge e8f897f4afef ("Linux 6.8") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch
 Revert-of-unittest-Disable-new-dtc-node_name_vs_property_name-and-interrupt_map-warnings.patch
 Revert-staging-remove-ashmem.patch
-Revert-usb-typec-tcpm-fix-cc-role-at-port-reset.patch
 Revert-ALSA-hda-cirrus_scodec-Add-KUnit-test.patch
 Revert-mei-rework-Kconfig-dependencies.patch
 ANDROID-Revert-perf-core-Use-static_call-to-optimize-perf_guest_info_callbacks.patch
@@ -17,10 +16,8 @@ ANDROID-Revert-io_uring-remove-the-mode-variable-in-io_file_get_flags.patch
 ANDROID-Revert-io_uring-remove-__io_file_supports_nowait.patch
 ANDROID-Revert-io_uring-rely-solely-on-FMODE_NOWAIT.patch
 ANDROID-Revert-cpuidle-dt-Push-RCU-idle-into-driver.patch
-TODO-LEE-ANDROID-Revert-usb-typec-tcpm-not-sink-vbus-if-operational-current-is-0mA.patch
 Revert-sched-debug-Remove-the-proc-sys-kernel-sched_child_runs_first-sysctl.patch
 Revert-crypto-pkcs7-remove-sha1-support.patch
-Revert-usb-typec-tcpm-fix-cc-role-at-port-reset-2.patch
 Revert-exit-Remove-profile_task_exit-profile_munmap.patch
 TODO-Revert-Makefile.extrawarn-turn-on-missing-prototypes-globally.patch
 _____ANNOTATION-pending-upstream_____.patch
@@ -44,11 +41,9 @@ UPSTREAM-cpuidle-dt-Push-RCU-idle-into-driver.patch
 FROMLIST-kheaders-dereferences-the-source-tree.patch
 FROMLIST-Revert-fuse-Apply-flags2-only-when-userspace-set-the-FUSE_INIT_EXT.patch
 ANDROID-fs-Move-iocb_to_rw_flags-to-fuse-passthrough.patch
-UPSTREAM-mm-huge_memory-don-t-force-huge-page-alignment-on-32-bit.patch
 FROMLIST-rust-don-t-select-CONSTRUCTORS.patch
 FROMLIST-rust-add-flags-for-shadow-call-stack-sanitizer.patch
 UPSTREAM-libbpf-Call-memfd_create-syscall-directly.patch
-UPSTREAM-usb-typec-tcpm-fix-the-PD-disabled-case.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 ANDROID-binder-fold-common-setup-of-node_prio.patch
@@ -216,3 +211,4 @@ ANDROID-tools-Miscellaneous.patch
 _____ANNOTATION-remove-ANNOTATIONS-file_____.patch
 FIXME-dma-buf-Revert-this-diff-from-android-mainline.patch
 FIXME-Remove-ufshcd_auto_hibern8_enable-prototype-from-android-mainline.patch
+ANDROID-mm-huge_memory-Remove-superfluous-sanity-checks.patch
