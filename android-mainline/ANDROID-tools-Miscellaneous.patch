@@ -10,7 +10,7 @@ Change-Id: Ic155709fbf07ec0575fa2fa954ee199e63051a97
  tools/testing/android/bin/acloudb.sh          |  43 ++
  tools/testing/android/bin/create-tracefile.py | 435 ++++++++++++++++++
  tools/testing/android/bin/kselftest.sh        | 173 +++++++
- tools/testing/android/coverage_howto.md       |  96 ++++
+ tools/testing/android/coverage_howto.md       |  98 ++++
  tools/testing/kunit/android/README            |  90 ++++
  .../android/tradefed_configs/config_arm64.xml |  32 ++
  .../tradefed_configs/config_x86_64.xml        |  29 ++
@@ -26,10 +26,10 @@ Change-Id: Ic155709fbf07ec0575fa2fa954ee199e63051a97
  .../futex/functional/futex_wait_wouldblock.c  |  13 +-
  tools/testing/selftests/net/psock_tpacket.c   |   2 +
  tools/testing/selftests/rtc/rtctest.c         |   2 +
- 20 files changed, 1319 insertions(+), 7 deletions(-)
+ 20 files changed, 1321 insertions(+), 7 deletions(-)
  create mode 100644 tools/testing/android/OWNERS
  create mode 100755 tools/testing/android/bin/acloudb.sh
- create mode 100644 tools/testing/android/bin/create-tracefile.py
+ create mode 100755 tools/testing/android/bin/create-tracefile.py
  create mode 100755 tools/testing/android/bin/kselftest.sh
  create mode 100644 tools/testing/android/coverage_howto.md
  create mode 100644 tools/testing/kunit/android/README
@@ -100,7 +100,7 @@ new file mode 100755
 +
 +main "$@"
 diff --git a/tools/testing/android/bin/create-tracefile.py b/tools/testing/android/bin/create-tracefile.py
-new file mode 100644
+new file mode 100755
 --- /dev/null
 +++ b/tools/testing/android/bin/create-tracefile.py
 @@ -0,0 +1,435 @@
@@ -721,7 +721,7 @@ diff --git a/tools/testing/android/coverage_howto.md b/tools/testing/android/cov
 new file mode 100644
 --- /dev/null
 +++ b/tools/testing/android/coverage_howto.md
-@@ -0,0 +1,96 @@
+@@ -0,0 +1,98 @@
 +HOW TO COLLECT KERNEL CODE COVERAGE FROM A TRADEFED TEST RUN
 +============================================================
 +
@@ -745,13 +745,13 @@ new file mode 100644
 +--coverage --coverage-toolchain GCOV_KERNEL --auto-collect GCOV_KERNEL_COVERAGE
 +```
 +
-+The following is a full example call running the selftests test suite that exists under the
-+'bazel-bin/common/testcases' directory. The artifact output has been redirected to 'tf-logs'
-+for easier referebce needed in the next step.
++The following is a full example call running just the `kselftest_net_socket` test in the
++selftests test suite that exists under the 'bazel-bin/common/testcases' directory. The artifact
++output has been redirected to 'tf-logs' for easier reference needed in the next step.
 +```
 +$ prebuilts/tradefed/filegroups/tradefed/tradefed.sh run commandAndExit \
 +    template/local_min --template:map test=suite/test_mapping_suite     \
-+    --include-filter selftests --tests-dir=bazel-bin/common/testcases/  \
++    --include-filter 'selftests kselftest_net_socket' --tests-dir=bazel-bin/common/testcases/  \
 +    --primary-abi-only --log-file-path tf-logs                          \
 +    --coverage --coverage-toolchain GCOV_KERNEL                         \
 +    --auto-collect GCOV_KERNEL_COVERAGE
@@ -767,9 +767,10 @@ new file mode 100644
 +The script 'create-tracefile.py' facilitates this generation by handling the
 +required unpacking, file path corrections and ultimate 'lcov' call.
 +
-+An example:
++An example where we generate a tracefile only including results from net/socket.c.
++(If no source files are specified as included, then all source file data is used):
 +```
-+$ python3 common/tools/testing/android/bin/create-tracefile.py -t tf-logs/
++$ ./common/tools/testing/android/bin/create-tracefile.py -t tf-logs/ --include net/socket.c
 +```
 +
 +This will create a local tracefile named 'cov.info'.
@@ -777,6 +778,7 @@ new file mode 100644
 +
 +## Visualizing Results
 +With the created tracefile there a number of different ways to view coverage data from it.
++Check out 'man lcov' for more options.
 +### 1. Text Options
 +#### 1.1 Summary
 +```
@@ -789,7 +791,7 @@ new file mode 100644
 +```
 +#### 1.2 List
 +```
-+$ lcov --summary --rc lcov_branch_coverage=1 cov.info
++$ lcov --list --rc lcov_branch_coverage=1 cov.info
 +Reading tracefile cov.info_fix
 +                                               |Lines      |Functions|Branches
 +Filename                                       |Rate    Num|Rate  Num|Rate   Num
