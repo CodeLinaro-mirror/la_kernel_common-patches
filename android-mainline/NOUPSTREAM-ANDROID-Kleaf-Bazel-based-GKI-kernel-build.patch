@@ -22,11 +22,11 @@ Change-Id: I2f06b2b79dbcbf197cb23d68b3c2f6786191e19d
 Signed-off-by: Matthias Maennich <maennich@google.com>
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
- BUILD.bazel | 2496 +++++++++++++++++++++++++++++++++++++++++++++++++++
+ BUILD.bazel | 2523 +++++++++++++++++++++++++++++++++++++++++++++++++++
  Makefile    |    4 +
  abi.bzl     |  136 +++
  modules.bzl |  131 +++
- 4 files changed, 2767 insertions(+)
+ 4 files changed, 2794 insertions(+)
  create mode 100644 BUILD.bazel
  create mode 100644 abi.bzl
  create mode 100644 modules.bzl
@@ -35,13 +35,14 @@ diff --git a/BUILD.bazel b/BUILD.bazel
 new file mode 100644
 --- /dev/null
 +++ b/BUILD.bazel
-@@ -0,0 +1,2496 @@
+@@ -0,0 +1,2523 @@
 +# SPDX-License-Identifier: GPL-2.0
 +# Copyright (C) 2021 The Android Open Source Project
 +
 +load("@bazel_skylib//lib:paths.bzl", "paths")
 +load("@bazel_skylib//rules:copy_file.bzl", "copy_file")
 +load("@bazel_skylib//rules:write_file.bzl", "write_file")
++load("@rules_pkg//pkg:install.bzl", "pkg_install")
 +load(
 +    "@rules_pkg//pkg:mappings.bzl",
 +    "pkg_filegroup",
@@ -147,15 +148,18 @@ new file mode 100644
 +    "kernel_aarch64": {
 +        "module_implicit_outs": get_gki_modules_list("arm64"),
 +        "make_goals": _GKI_AARCH64_MAKE_GOALS,
++        "extra_dist": [":test_mappings_zip"],
 +    },
 +    "kernel_riscv64": {
 +        "module_implicit_outs": get_gki_modules_list("riscv64"),
 +        "make_goals": _GKI_RISCV64_MAKE_GOALS,
++        "extra_dist": [":test_mappings_zip"],
 +    },
 +    "kernel_x86_64": {
 +        "kmi_symbol_list_strict_mode": False,
 +        "module_implicit_outs": get_gki_modules_list("x86_64"),
 +        "make_goals": _GKI_X86_64_MAKE_GOALS,
++        "extra_dist": [":test_mappings_zip"],
 +    },
 +})
 +
@@ -892,6 +896,13 @@ new file mode 100644
 +    visibility = ["//visibility:private"],
 +)
 +
++pkg_install(
++    name = "kunit_tests_arm64_install",
++    srcs = [
++        ":kunit_tests_arm64_pkg_files",
++    ],
++)
++
 +pkg_files(
 +    name = "kunit_x86_64_stripped",
 +    srcs = [":kunit_x86_64"],
@@ -919,7 +930,14 @@ new file mode 100644
 +        ":kunit_x86_64_test_config",
 +    ],
 +    prefix = _KUNIT_DIR,
-+    #visibility = ["//visibility:private"],
++    visibility = ["//visibility:private"],
++)
++
++pkg_install(
++    name = "kunit_tests_x86_64_install",
++    srcs = [
++        ":kunit_tests_x86_64_pkg_files",
++    ],
 +)
 +
 +# DDK Headers
@@ -2530,7 +2548,16 @@ new file mode 100644
 +    srcs = _TEST_MAPPINGS,
 +    prefix = package_name(),
 +    renames = {file: file for file in _TEST_MAPPINGS},
-+    visibility = ["//kernel/tests/test_mappings:__pkg__"],
++    visibility = ["//visibility:private"],
++)
++
++pkg_zip(
++    name = "test_mappings_zip",
++    srcs = [
++        ":test_mappings",
++    ],
++    out = "test_mappings.zip",
++    visibility = ["//visibility:public"],
 +)
 diff --git a/Makefile b/Makefile
 --- a/Makefile

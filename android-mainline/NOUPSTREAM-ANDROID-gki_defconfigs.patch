@@ -28,11 +28,11 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  arch/arm64/configs/gki_defconfig        | 719 ++++++++++++++++++++++++
  arch/arm64/configs/microdroid_defconfig | 216 +++++++
  arch/arm64/configs/rockpi4_gki.fragment |  84 +++
- arch/riscv/configs/gki_defconfig        | 655 +++++++++++++++++++++
+ arch/riscv/configs/gki_defconfig        | 658 ++++++++++++++++++++++
  arch/x86/configs/crashdump_defconfig    |  87 +++
  arch/x86/configs/gki_defconfig          | 667 ++++++++++++++++++++++
  arch/x86/configs/microdroid_defconfig   | 290 ++++++++++
- 11 files changed, 3284 insertions(+)
+ 11 files changed, 3287 insertions(+)
  create mode 100644 arch/arm64/configs/16k_gki.fragment
  create mode 100644 arch/arm64/configs/amlogic_gki.fragment
  create mode 100644 arch/arm64/configs/crashdump_defconfig
@@ -1669,7 +1669,7 @@ diff --git a/arch/riscv/configs/gki_defconfig b/arch/riscv/configs/gki_defconfig
 new file mode 100644
 --- /dev/null
 +++ b/arch/riscv/configs/gki_defconfig
-@@ -0,0 +1,655 @@
+@@ -0,0 +1,658 @@
 +CONFIG_AUDIT=y
 +CONFIG_NO_HZ=y
 +CONFIG_HIGH_RES_TIMERS=y
@@ -1714,9 +1714,11 @@ new file mode 100644
 +# CONFIG_RSEQ is not set
 +CONFIG_PROFILING=y
 +CONFIG_ARCH_SUNXI=y
++CONFIG_NONPORTABLE=y
 +CONFIG_SMP=y
 +CONFIG_SCHED_MC=y
 +CONFIG_NR_CPUS=32
++CONFIG_RISCV_EFFICIENT_UNALIGNED_ACCESS=y
 +CONFIG_RANDOMIZE_BASE=y
 +CONFIG_CMDLINE="console=ttynull stack_depot_disable=on cgroup_disable=pressure kasan.stacktrace=off kvm-arm.mode=protected bootconfig ioremap_guard"
 +CONFIG_PM_WAKELOCKS=y
@@ -1950,6 +1952,7 @@ new file mode 100644
 +CONFIG_BLK_DEV_RAM=y
 +CONFIG_BLK_DEV_RAM_SIZE=8192
 +CONFIG_SRAM=y
++CONFIG_UID_SYS_STATS=y
 +CONFIG_SCSI=y
 +# CONFIG_SCSI_PROC_FS is not set
 +CONFIG_BLK_DEV_SD=y

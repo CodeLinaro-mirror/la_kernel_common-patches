@@ -23,12 +23,11 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  include/linux/oom.h | 2 ++
  mm/cma.c            | 5 +++++
- mm/memblock.c       | 1 +
  mm/memory.c         | 1 +
  mm/mmap.c           | 1 +
  mm/oom_kill.c       | 3 ++-
  mm/percpu.c         | 1 +
- 7 files changed, 13 insertions(+), 1 deletion(-)
+ 6 files changed, 12 insertions(+), 1 deletion(-)
 
 diff --git a/include/linux/oom.h b/include/linux/oom.h
 --- a/include/linux/oom.h
@@ -82,17 +81,6 @@ diff --git a/mm/cma.c b/mm/cma.c
  	return 0;
  }
 +EXPORT_SYMBOL_GPL(cma_for_each_area);
-diff --git a/mm/memblock.c b/mm/memblock.c
---- a/mm/memblock.c
-+++ b/mm/memblock.c
-@@ -1751,6 +1751,7 @@ phys_addr_t __init_memblock memblock_end_of_DRAM(void)
- 
- 	return (memblock.memory.regions[idx].base + memblock.memory.regions[idx].size);
- }
-+EXPORT_SYMBOL_GPL(memblock_end_of_DRAM);
- 
- static phys_addr_t __init_memblock __find_max_addr(phys_addr_t limit)
- {
 diff --git a/mm/memory.c b/mm/memory.c
 --- a/mm/memory.c
 +++ b/mm/memory.c

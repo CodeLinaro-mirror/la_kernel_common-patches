@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 97ec9715a84e6 Linux v6.8-72-g97ec9715a84e6
-# Matches android-mainline 6280546f68b30 ("Merge 97ec9715a84e ("Merge tag 'linux_kselftest-kunit-6.9-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/shuah/linux-kselftest") into android-mainline")
+# Matches android-mainline a5ed8b92e9f63 ("ANDROID: riscv64: Enable RISCV_EFFICIENT_UNALIGNED_ACCESS")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -12,9 +12,6 @@ Revert-staging-remove-ashmem.patch
 Revert-ALSA-hda-cirrus_scodec-Add-KUnit-test.patch
 Revert-mei-rework-Kconfig-dependencies.patch
 ANDROID-Revert-perf-core-Use-static_call-to-optimize-perf_guest_info_callbacks.patch
-ANDROID-Revert-io_uring-remove-the-mode-variable-in-io_file_get_flags.patch
-ANDROID-Revert-io_uring-remove-__io_file_supports_nowait.patch
-ANDROID-Revert-io_uring-rely-solely-on-FMODE_NOWAIT.patch
 ANDROID-Revert-cpuidle-dt-Push-RCU-idle-into-driver.patch
 Revert-sched-debug-Remove-the-proc-sys-kernel-sched_child_runs_first-sysctl.patch
 Revert-crypto-pkcs7-remove-sha1-support.patch
@@ -46,6 +43,7 @@ FROMLIST-rust-add-flags-for-shadow-call-stack-sanitizer.patch
 UPSTREAM-libbpf-Call-memfd_create-syscall-directly.patch
 UPSTREAM-arm64-dts-qcom-sm8550-add-support-for-the-SM8550-HDK-board.patch
 FROMLIST-selftests-mm-include-strings.h-for-ffsl.patch
+FROMLIST-selftests-timers-Fix-valid-adjtimex-signed-left-shift-undefined-behavior.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 ANDROID-binder-fold-common-setup-of-node_prio.patch
@@ -68,14 +66,12 @@ _____ANNOTATION-power-management-changes_____.patch
 REVISIT-ANDROID-power-wakeup_reason-add-an-API-to-log-wakeup-reasons.patch
 ANDROID-power_supply-Add-a-helper-function-to-retrieve-psy-array-from-phandle.patch
 NOUPSTREAM-ANDROID-power_supply-Add-POWER_SUPPLY_CHARGE_TYPE_TAPER.patch
-ANDROID-Revert-power-supply-core-auto-exposure-of-simple-battery-data.patch
 _____ANNOTATION-scheduler-changes_____.patch
 NOUPSTREAM-ANDROID-sched-Unconditionally-honor-sync-flag-for-energy-aware-wakeups.patch
 NOUPSTREAM-ANDROID-sched-core-Add-a-latency-sensitive-flag-to-uclamp.patch
 NOUPSTREAM-ANDROID-sched-Allow-EAS-without-schedutil.patch
 NOUPSTREAM-ANDROID-trace-sched-add-sched-blocked-tracepoint-which-dumps-out-context-of-sleep.patch
 NOUPSTREAM-ANDROID-sched-Track-wake_q-length.patch
-ANDROID-add-kernel-sched-android.h.patch
 ANDROID-sched-Re-enable-removed-from-mainline-support-required-for-CPU-Pause.patch
 _____ANNOTATION-uid_sys_stats-support_____.patch
 ANDROID-uid_sys_stats-Adds-accounting-for-the-cputimes-per-uid.patch
@@ -195,7 +191,6 @@ REVISIT-ANDROID-Revert-Revert-tty-serial-samsung_tty-build-it-for-any-platform.p
 NOUPSTREAM-ANDROID-Re-enable-menus-hidden-by-disabling-MEDIA_SUPPORT_FILTER.patch
 NOUPSTREAM-ANDROID-init-GKI-add-GKI_HACKS_TO_FIX.patch
 NOUPSTREAM-ANDROID-kbuild-Copy-out-of-tree-kernel-headers-to-INSTALL_HDR_PATH.patch
-ANDROID-riscv64-Enable-HAVE_EFFICIENT_UNALIGNED_ACCESS.patch
 ANDROID-kbuild-add-Kconfig-support-for-external-modules.patch
 ANDROID-kbuild-add-support-for-compiling-external-device-trees.patch
 REVISIT-ANDROID-extract-cert-omit-PKCS-11-support-if-building-against-BoringSSL.patch

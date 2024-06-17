@@ -13,37 +13,45 @@ Change-Id: I3cf942bd0418ad55a6559d6933927b0da86da595
 Signed-off-by: Steve Muckle <smuckle@google.com>
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
- arch/x86/crypto/TEST_MAPPING      | 39 +++++++++++++++++++++++++++++++
- arch/x86/entry/TEST_MAPPING       | 39 +++++++++++++++++++++++++++++++
- arch/x86/include/asm/TEST_MAPPING | 39 +++++++++++++++++++++++++++++++
- arch/x86/kernel/fpu/TEST_MAPPING  | 39 +++++++++++++++++++++++++++++++
- arch/x86/net/TEST_MAPPING         | 39 +++++++++++++++++++++++++++++++
- block/TEST_MAPPING                | 39 +++++++++++++++++++++++++++++++
- drivers/android/TEST_MAPPING      | 39 +++++++++++++++++++++++++++++++
- drivers/block/zram/TEST_MAPPING   | 39 +++++++++++++++++++++++++++++++
- drivers/char/TEST_MAPPING         | 39 +++++++++++++++++++++++++++++++
- drivers/dma-buf/TEST_MAPPING      | 39 +++++++++++++++++++++++++++++++
- drivers/gpu/drm/TEST_MAPPING      | 39 +++++++++++++++++++++++++++++++
- drivers/md/TEST_MAPPING           | 39 +++++++++++++++++++++++++++++++
- drivers/net/TEST_MAPPING          | 39 +++++++++++++++++++++++++++++++
- drivers/usb/TEST_MAPPING          | 12 ++++++++++
- drivers/usb/core/TEST_MAPPING     | 39 +++++++++++++++++++++++++++++++
- drivers/virtio/TEST_MAPPING       | 39 +++++++++++++++++++++++++++++++
- fs/TEST_MAPPING                   | 39 +++++++++++++++++++++++++++++++
- include/asm-generic/TEST_MAPPING  | 39 +++++++++++++++++++++++++++++++
- include/crypto/TEST_MAPPING       | 39 +++++++++++++++++++++++++++++++
- include/drm/TEST_MAPPING          | 39 +++++++++++++++++++++++++++++++
- include/net/TEST_MAPPING          | 39 +++++++++++++++++++++++++++++++
- include/trace/TEST_MAPPING        | 39 +++++++++++++++++++++++++++++++
- include/uapi/linux/TEST_MAPPING   | 39 +++++++++++++++++++++++++++++++
- include/vdso/TEST_MAPPING         | 39 +++++++++++++++++++++++++++++++
- io_uring/TEST_MAPPING             | 39 +++++++++++++++++++++++++++++++
- kernel/bpf/TEST_MAPPING           | 39 +++++++++++++++++++++++++++++++
- kernel/cgroup/TEST_MAPPING        | 39 +++++++++++++++++++++++++++++++
- kernel/dma/TEST_MAPPING           | 39 +++++++++++++++++++++++++++++++
- kernel/sched/TEST_MAPPING         | 12 ++++++++++
- net/TEST_MAPPING                  | 39 +++++++++++++++++++++++++++++++
- 30 files changed, 1116 insertions(+)
+ arch/x86/crypto/TEST_MAPPING      | 60 +++++++++++++++++++++++++++++++
+ arch/x86/entry/TEST_MAPPING       | 60 +++++++++++++++++++++++++++++++
+ arch/x86/include/asm/TEST_MAPPING | 60 +++++++++++++++++++++++++++++++
+ arch/x86/kernel/fpu/TEST_MAPPING  | 60 +++++++++++++++++++++++++++++++
+ arch/x86/net/TEST_MAPPING         | 60 +++++++++++++++++++++++++++++++
+ block/TEST_MAPPING                | 60 +++++++++++++++++++++++++++++++
+ drivers/android/TEST_MAPPING      | 60 +++++++++++++++++++++++++++++++
+ drivers/base/TEST_MAPPING         | 60 +++++++++++++++++++++++++++++++
+ drivers/base/power/TEST_MAPPING   | 47 ++++++++++++++++++++++++
+ drivers/block/TEST_MAPPING        | 12 +++++++
+ drivers/block/zram/TEST_MAPPING   | 60 +++++++++++++++++++++++++++++++
+ drivers/char/TEST_MAPPING         | 60 +++++++++++++++++++++++++++++++
+ drivers/cpufreq/TEST_MAPPING      | 47 ++++++++++++++++++++++++
+ drivers/cpuidle/TEST_MAPPING      | 47 ++++++++++++++++++++++++
+ drivers/dma-buf/TEST_MAPPING      | 60 +++++++++++++++++++++++++++++++
+ drivers/md/TEST_MAPPING           | 60 +++++++++++++++++++++++++++++++
+ drivers/net/TEST_MAPPING          | 60 +++++++++++++++++++++++++++++++
+ drivers/usb/TEST_MAPPING          | 12 +++++++
+ drivers/usb/core/TEST_MAPPING     | 39 ++++++++++++++++++++
+ drivers/virtio/TEST_MAPPING       | 60 +++++++++++++++++++++++++++++++
+ fs/TEST_MAPPING                   | 60 +++++++++++++++++++++++++++++++
+ include/asm-generic/TEST_MAPPING  | 60 +++++++++++++++++++++++++++++++
+ include/crypto/TEST_MAPPING       | 60 +++++++++++++++++++++++++++++++
+ include/drm/TEST_MAPPING          | 60 +++++++++++++++++++++++++++++++
+ include/linux/TEST_MAPPING        | 60 +++++++++++++++++++++++++++++++
+ include/linux/device/TEST_MAPPING | 60 +++++++++++++++++++++++++++++++
+ include/linux/sched/TEST_MAPPING  | 47 ++++++++++++++++++++++++
+ include/net/TEST_MAPPING          | 60 +++++++++++++++++++++++++++++++
+ include/trace/TEST_MAPPING        | 60 +++++++++++++++++++++++++++++++
+ include/uapi/linux/TEST_MAPPING   | 60 +++++++++++++++++++++++++++++++
+ include/vdso/TEST_MAPPING         | 60 +++++++++++++++++++++++++++++++
+ io_uring/TEST_MAPPING             | 60 +++++++++++++++++++++++++++++++
+ kernel/bpf/TEST_MAPPING           | 60 +++++++++++++++++++++++++++++++
+ kernel/cgroup/TEST_MAPPING        | 60 +++++++++++++++++++++++++++++++
+ kernel/dma/TEST_MAPPING           | 60 +++++++++++++++++++++++++++++++
+ kernel/sched/TEST_MAPPING         | 47 ++++++++++++++++++++++++
+ mm/TEST_MAPPING                   | 26 ++++++++++++++
+ net/TEST_MAPPING                  | 39 ++++++++++++++++++++
+ 38 files changed, 2043 insertions(+)
  create mode 100644 arch/x86/crypto/TEST_MAPPING
  create mode 100644 arch/x86/entry/TEST_MAPPING
  create mode 100644 arch/x86/include/asm/TEST_MAPPING
@@ -51,10 +59,14 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  create mode 100644 arch/x86/net/TEST_MAPPING
  create mode 100644 block/TEST_MAPPING
  create mode 100644 drivers/android/TEST_MAPPING
+ create mode 100644 drivers/base/TEST_MAPPING
+ create mode 100644 drivers/base/power/TEST_MAPPING
+ create mode 100644 drivers/block/TEST_MAPPING
  create mode 100644 drivers/block/zram/TEST_MAPPING
  create mode 100644 drivers/char/TEST_MAPPING
+ create mode 100644 drivers/cpufreq/TEST_MAPPING
+ create mode 100644 drivers/cpuidle/TEST_MAPPING
  create mode 100644 drivers/dma-buf/TEST_MAPPING
- create mode 100644 drivers/gpu/drm/TEST_MAPPING
  create mode 100644 drivers/md/TEST_MAPPING
  create mode 100644 drivers/net/TEST_MAPPING
  create mode 100644 drivers/usb/TEST_MAPPING
@@ -64,6 +76,9 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  create mode 100644 include/asm-generic/TEST_MAPPING
  create mode 100644 include/crypto/TEST_MAPPING
  create mode 100644 include/drm/TEST_MAPPING
+ create mode 100644 include/linux/TEST_MAPPING
+ create mode 100644 include/linux/device/TEST_MAPPING
+ create mode 100644 include/linux/sched/TEST_MAPPING
  create mode 100644 include/net/TEST_MAPPING
  create mode 100644 include/trace/TEST_MAPPING
  create mode 100644 include/uapi/linux/TEST_MAPPING
@@ -73,23 +88,27 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  create mode 100644 kernel/cgroup/TEST_MAPPING
  create mode 100644 kernel/dma/TEST_MAPPING
  create mode 100644 kernel/sched/TEST_MAPPING
+ create mode 100644 mm/TEST_MAPPING
  create mode 100644 net/TEST_MAPPING
 
 diff --git a/arch/x86/crypto/TEST_MAPPING b/arch/x86/crypto/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/arch/x86/crypto/TEST_MAPPING
-@@ -0,0 +1,39 @@
+@@ -0,0 +1,60 @@
 +{
-+  "presubmit": [
++  "imports": [
 +    {
-+      "name": "CtsHostsideNetworkTests",
-+      "options": [
-+        {
-+          "exclude-annotation": "com.android.testutils.SkipPresubmit"
-+        }
-+      ]
++      "path": "packages/modules/Connectivity"
 +    },
++    {
++      "path": "packages/services/Telecomm"
++    },
++    {
++      "path": "system/netd"
++    }
++ ],
++ "presubmit": [
 +    {
 +      "name": "CtsNetTestCases",
 +      "options": [
@@ -107,7 +126,7 @@ new file mode 100644
 +      ]
 +    },
 +    {
-+      "name": "CtsTelecomTestCases",
++      "name": "CtsUsbManagerTestCases",
 +      "options": [
 +        {
 +          "exclude-annotation": "com.android.testutils.SkipPresubmit"
@@ -116,6 +135,24 @@ new file mode 100644
 +    },
 +    {
 +      "name": "vts_kernel_net_tests"
++    }
++  ],
++  "presubmit-large": [
++    {
++      "name": "CtsHostsideNetworkTests",
++      "options": [
++        {
++          "exclude-annotation": "com.android.testutils.SkipPresubmit"
++        }
++      ]
++    },
++    {
++      "name": "CtsTelecomTestCases",
++      "options": [
++        {
++          "exclude-annotation": "com.android.testutils.SkipPresubmit"
++        }
++      ]
 +    }
 +  ]
 +}
@@ -123,17 +160,20 @@ diff --git a/arch/x86/entry/TEST_MAPPING b/arch/x86/entry/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/arch/x86/entry/TEST_MAPPING
-@@ -0,0 +1,39 @@
+@@ -0,0 +1,60 @@
 +{
-+  "presubmit": [
++  "imports": [
 +    {
-+      "name": "CtsHostsideNetworkTests",
-+      "options": [
-+        {
-+          "exclude-annotation": "com.android.testutils.SkipPresubmit"
-+        }
-+      ]
++      "path": "packages/modules/Connectivity"
 +    },
++    {
++      "path": "packages/services/Telecomm"
++    },
++    {
++      "path": "system/netd"
++    }
++ ],
++ "presubmit": [
 +    {
 +      "name": "CtsNetTestCases",
 +      "options": [
@@ -151,7 +191,7 @@ new file mode 100644
 +      ]
 +    },
 +    {
-+      "name": "CtsTelecomTestCases",
++      "name": "CtsUsbManagerTestCases",
 +      "options": [
 +        {
 +          "exclude-annotation": "com.android.testutils.SkipPresubmit"
@@ -160,6 +200,24 @@ new file mode 100644
 +    },
 +    {
 +      "name": "vts_kernel_net_tests"
++    }
++  ],
++  "presubmit-large": [
++    {
++      "name": "CtsHostsideNetworkTests",
++      "options": [
++        {
++          "exclude-annotation": "com.android.testutils.SkipPresubmit"
++        }
++      ]
++    },
++    {
++      "name": "CtsTelecomTestCases",
++      "options": [
++        {
++          "exclude-annotation": "com.android.testutils.SkipPresubmit"
++        }
++      ]
 +    }
 +  ]
 +}
@@ -167,17 +225,20 @@ diff --git a/arch/x86/include/asm/TEST_MAPPING b/arch/x86/include/asm/TEST_MAPPI
 new file mode 100644
 --- /dev/null
 +++ b/arch/x86/include/asm/TEST_MAPPING
-@@ -0,0 +1,39 @@
+@@ -0,0 +1,60 @@
 +{
-+  "presubmit": [
++  "imports": [
 +    {
-+      "name": "CtsHostsideNetworkTests",
-+      "options": [
-+        {
-+          "exclude-annotation": "com.android.testutils.SkipPresubmit"
-+        }
-+      ]
++      "path": "packages/modules/Connectivity"
 +    },
++    {
++      "path": "packages/services/Telecomm"
++    },
++    {
++      "path": "system/netd"
++    }
++ ],
++ "presubmit": [
 +    {
 +      "name": "CtsNetTestCases",
 +      "options": [
@@ -195,7 +256,7 @@ new file mode 100644
 +      ]
 +    },
 +    {
-+      "name": "CtsTelecomTestCases",
++      "name": "CtsUsbManagerTestCases",
 +      "options": [
 +        {
 +          "exclude-annotation": "com.android.testutils.SkipPresubmit"
@@ -204,6 +265,24 @@ new file mode 100644
 +    },
 +    {
 +      "name": "vts_kernel_net_tests"
++    }
++  ],
++  "presubmit-large": [
++    {
++      "name": "CtsHostsideNetworkTests",
++      "options": [
++        {
++          "exclude-annotation": "com.android.testutils.SkipPresubmit"
++        }
++      ]
++    },
++    {
++      "name": "CtsTelecomTestCases",
++      "options": [
++        {
++          "exclude-annotation": "com.android.testutils.SkipPresubmit"
++        }
++      ]
 +    }
 +  ]
 +}
@@ -211,17 +290,20 @@ diff --git a/arch/x86/kernel/fpu/TEST_MAPPING b/arch/x86/kernel/fpu/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/arch/x86/kernel/fpu/TEST_MAPPING
-@@ -0,0 +1,39 @@
+@@ -0,0 +1,60 @@
 +{
-+  "presubmit": [
++  "imports": [
 +    {
-+      "name": "CtsHostsideNetworkTests",
-+      "options": [
-+        {
-+          "exclude-annotation": "com.android.testutils.SkipPresubmit"
-+        }
-+      ]
++      "path": "packages/modules/Connectivity"
 +    },
++    {
++      "path": "packages/services/Telecomm"
++    },
++    {
++      "path": "system/netd"
++    }
++ ],
++ "presubmit": [
 +    {
 +      "name": "CtsNetTestCases",
 +      "options": [
@@ -239,7 +321,7 @@ new file mode 100644
 +      ]
 +    },
 +    {
-+      "name": "CtsTelecomTestCases",
++      "name": "CtsUsbManagerTestCases",
 +      "options": [
 +        {
 +          "exclude-annotation": "com.android.testutils.SkipPresubmit"
@@ -248,6 +330,24 @@ new file mode 100644
 +    },
 +    {
 +      "name": "vts_kernel_net_tests"
++    }
++  ],
++  "presubmit-large": [
++    {
++      "name": "CtsHostsideNetworkTests",
++      "options": [
++        {
++          "exclude-annotation": "com.android.testutils.SkipPresubmit"
++        }
++      ]
++    },
++    {
++      "name": "CtsTelecomTestCases",
++      "options": [
++        {
++          "exclude-annotation": "com.android.testutils.SkipPresubmit"
++        }
++      ]
 +    }
 +  ]
 +}
@@ -255,17 +355,20 @@ diff --git a/arch/x86/net/TEST_MAPPING b/arch/x86/net/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/arch/x86/net/TEST_MAPPING
-@@ -0,0 +1,39 @@
+@@ -0,0 +1,60 @@
 +{
-+  "presubmit": [
++  "imports": [
 +    {
-+      "name": "CtsHostsideNetworkTests",
-+      "options": [
-+        {
-+          "exclude-annotation": "com.android.testutils.SkipPresubmit"
-+        }
-+      ]
++      "path": "packages/modules/Connectivity"
 +    },
++    {
++      "path": "packages/services/Telecomm"
++    },
++    {
++      "path": "system/netd"
++    }
++ ],
++ "presubmit": [
 +    {
 +      "name": "CtsNetTestCases",
 +      "options": [
@@ -283,7 +386,7 @@ new file mode 100644
 +      ]
 +    },
 +    {
-+      "name": "CtsTelecomTestCases",
++      "name": "CtsUsbManagerTestCases",
 +      "options": [
 +        {
 +          "exclude-annotation": "com.android.testutils.SkipPresubmit"
@@ -292,6 +395,24 @@ new file mode 100644
 +    },
 +    {
 +      "name": "vts_kernel_net_tests"
++    }
++  ],
++  "presubmit-large": [
++    {
++      "name": "CtsHostsideNetworkTests",
++      "options": [
++        {
++          "exclude-annotation": "com.android.testutils.SkipPresubmit"
++        }
++      ]
++    },
++    {
++      "name": "CtsTelecomTestCases",
++      "options": [
++        {
++          "exclude-annotation": "com.android.testutils.SkipPresubmit"
++        }
++      ]
 +    }
 +  ]
 +}
@@ -299,17 +420,20 @@ diff --git a/block/TEST_MAPPING b/block/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/block/TEST_MAPPING
-@@ -0,0 +1,39 @@
+@@ -0,0 +1,60 @@
 +{
-+  "presubmit": [
++  "imports": [
 +    {
-+      "name": "CtsHostsideNetworkTests",
-+      "options": [
-+        {
-+          "exclude-annotation": "com.android.testutils.SkipPresubmit"
-+        }
-+      ]
++      "path": "packages/modules/Connectivity"
 +    },
++    {
++      "path": "packages/services/Telecomm"
++    },
++    {
++      "path": "system/netd"
++    }
++ ],
++ "presubmit": [
 +    {
 +      "name": "CtsNetTestCases",
 +      "options": [
@@ -327,7 +451,7 @@ new file mode 100644
 +      ]
 +    },
 +    {
-+      "name": "CtsTelecomTestCases",
++      "name": "CtsUsbManagerTestCases",
 +      "options": [
 +        {
 +          "exclude-annotation": "com.android.testutils.SkipPresubmit"
@@ -336,6 +460,24 @@ new file mode 100644
 +    },
 +    {
 +      "name": "vts_kernel_net_tests"
++    }
++  ],
++  "presubmit-large": [
++    {
++      "name": "CtsHostsideNetworkTests",
++      "options": [
++        {
++          "exclude-annotation": "com.android.testutils.SkipPresubmit"
++        }
++      ]
++    },
++    {
++      "name": "CtsTelecomTestCases",
++      "options": [
++        {
++          "exclude-annotation": "com.android.testutils.SkipPresubmit"
++        }
++      ]
 +    }
 +  ]
 +}
@@ -343,17 +485,20 @@ diff --git a/drivers/android/TEST_MAPPING b/drivers/android/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/drivers/android/TEST_MAPPING
-@@ -0,0 +1,39 @@
+@@ -0,0 +1,60 @@
 +{
-+  "presubmit": [
++  "imports": [
 +    {
-+      "name": "CtsHostsideNetworkTests",
-+      "options": [
-+        {
-+          "exclude-annotation": "com.android.testutils.SkipPresubmit"
-+        }
-+      ]
++      "path": "packages/modules/Connectivity"
 +    },
++    {
++      "path": "packages/services/Telecomm"
++    },
++    {
++      "path": "system/netd"
++    }
++ ],
++ "presubmit": [
 +    {
 +      "name": "CtsNetTestCases",
 +      "options": [
@@ -371,7 +516,7 @@ new file mode 100644
 +      ]
 +    },
 +    {
-+      "name": "CtsTelecomTestCases",
++      "name": "CtsUsbManagerTestCases",
 +      "options": [
 +        {
 +          "exclude-annotation": "com.android.testutils.SkipPresubmit"
@@ -380,6 +525,158 @@ new file mode 100644
 +    },
 +    {
 +      "name": "vts_kernel_net_tests"
++    }
++  ],
++  "presubmit-large": [
++    {
++      "name": "CtsHostsideNetworkTests",
++      "options": [
++        {
++          "exclude-annotation": "com.android.testutils.SkipPresubmit"
++        }
++      ]
++    },
++    {
++      "name": "CtsTelecomTestCases",
++      "options": [
++        {
++          "exclude-annotation": "com.android.testutils.SkipPresubmit"
++        }
++      ]
++    }
++  ]
++}
+diff --git a/drivers/base/TEST_MAPPING b/drivers/base/TEST_MAPPING
+new file mode 100644
+--- /dev/null
++++ b/drivers/base/TEST_MAPPING
+@@ -0,0 +1,60 @@
++{
++  "imports": [
++    {
++      "path": "packages/modules/Connectivity"
++    },
++    {
++      "path": "packages/services/Telecomm"
++    },
++    {
++      "path": "system/netd"
++    }
++ ],
++ "presubmit": [
++    {
++      "name": "CtsNetTestCases",
++      "options": [
++        {
++          "exclude-annotation": "com.android.testutils.SkipPresubmit"
++        }
++      ]
++    },
++    {
++      "name": "CtsNetTestCasesLatestSdk",
++      "options": [
++        {
++          "exclude-annotation": "com.android.testutils.SkipPresubmit"
++        }
++      ]
++    },
++    {
++      "name": "CtsUsbManagerTestCases",
++      "options": [
++        {
++          "exclude-annotation": "com.android.testutils.SkipPresubmit"
++        }
++      ]
++    },
++    {
++      "name": "vts_kernel_net_tests"
++    }
++  ],
++  "presubmit-large": [
++    {
++      "name": "CtsHostsideNetworkTests",
++      "options": [
++        {
++          "exclude-annotation": "com.android.testutils.SkipPresubmit"
++        }
++      ]
++    },
++    {
++      "name": "CtsTelecomTestCases",
++      "options": [
++        {
++          "exclude-annotation": "com.android.testutils.SkipPresubmit"
++        }
++      ]
++    }
++  ]
++}
+diff --git a/drivers/base/power/TEST_MAPPING b/drivers/base/power/TEST_MAPPING
+new file mode 100644
+--- /dev/null
++++ b/drivers/base/power/TEST_MAPPING
+@@ -0,0 +1,47 @@
++{
++  "imports": [
++    {
++      "path": "frameworks/base/packages/PackageInstaller"
++    },
++    {
++      "path": "frameworks/base/core/java/android/content/pm"
++    },
++    {
++      "path": "frameworks/base/services/core/java/com/android/server"
++    },
++    {
++      "path": "frameworks/base/core/java/com/android/internal/app"
++    },
++    {
++      "path": "frameworks/base/apex/jobscheduler/service/java/com/android/server/job"
++    }
++ ],
++  "presubmit": [
++    {
++      "name": "CtsSilentUpdateHostTestCases",
++      "options": [
++        {
++          "exclude-annotation": "com.android.testutils.SkipPresubmit"
++        }
++      ]
++    },
++    {
++      "name": "CtsJobSchedulerTestCases",
++      "options": [
++        {
++          "exclude-annotation": "com.android.testutils.SkipPresubmit"
++        }
++      ]
++    }
++  ],
++  "presubmit-large": [
++    {
++      "name": "CtsSuspendAppsTestCases",
++      "options": [
++        {
++          "exclude-annotation": "com.android.testutils.SkipPresubmit"
++        }
++      ]
++    }
++  ]
++}
+diff --git a/drivers/block/TEST_MAPPING b/drivers/block/TEST_MAPPING
+new file mode 100644
+--- /dev/null
++++ b/drivers/block/TEST_MAPPING
+@@ -0,0 +1,12 @@
++{
++  "presubmit": [
++    {
++      "name": "CtsJobSchedulerTestCases",
++      "options": [
++        {
++          "exclude-annotation": "com.android.testutils.SkipPresubmit"
++        }
++      ]
 +    }
 +  ]
 +}
@@ -387,17 +684,20 @@ diff --git a/drivers/block/zram/TEST_MAPPING b/drivers/block/zram/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/drivers/block/zram/TEST_MAPPING
-@@ -0,0 +1,39 @@
+@@ -0,0 +1,60 @@
 +{
-+  "presubmit": [
++  "imports": [
 +    {
-+      "name": "CtsHostsideNetworkTests",
-+      "options": [
-+        {
-+          "exclude-annotation": "com.android.testutils.SkipPresubmit"
-+        }
-+      ]
++      "path": "packages/modules/Connectivity"
 +    },
++    {
++      "path": "packages/services/Telecomm"
++    },
++    {
++      "path": "system/netd"
++    }
++ ],
++ "presubmit": [
 +    {
 +      "name": "CtsNetTestCases",
 +      "options": [
@@ -415,7 +715,7 @@ new file mode 100644
 +      ]
 +    },
 +    {
-+      "name": "CtsTelecomTestCases",
++      "name": "CtsUsbManagerTestCases",
 +      "options": [
 +        {
 +          "exclude-annotation": "com.android.testutils.SkipPresubmit"
@@ -424,6 +724,24 @@ new file mode 100644
 +    },
 +    {
 +      "name": "vts_kernel_net_tests"
++    }
++  ],
++  "presubmit-large": [
++    {
++      "name": "CtsHostsideNetworkTests",
++      "options": [
++        {
++          "exclude-annotation": "com.android.testutils.SkipPresubmit"
++        }
++      ]
++    },
++    {
++      "name": "CtsTelecomTestCases",
++      "options": [
++        {
++          "exclude-annotation": "com.android.testutils.SkipPresubmit"
++        }
++      ]
 +    }
 +  ]
 +}
@@ -431,17 +749,20 @@ diff --git a/drivers/char/TEST_MAPPING b/drivers/char/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/drivers/char/TEST_MAPPING
-@@ -0,0 +1,39 @@
+@@ -0,0 +1,60 @@
 +{
-+  "presubmit": [
++  "imports": [
 +    {
-+      "name": "CtsHostsideNetworkTests",
-+      "options": [
-+        {
-+          "exclude-annotation": "com.android.testutils.SkipPresubmit"
-+        }
-+      ]
++      "path": "packages/modules/Connectivity"
 +    },
++    {
++      "path": "packages/services/Telecomm"
++    },
++    {
++      "path": "system/netd"
++    }
++ ],
++ "presubmit": [
 +    {
 +      "name": "CtsNetTestCases",
 +      "options": [
@@ -459,7 +780,7 @@ new file mode 100644
 +      ]
 +    },
 +    {
-+      "name": "CtsTelecomTestCases",
++      "name": "CtsUsbManagerTestCases",
 +      "options": [
 +        {
 +          "exclude-annotation": "com.android.testutils.SkipPresubmit"
@@ -468,6 +789,128 @@ new file mode 100644
 +    },
 +    {
 +      "name": "vts_kernel_net_tests"
++    }
++  ],
++  "presubmit-large": [
++    {
++      "name": "CtsHostsideNetworkTests",
++      "options": [
++        {
++          "exclude-annotation": "com.android.testutils.SkipPresubmit"
++        }
++      ]
++    },
++    {
++      "name": "CtsTelecomTestCases",
++      "options": [
++        {
++          "exclude-annotation": "com.android.testutils.SkipPresubmit"
++        }
++      ]
++    }
++  ]
++}
+diff --git a/drivers/cpufreq/TEST_MAPPING b/drivers/cpufreq/TEST_MAPPING
+new file mode 100644
+--- /dev/null
++++ b/drivers/cpufreq/TEST_MAPPING
+@@ -0,0 +1,47 @@
++{
++  "imports": [
++    {
++      "path": "frameworks/base/packages/PackageInstaller"
++    },
++    {
++      "path": "frameworks/base/core/java/android/content/pm"
++    },
++    {
++      "path": "frameworks/base/services/core/java/com/android/server"
++    },
++    {
++      "path": "frameworks/base/core/java/com/android/internal/app"
++    },
++    {
++      "path": "frameworks/base/apex/jobscheduler/service/java/com/android/server/job"
++    }
++ ],
++  "presubmit": [
++    {
++      "name": "CtsSilentUpdateHostTestCases",
++      "options": [
++        {
++          "exclude-annotation": "com.android.testutils.SkipPresubmit"
++        }
++      ]
++    },
++    {
++      "name": "CtsJobSchedulerTestCases",
++      "options": [
++        {
++          "exclude-annotation": "com.android.testutils.SkipPresubmit"
++        }
++      ]
++    }
++  ],
++  "presubmit-large": [
++    {
++      "name": "CtsSuspendAppsTestCases",
++      "options": [
++        {
++          "exclude-annotation": "com.android.testutils.SkipPresubmit"
++        }
++      ]
++    }
++  ]
++}
+diff --git a/drivers/cpuidle/TEST_MAPPING b/drivers/cpuidle/TEST_MAPPING
+new file mode 100644
+--- /dev/null
++++ b/drivers/cpuidle/TEST_MAPPING
+@@ -0,0 +1,47 @@
++{
++  "imports": [
++    {
++      "path": "frameworks/base/packages/PackageInstaller"
++    },
++    {
++      "path": "frameworks/base/core/java/android/content/pm"
++    },
++    {
++      "path": "frameworks/base/services/core/java/com/android/server"
++    },
++    {
++      "path": "frameworks/base/core/java/com/android/internal/app"
++    },
++    {
++      "path": "frameworks/base/apex/jobscheduler/service/java/com/android/server/job"
++    }
++ ],
++  "presubmit": [
++    {
++      "name": "CtsSilentUpdateHostTestCases",
++      "options": [
++        {
++          "exclude-annotation": "com.android.testutils.SkipPresubmit"
++        }
++      ]
++    },
++    {
++      "name": "CtsJobSchedulerTestCases",
++      "options": [
++        {
++          "exclude-annotation": "com.android.testutils.SkipPresubmit"
++        }
++      ]
++    }
++  ],
++  "presubmit-large": [
++    {
++      "name": "CtsSuspendAppsTestCases",
++      "options": [
++        {
++          "exclude-annotation": "com.android.testutils.SkipPresubmit"
++        }
++      ]
 +    }
 +  ]
 +}
@@ -475,17 +918,20 @@ diff --git a/drivers/dma-buf/TEST_MAPPING b/drivers/dma-buf/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/drivers/dma-buf/TEST_MAPPING
-@@ -0,0 +1,39 @@
+@@ -0,0 +1,60 @@
 +{
-+  "presubmit": [
++  "imports": [
 +    {
-+      "name": "CtsHostsideNetworkTests",
-+      "options": [
-+        {
-+          "exclude-annotation": "com.android.testutils.SkipPresubmit"
-+        }
-+      ]
++      "path": "packages/modules/Connectivity"
 +    },
++    {
++      "path": "packages/services/Telecomm"
++    },
++    {
++      "path": "system/netd"
++    }
++ ],
++ "presubmit": [
 +    {
 +      "name": "CtsNetTestCases",
 +      "options": [
@@ -503,7 +949,7 @@ new file mode 100644
 +      ]
 +    },
 +    {
-+      "name": "CtsTelecomTestCases",
++      "name": "CtsUsbManagerTestCases",
 +      "options": [
 +        {
 +          "exclude-annotation": "com.android.testutils.SkipPresubmit"
@@ -513,33 +959,10 @@ new file mode 100644
 +    {
 +      "name": "vts_kernel_net_tests"
 +    }
-+  ]
-+}
-diff --git a/drivers/gpu/drm/TEST_MAPPING b/drivers/gpu/drm/TEST_MAPPING
-new file mode 100644
---- /dev/null
-+++ b/drivers/gpu/drm/TEST_MAPPING
-@@ -0,0 +1,39 @@
-+{
-+  "presubmit": [
++  ],
++  "presubmit-large": [
 +    {
 +      "name": "CtsHostsideNetworkTests",
-+      "options": [
-+        {
-+          "exclude-annotation": "com.android.testutils.SkipPresubmit"
-+        }
-+      ]
-+    },
-+    {
-+      "name": "CtsNetTestCases",
-+      "options": [
-+        {
-+          "exclude-annotation": "com.android.testutils.SkipPresubmit"
-+        }
-+      ]
-+    },
-+    {
-+      "name": "CtsNetTestCasesLatestSdk",
 +      "options": [
 +        {
 +          "exclude-annotation": "com.android.testutils.SkipPresubmit"
@@ -553,9 +976,6 @@ new file mode 100644
 +          "exclude-annotation": "com.android.testutils.SkipPresubmit"
 +        }
 +      ]
-+    },
-+    {
-+      "name": "vts_kernel_net_tests"
 +    }
 +  ]
 +}
@@ -563,17 +983,20 @@ diff --git a/drivers/md/TEST_MAPPING b/drivers/md/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/drivers/md/TEST_MAPPING
-@@ -0,0 +1,39 @@
+@@ -0,0 +1,60 @@
 +{
-+  "presubmit": [
++  "imports": [
 +    {
-+      "name": "CtsHostsideNetworkTests",
-+      "options": [
-+        {
-+          "exclude-annotation": "com.android.testutils.SkipPresubmit"
-+        }
-+      ]
++      "path": "packages/modules/Connectivity"
 +    },
++    {
++      "path": "packages/services/Telecomm"
++    },
++    {
++      "path": "system/netd"
++    }
++ ],
++ "presubmit": [
 +    {
 +      "name": "CtsNetTestCases",
 +      "options": [
@@ -591,7 +1014,7 @@ new file mode 100644
 +      ]
 +    },
 +    {
-+      "name": "CtsTelecomTestCases",
++      "name": "CtsUsbManagerTestCases",
 +      "options": [
 +        {
 +          "exclude-annotation": "com.android.testutils.SkipPresubmit"
@@ -601,15 +1024,8 @@ new file mode 100644
 +    {
 +      "name": "vts_kernel_net_tests"
 +    }
-+  ]
-+}
-diff --git a/drivers/net/TEST_MAPPING b/drivers/net/TEST_MAPPING
-new file mode 100644
---- /dev/null
-+++ b/drivers/net/TEST_MAPPING
-@@ -0,0 +1,39 @@
-+{
-+  "presubmit": [
++  ],
++  "presubmit-large": [
 +    {
 +      "name": "CtsHostsideNetworkTests",
 +      "options": [
@@ -618,6 +1034,34 @@ new file mode 100644
 +        }
 +      ]
 +    },
++    {
++      "name": "CtsTelecomTestCases",
++      "options": [
++        {
++          "exclude-annotation": "com.android.testutils.SkipPresubmit"
++        }
++      ]
++    }
++  ]
++}
+diff --git a/drivers/net/TEST_MAPPING b/drivers/net/TEST_MAPPING
+new file mode 100644
+--- /dev/null
++++ b/drivers/net/TEST_MAPPING
+@@ -0,0 +1,60 @@
++{
++  "imports": [
++    {
++      "path": "packages/modules/Connectivity"
++    },
++    {
++      "path": "packages/services/Telecomm"
++    },
++    {
++      "path": "system/netd"
++    }
++ ],
++ "presubmit": [
 +    {
 +      "name": "CtsNetTestCases",
 +      "options": [
@@ -635,7 +1079,7 @@ new file mode 100644
 +      ]
 +    },
 +    {
-+      "name": "CtsTelecomTestCases",
++      "name": "CtsUsbManagerTestCases",
 +      "options": [
 +        {
 +          "exclude-annotation": "com.android.testutils.SkipPresubmit"
@@ -644,6 +1088,24 @@ new file mode 100644
 +    },
 +    {
 +      "name": "vts_kernel_net_tests"
++    }
++  ],
++  "presubmit-large": [
++    {
++      "name": "CtsHostsideNetworkTests",
++      "options": [
++        {
++          "exclude-annotation": "com.android.testutils.SkipPresubmit"
++        }
++      ]
++    },
++    {
++      "name": "CtsTelecomTestCases",
++      "options": [
++        {
++          "exclude-annotation": "com.android.testutils.SkipPresubmit"
++        }
++      ]
 +    }
 +  ]
 +}
@@ -712,17 +1174,20 @@ diff --git a/drivers/virtio/TEST_MAPPING b/drivers/virtio/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/drivers/virtio/TEST_MAPPING
-@@ -0,0 +1,39 @@
+@@ -0,0 +1,60 @@
 +{
-+  "presubmit": [
++  "imports": [
 +    {
-+      "name": "CtsHostsideNetworkTests",
-+      "options": [
-+        {
-+          "exclude-annotation": "com.android.testutils.SkipPresubmit"
-+        }
-+      ]
++      "path": "packages/modules/Connectivity"
 +    },
++    {
++      "path": "packages/services/Telecomm"
++    },
++    {
++      "path": "system/netd"
++    }
++ ],
++ "presubmit": [
 +    {
 +      "name": "CtsNetTestCases",
 +      "options": [
@@ -740,7 +1205,7 @@ new file mode 100644
 +      ]
 +    },
 +    {
-+      "name": "CtsTelecomTestCases",
++      "name": "CtsUsbManagerTestCases",
 +      "options": [
 +        {
 +          "exclude-annotation": "com.android.testutils.SkipPresubmit"
@@ -749,6 +1214,24 @@ new file mode 100644
 +    },
 +    {
 +      "name": "vts_kernel_net_tests"
++    }
++  ],
++  "presubmit-large": [
++    {
++      "name": "CtsHostsideNetworkTests",
++      "options": [
++        {
++          "exclude-annotation": "com.android.testutils.SkipPresubmit"
++        }
++      ]
++    },
++    {
++      "name": "CtsTelecomTestCases",
++      "options": [
++        {
++          "exclude-annotation": "com.android.testutils.SkipPresubmit"
++        }
++      ]
 +    }
 +  ]
 +}
@@ -756,43 +1239,64 @@ diff --git a/fs/TEST_MAPPING b/fs/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/fs/TEST_MAPPING
-@@ -0,0 +1,39 @@
+@@ -0,0 +1,60 @@
 +{
++  "imports": [
++    {
++      "path": "frameworks/base/packages/PackageInstaller"
++    },
++    {
++      "path": "packages/modules/AdServices/sdksandbox"
++    },
++    {
++      "path": "frameworks/base/core/java/android/content"
++    },
++    {
++      "path": "system/core/fs_mgr"
++    },
++    {
++      "path": "test/vts-testcase/kernel/dynamic_partitions"
++    }
++
++ ],
 +  "presubmit": [
 +    {
-+      "name": "CtsHostsideNetworkTests",
++      "name": "CtsPackageInstallTestCases",
 +      "options": [
 +        {
 +          "exclude-annotation": "com.android.testutils.SkipPresubmit"
 +        }
 +      ]
-+    },
++    }
++  ],
++  "presubmit-large": [
 +    {
-+      "name": "CtsNetTestCases",
++      "name": "CtsContentTestCases",
 +      "options": [
 +        {
 +          "exclude-annotation": "com.android.testutils.SkipPresubmit"
 +        }
 +      ]
++    }
++  ],
++  "kernel-presubmit": [
++    {
++      "name": "libdm_test"
 +    },
 +    {
-+      "name": "CtsNetTestCasesLatestSdk",
-+      "options": [
-+        {
-+          "exclude-annotation": "com.android.testutils.SkipPresubmit"
-+        }
-+      ]
++      "name": "liblp_test"
 +    },
 +    {
-+      "name": "CtsTelecomTestCases",
-+      "options": [
-+        {
-+          "exclude-annotation": "com.android.testutils.SkipPresubmit"
-+        }
-+      ]
++      "name": "vab_legacy_tests"
 +    },
 +    {
-+      "name": "vts_kernel_net_tests"
++      "name": "snapuserd_test"
++    },
++    {
++      "name": "KernelApiSysfsTest"
++    },
++    {
++      "name": "KernelDynamicPartitionsTest"
 +    }
 +  ]
 +}
@@ -800,17 +1304,20 @@ diff --git a/include/asm-generic/TEST_MAPPING b/include/asm-generic/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/include/asm-generic/TEST_MAPPING
-@@ -0,0 +1,39 @@
+@@ -0,0 +1,60 @@
 +{
-+  "presubmit": [
++  "imports": [
 +    {
-+      "name": "CtsHostsideNetworkTests",
-+      "options": [
-+        {
-+          "exclude-annotation": "com.android.testutils.SkipPresubmit"
-+        }
-+      ]
++      "path": "packages/modules/Connectivity"
 +    },
++    {
++      "path": "packages/services/Telecomm"
++    },
++    {
++      "path": "system/netd"
++    }
++ ],
++ "presubmit": [
 +    {
 +      "name": "CtsNetTestCases",
 +      "options": [
@@ -828,7 +1335,7 @@ new file mode 100644
 +      ]
 +    },
 +    {
-+      "name": "CtsTelecomTestCases",
++      "name": "CtsUsbManagerTestCases",
 +      "options": [
 +        {
 +          "exclude-annotation": "com.android.testutils.SkipPresubmit"
@@ -837,6 +1344,24 @@ new file mode 100644
 +    },
 +    {
 +      "name": "vts_kernel_net_tests"
++    }
++  ],
++  "presubmit-large": [
++    {
++      "name": "CtsHostsideNetworkTests",
++      "options": [
++        {
++          "exclude-annotation": "com.android.testutils.SkipPresubmit"
++        }
++      ]
++    },
++    {
++      "name": "CtsTelecomTestCases",
++      "options": [
++        {
++          "exclude-annotation": "com.android.testutils.SkipPresubmit"
++        }
++      ]
 +    }
 +  ]
 +}
@@ -844,17 +1369,20 @@ diff --git a/include/crypto/TEST_MAPPING b/include/crypto/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/include/crypto/TEST_MAPPING
-@@ -0,0 +1,39 @@
+@@ -0,0 +1,60 @@
 +{
-+  "presubmit": [
++  "imports": [
 +    {
-+      "name": "CtsHostsideNetworkTests",
-+      "options": [
-+        {
-+          "exclude-annotation": "com.android.testutils.SkipPresubmit"
-+        }
-+      ]
++      "path": "packages/modules/Connectivity"
 +    },
++    {
++      "path": "packages/services/Telecomm"
++    },
++    {
++      "path": "system/netd"
++    }
++ ],
++ "presubmit": [
 +    {
 +      "name": "CtsNetTestCases",
 +      "options": [
@@ -872,7 +1400,7 @@ new file mode 100644
 +      ]
 +    },
 +    {
-+      "name": "CtsTelecomTestCases",
++      "name": "CtsUsbManagerTestCases",
 +      "options": [
 +        {
 +          "exclude-annotation": "com.android.testutils.SkipPresubmit"
@@ -881,6 +1409,24 @@ new file mode 100644
 +    },
 +    {
 +      "name": "vts_kernel_net_tests"
++    }
++  ],
++  "presubmit-large": [
++    {
++      "name": "CtsHostsideNetworkTests",
++      "options": [
++        {
++          "exclude-annotation": "com.android.testutils.SkipPresubmit"
++        }
++      ]
++    },
++    {
++      "name": "CtsTelecomTestCases",
++      "options": [
++        {
++          "exclude-annotation": "com.android.testutils.SkipPresubmit"
++        }
++      ]
 +    }
 +  ]
 +}
@@ -888,17 +1434,20 @@ diff --git a/include/drm/TEST_MAPPING b/include/drm/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/include/drm/TEST_MAPPING
-@@ -0,0 +1,39 @@
+@@ -0,0 +1,60 @@
 +{
-+  "presubmit": [
++  "imports": [
 +    {
-+      "name": "CtsHostsideNetworkTests",
-+      "options": [
-+        {
-+          "exclude-annotation": "com.android.testutils.SkipPresubmit"
-+        }
-+      ]
++      "path": "packages/modules/Connectivity"
 +    },
++    {
++      "path": "packages/services/Telecomm"
++    },
++    {
++      "path": "system/netd"
++    }
++ ],
++ "presubmit": [
 +    {
 +      "name": "CtsNetTestCases",
 +      "options": [
@@ -916,7 +1465,7 @@ new file mode 100644
 +      ]
 +    },
 +    {
-+      "name": "CtsTelecomTestCases",
++      "name": "CtsUsbManagerTestCases",
 +      "options": [
 +        {
 +          "exclude-annotation": "com.android.testutils.SkipPresubmit"
@@ -926,15 +1475,8 @@ new file mode 100644
 +    {
 +      "name": "vts_kernel_net_tests"
 +    }
-+  ]
-+}
-diff --git a/include/net/TEST_MAPPING b/include/net/TEST_MAPPING
-new file mode 100644
---- /dev/null
-+++ b/include/net/TEST_MAPPING
-@@ -0,0 +1,39 @@
-+{
-+  "presubmit": [
++  ],
++  "presubmit-large": [
 +    {
 +      "name": "CtsHostsideNetworkTests",
 +      "options": [
@@ -943,6 +1485,34 @@ new file mode 100644
 +        }
 +      ]
 +    },
++    {
++      "name": "CtsTelecomTestCases",
++      "options": [
++        {
++          "exclude-annotation": "com.android.testutils.SkipPresubmit"
++        }
++      ]
++    }
++  ]
++}
+diff --git a/include/linux/TEST_MAPPING b/include/linux/TEST_MAPPING
+new file mode 100644
+--- /dev/null
++++ b/include/linux/TEST_MAPPING
+@@ -0,0 +1,60 @@
++{
++  "imports": [
++    {
++      "path": "packages/modules/Connectivity"
++    },
++    {
++      "path": "packages/services/Telecomm"
++    },
++    {
++      "path": "system/netd"
++    }
++ ],
++ "presubmit": [
 +    {
 +      "name": "CtsNetTestCases",
 +      "options": [
@@ -960,7 +1530,7 @@ new file mode 100644
 +      ]
 +    },
 +    {
-+      "name": "CtsTelecomTestCases",
++      "name": "CtsUsbManagerTestCases",
 +      "options": [
 +        {
 +          "exclude-annotation": "com.android.testutils.SkipPresubmit"
@@ -969,6 +1539,207 @@ new file mode 100644
 +    },
 +    {
 +      "name": "vts_kernel_net_tests"
++    }
++  ],
++  "presubmit-large": [
++    {
++      "name": "CtsHostsideNetworkTests",
++      "options": [
++        {
++          "exclude-annotation": "com.android.testutils.SkipPresubmit"
++        }
++      ]
++    },
++    {
++      "name": "CtsTelecomTestCases",
++      "options": [
++        {
++          "exclude-annotation": "com.android.testutils.SkipPresubmit"
++        }
++      ]
++    }
++  ]
++}
+diff --git a/include/linux/device/TEST_MAPPING b/include/linux/device/TEST_MAPPING
+new file mode 100644
+--- /dev/null
++++ b/include/linux/device/TEST_MAPPING
+@@ -0,0 +1,60 @@
++{
++  "imports": [
++    {
++      "path": "packages/modules/Connectivity"
++    },
++    {
++      "path": "packages/services/Telecomm"
++    },
++    {
++      "path": "system/netd"
++    }
++ ],
++ "presubmit": [
++    {
++      "name": "CtsNetTestCases",
++      "options": [
++        {
++          "exclude-annotation": "com.android.testutils.SkipPresubmit"
++        }
++      ]
++    },
++    {
++      "name": "CtsNetTestCasesLatestSdk",
++      "options": [
++        {
++          "exclude-annotation": "com.android.testutils.SkipPresubmit"
++        }
++      ]
++    },
++    {
++      "name": "CtsUsbManagerTestCases",
++      "options": [
++        {
++          "exclude-annotation": "com.android.testutils.SkipPresubmit"
++        }
++      ]
++    },
++    {
++      "name": "vts_kernel_net_tests"
++    }
++  ],
++  "presubmit-large": [
++    {
++      "name": "CtsHostsideNetworkTests",
++      "options": [
++        {
++          "exclude-annotation": "com.android.testutils.SkipPresubmit"
++        }
++      ]
++    },
++    {
++      "name": "CtsTelecomTestCases",
++      "options": [
++        {
++          "exclude-annotation": "com.android.testutils.SkipPresubmit"
++        }
++      ]
++    }
++  ]
++}
+diff --git a/include/linux/sched/TEST_MAPPING b/include/linux/sched/TEST_MAPPING
+new file mode 100644
+--- /dev/null
++++ b/include/linux/sched/TEST_MAPPING
+@@ -0,0 +1,47 @@
++{
++    "imports": [
++      {
++        "path": "frameworks/base/packages/PackageInstaller"
++      },
++      {
++        "path": "frameworks/base/core/java/android/content/pm"
++      },
++      {
++        "path": "frameworks/base/services/core/java/com/android/server"
++      },
++      {
++        "path": "frameworks/base/core/java/com/android/internal/app"
++      },
++      {
++        "path": "frameworks/base/apex/jobscheduler/service/java/com/android/server/job"
++      }
++   ],
++    "presubmit": [
++      {
++        "name": "CtsSilentUpdateHostTestCases",
++        "options": [
++          {
++            "exclude-annotation": "com.android.testutils.SkipPresubmit"
++          }
++        ]
++      },
++      {
++        "name": "CtsJobSchedulerTestCases",
++        "options": [
++          {
++            "exclude-annotation": "com.android.testutils.SkipPresubmit"
++          }
++        ]
++      }
++    ],
++    "presubmit-large": [
++      {
++        "name": "CtsSuspendAppsTestCases",
++        "options": [
++          {
++            "exclude-annotation": "com.android.testutils.SkipPresubmit"
++          }
++        ]
++      }
++    ]
++}
+\ No newline at end of file
+diff --git a/include/net/TEST_MAPPING b/include/net/TEST_MAPPING
+new file mode 100644
+--- /dev/null
++++ b/include/net/TEST_MAPPING
+@@ -0,0 +1,60 @@
++{
++  "imports": [
++    {
++      "path": "packages/modules/Connectivity"
++    },
++    {
++      "path": "packages/services/Telecomm"
++    },
++    {
++      "path": "system/netd"
++    }
++ ],
++ "presubmit": [
++    {
++      "name": "CtsNetTestCases",
++      "options": [
++        {
++          "exclude-annotation": "com.android.testutils.SkipPresubmit"
++        }
++      ]
++    },
++    {
++      "name": "CtsNetTestCasesLatestSdk",
++      "options": [
++        {
++          "exclude-annotation": "com.android.testutils.SkipPresubmit"
++        }
++      ]
++    },
++    {
++      "name": "CtsUsbManagerTestCases",
++      "options": [
++        {
++          "exclude-annotation": "com.android.testutils.SkipPresubmit"
++        }
++      ]
++    },
++    {
++      "name": "vts_kernel_net_tests"
++    }
++  ],
++  "presubmit-large": [
++    {
++      "name": "CtsHostsideNetworkTests",
++      "options": [
++        {
++          "exclude-annotation": "com.android.testutils.SkipPresubmit"
++        }
++      ]
++    },
++    {
++      "name": "CtsTelecomTestCases",
++      "options": [
++        {
++          "exclude-annotation": "com.android.testutils.SkipPresubmit"
++        }
++      ]
 +    }
 +  ]
 +}
@@ -976,17 +1747,20 @@ diff --git a/include/trace/TEST_MAPPING b/include/trace/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/include/trace/TEST_MAPPING
-@@ -0,0 +1,39 @@
+@@ -0,0 +1,60 @@
 +{
-+  "presubmit": [
++  "imports": [
 +    {
-+      "name": "CtsHostsideNetworkTests",
-+      "options": [
-+        {
-+          "exclude-annotation": "com.android.testutils.SkipPresubmit"
-+        }
-+      ]
++      "path": "packages/modules/Connectivity"
 +    },
++    {
++      "path": "packages/services/Telecomm"
++    },
++    {
++      "path": "system/netd"
++    }
++ ],
++ "presubmit": [
 +    {
 +      "name": "CtsNetTestCases",
 +      "options": [
@@ -1004,7 +1778,7 @@ new file mode 100644
 +      ]
 +    },
 +    {
-+      "name": "CtsTelecomTestCases",
++      "name": "CtsUsbManagerTestCases",
 +      "options": [
 +        {
 +          "exclude-annotation": "com.android.testutils.SkipPresubmit"
@@ -1013,6 +1787,24 @@ new file mode 100644
 +    },
 +    {
 +      "name": "vts_kernel_net_tests"
++    }
++  ],
++  "presubmit-large": [
++    {
++      "name": "CtsHostsideNetworkTests",
++      "options": [
++        {
++          "exclude-annotation": "com.android.testutils.SkipPresubmit"
++        }
++      ]
++    },
++    {
++      "name": "CtsTelecomTestCases",
++      "options": [
++        {
++          "exclude-annotation": "com.android.testutils.SkipPresubmit"
++        }
++      ]
 +    }
 +  ]
 +}
@@ -1020,17 +1812,20 @@ diff --git a/include/uapi/linux/TEST_MAPPING b/include/uapi/linux/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/include/uapi/linux/TEST_MAPPING
-@@ -0,0 +1,39 @@
+@@ -0,0 +1,60 @@
 +{
-+  "presubmit": [
++  "imports": [
 +    {
-+      "name": "CtsHostsideNetworkTests",
-+      "options": [
-+        {
-+          "exclude-annotation": "com.android.testutils.SkipPresubmit"
-+        }
-+      ]
++      "path": "packages/modules/Connectivity"
 +    },
++    {
++      "path": "packages/services/Telecomm"
++    },
++    {
++      "path": "system/netd"
++    }
++ ],
++ "presubmit": [
 +    {
 +      "name": "CtsNetTestCases",
 +      "options": [
@@ -1048,7 +1843,7 @@ new file mode 100644
 +      ]
 +    },
 +    {
-+      "name": "CtsTelecomTestCases",
++      "name": "CtsUsbManagerTestCases",
 +      "options": [
 +        {
 +          "exclude-annotation": "com.android.testutils.SkipPresubmit"
@@ -1057,6 +1852,24 @@ new file mode 100644
 +    },
 +    {
 +      "name": "vts_kernel_net_tests"
++    }
++  ],
++  "presubmit-large": [
++    {
++      "name": "CtsHostsideNetworkTests",
++      "options": [
++        {
++          "exclude-annotation": "com.android.testutils.SkipPresubmit"
++        }
++      ]
++    },
++    {
++      "name": "CtsTelecomTestCases",
++      "options": [
++        {
++          "exclude-annotation": "com.android.testutils.SkipPresubmit"
++        }
++      ]
 +    }
 +  ]
 +}
@@ -1064,17 +1877,20 @@ diff --git a/include/vdso/TEST_MAPPING b/include/vdso/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/include/vdso/TEST_MAPPING
-@@ -0,0 +1,39 @@
+@@ -0,0 +1,60 @@
 +{
-+  "presubmit": [
++  "imports": [
 +    {
-+      "name": "CtsHostsideNetworkTests",
-+      "options": [
-+        {
-+          "exclude-annotation": "com.android.testutils.SkipPresubmit"
-+        }
-+      ]
++      "path": "packages/modules/Connectivity"
 +    },
++    {
++      "path": "packages/services/Telecomm"
++    },
++    {
++      "path": "system/netd"
++    }
++ ],
++ "presubmit": [
 +    {
 +      "name": "CtsNetTestCases",
 +      "options": [
@@ -1092,7 +1908,7 @@ new file mode 100644
 +      ]
 +    },
 +    {
-+      "name": "CtsTelecomTestCases",
++      "name": "CtsUsbManagerTestCases",
 +      "options": [
 +        {
 +          "exclude-annotation": "com.android.testutils.SkipPresubmit"
@@ -1101,6 +1917,24 @@ new file mode 100644
 +    },
 +    {
 +      "name": "vts_kernel_net_tests"
++    }
++  ],
++  "presubmit-large": [
++    {
++      "name": "CtsHostsideNetworkTests",
++      "options": [
++        {
++          "exclude-annotation": "com.android.testutils.SkipPresubmit"
++        }
++      ]
++    },
++    {
++      "name": "CtsTelecomTestCases",
++      "options": [
++        {
++          "exclude-annotation": "com.android.testutils.SkipPresubmit"
++        }
++      ]
 +    }
 +  ]
 +}
@@ -1108,17 +1942,20 @@ diff --git a/io_uring/TEST_MAPPING b/io_uring/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/io_uring/TEST_MAPPING
-@@ -0,0 +1,39 @@
+@@ -0,0 +1,60 @@
 +{
-+  "presubmit": [
++  "imports": [
 +    {
-+      "name": "CtsHostsideNetworkTests",
-+      "options": [
-+        {
-+          "exclude-annotation": "com.android.testutils.SkipPresubmit"
-+        }
-+      ]
++      "path": "packages/modules/Connectivity"
 +    },
++    {
++      "path": "packages/services/Telecomm"
++    },
++    {
++      "path": "system/netd"
++    }
++ ],
++ "presubmit": [
 +    {
 +      "name": "CtsNetTestCases",
 +      "options": [
@@ -1136,7 +1973,7 @@ new file mode 100644
 +      ]
 +    },
 +    {
-+      "name": "CtsTelecomTestCases",
++      "name": "CtsUsbManagerTestCases",
 +      "options": [
 +        {
 +          "exclude-annotation": "com.android.testutils.SkipPresubmit"
@@ -1145,6 +1982,24 @@ new file mode 100644
 +    },
 +    {
 +      "name": "vts_kernel_net_tests"
++    }
++  ],
++  "presubmit-large": [
++    {
++      "name": "CtsHostsideNetworkTests",
++      "options": [
++        {
++          "exclude-annotation": "com.android.testutils.SkipPresubmit"
++        }
++      ]
++    },
++    {
++      "name": "CtsTelecomTestCases",
++      "options": [
++        {
++          "exclude-annotation": "com.android.testutils.SkipPresubmit"
++        }
++      ]
 +    }
 +  ]
 +}
@@ -1152,17 +2007,20 @@ diff --git a/kernel/bpf/TEST_MAPPING b/kernel/bpf/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/kernel/bpf/TEST_MAPPING
-@@ -0,0 +1,39 @@
+@@ -0,0 +1,60 @@
 +{
-+  "presubmit": [
++  "imports": [
 +    {
-+      "name": "CtsHostsideNetworkTests",
-+      "options": [
-+        {
-+          "exclude-annotation": "com.android.testutils.SkipPresubmit"
-+        }
-+      ]
++      "path": "packages/modules/Connectivity"
 +    },
++    {
++      "path": "packages/services/Telecomm"
++    },
++    {
++      "path": "system/netd"
++    }
++ ],
++ "presubmit": [
 +    {
 +      "name": "CtsNetTestCases",
 +      "options": [
@@ -1180,7 +2038,7 @@ new file mode 100644
 +      ]
 +    },
 +    {
-+      "name": "CtsTelecomTestCases",
++      "name": "CtsUsbManagerTestCases",
 +      "options": [
 +        {
 +          "exclude-annotation": "com.android.testutils.SkipPresubmit"
@@ -1189,6 +2047,24 @@ new file mode 100644
 +    },
 +    {
 +      "name": "vts_kernel_net_tests"
++    }
++  ],
++  "presubmit-large": [
++    {
++      "name": "CtsHostsideNetworkTests",
++      "options": [
++        {
++          "exclude-annotation": "com.android.testutils.SkipPresubmit"
++        }
++      ]
++    },
++    {
++      "name": "CtsTelecomTestCases",
++      "options": [
++        {
++          "exclude-annotation": "com.android.testutils.SkipPresubmit"
++        }
++      ]
 +    }
 +  ]
 +}
@@ -1196,17 +2072,20 @@ diff --git a/kernel/cgroup/TEST_MAPPING b/kernel/cgroup/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/kernel/cgroup/TEST_MAPPING
-@@ -0,0 +1,39 @@
+@@ -0,0 +1,60 @@
 +{
-+  "presubmit": [
++  "imports": [
 +    {
-+      "name": "CtsHostsideNetworkTests",
-+      "options": [
-+        {
-+          "exclude-annotation": "com.android.testutils.SkipPresubmit"
-+        }
-+      ]
++      "path": "packages/modules/Connectivity"
 +    },
++    {
++      "path": "packages/services/Telecomm"
++    },
++    {
++      "path": "system/netd"
++    }
++ ],
++ "presubmit": [
 +    {
 +      "name": "CtsNetTestCases",
 +      "options": [
@@ -1224,7 +2103,7 @@ new file mode 100644
 +      ]
 +    },
 +    {
-+      "name": "CtsTelecomTestCases",
++      "name": "CtsUsbManagerTestCases",
 +      "options": [
 +        {
 +          "exclude-annotation": "com.android.testutils.SkipPresubmit"
@@ -1233,6 +2112,24 @@ new file mode 100644
 +    },
 +    {
 +      "name": "vts_kernel_net_tests"
++    }
++  ],
++  "presubmit-large": [
++    {
++      "name": "CtsHostsideNetworkTests",
++      "options": [
++        {
++          "exclude-annotation": "com.android.testutils.SkipPresubmit"
++        }
++      ]
++    },
++    {
++      "name": "CtsTelecomTestCases",
++      "options": [
++        {
++          "exclude-annotation": "com.android.testutils.SkipPresubmit"
++        }
++      ]
 +    }
 +  ]
 +}
@@ -1240,17 +2137,20 @@ diff --git a/kernel/dma/TEST_MAPPING b/kernel/dma/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/kernel/dma/TEST_MAPPING
-@@ -0,0 +1,39 @@
+@@ -0,0 +1,60 @@
 +{
-+  "presubmit": [
++  "imports": [
 +    {
-+      "name": "CtsHostsideNetworkTests",
-+      "options": [
-+        {
-+          "exclude-annotation": "com.android.testutils.SkipPresubmit"
-+        }
-+      ]
++      "path": "packages/modules/Connectivity"
 +    },
++    {
++      "path": "packages/services/Telecomm"
++    },
++    {
++      "path": "system/netd"
++    }
++ ],
++ "presubmit": [
 +    {
 +      "name": "CtsNetTestCases",
 +      "options": [
@@ -1268,7 +2168,7 @@ new file mode 100644
 +      ]
 +    },
 +    {
-+      "name": "CtsTelecomTestCases",
++      "name": "CtsUsbManagerTestCases",
 +      "options": [
 +        {
 +          "exclude-annotation": "com.android.testutils.SkipPresubmit"
@@ -1278,14 +2178,98 @@ new file mode 100644
 +    {
 +      "name": "vts_kernel_net_tests"
 +    }
++  ],
++  "presubmit-large": [
++    {
++      "name": "CtsHostsideNetworkTests",
++      "options": [
++        {
++          "exclude-annotation": "com.android.testutils.SkipPresubmit"
++        }
++      ]
++    },
++    {
++      "name": "CtsTelecomTestCases",
++      "options": [
++        {
++          "exclude-annotation": "com.android.testutils.SkipPresubmit"
++        }
++      ]
++    }
 +  ]
 +}
 diff --git a/kernel/sched/TEST_MAPPING b/kernel/sched/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/kernel/sched/TEST_MAPPING
-@@ -0,0 +1,12 @@
+@@ -0,0 +1,47 @@
 +{
++  "imports": [
++    {
++      "path": "frameworks/base/packages/PackageInstaller"
++    },
++    {
++      "path": "frameworks/base/core/java/android/content/pm"
++    },
++    {
++      "path": "frameworks/base/services/core/java/com/android/server"
++    },
++    {
++      "path": "frameworks/base/core/java/com/android/internal/app"
++    },
++    {
++      "path": "frameworks/base/apex/jobscheduler/service/java/com/android/server/job"
++    }
++ ],
++  "presubmit": [
++    {
++      "name": "CtsSilentUpdateHostTestCases",
++      "options": [
++        {
++          "exclude-annotation": "com.android.testutils.SkipPresubmit"
++        }
++      ]
++    },
++    {
++      "name": "CtsJobSchedulerTestCases",
++      "options": [
++        {
++          "exclude-annotation": "com.android.testutils.SkipPresubmit"
++        }
++      ]
++    }
++  ],
++  "presubmit-large": [
++    {
++      "name": "CtsSuspendAppsTestCases",
++      "options": [
++        {
++          "exclude-annotation": "com.android.testutils.SkipPresubmit"
++        }
++      ]
++    }
++  ]
++}
+diff --git a/mm/TEST_MAPPING b/mm/TEST_MAPPING
+new file mode 100644
+--- /dev/null
++++ b/mm/TEST_MAPPING
+@@ -0,0 +1,26 @@
++{
++  "imports": [
++    {
++      "path": "frameworks/base/apex/jobscheduler/service/java/com/android/server/job/"
++    },
++    {
++      "path": "system/memory/libmeminfo"
++    },
++    {
++      "path": "system/memory/libmeminfo/libdmabufinfo"
++    },
++    {
++      "path": "system/memory/libmemunreachable"
++    }
++ ],
 +  "presubmit": [
 +    {
 +      "name": "CtsJobSchedulerTestCases",

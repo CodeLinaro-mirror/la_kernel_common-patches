@@ -92,12 +92,12 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  kernel/sched/core.c                |   9 +-
  kernel/sched/fair.c                |  92 +++++++++-
  kernel/sched/rt.c                  |  35 +++-
- kernel/sched/sched.h               |   3 +
+ kernel/sched/sched.h               |   4 +
  kernel/sched/topology.c            |   2 +
  kernel/sched/vendor_hooks.c        |  70 ++++++++
  kernel/sched/wait.c                |   6 +-
  net/core/sock.c                    |  13 +-
- 17 files changed, 556 insertions(+), 15 deletions(-)
+ 17 files changed, 557 insertions(+), 15 deletions(-)
  create mode 100644 include/trace/hooks/sched.h
  create mode 100644 kernel/sched/vendor_hooks.c
 
@@ -1004,7 +1004,15 @@ diff --git a/kernel/sched/rt.c b/kernel/sched/rt.c
 diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
 --- a/kernel/sched/sched.h
 +++ b/kernel/sched/sched.h
-@@ -430,6 +430,8 @@ struct task_group {
+@@ -68,6 +68,7 @@
+ #include <linux/wait_api.h>
+ #include <linux/wait_bit.h>
+ #include <linux/workqueue_api.h>
++#include <linux/android_vendor.h>
+ 
+ #include <trace/events/power.h>
+ #include <trace/events/sched.h>
+@@ -428,6 +429,8 @@ struct task_group {
  	struct uclamp_se	uclamp[UCLAMP_CNT];
  	/* Latency-sensitive flag used for a task group */
  	unsigned int		latency_sensitive;
@@ -1013,7 +1021,7 @@ diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
  #endif
  
  };
-@@ -927,6 +929,7 @@ extern void sched_put_rd(struct root_domain *rd);
+@@ -925,6 +928,7 @@ extern void sched_put_rd(struct root_domain *rd);
  #ifdef HAVE_RT_PUSH_IPI
  extern void rto_push_irq_work_func(struct irq_work *work);
  #endif

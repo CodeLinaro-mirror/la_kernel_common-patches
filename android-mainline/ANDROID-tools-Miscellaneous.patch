@@ -11,7 +11,7 @@ Change-Id: Ic155709fbf07ec0575fa2fa954ee199e63051a97
  tools/testing/android/bin/create-tracefile.py | 435 ++++++++++++++++++
  tools/testing/android/bin/kselftest.sh        | 173 +++++++
  tools/testing/android/coverage_howto.md       |  98 ++++
- tools/testing/kunit/android/README            |  90 ++++
+ tools/testing/kunit/android/README            |  87 ++++
  .../android/tradefed_configs/config_arm64.xml |  32 ++
  .../tradefed_configs/config_x86_64.xml        |  29 ++
  .../kunit/configs/android/kunit_clk_defconfig |   3 +
@@ -26,7 +26,7 @@ Change-Id: Ic155709fbf07ec0575fa2fa954ee199e63051a97
  .../futex/functional/futex_wait_wouldblock.c  |  13 +-
  tools/testing/selftests/net/psock_tpacket.c   |   2 +
  tools/testing/selftests/rtc/rtctest.c         |   2 +
- 20 files changed, 1321 insertions(+), 7 deletions(-)
+ 20 files changed, 1318 insertions(+), 7 deletions(-)
  create mode 100644 tools/testing/android/OWNERS
  create mode 100755 tools/testing/android/bin/acloudb.sh
  create mode 100755 tools/testing/android/bin/create-tracefile.py
@@ -824,7 +824,7 @@ diff --git a/tools/testing/kunit/android/README b/tools/testing/kunit/android/RE
 new file mode 100644
 --- /dev/null
 +++ b/tools/testing/kunit/android/README
-@@ -0,0 +1,90 @@
+@@ -0,0 +1,87 @@
 +HOW TO RUN KUNIT TESTS IN ANDROID
 +=================================
 +
@@ -876,16 +876,13 @@ new file mode 100644
 +    ....
 +
 +Run ACK KUnit tests via tradefed
-+ * Build ACK KUnit tests:
-+   $ tools/bazel build //common:tests_zip_arm64_dist
-+
-+ * Unzip tests.zip (e.g. in local tmp directory):
-+   $ unzip bazel-bin/common/arm64/tests.zip -d tmp
++ * Build ACK KUnit tests and install (e.g. /tmp/kunit_tests):
++   $ tools/bazel run -- //common:kunit_tests_x86_64_install -v --destdir /tmp/kunit_tests
 +
 + * With device connected and accessible via adb run the tests:
 +   $ prebuilts/tradefed/filegroups/tradefed/tradefed.sh run commandAndExit \
 +         template/local_min --template:map test=suite/test_mapping_suite   \
-+         --include-filter kunit --tests-dir=tmp/testcases --primary-abi-only
++         --include-filter kunit --tests-dir=/tmp/kunit_tests --primary-abi-only
 +   ....
 +   =======================================================
 +   =============== Summary ===============
