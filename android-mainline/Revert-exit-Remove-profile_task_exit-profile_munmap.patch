@@ -74,7 +74,7 @@ diff --git a/include/linux/profile.h b/include/linux/profile.h
 diff --git a/kernel/exit.c b/kernel/exit.c
 --- a/kernel/exit.c
 +++ b/kernel/exit.c
-@@ -819,6 +819,7 @@ void __noreturn do_exit(long code)
+@@ -826,6 +826,7 @@ void __noreturn do_exit(long code)
  
  	WARN_ON(tsk->plug);
  
