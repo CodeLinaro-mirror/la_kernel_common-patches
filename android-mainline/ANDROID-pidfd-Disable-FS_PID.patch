@@ -1,0 +1,37 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Lee Jones <joneslee@google.com>
+Date: Sat, 13 Apr 2024 08:01:40 +0100
+Subject: ANDROID: pidfd: Disable FS_PID
+
+Commit cb12fd8e0dab ("pidfd: add pidfs") introduced a change to "move
+pidfds from the anonymous inode infrastructure to a tiny pseudo
+filesystem".  This causes many x86 pre-submit tests to fail.
+
+The commit message goes on to say:
+
+"The code is entirely optional and fairly small. If it's not selected we
+ fallback to anonymous inodes. Heavily inspired by nsfs which uses a
+ similar stashing mechanism just for namespaces."
+
+So let's try to simply disable it and see that brings our tests back
+to a state of passing.
+
+Fixes: cb12fd8e0dab ("pidfd: add pidfs")
+Signed-off-by: Lee Jones <joneslee@google.com>
+Change-Id: I266dff7412ef577358bc60bddcbbc46547a146b3
+---
+ fs/Kconfig | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/fs/Kconfig b/fs/Kconfig
+--- a/fs/Kconfig
++++ b/fs/Kconfig
+@@ -176,7 +176,7 @@ source "fs/sysfs/Kconfig"
+ config FS_PID
+ 	bool "Pseudo filesystem for process file descriptors"
+ 	depends on 64BIT
+-	default y
++	default n
+ 	help
+ 	  Pidfs implements advanced features for process file descriptors.
+ 
