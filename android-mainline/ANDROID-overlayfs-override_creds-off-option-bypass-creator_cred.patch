@@ -50,7 +50,7 @@ Test: adb-remount-test.sh
 diff --git a/Documentation/filesystems/overlayfs.rst b/Documentation/filesystems/overlayfs.rst
 --- a/Documentation/filesystems/overlayfs.rst
 +++ b/Documentation/filesystems/overlayfs.rst
-@@ -195,7 +195,7 @@ handle it in two different ways:
+@@ -204,7 +204,7 @@ handle it in two different ways:
  
  1. return EXDEV error: this error is returned by rename(2) when trying to
     move a file or directory across filesystem boundaries.  Hence

@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 3cb9871f8160a Linux v6.8-rc1-51-g3cb9871f8160a
-# Matches android-mainline 6fe236d7fa3a6 ("Merge 3cb9871f8160 ("Merge tag 'urgent-rcu.2024.01.24a' of https://github.com/neeraju/linux") into android-mainline")
+# Applies onto upstream d1bba17e20d51 Linux v6.8-rc1-321-gd1bba17e20d51
+# Matches android-mainline cc0a229b61179 ("Merge d1bba17e20d5 ("Merge tag '6.8-rc1-smb3-client-fixes' of git://git.samba.org/sfrench/cifs-2.6") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch

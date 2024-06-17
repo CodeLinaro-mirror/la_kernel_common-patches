@@ -1144,7 +1144,7 @@ diff --git a/kernel/sched/wait.c b/kernel/sched/wait.c
 diff --git a/net/core/sock.c b/net/core/sock.c
 --- a/net/core/sock.c
 +++ b/net/core/sock.c
-@@ -138,6 +138,7 @@
+@@ -139,6 +139,7 @@
  #include <net/bpf_sk_storage.h>
  
  #include <trace/events/sock.h>
@@ -1152,7 +1152,7 @@ diff --git a/net/core/sock.c b/net/core/sock.c
  
  #include <net/tcp.h>
  #include <net/busy_poll.h>
-@@ -3338,9 +3339,19 @@ void sock_def_readable(struct sock *sk)
+@@ -3339,9 +3340,19 @@ void sock_def_readable(struct sock *sk)
  
  	rcu_read_lock();
  	wq = rcu_dereference(sk->sk_wq);
