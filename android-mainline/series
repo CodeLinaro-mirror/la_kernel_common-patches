@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream b5683a37c881e Linux v6.8-197-gb5683a37c881e
-# Matches android-mainline 2b36095031e34 ("ANDROID: pidfd: Disable FS_PID")
+# Applies onto upstream 0c750012e8f30 Linux v6.8-250-g0c750012e8f30
+# Matches android-mainline bc2bd59e6c6d2 ("Merge 0c750012e8f3 ("Merge tag 'vfs-6.9.file' of git://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
