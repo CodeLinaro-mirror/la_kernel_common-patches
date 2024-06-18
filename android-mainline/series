@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 902861e34c401 Linux mm-stable-2024-03-13-20-01-1640-g902861e34c401
-# Matches android-mainline be0ed51280ce7 ("Merge 902861e34c40 ("Merge tag 'mm-stable-2024-03-13-20-04' of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm") into android-mainline")
+# Matches android-mainline 4fc295812a3d8 ("ANDROID: mm/cma: Return the present value of 'page' in the failure cases")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
