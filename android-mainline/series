@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 259f7d5e2baf8 Linux v6.8-6328-g259f7d5e2baf8
-# Matches android-mainline f48aa34a88e61 ("Merge 259f7d5e2baf ("Merge tag 'thermal-6.9-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/rafael/linux-pm") into android-mainline")
+# Matches android-mainline 65dc9bd83f8ad ("ANDROID: Add CtsWifiBroadcastsHostTestCases to presubmit of TEST_MAPPING")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -16,6 +16,8 @@ ANDROID-Revert-cpuidle-dt-Push-RCU-idle-into-driver.patch
 Revert-sched-debug-Remove-the-proc-sys-kernel-sched_child_runs_first-sysctl.patch
 Revert-crypto-pkcs7-remove-sha1-support.patch
 Revert-exit-Remove-profile_task_exit-profile_munmap.patch
+Revert-PM-sleep-stats-Use-locking-in-dpm_save_failed_dev.patch
+Revert-PM-sleep-stats-Define-suspend_stats-next-to-the-code-using-it.patch
 TODO-Revert-Makefile.extrawarn-turn-on-missing-prototypes-globally.patch
 _____ANNOTATION-pending-upstream_____.patch
 UPSTREAM-fuse-fix-matching-of-FUSE_DEV_IOC_CLONE-command.patch
