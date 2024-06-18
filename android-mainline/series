@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 705c1da8fa481 Linux mm-stable-2024-03-13-20-01-550-g705c1da8fa481
-# Matches android-mainline b65d389fad287 ("UPSTREAM: drm/sun4i: hdmi: Fix u64 div on 32bit arch")
+# Applies onto upstream fe46a7dd189e2 Linux mm-stable-2024-03-13-20-01-878-gfe46a7dd189e2
+# Matches android-mainline 5a790e490bfd5 ("Merge fe46a7dd189e ("Merge tag 'sound-6.9-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/tiwai/sound") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
