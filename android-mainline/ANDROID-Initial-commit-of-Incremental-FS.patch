@@ -36,10 +36,10 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  fs/incfs/sysfs.h                         |   22 +
  fs/incfs/verity.c                        |  821 +++++++++
  fs/incfs/verity.h                        |   49 +
- fs/incfs/vfs.c                           | 1994 ++++++++++++++++++++++
+ fs/incfs/vfs.c                           | 1999 ++++++++++++++++++++++
  fs/incfs/vfs.h                           |   33 +
  include/uapi/linux/incrementalfs.h       |  590 +++++++
- 24 files changed, 9282 insertions(+)
+ 24 files changed, 9287 insertions(+)
  create mode 100644 Documentation/ABI/testing/sysfs-fs-incfs
  create mode 100644 Documentation/filesystems/incfs.rst
  create mode 100644 fs/incfs/Kconfig
@@ -5387,7 +5387,7 @@ new file mode 100644
 +	int rl_size;
 +	ssize_t result = 0;
 +	bool report_uid;
-+	unsigned long page = 0;
++	void *page = 0;
 +	struct incfs_pending_read_info *reads_buf = NULL;
 +	struct incfs_pending_read_info2 *reads_buf2 = NULL;
 +	size_t record_size;
@@ -5400,13 +5400,13 @@ new file mode 100644
 +	report_uid = mi->mi_options.report_uid;
 +	record_size = report_uid ? sizeof(*reads_buf2) : sizeof(*reads_buf);
 +	reads_to_collect = len / record_size;
-+	reads_per_page = PAGE_SIZE / record_size;
++	reads_per_page = INCFS_DATA_FILE_BLOCK_SIZE / record_size;
 +
 +	rl_size = READ_ONCE(mi->mi_log.rl_size);
 +	if (rl_size == 0)
 +		return 0;
 +
-+	page = __get_free_page(GFP_NOFS);
++	page = kzalloc(INCFS_DATA_FILE_BLOCK_SIZE, GFP_NOFS);
 +	if (!page)
 +		return -ENOMEM;
 +
@@ -5430,7 +5430,7 @@ new file mode 100644
 +				       reads_collected;
 +			goto out;
 +		}
-+		if (copy_to_user(buf, (void *)page,
++		if (copy_to_user(buf, page,
 +				 reads_collected * record_size)) {
 +			result = total_reads_collected ?
 +				       total_reads_collected * record_size :
@@ -5447,7 +5447,7 @@ new file mode 100644
 +	result = total_reads_collected * record_size;
 +	*ppos = 0;
 +out:
-+	free_page(page);
++	kfree(page);
 +	return result;
 +}
 +
@@ -6260,8 +6260,8 @@ new file mode 100644
 +	struct mem_range buf = {.len = INCFS_DATA_FILE_BLOCK_SIZE};
 +	struct mem_range tmp = {.len = 2 * INCFS_DATA_FILE_BLOCK_SIZE};
 +
-+	buf.data = (u8 *)__get_free_pages(GFP_NOFS, get_order(buf.len));
-+	tmp.data = (u8 *)__get_free_pages(GFP_NOFS, get_order(tmp.len));
++	buf.data = (u8 *)kzalloc(buf.len, GFP_NOFS);
++	tmp.data = (u8 *)kzalloc(tmp.len, GFP_NOFS);
 +	if (!buf.data || !tmp.data) {
 +		error = -ENOMEM;
 +		goto out;
@@ -6329,8 +6329,8 @@ new file mode 100644
 +	}
 +
 +out:
-+	free_pages((unsigned long)tmp.data, get_order(tmp.len));
-+	free_pages((unsigned long)buf.data, get_order(buf.len));
++	kfree(tmp.data);
++	kfree(buf.data);
 +	return error;
 +}
 +
@@ -6851,7 +6851,7 @@ diff --git a/fs/incfs/vfs.c b/fs/incfs/vfs.c
 new file mode 100644
 --- /dev/null
 +++ b/fs/incfs/vfs.c
-@@ -0,0 +1,1994 @@
+@@ -0,0 +1,1999 @@
 +// SPDX-License-Identifier: GPL-2.0
 +/*
 + * Copyright 2018 Google LLC
@@ -7396,13 +7396,15 @@ new file mode 100644
 +	struct page *page = &folio->page;
 +	loff_t offset = 0;
 +	loff_t size = 0;
-+	ssize_t bytes_to_read = 0;
-+	ssize_t read_result = 0;
++	ssize_t total_read = 0;
 +	struct data_file *df = get_incfs_data_file(f);
 +	int result = 0;
 +	void *page_start;
 +	int block_index;
 +	unsigned int delayed_min_us = 0;
++	struct mem_range tmp = {
++		.len = 2 * INCFS_DATA_FILE_BLOCK_SIZE
++	};
 +
 +	if (!df) {
 +		SetPageError(page);
@@ -7416,32 +7418,39 @@ new file mode 100644
 +		INCFS_DATA_FILE_BLOCK_SIZE;
 +	size = df->df_size;
 +
-+	if (offset < size) {
-+		struct mem_range tmp = {
-+			.len = 2 * INCFS_DATA_FILE_BLOCK_SIZE
-+		};
-+		tmp.data = (u8 *)__get_free_pages(GFP_NOFS, get_order(tmp.len));
-+		if (!tmp.data) {
-+			read_result = -ENOMEM;
-+			goto err;
-+		}
-+		bytes_to_read = min_t(loff_t, size - offset, PAGE_SIZE);
-+
-+		read_result = read_single_page_timeouts(df, f, block_index,
-+					range(page_start, bytes_to_read), tmp,
-+					&delayed_min_us);
-+
-+		free_pages((unsigned long)tmp.data, get_order(tmp.len));
-+	} else {
-+		bytes_to_read = 0;
-+		read_result = 0;
++	tmp.data = kzalloc(tmp.len, GFP_NOFS);
++	if (!tmp.data) {
++		result = -ENOMEM;
++		goto err;
 +	}
 +
++	while (offset + total_read < size) {
++		ssize_t bytes_to_read = min_t(loff_t,
++					      size - offset - total_read,
++					      INCFS_DATA_FILE_BLOCK_SIZE);
++
++		result = read_single_page_timeouts(df, f, block_index,
++				range(page_start + total_read, bytes_to_read),
++				tmp, &delayed_min_us);
++		if (result < 0)
++			break;
++
++		total_read += result;
++		block_index++;
++
++		if (result < INCFS_DATA_FILE_BLOCK_SIZE)
++			break;
++		if (total_read == PAGE_SIZE)
++			break;
++	}
++	kfree(tmp.data);
 +err:
-+	if (read_result < 0)
-+		result = read_result;
-+	else if (read_result < PAGE_SIZE)
-+		zero_user(page, read_result, PAGE_SIZE - read_result);
++	if (result < 0)
++		total_read = 0;
++	else
++		result = 0;
++	if (total_read < PAGE_SIZE)
++		zero_user(page, total_read, PAGE_SIZE - total_read);
 +
 +	if (result == 0)
 +		SetPageUptodate(page);
@@ -7625,8 +7634,7 @@ new file mode 100644
 +		return -EFAULT;
 +
 +	usr_fill_block_array = u64_to_user_ptr(fill_blocks.fill_blocks);
-+	data_buf = (u8 *)__get_free_pages(GFP_NOFS | __GFP_COMP,
-+					  get_order(data_buf_size));
++	data_buf = (u8 *)kzalloc(data_buf_size, GFP_NOFS);
 +	if (!data_buf)
 +		return -ENOMEM;
 +
@@ -7661,8 +7669,7 @@ new file mode 100644
 +			break;
 +	}
 +
-+	if (data_buf)
-+		free_pages((unsigned long)data_buf, get_order(data_buf_size));
++	kfree(data_buf);
 +
 +	if (complete)
 +		handle_file_completed(f, df);
@@ -8661,8 +8668,6 @@ new file mode 100644
 +	sb->s_blocksize = INCFS_DATA_FILE_BLOCK_SIZE;
 +	sb->s_blocksize_bits = blksize_bits(sb->s_blocksize);
 +	sb->s_xattr = incfs_xattr_ops;
-+
-+	BUILD_BUG_ON(PAGE_SIZE != INCFS_DATA_FILE_BLOCK_SIZE);
 +
 +	if (!dev_name) {
 +		pr_err("incfs: Backing dir is not set, filesystem can't be mounted.\n");

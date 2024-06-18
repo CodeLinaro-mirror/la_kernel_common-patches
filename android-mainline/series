@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream ce0c1c92656e3 Linux v6.8-6357-gce0c1c92656e3
-# Matches android-mainline 192091b188620 ("Merge ce0c1c92656e ("Merge tag 'modules-6.9-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/mcgrof/linux") into android-mainline")
+# Matches android-mainline eadd00ac9f256 ("FROMLIST: selftests/vDSO: change elf_hash parameter to signed char")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -54,6 +54,8 @@ UPSTREAM-selftests-timers-Fix-abs-warning-in-posix_timers-test.patch
 UPSTREAM-selftests-kselftest-Fix-build-failure-with-NOLIBC.patch
 UPSTREAM-selftests-kselftest-Mark-functions-that-unconditionally-call-exit-as-__noreturn.patch
 ANDROID-selftests-kselftest_harness-Work-around-missing-LINE_MAX-definition.patch
+FROMLIST-selftests-vDSO-Fix-assignment-in-condition-without-parentheses.patch
+FROMLIST-selftests-vDSO-change-elf_hash-parameter-to-signed-char.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 ANDROID-binder-fold-common-setup-of-node_prio.patch

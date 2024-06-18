@@ -13,46 +13,47 @@ Change-Id: I3cf942bd0418ad55a6559d6933927b0da86da595
 Signed-off-by: Steve Muckle <smuckle@google.com>
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
- arch/x86/crypto/TEST_MAPPING            | 63 ++++++++++++++++++++++
- arch/x86/entry/TEST_MAPPING             | 63 ++++++++++++++++++++++
- arch/x86/include/asm/TEST_MAPPING       | 63 ++++++++++++++++++++++
- arch/x86/kernel/fpu/TEST_MAPPING        | 63 ++++++++++++++++++++++
- arch/x86/net/TEST_MAPPING               | 63 ++++++++++++++++++++++
- block/TEST_MAPPING                      | 71 +++++++++++++++++++++++++
- drivers/android/TEST_MAPPING            | 63 ++++++++++++++++++++++
- drivers/base/TEST_MAPPING               | 63 ++++++++++++++++++++++
- drivers/base/power/TEST_MAPPING         | 47 ++++++++++++++++
- drivers/block/TEST_MAPPING              | 12 +++++
- drivers/block/zram/TEST_MAPPING         | 63 ++++++++++++++++++++++
- drivers/char/TEST_MAPPING               | 63 ++++++++++++++++++++++
- drivers/cpufreq/TEST_MAPPING            | 47 ++++++++++++++++
- drivers/cpuidle/TEST_MAPPING            | 47 ++++++++++++++++
- drivers/dma-buf/TEST_MAPPING            | 63 ++++++++++++++++++++++
- drivers/md/TEST_MAPPING                 | 63 ++++++++++++++++++++++
- drivers/net/TEST_MAPPING                | 63 ++++++++++++++++++++++
- drivers/usb/TEST_MAPPING                | 12 +++++
- drivers/usb/core/TEST_MAPPING           | 31 +++++++++++
- drivers/virtio/TEST_MAPPING             | 63 ++++++++++++++++++++++
- fs/TEST_MAPPING                         | 68 +++++++++++++++++++++++
- include/asm-generic/TEST_MAPPING        | 63 ++++++++++++++++++++++
- include/crypto/TEST_MAPPING             | 63 ++++++++++++++++++++++
- include/drm/TEST_MAPPING                | 71 +++++++++++++++++++++++++
- include/linux/TEST_MAPPING              | 71 +++++++++++++++++++++++++
- include/linux/device/TEST_MAPPING       | 63 ++++++++++++++++++++++
- include/linux/sched/TEST_MAPPING        | 47 ++++++++++++++++
- include/net/TEST_MAPPING                | 71 +++++++++++++++++++++++++
- include/trace/TEST_MAPPING              | 71 +++++++++++++++++++++++++
- include/uapi/linux/TEST_MAPPING         | 63 ++++++++++++++++++++++
- include/vdso/TEST_MAPPING               | 63 ++++++++++++++++++++++
- io_uring/TEST_MAPPING                   | 63 ++++++++++++++++++++++
- kernel/bpf/TEST_MAPPING                 | 63 ++++++++++++++++++++++
- kernel/cgroup/TEST_MAPPING              | 63 ++++++++++++++++++++++
- kernel/dma/TEST_MAPPING                 | 63 ++++++++++++++++++++++
- kernel/sched/TEST_MAPPING               | 55 +++++++++++++++++++
- mm/TEST_MAPPING                         | 48 +++++++++++++++++
- net/TEST_MAPPING                        | 50 +++++++++++++++++
- tools/testing/selftests/mm/TEST_MAPPING | 18 +++++++
- 39 files changed, 2223 insertions(+)
+ arch/x86/crypto/TEST_MAPPING                  | 63 +++++++++++++++
+ arch/x86/entry/TEST_MAPPING                   | 63 +++++++++++++++
+ arch/x86/include/asm/TEST_MAPPING             | 63 +++++++++++++++
+ arch/x86/kernel/fpu/TEST_MAPPING              | 63 +++++++++++++++
+ arch/x86/net/TEST_MAPPING                     | 63 +++++++++++++++
+ block/TEST_MAPPING                            | 79 +++++++++++++++++++
+ drivers/android/TEST_MAPPING                  | 71 +++++++++++++++++
+ drivers/base/TEST_MAPPING                     | 63 +++++++++++++++
+ drivers/base/power/TEST_MAPPING               | 47 +++++++++++
+ drivers/block/TEST_MAPPING                    | 12 +++
+ drivers/block/zram/TEST_MAPPING               | 63 +++++++++++++++
+ drivers/char/TEST_MAPPING                     | 63 +++++++++++++++
+ drivers/cpufreq/TEST_MAPPING                  | 47 +++++++++++
+ drivers/cpuidle/TEST_MAPPING                  | 47 +++++++++++
+ drivers/dma-buf/TEST_MAPPING                  | 63 +++++++++++++++
+ drivers/md/TEST_MAPPING                       | 63 +++++++++++++++
+ drivers/net/TEST_MAPPING                      | 63 +++++++++++++++
+ drivers/usb/TEST_MAPPING                      | 12 +++
+ drivers/usb/core/TEST_MAPPING                 | 31 ++++++++
+ drivers/virtio/TEST_MAPPING                   | 71 +++++++++++++++++
+ fs/TEST_MAPPING                               | 76 ++++++++++++++++++
+ include/asm-generic/TEST_MAPPING              | 63 +++++++++++++++
+ include/crypto/TEST_MAPPING                   | 63 +++++++++++++++
+ include/drm/TEST_MAPPING                      | 79 +++++++++++++++++++
+ include/linux/TEST_MAPPING                    | 79 +++++++++++++++++++
+ include/linux/device/TEST_MAPPING             | 63 +++++++++++++++
+ include/linux/sched/TEST_MAPPING              | 47 +++++++++++
+ include/net/TEST_MAPPING                      | 79 +++++++++++++++++++
+ include/trace/TEST_MAPPING                    | 79 +++++++++++++++++++
+ include/uapi/linux/TEST_MAPPING               | 63 +++++++++++++++
+ include/vdso/TEST_MAPPING                     | 63 +++++++++++++++
+ io_uring/TEST_MAPPING                         | 63 +++++++++++++++
+ kernel/bpf/TEST_MAPPING                       | 63 +++++++++++++++
+ kernel/cgroup/TEST_MAPPING                    | 63 +++++++++++++++
+ kernel/dma/TEST_MAPPING                       | 63 +++++++++++++++
+ kernel/sched/TEST_MAPPING                     | 63 +++++++++++++++
+ mm/TEST_MAPPING                               | 51 ++++++++++++
+ net/TEST_MAPPING                              | 58 ++++++++++++++
+ .../filesystems/binderfs/TEST_MAPPING         | 12 +++
+ tools/testing/selftests/mm/TEST_MAPPING       | 18 +++++
+ 40 files changed, 2318 insertions(+)
  create mode 100644 arch/x86/crypto/TEST_MAPPING
  create mode 100644 arch/x86/entry/TEST_MAPPING
  create mode 100644 arch/x86/include/asm/TEST_MAPPING
@@ -91,6 +92,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  create mode 100644 kernel/sched/TEST_MAPPING
  create mode 100644 mm/TEST_MAPPING
  create mode 100644 net/TEST_MAPPING
+ create mode 100644 tools/testing/selftests/filesystems/binderfs/TEST_MAPPING
  create mode 100644 tools/testing/selftests/mm/TEST_MAPPING
 
 diff --git a/arch/x86/crypto/TEST_MAPPING b/arch/x86/crypto/TEST_MAPPING
@@ -437,7 +439,7 @@ diff --git a/block/TEST_MAPPING b/block/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/block/TEST_MAPPING
-@@ -0,0 +1,71 @@
+@@ -0,0 +1,79 @@
 +{
 +  "imports": [
 +    {
@@ -484,6 +486,14 @@ new file mode 100644
 +      ]
 +    },
 +    {
++      "name": "selftests",
++      "options": [
++        {
++          "include-filter": "kselftest_binderfs_binderfs_test"
++        }
++      ]
++    },
++    {
 +      "name": "vts_kernel_net_tests"
 +    }
 +  ],
@@ -513,7 +523,7 @@ diff --git a/drivers/android/TEST_MAPPING b/drivers/android/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/drivers/android/TEST_MAPPING
-@@ -0,0 +1,63 @@
+@@ -0,0 +1,71 @@
 +{
 +  "imports": [
 +    {
@@ -548,6 +558,14 @@ new file mode 100644
 +      "options": [
 +        {
 +          "exclude-annotation": "com.android.testutils.SkipPresubmit"
++        }
++      ]
++    },
++    {
++      "name": "selftests",
++      "options": [
++        {
++          "include-filter": "kselftest_binderfs_binderfs_test"
 +        }
 +      ]
 +    },
@@ -1215,7 +1233,7 @@ diff --git a/drivers/virtio/TEST_MAPPING b/drivers/virtio/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/drivers/virtio/TEST_MAPPING
-@@ -0,0 +1,63 @@
+@@ -0,0 +1,71 @@
 +{
 +  "imports": [
 +    {
@@ -1254,6 +1272,14 @@ new file mode 100644
 +      ]
 +    },
 +    {
++      "name": "selftests",
++      "options": [
++        {
++          "include-filter": "kselftest_binderfs_binderfs_test"
++        }
++      ]
++    },
++    {
 +      "name": "vts_kernel_net_tests"
 +    }
 +  ],
@@ -1283,7 +1309,7 @@ diff --git a/fs/TEST_MAPPING b/fs/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/fs/TEST_MAPPING
-@@ -0,0 +1,68 @@
+@@ -0,0 +1,76 @@
 +{
 +  "imports": [
 +    {
@@ -1317,6 +1343,14 @@ new file mode 100644
 +      "options": [
 +        {
 +          "exclude-annotation": "com.android.testutils.SkipPresubmit"
++        }
++      ]
++    },
++    {
++      "name": "selftests",
++      "options": [
++        {
++          "include-filter": "kselftest_binderfs_binderfs_test"
 +        }
 +      ]
 +    }
@@ -1492,7 +1526,7 @@ diff --git a/include/drm/TEST_MAPPING b/include/drm/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/include/drm/TEST_MAPPING
-@@ -0,0 +1,71 @@
+@@ -0,0 +1,79 @@
 +{
 +  "imports": [
 +    {
@@ -1535,6 +1569,14 @@ new file mode 100644
 +      "options": [
 +        {
 +          "exclude-annotation": "com.android.testutils.SkipPresubmit"
++        }
++      ]
++    },
++    {
++      "name": "selftests",
++      "options": [
++        {
++          "include-filter": "kselftest_binderfs_binderfs_test"
 +        }
 +      ]
 +    },
@@ -1568,7 +1610,7 @@ diff --git a/include/linux/TEST_MAPPING b/include/linux/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/include/linux/TEST_MAPPING
-@@ -0,0 +1,71 @@
+@@ -0,0 +1,79 @@
 +{
 +  "imports": [
 +    {
@@ -1611,6 +1653,14 @@ new file mode 100644
 +      "options": [
 +        {
 +          "exclude-annotation": "com.android.testutils.SkipPresubmit"
++        }
++      ]
++    },
++    {
++      "name": "selftests",
++      "options": [
++        {
++          "include-filter": "kselftest_binderfs_binderfs_test"
 +        }
 +      ]
 +    },
@@ -1765,7 +1815,7 @@ diff --git a/include/net/TEST_MAPPING b/include/net/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/include/net/TEST_MAPPING
-@@ -0,0 +1,71 @@
+@@ -0,0 +1,79 @@
 +{
 +  "imports": [
 +    {
@@ -1808,6 +1858,14 @@ new file mode 100644
 +      "options": [
 +        {
 +          "exclude-annotation": "com.android.testutils.SkipPresubmit"
++        }
++      ]
++    },
++    {
++      "name": "selftests",
++      "options": [
++        {
++          "include-filter": "kselftest_binderfs_binderfs_test"
 +        }
 +      ]
 +    },
@@ -1841,7 +1899,7 @@ diff --git a/include/trace/TEST_MAPPING b/include/trace/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/include/trace/TEST_MAPPING
-@@ -0,0 +1,71 @@
+@@ -0,0 +1,79 @@
 +{
 +  "imports": [
 +    {
@@ -1884,6 +1942,14 @@ new file mode 100644
 +      "options": [
 +        {
 +          "exclude-annotation": "com.android.testutils.SkipPresubmit"
++        }
++      ]
++    },
++    {
++      "name": "selftests",
++      "options": [
++        {
++          "include-filter": "kselftest_binderfs_binderfs_test"
 +        }
 +      ]
 +    },
@@ -2325,7 +2391,7 @@ diff --git a/kernel/sched/TEST_MAPPING b/kernel/sched/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/kernel/sched/TEST_MAPPING
-@@ -0,0 +1,55 @@
+@@ -0,0 +1,63 @@
 +{
 +  "imports": [
 +    {
@@ -2368,6 +2434,14 @@ new file mode 100644
 +          "exclude-annotation": "com.android.testutils.SkipPresubmit"
 +        }
 +      ]
++    },
++    {
++      "name": "selftests",
++      "options": [
++        {
++          "include-filter": "kselftest_binderfs_binderfs_test"
++        }
++      ]
 +    }
 +  ],
 +  "presubmit-large": [
@@ -2385,7 +2459,7 @@ diff --git a/mm/TEST_MAPPING b/mm/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/mm/TEST_MAPPING
-@@ -0,0 +1,48 @@
+@@ -0,0 +1,51 @@
 +{
 +  "imports": [
 +    {
@@ -2422,6 +2496,9 @@ new file mode 100644
 +      "name": "selftests",
 +      "options": [
 +        {
++          "include-filter": "kselftest_binderfs_binderfs_test"
++        },
++        {
 +          "include-filter": "kselftest_mm_mremap_dontunmap"
 +        },
 +        {
@@ -2439,7 +2516,7 @@ diff --git a/net/TEST_MAPPING b/net/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/net/TEST_MAPPING
-@@ -0,0 +1,50 @@
+@@ -0,0 +1,58 @@
 +{
 +  "presubmit": [
 +    {
@@ -2486,10 +2563,36 @@ new file mode 100644
 +      ]
 +    },
 +    {
++      "name": "selftests",
++      "options": [
++        {
++          "include-filter": "kselftest_binderfs_binderfs_test"
++        }
++      ]
++    },
++    {
 +      "name": "vts_kernel_net_tests"
 +    }
 +  ]
 +}
+diff --git a/tools/testing/selftests/filesystems/binderfs/TEST_MAPPING b/tools/testing/selftests/filesystems/binderfs/TEST_MAPPING
+new file mode 100644
+--- /dev/null
++++ b/tools/testing/selftests/filesystems/binderfs/TEST_MAPPING
+@@ -0,0 +1,12 @@
++{
++    "presubmit": [
++        {
++            "name": "selftests",
++            "options": [
++                {
++                    "include-filter": "kselftest_binderfs_binderfs_test"
++                }
++            ]
++        }
++    ]
++}
+\ No newline at end of file
 diff --git a/tools/testing/selftests/mm/TEST_MAPPING b/tools/testing/selftests/mm/TEST_MAPPING
 new file mode 100644
 --- /dev/null
