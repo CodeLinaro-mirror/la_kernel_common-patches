@@ -115,7 +115,7 @@ diff --git a/drivers/power/supply/power_supply_core.c b/drivers/power/supply/pow
 +	param.psy = psy;
 +	param.psy_size = size;
 +	param.psy_count = 0;
-+	ret = class_for_each_device(power_supply_class, NULL, &param,
++	ret = class_for_each_device(&power_supply_class, NULL, &param,
 +				    power_supply_match_device_node_array);
 +
 +	of_node_put(power_supply_np);

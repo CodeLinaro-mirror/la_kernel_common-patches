@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 705c1da8fa481 Linux mm-stable-2024-03-13-20-01-550-g705c1da8fa481
-# Matches android-mainline 385f6c065c0f4 ("Merge 705c1da8fa48 ("Merge tag 'pci-v6.9-changes' of git://git.kernel.org/pub/scm/linux/kernel/git/pci/pci") into android-mainline")
+# Matches android-mainline b65d389fad287 ("UPSTREAM: drm/sun4i: hdmi: Fix u64 div on 32bit arch")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -56,6 +56,7 @@ UPSTREAM-selftests-kselftest-Mark-functions-that-unconditionally-call-exit-as-__
 ANDROID-selftests-kselftest_harness-Work-around-missing-LINE_MAX-definition.patch
 FROMLIST-selftests-vDSO-Fix-assignment-in-condition-without-parentheses.patch
 FROMLIST-selftests-vDSO-change-elf_hash-parameter-to-signed-char.patch
+UPSTREAM-drm-sun4i-hdmi-Fix-u64-div-on-32bit-arch.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 ANDROID-binder-fold-common-setup-of-node_prio.patch
