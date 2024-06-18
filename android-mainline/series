@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream ca661c5e1d89a Linux v6.8-5227-gca661c5e1d89a
-# Matches android-mainline 320b35119e7b5 ("ANDROID: add per-file owner rule for TEST_MAPPING.")
+# Applies onto upstream 259f7d5e2baf8 Linux v6.8-6328-g259f7d5e2baf8
+# Matches android-mainline f48aa34a88e61 ("Merge 259f7d5e2baf ("Merge tag 'thermal-6.9-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/rafael/linux-pm") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
