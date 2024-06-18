@@ -46,7 +46,7 @@ Signed-off-by: Alice Ryhl <aliceryhl@google.com>
 diff --git a/Makefile b/Makefile
 --- a/Makefile
 +++ b/Makefile
-@@ -936,6 +936,7 @@ ifdef CONFIG_SHADOW_CALL_STACK
+@@ -935,6 +935,7 @@ ifdef CONFIG_SHADOW_CALL_STACK
  ifndef CONFIG_DYNAMIC_SCS
  CC_FLAGS_SCS	:= -fsanitize=shadow-call-stack
  KBUILD_CFLAGS	+= $(CC_FLAGS_SCS)
@@ -57,7 +57,7 @@ diff --git a/Makefile b/Makefile
 diff --git a/arch/arm64/Makefile b/arch/arm64/Makefile
 --- a/arch/arm64/Makefile
 +++ b/arch/arm64/Makefile
-@@ -48,9 +48,12 @@ KBUILD_AFLAGS	+= $(call cc-option,-mabi=lp64)
+@@ -50,9 +50,12 @@ KBUILD_AFLAGS	+= $(call cc-option,-mabi=lp64)
  ifneq ($(CONFIG_UNWIND_TABLES),y)
  KBUILD_CFLAGS	+= -fno-asynchronous-unwind-tables -fno-unwind-tables
  KBUILD_AFLAGS	+= -fno-asynchronous-unwind-tables -fno-unwind-tables
@@ -70,7 +70,7 @@ diff --git a/arch/arm64/Makefile b/arch/arm64/Makefile
  endif
  
  ifeq ($(CONFIG_STACKPROTECTOR_PER_TASK),y)
-@@ -103,6 +106,7 @@ endif
+@@ -107,6 +110,7 @@ endif
  
  ifeq ($(CONFIG_SHADOW_CALL_STACK), y)
  KBUILD_CFLAGS	+= -ffixed-x18
