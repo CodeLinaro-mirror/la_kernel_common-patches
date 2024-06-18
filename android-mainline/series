@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream d08c407f715f6 Linux v6.8-855-gd08c407f715f6
-# Matches android-mainline daa297ae36c10 ("Merge d08c407f715f ("Merge tag 'timers-core-2024-03-10' of git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip") into android-mainline")
+# Matches android-mainline b8617dbebe81f ("ANDROID: sched/fair: export symbol wakeup_preempt")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -148,6 +148,7 @@ NOUPSTREAM-ANDROID-Unconditionally-create-bridge-tracepoints.patch
 ANDROID-Temporarily-disable-XFRM_USER_COMPAT-filtering.patch
 ANDROID-netfilter-xt_IDLETIMER-Add-new-netlink-msg-type.patch
 ANDROID-uapi-icmp-Bionic-compat-with-__unused.patch
+ANDROID-always-add-the-struct-wireless_dev-to-struct-net_device.patch
 _____ANNOTATION-hardware-wrapped-key-support_____.patch
 _____ANNOTATION-Android-vendor-hooks_____.patch
 NOUPSTREAM-ANDROID-GKI-add-android_vendor.h.patch

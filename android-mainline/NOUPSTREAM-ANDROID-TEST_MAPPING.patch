@@ -13,45 +13,45 @@ Change-Id: I3cf942bd0418ad55a6559d6933927b0da86da595
 Signed-off-by: Steve Muckle <smuckle@google.com>
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
- arch/x86/crypto/TEST_MAPPING      | 60 +++++++++++++++++++++++++++++++
- arch/x86/entry/TEST_MAPPING       | 60 +++++++++++++++++++++++++++++++
- arch/x86/include/asm/TEST_MAPPING | 60 +++++++++++++++++++++++++++++++
- arch/x86/kernel/fpu/TEST_MAPPING  | 60 +++++++++++++++++++++++++++++++
- arch/x86/net/TEST_MAPPING         | 60 +++++++++++++++++++++++++++++++
- block/TEST_MAPPING                | 60 +++++++++++++++++++++++++++++++
- drivers/android/TEST_MAPPING      | 60 +++++++++++++++++++++++++++++++
- drivers/base/TEST_MAPPING         | 60 +++++++++++++++++++++++++++++++
- drivers/base/power/TEST_MAPPING   | 47 ++++++++++++++++++++++++
- drivers/block/TEST_MAPPING        | 12 +++++++
- drivers/block/zram/TEST_MAPPING   | 60 +++++++++++++++++++++++++++++++
- drivers/char/TEST_MAPPING         | 60 +++++++++++++++++++++++++++++++
- drivers/cpufreq/TEST_MAPPING      | 47 ++++++++++++++++++++++++
- drivers/cpuidle/TEST_MAPPING      | 47 ++++++++++++++++++++++++
- drivers/dma-buf/TEST_MAPPING      | 60 +++++++++++++++++++++++++++++++
- drivers/md/TEST_MAPPING           | 60 +++++++++++++++++++++++++++++++
- drivers/net/TEST_MAPPING          | 60 +++++++++++++++++++++++++++++++
- drivers/usb/TEST_MAPPING          | 12 +++++++
- drivers/usb/core/TEST_MAPPING     | 39 ++++++++++++++++++++
- drivers/virtio/TEST_MAPPING       | 60 +++++++++++++++++++++++++++++++
- fs/TEST_MAPPING                   | 60 +++++++++++++++++++++++++++++++
- include/asm-generic/TEST_MAPPING  | 60 +++++++++++++++++++++++++++++++
- include/crypto/TEST_MAPPING       | 60 +++++++++++++++++++++++++++++++
- include/drm/TEST_MAPPING          | 60 +++++++++++++++++++++++++++++++
- include/linux/TEST_MAPPING        | 60 +++++++++++++++++++++++++++++++
- include/linux/device/TEST_MAPPING | 60 +++++++++++++++++++++++++++++++
- include/linux/sched/TEST_MAPPING  | 47 ++++++++++++++++++++++++
- include/net/TEST_MAPPING          | 60 +++++++++++++++++++++++++++++++
- include/trace/TEST_MAPPING        | 60 +++++++++++++++++++++++++++++++
- include/uapi/linux/TEST_MAPPING   | 60 +++++++++++++++++++++++++++++++
- include/vdso/TEST_MAPPING         | 60 +++++++++++++++++++++++++++++++
- io_uring/TEST_MAPPING             | 60 +++++++++++++++++++++++++++++++
- kernel/bpf/TEST_MAPPING           | 60 +++++++++++++++++++++++++++++++
- kernel/cgroup/TEST_MAPPING        | 60 +++++++++++++++++++++++++++++++
- kernel/dma/TEST_MAPPING           | 60 +++++++++++++++++++++++++++++++
- kernel/sched/TEST_MAPPING         | 47 ++++++++++++++++++++++++
- mm/TEST_MAPPING                   | 26 ++++++++++++++
- net/TEST_MAPPING                  | 39 ++++++++++++++++++++
- 38 files changed, 2043 insertions(+)
+ arch/x86/crypto/TEST_MAPPING      | 63 +++++++++++++++++++++++++++++++
+ arch/x86/entry/TEST_MAPPING       | 63 +++++++++++++++++++++++++++++++
+ arch/x86/include/asm/TEST_MAPPING | 63 +++++++++++++++++++++++++++++++
+ arch/x86/kernel/fpu/TEST_MAPPING  | 63 +++++++++++++++++++++++++++++++
+ arch/x86/net/TEST_MAPPING         | 63 +++++++++++++++++++++++++++++++
+ block/TEST_MAPPING                | 63 +++++++++++++++++++++++++++++++
+ drivers/android/TEST_MAPPING      | 63 +++++++++++++++++++++++++++++++
+ drivers/base/TEST_MAPPING         | 63 +++++++++++++++++++++++++++++++
+ drivers/base/power/TEST_MAPPING   | 47 +++++++++++++++++++++++
+ drivers/block/TEST_MAPPING        | 12 ++++++
+ drivers/block/zram/TEST_MAPPING   | 63 +++++++++++++++++++++++++++++++
+ drivers/char/TEST_MAPPING         | 63 +++++++++++++++++++++++++++++++
+ drivers/cpufreq/TEST_MAPPING      | 47 +++++++++++++++++++++++
+ drivers/cpuidle/TEST_MAPPING      | 47 +++++++++++++++++++++++
+ drivers/dma-buf/TEST_MAPPING      | 63 +++++++++++++++++++++++++++++++
+ drivers/md/TEST_MAPPING           | 63 +++++++++++++++++++++++++++++++
+ drivers/net/TEST_MAPPING          | 63 +++++++++++++++++++++++++++++++
+ drivers/usb/TEST_MAPPING          | 12 ++++++
+ drivers/usb/core/TEST_MAPPING     | 31 +++++++++++++++
+ drivers/virtio/TEST_MAPPING       | 63 +++++++++++++++++++++++++++++++
+ fs/TEST_MAPPING                   | 60 +++++++++++++++++++++++++++++
+ include/asm-generic/TEST_MAPPING  | 63 +++++++++++++++++++++++++++++++
+ include/crypto/TEST_MAPPING       | 63 +++++++++++++++++++++++++++++++
+ include/drm/TEST_MAPPING          | 63 +++++++++++++++++++++++++++++++
+ include/linux/TEST_MAPPING        | 63 +++++++++++++++++++++++++++++++
+ include/linux/device/TEST_MAPPING | 63 +++++++++++++++++++++++++++++++
+ include/linux/sched/TEST_MAPPING  | 47 +++++++++++++++++++++++
+ include/net/TEST_MAPPING          | 63 +++++++++++++++++++++++++++++++
+ include/trace/TEST_MAPPING        | 63 +++++++++++++++++++++++++++++++
+ include/uapi/linux/TEST_MAPPING   | 63 +++++++++++++++++++++++++++++++
+ include/vdso/TEST_MAPPING         | 63 +++++++++++++++++++++++++++++++
+ io_uring/TEST_MAPPING             | 63 +++++++++++++++++++++++++++++++
+ kernel/bpf/TEST_MAPPING           | 63 +++++++++++++++++++++++++++++++
+ kernel/cgroup/TEST_MAPPING        | 63 +++++++++++++++++++++++++++++++
+ kernel/dma/TEST_MAPPING           | 63 +++++++++++++++++++++++++++++++
+ kernel/sched/TEST_MAPPING         | 47 +++++++++++++++++++++++
+ mm/TEST_MAPPING                   | 26 +++++++++++++
+ net/TEST_MAPPING                  | 42 +++++++++++++++++++++
+ 38 files changed, 2119 insertions(+)
  create mode 100644 arch/x86/crypto/TEST_MAPPING
  create mode 100644 arch/x86/entry/TEST_MAPPING
  create mode 100644 arch/x86/include/asm/TEST_MAPPING
@@ -95,7 +95,7 @@ diff --git a/arch/x86/crypto/TEST_MAPPING b/arch/x86/crypto/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/arch/x86/crypto/TEST_MAPPING
-@@ -0,0 +1,60 @@
+@@ -0,0 +1,63 @@
 +{
 +  "imports": [
 +    {
@@ -151,6 +151,9 @@ new file mode 100644
 +      "options": [
 +        {
 +          "exclude-annotation": "com.android.testutils.SkipPresubmit"
++        },
++        {
++          "include-filter": "android.telecom.cts.DefaultDialerOperationsTest"
 +        }
 +      ]
 +    }
@@ -160,7 +163,7 @@ diff --git a/arch/x86/entry/TEST_MAPPING b/arch/x86/entry/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/arch/x86/entry/TEST_MAPPING
-@@ -0,0 +1,60 @@
+@@ -0,0 +1,63 @@
 +{
 +  "imports": [
 +    {
@@ -216,6 +219,9 @@ new file mode 100644
 +      "options": [
 +        {
 +          "exclude-annotation": "com.android.testutils.SkipPresubmit"
++        },
++        {
++          "include-filter": "android.telecom.cts.CallTest"
 +        }
 +      ]
 +    }
@@ -225,7 +231,7 @@ diff --git a/arch/x86/include/asm/TEST_MAPPING b/arch/x86/include/asm/TEST_MAPPI
 new file mode 100644
 --- /dev/null
 +++ b/arch/x86/include/asm/TEST_MAPPING
-@@ -0,0 +1,60 @@
+@@ -0,0 +1,63 @@
 +{
 +  "imports": [
 +    {
@@ -281,6 +287,9 @@ new file mode 100644
 +      "options": [
 +        {
 +          "exclude-annotation": "com.android.testutils.SkipPresubmit"
++        },
++        {
++          "include-filter": "android.telecom.cts.EmergencyCallTests"
 +        }
 +      ]
 +    }
@@ -290,7 +299,7 @@ diff --git a/arch/x86/kernel/fpu/TEST_MAPPING b/arch/x86/kernel/fpu/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/arch/x86/kernel/fpu/TEST_MAPPING
-@@ -0,0 +1,60 @@
+@@ -0,0 +1,63 @@
 +{
 +  "imports": [
 +    {
@@ -346,6 +355,9 @@ new file mode 100644
 +      "options": [
 +        {
 +          "exclude-annotation": "com.android.testutils.SkipPresubmit"
++        },
++        {
++          "include-filter": "android.telecom.cts.RttOperationsTest"
 +        }
 +      ]
 +    }
@@ -355,7 +367,7 @@ diff --git a/arch/x86/net/TEST_MAPPING b/arch/x86/net/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/arch/x86/net/TEST_MAPPING
-@@ -0,0 +1,60 @@
+@@ -0,0 +1,63 @@
 +{
 +  "imports": [
 +    {
@@ -411,6 +423,9 @@ new file mode 100644
 +      "options": [
 +        {
 +          "exclude-annotation": "com.android.testutils.SkipPresubmit"
++        },
++        {
++          "include-filter": "android.telecom.cts.DataObjectUnitTests"
 +        }
 +      ]
 +    }
@@ -420,7 +435,7 @@ diff --git a/block/TEST_MAPPING b/block/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/block/TEST_MAPPING
-@@ -0,0 +1,60 @@
+@@ -0,0 +1,63 @@
 +{
 +  "imports": [
 +    {
@@ -476,6 +491,9 @@ new file mode 100644
 +      "options": [
 +        {
 +          "exclude-annotation": "com.android.testutils.SkipPresubmit"
++        },
++        {
++          "include-filter": "android.telecom.cts.ExtendedInCallServiceTest"
 +        }
 +      ]
 +    }
@@ -485,7 +503,7 @@ diff --git a/drivers/android/TEST_MAPPING b/drivers/android/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/drivers/android/TEST_MAPPING
-@@ -0,0 +1,60 @@
+@@ -0,0 +1,63 @@
 +{
 +  "imports": [
 +    {
@@ -541,6 +559,9 @@ new file mode 100644
 +      "options": [
 +        {
 +          "exclude-annotation": "com.android.testutils.SkipPresubmit"
++        },
++        {
++          "include-filter": "android.telecom.cts.NonUiInCallServiceTest"
 +        }
 +      ]
 +    }
@@ -550,7 +571,7 @@ diff --git a/drivers/base/TEST_MAPPING b/drivers/base/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/drivers/base/TEST_MAPPING
-@@ -0,0 +1,60 @@
+@@ -0,0 +1,63 @@
 +{
 +  "imports": [
 +    {
@@ -606,6 +627,9 @@ new file mode 100644
 +      "options": [
 +        {
 +          "exclude-annotation": "com.android.testutils.SkipPresubmit"
++        },
++        {
++          "include-filter": "android.telecom.cts.InCallServiceFlagChecker"
 +        }
 +      ]
 +    }
@@ -684,7 +708,7 @@ diff --git a/drivers/block/zram/TEST_MAPPING b/drivers/block/zram/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/drivers/block/zram/TEST_MAPPING
-@@ -0,0 +1,60 @@
+@@ -0,0 +1,63 @@
 +{
 +  "imports": [
 +    {
@@ -740,6 +764,9 @@ new file mode 100644
 +      "options": [
 +        {
 +          "exclude-annotation": "com.android.testutils.SkipPresubmit"
++        },
++        {
++          "include-filter": "android.telecom.cts.NullBindingTest"
 +        }
 +      ]
 +    }
@@ -749,7 +776,7 @@ diff --git a/drivers/char/TEST_MAPPING b/drivers/char/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/drivers/char/TEST_MAPPING
-@@ -0,0 +1,60 @@
+@@ -0,0 +1,63 @@
 +{
 +  "imports": [
 +    {
@@ -805,6 +832,9 @@ new file mode 100644
 +      "options": [
 +        {
 +          "exclude-annotation": "com.android.testutils.SkipPresubmit"
++        },
++        {
++          "include-filter": "android.telecom.cts.NonUiInCallServiceTest"
 +        }
 +      ]
 +    }
@@ -918,7 +948,7 @@ diff --git a/drivers/dma-buf/TEST_MAPPING b/drivers/dma-buf/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/drivers/dma-buf/TEST_MAPPING
-@@ -0,0 +1,60 @@
+@@ -0,0 +1,63 @@
 +{
 +  "imports": [
 +    {
@@ -974,6 +1004,9 @@ new file mode 100644
 +      "options": [
 +        {
 +          "exclude-annotation": "com.android.testutils.SkipPresubmit"
++        },
++        {
++          "include-filter": "android.telecom.cts.SelfManagedConnectionServiceTest"
 +        }
 +      ]
 +    }
@@ -983,7 +1016,7 @@ diff --git a/drivers/md/TEST_MAPPING b/drivers/md/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/drivers/md/TEST_MAPPING
-@@ -0,0 +1,60 @@
+@@ -0,0 +1,63 @@
 +{
 +  "imports": [
 +    {
@@ -1039,6 +1072,9 @@ new file mode 100644
 +      "options": [
 +        {
 +          "exclude-annotation": "com.android.testutils.SkipPresubmit"
++        },
++        {
++          "include-filter": "android.telecom.cts.ConferenceTest"
 +        }
 +      ]
 +    }
@@ -1048,7 +1084,7 @@ diff --git a/drivers/net/TEST_MAPPING b/drivers/net/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/drivers/net/TEST_MAPPING
-@@ -0,0 +1,60 @@
+@@ -0,0 +1,63 @@
 +{
 +  "imports": [
 +    {
@@ -1104,6 +1140,9 @@ new file mode 100644
 +      "options": [
 +        {
 +          "exclude-annotation": "com.android.testutils.SkipPresubmit"
++        },
++        {
++          "include-filter": "android.telecom.cts.AccessibilitySystemActionTest"
 +        }
 +      ]
 +    }
@@ -1130,7 +1169,7 @@ diff --git a/drivers/usb/core/TEST_MAPPING b/drivers/usb/core/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/drivers/usb/core/TEST_MAPPING
-@@ -0,0 +1,39 @@
+@@ -0,0 +1,31 @@
 +{
 +  "presubmit": [
 +    {
@@ -1158,14 +1197,6 @@ new file mode 100644
 +      ]
 +    },
 +    {
-+      "name": "CtsTelecomTestCases",
-+      "options": [
-+        {
-+          "exclude-annotation": "com.android.testutils.SkipPresubmit"
-+        }
-+      ]
-+    },
-+    {
 +      "name": "vts_kernel_net_tests"
 +    }
 +  ]
@@ -1174,7 +1205,7 @@ diff --git a/drivers/virtio/TEST_MAPPING b/drivers/virtio/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/drivers/virtio/TEST_MAPPING
-@@ -0,0 +1,60 @@
+@@ -0,0 +1,63 @@
 +{
 +  "imports": [
 +    {
@@ -1230,6 +1261,9 @@ new file mode 100644
 +      "options": [
 +        {
 +          "exclude-annotation": "com.android.testutils.SkipPresubmit"
++        },
++        {
++          "include-filter": "android.telecom.cts.BluetoothCallQualityReportTest"
 +        }
 +      ]
 +    }
@@ -1304,7 +1338,7 @@ diff --git a/include/asm-generic/TEST_MAPPING b/include/asm-generic/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/include/asm-generic/TEST_MAPPING
-@@ -0,0 +1,60 @@
+@@ -0,0 +1,63 @@
 +{
 +  "imports": [
 +    {
@@ -1360,6 +1394,9 @@ new file mode 100644
 +      "options": [
 +        {
 +          "exclude-annotation": "com.android.testutils.SkipPresubmit"
++        },
++        {
++          "include-filter": "android.telecom.cts.IncomingCallTest"
 +        }
 +      ]
 +    }
@@ -1369,7 +1406,7 @@ diff --git a/include/crypto/TEST_MAPPING b/include/crypto/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/include/crypto/TEST_MAPPING
-@@ -0,0 +1,60 @@
+@@ -0,0 +1,63 @@
 +{
 +  "imports": [
 +    {
@@ -1425,6 +1462,9 @@ new file mode 100644
 +      "options": [
 +        {
 +          "exclude-annotation": "com.android.testutils.SkipPresubmit"
++        },
++        {
++          "include-filter": "android.telecom.cts.NullBindingCallScreeningServiceTest"
 +        }
 +      ]
 +    }
@@ -1434,7 +1474,7 @@ diff --git a/include/drm/TEST_MAPPING b/include/drm/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/include/drm/TEST_MAPPING
-@@ -0,0 +1,60 @@
+@@ -0,0 +1,63 @@
 +{
 +  "imports": [
 +    {
@@ -1490,6 +1530,9 @@ new file mode 100644
 +      "options": [
 +        {
 +          "exclude-annotation": "com.android.testutils.SkipPresubmit"
++        },
++        {
++          "include-filter": "android.telecom.cts.PhoneAccountSuggestionServiceTest"
 +        }
 +      ]
 +    }
@@ -1499,7 +1542,7 @@ diff --git a/include/linux/TEST_MAPPING b/include/linux/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/include/linux/TEST_MAPPING
-@@ -0,0 +1,60 @@
+@@ -0,0 +1,63 @@
 +{
 +  "imports": [
 +    {
@@ -1555,6 +1598,9 @@ new file mode 100644
 +      "options": [
 +        {
 +          "exclude-annotation": "com.android.testutils.SkipPresubmit"
++        },
++        {
++          "include-filter": "android.telecom.cts.ExtendedInCallServiceTest"
 +        }
 +      ]
 +    }
@@ -1564,7 +1610,7 @@ diff --git a/include/linux/device/TEST_MAPPING b/include/linux/device/TEST_MAPPI
 new file mode 100644
 --- /dev/null
 +++ b/include/linux/device/TEST_MAPPING
-@@ -0,0 +1,60 @@
+@@ -0,0 +1,63 @@
 +{
 +  "imports": [
 +    {
@@ -1620,6 +1666,9 @@ new file mode 100644
 +      "options": [
 +        {
 +          "exclude-annotation": "com.android.testutils.SkipPresubmit"
++        },
++        {
++          "include-filter": "android.telecom.cts.PhoneAccountTest"
 +        }
 +      ]
 +    }
@@ -1682,7 +1731,7 @@ diff --git a/include/net/TEST_MAPPING b/include/net/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/include/net/TEST_MAPPING
-@@ -0,0 +1,60 @@
+@@ -0,0 +1,63 @@
 +{
 +  "imports": [
 +    {
@@ -1738,6 +1787,9 @@ new file mode 100644
 +      "options": [
 +        {
 +          "exclude-annotation": "com.android.testutils.SkipPresubmit"
++        },
++        {
++          "include-filter": "CallRedirectionServiceTest"
 +        }
 +      ]
 +    }
@@ -1747,7 +1799,7 @@ diff --git a/include/trace/TEST_MAPPING b/include/trace/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/include/trace/TEST_MAPPING
-@@ -0,0 +1,60 @@
+@@ -0,0 +1,63 @@
 +{
 +  "imports": [
 +    {
@@ -1803,6 +1855,9 @@ new file mode 100644
 +      "options": [
 +        {
 +          "exclude-annotation": "com.android.testutils.SkipPresubmit"
++        },
++        {
++          "include-filter": "android.telecom.cts.PhoneAccountTest"
 +        }
 +      ]
 +    }
@@ -1812,7 +1867,7 @@ diff --git a/include/uapi/linux/TEST_MAPPING b/include/uapi/linux/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/include/uapi/linux/TEST_MAPPING
-@@ -0,0 +1,60 @@
+@@ -0,0 +1,63 @@
 +{
 +  "imports": [
 +    {
@@ -1868,6 +1923,9 @@ new file mode 100644
 +      "options": [
 +        {
 +          "exclude-annotation": "com.android.testutils.SkipPresubmit"
++        },
++        {
++          "include-filter": "android.telecom.cts.CallTest"
 +        }
 +      ]
 +    }
@@ -1877,7 +1935,7 @@ diff --git a/include/vdso/TEST_MAPPING b/include/vdso/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/include/vdso/TEST_MAPPING
-@@ -0,0 +1,60 @@
+@@ -0,0 +1,63 @@
 +{
 +  "imports": [
 +    {
@@ -1933,6 +1991,9 @@ new file mode 100644
 +      "options": [
 +        {
 +          "exclude-annotation": "com.android.testutils.SkipPresubmit"
++        },
++        {
++          "include-filter": "android.telecom.cts.PhoneAccountTest"
 +        }
 +      ]
 +    }
@@ -1942,7 +2003,7 @@ diff --git a/io_uring/TEST_MAPPING b/io_uring/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/io_uring/TEST_MAPPING
-@@ -0,0 +1,60 @@
+@@ -0,0 +1,63 @@
 +{
 +  "imports": [
 +    {
@@ -1998,6 +2059,9 @@ new file mode 100644
 +      "options": [
 +        {
 +          "exclude-annotation": "com.android.testutils.SkipPresubmit"
++        },
++        {
++          "include-filter": "android.telecom.cts.PhoneAccountTest"
 +        }
 +      ]
 +    }
@@ -2007,7 +2071,7 @@ diff --git a/kernel/bpf/TEST_MAPPING b/kernel/bpf/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/kernel/bpf/TEST_MAPPING
-@@ -0,0 +1,60 @@
+@@ -0,0 +1,63 @@
 +{
 +  "imports": [
 +    {
@@ -2063,6 +2127,9 @@ new file mode 100644
 +      "options": [
 +        {
 +          "exclude-annotation": "com.android.testutils.SkipPresubmit"
++        },
++        {
++          "include-filter": "android.telecom.cts.ExtendedInCallServiceTest"
 +        }
 +      ]
 +    }
@@ -2072,7 +2139,7 @@ diff --git a/kernel/cgroup/TEST_MAPPING b/kernel/cgroup/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/kernel/cgroup/TEST_MAPPING
-@@ -0,0 +1,60 @@
+@@ -0,0 +1,63 @@
 +{
 +  "imports": [
 +    {
@@ -2128,6 +2195,9 @@ new file mode 100644
 +      "options": [
 +        {
 +          "exclude-annotation": "com.android.testutils.SkipPresubmit"
++        },
++        {
++          "include-filter": "android.telecom.cts.ExtendedInCallServiceTest"
 +        }
 +      ]
 +    }
@@ -2137,7 +2207,7 @@ diff --git a/kernel/dma/TEST_MAPPING b/kernel/dma/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/kernel/dma/TEST_MAPPING
-@@ -0,0 +1,60 @@
+@@ -0,0 +1,63 @@
 +{
 +  "imports": [
 +    {
@@ -2193,6 +2263,9 @@ new file mode 100644
 +      "options": [
 +        {
 +          "exclude-annotation": "com.android.testutils.SkipPresubmit"
++        },
++        {
++          "include-filter": "android.telecom.cts.PhoneAccountTest"
 +        }
 +      ]
 +    }
@@ -2285,7 +2358,7 @@ diff --git a/net/TEST_MAPPING b/net/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/net/TEST_MAPPING
-@@ -0,0 +1,39 @@
+@@ -0,0 +1,42 @@
 +{
 +  "presubmit": [
 +    {
@@ -2317,6 +2390,9 @@ new file mode 100644
 +      "options": [
 +        {
 +          "exclude-annotation": "com.android.testutils.SkipPresubmit"
++        },
++        {
++          "include-filter": "android.telecom.cts.ExtendedInCallServiceTest"
 +        }
 +      ]
 +    },

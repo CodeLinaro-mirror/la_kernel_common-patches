@@ -22,10 +22,10 @@ Change-Id: I2f06b2b79dbcbf197cb23d68b3c2f6786191e19d
 Signed-off-by: Matthias Maennich <maennich@google.com>
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
- BUILD.bazel | 2523 +++++++++++++++++++++++++++++++++++++++++++++++++++
+ BUILD.bazel | 2525 +++++++++++++++++++++++++++++++++++++++++++++++++++
  Makefile    |    4 +
  abi.bzl     |  136 +++
- modules.bzl |  131 +++
+ modules.bzl |  129 +++
  4 files changed, 2794 insertions(+)
  create mode 100644 BUILD.bazel
  create mode 100644 abi.bzl
@@ -35,7 +35,7 @@ diff --git a/BUILD.bazel b/BUILD.bazel
 new file mode 100644
 --- /dev/null
 +++ b/BUILD.bazel
-@@ -0,0 +1,2523 @@
+@@ -0,0 +1,2525 @@
 +# SPDX-License-Identifier: GPL-2.0
 +# Copyright (C) 2021 The Android Open Source Project
 +
@@ -436,10 +436,12 @@ new file mode 100644
 +    "drivers/usb/typec/mux/nb7vpq904m.ko",
 +    "drivers/usb/typec/mux/wcd939x-usbss.ko",
 +    "drivers/usb/typec/tcpm/qcom/qcom_pmic_tcpm.ko",
++    "net/mac80211/mac80211.ko",
 +    "net/qrtr/qrtr.ko",
 +    "net/qrtr/qrtr-mhi.ko",
 +    "net/qrtr/qrtr-smd.ko",
 +    "net/qrtr/qrtr-tun.ko",
++    "net/wireless/cfg80211.ko",
 +    "sound/soc/codecs/snd-soc-dmic.ko",
 +    "sound/soc/codecs/snd-soc-hdmi-codec.ko",
 +    "sound/soc/codecs/snd-soc-lpass-macro-common.ko",
@@ -2718,7 +2720,7 @@ diff --git a/modules.bzl b/modules.bzl
 new file mode 100644
 --- /dev/null
 +++ b/modules.bzl
-@@ -0,0 +1,131 @@
+@@ -0,0 +1,129 @@
 +# SPDX-License-Identifier: GPL-2.0
 +# Copyright (C) 2022 The Android Open Source Project
 +
@@ -2786,13 +2788,11 @@ new file mode 100644
 +    "net/ieee802154/ieee802154_socket.ko",
 +    "net/l2tp/l2tp_core.ko",
 +    "net/l2tp/l2tp_ppp.ko",
-+    "net/mac80211/mac80211.ko",
 +    "net/mac802154/mac802154.ko",
 +    "net/nfc/nfc.ko",
 +    "net/rfkill/rfkill.ko",
 +    "net/tipc/diag.ko",
 +    "net/tipc/tipc.ko",
-+    "net/wireless/cfg80211.ko",
 +]
 +
 +# Deprecated - Use `get_gki_modules_list` function instead.
