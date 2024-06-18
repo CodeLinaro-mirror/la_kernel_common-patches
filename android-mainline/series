@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream ca661c5e1d89a Linux v6.8-5227-gca661c5e1d89a
-# Matches android-mainline a83342f9773e5 ("Merge ca661c5e1d89 ("Merge tag 'selinux-pr-20240312' of git://git.kernel.org/pub/scm/linux/kernel/git/pcmoore/selinux") into android-mainline")
+# Matches android-mainline 320b35119e7b5 ("ANDROID: add per-file owner rule for TEST_MAPPING.")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -43,6 +43,15 @@ FROMLIST-rust-add-flags-for-shadow-call-stack-sanitizer.patch
 FROMLIST-selftests-mm-include-strings.h-for-ffsl.patch
 FROMLIST-selftests-timers-Fix-valid-adjtimex-signed-left-shift-undefined-behavior.patch
 FROMGIT-module-allow-UNUSED_KSYMS_WHITELIST-to-be-relative-against-objtree.patch
+UPSTREAM-tools-resolve_btfids-fix-build-with-musl-libc.patch
+UPSTREAM-selftests-mm-sigbus-wp-test-requires-UFFD_FEATURE_WP_HUGETLBFS_SHMEM.patch
+UPSTREAM-selftests-mm-fix-ARM-related-issue-with-fork-after-pthread_create.patch
+UPSTREAM-selftests-timers-posix_timers-Reimplement-check_timer_distribution.patch
+UPSTREAM-selftests-timers-Fix-posix_timers-ksft_print_msg-warning.patch
+UPSTREAM-selftests-timers-Fix-abs-warning-in-posix_timers-test.patch
+UPSTREAM-selftests-kselftest-Fix-build-failure-with-NOLIBC.patch
+UPSTREAM-selftests-kselftest-Mark-functions-that-unconditionally-call-exit-as-__noreturn.patch
+ANDROID-selftests-kselftest_harness-Work-around-missing-LINE_MAX-definition.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 ANDROID-binder-fold-common-setup-of-node_prio.patch
@@ -61,6 +70,7 @@ _____ANNOTATION-riscv-changes_____.patch
 _____ANNOTATION-core-kernel-changes_____.patch
 CHROMIUM-cgroups-relax-permissions-on-moving-tasks-between-cgroups.patch
 ANDROID-unconditionally-compile-sig_ok-in-struct-module.patch
+ANDROID-rcu-Add-a-minimum-time-for-marking-boot-as-completed.patch
 _____ANNOTATION-power-management-changes_____.patch
 REVISIT-ANDROID-power-wakeup_reason-add-an-API-to-log-wakeup-reasons.patch
 ANDROID-power_supply-Add-a-helper-function-to-retrieve-psy-array-from-phandle.patch

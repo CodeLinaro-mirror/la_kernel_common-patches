@@ -22,11 +22,11 @@ Change-Id: I2f06b2b79dbcbf197cb23d68b3c2f6786191e19d
 Signed-off-by: Matthias Maennich <maennich@google.com>
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
- BUILD.bazel | 2535 +++++++++++++++++++++++++++++++++++++++++++++++++++
+ BUILD.bazel | 2465 +++++++++++++++++++++++++++++++++++++++++++++++++++
  Makefile    |    4 +
  abi.bzl     |  136 +++
- modules.bzl |  129 +++
- 4 files changed, 2804 insertions(+)
+ modules.bzl |  125 +++
+ 4 files changed, 2730 insertions(+)
  create mode 100644 BUILD.bazel
  create mode 100644 abi.bzl
  create mode 100644 modules.bzl
@@ -35,7 +35,7 @@ diff --git a/BUILD.bazel b/BUILD.bazel
 new file mode 100644
 --- /dev/null
 +++ b/BUILD.bazel
-@@ -0,0 +1,2535 @@
+@@ -0,0 +1,2465 @@
 +# SPDX-License-Identifier: GPL-2.0
 +# Copyright (C) 2021 The Android Open Source Project
 +
@@ -74,13 +74,6 @@ new file mode 100644
 +)
 +
 +_GKI_AARCH64_MAKE_GOALS = [
-+    "Image",
-+    "Image.lz4",
-+    "Image.gz",
-+    "modules",
-+]
-+
-+_GKI_RISCV64_MAKE_GOALS = [
 +    "Image",
 +    "Image.lz4",
 +    "Image.gz",
@@ -136,32 +129,24 @@ new file mode 100644
 +    ],
 +)
 +
-+write_file(
-+    name = "gki_system_dlkm_modules_risc64",
-+    out = "android/gki_system_dlkm_modules_riscv64",
-+    content = get_gki_modules_list("riscv64") + [
-+        # Ensure new line at the end.
-+        "",
-+    ],
-+)
-+
 +define_common_kernels(target_configs = {
 +    "kernel_aarch64": {
 +        "module_implicit_outs": get_gki_modules_list("arm64"),
 +        "make_goals": _GKI_AARCH64_MAKE_GOALS,
 +        "ddk_headers_archive": ":kernel_aarch64_ddk_headers_archive",
-+        "extra_dist": [":test_mappings_zip"],
-+    },
-+    "kernel_riscv64": {
-+        "module_implicit_outs": get_gki_modules_list("riscv64"),
-+        "make_goals": _GKI_RISCV64_MAKE_GOALS,
-+        "extra_dist": [":test_mappings_zip"],
++        "extra_dist": [
++            ":test_mappings_zip",
++            ":tests_zip_arm64",
++        ],
 +    },
 +    "kernel_x86_64": {
 +        "kmi_symbol_list_strict_mode": False,
 +        "module_implicit_outs": get_gki_modules_list("x86_64"),
 +        "make_goals": _GKI_X86_64_MAKE_GOALS,
-+        "extra_dist": [":test_mappings_zip"],
++        "extra_dist": [
++            ":test_mappings_zip",
++            ":tests_zip_x86_64",
++        ],
 +    },
 +})
 +
@@ -788,7 +773,7 @@ new file mode 100644
 +    "kernel/time/time_test.ko",
 +    "lib/kunit/kunit-example-test.ko",
 +    "lib/kunit/kunit-test.ko",
-+    "mm/kfence/kfence_test.ko",
++    #"mm/kfence/kfence_test.ko",
 +    "net/core/dev_addr_lists_test.ko",
 +    "sound/soc/soc-topology-test.ko",
 +    "sound/soc/soc-utils-test.ko",
@@ -841,29 +826,6 @@ new file mode 100644
 +    name = "kunit_x86_64_dist",
 +    data = [":kunit_x86_64"],
 +    dist_dir = "out/kunit_x86_64/dist",
-+    flat = True,
-+    log = "info",
-+)
-+
-+kernel_build(
-+    name = "kunit_riscv64",
-+    srcs = [":kernel_riscv64_sources"],
-+    outs = [],
-+    arch = "riscv64",
-+    base_kernel = ":kernel_riscv64",
-+    build_config = "build.config.kunit.riscv64",
-+    defconfig_fragments = [
-+        "tools/testing/kunit/configs/android/kunit_defconfig",
-+        "tools/testing/kunit/configs/android/kunit_clk_defconfig",
-+    ],
-+    make_goals = ["modules"],
-+    module_outs = _KUNIT_COMMON_MODULES + _KUNIT_CLK_MODULES,
-+)
-+
-+copy_to_dist_dir(
-+    name = "kunit_riscv64_dist",
-+    data = [":kunit_riscv64"],
-+    dist_dir = "out/kunit_riscv64/dist",
 +    flat = True,
 +    log = "info",
 +)
@@ -979,15 +941,6 @@ new file mode 100644
 +)
 +
 +ddk_headers(
-+    name = "all_headers_riscv64",
-+    hdrs = [":all_headers_allowlist_riscv64"] + select({
-+        "//build/kernel/kleaf:allow_ddk_unsafe_headers_set": [":all_headers_unsafe"],
-+        "//conditions:default": [],
-+    }),
-+    visibility = ["//visibility:public"],
-+)
-+
-+ddk_headers(
 +    name = "all_headers_x86_64",
 +    hdrs = [":all_headers_allowlist_x86_64"] + select({
 +        "//build/kernel/kleaf:allow_ddk_unsafe_headers_set": [":all_headers_unsafe"],
@@ -1038,24 +991,6 @@ new file mode 100644
 +)
 +
 +ddk_headers(
-+    name = "all_headers_allowlist_riscv64",
-+    hdrs = [
-+        ":all_headers_allowlist_common_globs",
-+        ":all_headers_allowlist_riscv64_globs",
-+    ],
-+    # The list of include directories where source files can #include headers
-+    # from. In other words, these are the `-I` option to the C compiler.
-+    # These are prepended to LINUXINCLUDE.
-+    linux_includes = [
-+        "arch/riscv/include",
-+        "arch/riscv/include/uapi",
-+        "include",
-+        "include/uapi",
-+    ],
-+    visibility = ["//visibility:private"],
-+)
-+
-+ddk_headers(
 +    name = "all_headers_allowlist_x86_64",
 +    hdrs = [
 +        ":all_headers_allowlist_common_globs",
@@ -1090,13 +1025,6 @@ new file mode 100644
 +filegroup(
 +    name = "all_headers_allowlist_arm_globs",
 +    srcs = glob(["arch/arm/include/**/*.h"]),
-+    visibility = ["//visibility:private"],
-+)
-+
-+# globs() for riscv64 only
-+filegroup(
-+    name = "all_headers_allowlist_riscv64_globs",
-+    srcs = glob(["arch/riscv/include/**/*.h"]),
 +    visibility = ["//visibility:private"],
 +)
 +
@@ -2528,6 +2456,7 @@ new file mode 100644
 +        ":kunit_tests_x86_64_pkg_files",
 +    ],
 +    out = "x86_64/tests.zip",
++    visibility = ["//visibility:public"],
 +)
 +
 +pkg_zip(
@@ -2537,6 +2466,7 @@ new file mode 100644
 +        ":kunit_tests_arm64_pkg_files",
 +    ],
 +    out = "arm64/tests.zip",
++    visibility = ["//visibility:public"],
 +)
 +
 +copy_to_dist_dir(
@@ -2730,7 +2660,7 @@ diff --git a/modules.bzl b/modules.bzl
 new file mode 100644
 --- /dev/null
 +++ b/modules.bzl
-@@ -0,0 +1,129 @@
+@@ -0,0 +1,125 @@
 +# SPDX-License-Identifier: GPL-2.0
 +# Copyright (C) 2022 The Android Open Source Project
 +
@@ -2786,6 +2716,8 @@ new file mode 100644
 +    "net/6lowpan/nhc_routing.ko",
 +    "net/6lowpan/nhc_udp.ko",
 +    "net/8021q/8021q.ko",
++    "net/9p/9pnet.ko",
++    "net/9p/9pnet_fd.ko",
 +    "net/bluetooth/bluetooth.ko",
 +    "net/bluetooth/hidp/hidp.ko",
 +    "net/bluetooth/rfcomm/rfcomm.ko",
@@ -2801,8 +2733,8 @@ new file mode 100644
 +    "net/mac802154/mac802154.ko",
 +    "net/nfc/nfc.ko",
 +    "net/rfkill/rfkill.ko",
-+    "net/tipc/diag.ko",
 +    "net/tipc/tipc.ko",
++    "net/tipc/tipc_diag.ko",
 +]
 +
 +# Deprecated - Use `get_gki_modules_list` function instead.
@@ -2816,10 +2748,6 @@ new file mode 100644
 +_ARM64_GKI_MODULES_LIST = [
 +    # keep sorted
 +    "drivers/ptp/ptp_kvm.ko",
-+]
-+
-+_RISCV64_GKI_MODULES_LIST = [
-+    # keep sorted
 +]
 +
 +_X86_GKI_MODULES_LIST = [
@@ -2837,7 +2765,7 @@ new file mode 100644
 +    """ Provides the list of GKI modules.
 +
 +    Args:
-+      arch: One of [arm, arm64, i386, x86_64, riscv64].
++      arch: One of [arm, arm64, i386, x86_64].
 +
 +    Returns:
 +      The list of GKI modules for the given |arch|.
@@ -2851,10 +2779,8 @@ new file mode 100644
 +        gki_modules_list += _X86_GKI_MODULES_LIST
 +    elif arch == "x86_64":
 +        gki_modules_list += _X86_64_GKI_MODULES_LIST
-+    elif arch == "riscv64":
-+        gki_modules_list += _RISCV64_GKI_MODULES_LIST
 +    else:
-+        fail("{}: arch {} not supported. Use one of [arm, arm64, i386, x86_64, riscv64]".format(
++        fail("{}: arch {} not supported. Use one of [arm, arm64, i386, x86_64]".format(
 +            str(native.package_relative_label(":x")).removesuffix(":x"),
 +            arch,
 +        ))

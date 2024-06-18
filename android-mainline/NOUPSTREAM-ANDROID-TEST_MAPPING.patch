@@ -13,45 +13,46 @@ Change-Id: I3cf942bd0418ad55a6559d6933927b0da86da595
 Signed-off-by: Steve Muckle <smuckle@google.com>
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
- arch/x86/crypto/TEST_MAPPING      | 63 +++++++++++++++++++++++++++++++
- arch/x86/entry/TEST_MAPPING       | 63 +++++++++++++++++++++++++++++++
- arch/x86/include/asm/TEST_MAPPING | 63 +++++++++++++++++++++++++++++++
- arch/x86/kernel/fpu/TEST_MAPPING  | 63 +++++++++++++++++++++++++++++++
- arch/x86/net/TEST_MAPPING         | 63 +++++++++++++++++++++++++++++++
- block/TEST_MAPPING                | 63 +++++++++++++++++++++++++++++++
- drivers/android/TEST_MAPPING      | 63 +++++++++++++++++++++++++++++++
- drivers/base/TEST_MAPPING         | 63 +++++++++++++++++++++++++++++++
- drivers/base/power/TEST_MAPPING   | 47 +++++++++++++++++++++++
- drivers/block/TEST_MAPPING        | 12 ++++++
- drivers/block/zram/TEST_MAPPING   | 63 +++++++++++++++++++++++++++++++
- drivers/char/TEST_MAPPING         | 63 +++++++++++++++++++++++++++++++
- drivers/cpufreq/TEST_MAPPING      | 47 +++++++++++++++++++++++
- drivers/cpuidle/TEST_MAPPING      | 47 +++++++++++++++++++++++
- drivers/dma-buf/TEST_MAPPING      | 63 +++++++++++++++++++++++++++++++
- drivers/md/TEST_MAPPING           | 63 +++++++++++++++++++++++++++++++
- drivers/net/TEST_MAPPING          | 63 +++++++++++++++++++++++++++++++
- drivers/usb/TEST_MAPPING          | 12 ++++++
- drivers/usb/core/TEST_MAPPING     | 31 +++++++++++++++
- drivers/virtio/TEST_MAPPING       | 63 +++++++++++++++++++++++++++++++
- fs/TEST_MAPPING                   | 60 +++++++++++++++++++++++++++++
- include/asm-generic/TEST_MAPPING  | 63 +++++++++++++++++++++++++++++++
- include/crypto/TEST_MAPPING       | 63 +++++++++++++++++++++++++++++++
- include/drm/TEST_MAPPING          | 63 +++++++++++++++++++++++++++++++
- include/linux/TEST_MAPPING        | 63 +++++++++++++++++++++++++++++++
- include/linux/device/TEST_MAPPING | 63 +++++++++++++++++++++++++++++++
- include/linux/sched/TEST_MAPPING  | 47 +++++++++++++++++++++++
- include/net/TEST_MAPPING          | 63 +++++++++++++++++++++++++++++++
- include/trace/TEST_MAPPING        | 63 +++++++++++++++++++++++++++++++
- include/uapi/linux/TEST_MAPPING   | 63 +++++++++++++++++++++++++++++++
- include/vdso/TEST_MAPPING         | 63 +++++++++++++++++++++++++++++++
- io_uring/TEST_MAPPING             | 63 +++++++++++++++++++++++++++++++
- kernel/bpf/TEST_MAPPING           | 63 +++++++++++++++++++++++++++++++
- kernel/cgroup/TEST_MAPPING        | 63 +++++++++++++++++++++++++++++++
- kernel/dma/TEST_MAPPING           | 63 +++++++++++++++++++++++++++++++
- kernel/sched/TEST_MAPPING         | 47 +++++++++++++++++++++++
- mm/TEST_MAPPING                   | 26 +++++++++++++
- net/TEST_MAPPING                  | 42 +++++++++++++++++++++
- 38 files changed, 2119 insertions(+)
+ arch/x86/crypto/TEST_MAPPING            | 63 +++++++++++++++++++++++++
+ arch/x86/entry/TEST_MAPPING             | 63 +++++++++++++++++++++++++
+ arch/x86/include/asm/TEST_MAPPING       | 63 +++++++++++++++++++++++++
+ arch/x86/kernel/fpu/TEST_MAPPING        | 63 +++++++++++++++++++++++++
+ arch/x86/net/TEST_MAPPING               | 63 +++++++++++++++++++++++++
+ block/TEST_MAPPING                      | 63 +++++++++++++++++++++++++
+ drivers/android/TEST_MAPPING            | 63 +++++++++++++++++++++++++
+ drivers/base/TEST_MAPPING               | 63 +++++++++++++++++++++++++
+ drivers/base/power/TEST_MAPPING         | 47 ++++++++++++++++++
+ drivers/block/TEST_MAPPING              | 12 +++++
+ drivers/block/zram/TEST_MAPPING         | 63 +++++++++++++++++++++++++
+ drivers/char/TEST_MAPPING               | 63 +++++++++++++++++++++++++
+ drivers/cpufreq/TEST_MAPPING            | 47 ++++++++++++++++++
+ drivers/cpuidle/TEST_MAPPING            | 47 ++++++++++++++++++
+ drivers/dma-buf/TEST_MAPPING            | 63 +++++++++++++++++++++++++
+ drivers/md/TEST_MAPPING                 | 63 +++++++++++++++++++++++++
+ drivers/net/TEST_MAPPING                | 63 +++++++++++++++++++++++++
+ drivers/usb/TEST_MAPPING                | 12 +++++
+ drivers/usb/core/TEST_MAPPING           | 31 ++++++++++++
+ drivers/virtio/TEST_MAPPING             | 63 +++++++++++++++++++++++++
+ fs/TEST_MAPPING                         | 60 +++++++++++++++++++++++
+ include/asm-generic/TEST_MAPPING        | 63 +++++++++++++++++++++++++
+ include/crypto/TEST_MAPPING             | 63 +++++++++++++++++++++++++
+ include/drm/TEST_MAPPING                | 63 +++++++++++++++++++++++++
+ include/linux/TEST_MAPPING              | 63 +++++++++++++++++++++++++
+ include/linux/device/TEST_MAPPING       | 63 +++++++++++++++++++++++++
+ include/linux/sched/TEST_MAPPING        | 47 ++++++++++++++++++
+ include/net/TEST_MAPPING                | 63 +++++++++++++++++++++++++
+ include/trace/TEST_MAPPING              | 63 +++++++++++++++++++++++++
+ include/uapi/linux/TEST_MAPPING         | 63 +++++++++++++++++++++++++
+ include/vdso/TEST_MAPPING               | 63 +++++++++++++++++++++++++
+ io_uring/TEST_MAPPING                   | 63 +++++++++++++++++++++++++
+ kernel/bpf/TEST_MAPPING                 | 63 +++++++++++++++++++++++++
+ kernel/cgroup/TEST_MAPPING              | 63 +++++++++++++++++++++++++
+ kernel/dma/TEST_MAPPING                 | 63 +++++++++++++++++++++++++
+ kernel/sched/TEST_MAPPING               | 47 ++++++++++++++++++
+ mm/TEST_MAPPING                         | 40 ++++++++++++++++
+ net/TEST_MAPPING                        | 42 +++++++++++++++++
+ tools/testing/selftests/mm/TEST_MAPPING | 18 +++++++
+ 39 files changed, 2151 insertions(+)
  create mode 100644 arch/x86/crypto/TEST_MAPPING
  create mode 100644 arch/x86/entry/TEST_MAPPING
  create mode 100644 arch/x86/include/asm/TEST_MAPPING
@@ -90,6 +91,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  create mode 100644 kernel/sched/TEST_MAPPING
  create mode 100644 mm/TEST_MAPPING
  create mode 100644 net/TEST_MAPPING
+ create mode 100644 tools/testing/selftests/mm/TEST_MAPPING
 
 diff --git a/arch/x86/crypto/TEST_MAPPING b/arch/x86/crypto/TEST_MAPPING
 new file mode 100644
@@ -1789,7 +1791,7 @@ new file mode 100644
 +          "exclude-annotation": "com.android.testutils.SkipPresubmit"
 +        },
 +        {
-+          "include-filter": "CallRedirectionServiceTest"
++          "include-filter": "android.telecom.cts.CallRedirectionServiceTest"
 +        }
 +      ]
 +    }
@@ -2327,7 +2329,7 @@ diff --git a/mm/TEST_MAPPING b/mm/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/mm/TEST_MAPPING
-@@ -0,0 +1,26 @@
+@@ -0,0 +1,40 @@
 +{
 +  "imports": [
 +    {
@@ -2342,7 +2344,7 @@ new file mode 100644
 +    {
 +      "path": "system/memory/libmemunreachable"
 +    }
-+ ],
++  ],
 +  "presubmit": [
 +    {
 +      "name": "CtsJobSchedulerTestCases",
@@ -2351,9 +2353,24 @@ new file mode 100644
 +          "exclude-annotation": "com.android.testutils.SkipPresubmit"
 +        }
 +      ]
++    },
++    {
++      "name": "selftests",
++      "options": [
++        {
++          "include-filter": "kselftest_mm_mremap_dontunmap"
++        },
++        {
++          "include-filter": "kselftest_mm_mremap_test"
++        },
++        {
++          "include-filter": "kselftest_mm_uffd_unit_tests"
++        }
++      ]
 +    }
 +  ]
 +}
+\ No newline at end of file
 diff --git a/net/TEST_MAPPING b/net/TEST_MAPPING
 new file mode 100644
 --- /dev/null
@@ -2401,3 +2418,27 @@ new file mode 100644
 +    }
 +  ]
 +}
+diff --git a/tools/testing/selftests/mm/TEST_MAPPING b/tools/testing/selftests/mm/TEST_MAPPING
+new file mode 100644
+--- /dev/null
++++ b/tools/testing/selftests/mm/TEST_MAPPING
+@@ -0,0 +1,18 @@
++{
++    "presubmit": [
++        {
++            "name": "selftests",
++            "options": [
++                {
++                    "include-filter": "kselftest_mm_mremap_dontunmap"
++                },
++                {
++                    "include-filter": "kselftest_mm_mremap_test"
++                },
++                {
++                    "include-filter": "kselftest_mm_uffd_unit_tests"
++                }
++            ]
++        }
++    ]
++}
+\ No newline at end of file

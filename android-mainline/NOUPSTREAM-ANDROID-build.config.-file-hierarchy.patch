@@ -28,7 +28,6 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  build.config.db845c               | 19 ++++++++++++++++
  build.config.gki                  |  2 ++
  build.config.gki.aarch64          | 21 +++++++++++++++++
- build.config.gki.riscv64          | 21 +++++++++++++++++
  build.config.gki.x86_64           | 14 ++++++++++++
  build.config.gki_kasan            | 22 ++++++++++++++++++
  build.config.gki_kasan.aarch64    |  3 +++
@@ -38,15 +37,13 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  build.config.gki_kprobes.x86_64   |  4 ++++
  build.config.khwasan              | 17 ++++++++++++++
  build.config.kunit.aarch64        |  4 ++++
- build.config.kunit.riscv64        |  4 ++++
  build.config.kunit.x86_64         |  4 ++++
  build.config.microdroid           |  1 +
  build.config.microdroid.aarch64   |  7 ++++++
  build.config.microdroid.x86_64    |  7 ++++++
- build.config.riscv64              | 14 ++++++++++++
  build.config.rockpi4              | 18 +++++++++++++++
  build.config.x86_64               | 16 +++++++++++++
- 33 files changed, 363 insertions(+)
+ 30 files changed, 324 insertions(+)
  create mode 100644 build.config.aarch64
  create mode 100644 build.config.allmodconfig
  create mode 100644 build.config.allmodconfig.aarch64
@@ -62,7 +59,6 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  create mode 100644 build.config.db845c
  create mode 100644 build.config.gki
  create mode 100644 build.config.gki.aarch64
- create mode 100644 build.config.gki.riscv64
  create mode 100644 build.config.gki.x86_64
  create mode 100644 build.config.gki_kasan
  create mode 100644 build.config.gki_kasan.aarch64
@@ -72,12 +68,10 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  create mode 100644 build.config.gki_kprobes.x86_64
  create mode 100644 build.config.khwasan
  create mode 100644 build.config.kunit.aarch64
- create mode 100644 build.config.kunit.riscv64
  create mode 100644 build.config.kunit.x86_64
  create mode 100644 build.config.microdroid
  create mode 100644 build.config.microdroid.aarch64
  create mode 100644 build.config.microdroid.x86_64
- create mode 100644 build.config.riscv64
  create mode 100644 build.config.rockpi4
  create mode 100644 build.config.x86_64
 
@@ -335,32 +329,6 @@ new file mode 100644
 +if [ -n "${GKI_BUILD_CONFIG_FRAGMENT}" ]; then
 +source ${GKI_BUILD_CONFIG_FRAGMENT}
 +fi
-diff --git a/build.config.gki.riscv64 b/build.config.gki.riscv64
-new file mode 100644
---- /dev/null
-+++ b/build.config.gki.riscv64
-@@ -0,0 +1,21 @@
-+. ${ROOT_DIR}/${KERNEL_DIR}/build.config.common
-+. ${ROOT_DIR}/${KERNEL_DIR}/build.config.riscv64
-+. ${ROOT_DIR}/${KERNEL_DIR}/build.config.gki
-+
-+FILES="${FILES}
-+arch/riscv/boot/Image.lz4
-+arch/riscv/boot/Image.gz
-+"
-+
-+BUILD_SYSTEM_DLKM=1
-+
-+BUILD_GKI_CERTIFICATION_TOOLS=1
-+
-+BUILD_GKI_ARTIFACTS=1
-+BUILD_GKI_BOOT_IMG_SIZE=67108864
-+BUILD_GKI_BOOT_IMG_GZ_SIZE=47185920
-+BUILD_GKI_BOOT_IMG_LZ4_SIZE=53477376
-+
-+if [ -n "${GKI_BUILD_CONFIG_FRAGMENT}" ]; then
-+source ${GKI_BUILD_CONFIG_FRAGMENT}
-+fi
 diff --git a/build.config.gki.x86_64 b/build.config.gki.x86_64
 new file mode 100644
 --- /dev/null
@@ -498,15 +466,6 @@ new file mode 100644
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.aarch64
 +
 +DEFCONFIG=gki_defconfig
-diff --git a/build.config.kunit.riscv64 b/build.config.kunit.riscv64
-new file mode 100644
---- /dev/null
-+++ b/build.config.kunit.riscv64
-@@ -0,0 +1,4 @@
-+. ${ROOT_DIR}/${KERNEL_DIR}/build.config.common
-+. ${ROOT_DIR}/${KERNEL_DIR}/build.config.riscv64
-+
-+DEFCONFIG=gki_defconfig
 diff --git a/build.config.kunit.x86_64 b/build.config.kunit.x86_64
 new file mode 100644
 --- /dev/null
@@ -546,25 +505,6 @@ new file mode 100644
 +
 +# No modules
 +IN_KERNEL_MODULES=
-diff --git a/build.config.riscv64 b/build.config.riscv64
-new file mode 100644
---- /dev/null
-+++ b/build.config.riscv64
-@@ -0,0 +1,14 @@
-+ARCH=riscv
-+MAKE_GOALS="
-+Image
-+modules
-+"
-+
-+FILES="
-+arch/riscv/boot/Image
-+vmlinux
-+System.map
-+vmlinux.symvers
-+modules.builtin
-+modules.builtin.modinfo
-+"
 diff --git a/build.config.rockpi4 b/build.config.rockpi4
 new file mode 100644
 --- /dev/null
