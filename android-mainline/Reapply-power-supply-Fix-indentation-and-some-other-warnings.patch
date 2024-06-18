@@ -17,7 +17,7 @@ Change-Id: Ia74b8f076335a0affe09d3a6c13402757d0fde68
 diff --git a/drivers/power/supply/power_supply_core.c b/drivers/power/supply/power_supply_core.c
 --- a/drivers/power/supply/power_supply_core.c
 +++ b/drivers/power/supply/power_supply_core.c
-@@ -939,44 +939,44 @@ const size_t power_supply_battery_info_properties_size = ARRAY_SIZE(power_supply
+@@ -943,44 +943,44 @@ const size_t power_supply_battery_info_properties_size = ARRAY_SIZE(power_supply
  EXPORT_SYMBOL_GPL(power_supply_battery_info_properties_size);
  
  bool power_supply_battery_info_has_prop(struct power_supply_battery_info *info,
@@ -95,7 +95,7 @@ diff --git a/drivers/power/supply/power_supply_core.c b/drivers/power/supply/pow
  	}
  }
  EXPORT_SYMBOL_GPL(power_supply_battery_info_has_prop);
-@@ -992,53 +992,53 @@ int power_supply_battery_info_get_prop(struct power_supply_battery_info *info,
+@@ -996,53 +996,53 @@ int power_supply_battery_info_get_prop(struct power_supply_battery_info *info,
  		return -EINVAL;
  
  	switch (psp) {
