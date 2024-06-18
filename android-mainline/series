@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 6d75c6f40a03c Linux mm-stable-2024-03-13-20-01-1015-g6d75c6f40a03c
-# Matches android-mainline dba07d2039387 ("ANDROID: gki_defconfig: Set VA bits back to 39")
+# Applies onto upstream 29da654bd2084 Linux mm-stable-2024-03-13-20-01-1018-g29da654bd2084
+# Matches android-mainline 75102563c0718 ("Merge 29da654bd208 ("Merge tag 'for-linus' of https://github.com/openrisc/linux") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
