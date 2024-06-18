@@ -15,7 +15,7 @@ Change-Id: I9c4d86033a16dcf95903f0d2a09e5cd61cd8df54
 diff --git a/mm/huge_memory.c b/mm/huge_memory.c
 --- a/mm/huge_memory.c
 +++ b/mm/huge_memory.c
-@@ -812,6 +812,9 @@ static unsigned long __thp_get_unmapped_area(struct file *filp,
+@@ -814,6 +814,9 @@ static unsigned long __thp_get_unmapped_area(struct file *filp,
  	loff_t off_align = round_up(off, size);
  	unsigned long len_pad, ret, off_sub;
  

@@ -25,7 +25,7 @@ Signed-off-by: Richard Chang <richardycc@google.com>
 diff --git a/mm/swap.c b/mm/swap.c
 --- a/mm/swap.c
 +++ b/mm/swap.c
-@@ -912,6 +912,7 @@ void lru_add_drain_all(void)
+@@ -927,6 +927,7 @@ void lru_add_drain_all(void)
  #endif /* CONFIG_SMP */
  
  atomic_t lru_disable_count = ATOMIC_INIT(0);
@@ -33,7 +33,7 @@ diff --git a/mm/swap.c b/mm/swap.c
  
  /*
   * lru_cache_disable() needs to be called before we start compiling
-@@ -923,7 +924,12 @@ atomic_t lru_disable_count = ATOMIC_INIT(0);
+@@ -938,7 +939,12 @@ atomic_t lru_disable_count = ATOMIC_INIT(0);
   */
  void lru_cache_disable(void)
  {
@@ -47,7 +47,7 @@ diff --git a/mm/swap.c b/mm/swap.c
  	/*
  	 * Readers of lru_disable_count are protected by either disabling
  	 * preemption or rcu_read_lock:
-@@ -943,7 +949,9 @@ void lru_cache_disable(void)
+@@ -958,7 +964,9 @@ void lru_cache_disable(void)
  #else
  	lru_add_and_bh_lrus_drain();
  #endif
@@ -56,4 +56,4 @@ diff --git a/mm/swap.c b/mm/swap.c
 +EXPORT_SYMBOL_GPL(lru_cache_disable);
  
  /**
-  * release_pages - batched put_page()
+  * folios_put_refs - Reduce the reference count on a batch of folios.

@@ -137,7 +137,7 @@ diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
 diff --git a/kernel/dma/contiguous.c b/kernel/dma/contiguous.c
 --- a/kernel/dma/contiguous.c
 +++ b/kernel/dma/contiguous.c
-@@ -59,6 +59,7 @@
+@@ -53,6 +53,7 @@
  #endif
  
  struct cma *dma_contiguous_default_area;
@@ -380,7 +380,7 @@ diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
  /*
   * The initial- and re-scaling of tunables is configurable
   *
-@@ -5112,7 +5128,7 @@ static inline int task_fits_cpu(struct task_struct *p, int cpu)
+@@ -5118,7 +5134,7 @@ static inline int task_fits_cpu(struct task_struct *p, int cpu)
  	return (util_fits_cpu(util, uclamp_min, uclamp_max, cpu) > 0);
  }
  
@@ -389,7 +389,7 @@ diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
  {
  	if (!sched_asym_cpucap_active())
  		return;
-@@ -5133,6 +5149,7 @@ static inline void update_misfit_status(struct task_struct *p, struct rq *rq)
+@@ -5139,6 +5155,7 @@ static inline void update_misfit_status(struct task_struct *p, struct rq *rq)
  	 */
  	rq->misfit_task_load = max_t(unsigned long, task_h_load(p), 1);
  }
@@ -397,7 +397,7 @@ diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
  
  #else /* CONFIG_SMP */
  
-@@ -5422,8 +5439,7 @@ dequeue_entity(struct cfs_rq *cfs_rq, struct sched_entity *se, int flags)
+@@ -5428,8 +5445,7 @@ dequeue_entity(struct cfs_rq *cfs_rq, struct sched_entity *se, int flags)
  		update_idle_cfs_rq_clock_pelt(cfs_rq);
  }
  
@@ -407,7 +407,7 @@ diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
  {
  	clear_buddies(cfs_rq, se);
  
-@@ -8771,7 +8787,8 @@ static bool yield_to_task_fair(struct rq *rq, struct task_struct *p)
+@@ -8777,7 +8793,8 @@ static bool yield_to_task_fair(struct rq *rq, struct task_struct *p)
   *      rewrite all of this once again.]
   */
  

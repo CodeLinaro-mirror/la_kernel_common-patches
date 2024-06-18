@@ -150,7 +150,7 @@ diff --git a/fs/fuse/fuse_i.h b/fs/fuse/fuse_i.h
 diff --git a/fs/fuse/virtio_fs.c b/fs/fuse/virtio_fs.c
 --- a/fs/fuse/virtio_fs.c
 +++ b/fs/fuse/virtio_fs.c
-@@ -971,7 +971,7 @@ static struct virtio_driver virtio_fs_driver = {
+@@ -978,7 +978,7 @@ static struct virtio_driver virtio_fs_driver = {
  #endif
  };
  
@@ -159,7 +159,7 @@ diff --git a/fs/fuse/virtio_fs.c b/fs/fuse/virtio_fs.c
  __releases(fiq->lock)
  {
  	struct fuse_forget_link *link;
-@@ -1006,7 +1006,8 @@ __releases(fiq->lock)
+@@ -1013,7 +1013,8 @@ __releases(fiq->lock)
  	kfree(link);
  }
  
@@ -169,7 +169,7 @@ diff --git a/fs/fuse/virtio_fs.c b/fs/fuse/virtio_fs.c
  __releases(fiq->lock)
  {
  	/*
-@@ -1221,7 +1222,8 @@ static int virtio_fs_enqueue_req(struct virtio_fs_vq *fsvq,
+@@ -1228,7 +1229,8 @@ static int virtio_fs_enqueue_req(struct virtio_fs_vq *fsvq,
  	return ret;
  }
  

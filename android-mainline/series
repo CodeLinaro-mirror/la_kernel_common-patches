@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 1bbeaf83dd7b5 Linux mm-stable-2024-03-13-20-01-1203-g1bbeaf83dd7b5
-# Matches android-mainline 08182287ae5a6 ("Merge 1bbeaf83dd7b ("Merge tag 'perf-tools-for-v6.9-2024-03-13' of git://git.kernel.org/pub/scm/linux/kernel/git/perf/perf-tools") into android-mainline")
+# Applies onto upstream 902861e34c401 Linux mm-stable-2024-03-13-20-01-1640-g902861e34c401
+# Matches android-mainline be0ed51280ce7 ("Merge 902861e34c40 ("Merge tag 'mm-stable-2024-03-13-20-04' of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch

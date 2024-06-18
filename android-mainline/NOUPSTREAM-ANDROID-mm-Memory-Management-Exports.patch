@@ -44,7 +44,7 @@ diff --git a/include/linux/oom.h b/include/linux/oom.h
 diff --git a/mm/cma.c b/mm/cma.c
 --- a/mm/cma.c
 +++ b/mm/cma.c
-@@ -24,6 +24,7 @@
+@@ -19,6 +19,7 @@
  #include <linux/memblock.h>
  #include <linux/err.h>
  #include <linux/mm.h>
@@ -52,7 +52,7 @@ diff --git a/mm/cma.c b/mm/cma.c
  #include <linux/sizes.h>
  #include <linux/slab.h>
  #include <linux/log2.h>
-@@ -56,6 +57,7 @@ const char *cma_get_name(const struct cma *cma)
+@@ -51,6 +52,7 @@ const char *cma_get_name(const struct cma *cma)
  {
  	return cma->name;
  }
@@ -60,7 +60,7 @@ diff --git a/mm/cma.c b/mm/cma.c
  
  static unsigned long cma_bitmap_aligned_mask(const struct cma *cma,
  					     unsigned int align_order)
-@@ -574,6 +576,7 @@ struct page *cma_alloc(struct cma *cma, unsigned long count,
+@@ -563,6 +565,7 @@ struct page *cma_alloc(struct cma *cma, unsigned long count,
  	return __cma_alloc(cma, count, align, GFP_KERNEL |
  				(no_warn ? __GFP_NOWARN : 0));
  }
@@ -68,7 +68,7 @@ diff --git a/mm/cma.c b/mm/cma.c
  
  bool cma_pages_valid(struct cma *cma, const struct page *pages,
  		     unsigned long count)
-@@ -624,6 +627,7 @@ bool cma_release(struct cma *cma, const struct page *pages,
+@@ -614,6 +617,7 @@ bool cma_release(struct cma *cma, const struct page *pages,
  
  	return true;
  }
@@ -76,7 +76,7 @@ diff --git a/mm/cma.c b/mm/cma.c
  
  int cma_for_each_area(int (*it)(struct cma *cma, void *data), void *data)
  {
-@@ -638,3 +642,4 @@ int cma_for_each_area(int (*it)(struct cma *cma, void *data), void *data)
+@@ -628,3 +632,4 @@ int cma_for_each_area(int (*it)(struct cma *cma, void *data), void *data)
  
  	return 0;
  }
@@ -95,7 +95,7 @@ diff --git a/mm/memory.c b/mm/memory.c
 diff --git a/mm/mmap.c b/mm/mmap.c
 --- a/mm/mmap.c
 +++ b/mm/mmap.c
-@@ -1688,6 +1688,7 @@ unsigned long vm_unmapped_area(struct vm_unmapped_area_info *info)
+@@ -1686,6 +1686,7 @@ unsigned long vm_unmapped_area(struct vm_unmapped_area_info *info)
  	trace_vm_unmapped_area(addr, info);
  	return addr;
  }
@@ -106,7 +106,7 @@ diff --git a/mm/mmap.c b/mm/mmap.c
 diff --git a/mm/oom_kill.c b/mm/oom_kill.c
 --- a/mm/oom_kill.c
 +++ b/mm/oom_kill.c
-@@ -421,7 +421,7 @@ static int dump_task(struct task_struct *p, void *arg)
+@@ -422,7 +422,7 @@ static int dump_task(struct task_struct *p, void *arg)
   * State information includes task's pid, uid, tgid, vm size, rss,
   * pgtables_bytes, swapents, oom_score_adj value, and name.
   */
@@ -115,7 +115,7 @@ diff --git a/mm/oom_kill.c b/mm/oom_kill.c
  {
  	pr_info("Tasks state (memory values in pages):\n");
  	pr_info("[  pid  ]   uid  tgid total_vm      rss rss_anon rss_file rss_shmem pgtables_bytes swapents oom_score_adj name\n");
-@@ -437,6 +437,7 @@ static void dump_tasks(struct oom_control *oc)
+@@ -438,6 +438,7 @@ static void dump_tasks(struct oom_control *oc)
  		rcu_read_unlock();
  	}
  }

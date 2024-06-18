@@ -230,7 +230,7 @@ new file mode 100644
 diff --git a/MAINTAINERS b/MAINTAINERS
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
-@@ -10568,6 +10568,13 @@ L:	linux-fbdev@vger.kernel.org
+@@ -10569,6 +10569,13 @@ L:	linux-fbdev@vger.kernel.org
  S:	Orphan
  F:	drivers/video/fbdev/imsttfb.c
  
@@ -247,7 +247,7 @@ diff --git a/MAINTAINERS b/MAINTAINERS
 diff --git a/fs/Kconfig b/fs/Kconfig
 --- a/fs/Kconfig
 +++ b/fs/Kconfig
-@@ -140,6 +140,7 @@ source "fs/quota/Kconfig"
+@@ -139,6 +139,7 @@ source "fs/quota/Kconfig"
  source "fs/autofs/Kconfig"
  source "fs/fuse/Kconfig"
  source "fs/overlayfs/Kconfig"
