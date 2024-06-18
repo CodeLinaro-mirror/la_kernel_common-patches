@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 902861e34c401 Linux mm-stable-2024-03-13-20-01-1640-g902861e34c401
-# Matches android-mainline 4fc295812a3d8 ("ANDROID: mm/cma: Return the present value of 'page' in the failure cases")
+# Applies onto upstream 32a50540c3d26 Linux mm-stable-2024-03-13-20-01-1847-g32a50540c3d26
+# Matches android-mainline 2e124d710dc08 ("Merge 32a50540c3d2 ("Merge tag 'bcachefs-2024-03-13' of https://evilpiepirate.org/git/bcachefs") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
