@@ -25,13 +25,13 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  arch/arm64/configs/amlogic_gki.fragment | 142 +++++
  arch/arm64/configs/crashdump_defconfig  |  81 +++
  arch/arm64/configs/db845c_gki.fragment  | 346 ++++++++++++
- arch/arm64/configs/gki_defconfig        | 714 ++++++++++++++++++++++++
+ arch/arm64/configs/gki_defconfig        | 715 ++++++++++++++++++++++++
  arch/arm64/configs/microdroid_defconfig | 216 +++++++
  arch/arm64/configs/rockpi4_gki.fragment |  84 +++
  arch/x86/configs/crashdump_defconfig    |  87 +++
  arch/x86/configs/gki_defconfig          | 664 ++++++++++++++++++++++
  arch/x86/configs/microdroid_defconfig   | 290 ++++++++++
- 10 files changed, 2627 insertions(+)
+ 10 files changed, 2628 insertions(+)
  create mode 100644 arch/arm64/configs/16k_gki.fragment
  create mode 100644 arch/arm64/configs/amlogic_gki.fragment
  create mode 100644 arch/arm64/configs/crashdump_defconfig
@@ -639,7 +639,7 @@ diff --git a/arch/arm64/configs/gki_defconfig b/arch/arm64/configs/gki_defconfig
 new file mode 100644
 --- /dev/null
 +++ b/arch/arm64/configs/gki_defconfig
-@@ -0,0 +1,714 @@
+@@ -0,0 +1,715 @@
 +CONFIG_UAPI_HEADER_TEST=y
 +CONFIG_AUDIT=y
 +CONFIG_NO_HZ=y
@@ -689,6 +689,7 @@ new file mode 100644
 +CONFIG_ARCH_SUNXI=y
 +CONFIG_ARCH_HISI=y
 +CONFIG_ARCH_QCOM=y
++CONFIG_ARM64_VA_BITS_39=y
 +CONFIG_SCHED_MC=y
 +CONFIG_NR_CPUS=32
 +CONFIG_PARAVIRT_TIME_ACCOUNTING=y

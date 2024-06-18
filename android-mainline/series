@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 6d75c6f40a03c Linux mm-stable-2024-03-13-20-01-1015-g6d75c6f40a03c
-# Matches android-mainline b5e76872bd38c ("Merge 6d75c6f40a03 ("Merge tag 'arm64-upstream' of git://git.kernel.org/pub/scm/linux/kernel/git/arm64/linux") into android-mainline")
+# Matches android-mainline dba07d2039387 ("ANDROID: gki_defconfig: Set VA bits back to 39")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
