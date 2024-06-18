@@ -159,7 +159,7 @@ diff --git a/mm/util.c b/mm/util.c
  /**
   * kfree_const - conditionally free memory
   * @x: pointer to the memory
-@@ -560,6 +564,7 @@ unsigned long vm_mmap_pgoff(struct file *file, unsigned long addr,
+@@ -577,6 +581,7 @@ unsigned long vm_mmap_pgoff(struct file *file, unsigned long addr,
  		if (populate)
  			mm_populate(ret, populate);
  	}

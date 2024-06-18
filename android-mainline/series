@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 508f34f2381eb Linux v6.8-1339-g508f34f2381eb
-# Matches android-mainline 04c42ae514afa ("Merge 508f34f2381e ("Merge tag 'm68k-for-v6.9-tag1' of git://git.kernel.org/pub/scm/linux/kernel/git/geert/linux-m68k") into android-mainline")
+# Applies onto upstream ca661c5e1d89a Linux v6.8-5227-gca661c5e1d89a
+# Matches android-mainline a83342f9773e5 ("Merge ca661c5e1d89 ("Merge tag 'selinux-pr-20240312' of git://git.kernel.org/pub/scm/linux/kernel/git/pcmoore/selinux") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -40,8 +40,6 @@ FROMLIST-Revert-fuse-Apply-flags2-only-when-userspace-set-the-FUSE_INIT_EXT.patc
 ANDROID-fs-Move-iocb_to_rw_flags-to-fuse-passthrough.patch
 FROMLIST-rust-don-t-select-CONSTRUCTORS.patch
 FROMLIST-rust-add-flags-for-shadow-call-stack-sanitizer.patch
-UPSTREAM-libbpf-Call-memfd_create-syscall-directly.patch
-UPSTREAM-arm64-dts-qcom-sm8550-add-support-for-the-SM8550-HDK-board.patch
 FROMLIST-selftests-mm-include-strings.h-for-ffsl.patch
 FROMLIST-selftests-timers-Fix-valid-adjtimex-signed-left-shift-undefined-behavior.patch
 FROMGIT-module-allow-UNUSED_KSYMS_WHITELIST-to-be-relative-against-objtree.patch

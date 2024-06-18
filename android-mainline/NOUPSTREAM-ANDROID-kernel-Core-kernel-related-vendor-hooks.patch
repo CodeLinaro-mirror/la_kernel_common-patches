@@ -419,7 +419,7 @@ diff --git a/kernel/bpf/syscall.c b/kernel/bpf/syscall.c
  #define IS_FD_ARRAY(map) ((map)->map_type == BPF_MAP_TYPE_PERF_EVENT_ARRAY || \
  			  (map)->map_type == BPF_MAP_TYPE_CGROUP_ARRAY || \
  			  (map)->map_type == BPF_MAP_TYPE_ARRAY_OF_MAPS)
-@@ -5430,6 +5432,8 @@ static int __sys_bpf(int cmd, bpfptr_t uattr, unsigned int size)
+@@ -5604,6 +5606,8 @@ static int __sys_bpf(int cmd, bpfptr_t uattr, unsigned int size)
  	if (copy_from_bpfptr(&attr, uattr, size) != 0)
  		return -EFAULT;
  
@@ -524,7 +524,7 @@ diff --git a/kernel/printk/printk.c b/kernel/printk/printk.c
  
  #include "printk_ringbuffer.h"
  #include "console_cmdline.h"
-@@ -2593,6 +2595,12 @@ void resume_console(void)
+@@ -2582,6 +2584,12 @@ void resume_console(void)
   */
  static int console_cpu_notify(unsigned int cpu)
  {

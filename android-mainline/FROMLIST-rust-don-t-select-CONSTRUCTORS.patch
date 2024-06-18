@@ -24,7 +24,7 @@ Signed-off-by: Alice Ryhl <aliceryhl@google.com>
 diff --git a/init/Kconfig b/init/Kconfig
 --- a/init/Kconfig
 +++ b/init/Kconfig
-@@ -1908,7 +1908,6 @@ config RUST
+@@ -1903,7 +1903,6 @@ config RUST
  	depends on !GCC_PLUGINS
  	depends on !RANDSTRUCT
  	depends on !DEBUG_INFO_BTF || PAHOLE_HAS_LANG_EXCLUDE

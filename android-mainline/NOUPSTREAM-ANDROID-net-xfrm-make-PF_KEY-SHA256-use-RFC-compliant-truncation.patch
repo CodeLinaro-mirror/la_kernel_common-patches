@@ -47,7 +47,7 @@ diff --git a/net/xfrm/xfrm_algo.c b/net/xfrm/xfrm_algo.c
 diff --git a/net/xfrm/xfrm_state.c b/net/xfrm/xfrm_state.c
 --- a/net/xfrm/xfrm_state.c
 +++ b/net/xfrm/xfrm_state.c
-@@ -2605,8 +2605,10 @@ int xfrm_user_policy(struct sock *sk, int optname, sockptr_t optval, int optlen)
+@@ -2618,8 +2618,10 @@ int xfrm_user_policy(struct sock *sk, int optname, sockptr_t optval, int optlen)
  	if (IS_ERR(data))
  		return PTR_ERR(data);
  

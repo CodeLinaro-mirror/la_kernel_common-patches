@@ -32,7 +32,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 diff --git a/net/xfrm/xfrm_state.c b/net/xfrm/xfrm_state.c
 --- a/net/xfrm/xfrm_state.c
 +++ b/net/xfrm/xfrm_state.c
-@@ -2610,16 +2610,17 @@ int xfrm_user_policy(struct sock *sk, int optname, sockptr_t optval, int optlen)
+@@ -2623,16 +2623,17 @@ int xfrm_user_policy(struct sock *sk, int optname, sockptr_t optval, int optlen)
  		if (in_compat_syscall()) {
  			struct xfrm_translator *xtr = xfrm_get_translator();
  
