@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 720c857907530 Linux v6.8-972-g720c857907530
-# Matches android-mainline 5a9adde7b6d9f ("Merge 720c85790753 ("Merge tag 'x86-fred-2024-03-10' of git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip") into android-mainline")
+# Matches android-mainline a0436d5a158ed ("FROMGIT: module: allow UNUSED_KSYMS_WHITELIST to be relative against objtree.")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -44,6 +44,7 @@ UPSTREAM-libbpf-Call-memfd_create-syscall-directly.patch
 UPSTREAM-arm64-dts-qcom-sm8550-add-support-for-the-SM8550-HDK-board.patch
 FROMLIST-selftests-mm-include-strings.h-for-ffsl.patch
 FROMLIST-selftests-timers-Fix-valid-adjtimex-signed-left-shift-undefined-behavior.patch
+FROMGIT-module-allow-UNUSED_KSYMS_WHITELIST-to-be-relative-against-objtree.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 ANDROID-binder-fold-common-setup-of-node_prio.patch

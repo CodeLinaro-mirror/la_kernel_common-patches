@@ -22,11 +22,11 @@ Change-Id: I2f06b2b79dbcbf197cb23d68b3c2f6786191e19d
 Signed-off-by: Matthias Maennich <maennich@google.com>
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
- BUILD.bazel | 2525 +++++++++++++++++++++++++++++++++++++++++++++++++++
+ BUILD.bazel | 2535 +++++++++++++++++++++++++++++++++++++++++++++++++++
  Makefile    |    4 +
  abi.bzl     |  136 +++
  modules.bzl |  129 +++
- 4 files changed, 2794 insertions(+)
+ 4 files changed, 2804 insertions(+)
  create mode 100644 BUILD.bazel
  create mode 100644 abi.bzl
  create mode 100644 modules.bzl
@@ -35,7 +35,7 @@ diff --git a/BUILD.bazel b/BUILD.bazel
 new file mode 100644
 --- /dev/null
 +++ b/BUILD.bazel
-@@ -0,0 +1,2525 @@
+@@ -0,0 +1,2535 @@
 +# SPDX-License-Identifier: GPL-2.0
 +# Copyright (C) 2021 The Android Open Source Project
 +
@@ -58,6 +58,7 @@ new file mode 100644
 +    "android_filegroup",
 +    "checkpatch",
 +    "ddk_headers",
++    "ddk_headers_archive",
 +    "kernel_build",
 +    "kernel_images",
 +    "kernel_modules_install",
@@ -148,6 +149,7 @@ new file mode 100644
 +    "kernel_aarch64": {
 +        "module_implicit_outs": get_gki_modules_list("arm64"),
 +        "make_goals": _GKI_AARCH64_MAKE_GOALS,
++        "ddk_headers_archive": ":kernel_aarch64_ddk_headers_archive",
 +        "extra_dist": [":test_mappings_zip"],
 +    },
 +    "kernel_riscv64": {
@@ -957,6 +959,14 @@ new file mode 100644
 +        "//conditions:default": [],
 +    }),
 +    visibility = ["//visibility:public"],
++)
++
++ddk_headers_archive(
++    name = "kernel_aarch64_ddk_headers_archive",
++    srcs = [
++        "all_headers_aarch64",
++    ],
++    visibility = ["//visibility:private"],
 +)
 +
 +ddk_headers(
