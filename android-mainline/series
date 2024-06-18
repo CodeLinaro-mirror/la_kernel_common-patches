@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream c0a614e82ece4 Linux mm-stable-2024-03-13-20-01-1030-gc0a614e82ece4
-# Matches android-mainline 570067071d8d2 ("Merge c0a614e82ece ("Merge tag 'lsm-pr-20240314' of git://git.kernel.org/pub/scm/linux/kernel/git/pcmoore/lsm") into android-mainline")
+# Applies onto upstream 01732755ee30f Linux mm-stable-2024-03-13-20-01-1041-g01732755ee30f
+# Matches android-mainline 51026c36779e5 ("Merge 01732755ee30 ("Merge tag 'probes-v6.9' of git://git.kernel.org/pub/scm/linux/kernel/git/trace/linux-trace") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
