@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 8ede842f669b6 Linux v6.8-648-g8ede842f669b6
-# Matches android-mainline 90b7f86dedf00 ("Merge 8ede842f669b ("Merge tag 'rust-6.9' of https://github.com/Rust-for-Linux/linux") into android-mainline")
+# Applies onto upstream 045395d86acd0 Linux v6.8-711-g045395d86acd0
+# Matches android-mainline 0c32ba6b9cba3 ("Merge 045395d86acd ("Merge tag 'cgroup-for-6.9' of git://git.kernel.org/pub/scm/linux/kernel/git/tj/cgroup") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch

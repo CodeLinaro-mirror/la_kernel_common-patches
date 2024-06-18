@@ -660,7 +660,7 @@ diff --git a/kernel/time/timer.c b/kernel/time/timer.c
 diff --git a/kernel/workqueue.c b/kernel/workqueue.c
 --- a/kernel/workqueue.c
 +++ b/kernel/workqueue.c
-@@ -56,6 +56,10 @@
+@@ -58,6 +58,10 @@
  
  #include "workqueue_internal.h"
  
@@ -668,10 +668,10 @@ diff --git a/kernel/workqueue.c b/kernel/workqueue.c
 +/* events/workqueue.h uses default TRACE_INCLUDE_PATH */
 +#undef TRACE_INCLUDE_PATH
 +
- enum {
+ enum worker_pool_flags {
  	/*
  	 * worker_pool flags
-@@ -6505,6 +6509,7 @@ static void wq_watchdog_timer_fn(struct timer_list *unused)
+@@ -7431,6 +7435,7 @@ static void wq_watchdog_timer_fn(struct timer_list *unused)
  			pr_cont_pool_info(pool);
  			pr_cont(" stuck for %us!\n",
  				jiffies_to_msecs(now - pool_ts) / 1000);
