@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 259f7d5e2baf8 Linux v6.8-6328-g259f7d5e2baf8
-# Matches android-mainline 65dc9bd83f8ad ("ANDROID: Add CtsWifiBroadcastsHostTestCases to presubmit of TEST_MAPPING")
+# Applies onto upstream 9687d4ac582fa Linux v6.8-6334-g9687d4ac582fa
+# Matches android-mainline dfdbf07e53464 ("Merge 9687d4ac582f ("Merge tag 'mailbox-v6.9' of git://git.kernel.org/pub/scm/linux/kernel/git/jassibrar/mailbox") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
