@@ -25,7 +25,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
 --- a/Documentation/admin-guide/kernel-parameters.txt
 +++ b/Documentation/admin-guide/kernel-parameters.txt
-@@ -2543,7 +2543,7 @@
+@@ -2563,7 +2563,7 @@
  			CONFIG_KUNIT to be set to be fully enabled. The
  			default value can be overridden via
  			KUNIT_DEFAULT_ENABLED.
@@ -65,7 +65,7 @@ diff --git a/init/main.c b/init/main.c
  static int kernel_init(void *);
  
  /*
-@@ -1552,8 +1550,6 @@ static noinline void __init kernel_init_freeable(void)
+@@ -1556,8 +1554,6 @@ static noinline void __init kernel_init_freeable(void)
  
  	do_basic_setup();
  

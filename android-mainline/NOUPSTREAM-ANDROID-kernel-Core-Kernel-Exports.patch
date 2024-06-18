@@ -268,7 +268,7 @@ diff --git a/kernel/reboot.c b/kernel/reboot.c
 diff --git a/kernel/sched/core.c b/kernel/sched/core.c
 --- a/kernel/sched/core.c
 +++ b/kernel/sched/core.c
-@@ -2287,6 +2287,7 @@ void wakeup_preempt(struct rq *rq, struct task_struct *p, int flags)
+@@ -2285,6 +2285,7 @@ void wakeup_preempt(struct rq *rq, struct task_struct *p, int flags)
  	if (task_on_rq_queued(rq->curr) && test_tsk_need_resched(rq->curr))
  		rq_clock_skip_update(rq);
  }
@@ -407,7 +407,7 @@ diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
  {
  	clear_buddies(cfs_rq, se);
  
-@@ -8765,7 +8781,8 @@ static bool yield_to_task_fair(struct rq *rq, struct task_struct *p)
+@@ -8771,7 +8787,8 @@ static bool yield_to_task_fair(struct rq *rq, struct task_struct *p)
   *      rewrite all of this once again.]
   */
  

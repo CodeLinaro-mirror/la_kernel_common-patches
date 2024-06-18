@@ -182,7 +182,7 @@ diff --git a/scripts/mod/modpost.c b/scripts/mod/modpost.c
 +
  	buf_printf(b,
  		   "\n"
- 		   "#ifdef CONFIG_RETPOLINE\n"
+ 		   "#ifdef CONFIG_MITIGATION_RETPOLINE\n"
 @@ -2188,7 +2193,7 @@ int main(int argc, char **argv)
  	LIST_HEAD(dump_lists);
  	struct dump_list *dl, *dl2;
