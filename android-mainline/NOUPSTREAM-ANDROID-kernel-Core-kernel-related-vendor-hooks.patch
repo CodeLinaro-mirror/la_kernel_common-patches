@@ -625,8 +625,8 @@ diff --git a/kernel/time/tick-sched.c b/kernel/time/tick-sched.c
  
  #include <asm/irq_regs.h>
  
-@@ -207,8 +208,10 @@ static void tick_sched_do_timer(struct tick_sched *ts, ktime_t now)
- #endif
+@@ -225,8 +226,10 @@ static void tick_sched_do_timer(struct tick_sched *ts, ktime_t now)
+ 	}
  
  	/* Check if jiffies need an update */
 -	if (tick_do_timer_cpu == cpu)
@@ -640,7 +640,7 @@ diff --git a/kernel/time/tick-sched.c b/kernel/time/tick-sched.c
 diff --git a/kernel/time/timer.c b/kernel/time/timer.c
 --- a/kernel/time/timer.c
 +++ b/kernel/time/timer.c
-@@ -56,6 +56,8 @@
+@@ -57,6 +57,8 @@
  
  #define CREATE_TRACE_POINTS
  #include <trace/events/timer.h>
@@ -649,7 +649,7 @@ diff --git a/kernel/time/timer.c b/kernel/time/timer.c
  
  __visible u64 jiffies_64 __cacheline_aligned_in_smp = INITIAL_JIFFIES;
  
-@@ -525,6 +527,7 @@ static inline unsigned calc_index(unsigned long expires, unsigned lvl,
+@@ -577,6 +579,7 @@ static inline unsigned calc_index(unsigned long expires, unsigned lvl,
  	 *
  	 * Round up with level granularity to prevent this.
  	 */
