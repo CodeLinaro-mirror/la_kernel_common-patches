@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream d08c407f715f6 Linux v6.8-855-gd08c407f715f6
-# Matches android-mainline b8617dbebe81f ("ANDROID: sched/fair: export symbol wakeup_preempt")
+# Applies onto upstream 720c857907530 Linux v6.8-972-g720c857907530
+# Matches android-mainline 5a9adde7b6d9f ("Merge 720c85790753 ("Merge tag 'x86-fred-2024-03-10' of git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
