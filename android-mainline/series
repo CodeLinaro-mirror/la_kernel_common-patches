@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream f6cef5f8c37f5 Linux mm-stable-2024-03-13-20-01-3336-gf6cef5f8c37f5
-# Matches android-mainline e944fd98bf382 ("ANDROID: kleaf: Expect new kernel module phy-qcom-qmp-usbc.ko")
+# Applies onto upstream ed302ad52ba30 Linux mm-stable-2024-03-13-20-01-3555-ged302ad52ba30
+# Matches android-mainline c2d020f2e3d3f ("Merge ed302ad52ba3 ("Merge tag 'thermal-6.9-rc1-2' of git://git.kernel.org/pub/scm/linux/kernel/git/rafael/linux-pm") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
