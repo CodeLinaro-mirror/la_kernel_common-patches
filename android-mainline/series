@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 2842076beb698 Linux v6.9-rc7-191-g2842076beb698
-# Matches android-mainline 1d9d00d7ac659 ("Merge 2842076beb69 ("Merge tag 'for-linus-6.9' of git://git.kernel.org/pub/scm/virt/kvm/kvm") into android-mainline")
+# Applies onto upstream af300a3959290 Linux v6.9-rc7-202-gaf300a3959290
+# Matches android-mainline 18281b22a4d42 ("Merge af300a395929 ("Merge tag 'kselftest-fix-vfork-2024-05-12' of git://git.kernel.org/pub/scm/linux/kernel/git/mic/linux") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
