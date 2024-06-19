@@ -65,7 +65,7 @@ diff --git a/init/main.c b/init/main.c
  static int kernel_init(void *);
  
  /*
-@@ -1547,8 +1545,6 @@ static noinline void __init kernel_init_freeable(void)
+@@ -1552,8 +1550,6 @@ static noinline void __init kernel_init_freeable(void)
  
  	do_basic_setup();
  

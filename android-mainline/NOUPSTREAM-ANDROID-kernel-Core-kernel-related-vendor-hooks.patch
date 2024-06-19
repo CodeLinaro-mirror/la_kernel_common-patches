@@ -598,7 +598,7 @@ diff --git a/kernel/time/sched_clock.c b/kernel/time/sched_clock.c
 diff --git a/kernel/time/tick-common.c b/kernel/time/tick-common.c
 --- a/kernel/time/tick-common.c
 +++ b/kernel/time/tick-common.c
-@@ -17,6 +17,7 @@
+@@ -18,6 +18,7 @@
  #include <linux/sched.h>
  #include <linux/module.h>
  #include <trace/events/power.h>
@@ -606,7 +606,7 @@ diff --git a/kernel/time/tick-common.c b/kernel/time/tick-common.c
  
  #include <asm/irq_regs.h>
  
-@@ -95,6 +96,7 @@ static void tick_periodic(int cpu)
+@@ -96,6 +97,7 @@ static void tick_periodic(int cpu)
  		write_seqcount_end(&jiffies_seq);
  		raw_spin_unlock(&jiffies_lock);
  		update_wall_time();
@@ -617,7 +617,7 @@ diff --git a/kernel/time/tick-common.c b/kernel/time/tick-common.c
 diff --git a/kernel/time/tick-sched.c b/kernel/time/tick-sched.c
 --- a/kernel/time/tick-sched.c
 +++ b/kernel/time/tick-sched.c
-@@ -26,6 +26,7 @@
+@@ -27,6 +27,7 @@
  #include <linux/posix-timers.h>
  #include <linux/context_tracking.h>
  #include <linux/mm.h>
@@ -625,12 +625,12 @@ diff --git a/kernel/time/tick-sched.c b/kernel/time/tick-sched.c
  
  #include <asm/irq_regs.h>
  
-@@ -225,8 +226,10 @@ static void tick_sched_do_timer(struct tick_sched *ts, ktime_t now)
+@@ -228,8 +229,10 @@ static void tick_sched_do_timer(struct tick_sched *ts, ktime_t now)
  	}
  
  	/* Check if jiffies need an update */
--	if (tick_do_timer_cpu == cpu)
-+	if (tick_do_timer_cpu == cpu) {
+-	if (tick_cpu == cpu)
++	if (tick_cpu == cpu) {
  		tick_do_update_jiffies64(now);
 +		trace_android_vh_jiffies_update(NULL);
 +	}

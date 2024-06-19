@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream fec50db7033ea Linux v6.9-rc3
-# Matches android-mainline c2eae81c4413a ("Merge fec50db7033e ("Linux 6.9-rc3") into android-mainline")
+# Applies onto upstream 0bbac3facb5d6 Linux v6.9-rc4
+# Matches android-mainline 108fcface832b ("Merge 0bbac3facb5d ("Linux 6.9-rc4") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -29,13 +29,7 @@ UPSTREAM-cpuidle-dt-Push-RCU-idle-into-driver.patch
 FROMLIST-kheaders-dereferences-the-source-tree.patch
 FROMLIST-rust-don-t-select-CONSTRUCTORS.patch
 FROMLIST-rust-add-flags-for-shadow-call-stack-sanitizer.patch
-FROMLIST-selftests-timers-Fix-valid-adjtimex-signed-left-shift-undefined-behavior.patch
 FROMGIT-module-allow-UNUSED_KSYMS_WHITELIST-to-be-relative-against-objtree.patch
-UPSTREAM-selftests-timers-posix_timers-Reimplement-check_timer_distribution.patch
-UPSTREAM-selftests-timers-Fix-posix_timers-ksft_print_msg-warning.patch
-UPSTREAM-selftests-timers-Fix-abs-warning-in-posix_timers-test.patch
-UPSTREAM-selftests-kselftest-Fix-build-failure-with-NOLIBC.patch
-UPSTREAM-selftests-kselftest-Mark-functions-that-unconditionally-call-exit-as-__noreturn.patch
 ANDROID-selftests-kselftest_harness-Work-around-missing-LINE_MAX-definition.patch
 FROMLIST-selftests-vDSO-Fix-assignment-in-condition-without-parentheses.patch
 FROMLIST-selftests-vDSO-change-elf_hash-parameter-to-signed-char.patch

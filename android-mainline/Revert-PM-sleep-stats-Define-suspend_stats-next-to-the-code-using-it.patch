@@ -221,7 +221,7 @@ diff --git a/kernel/power/power.h b/kernel/power/power.h
 diff --git a/kernel/power/suspend.c b/kernel/power/suspend.c
 --- a/kernel/power/suspend.c
 +++ b/kernel/power/suspend.c
-@@ -617,7 +617,12 @@ int pm_suspend(suspend_state_t state)
+@@ -623,7 +623,12 @@ int pm_suspend(suspend_state_t state)
  
  	pr_info("suspend entry (%s)\n", mem_sleep_labels[state]);
  	error = enter_state(state);
