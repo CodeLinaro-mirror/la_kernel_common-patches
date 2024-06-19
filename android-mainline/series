@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream f4345f05c0dfc Linux v6.9-rc7-136-gf4345f05c0dfc
-# Matches android-mainline a1e6a310ad84a ("ANDROID: pahole -J -j1 for reproducible BTF")
+# Applies onto upstream cfb4be1a61200 Linux v6.9-rc7-141-gcfb4be1a61200
+# Matches android-mainline 4ee2d6c034e74 ("Merge cfb4be1a6120 ("Merge tag 'gpio-fixes-for-v6.9' of git://git.kernel.org/pub/scm/linux/kernel/git/brgl/linux") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
