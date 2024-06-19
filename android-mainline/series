@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 3c5d127fb5aa9 Linux mm-stable-2024-03-13-20-01-2471-g3c5d127fb5aa9
-# Matches android-mainline f4691748dacd7 ("Merge 3c5d127fb5aa ("Merge tag 'mtd/for-6.9' of git://git.kernel.org/pub/scm/linux/kernel/git/mtd/linux") into android-mainline")
+# Matches android-mainline 25867a2d88c52 ("ANDROID: Remove FUSE Passthrough delta")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch

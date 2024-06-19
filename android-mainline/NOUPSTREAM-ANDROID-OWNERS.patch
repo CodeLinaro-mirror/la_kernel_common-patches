@@ -36,7 +36,6 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  drivers/OWNERS                                |  6 +++++
  fs/OWNERS                                     |  1 +
  fs/f2fs/OWNERS                                |  1 +
- fs/fuse/OWNERS                                |  1 +
  fs/incfs/OWNERS                               |  2 ++
  include/OWNERS                                |  1 +
  include/linux/OWNERS                          |  4 ++++
@@ -49,7 +48,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  tools/testing/android/OWNERS                  |  3 +++
  tools/testing/selftests/OWNERS                |  4 ++++
  .../selftests/filesystems/incfs/OWNERS        |  1 +
- 25 files changed, 96 insertions(+)
+ 24 files changed, 95 insertions(+)
  create mode 100644 Documentation/ABI/testing/OWNERS
  create mode 100644 Documentation/filesystems/OWNERS
  create mode 100644 OWNERS
@@ -62,7 +61,6 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  create mode 100644 drivers/OWNERS
  create mode 100644 fs/OWNERS
  create mode 100644 fs/f2fs/OWNERS
- create mode 100644 fs/fuse/OWNERS
  create mode 100644 fs/incfs/OWNERS
  create mode 100644 include/OWNERS
  create mode 100644 include/linux/OWNERS
@@ -201,12 +199,6 @@ new file mode 100644
 +++ b/fs/f2fs/OWNERS
 @@ -0,0 +1 @@
 +jaegeuk@google.com
-diff --git a/fs/fuse/OWNERS b/fs/fuse/OWNERS
-new file mode 100644
---- /dev/null
-+++ b/fs/fuse/OWNERS
-@@ -0,0 +1 @@
-+balsini@google.com
 diff --git a/fs/incfs/OWNERS b/fs/incfs/OWNERS
 new file mode 100644
 --- /dev/null
