@@ -228,7 +228,7 @@ diff --git a/drivers/android/binder.c b/drivers/android/binder.c
  	node->txn_security_ctx = !!(flags & FLAT_BINDER_FLAG_TXN_SECURITY_CTX);
  	spin_lock_init(&node->lock);
  	INIT_LIST_HEAD(&node->work.entry);
-@@ -2763,6 +2892,7 @@ static int binder_proc_transaction(struct binder_transaction *t,
+@@ -2765,6 +2894,7 @@ static int binder_proc_transaction(struct binder_transaction *t,
  				    struct binder_thread *thread)
  {
  	struct binder_node *node = t->buffer->target_node;
@@ -236,7 +236,7 @@ diff --git a/drivers/android/binder.c b/drivers/android/binder.c
  	bool oneway = !!(t->flags & TF_ONE_WAY);
  	bool pending_async = false;
  	struct binder_transaction *t_outdated = NULL;
-@@ -2770,6 +2900,9 @@ static int binder_proc_transaction(struct binder_transaction *t,
+@@ -2772,6 +2902,9 @@ static int binder_proc_transaction(struct binder_transaction *t,
  
  	BUG_ON(!node);
  	binder_node_lock(node);
@@ -246,7 +246,7 @@ diff --git a/drivers/android/binder.c b/drivers/android/binder.c
  	if (oneway) {
  		BUG_ON(thread);
  		if (node->has_async_transaction)
-@@ -2796,6 +2929,8 @@ static int binder_proc_transaction(struct binder_transaction *t,
+@@ -2798,6 +2931,8 @@ static int binder_proc_transaction(struct binder_transaction *t,
  		thread = binder_select_thread_ilocked(proc);
  
  	if (thread) {
@@ -255,7 +255,7 @@ diff --git a/drivers/android/binder.c b/drivers/android/binder.c
  		binder_enqueue_thread_work_ilocked(thread, &t->work);
  	} else if (!pending_async) {
  		binder_enqueue_work_ilocked(&t->work, &proc->todo);
-@@ -2983,7 +3118,6 @@ static void binder_transaction(struct binder_proc *proc,
+@@ -2985,7 +3120,6 @@ static void binder_transaction(struct binder_proc *proc,
  		}
  		thread->transaction_stack = in_reply_to->to_parent;
  		binder_inner_proc_unlock(proc);
@@ -263,7 +263,7 @@ diff --git a/drivers/android/binder.c b/drivers/android/binder.c
  		target_thread = binder_get_txn_from_and_acq_inner(in_reply_to);
  		if (target_thread == NULL) {
  			/* annotation for sparse */
-@@ -3203,7 +3337,15 @@ static void binder_transaction(struct binder_proc *proc,
+@@ -3205,7 +3339,15 @@ static void binder_transaction(struct binder_proc *proc,
  	t->to_thread = target_thread;
  	t->code = tr->code;
  	t->flags = tr->flags;
@@ -280,7 +280,7 @@ diff --git a/drivers/android/binder.c b/drivers/android/binder.c
  
  	if (target_node && target_node->txn_security_ctx) {
  		u32 secid;
-@@ -3616,6 +3758,7 @@ static void binder_transaction(struct binder_proc *proc,
+@@ -3618,6 +3760,7 @@ static void binder_transaction(struct binder_proc *proc,
  		target_proc->outstanding_txns++;
  		binder_inner_proc_unlock(target_proc);
  		wake_up_interruptible_sync(&target_thread->wait);
@@ -288,7 +288,7 @@ diff --git a/drivers/android/binder.c b/drivers/android/binder.c
  		binder_free_transaction(in_reply_to);
  	} else if (!(t->flags & TF_ONE_WAY)) {
  		BUG_ON(t->buffer->async_transaction != 0);
-@@ -3746,6 +3889,7 @@ static void binder_transaction(struct binder_proc *proc,
+@@ -3748,6 +3891,7 @@ static void binder_transaction(struct binder_proc *proc,
  
  	BUG_ON(thread->return_error.cmd != BR_OK);
  	if (in_reply_to) {
@@ -296,7 +296,7 @@ diff --git a/drivers/android/binder.c b/drivers/android/binder.c
  		binder_set_txn_from_error(in_reply_to, t_debug_id,
  				return_error, return_error_param);
  		thread->return_error.cmd = BR_TRANSACTION_COMPLETE;
-@@ -4416,7 +4560,7 @@ static int binder_thread_read(struct binder_proc *proc,
+@@ -4418,7 +4562,7 @@ static int binder_thread_read(struct binder_proc *proc,
  			wait_event_interruptible(binder_user_error_wait,
  						 binder_stop_on_user_error < 2);
  		}
@@ -305,7 +305,7 @@ diff --git a/drivers/android/binder.c b/drivers/android/binder.c
  	}
  
  	if (non_block) {
-@@ -4646,16 +4790,14 @@ static int binder_thread_read(struct binder_proc *proc,
+@@ -4648,16 +4792,14 @@ static int binder_thread_read(struct binder_proc *proc,
  		BUG_ON(t->buffer == NULL);
  		if (t->buffer->target_node) {
  			struct binder_node *target_node = t->buffer->target_node;
@@ -327,7 +327,7 @@ diff --git a/drivers/android/binder.c b/drivers/android/binder.c
  			cmd = BR_TRANSACTION;
  		} else {
  			trd->target.ptr = 0;
-@@ -4875,6 +5017,8 @@ static struct binder_thread *binder_get_thread_ilocked(
+@@ -4877,6 +5019,8 @@ static struct binder_thread *binder_get_thread_ilocked(
  	binder_stats_created(BINDER_STAT_THREAD);
  	thread->proc = proc;
  	thread->pid = current->pid;
@@ -336,7 +336,7 @@ diff --git a/drivers/android/binder.c b/drivers/android/binder.c
  	atomic_set(&thread->tmp_ref, 0);
  	init_waitqueue_head(&thread->wait);
  	INIT_LIST_HEAD(&thread->todo);
-@@ -4937,6 +5081,7 @@ static void binder_free_thread(struct binder_thread *thread)
+@@ -4939,6 +5083,7 @@ static void binder_free_thread(struct binder_thread *thread)
  	BUG_ON(!list_empty(&thread->todo));
  	binder_stats_deleted(BINDER_STAT_THREAD);
  	binder_proc_dec_tmpref(thread->proc);
@@ -344,7 +344,7 @@ diff --git a/drivers/android/binder.c b/drivers/android/binder.c
  	kfree(thread);
  }
  
-@@ -5639,7 +5784,14 @@ static int binder_open(struct inode *nodp, struct file *filp)
+@@ -5641,7 +5786,14 @@ static int binder_open(struct inode *nodp, struct file *filp)
  	proc->cred = get_cred(filp->f_cred);
  	INIT_LIST_HEAD(&proc->todo);
  	init_waitqueue_head(&proc->freeze_wait);
@@ -360,7 +360,7 @@ diff --git a/drivers/android/binder.c b/drivers/android/binder.c
  	/* binderfs stashes devices in i_private */
  	if (is_binderfs_device(nodp)) {
  		binder_dev = nodp->i_private;
-@@ -5965,13 +6117,14 @@ static void print_binder_transaction_ilocked(struct seq_file *m,
+@@ -5967,13 +6119,14 @@ static void print_binder_transaction_ilocked(struct seq_file *m,
  	spin_lock(&t->lock);
  	to_proc = t->to_proc;
  	seq_printf(m,
@@ -377,7 +377,7 @@ diff --git a/drivers/android/binder.c b/drivers/android/binder.c
  		   ktime_ms_delta(current_time, t->start_time));
  	spin_unlock(&t->lock);
  
-@@ -6088,8 +6241,9 @@ static void print_binder_node_nilocked(struct seq_file *m,
+@@ -6090,8 +6243,9 @@ static void print_binder_node_nilocked(struct seq_file *m,
  
  	count = hlist_count_nodes(&node->refs);
  

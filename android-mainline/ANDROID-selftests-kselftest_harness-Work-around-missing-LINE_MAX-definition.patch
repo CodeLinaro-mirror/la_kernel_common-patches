@@ -22,7 +22,7 @@ Change-Id: I44a439cee93cec09f81180080cca8baca79c7490
 diff --git a/tools/testing/selftests/kselftest_harness.h b/tools/testing/selftests/kselftest_harness.h
 --- a/tools/testing/selftests/kselftest_harness.h
 +++ b/tools/testing/selftests/kselftest_harness.h
-@@ -1156,7 +1156,7 @@ void __run_test(struct __fixture_metadata *f,
+@@ -1159,7 +1159,7 @@ void __run_test(struct __fixture_metadata *f,
  		struct __test_metadata *t)
  {
  	struct __test_xfail *xfail;
