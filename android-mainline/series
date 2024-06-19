@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 68bf6bfdcf56b Linux mm-stable-2024-03-13-20-01-1871-g68bf6bfdcf56b
-# Matches android-mainline b827109d3590f ("Merge 68bf6bfdcf56 ("Merge tag 'ext4_for_linus-6.9-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/tytso/ext4") into android-mainline")
+# Applies onto upstream 6ce8b2ce0d7e3 Linux mm-stable-2024-03-13-20-01-1910-g6ce8b2ce0d7e3
+# Matches android-mainline c26c49ee3b640 ("Merge 6ce8b2ce0d7e ("Merge tag 'fuse-update-6.9' of git://git.kernel.org/pub/scm/linux/kernel/git/mszeredi/fuse") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -20,26 +20,14 @@ Revert-PM-sleep-stats-Use-locking-in-dpm_save_failed_dev.patch
 Revert-PM-sleep-stats-Define-suspend_stats-next-to-the-code-using-it.patch
 TODO-Revert-Makefile.extrawarn-turn-on-missing-prototypes-globally.patch
 _____ANNOTATION-pending-upstream_____.patch
-UPSTREAM-fuse-fix-matching-of-FUSE_DEV_IOC_CLONE-command.patch
-FROMLIST-fuse-Definitions-and-ioctl-for-passthrough.patch
-FROMLIST-fuse-Passthrough-initialization-and-release.patch
-FROMLIST-fuse-Introduce-synchronous-read-and-write-for-passthrough.patch
-FROMLIST-fuse-Handle-asynchronous-read-and-write-in-passthrough.patch
-FROMLIST-fuse-Use-daemon-creds-in-passthrough-mode.patch
-FROMLIST-fuse-Introduce-passthrough-for-mmap.patch
-FROMLIST-fuse-Allocate-unlikely-used-ioctl-number-for-passthrough-V1.patch
-ANDROID-fs-fuse-Use-extended-init-flags-for-FUSE_PASSTHROUGH.patch
 ONHOLD-FROMLIST-dma-buf-dma-heap-Keep-track-of-the-heap-device-struct.patch
 ONHOLD-FROMLIST-dma-buf-system_heap-Add-a-system-uncached-heap-re-using-the-system-heap.patch
 FROMLIST-sign-file-Use-OpenSSL-provided-define-to-compile-out-deprecated-APIs.patch
 FROMLIST-kbuild-install-the-modules.order-for-external-modules.patch
-FROMLIST-fuse-give-wakeup-hints-to-the-scheduler.patch
 ANDROID-dma-heap-Let-dma-heap-use-dma_map_attrs-to-map-unmap-iova.patch
 FROMLIST-fs-select-mark-do_select-noinline_for_stack.patch
 UPSTREAM-cpuidle-dt-Push-RCU-idle-into-driver.patch
 FROMLIST-kheaders-dereferences-the-source-tree.patch
-FROMLIST-Revert-fuse-Apply-flags2-only-when-userspace-set-the-FUSE_INIT_EXT.patch
-ANDROID-fs-Move-iocb_to_rw_flags-to-fuse-passthrough.patch
 FROMLIST-rust-don-t-select-CONSTRUCTORS.patch
 FROMLIST-rust-add-flags-for-shadow-call-stack-sanitizer.patch
 FROMLIST-selftests-mm-include-strings.h-for-ffsl.patch
@@ -141,10 +129,8 @@ ANDROID-dm-Add-wrapped-key-support-in-dm-default-key.patch
 ANDROID-dm-add-support-for-passing-through-derive_sw_secret.patch
 ANDROID-dm-default-key-support-report_zones.patch
 _____ANNOTATION-filesystem-changes_____.patch
-NOUPSTREAM-ANDROID-GKI-Don-t-compact-fuse_req-when-CONFIG_VIRTIO_FS-n.patch
+TODO-FUSE-Leftovers-from-a-recent-upstream-overhaul.patch
 ANDROID-vfs-d_canonical_path-for-stacked-FS.patch
-ANDROID-fuse-Add-support-for-d_canonical_path.patch
-ANDROID-fs-fuse-Keep-FUSE-file-times-consistent-with-lower-file.patch
 ANDROID-overlayfs-override_creds-off-option-bypass-creator_cred.patch
 _____ANNOTATION-Incremental-filesystem_____.patch
 ANDROID-Initial-commit-of-Incremental-FS.patch

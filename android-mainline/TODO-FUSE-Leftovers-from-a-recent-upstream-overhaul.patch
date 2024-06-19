@@ -1,0 +1,140 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Alessio Balsini <balsini@google.com>
+Date: Mon, 25 Jan 2021 17:02:28 +0000
+Subject: TODO: FUSE: Leftovers from a recent upstream overhaul
+
+Bug: 168023149
+Bug: 167695973
+Bug: 215310351
+Bug: 216261533
+Bug: 298946207
+Bug: 161843089
+Bug: 23904372
+Bug: 171780975
+Bug: 200779468
+Signed-off-by: Lee Jones <joneslee@google.com>
+Change-Id: I4155dba3d15760e9c7d5233f3198e454de9775c5
+---
+ fs/fuse/inode.c      | 27 +++++++++++++++++++++++----
+ fs/fuse/virtio_fs.c  |  8 +++++---
+ include/linux/wait.h |  1 +
+ 3 files changed, 29 insertions(+), 7 deletions(-)
+
+diff --git a/fs/fuse/inode.c b/fs/fuse/inode.c
+--- a/fs/fuse/inode.c
++++ b/fs/fuse/inode.c
+@@ -910,6 +910,7 @@ void fuse_conn_init(struct fuse_conn *fc, struct fuse_mount *fm,
+ 	memset(fc, 0, sizeof(*fc));
+ 	spin_lock_init(&fc->lock);
+ 	spin_lock_init(&fc->bg_lock);
++	spin_lock_init(&fc->passthrough_req_lock);
+ 	init_rwsem(&fc->killsb);
+ 	refcount_set(&fc->count, 1);
+ 	atomic_set(&fc->dev_count, 1);
+@@ -918,6 +919,7 @@ void fuse_conn_init(struct fuse_conn *fc, struct fuse_mount *fm,
+ 	INIT_LIST_HEAD(&fc->bg_queue);
+ 	INIT_LIST_HEAD(&fc->entry);
+ 	INIT_LIST_HEAD(&fc->devices);
++	idr_init(&fc->passthrough_req);
+ 	atomic_set(&fc->num_waiting, 0);
+ 	fc->max_background = FUSE_DEFAULT_MAX_BACKGROUND;
+ 	fc->congestion_threshold = FUSE_DEFAULT_CONGESTION_THRESHOLD;
+@@ -1230,10 +1232,7 @@ static void process_init_reply(struct fuse_mount *fm, struct fuse_args *args,
+ 		process_init_limits(fc, arg);
+ 
+ 		if (arg->minor >= 6) {
+-			u64 flags = arg->flags;
+-
+-			if (flags & FUSE_INIT_EXT)
+-				flags |= (u64) arg->flags2 << 32;
++			u64 flags = arg->flags | (u64) arg->flags2 << 32;
+ 
+ 			ra_pages = arg->max_readahead / PAGE_SIZE;
+ 			if (flags & FUSE_ASYNC_READ)
+@@ -1302,6 +1301,12 @@ static void process_init_reply(struct fuse_mount *fm, struct fuse_args *args,
+ 				fc->handle_killpriv_v2 = 1;
+ 				fm->sb->s_flags |= SB_NOSEC;
+ 			}
++			if (flags & FUSE_PASSTHROUGH) {
++				fc->passthrough = 1;
++				/* Prevent further stacking */
++				fm->sb->s_stack_depth =
++					FILESYSTEM_MAX_STACK_DEPTH;
++			}
+ 			if (flags & FUSE_SETXATTR_EXT)
+ 				fc->setxattr_ext = 1;
+ 			if (flags & FUSE_SECURITY_CTX)
+@@ -1389,6 +1394,8 @@ void fuse_send_init(struct fuse_mount *fm)
+ 	if (IS_ENABLED(CONFIG_FUSE_PASSTHROUGH))
+ 		flags |= FUSE_PASSTHROUGH;
+ 
++	flags |= FUSE_PASSTHROUGH;
++
+ 	ia->in.flags = flags;
+ 	ia->in.flags2 = flags >> 32;
+ 
+@@ -1412,9 +1419,21 @@ void fuse_send_init(struct fuse_mount *fm)
+ }
+ EXPORT_SYMBOL_GPL(fuse_send_init);
+ 
++static int free_fuse_passthrough(int id, void *p, void *data)
++{
++	struct fuse_passthrough *passthrough = (struct fuse_passthrough *)p;
++
++	fuse_passthrough_release(passthrough);
++	kfree(p);
++
++	return 0;
++}
++
+ void fuse_free_conn(struct fuse_conn *fc)
+ {
+ 	WARN_ON(!list_empty(&fc->devices));
++	idr_for_each(&fc->passthrough_req, free_fuse_passthrough, NULL);
++	idr_destroy(&fc->passthrough_req);
+ 	kfree(fc);
+ }
+ EXPORT_SYMBOL_GPL(fuse_free_conn);
+diff --git a/fs/fuse/virtio_fs.c b/fs/fuse/virtio_fs.c
+--- a/fs/fuse/virtio_fs.c
++++ b/fs/fuse/virtio_fs.c
+@@ -1035,7 +1035,7 @@ static struct virtio_driver virtio_fs_driver = {
+ #endif
+ };
+ 
+-static void virtio_fs_wake_forget_and_unlock(struct fuse_iqueue *fiq)
++static void virtio_fs_wake_forget_and_unlock(struct fuse_iqueue *fiq, bool sync)
+ __releases(fiq->lock)
+ {
+ 	struct fuse_forget_link *link;
+@@ -1070,7 +1070,8 @@ __releases(fiq->lock)
+ 	kfree(link);
+ }
+ 
+-static void virtio_fs_wake_interrupt_and_unlock(struct fuse_iqueue *fiq)
++static void virtio_fs_wake_interrupt_and_unlock(struct fuse_iqueue *fiq,
++						bool sync)
+ __releases(fiq->lock)
+ {
+ 	/*
+@@ -1285,7 +1286,8 @@ static int virtio_fs_enqueue_req(struct virtio_fs_vq *fsvq,
+ 	return ret;
+ }
+ 
+-static void virtio_fs_wake_pending_and_unlock(struct fuse_iqueue *fiq)
++static void virtio_fs_wake_pending_and_unlock(struct fuse_iqueue *fiq,
++					      bool sync)
+ __releases(fiq->lock)
+ {
+ 	unsigned int queue_id = VQ_REQUEST; /* TODO multiqueue */
+diff --git a/include/linux/wait.h b/include/linux/wait.h
+--- a/include/linux/wait.h
++++ b/include/linux/wait.h
+@@ -226,6 +226,7 @@ void __wake_up_pollfree(struct wait_queue_head *wq_head);
+ #define wake_up_interruptible_nr(x, nr)	__wake_up(x, TASK_INTERRUPTIBLE, nr, NULL)
+ #define wake_up_interruptible_all(x)	__wake_up(x, TASK_INTERRUPTIBLE, 0, NULL)
+ #define wake_up_interruptible_sync(x)	__wake_up_sync((x), TASK_INTERRUPTIBLE)
++#define wake_up_sync(x)			__wake_up_sync((x), TASK_NORMAL)
+ 
+ /*
+  * Wakeup macros to be used to report events to the targets.
