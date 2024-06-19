@@ -36,7 +36,7 @@ diff --git a/drivers/clk/qcom/dispcc-sdm845.c b/drivers/clk/qcom/dispcc-sdm845.c
  #include <linux/clk-provider.h>
  #include <linux/module.h>
  #include <linux/platform_device.h>
-@@ -869,6 +870,7 @@ static struct platform_driver disp_cc_sdm845_driver = {
+@@ -871,6 +872,7 @@ static struct platform_driver disp_cc_sdm845_driver = {
  	.driver		= {
  		.name	= "disp_cc-sdm845",
  		.of_match_table = disp_cc_sdm845_match_table,
