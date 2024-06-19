@@ -85,7 +85,7 @@ diff --git a/include/ufs/ufshcd.h b/include/ufs/ufshcd.h
  enum ufshcd_caps {
  	/* Allow dynamic clk gating */
  	UFSHCD_CAP_CLK_GATING				= 1 << 0,
-@@ -971,6 +985,8 @@ struct ufs_hba {
+@@ -973,6 +987,8 @@ struct ufs_hba {
  
  	unsigned int quirks;	/* Deviations from standard UFSHCI spec. */
  
