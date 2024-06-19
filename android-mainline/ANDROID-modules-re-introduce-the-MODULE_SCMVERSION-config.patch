@@ -173,7 +173,7 @@ diff --git a/scripts/mod/modpost.c b/scripts/mod/modpost.c
  /* Only warn about unresolved symbols */
  static bool warn_unresolved;
  
-@@ -1848,6 +1850,9 @@ static void add_header(struct buffer *b, struct module *mod)
+@@ -1851,6 +1853,9 @@ static void add_header(struct buffer *b, struct module *mod)
  	if (!external_module)
  		buf_printf(b, "\nMODULE_INFO(intree, \"Y\");\n");
  
@@ -183,7 +183,7 @@ diff --git a/scripts/mod/modpost.c b/scripts/mod/modpost.c
  	buf_printf(b,
  		   "\n"
  		   "#ifdef CONFIG_MITIGATION_RETPOLINE\n"
-@@ -2190,7 +2195,7 @@ int main(int argc, char **argv)
+@@ -2193,7 +2198,7 @@ int main(int argc, char **argv)
  	LIST_HEAD(dump_lists);
  	struct dump_list *dl, *dl2;
  
@@ -192,7 +192,7 @@ diff --git a/scripts/mod/modpost.c b/scripts/mod/modpost.c
  		switch (opt) {
  		case 'e':
  			external_module = true;
-@@ -2239,6 +2244,9 @@ int main(int argc, char **argv)
+@@ -2242,6 +2247,9 @@ int main(int argc, char **argv)
  		case 'd':
  			missing_namespace_deps = optarg;
  			break;

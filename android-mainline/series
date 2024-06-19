@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 4cece76496502 Linux v6.9-rc1
-# Matches android-mainline d31eda960d587 ("Merge 4cece7649650 ("Linux 6.9-rc1") into android-mainline")
+# Applies onto upstream 39cd87c4eb2b8 Linux v6.9-rc2
+# Matches android-mainline 3e60d75f6dbf0 ("Merge 39cd87c4eb2b ("Linux 6.9-rc2") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -14,7 +14,6 @@ Revert-mei-rework-Kconfig-dependencies.patch
 ANDROID-Revert-perf-core-Use-static_call-to-optimize-perf_guest_info_callbacks.patch
 ANDROID-Revert-cpuidle-dt-Push-RCU-idle-into-driver.patch
 Revert-sched-debug-Remove-the-proc-sys-kernel-sched_child_runs_first-sysctl.patch
-Revert-crypto-pkcs7-remove-sha1-support.patch
 Revert-exit-Remove-profile_task_exit-profile_munmap.patch
 Revert-PM-sleep-stats-Use-locking-in-dpm_save_failed_dev.patch
 Revert-PM-sleep-stats-Define-suspend_stats-next-to-the-code-using-it.patch
@@ -34,8 +33,6 @@ FROMLIST-selftests-mm-include-strings.h-for-ffsl.patch
 FROMLIST-selftests-timers-Fix-valid-adjtimex-signed-left-shift-undefined-behavior.patch
 FROMGIT-module-allow-UNUSED_KSYMS_WHITELIST-to-be-relative-against-objtree.patch
 UPSTREAM-tools-resolve_btfids-fix-build-with-musl-libc.patch
-UPSTREAM-selftests-mm-sigbus-wp-test-requires-UFFD_FEATURE_WP_HUGETLBFS_SHMEM.patch
-UPSTREAM-selftests-mm-fix-ARM-related-issue-with-fork-after-pthread_create.patch
 UPSTREAM-selftests-timers-posix_timers-Reimplement-check_timer_distribution.patch
 UPSTREAM-selftests-timers-Fix-posix_timers-ksft_print_msg-warning.patch
 UPSTREAM-selftests-timers-Fix-abs-warning-in-posix_timers-test.patch

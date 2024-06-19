@@ -13,7 +13,7 @@ Change-Id: Id4b630459f8c9a8c4d114b08ce2a732ba3950d0f
 diff --git a/include/ufs/ufshcd.h b/include/ufs/ufshcd.h
 --- a/include/ufs/ufshcd.h
 +++ b/include/ufs/ufshcd.h
-@@ -1415,6 +1415,7 @@ int ufshcd_query_flag_retry(struct ufs_hba *hba,
+@@ -1416,6 +1416,7 @@ int ufshcd_query_flag_retry(struct ufs_hba *hba,
  
  int ufshcd_bkops_ctrl(struct ufs_hba *hba, enum bkops_status status);
  
