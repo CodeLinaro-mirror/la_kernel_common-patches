@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 4757c3c64a718 Linux mm-stable-2024-03-13-20-01-2350-g4757c3c64a718
-# Matches android-mainline 152110a6d787b ("Merge 4757c3c64a71 ("Merge tag 'libnvdimm-for-6.9' of git://git.kernel.org/pub/scm/linux/kernel/git/nvdimm/nvdimm") into android-mainline")
+# Applies onto upstream c77756d3da078 Linux mm-stable-2024-03-13-20-01-2386-gc77756d3da078
+# Matches android-mainline 8ecf5b45b4a08 ("Merge c77756d3da07 ("Merge tag 'i2c-for-6.9-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/wsa/linux") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
