@@ -119,7 +119,7 @@ diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
  	lrbp->req_abort_skip = false;
  
  	ufshcd_comp_scsi_upiu(hba, lrbp);
-@@ -5217,6 +5236,8 @@ static int ufshcd_slave_alloc(struct scsi_device *sdev)
+@@ -5219,6 +5238,8 @@ static int ufshcd_slave_alloc(struct scsi_device *sdev)
  
  	ufshcd_setup_links(hba, sdev);
  
@@ -128,7 +128,7 @@ diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
  	return 0;
  }
  
-@@ -5541,6 +5562,7 @@ void ufshcd_compl_one_cqe(struct ufs_hba *hba, int task_tag,
+@@ -5543,6 +5564,7 @@ void ufshcd_compl_one_cqe(struct ufs_hba *hba, int task_tag,
  	lrbp->compl_time_stamp = ktime_get();
  	cmd = lrbp->cmd;
  	if (cmd) {
@@ -136,7 +136,7 @@ diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
  		if (unlikely(ufshcd_should_inform_monitor(hba, lrbp)))
  			ufshcd_update_monitor(hba, lrbp);
  		ufshcd_add_command_trace(hba, task_tag, UFS_CMD_COMP);
-@@ -5551,6 +5573,7 @@ void ufshcd_compl_one_cqe(struct ufs_hba *hba, int task_tag,
+@@ -5553,6 +5575,7 @@ void ufshcd_compl_one_cqe(struct ufs_hba *hba, int task_tag,
  	} else if (lrbp->command_type == UTP_CMD_TYPE_DEV_MANAGE ||
  		   lrbp->command_type == UTP_CMD_TYPE_UFS_STORAGE) {
  		if (hba->dev_cmd.complete) {
@@ -144,7 +144,7 @@ diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
  			if (cqe) {
  				ocs = le32_to_cpu(cqe->status) & MASK_OCS;
  				lrbp->utr_descriptor_ptr->header.ocs = ocs;
-@@ -6856,6 +6879,8 @@ static irqreturn_t ufshcd_check_errors(struct ufs_hba *hba, u32 intr_status)
+@@ -6858,6 +6881,8 @@ static irqreturn_t ufshcd_check_errors(struct ufs_hba *hba, u32 intr_status)
  		queue_eh_work = true;
  	}
  
@@ -153,7 +153,7 @@ diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
  	if (queue_eh_work) {
  		/*
  		 * update the transfer error masks to sticky bits, let's do this
-@@ -10704,7 +10729,8 @@ int ufshcd_init(struct ufs_hba *hba, void __iomem *mmio_base, unsigned int irq)
+@@ -10709,7 +10734,8 @@ int ufshcd_init(struct ufs_hba *hba, void __iomem *mmio_base, unsigned int irq)
  	ufshcd_set_ufs_dev_active(hba);
  
  	async_schedule(ufshcd_async_scan, hba);

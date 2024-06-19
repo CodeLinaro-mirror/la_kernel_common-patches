@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 39cd87c4eb2b8 Linux v6.9-rc2
-# Matches android-mainline 3e60d75f6dbf0 ("Merge 39cd87c4eb2b ("Linux 6.9-rc2") into android-mainline")
+# Applies onto upstream fec50db7033ea Linux v6.9-rc3
+# Matches android-mainline c2eae81c4413a ("Merge fec50db7033e ("Linux 6.9-rc3") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -29,10 +29,8 @@ UPSTREAM-cpuidle-dt-Push-RCU-idle-into-driver.patch
 FROMLIST-kheaders-dereferences-the-source-tree.patch
 FROMLIST-rust-don-t-select-CONSTRUCTORS.patch
 FROMLIST-rust-add-flags-for-shadow-call-stack-sanitizer.patch
-FROMLIST-selftests-mm-include-strings.h-for-ffsl.patch
 FROMLIST-selftests-timers-Fix-valid-adjtimex-signed-left-shift-undefined-behavior.patch
 FROMGIT-module-allow-UNUSED_KSYMS_WHITELIST-to-be-relative-against-objtree.patch
-UPSTREAM-tools-resolve_btfids-fix-build-with-musl-libc.patch
 UPSTREAM-selftests-timers-posix_timers-Reimplement-check_timer_distribution.patch
 UPSTREAM-selftests-timers-Fix-posix_timers-ksft_print_msg-warning.patch
 UPSTREAM-selftests-timers-Fix-abs-warning-in-posix_timers-test.patch
