@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream c22c3e0753807 Linux v6.9-rc7-160-gc22c3e0753807
-# Matches android-mainline 1a91998296d2e ("Merge c22c3e075380 ("Merge tag 'mm-hotfixes-stable-2024-05-10-13-14' of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm") into android-mainline")
+# Applies onto upstream cf87f46fd34d6 Linux v6.9-rc7-183-gcf87f46fd34d6
+# Matches android-mainline 294869fa2e5bd ("Merge cf87f46fd34d ("Merge tag 'drm-fixes-2024-05-11' of https://gitlab.freedesktop.org/drm/kernel") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
