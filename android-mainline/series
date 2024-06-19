@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream e67572cd22048 Linux v6.9-rc6
-# Matches android-mainline 6c2f295a5c619 ("Merge e67572cd2204 ("Linux 6.9-rc6") into android-mainline")
+# Applies onto upstream 50dffbf771802 Linux v6.9-rc6-42-g50dffbf771802
+# Matches android-mainline 3f70bff01ccdb ("Merge 50dffbf77180 ("Merge tag 'for-v6.9-rc' of git://git.kernel.org/pub/scm/linux/kernel/git/sre/linux-power-supply") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
