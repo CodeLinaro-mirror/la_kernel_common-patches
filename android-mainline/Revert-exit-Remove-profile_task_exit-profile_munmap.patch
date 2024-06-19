@@ -24,7 +24,7 @@ Change-Id: Icea00bbf9abe2fb17312b25f2d575d29aa360999
 diff --git a/include/linux/profile.h b/include/linux/profile.h
 --- a/include/linux/profile.h
 +++ b/include/linux/profile.h
-@@ -31,6 +31,11 @@ static inline int create_proc_profile(void)
+@@ -26,6 +26,11 @@ static inline int create_proc_profile(void)
  }
  #endif
  
@@ -36,7 +36,7 @@ diff --git a/include/linux/profile.h b/include/linux/profile.h
  #ifdef CONFIG_PROFILING
  
  extern int prof_on __read_mostly;
-@@ -61,6 +66,15 @@ static inline void profile_hit(int type, void *ip)
+@@ -56,6 +61,15 @@ static inline void profile_hit(int type, void *ip)
  struct task_struct;
  struct mm_struct;
  
@@ -52,7 +52,7 @@ diff --git a/include/linux/profile.h b/include/linux/profile.h
  #else
  
  #define prof_on 0
-@@ -85,6 +99,18 @@ static inline void profile_hit(int type, void *ip)
+@@ -80,6 +94,18 @@ static inline void profile_hit(int type, void *ip)
  	return;
  }
  

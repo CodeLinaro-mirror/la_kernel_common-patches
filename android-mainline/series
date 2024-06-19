@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream ed30a4a51bb19 Linux v6.9-rc5
-# Matches android-mainline f6eb8b484e927 ("Merge ed30a4a51bb1 ("Linux 6.9-rc5") into android-mainline")
+# Applies onto upstream e67572cd22048 Linux v6.9-rc6
+# Matches android-mainline 6c2f295a5c619 ("Merge e67572cd2204 ("Linux 6.9-rc6") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -27,10 +27,8 @@ ANDROID-dma-heap-Let-dma-heap-use-dma_map_attrs-to-map-unmap-iova.patch
 FROMLIST-fs-select-mark-do_select-noinline_for_stack.patch
 UPSTREAM-cpuidle-dt-Push-RCU-idle-into-driver.patch
 FROMLIST-kheaders-dereferences-the-source-tree.patch
-FROMLIST-rust-don-t-select-CONSTRUCTORS.patch
 FROMLIST-rust-add-flags-for-shadow-call-stack-sanitizer.patch
 FROMGIT-module-allow-UNUSED_KSYMS_WHITELIST-to-be-relative-against-objtree.patch
-ANDROID-selftests-kselftest_harness-Work-around-missing-LINE_MAX-definition.patch
 FROMLIST-selftests-vDSO-Fix-assignment-in-condition-without-parentheses.patch
 FROMLIST-selftests-vDSO-change-elf_hash-parameter-to-signed-char.patch
 _____ANNOTATION-binder-changes_____.patch
