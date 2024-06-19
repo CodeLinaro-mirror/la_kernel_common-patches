@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream f4345f05c0dfc Linux v6.9-rc7-136-gf4345f05c0dfc
-# Matches android-mainline 32e99e3b83582 ("Merge f4345f05c0df ("Merge tag 'block-6.9-20240510' of git://git.kernel.dk/linux") into android-mainline")
+# Matches android-mainline a1e6a310ad84a ("ANDROID: pahole -J -j1 for reproducible BTF")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -171,6 +171,7 @@ ANDROID-GKI-export-thermal_cdev_update.patch
 ANDROID-binder-Export-binder_transaction_received-trace-point.patch
 ANDROID-cpufreq-Export-cpu_frequency_limits-tracepoint.patch
 _____ANNOTATION-Android-kconfigs-and-build-scripts_____.patch
+ANDROID-pahole-J-j1-for-reproducible-BTF.patch
 ANDROID-GKI-Android-KABI-and-Android-Vendor.patch
 ANDROID-GKI-enable-CONFIG_SUN4I_TIMER.patch
 ANDROID-GKI-Unhide-VIRTIO_DMA_SHARED_BUFFER.patch

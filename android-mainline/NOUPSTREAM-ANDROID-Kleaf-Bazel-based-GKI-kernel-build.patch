@@ -22,11 +22,11 @@ Change-Id: I2f06b2b79dbcbf197cb23d68b3c2f6786191e19d
 Signed-off-by: Matthias Maennich <maennich@google.com>
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
- BUILD.bazel | 2466 +++++++++++++++++++++++++++++++++++++++++++++++++++
+ BUILD.bazel | 2470 +++++++++++++++++++++++++++++++++++++++++++++++++++
  Makefile    |    4 +
  abi.bzl     |  136 +++
  modules.bzl |  125 +++
- 4 files changed, 2731 insertions(+)
+ 4 files changed, 2735 insertions(+)
  create mode 100644 BUILD.bazel
  create mode 100644 abi.bzl
  create mode 100644 modules.bzl
@@ -35,7 +35,7 @@ diff --git a/BUILD.bazel b/BUILD.bazel
 new file mode 100644
 --- /dev/null
 +++ b/BUILD.bazel
-@@ -0,0 +1,2466 @@
+@@ -0,0 +1,2470 @@
 +# SPDX-License-Identifier: GPL-2.0
 +# Copyright (C) 2021 The Android Open Source Project
 +
@@ -1137,6 +1137,10 @@ new file mode 100644
 +cc_binary_with_abi(
 +    name = "kselftest_rtc_rtctest",
 +    srcs = ["tools/testing/selftests/rtc/rtctest.c"],
++    copts = select({
++        ":arm": ["-mcpu=cortex-a8"],
++        "//conditions:default": [],
++    }),
 +    path_prefix = _KSELFTEST_DIR,
 +    target_compatible_with = ["@platforms//os:android"],
 +    visibility = ["//visibility:private"],
