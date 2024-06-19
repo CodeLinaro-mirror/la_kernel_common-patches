@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream ed302ad52ba30 Linux mm-stable-2024-03-13-20-01-3555-ged302ad52ba30
-# Matches android-mainline c2d020f2e3d3f ("Merge ed302ad52ba3 ("Merge tag 'thermal-6.9-rc1-2' of git://git.kernel.org/pub/scm/linux/kernel/git/rafael/linux-pm") into android-mainline")
+# Applies onto upstream 4cece76496502 Linux v6.9-rc1
+# Matches android-mainline d31eda960d587 ("Merge 4cece7649650 ("Linux 6.9-rc1") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -44,7 +44,6 @@ UPSTREAM-selftests-kselftest-Mark-functions-that-unconditionally-call-exit-as-__
 ANDROID-selftests-kselftest_harness-Work-around-missing-LINE_MAX-definition.patch
 FROMLIST-selftests-vDSO-Fix-assignment-in-condition-without-parentheses.patch
 FROMLIST-selftests-vDSO-change-elf_hash-parameter-to-signed-char.patch
-UPSTREAM-drm-sun4i-hdmi-Fix-u64-div-on-32bit-arch.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 ANDROID-binder-fold-common-setup-of-node_prio.patch

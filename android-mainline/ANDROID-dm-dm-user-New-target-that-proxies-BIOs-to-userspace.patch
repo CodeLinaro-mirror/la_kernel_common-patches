@@ -36,7 +36,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 diff --git a/drivers/md/Kconfig b/drivers/md/Kconfig
 --- a/drivers/md/Kconfig
 +++ b/drivers/md/Kconfig
-@@ -655,6 +655,20 @@ config DM_AUDIT
+@@ -654,6 +654,20 @@ config DM_AUDIT
  	  Enables audit logging of several security relevant events in the
  	  particular device-mapper targets, especially the integrity target.
  

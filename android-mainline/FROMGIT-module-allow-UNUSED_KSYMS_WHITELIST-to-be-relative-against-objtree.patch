@@ -49,7 +49,7 @@ Change-Id: I0696ac8f686329795034ada5a4587af4ecbb774f
 diff --git a/kernel/module/Kconfig b/kernel/module/Kconfig
 --- a/kernel/module/Kconfig
 +++ b/kernel/module/Kconfig
-@@ -393,7 +393,7 @@ config UNUSED_KSYMS_WHITELIST
+@@ -392,7 +392,7 @@ config UNUSED_KSYMS_WHITELIST
  	  exported at all times, even in absence of in-tree users. The value to
  	  set here is the path to a text file containing the list of symbols,
  	  one per line. The path can be absolute, or relative to the kernel

@@ -107,7 +107,7 @@ diff --git a/drivers/misc/mei/hdcp/Kconfig b/drivers/misc/mei/hdcp/Kconfig
  	tristate "Intel HDCP2.2 services of ME Interface"
 -	depends on INTEL_MEI_ME
 +	select INTEL_MEI_ME
- 	depends on DRM_I915
+ 	depends on DRM_I915 || DRM_XE
  	help
  	  MEI Support for HDCP2.2 Services on Intel platforms.
 diff --git a/drivers/misc/mei/pxp/Kconfig b/drivers/misc/mei/pxp/Kconfig
@@ -119,6 +119,6 @@ diff --git a/drivers/misc/mei/pxp/Kconfig b/drivers/misc/mei/pxp/Kconfig
  	tristate "Intel PXP services of ME Interface"
 -	depends on INTEL_MEI_ME
 +	select INTEL_MEI_ME
- 	depends on DRM_I915
+ 	depends on DRM_I915 || DRM_XE
  	help
  	  MEI Support for PXP Services on Intel platforms.

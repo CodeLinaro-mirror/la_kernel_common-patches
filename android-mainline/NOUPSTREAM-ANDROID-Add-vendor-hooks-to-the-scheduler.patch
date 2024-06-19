@@ -199,7 +199,7 @@ diff --git a/drivers/base/arch_topology.c b/drivers/base/arch_topology.c
 diff --git a/drivers/cpufreq/cpufreq.c b/drivers/cpufreq/cpufreq.c
 --- a/drivers/cpufreq/cpufreq.c
 +++ b/drivers/cpufreq/cpufreq.c
-@@ -742,6 +742,14 @@ static ssize_t show_##file_name				\
+@@ -744,6 +744,14 @@ static ssize_t show_##file_name				\
  	return sprintf(buf, "%u\n", policy->object);	\
  }
  
@@ -574,7 +574,7 @@ diff --git a/kernel/sched/Makefile b/kernel/sched/Makefile
 diff --git a/kernel/sched/core.c b/kernel/sched/core.c
 --- a/kernel/sched/core.c
 +++ b/kernel/sched/core.c
-@@ -7352,12 +7352,11 @@ static inline int rt_effective_prio(struct task_struct *p, int prio)
+@@ -7362,12 +7362,11 @@ static inline int rt_effective_prio(struct task_struct *p, int prio)
  
  void set_user_nice(struct task_struct *p, long nice)
  {
@@ -589,7 +589,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  		return;
  	/*
  	 * We have to be careful, if called from sys_setpriority(),
-@@ -7368,6 +7367,10 @@ void set_user_nice(struct task_struct *p, long nice)
+@@ -7378,6 +7377,10 @@ void set_user_nice(struct task_struct *p, long nice)
  
  	update_rq_clock(rq);
  
