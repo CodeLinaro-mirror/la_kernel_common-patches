@@ -23,10 +23,12 @@ Change-Id: I7e63c8e757d8cbbfaa1ef34eba8f589d70ba0b91
 Signed-off-by: Lee Jones <lee.jones@linaro.org>
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
- drivers/dma-buf/dma-heap.c    | 12 ++++++++++-
- drivers/dma-buf/heaps/Kconfig |  4 ++--
- include/linux/dma-heap.h      | 39 +++++++++++++++++++++++++++++++++++
- 3 files changed, 52 insertions(+), 3 deletions(-)
+ drivers/dma-buf/dma-heap.c          | 12 ++++++++-
+ drivers/dma-buf/heaps/Kconfig       |  4 +--
+ drivers/dma-buf/heaps/cma_heap.c    |  1 +
+ drivers/dma-buf/heaps/system_heap.c |  1 +
+ include/linux/dma-heap.h            | 39 +++++++++++++++++++++++++++++
+ 5 files changed, 54 insertions(+), 3 deletions(-)
 
 diff --git a/drivers/dma-buf/dma-heap.c b/drivers/dma-buf/dma-heap.c
 --- a/drivers/dma-buf/dma-heap.c
@@ -129,6 +131,24 @@ diff --git a/drivers/dma-buf/heaps/Kconfig b/drivers/dma-buf/heaps/Kconfig
  	depends on DMABUF_HEAPS && DMA_CMA
  	help
  	  Choose this option to enable dma-buf CMA heap. This heap is backed
+diff --git a/drivers/dma-buf/heaps/cma_heap.c b/drivers/dma-buf/heaps/cma_heap.c
+--- a/drivers/dma-buf/heaps/cma_heap.c
++++ b/drivers/dma-buf/heaps/cma_heap.c
+@@ -405,4 +405,5 @@ static int add_default_cma_heap(void)
+ }
+ module_init(add_default_cma_heap);
+ MODULE_DESCRIPTION("DMA-BUF CMA Heap");
++MODULE_LICENSE("GPL v2");
+ MODULE_IMPORT_NS(DMA_BUF);
+diff --git a/drivers/dma-buf/heaps/system_heap.c b/drivers/dma-buf/heaps/system_heap.c
+--- a/drivers/dma-buf/heaps/system_heap.c
++++ b/drivers/dma-buf/heaps/system_heap.c
+@@ -515,4 +515,5 @@ static int system_heap_create(void)
+ 	return 0;
+ }
+ module_init(system_heap_create);
++MODULE_LICENSE("GPL v2");
+ MODULE_IMPORT_NS(DMA_BUF);
 diff --git a/include/linux/dma-heap.h b/include/linux/dma-heap.h
 --- a/include/linux/dma-heap.h
 +++ b/include/linux/dma-heap.h
