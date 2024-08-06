@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 92f74f7f4083 Linux v6.9-1348-g92f74f7f4083
-# Matches android-mainline 54ec1806ec74 ("Merge 92f74f7f4083 ("Merge tag 'execve-6.10-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/kees/linux") into android-mainline")
+# Applies onto upstream 87caef42200c Linux v6.9-1378-g87caef42200c
+# Matches android-mainline b9ab45fe7a59 ("Merge 87caef42200c ("Merge tag 'hardening-6.10-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/kees/linux") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
