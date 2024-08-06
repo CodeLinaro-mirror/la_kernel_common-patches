@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 1ba58f1ae9b2 Linux v6.9-1342-g1ba58f1ae9b2
-# Matches android-mainline 957b40b3b769 ("ANDROID: usb: gadget: configfs: Add Uevent to notify userspace")
+# Applies onto upstream 92f74f7f4083 Linux v6.9-1348-g92f74f7f4083
+# Matches android-mainline 54ec1806ec74 ("Merge 92f74f7f4083 ("Merge tag 'execve-6.10-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/kees/linux") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -35,11 +35,6 @@ FROMLIST-selftests-timers-Guard-LONG_MAX-LONG_MIN-defines.patch
 FROMLIST-selftests-vDSO-fix-clang-build-errors-and-warnings.patch
 UPSTREAM-net-usb-ax88179_178a-fix-link-status-when-link-is-set-to-down-up.patch
 UPSTREAM-net-usb-ax88179_178a-improve-reset-check.patch
-UPSTREAM-tracing-Add-sched_prepare_exec-tracepoint.patch
-UPSTREAM-Replace-macro-ARCH_HAVE_EXTRA_ELF_NOTES-with-kconfig.patch
-UPSTREAM-binfmt_elf-Leave-a-gap-between-.bss-and-brk.patch
-UPSTREAM-binfmt_elf_fdpic-fix-proc-pid-auxv.patch
-UPSTREAM-fs-coredump-Enable-dynamic-configuration-of-max-file-note-size.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 ANDROID-binder-fold-common-setup-of-node_prio.patch
