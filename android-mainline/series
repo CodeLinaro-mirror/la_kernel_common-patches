@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 8815da98e06a Linux v6.9-1049-g8815da98e06a
-# Matches android-mainline 8e1141b8635d ("ANDROID: binder: fix argument order in binder_set_priority")
+# Applies onto upstream c117a437f25d Linux v6.9-1056-gc117a437f25d
+# Matches android-mainline 8e226b0b2cc5 ("Merge c117a437f25d ("Merge tag 'vfs-6.10.iomap' of git://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
