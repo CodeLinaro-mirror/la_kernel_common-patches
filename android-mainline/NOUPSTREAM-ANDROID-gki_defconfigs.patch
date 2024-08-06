@@ -21,18 +21,16 @@ Signed-off-by: Matthias Maennich <maennich@google.com>
 Signed-off-by: Lee Jones <lee.jones@linaro.org>
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
- arch/arm64/configs/16k_gki.fragment     |   3 +
  arch/arm64/configs/amlogic_gki.fragment | 142 +++++
  arch/arm64/configs/crashdump_defconfig  |  81 +++
  arch/arm64/configs/db845c_gki.fragment  | 346 ++++++++++++
- arch/arm64/configs/gki_defconfig        | 715 ++++++++++++++++++++++++
+ arch/arm64/configs/gki_defconfig        | 717 ++++++++++++++++++++++++
  arch/arm64/configs/microdroid_defconfig | 216 +++++++
  arch/arm64/configs/rockpi4_gki.fragment |  84 +++
  arch/x86/configs/crashdump_defconfig    |  87 +++
- arch/x86/configs/gki_defconfig          | 664 ++++++++++++++++++++++
+ arch/x86/configs/gki_defconfig          | 665 ++++++++++++++++++++++
  arch/x86/configs/microdroid_defconfig   | 290 ++++++++++
- 10 files changed, 2628 insertions(+)
- create mode 100644 arch/arm64/configs/16k_gki.fragment
+ 9 files changed, 2628 insertions(+)
  create mode 100644 arch/arm64/configs/amlogic_gki.fragment
  create mode 100644 arch/arm64/configs/crashdump_defconfig
  create mode 100644 arch/arm64/configs/db845c_gki.fragment
@@ -43,14 +41,6 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  create mode 100644 arch/x86/configs/gki_defconfig
  create mode 100644 arch/x86/configs/microdroid_defconfig
 
-diff --git a/arch/arm64/configs/16k_gki.fragment b/arch/arm64/configs/16k_gki.fragment
-new file mode 100644
---- /dev/null
-+++ b/arch/arm64/configs/16k_gki.fragment
-@@ -0,0 +1,3 @@
-+CONFIG_ARM64_16K_PAGES=y
-+# b/241785095
-+# CONFIG_INCREMENTAL_FS is not set
 diff --git a/arch/arm64/configs/amlogic_gki.fragment b/arch/arm64/configs/amlogic_gki.fragment
 new file mode 100644
 --- /dev/null
@@ -639,8 +629,9 @@ diff --git a/arch/arm64/configs/gki_defconfig b/arch/arm64/configs/gki_defconfig
 new file mode 100644
 --- /dev/null
 +++ b/arch/arm64/configs/gki_defconfig
-@@ -0,0 +1,715 @@
+@@ -0,0 +1,717 @@
 +CONFIG_UAPI_HEADER_TEST=y
++CONFIG_LOCALVERSION="-4k"
 +CONFIG_AUDIT=y
 +CONFIG_NO_HZ=y
 +CONFIG_HIGH_RES_TIMERS=y
@@ -1322,6 +1313,7 @@ new file mode 100644
 +CONFIG_DMA_CMA=y
 +CONFIG_PRINTK_TIME=y
 +CONFIG_PRINTK_CALLER=y
++CONFIG_STACKTRACE_BUILD_ID=y
 +CONFIG_DYNAMIC_DEBUG_CORE=y
 +CONFIG_DEBUG_INFO_DWARF5=y
 +CONFIG_DEBUG_INFO_COMPRESSED_ZSTD=y
@@ -1761,7 +1753,7 @@ diff --git a/arch/x86/configs/gki_defconfig b/arch/x86/configs/gki_defconfig
 new file mode 100644
 --- /dev/null
 +++ b/arch/x86/configs/gki_defconfig
-@@ -0,0 +1,664 @@
+@@ -0,0 +1,665 @@
 +CONFIG_UAPI_HEADER_TEST=y
 +CONFIG_KERNEL_LZ4=y
 +CONFIG_AUDIT=y
@@ -2396,6 +2388,7 @@ new file mode 100644
 +CONFIG_SWIOTLB_DYNAMIC=y
 +CONFIG_DMA_CMA=y
 +CONFIG_PRINTK_TIME=y
++CONFIG_STACKTRACE_BUILD_ID=y
 +CONFIG_DYNAMIC_DEBUG_CORE=y
 +CONFIG_DEBUG_INFO_DWARF5=y
 +CONFIG_DEBUG_INFO_COMPRESSED_ZSTD=y

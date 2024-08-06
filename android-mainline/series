@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream a38297e3fb012 Linux v6.9
-# Matches android-mainline 7ac26aa453280 ("Merge a38297e3fb01 ("Linux 6.9") into android-mainline")
+# Matches android-mainline c3fbe280a119e ("ANDROID: Add additional approvers to GKI Dr No Approvers")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -29,8 +29,10 @@ UPSTREAM-cpuidle-dt-Push-RCU-idle-into-driver.patch
 FROMLIST-kheaders-dereferences-the-source-tree.patch
 FROMLIST-rust-add-flags-for-shadow-call-stack-sanitizer.patch
 FROMGIT-module-allow-UNUSED_KSYMS_WHITELIST-to-be-relative-against-objtree.patch
-FROMLIST-selftests-vDSO-Fix-assignment-in-condition-without-parentheses.patch
-FROMLIST-selftests-vDSO-change-elf_hash-parameter-to-signed-char.patch
+FROMGIT-kheaders-explicitly-define-file-modes-for-archived-headers.patch
+UPSTREAM-selftests-futex-don-t-pass-a-const-char-to-asprintf-3.patch
+FROMLIST-selftests-timers-Guard-LONG_MAX-LONG_MIN-defines.patch
+FROMLIST-selftests-vDSO-fix-clang-build-errors-and-warnings.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 ANDROID-binder-fold-common-setup-of-node_prio.patch
@@ -78,6 +80,7 @@ _____ANNOTATION-dma-buf-changes_____.patch
 ANDROID-dma-buf-Add-support-for-partial-cache-maintenance.patch
 ANDROID-dma-buf-Add-support-for-mapping-buffers-with-DMA-attributes.patch
 ANDROID-dma-buf-Add-support-to-get-flags-associated-with-a-buffer.patch
+ANDROID-dma-buf-system_heap-Reject-uncached-SWIOTLB-buffers.patch
 ANDROID-dma-heap-Add-proper-kref-handling-on-dma-buf-heaps.patch
 ANDROID-dma-heap-Refactor-code-to-allow-for-future-in-kernel-users.patch
 ANDROID-dma-heap-Rework-allocation-calls-to-return-struct-dma_buf-instead-of-fd.patch
@@ -93,7 +96,6 @@ NOUPSTREAM-ANDROID-clk-Enable-writable-debugfs-files.patch
 ANDROID-staging-add-debug-kinfo-driver.patch
 ANDROID-media-increase-video-max-frame-number.patch
 SUBMIT-ANDROID-Make-vsock-virtio-packet-buff-size-configurable.patch
-ANDROID-GKI-Disable-KUnit-built-in-testing.patch
 ANDROID-gpiolib-of-add-a-quirk-for-legacy-names-in-max77759_charger.patch
 _____ANNOTATION-tty-changes_____.patch
 ANDROID-tty-hvc_dcc-Add-parameter-to-enable-DCC.patch
@@ -175,6 +177,7 @@ ANDROID-pahole-J-j1-for-reproducible-BTF.patch
 ANDROID-GKI-Android-KABI-and-Android-Vendor.patch
 ANDROID-GKI-enable-CONFIG_SUN4I_TIMER.patch
 ANDROID-GKI-Unhide-VIRTIO_DMA_SHARED_BUFFER.patch
+ANDROID-arm64-vdso32-support-user-supplied-flags.patch
 REVISIT-ANDROID-Revert-Revert-tty-serial-samsung_tty-build-it-for-any-platform.patch
 NOUPSTREAM-ANDROID-Re-enable-menus-hidden-by-disabling-MEDIA_SUPPORT_FILTER.patch
 NOUPSTREAM-ANDROID-init-GKI-add-GKI_HACKS_TO_FIX.patch

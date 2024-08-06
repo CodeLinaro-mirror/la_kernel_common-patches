@@ -51,9 +51,20 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  kernel/sched/TEST_MAPPING                     | 240 ++++++++++++++++
  mm/TEST_MAPPING                               | 219 +++++++++++++++
  net/TEST_MAPPING                              | 235 ++++++++++++++++
+ .../selftests/breakpoints/TEST_MAPPING        |  12 +
+ .../selftests/capabilities/TEST_MAPPING       |  12 +
  .../filesystems/binderfs/TEST_MAPPING         |  12 +
+ tools/testing/selftests/futex/TEST_MAPPING    |  93 +++++++
+ tools/testing/selftests/kcmp/TEST_MAPPING     |  12 +
  tools/testing/selftests/mm/TEST_MAPPING       |  18 ++
- 40 files changed, 9251 insertions(+)
+ tools/testing/selftests/net/TEST_MAPPING      |  18 ++
+ tools/testing/selftests/ptrace/TEST_MAPPING   |  12 +
+ tools/testing/selftests/rtc/TEST_MAPPING      |  12 +
+ tools/testing/selftests/size/TEST_MAPPING     |  12 +
+ tools/testing/selftests/timers/TEST_MAPPING   |  33 +++
+ tools/testing/selftests/vDSO/TEST_MAPPING     |  21 ++
+ tools/testing/selftests/x86/TEST_MAPPING      |  27 ++
+ 51 files changed, 9515 insertions(+)
  create mode 100644 arch/x86/crypto/TEST_MAPPING
  create mode 100644 arch/x86/entry/TEST_MAPPING
  create mode 100644 arch/x86/include/asm/TEST_MAPPING
@@ -92,8 +103,19 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  create mode 100644 kernel/sched/TEST_MAPPING
  create mode 100644 mm/TEST_MAPPING
  create mode 100644 net/TEST_MAPPING
+ create mode 100644 tools/testing/selftests/breakpoints/TEST_MAPPING
+ create mode 100644 tools/testing/selftests/capabilities/TEST_MAPPING
  create mode 100644 tools/testing/selftests/filesystems/binderfs/TEST_MAPPING
+ create mode 100644 tools/testing/selftests/futex/TEST_MAPPING
+ create mode 100644 tools/testing/selftests/kcmp/TEST_MAPPING
  create mode 100644 tools/testing/selftests/mm/TEST_MAPPING
+ create mode 100644 tools/testing/selftests/net/TEST_MAPPING
+ create mode 100644 tools/testing/selftests/ptrace/TEST_MAPPING
+ create mode 100644 tools/testing/selftests/rtc/TEST_MAPPING
+ create mode 100644 tools/testing/selftests/size/TEST_MAPPING
+ create mode 100644 tools/testing/selftests/timers/TEST_MAPPING
+ create mode 100644 tools/testing/selftests/vDSO/TEST_MAPPING
+ create mode 100644 tools/testing/selftests/x86/TEST_MAPPING
 
 diff --git a/arch/x86/crypto/TEST_MAPPING b/arch/x86/crypto/TEST_MAPPING
 new file mode 100644
@@ -9508,6 +9530,42 @@ new file mode 100644
 +    }
 +  ]
 +}
+diff --git a/tools/testing/selftests/breakpoints/TEST_MAPPING b/tools/testing/selftests/breakpoints/TEST_MAPPING
+new file mode 100644
+--- /dev/null
++++ b/tools/testing/selftests/breakpoints/TEST_MAPPING
+@@ -0,0 +1,12 @@
++{
++  "presubmit": [
++    {
++      "name": "selftests",
++      "options": [
++        {
++          "include-filter": "kselftest_breakpoints_breakpoint_test"
++        }
++      ]
++    }
++  ]
++}
+\ No newline at end of file
+diff --git a/tools/testing/selftests/capabilities/TEST_MAPPING b/tools/testing/selftests/capabilities/TEST_MAPPING
+new file mode 100644
+--- /dev/null
++++ b/tools/testing/selftests/capabilities/TEST_MAPPING
+@@ -0,0 +1,12 @@
++{
++  "presubmit": [
++    {
++      "name": "selftests",
++      "options": [
++        {
++          "include-filter": "kselftest_capabilities_test_execve"
++        }
++      ]
++    }
++  ]
++}
+\ No newline at end of file
 diff --git a/tools/testing/selftests/filesystems/binderfs/TEST_MAPPING b/tools/testing/selftests/filesystems/binderfs/TEST_MAPPING
 new file mode 100644
 --- /dev/null
@@ -9526,27 +9584,321 @@ new file mode 100644
 +    ]
 +}
 \ No newline at end of file
+diff --git a/tools/testing/selftests/futex/TEST_MAPPING b/tools/testing/selftests/futex/TEST_MAPPING
+new file mode 100644
+--- /dev/null
++++ b/tools/testing/selftests/futex/TEST_MAPPING
+@@ -0,0 +1,93 @@
++{
++  "presubmit": [
++    {
++      "name": "selftests",
++      "options": [
++        {
++          "include-filter": "kselftest_futex_requeue"
++        },
++        {
++          "include-filter": "kselftest_futex_requeue_pi"
++        },
++        {
++          "include-filter": "kselftest_futex_requeue_pi_500k"
++        },
++        {
++          "include-filter": "kselftest_futex_requeue_pi_5k"
++        },
++        {
++          "include-filter": "kselftest_futex_requeue_pi_b"
++        },
++        {
++          "include-filter": "kselftest_futex_requeue_pi_b_500k"
++        },
++        {
++          "include-filter": "kselftest_futex_requeue_pi_b_5k"
++        },
++        {
++          "include-filter": "kselftest_futex_requeue_pi_bl"
++        },
++        {
++          "include-filter": "kselftest_futex_requeue_pi_bl_2G"
++        },
++        {
++          "include-filter": "kselftest_futex_requeue_pi_bl_500k"
++        },
++        {
++          "include-filter": "kselftest_futex_requeue_pi_bl_5k"
++        },
++        {
++          "include-filter": "kselftest_futex_requeue_pi_bo"
++        },
++        {
++          "include-filter": "kselftest_futex_requeue_pi_bo_500k"
++        },
++        {
++          "include-filter": "kselftest_futex_requeue_pi_bo_5k"
++        },
++        {
++          "include-filter": "kselftest_futex_requeue_pi_l"
++        },
++        {
++          "include-filter": "kselftest_futex_requeue_pi_l_2G"
++        },
++        {
++          "include-filter": "kselftest_futex_requeue_pi_l_500k"
++        },
++        {
++          "include-filter": "kselftest_futex_requeue_pi_l_5k"
++        },
++        {
++          "include-filter": "kselftest_futex_requeue_pi_mismatched_ops"
++        },
++        {
++          "include-filter": "kselftest_futex_requeue_pi_o"
++        },
++        {
++          "include-filter": "kselftest_futex_requeue_pi_o_500k"
++        },
++        {
++          "include-filter": "kselftest_futex_requeue_pi_o_5k"
++        },
++        {
++          "include-filter": "kselftest_futex_requeue_pi_signal_restart"
++        },
++        {
++          "include-filter": "kselftest_futex_wait"
++        },
++        {
++          "include-filter": "kselftest_futex_wait_private_mapped_file"
++        },
++        {
++          "include-filter": "kselftest_futex_wait_timeout"
++        },
++        {
++          "include-filter": "kselftest_futex_wait_uninitialized_heap"
++        },
++        {
++          "include-filter": "kselftest_futex_wait_wouldblock"
++        }
++      ]
++    }
++  ]
++}
+\ No newline at end of file
+diff --git a/tools/testing/selftests/kcmp/TEST_MAPPING b/tools/testing/selftests/kcmp/TEST_MAPPING
+new file mode 100644
+--- /dev/null
++++ b/tools/testing/selftests/kcmp/TEST_MAPPING
+@@ -0,0 +1,12 @@
++{
++  "presubmit": [
++    {
++      "name": "selftests",
++      "options": [
++        {
++          "include-filter": "kselftest_kcmp_kcmp_test"
++        }
++      ]
++    }
++  ]
++}
+\ No newline at end of file
 diff --git a/tools/testing/selftests/mm/TEST_MAPPING b/tools/testing/selftests/mm/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/tools/testing/selftests/mm/TEST_MAPPING
 @@ -0,0 +1,18 @@
 +{
-+    "presubmit": [
++  "presubmit": [
++    {
++      "name": "selftests",
++      "options": [
 +        {
-+            "name": "selftests",
-+            "options": [
-+                {
-+                    "include-filter": "kselftest_mm_mremap_dontunmap"
-+                },
-+                {
-+                    "include-filter": "kselftest_mm_mremap_test"
-+                },
-+                {
-+                    "include-filter": "kselftest_mm_uffd_unit_tests"
-+                }
-+            ]
++          "include-filter": "kselftest_mm_mremap_dontunmap"
++        },
++        {
++          "include-filter": "kselftest_mm_mremap_test"
++        },
++        {
++          "include-filter": "kselftest_mm_uffd_unit_tests"
 +        }
-+    ]
++      ]
++    }
++  ]
++}
+\ No newline at end of file
+diff --git a/tools/testing/selftests/net/TEST_MAPPING b/tools/testing/selftests/net/TEST_MAPPING
+new file mode 100644
+--- /dev/null
++++ b/tools/testing/selftests/net/TEST_MAPPING
+@@ -0,0 +1,18 @@
++{
++  "presubmit": [
++    {
++      "name": "selftests",
++      "options": [
++        {
++          "include-filter": "kselftest_net_psock_tpacket"
++        },
++        {
++          "include-filter": "kselftest_net_reuseaddr_conflict"
++        },
++        {
++          "include-filter": "kselftest_net_socket"
++        }
++      ]
++    }
++  ]
++}
+\ No newline at end of file
+diff --git a/tools/testing/selftests/ptrace/TEST_MAPPING b/tools/testing/selftests/ptrace/TEST_MAPPING
+new file mode 100644
+--- /dev/null
++++ b/tools/testing/selftests/ptrace/TEST_MAPPING
+@@ -0,0 +1,12 @@
++{
++  "presubmit": [
++    {
++      "name": "selftests",
++      "options": [
++        {
++          "include-filter": "kselftest_ptrace_peeksiginfo"
++        }
++      ]
++    }
++  ]
++}
+\ No newline at end of file
+diff --git a/tools/testing/selftests/rtc/TEST_MAPPING b/tools/testing/selftests/rtc/TEST_MAPPING
+new file mode 100644
+--- /dev/null
++++ b/tools/testing/selftests/rtc/TEST_MAPPING
+@@ -0,0 +1,12 @@
++{
++  "presubmit": [
++    {
++      "name": "selftests",
++      "options": [
++        {
++          "include-filter": "kselftest_rtc_rtctest"
++        }
++      ]
++    }
++  ]
++}
+\ No newline at end of file
+diff --git a/tools/testing/selftests/size/TEST_MAPPING b/tools/testing/selftests/size/TEST_MAPPING
+new file mode 100644
+--- /dev/null
++++ b/tools/testing/selftests/size/TEST_MAPPING
+@@ -0,0 +1,12 @@
++{
++  "presubmit": [
++    {
++      "name": "selftests",
++      "options": [
++        {
++          "include-filter": "kselftest_size_test_get_size"
++        }
++      ]
++    }
++  ]
++}
+\ No newline at end of file
+diff --git a/tools/testing/selftests/timers/TEST_MAPPING b/tools/testing/selftests/timers/TEST_MAPPING
+new file mode 100644
+--- /dev/null
++++ b/tools/testing/selftests/timers/TEST_MAPPING
+@@ -0,0 +1,33 @@
++{
++  "presubmit": [
++    {
++      "name": "selftests",
++      "options": [
++        {
++          "include-filter": "kselftest_timers_inconsistency_check"
++        },
++        {
++          "include-filter": "kselftest_timers_nanosleep"
++        },
++        {
++          "include-filter": "kselftest_timers_nsleep_lat"
++        },
++        {
++          "include-filter": "kselftest_timers_posix_timers"
++        },
++        {
++          "include-filter": "kselftest_timers_set_timer_lat"
++        },
++        {
++          "include-filter": "kselftest_timers_tests_raw_skew"
++        },
++        {
++          "include-filter": "kselftest_timers_threadtest"
++        },
++        {
++          "include-filter": "kselftest_timers_valid_adjtimex"
++        }
++      ]
++    }
++  ]
++}
+\ No newline at end of file
+diff --git a/tools/testing/selftests/vDSO/TEST_MAPPING b/tools/testing/selftests/vDSO/TEST_MAPPING
+new file mode 100644
+--- /dev/null
++++ b/tools/testing/selftests/vDSO/TEST_MAPPING
+@@ -0,0 +1,21 @@
++{
++  "presubmit": [
++    {
++      "name": "selftests",
++      "options": [
++        {
++          "include-filter": "kselftest_vdso_vdso_test_abi"
++        },
++        {
++          "include-filter": "kselftest_vdso_vdso_test_clock_getres"
++        },
++        {
++          "include-filter": "kselftest_vdso_vdso_test_getcpu"
++        },
++        {
++          "include-filter": "kselftest_vdso_vdso_test_gettimeofday"
++        }
++      ]
++    }
++  ]
++}
+\ No newline at end of file
+diff --git a/tools/testing/selftests/x86/TEST_MAPPING b/tools/testing/selftests/x86/TEST_MAPPING
+new file mode 100644
+--- /dev/null
++++ b/tools/testing/selftests/x86/TEST_MAPPING
+@@ -0,0 +1,27 @@
++{
++  "presubmit": [
++    {
++      "name": "selftests",
++      "options": [
++        {
++          "include-filter": "kselftest_x86_check_initial_reg_state"
++        },
++        {
++          "include-filter": "kselftest_x86_ldt_gdt"
++        },
++        {
++          "include-filter": "kselftest_x86_ptrace_syscall"
++        },
++        {
++          "include-filter": "kselftest_x86_single_step_syscall"
++        },
++        {
++          "include-filter": "kselftest_x86_syscall_nt"
++        },
++        {
++          "include-filter": "kselftest_x86_test_mremap_vdso"
++        }
++      ]
++    }
++  ]
 +}
 \ No newline at end of file

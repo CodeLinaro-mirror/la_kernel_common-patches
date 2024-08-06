@@ -82,6 +82,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  kernel/cgroup/cgroup.c      |  3 +++
  kernel/dma/contiguous.c     |  1 +
+ kernel/dma/swiotlb.c        |  1 +
  kernel/events/core.c        |  1 +
  kernel/fork.c               |  3 +++
  kernel/irq/irqdesc.c        |  4 ++--
@@ -105,7 +106,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  kernel/time/tick-sched.c    |  2 ++
  kernel/time/time.c          |  1 +
  kernel/trace/power-traces.c |  4 +++-
- 25 files changed, 69 insertions(+), 10 deletions(-)
+ 26 files changed, 70 insertions(+), 10 deletions(-)
 
 diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
 --- a/kernel/cgroup/cgroup.c
@@ -145,6 +146,17 @@ diff --git a/kernel/dma/contiguous.c b/kernel/dma/contiguous.c
  
  /*
   * Default global CMA area size can be defined in kernel's .config.
+diff --git a/kernel/dma/swiotlb.c b/kernel/dma/swiotlb.c
+--- a/kernel/dma/swiotlb.c
++++ b/kernel/dma/swiotlb.c
+@@ -792,6 +792,7 @@ struct io_tlb_pool *swiotlb_find_pool(struct device *dev, phys_addr_t paddr)
+ 	rcu_read_unlock();
+ 	return pool;
+ }
++EXPORT_SYMBOL_GPL(swiotlb_find_pool);
+ 
+ /**
+  * swiotlb_del_pool() - remove an IO TLB pool from a device
 diff --git a/kernel/events/core.c b/kernel/events/core.c
 --- a/kernel/events/core.c
 +++ b/kernel/events/core.c
