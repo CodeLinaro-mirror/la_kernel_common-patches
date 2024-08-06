@@ -24,13 +24,13 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  arch/arm64/configs/amlogic_gki.fragment | 142 +++++
  arch/arm64/configs/crashdump_defconfig  |  81 +++
  arch/arm64/configs/db845c_gki.fragment  | 346 ++++++++++++
- arch/arm64/configs/gki_defconfig        | 717 ++++++++++++++++++++++++
+ arch/arm64/configs/gki_defconfig        | 718 ++++++++++++++++++++++++
  arch/arm64/configs/microdroid_defconfig | 216 +++++++
  arch/arm64/configs/rockpi4_gki.fragment |  84 +++
  arch/x86/configs/crashdump_defconfig    |  87 +++
- arch/x86/configs/gki_defconfig          | 665 ++++++++++++++++++++++
+ arch/x86/configs/gki_defconfig          | 666 ++++++++++++++++++++++
  arch/x86/configs/microdroid_defconfig   | 290 ++++++++++
- 9 files changed, 2628 insertions(+)
+ 9 files changed, 2630 insertions(+)
  create mode 100644 arch/arm64/configs/amlogic_gki.fragment
  create mode 100644 arch/arm64/configs/crashdump_defconfig
  create mode 100644 arch/arm64/configs/db845c_gki.fragment
@@ -629,7 +629,7 @@ diff --git a/arch/arm64/configs/gki_defconfig b/arch/arm64/configs/gki_defconfig
 new file mode 100644
 --- /dev/null
 +++ b/arch/arm64/configs/gki_defconfig
-@@ -0,0 +1,717 @@
+@@ -0,0 +1,718 @@
 +CONFIG_UAPI_HEADER_TEST=y
 +CONFIG_LOCALVERSION="-4k"
 +CONFIG_AUDIT=y
@@ -1128,6 +1128,7 @@ new file mode 100644
 +CONFIG_USB_SERIAL_FTDI_SIO=m
 +CONFIG_USB_GADGET=y
 +CONFIG_USB_CONFIGFS=y
++CONFIG_ANDROID_USB_CONFIGFS_UEVENT=y
 +CONFIG_USB_CONFIGFS_SERIAL=y
 +CONFIG_USB_CONFIGFS_ACM=y
 +CONFIG_USB_CONFIGFS_NCM=y
@@ -1753,7 +1754,7 @@ diff --git a/arch/x86/configs/gki_defconfig b/arch/x86/configs/gki_defconfig
 new file mode 100644
 --- /dev/null
 +++ b/arch/x86/configs/gki_defconfig
-@@ -0,0 +1,665 @@
+@@ -0,0 +1,666 @@
 +CONFIG_UAPI_HEADER_TEST=y
 +CONFIG_KERNEL_LZ4=y
 +CONFIG_AUDIT=y
@@ -2221,6 +2222,7 @@ new file mode 100644
 +CONFIG_USB_SERIAL_FTDI_SIO=m
 +CONFIG_USB_GADGET=y
 +CONFIG_USB_CONFIGFS=y
++CONFIG_ANDROID_USB_CONFIGFS_UEVENT=y
 +CONFIG_USB_CONFIGFS_SERIAL=y
 +CONFIG_USB_CONFIGFS_ACM=y
 +CONFIG_USB_CONFIGFS_NCM=y
