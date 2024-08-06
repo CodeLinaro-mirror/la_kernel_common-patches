@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream ef31ea6c2774 Linux v6.9-1147-gef31ea6c2774
-# Matches android-mainline 70f25f058eef ("ANDROID: add netfs.ko to list of supported modules.")
+# Applies onto upstream f4e8d8029285 Linux v6.9-1154-gf4e8d8029285
+# Matches android-mainline db880a83ed95 ("Merge f4e8d8029285 ("Merge tag 'vfs-6.10.rw' of git://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
