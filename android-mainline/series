@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 17ca7fc22f4b Linux v6.9-1606-g17ca7fc22f4b
-# Matches android-mainline 40107a55c62d ("Merge 17ca7fc22f4b ("Merge tag 'perf-core-2024-05-13' of git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip") into android-mainline")
+# Matches android-mainline 079ccd46c7db ("ANDROID: Use -fomit-frame-pointer for x86_ptrace_syscall_x86_64")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
