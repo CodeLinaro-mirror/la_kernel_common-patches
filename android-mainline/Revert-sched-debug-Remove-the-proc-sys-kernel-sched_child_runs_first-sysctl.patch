@@ -47,8 +47,8 @@ diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
 +
  const_debug unsigned int sysctl_sched_migration_cost	= 500000UL;
  
- int sched_thermal_decay_shift;
-@@ -137,6 +143,13 @@ static unsigned int sysctl_numa_balancing_promote_rate_limit = 65536;
+ static int __init setup_sched_thermal_decay_shift(char *str)
+@@ -131,6 +137,13 @@ static unsigned int sysctl_numa_balancing_promote_rate_limit = 65536;
  
  #ifdef CONFIG_SYSCTL
  static struct ctl_table sched_fair_sysctls[] = {

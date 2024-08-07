@@ -326,7 +326,7 @@ diff --git a/kernel/sched/cputime.c b/kernel/sched/cputime.c
  
  static int sched_clock_irqtime;
  
-@@ -483,6 +484,7 @@ void thread_group_cputime_adjusted(struct task_struct *p, u64 *ut, u64 *st)
+@@ -470,6 +471,7 @@ void thread_group_cputime_adjusted(struct task_struct *p, u64 *ut, u64 *st)
  	*ut = cputime.utime;
  	*st = cputime.stime;
  }
@@ -334,7 +334,7 @@ diff --git a/kernel/sched/cputime.c b/kernel/sched/cputime.c
  
  #else /* !CONFIG_VIRT_CPU_ACCOUNTING_NATIVE: */
  
-@@ -653,6 +655,8 @@ void thread_group_cputime_adjusted(struct task_struct *p, u64 *ut, u64 *st)
+@@ -640,6 +642,8 @@ void thread_group_cputime_adjusted(struct task_struct *p, u64 *ut, u64 *st)
  	thread_group_cputime(p, &cputime);
  	cputime_adjust(&cputime, &p->signal->prev_cputime, ut, st);
  }
@@ -392,16 +392,16 @@ diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
  /*
   * The initial- and re-scaling of tunables is configurable
   *
-@@ -5124,7 +5140,7 @@ static inline int task_fits_cpu(struct task_struct *p, int cpu)
+@@ -5127,7 +5143,7 @@ static inline int task_fits_cpu(struct task_struct *p, int cpu)
  	return (util_fits_cpu(util, uclamp_min, uclamp_max, cpu) > 0);
  }
  
 -static inline void update_misfit_status(struct task_struct *p, struct rq *rq)
 +inline void update_misfit_status(struct task_struct *p, struct rq *rq)
  {
- 	if (!sched_asym_cpucap_active())
- 		return;
-@@ -5145,6 +5161,7 @@ static inline void update_misfit_status(struct task_struct *p, struct rq *rq)
+ 	int cpu = cpu_of(rq);
+ 
+@@ -5152,6 +5168,7 @@ static inline void update_misfit_status(struct task_struct *p, struct rq *rq)
  	 */
  	rq->misfit_task_load = max_t(unsigned long, task_h_load(p), 1);
  }
@@ -409,7 +409,7 @@ diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
  
  #else /* CONFIG_SMP */
  
-@@ -5434,8 +5451,7 @@ dequeue_entity(struct cfs_rq *cfs_rq, struct sched_entity *se, int flags)
+@@ -5441,8 +5458,7 @@ dequeue_entity(struct cfs_rq *cfs_rq, struct sched_entity *se, int flags)
  		update_idle_cfs_rq_clock_pelt(cfs_rq);
  }
  
@@ -419,7 +419,7 @@ diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
  {
  	clear_buddies(cfs_rq, se);
  
-@@ -8783,7 +8799,8 @@ static bool yield_to_task_fair(struct rq *rq, struct task_struct *p)
+@@ -8846,7 +8862,8 @@ static bool yield_to_task_fair(struct rq *rq, struct task_struct *p)
   *      rewrite all of this once again.]
   */
  
@@ -443,7 +443,7 @@ diff --git a/kernel/sched/pelt.c b/kernel/sched/pelt.c
 diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
 --- a/kernel/sched/sched.h
 +++ b/kernel/sched/sched.h
-@@ -1801,8 +1801,6 @@ enum numa_faults_stats {
+@@ -1802,8 +1802,6 @@ enum numa_faults_stats {
  };
  extern void sched_setnuma(struct task_struct *p, int node);
  extern int migrate_task_to(struct task_struct *p, int cpu);
@@ -452,7 +452,7 @@ diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
  extern void init_numa_balancing(unsigned long clone_flags, struct task_struct *p);
  #else
  static inline void
-@@ -1813,6 +1811,9 @@ init_numa_balancing(unsigned long clone_flags, struct task_struct *p)
+@@ -1814,6 +1812,9 @@ init_numa_balancing(unsigned long clone_flags, struct task_struct *p)
  
  #ifdef CONFIG_SMP
  
@@ -462,7 +462,7 @@ diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
  static inline void
  queue_balance_callback(struct rq *rq,
  		       struct balance_callback *head,
-@@ -2121,6 +2122,8 @@ static __always_inline bool static_branch_##name(struct static_key *key) \
+@@ -2122,6 +2123,8 @@ static __always_inline bool static_branch_##name(struct static_key *key) \
  #undef SCHED_FEAT
  
  extern struct static_key sched_feat_keys[__SCHED_FEAT_NR];
@@ -471,7 +471,7 @@ diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
  #define sched_feat(x) (static_branch_##x(&sched_feat_keys[__SCHED_FEAT_##x]))
  
  #else /* !CONFIG_JUMP_LABEL */
-@@ -2437,6 +2440,7 @@ static inline struct task_struct *get_push_task(struct rq *rq)
+@@ -2438,6 +2441,7 @@ static inline struct task_struct *get_push_task(struct rq *rq)
  
  extern int push_cpu_stop(void *arg);
  

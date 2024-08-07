@@ -454,17 +454,17 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  	scoped_guard (raw_spinlock_irqsave, &p->pi_lock) {
  		dest_cpu = p->sched_class->select_task_rq(p, task_cpu(p), WF_EXEC);
-@@ -5679,6 +5762,7 @@ void scheduler_tick(void)
+@@ -5679,6 +5762,7 @@ void sched_tick(void)
  	rq_lock(rq, &rf);
  
  	update_rq_clock(rq);
 +
- 	thermal_pressure = arch_scale_thermal_pressure(cpu_of(rq));
- 	update_thermal_load_avg(rq_clock_thermal(rq), rq, thermal_pressure);
+ 	hw_pressure = arch_scale_hw_pressure(cpu_of(rq));
+ 	update_hw_load_avg(rq_clock_task(rq), rq, hw_pressure);
  	curr->sched_class->task_tick(rq, curr, 0);
-@@ -5702,6 +5786,8 @@ void scheduler_tick(void)
+@@ -5702,6 +5786,8 @@ void sched_tick(void)
  	rq->idle_balance = idle_cpu(cpu);
- 	trigger_load_balance(rq);
+ 	sched_balance_trigger(rq);
  #endif
 +
 +	trace_android_vh_scheduler_tick(rq);
