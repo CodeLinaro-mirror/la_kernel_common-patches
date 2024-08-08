@@ -22,10 +22,10 @@ Change-Id: I2f06b2b79dbcbf197cb23d68b3c2f6786191e19d
 Signed-off-by: Matthias Maennich <maennich@google.com>
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
- BUILD.bazel | 2390 +++++++++++++++++++++++++++++++++++++++++++++++++++
+ BUILD.bazel | 2389 +++++++++++++++++++++++++++++++++++++++++++++++++++
  Makefile    |    4 +
  abi.bzl     |  136 +++
- modules.bzl |  125 +++
+ modules.bzl |  126 +++
  4 files changed, 2655 insertions(+)
  create mode 100644 BUILD.bazel
  create mode 100644 abi.bzl
@@ -35,7 +35,7 @@ diff --git a/BUILD.bazel b/BUILD.bazel
 new file mode 100644
 --- /dev/null
 +++ b/BUILD.bazel
-@@ -0,0 +1,2390 @@
+@@ -0,0 +1,2389 @@
 +# SPDX-License-Identifier: GPL-2.0
 +# Copyright (C) 2021 The Android Open Source Project
 +
@@ -2041,8 +2041,7 @@ new file mode 100644
 +    includes = ["tools/testing/selftests"],
 +    linkopts = [
 +        "-static",
-+        "-Wl",
-+        "-ereal_start",
++        "-Wl,-ereal_start",
 +    ],
 +    path_prefix = _KSELFTEST_DIR,
 +    target_compatible_with = ["@platforms//os:android"],
@@ -2585,7 +2584,7 @@ diff --git a/modules.bzl b/modules.bzl
 new file mode 100644
 --- /dev/null
 +++ b/modules.bzl
-@@ -0,0 +1,125 @@
+@@ -0,0 +1,126 @@
 +# SPDX-License-Identifier: GPL-2.0
 +# Copyright (C) 2022 The Android Open Source Project
 +
@@ -2629,6 +2628,7 @@ new file mode 100644
 +    "drivers/usb/class/cdc-acm.ko",
 +    "drivers/usb/serial/ftdi_sio.ko",
 +    "drivers/usb/serial/usbserial.ko",
++    "fs/netfs/netfs.ko",
 +    "kernel/kheaders.ko",
 +    "lib/crypto/libarc4.ko",
 +    "mm/zsmalloc.ko",

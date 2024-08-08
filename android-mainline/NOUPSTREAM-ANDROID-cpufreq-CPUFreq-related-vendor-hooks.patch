@@ -17,11 +17,11 @@ Signed-off-by: Todd Kjos <tkjos@google.com>
 Change-Id: Ida11256f399f0730bc1228524b9687df3e7b8bf4
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
- drivers/android/vendor_hooks.c |  4 ++++
- drivers/cpufreq/cpufreq.c      |  4 ++--
+ drivers/android/vendor_hooks.c |  5 +++++
+ drivers/cpufreq/cpufreq.c      |  6 ++++--
  drivers/cpufreq/freq_table.c   |  2 ++
- include/trace/hooks/cpufreq.h  | 26 ++++++++++++++++++++++++++
- 4 files changed, 34 insertions(+), 2 deletions(-)
+ include/trace/hooks/cpufreq.h  | 30 ++++++++++++++++++++++++++++++
+ 4 files changed, 41 insertions(+), 2 deletions(-)
  create mode 100644 include/trace/hooks/cpufreq.h
 
 diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
@@ -35,7 +35,7 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
  #include <trace/hooks/ufshcd.h>
  #include <trace/hooks/cgroup.h>
  #include <trace/hooks/sys.h>
-@@ -37,9 +38,11 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_cpu_idle_exit);
+@@ -37,9 +38,12 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_cpu_idle_exit);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_mpam_set);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_wq_lockup_pool);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_ipi_stop);
@@ -44,10 +44,11 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_show_suspend_epoch_val);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_show_resume_epoch_val);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_freq_table_limits);
++EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_cpufreq_online);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_cpu_cgroup_attach);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_cpu_cgroup_online);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_ufs_fill_prdt);
-@@ -56,6 +59,7 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_allow_domain_state);
+@@ -56,6 +60,7 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_allow_domain_state);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_cpuidle_psci_enter);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_cpuidle_psci_exit);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_set_balance_anon_file_reclaim);
@@ -80,6 +81,15 @@ diff --git a/drivers/cpufreq/cpufreq.c b/drivers/cpufreq/cpufreq.c
  show_one(cpuinfo_transition_latency, cpuinfo.transition_latency);
  show_one(scaling_min_freq, min);
  show_one(scaling_max_freq, max);
+@@ -1503,6 +1503,8 @@ static int cpufreq_online(unsigned int cpu)
+ 			goto out_destroy_policy;
+ 		}
+ 
++		trace_android_vh_cpufreq_online(policy);
++
+ 		blocking_notifier_call_chain(&cpufreq_policy_notifier_list,
+ 				CPUFREQ_CREATE_POLICY, policy);
+ 	}
 diff --git a/drivers/cpufreq/freq_table.c b/drivers/cpufreq/freq_table.c
 --- a/drivers/cpufreq/freq_table.c
 +++ b/drivers/cpufreq/freq_table.c
@@ -103,7 +113,7 @@ diff --git a/include/trace/hooks/cpufreq.h b/include/trace/hooks/cpufreq.h
 new file mode 100644
 --- /dev/null
 +++ b/include/trace/hooks/cpufreq.h
-@@ -0,0 +1,26 @@
+@@ -0,0 +1,30 @@
 +/* SPDX-License-Identifier: GPL-2.0 */
 +#undef TRACE_SYSTEM
 +#define TRACE_SYSTEM cpufreq
@@ -126,6 +136,10 @@ new file mode 100644
 +	TP_PROTO(struct cpufreq_policy *policy, unsigned int min_freq,
 +		 unsigned int max_freq),
 +	TP_ARGS(policy, min_freq, max_freq));
++
++DECLARE_HOOK(android_vh_cpufreq_online,
++	TP_PROTO(struct cpufreq_policy *policy),
++	TP_ARGS(policy));
 +
 +#endif /* _TRACE_HOOK_CPUFREQ_H */
 +/* This part must be outside protection */

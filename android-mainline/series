@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 1b0aabcc9a35 Linux v6.9-1099-g1b0aabcc9a35
-# Matches android-mainline 4af50d53dcc8 ("Merge 1b0aabcc9a35 ("Merge tag 'vfs-6.10.misc' of git://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs") into android-mainline")
+# Applies onto upstream ef31ea6c2774 Linux v6.9-1147-gef31ea6c2774
+# Matches android-mainline 70f25f058eef ("ANDROID: add netfs.ko to list of supported modules.")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -195,6 +195,3 @@ NOUPSTREAM-ANDROID-build.config.-file-hierarchy.patch
 NOUPSTREAM-ANDROID-gki_defconfigs.patch
 ANDROID-tools-Miscellaneous.patch
 _____ANNOTATION-remove-ANNOTATIONS-file_____.patch
-FIXME-Remove-ufshcd_auto_hibern8_enable-prototype-from-android-mainline.patch
-FIXME-ANDROID-mm-huge_memory-Remove-superfluous-sanity-checks.patch
-Reapply-power-supply-Fix-indentation-and-some-other-warnings.patch
