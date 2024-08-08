@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream a38297e3fb012 Linux v6.9
-# Matches android-mainline c3fbe280a119e ("ANDROID: Add additional approvers to GKI Dr No Approvers")
+# Applies onto upstream 8815da98e06a Linux v6.9-1049-g8815da98e06a
+# Matches android-mainline 3c9b059cc00b ("Merge 8815da98e06a ("Merge tag 'docs-6.10' of git://git.lwn.net/linux") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -96,6 +96,7 @@ NOUPSTREAM-ANDROID-clk-Enable-writable-debugfs-files.patch
 ANDROID-staging-add-debug-kinfo-driver.patch
 ANDROID-media-increase-video-max-frame-number.patch
 SUBMIT-ANDROID-Make-vsock-virtio-packet-buff-size-configurable.patch
+ANDROID-GKI-Disable-KUnit-built-in-testing.patch
 ANDROID-gpiolib-of-add-a-quirk-for-legacy-names-in-max77759_charger.patch
 _____ANNOTATION-tty-changes_____.patch
 ANDROID-tty-hvc_dcc-Add-parameter-to-enable-DCC.patch
