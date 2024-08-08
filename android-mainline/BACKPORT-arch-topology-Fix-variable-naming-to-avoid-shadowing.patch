@@ -34,8 +34,8 @@ Tested-by: Konrad Dybcio <konrad.dybcio@linaro.org> # QC SM8550 QRD
 [AD: fix merge conflict]
 Signed-off-by: André Draszik <draszik@google.com>
 ---
- drivers/base/arch_topology.c | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ drivers/base/arch_topology.c | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
 diff --git a/drivers/base/arch_topology.c b/drivers/base/arch_topology.c
 --- a/drivers/base/arch_topology.c
@@ -60,8 +60,9 @@ diff --git a/drivers/base/arch_topology.c b/drivers/base/arch_topology.c
 +	trace_hw_pressure_update(cpu, pressure);
  
 -	for_each_cpu(cpu, cpus)
+-		WRITE_ONCE(per_cpu(hw_pressure, cpu), hw_pressure);
 +	for_each_cpu(cpu, cpus) {
- 		WRITE_ONCE(per_cpu(hw_pressure, cpu), hw_pressure);
++		WRITE_ONCE(per_cpu(hw_pressure, cpu), pressure);
 +		trace_android_rvh_update_thermal_stats(cpu);
 +	}
  }

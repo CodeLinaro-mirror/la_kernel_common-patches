@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 6e5a0c30b616 Linux v6.9-1658-g6e5a0c30b616
-# Matches android-mainline 13adfbfa04da ("BACKPORT: arch/topology: Fix variable naming to avoid shadowing")
+# Applies onto upstream 590103732442 Linux v6.9-2034-g590103732442
+# Matches android-mainline 016426d5afd3 ("Merge 590103732442 ("Merge tag 'for-linus' of https://github.com/openrisc/linux") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch

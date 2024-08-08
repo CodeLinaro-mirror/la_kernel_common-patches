@@ -128,7 +128,7 @@ diff --git a/Makefile b/Makefile
 diff --git a/arch/arm64/Makefile b/arch/arm64/Makefile
 --- a/arch/arm64/Makefile
 +++ b/arch/arm64/Makefile
-@@ -164,7 +164,10 @@ else
+@@ -168,7 +168,10 @@ else
  KBUILD_IMAGE	:= $(boot)/vmlinuz.efi
  endif
  
@@ -137,8 +137,8 @@ diff --git a/arch/arm64/Makefile b/arch/arm64/Makefile
  all:	$(notdir $(KBUILD_IMAGE))
 +endif
  
- vmlinuz.efi: Image
- Image vmlinuz.efi: vmlinux
+ image.fit: dtbs
+ 
 diff --git a/arch/x86/Makefile b/arch/x86/Makefile
 --- a/arch/x86/Makefile
 +++ b/arch/x86/Makefile
