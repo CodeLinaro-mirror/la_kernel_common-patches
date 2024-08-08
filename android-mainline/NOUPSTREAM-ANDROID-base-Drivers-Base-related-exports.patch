@@ -19,23 +19,15 @@ Signed-off-by: Will McVicker <willmcvicker@google.com>
 Signed-off-by: Will McVicker <willmcvicker@google.com>
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
- drivers/base/arch_topology.c  | 4 ++++
+ drivers/base/arch_topology.c  | 3 +++
  drivers/base/power/qos.c      | 1 +
  include/linux/arch_topology.h | 1 +
- 3 files changed, 6 insertions(+)
+ 3 files changed, 5 insertions(+)
 
 diff --git a/drivers/base/arch_topology.c b/drivers/base/arch_topology.c
 --- a/drivers/base/arch_topology.c
 +++ b/drivers/base/arch_topology.c
-@@ -164,6 +164,7 @@ void topology_set_cpu_scale(unsigned int cpu, unsigned long capacity)
- }
- 
- DEFINE_PER_CPU(unsigned long, thermal_pressure);
-+EXPORT_PER_CPU_SYMBOL_GPL(thermal_pressure);
- 
- /**
-  * topology_update_thermal_pressure() - Update thermal pressure for CPUs
-@@ -259,6 +260,8 @@ static int register_cpu_capacity_sysctl(void)
+@@ -259,6 +259,8 @@ static int register_cpu_capacity_sysctl(void)
  subsys_initcall(register_cpu_capacity_sysctl);
  
  static int update_topology;
@@ -44,7 +36,7 @@ diff --git a/drivers/base/arch_topology.c b/drivers/base/arch_topology.c
  
  int topology_update_cpu_topology(void)
  {
-@@ -273,6 +276,7 @@ static void update_topology_flags_workfn(struct work_struct *work)
+@@ -273,6 +275,7 @@ static void update_topology_flags_workfn(struct work_struct *work)
  {
  	update_topology = 1;
  	rebuild_sched_domains();
