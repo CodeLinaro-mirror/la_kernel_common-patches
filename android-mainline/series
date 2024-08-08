@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 8f5b5f78113e Linux v6.9-1534-g8f5b5f78113e
-# Matches android-mainline cd9864a6f4fb ("Merge 8f5b5f78113e ("Merge tag 'rust-6.10' of https://github.com/Rust-for-Linux/linux") into android-mainline")
+# Applies onto upstream 17ca7fc22f4b Linux v6.9-1606-g17ca7fc22f4b
+# Matches android-mainline 079ccd46c7db ("ANDROID: Use -fomit-frame-pointer for x86_ptrace_syscall_x86_64")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch

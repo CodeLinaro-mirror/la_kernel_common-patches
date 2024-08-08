@@ -1995,7 +1995,7 @@ new file mode 100644
 +        "x86_64",
 +        "x86",
 +    ],
-+    copts = _KSELFTEST_COPTS,
++    copts = _KSELFTEST_COPTS + ["-fomit-frame-pointer"],
 +    includes = ["tools/testing/selftests"],
 +    linkopts = ["-static"],
 +    path_prefix = _KSELFTEST_DIR,
