@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 9961a7859446 Linux v6.9-1253-g9961a7859446
-# Matches android-mainline 059b1d6f593b ("Merge 9961a7859446 ("Merge tag 'for-6.10/io_uring-20240511' of git://git.kernel.dk/linux") into android-mainline")
+# Applies onto upstream 8f5b5f78113e Linux v6.9-1534-g8f5b5f78113e
+# Matches android-mainline cd9864a6f4fb ("Merge 8f5b5f78113e ("Merge tag 'rust-6.10' of https://github.com/Rust-for-Linux/linux") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -33,6 +33,8 @@ FROMGIT-kheaders-explicitly-define-file-modes-for-archived-headers.patch
 UPSTREAM-selftests-futex-don-t-pass-a-const-char-to-asprintf-3.patch
 FROMLIST-selftests-timers-Guard-LONG_MAX-LONG_MIN-defines.patch
 FROMLIST-selftests-vDSO-fix-clang-build-errors-and-warnings.patch
+UPSTREAM-net-usb-ax88179_178a-fix-link-status-when-link-is-set-to-down-up.patch
+UPSTREAM-net-usb-ax88179_178a-improve-reset-check.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 ANDROID-binder-fold-common-setup-of-node_prio.patch
@@ -47,7 +49,6 @@ ANDROID-Clang-LTO-Only-set-fvisibility-hidden-for-x86.patch
 ANDROID-modules-re-introduce-the-MODULE_SCMVERSION-config.patch
 NOUPSTREAM-ANDROID-Kbuild-Add-support-for-KBUILD_MIXED_TREE.patch
 ANDROID-GKI-Add-script-to-generate-symbol-protection-headers.patch
-_____ANNOTATION-riscv-changes_____.patch
 _____ANNOTATION-core-kernel-changes_____.patch
 CHROMIUM-cgroups-relax-permissions-on-moving-tasks-between-cgroups.patch
 ANDROID-unconditionally-compile-sig_ok-in-struct-module.patch
@@ -98,12 +99,12 @@ ANDROID-media-increase-video-max-frame-number.patch
 SUBMIT-ANDROID-Make-vsock-virtio-packet-buff-size-configurable.patch
 ANDROID-GKI-Disable-KUnit-built-in-testing.patch
 ANDROID-gpiolib-of-add-a-quirk-for-legacy-names-in-max77759_charger.patch
+ANDROID-usb-gadget-configfs-Add-Uevent-to-notify-userspace.patch
 _____ANNOTATION-tty-changes_____.patch
 ANDROID-tty-hvc_dcc-Add-parameter-to-enable-DCC.patch
 ANDROID-Add-more-hvc-devices-for-virtio-console.patch
 _____ANNOTATION-graphics-changes_____.patch
 ANDROID-Allow-DRM_IOCTL_MODE_-_DUMB-for-render-clients.patch
-_____ANNOTATION-sound-changes_____.patch
 _____ANNOTATION-UFS-driver-changes_____.patch
 ANDROID-scsi-ufs-allow-overriding-the-blk_crypto_profile.patch
 ANDROID-scsi-ufs-add-UFSHCD_ANDROID_QUIRK_BROKEN_CRYPTO_ENABLE.patch
@@ -137,7 +138,6 @@ ANDROID-Temporarily-disable-XFRM_USER_COMPAT-filtering.patch
 ANDROID-netfilter-xt_IDLETIMER-Add-new-netlink-msg-type.patch
 ANDROID-uapi-icmp-Bionic-compat-with-__unused.patch
 ANDROID-always-add-the-struct-wireless_dev-to-struct-net_device.patch
-_____ANNOTATION-hardware-wrapped-key-support_____.patch
 _____ANNOTATION-Android-vendor-hooks_____.patch
 NOUPSTREAM-ANDROID-GKI-add-android_vendor.h.patch
 NOUPSTREAM-ANDROID-add-support-for-vendor-hooks.patch
