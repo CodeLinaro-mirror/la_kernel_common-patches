@@ -25,8 +25,8 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  BUILD.bazel | 2396 +++++++++++++++++++++++++++++++++++++++++++++++++++
  Makefile    |    4 +
  abi.bzl     |  136 +++
- modules.bzl |  126 +++
- 4 files changed, 2662 insertions(+)
+ modules.bzl |  127 +++
+ 4 files changed, 2663 insertions(+)
  create mode 100644 BUILD.bazel
  create mode 100644 abi.bzl
  create mode 100644 modules.bzl
@@ -2591,7 +2591,7 @@ diff --git a/modules.bzl b/modules.bzl
 new file mode 100644
 --- /dev/null
 +++ b/modules.bzl
-@@ -0,0 +1,126 @@
+@@ -0,0 +1,127 @@
 +# SPDX-License-Identifier: GPL-2.0
 +# Copyright (C) 2022 The Android Open Source Project
 +
@@ -2633,6 +2633,7 @@ new file mode 100644
 +    "drivers/pps/pps_core.ko",
 +    "drivers/ptp/ptp.ko",
 +    "drivers/usb/class/cdc-acm.ko",
++    "drivers/usb/mon/usbmon.ko",
 +    "drivers/usb/serial/ftdi_sio.ko",
 +    "drivers/usb/serial/usbserial.ko",
 +    "fs/netfs/netfs.ko",

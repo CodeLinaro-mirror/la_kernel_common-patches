@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream ce952d8f0e9b Linux v6.9-2617-gce952d8f0e9b
-# Matches android-mainline 86621cb9ff49 ("Merge ce952d8f0e9b ("Merge tag 'gpio-updates-for-v6.10-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/brgl/linux") into android-mainline")
+# Matches android-mainline 348602c0f6f9 ("UPSTREAM: spi: Assign dummy scatterlist to unidirectional transfers")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -36,6 +36,8 @@ FROMLIST-selftests-vDSO-fix-clang-build-errors-and-warnings.patch
 UPSTREAM-net-usb-ax88179_178a-fix-link-status-when-link-is-set-to-down-up.patch
 UPSTREAM-net-usb-ax88179_178a-improve-reset-check.patch
 BACKPORT-arch-topology-Fix-variable-naming-to-avoid-shadowing.patch
+UPSTREAM-spi-Don-t-mark-message-DMA-mapped-when-no-transfer-in-it-is.patch
+UPSTREAM-spi-Assign-dummy-scatterlist-to-unidirectional-transfers.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 ANDROID-binder-fold-common-setup-of-node_prio.patch
