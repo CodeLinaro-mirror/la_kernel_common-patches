@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 1b10b390d945 Linux v6.9-2713-g1b10b390d945
-# Matches android-mainline ea9e2e9ee492 ("Merge 1b10b390d945 ("Merge tag 'efi-next-for-v6.10' of git://git.kernel.org/pub/scm/linux/kernel/git/efi/efi") into android-mainline")
+# Applies onto upstream 47e9bff7fc04 Linux v6.9-2721-g47e9bff7fc04
+# Matches android-mainline 3617007b0f59 ("Merge 47e9bff7fc04 ("Merge tag 'erofs-for-6.10-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/xiang/erofs") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
