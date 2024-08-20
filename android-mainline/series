@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream ce952d8f0e9b Linux v6.9-2617-gce952d8f0e9b
-# Matches android-mainline 348602c0f6f9 ("UPSTREAM: spi: Assign dummy scatterlist to unidirectional transfers")
+# Applies onto upstream 614da38e2f7a Linux v6.9-2707-g614da38e2f7a
+# Matches android-mainline 0d9a4dbb7e5f ("Merge 614da38e2f7a ("Merge tag 'hid-for-linus-2024051401' of git://git.kernel.org/pub/scm/linux/kernel/git/hid/hid") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
