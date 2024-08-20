@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 614da38e2f7a Linux v6.9-2707-g614da38e2f7a
-# Matches android-mainline f48817b39a0d ("ANDROID: Revert "HID: do not assume HAT Switch logical max < 8"")
+# Applies onto upstream 1b10b390d945 Linux v6.9-2713-g1b10b390d945
+# Matches android-mainline ea9e2e9ee492 ("Merge 1b10b390d945 ("Merge tag 'efi-next-for-v6.10' of git://git.kernel.org/pub/scm/linux/kernel/git/efi/efi") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
