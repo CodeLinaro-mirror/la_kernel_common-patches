@@ -22,11 +22,11 @@ Change-Id: I2f06b2b79dbcbf197cb23d68b3c2f6786191e19d
 Signed-off-by: Matthias Maennich <maennich@google.com>
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
- BUILD.bazel | 2389 +++++++++++++++++++++++++++++++++++++++++++++++++++
+ BUILD.bazel | 2396 +++++++++++++++++++++++++++++++++++++++++++++++++++
  Makefile    |    4 +
  abi.bzl     |  136 +++
  modules.bzl |  126 +++
- 4 files changed, 2655 insertions(+)
+ 4 files changed, 2662 insertions(+)
  create mode 100644 BUILD.bazel
  create mode 100644 abi.bzl
  create mode 100644 modules.bzl
@@ -35,7 +35,7 @@ diff --git a/BUILD.bazel b/BUILD.bazel
 new file mode 100644
 --- /dev/null
 +++ b/BUILD.bazel
-@@ -0,0 +1,2389 @@
+@@ -0,0 +1,2396 @@
 +# SPDX-License-Identifier: GPL-2.0
 +# Copyright (C) 2021 The Android Open Source Project
 +
@@ -424,6 +424,7 @@ new file mode 100644
 +    "drivers/usb/typec/mux/nb7vpq904m.ko",
 +    "drivers/usb/typec/mux/wcd939x-usbss.ko",
 +    "drivers/usb/typec/tcpm/qcom/qcom_pmic_tcpm.ko",
++    "drivers/usb/typec/ucsi/ucsi_glink.ko",
 +    "net/mac80211/mac80211.ko",
 +    "net/qrtr/qrtr.ko",
 +    "net/qrtr/qrtr-mhi.ko",
@@ -433,6 +434,8 @@ new file mode 100644
 +    "sound/soc/codecs/snd-soc-dmic.ko",
 +    "sound/soc/codecs/snd-soc-hdmi-codec.ko",
 +    "sound/soc/codecs/snd-soc-lpass-macro-common.ko",
++    "sound/soc/codecs/snd-soc-lpass-rx-macro.ko",
++    "sound/soc/codecs/snd-soc-lpass-tx-macro.ko",
 +    "sound/soc/codecs/snd-soc-lpass-va-macro.ko",
 +    "sound/soc/codecs/snd-soc-lpass-wsa-macro.ko",
 +    "sound/soc/codecs/snd-soc-max98927.ko",
@@ -444,7 +447,10 @@ new file mode 100644
 +    "sound/soc/codecs/snd-soc-wcd934x.ko",
 +    "sound/soc/codecs/snd-soc-wcd938x.ko",
 +    "sound/soc/codecs/snd-soc-wcd938x-sdw.ko",
++    "sound/soc/codecs/snd-soc-wcd939x.ko",
++    "sound/soc/codecs/snd-soc-wcd939x-sdw.ko",
 +    "sound/soc/codecs/snd-soc-wsa881x.ko",
++    "sound/soc/codecs/snd-soc-wsa884x.ko",
 +    "sound/soc/qcom/qdsp6/q6adm.ko",
 +    "sound/soc/qcom/qdsp6/q6afe.ko",
 +    "sound/soc/qcom/qdsp6/q6afe-clocks.ko",
@@ -461,6 +467,7 @@ new file mode 100644
 +    "sound/soc/qcom/qdsp6/snd-q6dsp-common.ko",
 +    "sound/soc/qcom/snd-soc-qcom-common.ko",
 +    "sound/soc/qcom/snd-soc-qcom-sdw.ko",
++    "sound/soc/qcom/snd-soc-sc8280xp.ko",
 +    "sound/soc/qcom/snd-soc-sdm845.ko",
 +    "sound/soc/qcom/snd-soc-sm8250.ko",
 +]
