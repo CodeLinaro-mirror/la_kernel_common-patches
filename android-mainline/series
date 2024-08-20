@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 4b95dc87362a Linux v6.9-2100-g4b95dc87362a
-# Matches android-mainline bbc506635e04 ("ANDROID: db845c: Enable audio codecs and usb-c host mode on sm8550-hdk")
+# Applies onto upstream f952b6c86309 Linux v6.9-2180-gf952b6c86309
+# Matches android-mainline 041a221c000f ("Merge f952b6c86309 ("Merge tag 'thermal-6.10-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/rafael/linux-pm") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
