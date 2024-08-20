@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream b850dc206a57 Linux v6.9-3117-gb850dc206a57
-# Matches android-mainline e4bd52296926 ("Revert "ANDROID: Add a vendor hook that allow a module to modify the wake flag"")
+# Matches android-mainline f3cee182e078 ("UPSTREAM: selftest: af_unix: Test GC for SCM_RIGHTS.")
 # Status: Untested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -39,6 +39,21 @@ UPSTREAM-net-usb-ax88179_178a-improve-reset-check.patch
 BACKPORT-arch-topology-Fix-variable-naming-to-avoid-shadowing.patch
 UPSTREAM-spi-Don-t-mark-message-DMA-mapped-when-no-transfer-in-it-is.patch
 UPSTREAM-spi-Assign-dummy-scatterlist-to-unidirectional-transfers.patch
+UPSTREAM-af_unix-Allocate-struct-unix_vertex-for-each-inflight-AF_UNIX-fd.patch
+UPSTREAM-af_unix-Allocate-struct-unix_edge-for-each-inflight-AF_UNIX-fd.patch
+UPSTREAM-af_unix-Link-struct-unix_edge-when-queuing-skb.patch
+UPSTREAM-af_unix-Bulk-update-unix_tot_inflight-unix_inflight-when-queuing-skb.patch
+UPSTREAM-af_unix-Iterate-all-vertices-by-DFS.patch
+UPSTREAM-af_unix-Detect-Strongly-Connected-Components.patch
+UPSTREAM-af_unix-Save-listener-for-embryo-socket.patch
+UPSTREAM-af_unix-Fix-up-unix_edge.successor-for-embryo-socket.patch
+UPSTREAM-af_unix-Save-O-n-setup-of-Tarjan-s-algo.patch
+UPSTREAM-af_unix-Skip-GC-if-no-cycle-exists.patch
+UPSTREAM-af_unix-Avoid-Tarjan-s-algorithm-if-unnecessary.patch
+UPSTREAM-af_unix-Assign-a-unique-index-to-SCC.patch
+UPSTREAM-af_unix-Detect-dead-SCC.patch
+UPSTREAM-af_unix-Replace-garbage-collection-algorithm.patch
+UPSTREAM-selftest-af_unix-Test-GC-for-SCM_RIGHTS.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 ANDROID-binder-fold-common-setup-of-node_prio.patch
