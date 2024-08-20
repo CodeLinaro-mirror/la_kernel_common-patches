@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream b850dc206a57 Linux v6.9-3117-gb850dc206a57
-# Matches android-mainline 274380cd0ec9 ("ANDROID: set RUSTC_VERSION=1.78.0")
+# Matches android-mainline 90d6c90cef93 ("UPSTREAM: ipv6: bring NLM_DONE out to a separate recv() again")
 # Status: Untested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -55,6 +55,8 @@ UPSTREAM-af_unix-Detect-dead-SCC.patch
 UPSTREAM-af_unix-Replace-garbage-collection-algorithm.patch
 UPSTREAM-selftest-af_unix-Test-GC-for-SCM_RIGHTS.patch
 UPSTREAM-af_unix-Fix-garbage-collection-of-embryos-carrying-OOB-with-SCM_RIGHTS.patch
+UPSTREAM-rtnetlink-make-the-split-NLM_DONE-handling-generic.patch
+UPSTREAM-ipv6-bring-NLM_DONE-out-to-a-separate-recv-again.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 ANDROID-binder-fold-common-setup-of-node_prio.patch
