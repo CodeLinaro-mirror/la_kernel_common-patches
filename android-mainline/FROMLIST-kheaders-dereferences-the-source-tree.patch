@@ -24,7 +24,7 @@ Signed-off-by: Yifan Hong <elsk@google.com>
 diff --git a/kernel/gen_kheaders.sh b/kernel/gen_kheaders.sh
 --- a/kernel/gen_kheaders.sh
 +++ b/kernel/gen_kheaders.sh
-@@ -68,7 +68,7 @@ if [ "$building_out_of_srctree" ]; then
+@@ -73,7 +73,7 @@ if [ "$building_out_of_srctree" ]; then
  		cd $srctree
  		for f in $dir_list
  			do find "$f" -name "*.h";
@@ -33,7 +33,7 @@ diff --git a/kernel/gen_kheaders.sh b/kernel/gen_kheaders.sh
  	)
  fi
  
-@@ -76,7 +76,7 @@ fi
+@@ -81,7 +81,7 @@ fi
  # of tree builds having stale headers in srctree. Just silence CPIO for now.
  for f in $dir_list;
  	do find "$f" -name "*.h";
