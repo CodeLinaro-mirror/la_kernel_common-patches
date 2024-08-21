@@ -30,14 +30,13 @@ diff --git a/scripts/Makefile.extrawarn b/scripts/Makefile.extrawarn
  
  ifneq ($(CONFIG_FRAME_WARN),0)
  KBUILD_CFLAGS += -Wframe-larger-than=$(CONFIG_FRAME_WARN)
-@@ -88,8 +86,10 @@ KBUILD_CFLAGS += $(call cc-option,-Wenum-conversion)
+@@ -85,7 +83,9 @@ KBUILD_CFLAGS += -Wunused
+ #
  ifneq ($(findstring 1, $(KBUILD_EXTRA_WARN)),)
  
- KBUILD_CFLAGS += -Wextra -Wunused -Wno-unused-parameter
 +KBUILD_CFLAGS += -Wmissing-declarations
- KBUILD_CFLAGS += $(call cc-option, -Wrestrict)
  KBUILD_CFLAGS += -Wmissing-format-attribute
 +KBUILD_CFLAGS += -Wmissing-prototypes
- KBUILD_CFLAGS += -Wold-style-definition
  KBUILD_CFLAGS += -Wmissing-include-dirs
- KBUILD_CFLAGS += $(call cc-option, -Wunused-but-set-variable)
+ KBUILD_CFLAGS += $(call cc-option, -Wunused-const-variable)
+ 

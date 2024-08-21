@@ -1,9 +1,9 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream b850dc206a57 Linux v6.9-3117-gb850dc206a57
-# Matches android-mainline 947bacdf1faa ("UPSTREAM: erofs: fix race in z_erofs_get_gbuf()")
-# Status: Untested
+# Applies onto upstream 1613e604df0c Linux v6.10-rc1
+# Matches android-mainline 4cf63363a764 ("Merge tag 'v6.10-rc1' into android-mainline")
+# Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch
@@ -19,6 +19,8 @@ Revert-PM-sleep-stats-Use-locking-in-dpm_save_failed_dev.patch
 Revert-PM-sleep-stats-Define-suspend_stats-next-to-the-code-using-it.patch
 TODO-Revert-Makefile.extrawarn-turn-on-missing-prototypes-globally.patch
 ANDROID-Revert-HID-do-not-assume-HAT-Switch-logical-max-8.patch
+Revert-fib-rules-no-longer-hold-RTNL-in-fib_nl_dumprule.patch
+ANDROID-Revert-neighbour-fix-neigh_dump_info-return-value.patch
 _____ANNOTATION-pending-upstream_____.patch
 ONHOLD-FROMLIST-dma-buf-dma-heap-Keep-track-of-the-heap-device-struct.patch
 ONHOLD-FROMLIST-dma-buf-system_heap-Add-a-system-uncached-heap-re-using-the-system-heap.patch
@@ -29,44 +31,23 @@ FROMLIST-fs-select-mark-do_select-noinline_for_stack.patch
 UPSTREAM-cpuidle-dt-Push-RCU-idle-into-driver.patch
 FROMLIST-kheaders-dereferences-the-source-tree.patch
 FROMLIST-rust-add-flags-for-shadow-call-stack-sanitizer.patch
-FROMGIT-module-allow-UNUSED_KSYMS_WHITELIST-to-be-relative-against-objtree.patch
 FROMGIT-kheaders-explicitly-define-file-modes-for-archived-headers.patch
 UPSTREAM-selftests-futex-don-t-pass-a-const-char-to-asprintf-3.patch
 FROMLIST-selftests-timers-Guard-LONG_MAX-LONG_MIN-defines.patch
 FROMLIST-selftests-vDSO-fix-clang-build-errors-and-warnings.patch
-UPSTREAM-net-usb-ax88179_178a-fix-link-status-when-link-is-set-to-down-up.patch
 UPSTREAM-net-usb-ax88179_178a-improve-reset-check.patch
-BACKPORT-arch-topology-Fix-variable-naming-to-avoid-shadowing.patch
+FIXME-android_rvh_update_thermal_stats-is-no-longer-used.patch
 UPSTREAM-spi-Don-t-mark-message-DMA-mapped-when-no-transfer-in-it-is.patch
 UPSTREAM-spi-Assign-dummy-scatterlist-to-unidirectional-transfers.patch
-UPSTREAM-af_unix-Allocate-struct-unix_vertex-for-each-inflight-AF_UNIX-fd.patch
-UPSTREAM-af_unix-Allocate-struct-unix_edge-for-each-inflight-AF_UNIX-fd.patch
-UPSTREAM-af_unix-Link-struct-unix_edge-when-queuing-skb.patch
-UPSTREAM-af_unix-Bulk-update-unix_tot_inflight-unix_inflight-when-queuing-skb.patch
-UPSTREAM-af_unix-Iterate-all-vertices-by-DFS.patch
-UPSTREAM-af_unix-Detect-Strongly-Connected-Components.patch
-UPSTREAM-af_unix-Save-listener-for-embryo-socket.patch
-UPSTREAM-af_unix-Fix-up-unix_edge.successor-for-embryo-socket.patch
-UPSTREAM-af_unix-Save-O-n-setup-of-Tarjan-s-algo.patch
-UPSTREAM-af_unix-Skip-GC-if-no-cycle-exists.patch
-UPSTREAM-af_unix-Avoid-Tarjan-s-algorithm-if-unnecessary.patch
-UPSTREAM-af_unix-Assign-a-unique-index-to-SCC.patch
-UPSTREAM-af_unix-Detect-dead-SCC.patch
-UPSTREAM-af_unix-Replace-garbage-collection-algorithm.patch
-UPSTREAM-selftest-af_unix-Test-GC-for-SCM_RIGHTS.patch
-UPSTREAM-af_unix-Fix-garbage-collection-of-embryos-carrying-OOB-with-SCM_RIGHTS.patch
 UPSTREAM-rtnetlink-make-the-split-NLM_DONE-handling-generic.patch
-UPSTREAM-ipv6-bring-NLM_DONE-out-to-a-separate-recv-again.patch
 UPSTREAM-scsi-ufs-core-Add-UFSHCD_QUIRK_CUSTOM_CRYPTO_PROFILE.patch
 UPSTREAM-scsi-ufs-core-fold-ufshcd_clear_keyslot-into-its-caller.patch
 UPSTREAM-scsi-ufs-core-Add-UFSHCD_QUIRK_BROKEN_CRYPTO_ENABLE.patch
 BACKPORT-scsi-ufs-core-Add-fill_crypto_prdt-variant-op.patch
 UPSTREAM-scsi-ufs-core-Add-UFSHCD_QUIRK_KEYS_IN_PRDT.patch
-UPSTREAM-tcp-tweak-tcp_sock_write_txrx-size-assertion.patch
-UPSTREAM-tcp-small-optimization-when-TCP_TW_SYN-is-processed.patch
-UPSTREAM-tipc-remove-redundant-assignment-to-ret-simplify-code.patch
 UPSTREAM-erofs-fix-possible-memory-leak-in-z_erofs_gbuf_exit.patch
 UPSTREAM-erofs-fix-race-in-z_erofs_get_gbuf.patch
+UPSTREAM-ipv6-bring-NLM_DONE-out-to-a-separate-recv-again.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 ANDROID-binder-fold-common-setup-of-node_prio.patch
@@ -105,7 +86,6 @@ ANDROID-cpufreq-create-dummy-cpufreq-driver.patch
 _____ANNOTATION-mm-memory-management-changes_____.patch
 NOUPSTREAM-ANDROID-GKI-Don-t-compact-data-structures-when-CONFIG_ZSMALLOC-n.patch
 ANDROID-mm-cma-retry-allocations-in-cma_alloc.patch
-ANDROID-slab-remove-__alloc_size-attribute-from-__kmalloc_node_track_caller.patch
 ANDROID-mm-lru_cache_disable-skips-lru-cache-drainnig.patch
 _____ANNOTATION-security-changes_____.patch
 ANDROID-selinux-modify-RTM_GETLINK-permission.patch

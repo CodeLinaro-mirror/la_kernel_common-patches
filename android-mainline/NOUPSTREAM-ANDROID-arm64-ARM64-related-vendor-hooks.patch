@@ -29,12 +29,12 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  arch/arm64/kernel/process.c    |  7 +++++++
  arch/arm64/kernel/smp.c        |  3 +++
- arch/arm64/mm/dma-mapping.c    |  5 ++++-
+ arch/arm64/mm/dma-mapping.c    |  1 +
  drivers/android/vendor_hooks.c |  8 +++++++-
  include/trace/hooks/debug.h    | 21 +++++++++++++++++++++
  include/trace/hooks/iommu.h    | 28 ++++++++++++++++++++++++++++
  include/trace/hooks/mpam.h     | 21 +++++++++++++++++++++
- 7 files changed, 91 insertions(+), 2 deletions(-)
+ 7 files changed, 88 insertions(+), 1 deletion(-)
  create mode 100644 include/trace/hooks/debug.h
  create mode 100644 include/trace/hooks/iommu.h
  create mode 100644 include/trace/hooks/mpam.h
@@ -86,26 +86,14 @@ diff --git a/arch/arm64/kernel/smp.c b/arch/arm64/kernel/smp.c
 diff --git a/arch/arm64/mm/dma-mapping.c b/arch/arm64/mm/dma-mapping.c
 --- a/arch/arm64/mm/dma-mapping.c
 +++ b/arch/arm64/mm/dma-mapping.c
-@@ -9,6 +9,7 @@
+@@ -8,6 +8,7 @@
+ #include <linux/cache.h>
  #include <linux/dma-map-ops.h>
- #include <linux/iommu.h>
  #include <xen/xen.h>
 +#include <trace/hooks/iommu.h>
  
  #include <asm/cacheflush.h>
  #include <asm/xen/xen-ops.h>
-@@ -58,8 +59,10 @@ void arch_setup_dma_ops(struct device *dev, u64 dma_base, u64 size,
- 		   ARCH_DMA_MINALIGN, cls);
- 
- 	dev->dma_coherent = coherent;
--	if (device_iommu_mapped(dev))
-+	if (device_iommu_mapped(dev)) {
- 		iommu_setup_dma_ops(dev, dma_base, dma_base + size - 1);
-+		trace_android_vh_iommu_setup_dma_ops(dev, dma_base, dma_base + size - 1);
-+	}
- 
- 	xen_setup_dma_ops(dev);
- }
 diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
 --- a/drivers/android/vendor_hooks.c
 +++ b/drivers/android/vendor_hooks.c

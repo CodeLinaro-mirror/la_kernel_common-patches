@@ -74,7 +74,7 @@ diff --git a/include/linux/profile.h b/include/linux/profile.h
 diff --git a/kernel/exit.c b/kernel/exit.c
 --- a/kernel/exit.c
 +++ b/kernel/exit.c
-@@ -826,6 +826,7 @@ void __noreturn do_exit(long code)
+@@ -822,6 +822,7 @@ void __noreturn do_exit(long code)
  
  	WARN_ON(tsk->plug);
  
@@ -148,7 +148,7 @@ diff --git a/kernel/profile.c b/kernel/profile.c
 diff --git a/mm/mmap.c b/mm/mmap.c
 --- a/mm/mmap.c
 +++ b/mm/mmap.c
-@@ -2988,6 +2988,7 @@ EXPORT_SYMBOL(vm_munmap);
+@@ -3052,6 +3052,7 @@ EXPORT_SYMBOL(vm_munmap);
  SYSCALL_DEFINE2(munmap, unsigned long, addr, size_t, len)
  {
  	addr = untagged_addr(addr);

@@ -419,7 +419,7 @@ diff --git a/kernel/bpf/syscall.c b/kernel/bpf/syscall.c
  #define IS_FD_ARRAY(map) ((map)->map_type == BPF_MAP_TYPE_PERF_EVENT_ARRAY || \
  			  (map)->map_type == BPF_MAP_TYPE_CGROUP_ARRAY || \
  			  (map)->map_type == BPF_MAP_TYPE_ARRAY_OF_MAPS)
-@@ -5633,6 +5635,8 @@ static int __sys_bpf(int cmd, bpfptr_t uattr, unsigned int size)
+@@ -5660,6 +5662,8 @@ static int __sys_bpf(int cmd, bpfptr_t uattr, unsigned int size)
  	if (copy_from_bpfptr(&attr, uattr, size) != 0)
  		return -EFAULT;
  
@@ -524,7 +524,7 @@ diff --git a/kernel/printk/printk.c b/kernel/printk/printk.c
  
  #include "printk_ringbuffer.h"
  #include "console_cmdline.h"
-@@ -2638,6 +2640,12 @@ void resume_console(void)
+@@ -2653,6 +2655,12 @@ void resume_console(void)
   */
  static int console_cpu_notify(unsigned int cpu)
  {
@@ -560,7 +560,7 @@ diff --git a/kernel/sys.c b/kernel/sys.c
  #ifndef SET_UNALIGN_CTL
  # define SET_UNALIGN_CTL(a, b)	(-EINVAL)
  #endif
-@@ -2764,6 +2766,7 @@ SYSCALL_DEFINE5(prctl, int, option, unsigned long, arg2, unsigned long, arg3,
+@@ -2786,6 +2788,7 @@ SYSCALL_DEFINE5(prctl, int, option, unsigned long, arg2, unsigned long, arg3,
  		error = -EINVAL;
  		break;
  	}
@@ -649,7 +649,7 @@ diff --git a/kernel/time/timer.c b/kernel/time/timer.c
  
  __visible u64 jiffies_64 __cacheline_aligned_in_smp = INITIAL_JIFFIES;
  
-@@ -577,6 +579,7 @@ static inline unsigned calc_index(unsigned long expires, unsigned lvl,
+@@ -576,6 +578,7 @@ static inline unsigned calc_index(unsigned long expires, unsigned lvl,
  	 *
  	 * Round up with level granularity to prevent this.
  	 */
@@ -671,7 +671,7 @@ diff --git a/kernel/workqueue.c b/kernel/workqueue.c
  enum worker_pool_flags {
  	/*
  	 * worker_pool flags
-@@ -7444,6 +7448,7 @@ static void wq_watchdog_timer_fn(struct timer_list *unused)
+@@ -7541,6 +7545,7 @@ static void wq_watchdog_timer_fn(struct timer_list *unused)
  			pr_cont_pool_info(pool);
  			pr_cont(" stuck for %us!\n",
  				jiffies_to_msecs(now - pool_ts) / 1000);

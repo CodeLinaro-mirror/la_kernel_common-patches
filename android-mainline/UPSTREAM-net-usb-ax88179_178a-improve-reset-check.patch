@@ -41,21 +41,13 @@ Signed-off-by: David S. Miller <davem@davemloft.net>
 (cherry picked from commit 7be4cb7189f747b4e5b6977d0e4387bde3204e62)
 Signed-off-by: Yongqin Liu <yongqin.liu@linaro.org>
 ---
- drivers/net/usb/ax88179_178a.c | 18 +++++++++++++-----
- 1 file changed, 13 insertions(+), 5 deletions(-)
+ drivers/net/usb/ax88179_178a.c | 17 +++++++++++++----
+ 1 file changed, 13 insertions(+), 4 deletions(-)
 
 diff --git a/drivers/net/usb/ax88179_178a.c b/drivers/net/usb/ax88179_178a.c
 --- a/drivers/net/usb/ax88179_178a.c
 +++ b/drivers/net/usb/ax88179_178a.c
-@@ -174,7 +174,6 @@ struct ax88179_data {
- 	u32 wol_supported;
- 	u32 wolopts;
- 	u8 disconnecting;
--	u8 initialized;
- };
- 
- struct ax88179_int_data {
-@@ -1676,12 +1675,21 @@ static int ax88179_reset(struct usbnet *dev)
+@@ -1678,12 +1678,21 @@ static int ax88179_reset(struct usbnet *dev)
  
  static int ax88179_net_reset(struct usbnet *dev)
  {

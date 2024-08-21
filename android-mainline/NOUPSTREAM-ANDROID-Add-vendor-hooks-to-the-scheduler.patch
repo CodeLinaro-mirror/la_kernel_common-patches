@@ -218,7 +218,7 @@ diff --git a/include/linux/sched.h b/include/linux/sched.h
  #include <asm/kmap_size.h>
  
  /* task_struct member predeclarations (sorted alphabetically): */
-@@ -1526,6 +1527,8 @@ struct task_struct {
+@@ -1529,6 +1530,8 @@ struct task_struct {
  	struct callback_head		mce_kill_me;
  	int				mce_count;
  #endif
@@ -559,7 +559,7 @@ diff --git a/kernel/sched/Makefile b/kernel/sched/Makefile
 diff --git a/kernel/sched/core.c b/kernel/sched/core.c
 --- a/kernel/sched/core.c
 +++ b/kernel/sched/core.c
-@@ -5762,7 +5762,6 @@ void sched_tick(void)
+@@ -5761,7 +5761,6 @@ void sched_tick(void)
  	rq_lock(rq, &rf);
  
  	update_rq_clock(rq);
@@ -567,7 +567,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  	hw_pressure = arch_scale_hw_pressure(cpu_of(rq));
  	update_hw_load_avg(rq_clock_task(rq), rq, hw_pressure);
  	curr->sched_class->task_tick(rq, curr, 0);
-@@ -7362,12 +7361,11 @@ static inline int rt_effective_prio(struct task_struct *p, int prio)
+@@ -7361,12 +7360,11 @@ static inline int rt_effective_prio(struct task_struct *p, int prio)
  
  void set_user_nice(struct task_struct *p, long nice)
  {
@@ -582,7 +582,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  		return;
  	/*
  	 * We have to be careful, if called from sys_setpriority(),
-@@ -7378,6 +7376,10 @@ void set_user_nice(struct task_struct *p, long nice)
+@@ -7377,6 +7375,10 @@ void set_user_nice(struct task_struct *p, long nice)
  
  	update_rq_clock(rq);
  
@@ -605,7 +605,7 @@ diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
  /*
   * The initial- and re-scaling of tunables is configurable
   *
-@@ -836,6 +838,7 @@ RB_DECLARE_CALLBACKS(static, min_vruntime_cb, struct sched_entity,
+@@ -835,6 +837,7 @@ RB_DECLARE_CALLBACKS(static, min_vruntime_cb, struct sched_entity,
   */
  static void __enqueue_entity(struct cfs_rq *cfs_rq, struct sched_entity *se)
  {
@@ -613,7 +613,7 @@ diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
  	avg_vruntime_add(cfs_rq, se);
  	se->min_vruntime = se->vruntime;
  	rb_add_augmented_cached(&se->run_node, &cfs_rq->tasks_timeline,
-@@ -844,6 +847,7 @@ static void __enqueue_entity(struct cfs_rq *cfs_rq, struct sched_entity *se)
+@@ -843,6 +846,7 @@ static void __enqueue_entity(struct cfs_rq *cfs_rq, struct sched_entity *se)
  
  static void __dequeue_entity(struct cfs_rq *cfs_rq, struct sched_entity *se)
  {
@@ -881,7 +881,7 @@ diff --git a/kernel/sched/rt.c b/kernel/sched/rt.c
  int sched_rr_timeslice = RR_TIMESLICE;
  /* More than 4 hours if BW_SHIFT equals 20. */
  static const u64 max_rt_runtime = MAX_BW;
-@@ -976,6 +978,13 @@ static int sched_rt_runtime_exceeded(struct rt_rq *rt_rq)
+@@ -975,6 +977,13 @@ static int sched_rt_runtime_exceeded(struct rt_rq *rt_rq)
  		if (likely(rt_b->rt_runtime)) {
  			rt_rq->rt_throttled = 1;
  			printk_deferred_once("sched: RT throttling activated\n");
@@ -895,7 +895,7 @@ diff --git a/kernel/sched/rt.c b/kernel/sched/rt.c
  		} else {
  			/*
  			 * In case we did anyway, make it go away,
-@@ -1546,6 +1555,12 @@ select_task_rq_rt(struct task_struct *p, int cpu, int flags)
+@@ -1545,6 +1554,12 @@ select_task_rq_rt(struct task_struct *p, int cpu, int flags)
  	struct task_struct *curr;
  	struct rq *rq;
  	bool test;
@@ -908,7 +908,7 @@ diff --git a/kernel/sched/rt.c b/kernel/sched/rt.c
  
  	/* For anything but wake ups, just return the task_cpu */
  	if (!(flags & (WF_TTWU | WF_FORK)))
-@@ -1642,6 +1657,8 @@ static void check_preempt_equal_prio(struct rq *rq, struct task_struct *p)
+@@ -1641,6 +1656,8 @@ static void check_preempt_equal_prio(struct rq *rq, struct task_struct *p)
  static int balance_rt(struct rq *rq, struct task_struct *p, struct rq_flags *rf)
  {
  	if (!on_rt_rq(&p->rt) && need_pull_rt_task(rq, p)) {
@@ -917,7 +917,7 @@ diff --git a/kernel/sched/rt.c b/kernel/sched/rt.c
  		/*
  		 * This is OK, because current is on_cpu, which avoids it being
  		 * picked for load-balance and preemption/IRQs are still
-@@ -1649,7 +1666,9 @@ static int balance_rt(struct rq *rq, struct task_struct *p, struct rq_flags *rf)
+@@ -1648,7 +1665,9 @@ static int balance_rt(struct rq *rq, struct task_struct *p, struct rq_flags *rf)
  		 * not yet started the picking loop.
  		 */
  		rq_unpin_lock(rq, rf);
@@ -928,7 +928,7 @@ diff --git a/kernel/sched/rt.c b/kernel/sched/rt.c
  		rq_repin_lock(rq, rf);
  	}
  
-@@ -1804,7 +1823,7 @@ static int pick_rt_task(struct rq *rq, struct task_struct *p, int cpu)
+@@ -1803,7 +1822,7 @@ static int pick_rt_task(struct rq *rq, struct task_struct *p, int cpu)
   * Return the highest pushable rq's task, which is suitable to be executed
   * on the CPU, NULL otherwise
   */
@@ -937,7 +937,7 @@ diff --git a/kernel/sched/rt.c b/kernel/sched/rt.c
  {
  	struct plist_head *head = &rq->rt.pushable_tasks;
  	struct task_struct *p;
-@@ -1819,6 +1838,7 @@ static struct task_struct *pick_highest_pushable_task(struct rq *rq, int cpu)
+@@ -1818,6 +1837,7 @@ static struct task_struct *pick_highest_pushable_task(struct rq *rq, int cpu)
  
  	return NULL;
  }
@@ -945,7 +945,7 @@ diff --git a/kernel/sched/rt.c b/kernel/sched/rt.c
  
  static DEFINE_PER_CPU(cpumask_var_t, local_cpu_mask);
  
-@@ -1827,7 +1847,7 @@ static int find_lowest_rq(struct task_struct *task)
+@@ -1826,7 +1846,7 @@ static int find_lowest_rq(struct task_struct *task)
  	struct sched_domain *sd;
  	struct cpumask *lowest_mask = this_cpu_cpumask_var_ptr(local_cpu_mask);
  	int this_cpu = smp_processor_id();
@@ -954,7 +954,7 @@ diff --git a/kernel/sched/rt.c b/kernel/sched/rt.c
  	int ret;
  
  	/* Make sure the mask is initialized first */
-@@ -1852,9 +1872,15 @@ static int find_lowest_rq(struct task_struct *task)
+@@ -1851,9 +1871,15 @@ static int find_lowest_rq(struct task_struct *task)
  				  task, lowest_mask);
  	}
  
@@ -970,7 +970,7 @@ diff --git a/kernel/sched/rt.c b/kernel/sched/rt.c
  	/*
  	 * At this point we have built a mask of CPUs representing the
  	 * lowest priority tasks in the system.  Now we want to elect
-@@ -2192,6 +2218,9 @@ static int rto_next_cpu(struct root_domain *rd)
+@@ -2191,6 +2217,9 @@ static int rto_next_cpu(struct root_domain *rd)
  		/* When rto_cpu is -1 this acts like cpumask_first() */
  		cpu = cpumask_next(rd->rto_cpu, rd->rto_mask);
  
@@ -1019,7 +1019,7 @@ diff --git a/kernel/sched/topology.c b/kernel/sched/topology.c
  
  DEFINE_MUTEX(sched_domains_mutex);
  
-@@ -2532,6 +2533,7 @@ build_sched_domains(const struct cpumask *cpu_map, struct sched_domain_attr *att
+@@ -2529,6 +2530,7 @@ build_sched_domains(const struct cpumask *cpu_map, struct sched_domain_attr *att
  
  	if (rq && sched_debug_verbose)
  		pr_info("root domain span: %*pbl\n", cpumask_pr_args(cpu_map));

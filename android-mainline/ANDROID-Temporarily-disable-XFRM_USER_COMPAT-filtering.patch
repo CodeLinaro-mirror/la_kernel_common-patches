@@ -32,7 +32,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 diff --git a/net/xfrm/xfrm_state.c b/net/xfrm/xfrm_state.c
 --- a/net/xfrm/xfrm_state.c
 +++ b/net/xfrm/xfrm_state.c
-@@ -2623,16 +2623,17 @@ int xfrm_user_policy(struct sock *sk, int optname, sockptr_t optval, int optlen)
+@@ -2631,16 +2631,17 @@ int xfrm_user_policy(struct sock *sk, int optname, sockptr_t optval, int optlen)
  		if (in_compat_syscall()) {
  			struct xfrm_translator *xtr = xfrm_get_translator();
  
@@ -62,7 +62,7 @@ diff --git a/net/xfrm/xfrm_state.c b/net/xfrm/xfrm_state.c
 diff --git a/net/xfrm/xfrm_user.c b/net/xfrm/xfrm_user.c
 --- a/net/xfrm/xfrm_user.c
 +++ b/net/xfrm/xfrm_user.c
-@@ -3122,16 +3122,17 @@ static int xfrm_user_rcv_msg(struct sk_buff *skb, struct nlmsghdr *nlh,
+@@ -3256,16 +3256,17 @@ static int xfrm_user_rcv_msg(struct sk_buff *skb, struct nlmsghdr *nlh,
  		if (in_compat_syscall()) {
  			struct xfrm_translator *xtr = xfrm_get_translator();
  

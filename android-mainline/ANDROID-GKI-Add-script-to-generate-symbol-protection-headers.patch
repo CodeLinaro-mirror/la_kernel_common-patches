@@ -42,7 +42,7 @@ diff --git a/kernel/.gitignore b/kernel/.gitignore
 diff --git a/kernel/module/Kconfig b/kernel/module/Kconfig
 --- a/kernel/module/Kconfig
 +++ b/kernel/module/Kconfig
-@@ -229,6 +229,19 @@ config MODULE_SIG_FORCE
+@@ -230,6 +230,19 @@ config MODULE_SIG_FORCE
  	  Reject unsigned modules or signed modules for which we don't have a
  	  key.  Without this, such modules will simply taint the kernel.
  
@@ -209,7 +209,7 @@ diff --git a/kernel/module/internal.h b/kernel/module/internal.h
 diff --git a/kernel/module/main.c b/kernel/module/main.c
 --- a/kernel/module/main.c
 +++ b/kernel/module/main.c
-@@ -1113,6 +1113,8 @@ static const struct kernel_symbol *resolve_symbol(struct module *mod,
+@@ -1115,6 +1115,8 @@ static const struct kernel_symbol *resolve_symbol(struct module *mod,
  						  const char *name,
  						  char ownername[])
  {
@@ -218,7 +218,7 @@ diff --git a/kernel/module/main.c b/kernel/module/main.c
  	struct find_symbol_arg fsa = {
  		.name	= name,
  		.gplok	= !(mod->taints & (1 << TAINT_PROPRIETARY_MODULE)),
-@@ -1149,6 +1151,24 @@ static const struct kernel_symbol *resolve_symbol(struct module *mod,
+@@ -1151,6 +1153,24 @@ static const struct kernel_symbol *resolve_symbol(struct module *mod,
  		goto getname;
  	}
  
@@ -243,7 +243,7 @@ diff --git a/kernel/module/main.c b/kernel/module/main.c
  	err = ref_module(mod, fsa.owner);
  	if (err) {
  		fsa.sym = ERR_PTR(err);
-@@ -1338,6 +1358,14 @@ static int verify_exported_symbols(struct module *mod)
+@@ -1363,6 +1383,14 @@ static int verify_exported_symbols(struct module *mod)
  				.name	= kernel_symbol_name(s),
  				.gplok	= true,
  			};
@@ -258,7 +258,7 @@ diff --git a/kernel/module/main.c b/kernel/module/main.c
  			if (find_symbol(&fsa)) {
  				pr_err("%s: exports duplicate symbol %s"
  				       " (owned by %s)\n",
-@@ -1418,9 +1446,15 @@ static int simplify_symbols(struct module *mod, const struct load_info *info)
+@@ -1443,9 +1471,15 @@ static int simplify_symbols(struct module *mod, const struct load_info *info)
  			     ignore_undef_symbol(info->hdr->e_machine, name)))
  				break;
  
@@ -277,7 +277,7 @@ diff --git a/kernel/module/main.c b/kernel/module/main.c
  			break;
  
  		default:
-@@ -2050,6 +2084,8 @@ static void module_augment_kernel_taints(struct module *mod, struct load_info *i
+@@ -2068,6 +2102,8 @@ static void module_augment_kernel_taints(struct module *mod, struct load_info *i
  			       "kernel\n", mod->name);
  		add_taint_module(mod, TAINT_UNSIGNED_MODULE, LOCKDEP_STILL_OK);
  	}

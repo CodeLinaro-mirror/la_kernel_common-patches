@@ -92,7 +92,7 @@ diff --git a/mm/cma.c b/mm/cma.c
  #include <trace/events/cma.h>
  
  #include "internal.h"
-@@ -408,17 +410,18 @@ static void cma_debug_show_areas(struct cma *cma)
+@@ -404,17 +406,18 @@ static void cma_debug_show_areas(struct cma *cma)
  }
  
  /**
@@ -117,7 +117,7 @@ diff --git a/mm/cma.c b/mm/cma.c
  {
  	unsigned long mask, offset;
  	unsigned long pfn = -1;
-@@ -428,6 +431,12 @@ struct page *cma_alloc(struct cma *cma, unsigned long count,
+@@ -424,6 +427,12 @@ struct page *cma_alloc(struct cma *cma, unsigned long count,
  	struct page *page = NULL;
  	int ret = -ENOMEM;
  	const char *name = cma ? cma->name : NULL;
@@ -130,7 +130,7 @@ diff --git a/mm/cma.c b/mm/cma.c
  
  	trace_cma_alloc_start(name, count, align);
  
-@@ -454,8 +463,29 @@ struct page *cma_alloc(struct cma *cma, unsigned long count,
+@@ -450,8 +459,29 @@ struct page *cma_alloc(struct cma *cma, unsigned long count,
  				bitmap_maxno, start, bitmap_count, mask,
  				offset);
  		if (bitmap_no >= bitmap_maxno) {
@@ -162,7 +162,7 @@ diff --git a/mm/cma.c b/mm/cma.c
  		}
  		bitmap_set(cma->bitmap, bitmap_no, bitmap_count);
  		/*
-@@ -467,8 +497,7 @@ struct page *cma_alloc(struct cma *cma, unsigned long count,
+@@ -463,8 +493,7 @@ struct page *cma_alloc(struct cma *cma, unsigned long count,
  
  		pfn = cma->base_pfn + (bitmap_no << cma->order_per_bit);
  		mutex_lock(&cma_mutex);
@@ -172,7 +172,7 @@ diff --git a/mm/cma.c b/mm/cma.c
  		mutex_unlock(&cma_mutex);
  		if (ret == 0) {
  			page = pfn_to_page(pfn);
-@@ -498,7 +527,7 @@ struct page *cma_alloc(struct cma *cma, unsigned long count,
+@@ -494,7 +523,7 @@ struct page *cma_alloc(struct cma *cma, unsigned long count,
  			page_kasan_tag_reset(nth_page(page, i));
  	}
  
@@ -181,7 +181,7 @@ diff --git a/mm/cma.c b/mm/cma.c
  		pr_err_ratelimited("%s: %s: alloc failed, req-size: %lu pages, ret: %d\n",
  				   __func__, cma->name, count, ret);
  		cma_debug_show_areas(cma);
-@@ -516,6 +545,24 @@ struct page *cma_alloc(struct cma *cma, unsigned long count,
+@@ -512,6 +541,24 @@ struct page *cma_alloc(struct cma *cma, unsigned long count,
  
  	return page;
  }
@@ -209,7 +209,7 @@ diff --git a/mm/cma.c b/mm/cma.c
 diff --git a/mm/page_alloc.c b/mm/page_alloc.c
 --- a/mm/page_alloc.c
 +++ b/mm/page_alloc.c
-@@ -6247,6 +6247,7 @@ int __alloc_contig_migrate_range(struct compact_control *cc,
+@@ -6312,6 +6312,7 @@ int __alloc_contig_migrate_range(struct compact_control *cc,
  	unsigned int nr_reclaimed;
  	unsigned long pfn = start;
  	unsigned int tries = 0;
@@ -217,7 +217,7 @@ diff --git a/mm/page_alloc.c b/mm/page_alloc.c
  	int ret = 0;
  	struct migration_target_control mtc = {
  		.nid = zone_to_nid(cc->zone),
-@@ -6257,6 +6258,9 @@ int __alloc_contig_migrate_range(struct compact_control *cc,
+@@ -6323,6 +6324,9 @@ int __alloc_contig_migrate_range(struct compact_control *cc,
  	unsigned long total_migrated = 0;
  	unsigned long total_reclaimed = 0;
  
@@ -227,7 +227,7 @@ diff --git a/mm/page_alloc.c b/mm/page_alloc.c
  	lru_cache_disable();
  
  	while (pfn < end || !list_empty(&cc->migratepages)) {
-@@ -6272,7 +6276,7 @@ int __alloc_contig_migrate_range(struct compact_control *cc,
+@@ -6338,7 +6342,7 @@ int __alloc_contig_migrate_range(struct compact_control *cc,
  				break;
  			pfn = cc->migrate_pfn;
  			tries = 0;
@@ -236,7 +236,7 @@ diff --git a/mm/page_alloc.c b/mm/page_alloc.c
  			ret = -EBUSY;
  			break;
  		}
-@@ -6347,7 +6351,11 @@ int alloc_contig_range(unsigned long start, unsigned long end,
+@@ -6416,7 +6420,11 @@ int alloc_contig_range_noprof(unsigned long start, unsigned long end,
  		.nr_migratepages = 0,
  		.order = -1,
  		.zone = page_zone(pfn_to_page(start)),
@@ -249,7 +249,7 @@ diff --git a/mm/page_alloc.c b/mm/page_alloc.c
  		.ignore_skip_hint = true,
  		.no_set_skip_hint = true,
  		.gfp_mask = current_gfp_context(gfp_mask),
-@@ -6393,7 +6401,7 @@ int alloc_contig_range(unsigned long start, unsigned long end,
+@@ -6462,7 +6470,7 @@ int alloc_contig_range_noprof(unsigned long start, unsigned long end,
  	 * -EBUSY is not accidentally used or returned to caller.
  	 */
  	ret = __alloc_contig_migrate_range(&cc, start, end, migratetype);
