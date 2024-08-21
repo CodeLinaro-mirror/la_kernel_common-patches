@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 1613e604df0c Linux v6.10-rc1
-# Matches android-mainline 4cf63363a764 ("Merge tag 'v6.10-rc1' into android-mainline")
+# Matches android-mainline aea463d82663 ("ANDROID: ashmem: Use mm_get_unmapped_area() instead of mm->get_unmapped_area()")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
