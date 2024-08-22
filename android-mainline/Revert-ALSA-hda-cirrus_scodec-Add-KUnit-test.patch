@@ -15,8 +15,8 @@ Signed-off-by: Greg Kroah-Hartman <gregkh@google.com>
 ---
  sound/pci/hda/Kconfig              |  13 -
  sound/pci/hda/Makefile             |   2 -
- sound/pci/hda/cirrus_scodec_test.c | 370 -----------------------------
- 3 files changed, 385 deletions(-)
+ sound/pci/hda/cirrus_scodec_test.c | 371 -----------------------------
+ 3 files changed, 386 deletions(-)
  delete mode 100644 sound/pci/hda/cirrus_scodec_test.c
 
 diff --git a/sound/pci/hda/Kconfig b/sound/pci/hda/Kconfig
@@ -45,14 +45,14 @@ diff --git a/sound/pci/hda/Kconfig b/sound/pci/hda/Kconfig
 diff --git a/sound/pci/hda/Makefile b/sound/pci/hda/Makefile
 --- a/sound/pci/hda/Makefile
 +++ b/sound/pci/hda/Makefile
-@@ -29,7 +29,6 @@ snd-hda-codec-hdmi-objs :=	patch_hdmi.o hda_eld.o
+@@ -29,7 +29,6 @@ snd-hda-codec-hdmi-y :=		patch_hdmi.o hda_eld.o
  
  # side codecs
- snd-hda-cirrus-scodec-objs :=		cirrus_scodec.o
--snd-hda-cirrus-scodec-test-objs :=	cirrus_scodec_test.o
- snd-hda-scodec-cs35l41-objs :=		cs35l41_hda.o cs35l41_hda_property.o
- snd-hda-scodec-cs35l41-i2c-objs :=	cs35l41_hda_i2c.o
- snd-hda-scodec-cs35l41-spi-objs :=	cs35l41_hda_spi.o
+ snd-hda-cirrus-scodec-y :=	cirrus_scodec.o
+-snd-hda-cirrus-scodec-test-y :=	cirrus_scodec_test.o
+ snd-hda-scodec-cs35l41-y :=	cs35l41_hda.o cs35l41_hda_property.o
+ snd-hda-scodec-cs35l41-i2c-y :=	cs35l41_hda_i2c.o
+ snd-hda-scodec-cs35l41-spi-y :=	cs35l41_hda_spi.o
 @@ -60,7 +59,6 @@ obj-$(CONFIG_SND_HDA_CODEC_HDMI) += snd-hda-codec-hdmi.o
  
  # side codecs
@@ -65,7 +65,7 @@ diff --git a/sound/pci/hda/cirrus_scodec_test.c b/sound/pci/hda/cirrus_scodec_te
 deleted file mode 100644
 --- a/sound/pci/hda/cirrus_scodec_test.c
 +++ /dev/null
-@@ -1,370 +0,0 @@
+@@ -1,371 +0,0 @@
 -// SPDX-License-Identifier: GPL-2.0-only
 -//
 -// KUnit test for the Cirrus side-codec library.
@@ -434,5 +434,6 @@ deleted file mode 100644
 -kunit_test_suite(cirrus_scodec_test_suite);
 -
 -MODULE_IMPORT_NS(SND_HDA_CIRRUS_SCODEC);
+-MODULE_DESCRIPTION("KUnit test for the Cirrus side-codec library");
 -MODULE_AUTHOR("Richard Fitzgerald <rf@opensource.cirrus.com>");
 -MODULE_LICENSE("GPL");

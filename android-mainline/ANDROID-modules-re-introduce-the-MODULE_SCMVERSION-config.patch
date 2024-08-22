@@ -84,7 +84,7 @@ diff --git a/include/linux/module.h b/include/linux/module.h
 diff --git a/kernel/module/Kconfig b/kernel/module/Kconfig
 --- a/kernel/module/Kconfig
 +++ b/kernel/module/Kconfig
-@@ -186,6 +186,20 @@ config MODULE_SRCVERSION_ALL
+@@ -187,6 +187,20 @@ config MODULE_SRCVERSION_ALL
  	  the version).  With this option, such a "srcversion" field
  	  will be created for all modules.  If unsure, say N.
  
@@ -108,7 +108,7 @@ diff --git a/kernel/module/Kconfig b/kernel/module/Kconfig
 diff --git a/kernel/module/main.c b/kernel/module/main.c
 --- a/kernel/module/main.c
 +++ b/kernel/module/main.c
-@@ -528,6 +528,7 @@ static struct module_attribute modinfo_##field = {                    \
+@@ -530,6 +530,7 @@ static struct module_attribute modinfo_##field = {                    \
  
  MODINFO_ATTR(version);
  MODINFO_ATTR(srcversion);
@@ -116,7 +116,7 @@ diff --git a/kernel/module/main.c b/kernel/module/main.c
  
  static struct {
  	char name[MODULE_NAME_LEN + 1];
-@@ -980,6 +981,7 @@ struct module_attribute *modinfo_attrs[] = {
+@@ -982,6 +983,7 @@ struct module_attribute *modinfo_attrs[] = {
  	&module_uevent,
  	&modinfo_version,
  	&modinfo_srcversion,

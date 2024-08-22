@@ -30,7 +30,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 diff --git a/drivers/staging/Kconfig b/drivers/staging/Kconfig
 --- a/drivers/staging/Kconfig
 +++ b/drivers/staging/Kconfig
-@@ -50,6 +50,8 @@ source "drivers/staging/nvec/Kconfig"
+@@ -48,6 +48,8 @@ source "drivers/staging/nvec/Kconfig"
  
  source "drivers/staging/media/Kconfig"
  
@@ -42,7 +42,7 @@ diff --git a/drivers/staging/Kconfig b/drivers/staging/Kconfig
 diff --git a/drivers/staging/Makefile b/drivers/staging/Makefile
 --- a/drivers/staging/Makefile
 +++ b/drivers/staging/Makefile
-@@ -15,6 +15,7 @@ obj-$(CONFIG_VME_BUS)		+= vme_user/
+@@ -14,6 +14,7 @@ obj-$(CONFIG_VME_BUS)		+= vme_user/
  obj-$(CONFIG_IIO)		+= iio/
  obj-$(CONFIG_FB_SM750)		+= sm750fb/
  obj-$(CONFIG_MFD_NVEC)		+= nvec/
@@ -471,7 +471,7 @@ new file mode 100644
 +				unsigned long len, unsigned long pgoff,
 +				unsigned long flags)
 +{
-+	return current->mm->get_unmapped_area(file, addr, len, pgoff, flags);
++	return mm_get_unmapped_area(current->mm, file, addr, len, pgoff, flags);
 +}
 +
 +static int ashmem_mmap(struct file *file, struct vm_area_struct *vma)

@@ -59,7 +59,7 @@ diff --git a/Makefile b/Makefile
  # backward compatibility
  KBUILD_EXTRA_WARN ?= $(KBUILD_ENABLE_EXTRA_GCC_CHECKS)
  
-@@ -739,11 +753,13 @@ drivers-y	:=
+@@ -746,11 +760,13 @@ drivers-y	:=
  libs-y		:= lib/
  endif # KBUILD_EXTMOD
  
@@ -73,7 +73,7 @@ diff --git a/Makefile b/Makefile
  
  CFLAGS_GCOV	:= -fprofile-arcs -ftest-coverage
  ifdef CONFIG_CC_IS_GCC
-@@ -1177,6 +1193,7 @@ targets += vmlinux.a
+@@ -1188,6 +1204,7 @@ targets += vmlinux.a
  vmlinux.a: $(KBUILD_VMLINUX_OBJS) scripts/head-object-list.txt FORCE
  	$(call if_changed,ar_vmlinux.a)
  
@@ -81,7 +81,7 @@ diff --git a/Makefile b/Makefile
  PHONY += vmlinux_o
  vmlinux_o: vmlinux.a $(KBUILD_VMLINUX_LIBS)
  	$(Q)$(MAKE) -f $(srctree)/scripts/Makefile.vmlinux_o
-@@ -1199,6 +1216,7 @@ vmlinux: private _LDFLAGS_vmlinux := $(LDFLAGS_vmlinux)
+@@ -1210,6 +1227,7 @@ vmlinux: private _LDFLAGS_vmlinux := $(LDFLAGS_vmlinux)
  vmlinux: export LDFLAGS_vmlinux = $(_LDFLAGS_vmlinux)
  vmlinux: vmlinux.o $(KBUILD_LDS) modpost
  	$(Q)$(MAKE) -f $(srctree)/scripts/Makefile.vmlinux
@@ -89,7 +89,7 @@ diff --git a/Makefile b/Makefile
  
  # The actual objects are generated when descending,
  # make sure no implicit rule kicks in
-@@ -1471,7 +1489,7 @@ endif
+@@ -1485,7 +1503,7 @@ endif
  # is an exception.
  ifdef CONFIG_DEBUG_INFO_BTF_MODULES
  KBUILD_BUILTIN := 1
@@ -98,7 +98,7 @@ diff --git a/Makefile b/Makefile
  endif
  
  modules: modules_prepare
-@@ -1883,7 +1901,7 @@ KBUILD_MODULES :=
+@@ -1898,7 +1916,7 @@ KBUILD_MODULES :=
  endif # CONFIG_MODULES
  
  PHONY += modpost
@@ -107,7 +107,7 @@ diff --git a/Makefile b/Makefile
  	 $(if $(KBUILD_MODULES), modules_check)
  	$(Q)$(MAKE) -f $(srctree)/scripts/Makefile.modpost
  
-@@ -1933,7 +1951,7 @@ endif
+@@ -1948,7 +1966,7 @@ endif
  # Error messages still appears in the original language
  PHONY += $(build-dir)
  $(build-dir): prepare
@@ -116,7 +116,7 @@ diff --git a/Makefile b/Makefile
  
  clean-dirs := $(addprefix _clean_, $(clean-dirs))
  PHONY += $(clean-dirs) clean
-@@ -1989,7 +2007,7 @@ quiet_cmd_gen_compile_commands = GEN     $@
+@@ -2004,7 +2022,7 @@ quiet_cmd_gen_compile_commands = GEN     $@
        cmd_gen_compile_commands = $(PYTHON3) $< -a $(AR) -o $@ $(filter-out $<, $(real-prereqs))
  
  $(extmod_prefix)compile_commands.json: scripts/clang-tools/gen_compile_commands.py \
@@ -128,7 +128,7 @@ diff --git a/Makefile b/Makefile
 diff --git a/arch/arm64/Makefile b/arch/arm64/Makefile
 --- a/arch/arm64/Makefile
 +++ b/arch/arm64/Makefile
-@@ -168,7 +168,10 @@ else
+@@ -175,7 +175,10 @@ else
  KBUILD_IMAGE	:= $(boot)/vmlinuz.efi
  endif
  
@@ -142,7 +142,7 @@ diff --git a/arch/arm64/Makefile b/arch/arm64/Makefile
 diff --git a/arch/x86/Makefile b/arch/x86/Makefile
 --- a/arch/x86/Makefile
 +++ b/arch/x86/Makefile
-@@ -269,8 +269,11 @@ BOOT_TARGETS = bzdisk fdimage fdimage144 fdimage288 hdimage isoimage
+@@ -289,8 +289,11 @@ BOOT_TARGETS = bzdisk fdimage fdimage144 fdimage288 hdimage isoimage
  
  PHONY += bzImage $(BOOT_TARGETS)
  
@@ -166,7 +166,7 @@ diff --git a/scripts/Makefile.modfinal b/scripts/Makefile.modfinal
  # find all modules listed in modules.order
  modules := $(call read-file, $(MODORDER))
  
-@@ -36,11 +38,11 @@ quiet_cmd_ld_ko_o = LD [M]  $@
+@@ -38,11 +40,11 @@ quiet_cmd_ld_ko_o = LD [M]  $@
  
  quiet_cmd_btf_ko = BTF [M] $@
        cmd_btf_ko = 							\
@@ -182,7 +182,7 @@ diff --git a/scripts/Makefile.modfinal b/scripts/Makefile.modfinal
  	fi;
  
  # Same as newer-prereqs, but allows to exclude specified extra dependencies
-@@ -52,8 +54,8 @@ if_changed_except = $(if $(call newer_prereqs_except,$(2))$(cmd-check),      \
+@@ -54,8 +56,8 @@ if_changed_except = $(if $(call newer_prereqs_except,$(2))$(cmd-check),      \
  	printf '%s\n' 'savedcmd_$@ := $(make-cmd)' > $(dot-target).cmd, @:)
  
  # Re-generate module BTFs if either module's .ko or vmlinux changed

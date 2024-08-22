@@ -191,7 +191,7 @@ diff --git a/kernel/fork.c b/kernel/fork.c
 diff --git a/kernel/irq/irqdesc.c b/kernel/irq/irqdesc.c
 --- a/kernel/irq/irqdesc.c
 +++ b/kernel/irq/irqdesc.c
-@@ -425,9 +425,7 @@ struct irq_desc *irq_to_desc(unsigned int irq)
+@@ -428,9 +428,7 @@ struct irq_desc *irq_to_desc(unsigned int irq)
  {
  	return mtree_load(&sparse_irqs, irq);
  }
@@ -201,7 +201,7 @@ diff --git a/kernel/irq/irqdesc.c b/kernel/irq/irqdesc.c
  
  void irq_lock_sparse(void)
  {
-@@ -964,6 +962,7 @@ unsigned int kstat_irqs_cpu(unsigned int irq, int cpu)
+@@ -967,6 +965,7 @@ unsigned int kstat_irqs_cpu(unsigned int irq, int cpu)
  
  	return desc && desc->kstat_irqs ? per_cpu(desc->kstat_irqs->cnt, cpu) : 0;
  }
@@ -209,7 +209,7 @@ diff --git a/kernel/irq/irqdesc.c b/kernel/irq/irqdesc.c
  
  unsigned int kstat_irqs_desc(struct irq_desc *desc, const struct cpumask *cpumask)
  {
-@@ -1047,3 +1046,4 @@ void __irq_set_lockdep_class(unsigned int irq, struct lock_class_key *lock_class
+@@ -1050,3 +1049,4 @@ void __irq_set_lockdep_class(unsigned int irq, struct lock_class_key *lock_class
  }
  EXPORT_SYMBOL_GPL(__irq_set_lockdep_class);
  #endif
@@ -258,7 +258,7 @@ diff --git a/kernel/pid.c b/kernel/pid.c
 diff --git a/kernel/printk/printk.c b/kernel/printk/printk.c
 --- a/kernel/printk/printk.c
 +++ b/kernel/printk/printk.c
-@@ -3991,6 +3991,7 @@ int _printk_deferred(const char *fmt, ...)
+@@ -4018,6 +4018,7 @@ int _printk_deferred(const char *fmt, ...)
  
  	return r;
  }
