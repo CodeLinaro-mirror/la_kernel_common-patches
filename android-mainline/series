@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream b850dc206a57 Linux v6.9-3117-gb850dc206a57
-# Matches android-mainline ce34673afaee ("ANDROID: Specify llvm-cov path to create-tracefile.py")
+# Matches android-mainline 2c597ee562fa ("UPSTREAM: tcp: tweak tcp_sock_write_txrx size assertion")
 # Status: Untested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -62,6 +62,7 @@ UPSTREAM-scsi-ufs-core-fold-ufshcd_clear_keyslot-into-its-caller.patch
 UPSTREAM-scsi-ufs-core-Add-UFSHCD_QUIRK_BROKEN_CRYPTO_ENABLE.patch
 BACKPORT-scsi-ufs-core-Add-fill_crypto_prdt-variant-op.patch
 UPSTREAM-scsi-ufs-core-Add-UFSHCD_QUIRK_KEYS_IN_PRDT.patch
+UPSTREAM-tcp-tweak-tcp_sock_write_txrx-size-assertion.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 ANDROID-binder-fold-common-setup-of-node_prio.patch
