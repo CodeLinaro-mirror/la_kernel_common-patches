@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 1613e604df0c Linux v6.10-rc1
-# Matches android-mainline aea463d82663 ("ANDROID: ashmem: Use mm_get_unmapped_area() instead of mm->get_unmapped_area()")
+# Applies onto upstream 0c3836482481 Linux v6.10
+# Matches android-mainline a107a9fc3ad4 ("Merge tag 'v6.10' into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -31,23 +31,14 @@ FROMLIST-fs-select-mark-do_select-noinline_for_stack.patch
 UPSTREAM-cpuidle-dt-Push-RCU-idle-into-driver.patch
 FROMLIST-kheaders-dereferences-the-source-tree.patch
 FROMLIST-rust-add-flags-for-shadow-call-stack-sanitizer.patch
-FROMGIT-kheaders-explicitly-define-file-modes-for-archived-headers.patch
-UPSTREAM-selftests-futex-don-t-pass-a-const-char-to-asprintf-3.patch
 FROMLIST-selftests-timers-Guard-LONG_MAX-LONG_MIN-defines.patch
-FROMLIST-selftests-vDSO-fix-clang-build-errors-and-warnings.patch
-UPSTREAM-net-usb-ax88179_178a-improve-reset-check.patch
 FIXME-android_rvh_update_thermal_stats-is-no-longer-used.patch
-UPSTREAM-spi-Don-t-mark-message-DMA-mapped-when-no-transfer-in-it-is.patch
-UPSTREAM-spi-Assign-dummy-scatterlist-to-unidirectional-transfers.patch
-UPSTREAM-rtnetlink-make-the-split-NLM_DONE-handling-generic.patch
 UPSTREAM-scsi-ufs-core-Add-UFSHCD_QUIRK_CUSTOM_CRYPTO_PROFILE.patch
 UPSTREAM-scsi-ufs-core-fold-ufshcd_clear_keyslot-into-its-caller.patch
 UPSTREAM-scsi-ufs-core-Add-UFSHCD_QUIRK_BROKEN_CRYPTO_ENABLE.patch
 BACKPORT-scsi-ufs-core-Add-fill_crypto_prdt-variant-op.patch
 UPSTREAM-scsi-ufs-core-Add-UFSHCD_QUIRK_KEYS_IN_PRDT.patch
-UPSTREAM-erofs-fix-possible-memory-leak-in-z_erofs_gbuf_exit.patch
 UPSTREAM-erofs-fix-race-in-z_erofs_get_gbuf.patch
-UPSTREAM-ipv6-bring-NLM_DONE-out-to-a-separate-recv-again.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 ANDROID-binder-fold-common-setup-of-node_prio.patch

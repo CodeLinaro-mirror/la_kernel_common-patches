@@ -32,7 +32,7 @@ diff --git a/Documentation/kbuild/modules.rst b/Documentation/kbuild/modules.rst
  	   --- 5.1 INSTALL_MOD_PATH
  	   --- 5.2 INSTALL_MOD_DIR
 @@ -131,6 +132,10 @@ executed to make module versioning work.
- 		/lib/modules/<kernel_release>/extra/, but a prefix may
+ 		/lib/modules/<kernel_release>/updates/, but a prefix may
  		be added with INSTALL_MOD_PATH (discussed in section 5).
  
 +	headers_install
