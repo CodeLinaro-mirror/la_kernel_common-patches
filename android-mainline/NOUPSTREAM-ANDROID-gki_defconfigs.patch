@@ -24,13 +24,13 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  arch/arm64/configs/amlogic_gki.fragment | 142 +++++
  arch/arm64/configs/crashdump_defconfig  |  81 +++
  arch/arm64/configs/db845c_gki.fragment  | 353 ++++++++++++
- arch/arm64/configs/gki_defconfig        | 719 ++++++++++++++++++++++++
+ arch/arm64/configs/gki_defconfig        | 734 ++++++++++++++++++++++++
  arch/arm64/configs/microdroid_defconfig | 216 +++++++
  arch/arm64/configs/rockpi4_gki.fragment |  84 +++
  arch/x86/configs/crashdump_defconfig    |  87 +++
- arch/x86/configs/gki_defconfig          | 667 ++++++++++++++++++++++
+ arch/x86/configs/gki_defconfig          | 680 ++++++++++++++++++++++
  arch/x86/configs/microdroid_defconfig   | 290 ++++++++++
- 9 files changed, 2639 insertions(+)
+ 9 files changed, 2667 insertions(+)
  create mode 100644 arch/arm64/configs/amlogic_gki.fragment
  create mode 100644 arch/arm64/configs/crashdump_defconfig
  create mode 100644 arch/arm64/configs/db845c_gki.fragment
@@ -636,10 +636,11 @@ diff --git a/arch/arm64/configs/gki_defconfig b/arch/arm64/configs/gki_defconfig
 new file mode 100644
 --- /dev/null
 +++ b/arch/arm64/configs/gki_defconfig
-@@ -0,0 +1,719 @@
+@@ -0,0 +1,734 @@
 +CONFIG_UAPI_HEADER_TEST=y
 +CONFIG_LOCALVERSION="-4k"
 +CONFIG_AUDIT=y
++CONFIG_TIME_KUNIT_TEST=m
 +CONFIG_NO_HZ=y
 +CONFIG_HIGH_RES_TIMERS=y
 +CONFIG_BPF_SYSCALL=y
@@ -917,6 +918,7 @@ new file mode 100644
 +CONFIG_RFKILL=m
 +CONFIG_NET_9P=m
 +CONFIG_NFC=m
++CONFIG_NETDEV_ADDR_LIST_TEST=m
 +CONFIG_PCI=y
 +CONFIG_PCIEPORTBUS=y
 +CONFIG_PCIEAER=y
@@ -929,6 +931,7 @@ new file mode 100644
 +CONFIG_PCI_ENDPOINT=y
 +CONFIG_FW_LOADER_USER_HELPER=y
 +# CONFIG_FW_CACHE is not set
++CONFIG_REGMAP_KUNIT=m
 +# CONFIG_SUN50I_DE2_BUS is not set
 +# CONFIG_SUNXI_RSB is not set
 +CONFIG_ARM_SCMI_PROTOCOL=y
@@ -1000,6 +1003,7 @@ new file mode 100644
 +CONFIG_WWAN=m
 +# CONFIG_WWAN_DEBUGFS is not set
 +CONFIG_INPUT_EVDEV=y
++CONFIG_INPUT_KUNIT_TEST=m
 +CONFIG_KEYBOARD_GPIO=y
 +# CONFIG_MOUSE_PS2 is not set
 +CONFIG_INPUT_JOYSTICK=y
@@ -1097,6 +1101,8 @@ new file mode 100644
 +# CONFIG_SND_DRIVERS is not set
 +CONFIG_SND_USB_AUDIO=y
 +CONFIG_SND_SOC=y
++CONFIG_SND_SOC_TOPOLOGY_KUNIT_TEST=m
++CONFIG_SND_SOC_UTILS_KUNIT_TEST=m
 +CONFIG_HID_BATTERY_STRENGTH=y
 +CONFIG_HIDRAW=y
 +CONFIG_UHID=y
@@ -1120,6 +1126,7 @@ new file mode 100644
 +CONFIG_HID_STEAM=y
 +CONFIG_HID_WACOM=y
 +CONFIG_HID_WIIMOTE=y
++CONFIG_HID_KUNIT_TEST=m
 +CONFIG_USB_HIDDEV=y
 +CONFIG_USB_ANNOUNCE_NEW_DEVICES=y
 +CONFIG_USB_OTG=y
@@ -1172,6 +1179,7 @@ new file mode 100644
 +CONFIG_LEDS_TRIGGER_TRANSIENT=y
 +CONFIG_EDAC=y
 +CONFIG_RTC_CLASS=y
++CONFIG_RTC_LIB_KUNIT_TEST=m
 +CONFIG_RTC_DRV_PL030=y
 +CONFIG_RTC_DRV_PL031=y
 +CONFIG_DMABUF_HEAPS=y
@@ -1181,6 +1189,8 @@ new file mode 100644
 +CONFIG_ASHMEM=y
 +CONFIG_COMMON_CLK_SCPI=y
 +# CONFIG_SUNXI_CCU is not set
++CONFIG_CLK_KUNIT_TEST=m
++CONFIG_CLK_GATE_KUNIT_TEST=m
 +CONFIG_HWSPINLOCK=y
 +# CONFIG_SUN50I_ERRATUM_UNKNOWN1 is not set
 +CONFIG_MAILBOX=y
@@ -1199,6 +1209,7 @@ new file mode 100644
 +CONFIG_IIO=y
 +CONFIG_IIO_BUFFER=y
 +CONFIG_IIO_TRIGGER=y
++CONFIG_IIO_FORMAT_KUNIT_TEST=m
 +CONFIG_PWM=y
 +CONFIG_POWERCAP=y
 +CONFIG_IDLE_INJECT=y
@@ -1211,6 +1222,7 @@ new file mode 100644
 +CONFIG_EXT4_FS=y
 +CONFIG_EXT4_FS_POSIX_ACL=y
 +CONFIG_EXT4_FS_SECURITY=y
++CONFIG_EXT4_KUNIT_TESTS=m
 +CONFIG_F2FS_FS=y
 +CONFIG_F2FS_FS_SECURITY=y
 +CONFIG_F2FS_FS_COMPRESSION=y
@@ -1227,6 +1239,7 @@ new file mode 100644
 +CONFIG_INCREMENTAL_FS=y
 +CONFIG_MSDOS_FS=y
 +CONFIG_VFAT_FS=y
++CONFIG_FAT_KUNIT_TEST=m
 +CONFIG_EXFAT_FS=y
 +CONFIG_TMPFS=y
 +# CONFIG_EFIVAR_FS is not set
@@ -1352,8 +1365,10 @@ new file mode 100644
 +CONFIG_PROVE_LOCKING=y
 +CONFIG_HIST_TRIGGERS=y
 +CONFIG_PID_IN_CONTEXTIDR=y
-+CONFIG_KUNIT=y
++CONFIG_KUNIT=m
 +CONFIG_KUNIT_DEBUGFS=y
++CONFIG_KUNIT_TEST=m
++CONFIG_KUNIT_EXAMPLE_TEST=m
 +# CONFIG_KUNIT_DEFAULT_ENABLED is not set
 +# CONFIG_RUNTIME_TESTING_MENU is not set
 diff --git a/arch/arm64/configs/microdroid_defconfig b/arch/arm64/configs/microdroid_defconfig
@@ -1762,10 +1777,11 @@ diff --git a/arch/x86/configs/gki_defconfig b/arch/x86/configs/gki_defconfig
 new file mode 100644
 --- /dev/null
 +++ b/arch/x86/configs/gki_defconfig
-@@ -0,0 +1,667 @@
+@@ -0,0 +1,680 @@
 +CONFIG_UAPI_HEADER_TEST=y
 +CONFIG_KERNEL_LZ4=y
 +CONFIG_AUDIT=y
++CONFIG_TIME_KUNIT_TEST=m
 +CONFIG_NO_HZ=y
 +CONFIG_HIGH_RES_TIMERS=y
 +CONFIG_BPF_SYSCALL=y
@@ -2038,6 +2054,7 @@ new file mode 100644
 +CONFIG_RFKILL=m
 +CONFIG_NET_9P=m
 +CONFIG_NFC=m
++CONFIG_NETDEV_ADDR_LIST_TEST=m
 +CONFIG_PCI=y
 +CONFIG_PCIEPORTBUS=y
 +CONFIG_HOTPLUG_PCI_PCIE=y
@@ -2049,6 +2066,7 @@ new file mode 100644
 +CONFIG_PCI_ENDPOINT=y
 +CONFIG_FW_LOADER_USER_HELPER=y
 +# CONFIG_FW_CACHE is not set
++CONFIG_REGMAP_KUNIT=m
 +CONFIG_GNSS=y
 +CONFIG_OF=y
 +CONFIG_ZRAM=m
@@ -2116,6 +2134,7 @@ new file mode 100644
 +CONFIG_WWAN=m
 +# CONFIG_WWAN_DEBUGFS is not set
 +CONFIG_INPUT_EVDEV=y
++CONFIG_INPUT_KUNIT_TEST=m
 +CONFIG_KEYBOARD_GPIO=y
 +# CONFIG_MOUSE_PS2 is not set
 +CONFIG_INPUT_JOYSTICK=y
@@ -2193,6 +2212,8 @@ new file mode 100644
 +# CONFIG_SND_DRIVERS is not set
 +CONFIG_SND_USB_AUDIO=y
 +CONFIG_SND_SOC=y
++CONFIG_SND_SOC_TOPOLOGY_KUNIT_TEST=m
++CONFIG_SND_SOC_UTILS_KUNIT_TEST=m
 +CONFIG_HID_BATTERY_STRENGTH=y
 +CONFIG_HIDRAW=y
 +CONFIG_UHID=y
@@ -2216,6 +2237,7 @@ new file mode 100644
 +CONFIG_HID_STEAM=y
 +CONFIG_HID_WACOM=y
 +CONFIG_HID_WIIMOTE=y
++CONFIG_HID_KUNIT_TEST=m
 +CONFIG_USB_HIDDEV=y
 +CONFIG_USB_ANNOUNCE_NEW_DEVICES=y
 +CONFIG_USB_MON=m
@@ -2267,6 +2289,7 @@ new file mode 100644
 +CONFIG_EDAC=y
 +CONFIG_RTC_CLASS=y
 +# CONFIG_RTC_HCTOSYS is not set
++CONFIG_RTC_LIB_KUNIT_TEST=m
 +CONFIG_DMABUF_HEAPS=y
 +CONFIG_UIO=y
 +CONFIG_VHOST_VSOCK=y
@@ -2279,6 +2302,7 @@ new file mode 100644
 +CONFIG_IIO=y
 +CONFIG_IIO_BUFFER=y
 +CONFIG_IIO_TRIGGER=y
++CONFIG_IIO_FORMAT_KUNIT_TEST=m
 +CONFIG_POWERCAP=y
 +CONFIG_IDLE_INJECT=y
 +CONFIG_ANDROID_BINDER_IPC=y
@@ -2289,6 +2313,7 @@ new file mode 100644
 +CONFIG_EXT4_FS=y
 +CONFIG_EXT4_FS_POSIX_ACL=y
 +CONFIG_EXT4_FS_SECURITY=y
++CONFIG_EXT4_KUNIT_TESTS=m
 +CONFIG_F2FS_FS=y
 +CONFIG_F2FS_FS_SECURITY=y
 +CONFIG_F2FS_FS_COMPRESSION=y
@@ -2305,6 +2330,7 @@ new file mode 100644
 +CONFIG_INCREMENTAL_FS=y
 +CONFIG_MSDOS_FS=y
 +CONFIG_VFAT_FS=y
++CONFIG_FAT_KUNIT_TEST=m
 +CONFIG_EXFAT_FS=y
 +CONFIG_TMPFS=y
 +CONFIG_TMPFS_POSIX_ACL=y
@@ -2427,8 +2453,10 @@ new file mode 100644
 +CONFIG_PROVE_LOCKING=y
 +CONFIG_HIST_TRIGGERS=y
 +CONFIG_UNWINDER_FRAME_POINTER=y
-+CONFIG_KUNIT=y
++CONFIG_KUNIT=m
 +CONFIG_KUNIT_DEBUGFS=y
++CONFIG_KUNIT_TEST=m
++CONFIG_KUNIT_EXAMPLE_TEST=m
 +# CONFIG_KUNIT_DEFAULT_ENABLED is not set
 diff --git a/arch/x86/configs/microdroid_defconfig b/arch/x86/configs/microdroid_defconfig
 new file mode 100644

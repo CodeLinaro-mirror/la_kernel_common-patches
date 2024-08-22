@@ -28,9 +28,9 @@ Signed-off-by: Eric Biggers <ebiggers@google.com>
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  drivers/android/vendor_hooks.c |  4 +++
- drivers/ufs/core/ufshcd.c      | 30 +++++++++++++++--
+ drivers/ufs/core/ufshcd.c      | 26 ++++++++++++++-
  include/trace/hooks/ufshcd.h   | 60 ++++++++++++++++++++++++++++++++++
- 3 files changed, 92 insertions(+), 2 deletions(-)
+ 3 files changed, 89 insertions(+), 1 deletion(-)
  create mode 100644 include/trace/hooks/ufshcd.h
 
 diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
@@ -86,7 +86,7 @@ diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
  	ufshcd_add_command_trace(hba, task_tag, UFS_CMD_SEND);
  	if (lrbp->cmd)
  		ufshcd_clk_scaling_start_busy(hba);
-@@ -2630,13 +2638,16 @@ static int ufshcd_map_sg(struct ufs_hba *hba, struct ufshcd_lrb *lrbp)
+@@ -2630,6 +2638,7 @@ static int ufshcd_map_sg(struct ufs_hba *hba, struct ufshcd_lrb *lrbp)
  {
  	struct scsi_cmnd *cmd = lrbp->cmd;
  	int sg_segments = scsi_dma_map(cmd);
@@ -94,17 +94,7 @@ diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
  
  	if (sg_segments < 0)
  		return sg_segments;
- 
- 	ufshcd_sgl_to_prdt(hba, lrbp, sg_segments, scsi_sglist(cmd));
- 
--	return 0;
-+	err = 0;
-+	trace_android_vh_ufs_fill_prdt(hba, lrbp, sg_segments, &err);
-+	return err;
- }
- 
- /**
-@@ -2987,6 +2998,14 @@ static int ufshcd_queuecommand(struct Scsi_Host *host, struct scsi_cmnd *cmd)
+@@ -2996,6 +3005,14 @@ static int ufshcd_queuecommand(struct Scsi_Host *host, struct scsi_cmnd *cmd)
  
  	ufshcd_prepare_lrbp_crypto(scsi_cmd_to_rq(cmd), lrbp);
  
@@ -119,7 +109,7 @@ diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
  	lrbp->req_abort_skip = false;
  
  	ufshcd_comp_scsi_upiu(hba, lrbp);
-@@ -5175,6 +5194,8 @@ static int ufshcd_slave_alloc(struct scsi_device *sdev)
+@@ -5184,6 +5201,8 @@ static int ufshcd_slave_alloc(struct scsi_device *sdev)
  
  	ufshcd_setup_links(hba, sdev);
  
@@ -128,7 +118,7 @@ diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
  	return 0;
  }
  
-@@ -5496,6 +5517,7 @@ void ufshcd_compl_one_cqe(struct ufs_hba *hba, int task_tag,
+@@ -5505,6 +5524,7 @@ void ufshcd_compl_one_cqe(struct ufs_hba *hba, int task_tag,
  	lrbp->compl_time_stamp = ktime_get();
  	cmd = lrbp->cmd;
  	if (cmd) {
@@ -136,7 +126,7 @@ diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
  		if (unlikely(ufshcd_should_inform_monitor(hba, lrbp)))
  			ufshcd_update_monitor(hba, lrbp);
  		ufshcd_add_command_trace(hba, task_tag, UFS_CMD_COMP);
-@@ -5504,6 +5526,7 @@ void ufshcd_compl_one_cqe(struct ufs_hba *hba, int task_tag,
+@@ -5513,6 +5533,7 @@ void ufshcd_compl_one_cqe(struct ufs_hba *hba, int task_tag,
  		/* Do not touch lrbp after scsi done */
  		scsi_done(cmd);
  	} else if (hba->dev_cmd.complete) {
@@ -144,7 +134,7 @@ diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
  		if (cqe) {
  			ocs = le32_to_cpu(cqe->status) & MASK_OCS;
  			lrbp->utr_descriptor_ptr->header.ocs = ocs;
-@@ -6808,6 +6831,8 @@ static irqreturn_t ufshcd_check_errors(struct ufs_hba *hba, u32 intr_status)
+@@ -6817,6 +6838,8 @@ static irqreturn_t ufshcd_check_errors(struct ufs_hba *hba, u32 intr_status)
  		queue_eh_work = true;
  	}
  
@@ -153,7 +143,7 @@ diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
  	if (queue_eh_work) {
  		/*
  		 * update the transfer error masks to sticky bits, let's do this
-@@ -10524,7 +10549,8 @@ int ufshcd_init(struct ufs_hba *hba, void __iomem *mmio_base, unsigned int irq)
+@@ -10533,7 +10556,8 @@ int ufshcd_init(struct ufs_hba *hba, void __iomem *mmio_base, unsigned int irq)
  	ufshcd_set_ufs_dev_active(hba);
  
  	async_schedule(ufshcd_async_scan, hba);

@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream b850dc206a57 Linux v6.9-3117-gb850dc206a57
-# Matches android-mainline 90d6c90cef93 ("UPSTREAM: ipv6: bring NLM_DONE out to a separate recv() again")
+# Matches android-mainline ce34673afaee ("ANDROID: Specify llvm-cov path to create-tracefile.py")
 # Status: Untested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -57,6 +57,11 @@ UPSTREAM-selftest-af_unix-Test-GC-for-SCM_RIGHTS.patch
 UPSTREAM-af_unix-Fix-garbage-collection-of-embryos-carrying-OOB-with-SCM_RIGHTS.patch
 UPSTREAM-rtnetlink-make-the-split-NLM_DONE-handling-generic.patch
 UPSTREAM-ipv6-bring-NLM_DONE-out-to-a-separate-recv-again.patch
+UPSTREAM-scsi-ufs-core-Add-UFSHCD_QUIRK_CUSTOM_CRYPTO_PROFILE.patch
+UPSTREAM-scsi-ufs-core-fold-ufshcd_clear_keyslot-into-its-caller.patch
+UPSTREAM-scsi-ufs-core-Add-UFSHCD_QUIRK_BROKEN_CRYPTO_ENABLE.patch
+BACKPORT-scsi-ufs-core-Add-fill_crypto_prdt-variant-op.patch
+UPSTREAM-scsi-ufs-core-Add-UFSHCD_QUIRK_KEYS_IN_PRDT.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 ANDROID-binder-fold-common-setup-of-node_prio.patch
@@ -127,10 +132,6 @@ ANDROID-tty-hvc_dcc-Add-parameter-to-enable-DCC.patch
 ANDROID-Add-more-hvc-devices-for-virtio-console.patch
 _____ANNOTATION-graphics-changes_____.patch
 ANDROID-Allow-DRM_IOCTL_MODE_-_DUMB-for-render-clients.patch
-_____ANNOTATION-UFS-driver-changes_____.patch
-ANDROID-scsi-ufs-allow-overriding-the-blk_crypto_profile.patch
-ANDROID-scsi-ufs-add-UFSHCD_ANDROID_QUIRK_BROKEN_CRYPTO_ENABLE.patch
-ANDROID-scsi-ufs-add-UFSHCD_ANDROID_QUIRK_KEYS_IN_PRDT.patch
 _____ANNOTATION-block-changes_____.patch
 ANDROID-block-add-basic-hardware-wrapped-key-support.patch
 ANDROID-fscrypt-add-support-for-hardware-wrapped-keys.patch
