@@ -7,17 +7,18 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 Change-Id: Ic155709fbf07ec0575fa2fa954ee199e63051a97
 ---
  tools/testing/android/bin/acloudb.sh          |  43 ++
- tools/testing/android/bin/create-tracefile.py | 442 ++++++++++++++++++
- tools/testing/android/bin/kselftest.sh        | 213 +++++++++
- tools/testing/android/bin/kunit.sh            | 197 ++++++++
+ tools/testing/android/bin/create-tracefile.py | 496 ++++++++++++++++++
+ tools/testing/android/bin/kselftest.sh        | 217 ++++++++
+ tools/testing/android/bin/kunit.sh            | 203 +++++++
  tools/testing/android/coverage_howto.md       |  98 ++++
- tools/testing/kunit/android/README            |  87 ++++
+ tools/testing/kunit/android/README            | 103 ++++
  .../android/tradefed_configs/config_arm64.xml |  37 ++
  .../tradefed_configs/config_x86_64.xml        |  34 ++
  .../kunit/configs/android/kunit_clk_defconfig |   3 +
  .../kunit/configs/android/kunit_defconfig     |  37 ++
- .../testing/selftests/android/config_arm.xml  |  82 ++++
- .../selftests/android/config_arm64.xml        |  82 ++++
+ tools/testing/selftests/android/README        |  18 +
+ .../testing/selftests/android/config_arm.xml  |  82 +++
+ .../selftests/android/config_arm64.xml        |  82 +++
  .../testing/selftests/android/config_x86.xml  |  88 ++++
  .../selftests/android/config_x86_64.xml       |  88 ++++
  .../filesystems/binderfs/binderfs_test.c      |  10 +
@@ -26,7 +27,7 @@ Change-Id: Ic155709fbf07ec0575fa2fa954ee199e63051a97
  .../futex/functional/futex_wait_wouldblock.c  |  13 +-
  tools/testing/selftests/net/psock_tpacket.c   |   2 +
  tools/testing/selftests/rtc/rtctest.c         |   2 +
- 20 files changed, 1568 insertions(+), 7 deletions(-)
+ 21 files changed, 1666 insertions(+), 7 deletions(-)
  create mode 100755 tools/testing/android/bin/acloudb.sh
  create mode 100755 tools/testing/android/bin/create-tracefile.py
  create mode 100755 tools/testing/android/bin/kselftest.sh
@@ -37,6 +38,7 @@ Change-Id: Ic155709fbf07ec0575fa2fa954ee199e63051a97
  create mode 100644 tools/testing/kunit/android/tradefed_configs/config_x86_64.xml
  create mode 100644 tools/testing/kunit/configs/android/kunit_clk_defconfig
  create mode 100644 tools/testing/kunit/configs/android/kunit_defconfig
+ create mode 100644 tools/testing/selftests/android/README
  create mode 100644 tools/testing/selftests/android/config_arm.xml
  create mode 100644 tools/testing/selftests/android/config_arm64.xml
  create mode 100644 tools/testing/selftests/android/config_x86.xml
@@ -94,7 +96,7 @@ diff --git a/tools/testing/android/bin/create-tracefile.py b/tools/testing/andro
 new file mode 100755
 --- /dev/null
 +++ b/tools/testing/android/bin/create-tracefile.py
-@@ -0,0 +1,442 @@
+@@ -0,0 +1,496 @@
 +#!/usr/bin/python3
 +# SPDX-License-Identifier: GPL-2.0
 +# Copyright (C) 2024 The Android Open Source Project
@@ -114,6 +116,7 @@ new file mode 100755
 +"""This utility generates a single lcov tracefile from a gcov tar file."""
 +
 +import argparse
++import collections
 +import fnmatch
 +import glob
 +import json
@@ -320,8 +323,22 @@ new file mode 100755
 +) -> None:
 +  """Reads 'to' and 'from' fields from a JSON file and updates a multimap.
 +
++  'from' refers to a bazel sandbox directory.
++  'to' refers to the output directory of gcno files.
 +  The multimap is implemented as a dictionary of lists allowing multiple 'to'
 +  values for each 'from' key.
++
++  Sample input:
++  [
++    {
++      "from": "/sandbox/1/execroot/_main/out/android-mainline/common",
++      "to": "bazel-out/k8-fastbuild/bin/common/kernel_x86_64/kernel_x86_64_gcno"
++    },
++    {
++      "from": "/sandbox/2/execroot/_main/out/android-mainline/common",
++      "to": "bazel-out/k8-fastbuild/bin/common-modules/virtual-device/virtual_device_x86_64/virtual_device_x86_64_gcno"
++    }
++  ]
 +
 +  Args:
 +    json_file: The path to the JSON file.
@@ -354,6 +371,29 @@ new file mode 100755
 +  for filepath in glob.iglob(pattern, recursive=False):
 +    logging.info("Reading %s", filepath)
 +    update_multimap_from_json(filepath, base_dir, result_multimap)
++  return result_multimap
++
++
++def read_gcno_dir(gcno_dir: str,
++                  result_multimap: collections.defaultdict) -> None:
++  """Read a directory containing gcno_mapping and gcno files."""
++  pattern = os.path.join(gcno_dir, "gcno_mapping.*.json")
++  multimap = {}
++  for filepath in glob.iglob(pattern):
++    logging.info("Reading %s", filepath)
++    update_multimap_from_json(filepath, gcno_dir, multimap)
++  if not multimap:
++    logging.error("No gcno_mapping in %s", gcno_dir)
++
++  to_value = append_slash(os.path.abspath(gcno_dir))
++  for from_value in multimap:
++    result_multimap[from_value].append(to_value)
++
++
++def read_gcno_dirs(gcno_dirs: list) -> collections.defaultdict:
++  result_multimap = collections.defaultdict(list)
++  for gcno_dir in gcno_dirs:
++    read_gcno_dir(gcno_dir, result_multimap)
 +  return result_multimap
 +
 +
@@ -473,6 +513,14 @@ new file mode 100755
 +      ),
 +  )
 +  arg_parser.add_argument(
++      "--gcno-dir",
++      dest="gcno_dirs",
++      action="append",
++      default=[],
++      required=False,
++      help="Path to an extracted .gcno.tar.gz"
++  )
++  arg_parser.add_argument(
 +      "--llvm-cov",
 +      required=False,
 +      help="Path to llvm-cov",
@@ -503,11 +551,19 @@ new file mode 100755
 +    logging.error("%s is not a file.", args.llvm_cov)
 +    sys.exit(-1)
 +
++  for gcno_dir in args.gcno_dirs:
++    if not os.path.isdir(gcno_dir):
++      logging.error("%s is not a directory.", gcno_dir)
++      sys.exit(-1)
++
 +  config = build_config(args.llvm_cov)
 +
-+  gcno_mappings = read_gcno_mapping_files(
-+      config["output_dir"], config["repo_dir"]
-+  )
++  if args.gcno_dirs:
++    gcno_mappings = read_gcno_dirs(args.gcno_dirs)
++  else:
++    gcno_mappings = read_gcno_mapping_files(
++        config["output_dir"], config["repo_dir"]
++    )
 +
 +  if not gcno_mappings:
 +    logging.error(
@@ -541,7 +597,7 @@ diff --git a/tools/testing/android/bin/kselftest.sh b/tools/testing/android/bin/
 new file mode 100755
 --- /dev/null
 +++ b/tools/testing/android/bin/kselftest.sh
-@@ -0,0 +1,213 @@
+@@ -0,0 +1,217 @@
 +#!/usr/bin/env bash
 +# SPDX-License-Identifier: GPL-2.0
 +
@@ -556,14 +612,18 @@ new file mode 100755
 +print_help() {
 +    echo "Usage: $0 [OPTIONS]"
 +    echo ""
-+    echo "This script builds kernel, launches cvd and runs selftests on it."
++    echo "This script runs Selftests on an Android device."
++    echo "Please run the script with full path common/tools/testing/android/bin/."
++    echo "Building kernel and launching virtual device are enabled by default;"
++    echo "use options to skip the workflow."
++    echo ""
 +    echo "Available options:"
 +    echo "  --skip-kernel-build   Skip the kernel building step"
 +    echo "  --skip-cvd-launch     Skip the CVD launch step"
 +    echo "  --skip-cvd-kill       Do not kill CVD launched by running this script"
 +    echo "  -d, --dist-dir=DIR    The kernel dist dir (default is /tmp/kernel_dist)"
 +    echo "  -s, --serial=SERIAL   The device serial number."
-+    echo "                        If serial is specified, cuttlefish device launch will be skipped"
++    echo "                        If serial is specified, virtual device launch will be skipped"
 +    echo "  -t, --test=TEST_NAME  The test target name. Can be repeated"
 +    echo "                        If test is not specified, all kselftests will be run"
 +    echo "  --gcov                Collect coverage data from the test result"
@@ -759,7 +819,7 @@ diff --git a/tools/testing/android/bin/kunit.sh b/tools/testing/android/bin/kuni
 new file mode 100755
 --- /dev/null
 +++ b/tools/testing/android/bin/kunit.sh
-@@ -0,0 +1,197 @@
+@@ -0,0 +1,203 @@
 +#!/usr/bin/env bash
 +# SPDX-License-Identifier: GPL-2.0
 +
@@ -774,16 +834,20 @@ new file mode 100755
 +print_help() {
 +    echo "Usage: $0 [OPTIONS]"
 +    echo ""
-+    echo "This script builds kernel, launches cvd and runs selftests on it."
++    echo "This script runs KUnit tests on an Android device."
++    echo "Please run the script with full path common/tools/testing/android/bin/."
++    echo "Building kernel and launching virtual device are enabled by default;"
++    echo "use options to skip the workflow."
++    echo ""
 +    echo "Available options:"
 +    echo "  --skip-kernel-build   Skip the kernel building step"
 +    echo "  --skip-cvd-launch     Skip the CVD launch step"
 +    echo "  --skip-cvd-kill       Do not kill CVD launched by running this script"
 +    echo "  -d, --dist-dir=DIR    The kernel dist dir (default is /tmp/kernel_dist)"
 +    echo "  -s, --serial=SERIAL   The device serial number."
-+    echo "                        If serial is specified, cuttlefish device launch will be skipped"
++    echo "                        If serial is specified, virtual device launch will be skipped"
 +    echo "  -t, --test=TEST_NAME  The test target name. Can be repeated"
-+    echo "                        If test is not specified, all kselftests will be run"
++    echo "                        If test is not specified, all tests will be run"
 +    echo "  -h, --help            Display this help message and exit"
 +    echo ""
 +    echo "Examples:"
@@ -916,12 +980,14 @@ new file mode 100755
 +
 +echo "Get abi from device $SERIAL_NUMBER"
 +ABI=$(adb -s $SERIAL_NUMBER shell getprop ro.product.cpu.abi)
-+echo "Building kunit tests according to device $SERIAL_NUMBER ro.product.cpu.abi $ABI ..."
++echo "Building KUnit tests according to device $SERIAL_NUMBER ro.product.cpu.abi $ABI ..."
 +case $ABI in
 +	arm64*)
++        TESTSDIR+="_arm64"
 +		$BAZEL run //common:kunit_tests_arm64 -- -v --destdir $TESTSDIR
 +		;;
 +	x86_64*)
++        TESTSDIR+="_x86_64"
 +		$BAZEL run //common:kunit_tests_x86_64 -- -v --destdir $TESTSDIR
 +		;;
 +	*)
@@ -1064,21 +1130,38 @@ diff --git a/tools/testing/kunit/android/README b/tools/testing/kunit/android/RE
 new file mode 100644
 --- /dev/null
 +++ b/tools/testing/kunit/android/README
-@@ -0,0 +1,87 @@
+@@ -0,0 +1,103 @@
 +HOW TO RUN KUNIT TESTS IN ANDROID
 +=================================
 +
 +Prerequisites
-+ * Pass kunit.enable=1 as a kernel command line argument
-+   * This should be done in either userdebug or eng build configs. See
-+     the following examples:
-+       * https://android-review.git.corp.google.com/c/device/google/cuttlefish/+/2085612
-+       * https://android-review.git.corp.google.com/c/kernel/google-modules/raviole-device/+/2095369
-+   * For a local device you can run the following:
-+      $ fastboot oem cmdline add "kunit.enable=1"
-+ * Run a "no trim" kernel (e.g. add `--notrim` to bazel build command)
++ * If you want to run a vendor module KUnit tests, please run the tests with a
++   "no trim" kernel (e.g. add `--notrim` to bazel build command).
 +
-+Run a test module
++Run test with a single shell script command:
++  $ common/tools/testing/android/bin/kunit.sh
++
++  By default, the script will build the kernel and launch an Android virtual
++  device and then run the tests. Additional options may be passed to change
++  the default behavior. The following are some examples on how to use it:
++
++  * Build kernel, launch a virtual device, run KUnit tests:
++  $ common/tools/testing/android/bin/kunit.sh
++
++  * Run KUnit tests on a connected device directly:
++  $ common/tools/testing/android/bin/kunit.sh -s 127.0.0.1:37693
++
++  * Check other available options:
++  $ common/tools/testing/android/bin/kunit.sh -h
++
++Load and run a test module on Android device manually
++ * Push the KUnit test framework module kunit.ko over to the device. For example:
++   $ adb push kunit.ko /data
++
++ * Load test module on device:
++    $ cd /data
++    $ insmod kunit.ko enable=1
++
 + * Push the KUnit test module over to the device. For example using adb:
 +   $ adb push kunit-test-example.ko /data
 +
@@ -1115,7 +1198,7 @@ new file mode 100644
 +    <truncated>
 +    ....
 +
-+Run ACK KUnit tests via tradefed
++Run KUnit tests on Android Device via test automation infrastructure tradefed
 + * Build ACK KUnit tests and install (e.g. /tmp/kunit_tests):
 +   $ tools/bazel run -- //common:kunit_tests_x86_64_install -v --destdir /tmp/kunit_tests
 +
@@ -1134,7 +1217,6 @@ new file mode 100644
 +   ============== End of Results ==============
 +   ============================================
 +   ....
-+
 +
 +TROUBLESHOOTING
 +===============
@@ -1283,6 +1365,29 @@ new file mode 100644
 +# CONFIG_BINFMT_ELF_KUNIT_TEST=y
 +# CONFIG_PM_QOS_KUNIT_TEST=y
 +# CONFIG_DRIVER_PE_KUNIT_TEST=y
+diff --git a/tools/testing/selftests/android/README b/tools/testing/selftests/android/README
+new file mode 100644
+--- /dev/null
++++ b/tools/testing/selftests/android/README
+@@ -0,0 +1,18 @@
++HOW TO RUN SELFTESTS IN ANDROID
++=================================
++
++Run test with a single shell script command:
++  $ common/tools/testing/android/bin/kselftest.sh
++
++  By default, the script will build the kernel and launch an Android virtual
++  device and then run the tests. Additional options may be passed to change
++  the default behavior. The following are some examples on how to use it:
++
++  * Build kernel, launch a virtual device, run KUnit tests:
++  $ common/tools/testing/android/bin/kselftest.sh
++
++  * Run Selftests on a connected device directly:
++  $ common/tools/testing/android/bin/kselftest.sh -s 127.0.0.1:37693
++
++  * Check other available options:
++  $ common/tools/testing/android/bin/kselftest.sh -h
 diff --git a/tools/testing/selftests/android/config_arm.xml b/tools/testing/selftests/android/config_arm.xml
 new file mode 100644
 --- /dev/null
