@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream a5819099f601 Linux v6.10-5-ga5819099f601
-# Matches android-mainline a5c9dd0afa54 ("Merge a5819099f601 ("Merge branch 'runtime-constants'") into android-mainline")
+# Applies onto upstream 6a31ffdfed10 Linux v6.10-8-g6a31ffdfed10
+# Matches android-mainline b41be56a13e9 ("Merge 6a31ffdfed10 ("Merge branch 'word-at-a-time'") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
