@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 0c3836482481 Linux v6.10
-# Matches android-mainline a107a9fc3ad4 ("Merge tag 'v6.10' into android-mainline")
+# Matches android-mainline f929c768a9a8 ("ANDROID: Fix kselftest local testing flow.")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -21,6 +21,7 @@ TODO-Revert-Makefile.extrawarn-turn-on-missing-prototypes-globally.patch
 ANDROID-Revert-HID-do-not-assume-HAT-Switch-logical-max-8.patch
 Revert-fib-rules-no-longer-hold-RTNL-in-fib_nl_dumprule.patch
 ANDROID-Revert-neighbour-fix-neigh_dump_info-return-value.patch
+ANDROID-Revert-usb-gadget-f_fs-Add-the-missing-get_alt-callback.patch
 _____ANNOTATION-pending-upstream_____.patch
 ONHOLD-FROMLIST-dma-buf-dma-heap-Keep-track-of-the-heap-device-struct.patch
 ONHOLD-FROMLIST-dma-buf-system_heap-Add-a-system-uncached-heap-re-using-the-system-heap.patch

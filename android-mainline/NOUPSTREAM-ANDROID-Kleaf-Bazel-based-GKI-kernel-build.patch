@@ -22,11 +22,11 @@ Change-Id: I2f06b2b79dbcbf197cb23d68b3c2f6786191e19d
 Signed-off-by: Matthias Maennich <maennich@google.com>
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
- BUILD.bazel | 2328 +++++++++++++++++++++++++++++++++++++++++++++++++++
+ BUILD.bazel | 2333 +++++++++++++++++++++++++++++++++++++++++++++++++++
  Makefile    |    4 +
- abi.bzl     |  136 +++
+ abi.bzl     |  155 ++++
  modules.bzl |  185 ++++
- 4 files changed, 2653 insertions(+)
+ 4 files changed, 2677 insertions(+)
  create mode 100644 BUILD.bazel
  create mode 100644 abi.bzl
  create mode 100644 modules.bzl
@@ -35,18 +35,16 @@ diff --git a/BUILD.bazel b/BUILD.bazel
 new file mode 100644
 --- /dev/null
 +++ b/BUILD.bazel
-@@ -0,0 +1,2328 @@
+@@ -0,0 +1,2333 @@
 +# SPDX-License-Identifier: GPL-2.0
 +# Copyright (C) 2021 The Android Open Source Project
 +
-+load("@bazel_skylib//rules:copy_file.bzl", "copy_file")
 +load("@bazel_skylib//rules:write_file.bzl", "write_file")
 +load("@rules_pkg//pkg:install.bzl", "pkg_install")
 +load(
 +    "@rules_pkg//pkg:mappings.bzl",
 +    "pkg_filegroup",
 +    "pkg_files",
-+    "strip_prefix",
 +)
 +load("@rules_pkg//pkg:pkg.bzl", "pkg_zip")
 +load("//build/bazel_common_rules/dist:dist.bzl", "copy_to_dist_dir")
@@ -54,7 +52,6 @@ new file mode 100644
 +load("//build/kernel/kleaf:constants.bzl", "X86_64_OUTS")
 +load(
 +    "//build/kernel/kleaf:kernel.bzl",
-+    "android_filegroup",
 +    "checkpatch",
 +    "ddk_headers",
 +    "ddk_headers_archive",
@@ -2011,19 +2008,21 @@ new file mode 100644
 +    ],
 +)
 +
-+copy_file(
-+    name = "kselftest_gen_config",
-+    src = select({
-+        ":x86_64": "tools/testing/selftests/android/config_x86_64.xml",
-+        ":i386": "tools/testing/selftests/android/config_x86.xml",
-+        ":arm64": "tools/testing/selftests/android/config_arm64.xml",
-+        ":arm": "tools/testing/selftests/android/config_arm.xml",
-+    }),
-+    out = _KSELFTEST_DIR + "/selftests.config",
++pkg_files(
++    name = "kselftest_config_x86_64",
++    srcs = ["tools/testing/selftests/android/config_x86_64.xml"],
++    renames = {"tools/testing/selftests/android/config_x86_64.xml": _KSELFTEST_DIR + "/selftests.config"},
 +    visibility = ["//visibility:private"],
 +)
 +
-+android_filegroup(
++pkg_files(
++    name = "kselftest_config_arm64",
++    srcs = ["tools/testing/selftests/android/config_arm64.xml"],
++    renames = {"tools/testing/selftests/android/config_arm64.xml": _KSELFTEST_DIR + "/selftests.config"},
++    visibility = ["//visibility:private"],
++)
++
++pkg_filegroup(
 +    name = "kselftest_tests_x86_64",
 +    srcs = [
 +        ":kselftest_binderfs_binderfs_test_x86_64",
@@ -2039,7 +2038,6 @@ new file mode 100644
 +        ":kselftest_futex_futex_wait_uninitialized_heap_x86_64",
 +        ":kselftest_futex_futex_wait_wouldblock_x86_64",
 +        ":kselftest_futex_futex_wait_x86_64",
-+        ":kselftest_gen_config",
 +        ":kselftest_kcmp_kcmp_test_x86_64",
 +        ":kselftest_mm_compaction_test_x86_64",
 +        ":kselftest_mm_hugepage_mmap_x86_64",
@@ -2090,11 +2088,10 @@ new file mode 100644
 +        ":kselftest_x86_syscall_nt_x86_64",
 +        ":kselftest_x86_test_mremap_vdso_x86_64",
 +    ],
-+    cpu = "x86_64",
 +    visibility = ["//visibility:private"],
 +)
 +
-+android_filegroup(
++pkg_filegroup(
 +    name = "kselftest_tests_x86",
 +    srcs = [
 +        ":kselftest_binderfs_binderfs_test_x86",
@@ -2160,11 +2157,10 @@ new file mode 100644
 +        ":kselftest_x86_syscall_nt_x86",
 +        ":kselftest_x86_test_mremap_vdso_x86",
 +    ],
-+    cpu = "i386",
 +    visibility = ["//visibility:private"],
 +)
 +
-+android_filegroup(
++pkg_filegroup(
 +    name = "kselftest_tests_arm",
 +    srcs = [
 +        ":kselftest_binderfs_binderfs_test_arm",
@@ -2223,11 +2219,10 @@ new file mode 100644
 +        ":kselftest_vdso_vdso_test_getcpu_arm",
 +        ":kselftest_vdso_vdso_test_gettimeofday_arm",
 +    ],
-+    cpu = "arm",
 +    visibility = ["//visibility:private"],
 +)
 +
-+android_filegroup(
++pkg_filegroup(
 +    name = "kselftest_tests_arm64",
 +    srcs = [
 +        ":kselftest_binderfs_binderfs_test_arm64",
@@ -2243,7 +2238,6 @@ new file mode 100644
 +        ":kselftest_futex_futex_wait_timeout_arm64",
 +        ":kselftest_futex_futex_wait_uninitialized_heap_arm64",
 +        ":kselftest_futex_futex_wait_wouldblock_arm64",
-+        ":kselftest_gen_config",
 +        ":kselftest_kcmp_kcmp_test_arm64",
 +        ":kselftest_mm_compaction_test_arm64",
 +        ":kselftest_mm_hugepage_mmap_arm64",
@@ -2288,34 +2282,45 @@ new file mode 100644
 +        ":kselftest_vdso_vdso_test_getcpu_arm64",
 +        ":kselftest_vdso_vdso_test_gettimeofday_arm64",
 +    ],
-+    cpu = "arm64",
 +    visibility = ["//visibility:private"],
 +)
 +
-+pkg_files(
-+    name = "kselftest_tests_x86_64_pkg_files",
++pkg_filegroup(
++    name = "kselftest_tests_x86_64_pkg_filegroup",
 +    srcs = [
++        ":kselftest_config_x86_64",
 +        ":kselftest_tests_x86",
 +        ":kselftest_tests_x86_64",
 +    ],
-+    strip_prefix = strip_prefix.from_pkg(),
 +    visibility = ["//visibility:private"],
 +)
 +
-+pkg_files(
-+    name = "kselftest_tests_arm64_pkg_files",
++pkg_filegroup(
++    name = "kselftest_tests_arm64_pkg_filegroup",
 +    srcs = [
++        ":kselftest_config_arm64",
 +        ":kselftest_tests_arm",
 +        ":kselftest_tests_arm64",
 +    ],
-+    strip_prefix = strip_prefix.from_pkg(),
++    visibility = ["//visibility:private"],
++)
++
++pkg_install(
++    name = "kselftest_tests_x86_64_install",
++    srcs = [":kselftest_tests_x86_64_pkg_filegroup"],
++    visibility = ["//visibility:private"],
++)
++
++pkg_install(
++    name = "kselftest_tests_arm64_install",
++    srcs = [":kselftest_tests_arm64_pkg_filegroup"],
 +    visibility = ["//visibility:private"],
 +)
 +
 +pkg_zip(
 +    name = "tests_zip_x86_64",
 +    srcs = [
-+        ":kselftest_tests_x86_64_pkg_files",
++        ":kselftest_tests_x86_64_pkg_filegroup",
 +        ":kunit_tests_x86_64_pkg_files",
 +    ],
 +    out = "x86_64/tests.zip",
@@ -2325,7 +2330,7 @@ new file mode 100644
 +pkg_zip(
 +    name = "tests_zip_arm64",
 +    srcs = [
-+        ":kselftest_tests_arm64_pkg_files",
++        ":kselftest_tests_arm64_pkg_filegroup",
 +        ":kunit_tests_arm64_pkg_files",
 +    ],
 +    out = "arm64/tests.zip",
@@ -2382,7 +2387,7 @@ diff --git a/abi.bzl b/abi.bzl
 new file mode 100644
 --- /dev/null
 +++ b/abi.bzl
-@@ -0,0 +1,136 @@
+@@ -0,0 +1,155 @@
 +# SPDX-License-Identifier: GPL-2.0 OR Apache-2.0
 +# Copyright (C) 2023 The Android Open Source Project
 +
@@ -2391,8 +2396,16 @@ new file mode 100644
 +"""
 +
 +load("@bazel_skylib//lib:paths.bzl", "paths")
-+load("@bazel_skylib//rules:copy_file.bzl", "copy_file")
 +load("@bazel_skylib//rules:native_binary.bzl", "native_binary")
++load(
++    "@rules_pkg//pkg:mappings.bzl",
++    "pkg_files",
++    "strip_prefix",
++)
++load(
++    "//build/kernel/kleaf:kernel.bzl",
++    "android_filegroup",
++)
 +
 +visibility("private")
 +
@@ -2412,11 +2425,22 @@ new file mode 100644
 +        out = name
 +
 +    for abi in abis:
-+        copy_file(
++        cpu = abi
++        if abi == "x86":
++            cpu = "i386"
++        android_filegroup(
++            name = "{name}_{abi}_bin".format(name = name, abi = abi),
++            srcs = [":{name}".format(name = name)],
++            cpu = cpu,
++            visibility = visibility,
++        )
++        pkg_files(
 +            name = "{name}_{abi}".format(name = name, abi = abi),
-+            src = ":{name}".format(name = name),
-+            out = paths.join(path_prefix, abi, out),
-+            allow_symlink = True,
++            srcs = [":{name}_{abi}_bin".format(name = name, abi = abi)],
++            renames = {
++                ":{name}_{abi}_bin".format(name = name, abi = abi): paths.join(path_prefix, abi, out),
++            },
++            strip_prefix = strip_prefix.from_pkg(),
 +            visibility = visibility,
 +        )
 +
@@ -2431,11 +2455,11 @@ new file mode 100644
 +
 +    For example:
 +    ```
-+      cc_binary_with_abi(
++    cc_binary_with_abi(
 +        name = "a_binary",
 +        abis = ["x86_64", "arm64"],
 +        path_prefix = "my/path",
-+      )
++    )
 +    ```
 +    generates 2 rules:
 +    * Rule a_binary_x86_64: Builds the cc_binary and put output in my/path/x86_64/a_binary.
@@ -2444,13 +2468,13 @@ new file mode 100644
 +    Args:
 +        name: the name of the build rule.
 +        path_prefix: [Nonconfigurable](https://bazel.build/reference/be/common-definitions#configurable-attributes).
-+          The path prefix to attach to output.
++            The path prefix to attach to output.
 +        abis: [Nonconfigurable](https://bazel.build/reference/be/common-definitions#configurable-attributes).
-+          The intended abis to generate. Default is arm64 & x86_64.
++            The intended abis to generate. Default is arm64 & x86_64.
 +        visibility: [Nonconfigurable](https://bazel.build/reference/be/common-definitions#configurable-attributes).
-+          The visibility attribute on a target controls whether the target can be used in other packages.
++            The visibility attribute on a target controls whether the target can be used in other packages.
 +        out: [Nonconfigurable](https://bazel.build/reference/be/common-definitions#configurable-attributes).
-+          The output filename. Default is `name`.
++            The output filename. Default is `name`.
 +        **kwargs: the rest args that cc_binary uses.
 +    """
 +    native.cc_binary(
