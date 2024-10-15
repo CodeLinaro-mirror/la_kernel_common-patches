@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 5e0497553643 Linux v6.10-17-g5e0497553643
-# Matches android-mainline 84860bef7426 ("Merge 5e0497553643 ("Merge branch 'link_path_walk'") into android-mainline")
+# Applies onto upstream 2ffd45da0b06 Linux v6.10-29-g2ffd45da0b06
+# Matches android-mainline 4de6b2e0e56c ("Merge 2ffd45da0b06 ("Merge tag 'drm-fixes-2024-07-12' of https://gitlab.freedesktop.org/drm/kernel") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
