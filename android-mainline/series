@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 1654c37ddbfc Linux v6.10-11-g1654c37ddbfc
-# Matches android-mainline 281907f4922b ("Merge 1654c37ddbfc ("Merge branch 'arm64-uaccess' (early part)") into android-mainline")
+# Applies onto upstream 5e0497553643 Linux v6.10-17-g5e0497553643
+# Matches android-mainline 84860bef7426 ("Merge 5e0497553643 ("Merge branch 'link_path_walk'") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
