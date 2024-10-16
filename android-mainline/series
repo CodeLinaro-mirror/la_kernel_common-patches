@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream b051320d6ab8 Linux v6.10-57-gb051320d6ab8
-# Matches android-mainline 067927531299 ("Merge b051320d6ab8 ("Merge tag 'vfs-6.11.misc' of git://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs") into android-mainline")
+# Matches android-mainline cc895a739a96 ("Revert "fs: don't block i_writecount during exec"")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -22,6 +22,7 @@ ANDROID-Revert-HID-do-not-assume-HAT-Switch-logical-max-8.patch
 Revert-fib-rules-no-longer-hold-RTNL-in-fib_nl_dumprule.patch
 ANDROID-Revert-neighbour-fix-neigh_dump_info-return-value.patch
 ANDROID-Revert-usb-gadget-f_fs-Add-the-missing-get_alt-callback.patch
+Revert-fs-don-t-block-i_writecount-during-exec.patch
 _____ANNOTATION-pending-upstream_____.patch
 ONHOLD-FROMLIST-dma-buf-dma-heap-Keep-track-of-the-heap-device-struct.patch
 ONHOLD-FROMLIST-dma-buf-system_heap-Add-a-system-uncached-heap-re-using-the-system-heap.patch
