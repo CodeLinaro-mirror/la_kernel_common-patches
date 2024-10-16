@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream d46ede31887f Linux v6.10-830-gd46ede31887f
-# Matches android-mainline 98d516aa7554 ("ANDROID: kleaf: Expect new kernel modules for power sequencing")
+# Applies onto upstream 1467b49869df Linux v6.10-1059-g1467b49869df
+# Matches android-mainline 7f3997c9f390 ("Merge 1467b49869df ("Merge tag 'ras_core_for_v6.11_rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
