@@ -25,12 +25,12 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  arch/arm64/configs/crashdump_defconfig  |  81 +++
  arch/arm64/configs/db845c_gki.fragment  | 353 ++++++++++++
  arch/arm64/configs/gki_defconfig        | 734 ++++++++++++++++++++++++
- arch/arm64/configs/microdroid_defconfig | 216 +++++++
+ arch/arm64/configs/microdroid_defconfig | 217 +++++++
  arch/arm64/configs/rockpi4_gki.fragment |  84 +++
  arch/x86/configs/crashdump_defconfig    |  87 +++
  arch/x86/configs/gki_defconfig          | 680 ++++++++++++++++++++++
  arch/x86/configs/microdroid_defconfig   | 290 ++++++++++
- 9 files changed, 2667 insertions(+)
+ 9 files changed, 2668 insertions(+)
  create mode 100644 arch/arm64/configs/amlogic_gki.fragment
  create mode 100644 arch/arm64/configs/crashdump_defconfig
  create mode 100644 arch/arm64/configs/db845c_gki.fragment
@@ -704,6 +704,7 @@ new file mode 100644
 +CONFIG_UNWIND_PATCH_PAC_INTO_SCS=y
 +CONFIG_CMDLINE="console=ttynull stack_depot_disable=on cgroup_disable=pressure kasan.stacktrace=off kvm-arm.mode=protected bootconfig ioremap_guard"
 +# CONFIG_DMI is not set
++CONFIG_HIBERNATION=y
 +CONFIG_PM_WAKELOCKS=y
 +CONFIG_PM_WAKELOCKS_LIMIT=0
 +# CONFIG_PM_WAKELOCKS_GC is not set
@@ -1319,7 +1320,6 @@ new file mode 100644
 +CONFIG_CRYPTO_CMAC=y
 +CONFIG_CRYPTO_MD5=y
 +CONFIG_CRYPTO_XCBC=y
-+CONFIG_CRYPTO_LZO=y
 +CONFIG_CRYPTO_LZ4=y
 +CONFIG_CRYPTO_ZSTD=y
 +CONFIG_CRYPTO_ANSI_CPRNG=y
@@ -1375,7 +1375,7 @@ diff --git a/arch/arm64/configs/microdroid_defconfig b/arch/arm64/configs/microd
 new file mode 100644
 --- /dev/null
 +++ b/arch/arm64/configs/microdroid_defconfig
-@@ -0,0 +1,216 @@
+@@ -0,0 +1,217 @@
 +CONFIG_AUDIT=y
 +CONFIG_NO_HZ=y
 +CONFIG_HIGH_RES_TIMERS=y
@@ -1399,6 +1399,7 @@ new file mode 100644
 +# CONFIG_RD_ZSTD is not set
 +CONFIG_BOOT_CONFIG=y
 +CONFIG_PROFILING=y
++CONFIG_ARM64_VA_BITS_39=y
 +CONFIG_SCHED_MC=y
 +CONFIG_NR_CPUS=32
 +CONFIG_PARAVIRT_TIME_ACCOUNTING=y
@@ -1842,6 +1843,7 @@ new file mode 100644
 +CONFIG_EFI=y
 +CONFIG_CMDLINE_BOOL=y
 +CONFIG_CMDLINE="console=ttynull stack_depot_disable=on cgroup_disable=pressure bootconfig"
++CONFIG_HIBERNATION=y
 +CONFIG_PM_WAKELOCKS=y
 +CONFIG_PM_WAKELOCKS_LIMIT=0
 +# CONFIG_PM_WAKELOCKS_GC is not set
@@ -2411,7 +2413,6 @@ new file mode 100644
 +CONFIG_CRYPTO_CMAC=y
 +CONFIG_CRYPTO_MD5=y
 +CONFIG_CRYPTO_XCBC=y
-+CONFIG_CRYPTO_LZO=y
 +CONFIG_CRYPTO_LZ4=y
 +CONFIG_CRYPTO_ZSTD=y
 +CONFIG_CRYPTO_ANSI_CPRNG=y

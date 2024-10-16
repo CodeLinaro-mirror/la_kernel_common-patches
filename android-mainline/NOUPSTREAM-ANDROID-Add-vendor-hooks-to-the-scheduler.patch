@@ -80,22 +80,22 @@ Signed-off-by: Park Bumgyu <bumgyu.park@samsung.com>
 Signed-off-by: Lee Jones <lee.jones@linaro.org>
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
- drivers/android/vendor_hooks.c     |  44 +++++
+ drivers/android/vendor_hooks.c     |  44 ++++++
  drivers/base/arch_topology.c       |   5 +
  drivers/cpufreq/cpufreq.c          |   8 +
  include/linux/sched.h              |   3 +
- include/trace/hooks/sched.h        | 251 +++++++++++++++++++++++++++++
+ include/trace/hooks/sched.h        | 245 +++++++++++++++++++++++++++++
  include/trace/hooks/vendor_hooks.h |   9 ++
  init/init_task.c                   |   2 +
  kernel/fork.c                      |   6 +
  kernel/sched/Makefile              |   1 +
  kernel/sched/core.c                |  10 +-
  kernel/sched/fair.c                |  86 +++++++++-
- kernel/sched/rt.c                  |  35 +++-
+ kernel/sched/rt.c                  |  35 ++++-
  kernel/sched/sched.h               |   4 +
  kernel/sched/topology.c            |   2 +
- kernel/sched/vendor_hooks.c        |  68 ++++++++
- 15 files changed, 522 insertions(+), 12 deletions(-)
+ kernel/sched/vendor_hooks.c        |  67 ++++++++
+ 15 files changed, 515 insertions(+), 12 deletions(-)
  create mode 100644 include/trace/hooks/sched.h
  create mode 100644 kernel/sched/vendor_hooks.c
 
@@ -231,7 +231,7 @@ diff --git a/include/trace/hooks/sched.h b/include/trace/hooks/sched.h
 new file mode 100644
 --- /dev/null
 +++ b/include/trace/hooks/sched.h
-@@ -0,0 +1,251 @@
+@@ -0,0 +1,245 @@
 +/* SPDX-License-Identifier: GPL-2.0 */
 +#undef TRACE_SYSTEM
 +#define TRACE_SYSTEM sched
@@ -397,12 +397,6 @@ new file mode 100644
 +DECLARE_RESTRICTED_HOOK(android_rvh_sched_balance_rt,
 +	TP_PROTO(struct rq *rq, struct task_struct *p, int *done),
 +	TP_ARGS(rq, p, done), 1);
-+
-+struct cfs_rq;
-+DECLARE_RESTRICTED_HOOK(android_rvh_pick_next_entity,
-+	TP_PROTO(struct cfs_rq *cfs_rq, struct sched_entity *curr,
-+		 struct sched_entity **se),
-+	TP_ARGS(cfs_rq, curr, se), 1);
 +
 +DECLARE_RESTRICTED_HOOK(android_rvh_check_preempt_wakeup,
 +	TP_PROTO(struct rq *rq, struct task_struct *p, bool *preempt, bool *nopreempt,
@@ -1031,7 +1025,7 @@ diff --git a/kernel/sched/vendor_hooks.c b/kernel/sched/vendor_hooks.c
 new file mode 100644
 --- /dev/null
 +++ b/kernel/sched/vendor_hooks.c
-@@ -0,0 +1,68 @@
+@@ -0,0 +1,67 @@
 +// SPDX-License-Identifier: GPL-2.0-only
 +/* vendor_hook.c
 + *
@@ -1075,7 +1069,6 @@ new file mode 100644
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_check_preempt_wakeup_ignore);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_replace_next_task_fair);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_sched_balance_rt);
-+EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_pick_next_entity);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_check_preempt_wakeup);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_set_cpus_allowed_by_task);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_free_task);
