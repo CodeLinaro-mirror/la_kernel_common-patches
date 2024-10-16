@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 2ffd45da0b06 Linux v6.10-29-g2ffd45da0b06
-# Matches android-mainline 4de6b2e0e56c ("Merge 2ffd45da0b06 ("Merge tag 'drm-fixes-2024-07-12' of https://gitlab.freedesktop.org/drm/kernel") into android-mainline")
+# Matches android-mainline ff34ed04e221 ("ANDROID: incremental-fs: Remove user_path_at_empty() usage")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
