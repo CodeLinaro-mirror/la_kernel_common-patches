@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 6706415bf9f3 Linux v6.10-4552-g6706415bf9f3
-# Matches android-mainline 7a8142aaf68c ("Reapply "Revert sched: Remove sched_setscheduler*() EXPORTs"")
+# Applies onto upstream 221fd1e154ee Linux v6.10-4902-g221fd1e154ee
+# Matches android-mainline 9887a61b964e ("Merge 221fd1e154ee ("Merge tag 'for-linus-6.11-1' of https://github.com/cminyard/linux-ipmi") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
