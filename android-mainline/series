@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 72fda6c8e553 Linux v6.10-2332-g72fda6c8e553
-# Matches android-mainline 70b8a0cb65d3 ("Merge 72fda6c8e553 ("Merge tag 'execve-v6.11-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/kees/linux") into android-mainline")
+# Applies onto upstream 11ab4cd5ec3f Linux v6.10-2367-g11ab4cd5ec3f
+# Matches android-mainline a9556d3a9654 ("Merge 11ab4cd5ec3f ("Merge tag 'lsm-pr-20240715' of git://git.kernel.org/pub/scm/linux/kernel/git/pcmoore/lsm") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
