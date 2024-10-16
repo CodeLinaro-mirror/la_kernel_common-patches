@@ -67,7 +67,7 @@ diff --git a/drivers/cpufreq/cpufreq.c b/drivers/cpufreq/cpufreq.c
  
  static LIST_HEAD(cpufreq_policy_list);
  
-@@ -748,12 +749,11 @@ static ssize_t show_cpuinfo_max_freq(struct cpufreq_policy *policy, char *buf)
+@@ -747,12 +748,11 @@ static ssize_t show_cpuinfo_max_freq(struct cpufreq_policy *policy, char *buf)
  {
  	unsigned int max_freq = policy->cpuinfo.max_freq;
  
@@ -81,7 +81,7 @@ diff --git a/drivers/cpufreq/cpufreq.c b/drivers/cpufreq/cpufreq.c
  show_one(cpuinfo_transition_latency, cpuinfo.transition_latency);
  show_one(scaling_min_freq, min);
  show_one(scaling_max_freq, max);
-@@ -1504,6 +1504,8 @@ static int cpufreq_online(unsigned int cpu)
+@@ -1502,6 +1502,8 @@ static int cpufreq_online(unsigned int cpu)
  			goto out_destroy_policy;
  		}
  
