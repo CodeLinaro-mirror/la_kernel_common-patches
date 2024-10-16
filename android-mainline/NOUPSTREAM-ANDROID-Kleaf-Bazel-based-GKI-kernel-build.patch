@@ -22,11 +22,11 @@ Change-Id: I2f06b2b79dbcbf197cb23d68b3c2f6786191e19d
 Signed-off-by: Matthias Maennich <maennich@google.com>
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
- BUILD.bazel | 2337 +++++++++++++++++++++++++++++++++++++++++++++++++++
+ BUILD.bazel | 2340 +++++++++++++++++++++++++++++++++++++++++++++++++++
  Makefile    |    4 +
  abi.bzl     |  155 ++++
  modules.bzl |  185 ++++
- 4 files changed, 2681 insertions(+)
+ 4 files changed, 2684 insertions(+)
  create mode 100644 BUILD.bazel
  create mode 100644 abi.bzl
  create mode 100644 modules.bzl
@@ -35,7 +35,7 @@ diff --git a/BUILD.bazel b/BUILD.bazel
 new file mode 100644
 --- /dev/null
 +++ b/BUILD.bazel
-@@ -0,0 +1,2337 @@
+@@ -0,0 +1,2340 @@
 +# SPDX-License-Identifier: GPL-2.0
 +# Copyright (C) 2021 The Android Open Source Project
 +
@@ -278,6 +278,7 @@ new file mode 100644
 +    "drivers/dma/qcom/gpi.ko",
 +    "drivers/extcon/extcon-usb-gpio.ko",
 +    "drivers/firmware/qcom/qcom-scm.ko",
++    "drivers/firmware/qcom/qcom_tzmem.ko",
 +    "drivers/gpio/gpio-wcd934x.ko",
 +    "drivers/gpu/drm/bridge/aux-bridge.ko",
 +    "drivers/gpu/drm/bridge/aux-hpd-bridge.ko",
@@ -397,6 +398,8 @@ new file mode 100644
 +    "drivers/soc/qcom/pmic_glink_altmode.ko",
 +    "drivers/soc/qcom/qcom_aoss.ko",
 +    "drivers/soc/qcom/qcom_ice.ko",
++    "drivers/soc/qcom/qcom_pd_mapper.ko",
++    "drivers/soc/qcom/qcom_pdr_msg.ko",
 +    "drivers/soc/qcom/qcom_rpmh.ko",
 +    "drivers/soc/qcom/qmi_helpers.ko",
 +    "drivers/soc/qcom/rmtfs_mem.ko",
