@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 3a56e2417329 Linux v6.10-191-g3a56e2417329
-# Matches android-mainline 61c006d2a21e ("Merge 3a56e2417329 ("Merge tag 'for-6.11/io_uring-20240714' of git://git.kernel.dk/linux") into android-mainline")
+# Applies onto upstream b02c520fee63 Linux v6.10-548-gb02c520fee63
+# Matches android-mainline cbb34b12cb32 ("Merge b02c520fee63 ("Merge tag 'wq-for-6.11' of git://git.kernel.org/pub/scm/linux/kernel/git/tj/wq") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
