@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream b8fc1bd73a5a Linux v6.10-117-gb8fc1bd73a5a
-# Matches android-mainline b14ecd1a27c2 ("Merge b8fc1bd73a5a ("Merge tag 'vfs-6.11.mount.api' of git://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs") into android-mainline")
+# Applies onto upstream 2aae1d67fd1d Linux v6.10-126-g2aae1d67fd1d
+# Matches android-mainline 5f1e62d6a1c4 ("Merge 2aae1d67fd1d ("Merge tag 'vfs-6.11.inode' of git://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
