@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 11ab4cd5ec3f Linux v6.10-2367-g11ab4cd5ec3f
-# Matches android-mainline b658b3a7cffc ("ANDROID: remove android_rvh_pick_next_entity hook")
+# Applies onto upstream 15114e8fb58f Linux v6.10-2460-g15114e8fb58f
+# Matches android-mainline c97cf6138c0a ("Merge 15114e8fb58f ("Merge tag 'thermal-6.11-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/rafael/linux-pm") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
