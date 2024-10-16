@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 2ffd45da0b06 Linux v6.10-29-g2ffd45da0b06
-# Matches android-mainline ff34ed04e221 ("ANDROID: incremental-fs: Remove user_path_at_empty() usage")
+# Applies onto upstream b051320d6ab8 Linux v6.10-57-gb051320d6ab8
+# Matches android-mainline 067927531299 ("Merge b051320d6ab8 ("Merge tag 'vfs-6.11.misc' of git://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
