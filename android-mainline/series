@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream b051320d6ab8 Linux v6.10-57-gb051320d6ab8
-# Matches android-mainline cc895a739a96 ("Revert "fs: don't block i_writecount during exec"")
+# Applies onto upstream aff31330e037 Linux v6.10-74-gaff31330e037
+# Matches android-mainline 4e7058703955 ("Merge aff31330e037 ("Merge tag 'vfs-6.11.pg_error' of git://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
