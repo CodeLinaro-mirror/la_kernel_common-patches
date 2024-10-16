@@ -29,14 +29,14 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  arch/arm64/kernel/cpufeature.c     |  1 +
  arch/arm64/kernel/debug-monitors.c |  4 ++++
  arch/arm64/kernel/process.c        |  1 +
- arch/arm64/kernel/smp.c            | 15 +++++++++++++++
+ arch/arm64/kernel/smp.c            | 16 ++++++++++++++++
  arch/arm64/kernel/stacktrace.c     |  1 +
- 6 files changed, 24 insertions(+)
+ 6 files changed, 25 insertions(+)
 
 diff --git a/arch/arm64/include/asm/smp.h b/arch/arm64/include/asm/smp.h
 --- a/arch/arm64/include/asm/smp.h
 +++ b/arch/arm64/include/asm/smp.h
-@@ -87,6 +87,8 @@ extern void secondary_entry(void);
+@@ -76,6 +76,8 @@ extern void secondary_entry(void);
  
  extern void arch_send_call_function_single_ipi(int cpu);
  extern void arch_send_call_function_ipi_mask(const struct cpumask *mask);
@@ -48,7 +48,7 @@ diff --git a/arch/arm64/include/asm/smp.h b/arch/arm64/include/asm/smp.h
 diff --git a/arch/arm64/kernel/cpufeature.c b/arch/arm64/kernel/cpufeature.c
 --- a/arch/arm64/kernel/cpufeature.c
 +++ b/arch/arm64/kernel/cpufeature.c
-@@ -1614,6 +1614,7 @@ const struct cpumask *system_32bit_el0_cpumask(void)
+@@ -1615,6 +1615,7 @@ const struct cpumask *system_32bit_el0_cpumask(void)
  
  	return cpu_possible_mask;
  }
@@ -99,17 +99,18 @@ diff --git a/arch/arm64/kernel/process.c b/arch/arm64/kernel/process.c
 diff --git a/arch/arm64/kernel/smp.c b/arch/arm64/kernel/smp.c
 --- a/arch/arm64/kernel/smp.c
 +++ b/arch/arm64/kernel/smp.c
-@@ -59,6 +59,9 @@
+@@ -57,6 +57,10 @@
+ #undef CREATE_TRACE_POINTS
+ #include <trace/hooks/debug.h>
  
- DEFINE_PER_CPU_READ_MOSTLY(int, cpu_number);
- EXPORT_PER_CPU_SYMBOL(cpu_number);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(ipi_raise);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(ipi_entry);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(ipi_exit);
- 
++
  /*
   * as from 2.5, kernels no longer have an init_tasks structure
-@@ -1182,3 +1185,15 @@ bool cpus_are_stuck_in_kernel(void)
+  * so we need some other way of telling a new secondary core
+@@ -1234,3 +1238,15 @@ bool cpus_are_stuck_in_kernel(void)
  	return !!cpus_stuck_in_kernel || smp_spin_tables ||
  		is_protected_kvm_enabled();
  }

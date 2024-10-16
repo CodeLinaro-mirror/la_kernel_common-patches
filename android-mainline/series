@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream b02c520fee63 Linux v6.10-548-gb02c520fee63
-# Matches android-mainline cbb34b12cb32 ("Merge b02c520fee63 ("Merge tag 'wq-for-6.11' of git://git.kernel.org/pub/scm/linux/kernel/git/tj/wq") into android-mainline")
+# Applies onto upstream d46ede31887f Linux v6.10-830-gd46ede31887f
+# Matches android-mainline 38951089a7ba ("Merge d46ede31887f ("Merge tag 'pmdomain-v6.11' of git://git.kernel.org/pub/scm/linux/kernel/git/ulfh/linux-pm") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
