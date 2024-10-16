@@ -21,7 +21,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 diff --git a/fs/binfmt_elf.c b/fs/binfmt_elf.c
 --- a/fs/binfmt_elf.c
 +++ b/fs/binfmt_elf.c
-@@ -1216,6 +1216,7 @@ static int load_elf_binary(struct linux_binprm *bprm)
+@@ -1251,6 +1251,7 @@ static int load_elf_binary(struct linux_binprm *bprm)
  		}
  		reloc_func_desc = interp_load_addr;
  
@@ -29,7 +29,7 @@ diff --git a/fs/binfmt_elf.c b/fs/binfmt_elf.c
  		fput(interpreter);
  
  		kfree(interp_elf_ex);
-@@ -1307,6 +1308,7 @@ static int load_elf_binary(struct linux_binprm *bprm)
+@@ -1342,6 +1343,7 @@ static int load_elf_binary(struct linux_binprm *bprm)
  	kfree(interp_elf_ex);
  	kfree(interp_elf_phdata);
  out_free_file:
@@ -82,7 +82,7 @@ diff --git a/fs/binfmt_misc.c b/fs/binfmt_misc.c
 diff --git a/fs/exec.c b/fs/exec.c
 --- a/fs/exec.c
 +++ b/fs/exec.c
-@@ -952,6 +952,10 @@ static struct file *do_open_execat(int fd, struct filename *name, int flags)
+@@ -983,6 +983,10 @@ static struct file *do_open_execat(int fd, struct filename *name, int flags)
  			 path_noexec(&file->f_path)))
  		goto exit;
  
@@ -93,7 +93,7 @@ diff --git a/fs/exec.c b/fs/exec.c
  out:
  	return file;
  
-@@ -967,7 +971,8 @@ static struct file *do_open_execat(int fd, struct filename *name, int flags)
+@@ -998,7 +1002,8 @@ static struct file *do_open_execat(int fd, struct filename *name, int flags)
   *
   * Returns ERR_PTR on failure or allocated struct file on success.
   *
@@ -103,7 +103,7 @@ diff --git a/fs/exec.c b/fs/exec.c
   * do_close_execat().
   */
  struct file *open_exec(const char *name)
-@@ -1519,8 +1524,10 @@ static int prepare_bprm_creds(struct linux_binprm *bprm)
+@@ -1550,8 +1555,10 @@ static int prepare_bprm_creds(struct linux_binprm *bprm)
  /* Matches do_open_execat() */
  static void do_close_execat(struct file *file)
  {
@@ -116,7 +116,7 @@ diff --git a/fs/exec.c b/fs/exec.c
  }
  
  static void free_bprm(struct linux_binprm *bprm)
-@@ -1839,6 +1846,7 @@ static int exec_binprm(struct linux_binprm *bprm)
+@@ -1870,6 +1877,7 @@ static int exec_binprm(struct linux_binprm *bprm)
  		bprm->file = bprm->interpreter;
  		bprm->interpreter = NULL;
  

@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream e55037c879a0 Linux v6.10-2312-ge55037c879a0
-# Matches android-mainline 18a2ed2afb2b ("Merge e55037c879a0 ("Merge tag 'efi-next-for-v6.11' of git://git.kernel.org/pub/scm/linux/kernel/git/efi/efi") into android-mainline")
+# Applies onto upstream 72fda6c8e553 Linux v6.10-2332-g72fda6c8e553
+# Matches android-mainline 70b8a0cb65d3 ("Merge 72fda6c8e553 ("Merge tag 'execve-v6.11-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/kees/linux") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
