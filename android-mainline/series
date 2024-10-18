@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream d46ede31887f Linux v6.10-830-gd46ede31887f
-# Matches android-mainline 98d516aa7554 ("ANDROID: kleaf: Expect new kernel modules for power sequencing")
+# Applies onto upstream 408323581b72 Linux v6.10-1193-g408323581b72
+# Matches android-mainline d2034cdc91b2 ("ANDROID: Add CtsAppEnumerationTestCases in test-mapping.")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
