@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 2ffd45da0b06 Linux v6.10-29-g2ffd45da0b06
-# Matches android-mainline 4de6b2e0e56c ("Merge 2ffd45da0b06 ("Merge tag 'drm-fixes-2024-07-12' of https://gitlab.freedesktop.org/drm/kernel") into android-mainline")
+# Applies onto upstream aff31330e037 Linux v6.10-74-gaff31330e037
+# Matches android-mainline 4e7058703955 ("Merge aff31330e037 ("Merge tag 'vfs-6.11.pg_error' of git://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -22,6 +22,7 @@ ANDROID-Revert-HID-do-not-assume-HAT-Switch-logical-max-8.patch
 Revert-fib-rules-no-longer-hold-RTNL-in-fib_nl_dumprule.patch
 ANDROID-Revert-neighbour-fix-neigh_dump_info-return-value.patch
 ANDROID-Revert-usb-gadget-f_fs-Add-the-missing-get_alt-callback.patch
+Revert-fs-don-t-block-i_writecount-during-exec.patch
 _____ANNOTATION-pending-upstream_____.patch
 ONHOLD-FROMLIST-dma-buf-dma-heap-Keep-track-of-the-heap-device-struct.patch
 ONHOLD-FROMLIST-dma-buf-system_heap-Add-a-system-uncached-heap-re-using-the-system-heap.patch
