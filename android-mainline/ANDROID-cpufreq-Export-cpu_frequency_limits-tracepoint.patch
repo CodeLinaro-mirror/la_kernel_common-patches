@@ -17,7 +17,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 diff --git a/drivers/cpufreq/cpufreq.c b/drivers/cpufreq/cpufreq.c
 --- a/drivers/cpufreq/cpufreq.c
 +++ b/drivers/cpufreq/cpufreq.c
-@@ -2741,6 +2741,7 @@ static int cpufreq_set_policy(struct cpufreq_policy *policy,
+@@ -2739,6 +2739,7 @@ static int cpufreq_set_policy(struct cpufreq_policy *policy,
  
  	return ret;
  }
