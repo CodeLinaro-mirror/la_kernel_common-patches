@@ -56,7 +56,7 @@ diff --git a/drivers/dma-buf/dma-heap.c b/drivers/dma-buf/dma-heap.c
 +EXPORT_SYMBOL_GPL(dma_heap_buffer_free);
  
  struct dma_buf *dma_heap_buffer_alloc(struct dma_heap *heap, size_t len,
- 				      unsigned int fd_flags,
+ 				      u32 fd_flags,
 @@ -92,6 +95,7 @@ struct dma_buf *dma_heap_buffer_alloc(struct dma_heap *heap, size_t len,
  
  	return heap->ops->allocate(heap, len, fd_flags, heap_flags);
