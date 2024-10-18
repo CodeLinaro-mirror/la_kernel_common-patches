@@ -22,11 +22,11 @@ Change-Id: I2f06b2b79dbcbf197cb23d68b3c2f6786191e19d
 Signed-off-by: Matthias Maennich <maennich@google.com>
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
- BUILD.bazel | 2333 +++++++++++++++++++++++++++++++++++++++++++++++++++
+ BUILD.bazel | 2337 +++++++++++++++++++++++++++++++++++++++++++++++++++
  Makefile    |    4 +
  abi.bzl     |  155 ++++
  modules.bzl |  185 ++++
- 4 files changed, 2677 insertions(+)
+ 4 files changed, 2681 insertions(+)
  create mode 100644 BUILD.bazel
  create mode 100644 abi.bzl
  create mode 100644 modules.bzl
@@ -35,7 +35,7 @@ diff --git a/BUILD.bazel b/BUILD.bazel
 new file mode 100644
 --- /dev/null
 +++ b/BUILD.bazel
-@@ -0,0 +1,2333 @@
+@@ -0,0 +1,2337 @@
 +# SPDX-License-Identifier: GPL-2.0
 +# Copyright (C) 2021 The Android Open Source Project
 +
@@ -333,6 +333,8 @@ new file mode 100644
 +    "drivers/net/wireless/ath/ath11k/ath11k_pci.ko",
 +    "drivers/net/wireless/ath/ath12k/ath12k.ko",
 +    "drivers/nvmem/nvmem_qfprom.ko",
++    "drivers/pci/pwrctl/pci-pwrctl-core.ko",
++    "drivers/pci/pwrctl/pci-pwrctl-pwrseq.ko",
 +    "drivers/phy/qualcomm/phy-qcom-eusb2-repeater.ko",
 +    "drivers/phy/qualcomm/phy-qcom-qmp-combo.ko",
 +    "drivers/phy/qualcomm/phy-qcom-qmp-pcie.ko",
@@ -361,6 +363,8 @@ new file mode 100644
 +    "drivers/power/reset/qcom-pon.ko",
 +    "drivers/power/reset/reboot-mode.ko",
 +    "drivers/power/reset/syscon-reboot-mode.ko",
++    "drivers/power/sequencing/pwrseq-core.ko",
++    "drivers/power/sequencing/pwrseq-qcom-wcn.ko",
 +    "drivers/power/supply/qcom_battmgr.ko",
 +    "drivers/regulator/gpio-regulator.ko",
 +    "drivers/regulator/qcom-rpmh-regulator.ko",
