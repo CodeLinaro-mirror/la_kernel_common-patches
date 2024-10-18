@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 11ab4cd5ec3f Linux v6.10-2367-g11ab4cd5ec3f
-# Matches android-mainline a9556d3a9654 ("Merge 11ab4cd5ec3f ("Merge tag 'lsm-pr-20240715' of git://git.kernel.org/pub/scm/linux/kernel/git/pcmoore/lsm") into android-mainline")
+# Applies onto upstream 15114e8fb58f Linux v6.10-2460-g15114e8fb58f
+# Matches android-mainline c97cf6138c0a ("Merge 15114e8fb58f ("Merge tag 'thermal-6.11-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/rafael/linux-pm") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -59,6 +59,7 @@ _____ANNOTATION-core-kernel-changes_____.patch
 CHROMIUM-cgroups-relax-permissions-on-moving-tasks-between-cgroups.patch
 ANDROID-unconditionally-compile-sig_ok-in-struct-module.patch
 ANDROID-rcu-Add-a-minimum-time-for-marking-boot-as-completed.patch
+ANDROID-GKI-remove-export-of-tracing-control-functions.patch
 _____ANNOTATION-power-management-changes_____.patch
 REVISIT-ANDROID-power-wakeup_reason-add-an-API-to-log-wakeup-reasons.patch
 ANDROID-power_supply-Add-a-helper-function-to-retrieve-psy-array-from-phandle.patch
