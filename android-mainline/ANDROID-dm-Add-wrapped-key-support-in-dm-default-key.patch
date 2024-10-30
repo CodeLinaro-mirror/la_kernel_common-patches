@@ -139,12 +139,12 @@ diff --git a/drivers/md/dm-default-key.c b/drivers/md/dm-default-key.c
  		}
  		break;
  	}
-@@ -378,7 +389,7 @@ static void default_key_io_hints(struct dm_target *ti,
+@@ -392,7 +403,7 @@ static int default_key_report_zones(struct dm_target *ti,
  
  static struct target_type default_key_target = {
  	.name			= "default-key",
 -	.version		= {2, 0, 0},
 +	.version		= {2, 1, 0},
- 	.features		= DM_TARGET_PASSES_CRYPTO,
+ 	.features		= DM_TARGET_PASSES_CRYPTO | DM_TARGET_ZONED_HM,
+ 	.report_zones		= default_key_report_zones,
  	.module			= THIS_MODULE,
- 	.ctr			= default_key_ctr,

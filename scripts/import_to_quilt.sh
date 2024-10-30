@@ -28,6 +28,7 @@ git format-patch $commit -1 --no-signoff    \
                             --keep-subject  \
                             --zero-commit   \
                             --no-signature  \
+                            --unified=3     \
                             --stdout > patches/$patch_file
 
 echo $patch_file >> patches/series

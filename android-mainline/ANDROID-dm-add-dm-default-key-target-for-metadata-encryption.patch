@@ -49,13 +49,13 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  block/blk-crypto-fallback.c |   2 +
  drivers/md/Kconfig          |  21 ++
  drivers/md/Makefile         |   1 +
- drivers/md/dm-default-key.c | 410 ++++++++++++++++++++++++++++++++++++
+ drivers/md/dm-default-key.c | 425 ++++++++++++++++++++++++++++++++++++
  fs/crypto/inline_crypt.c    |  14 +-
  fs/f2fs/data.c              |   6 +-
- include/linux/blk-crypto.h  |  36 ++++
+ include/linux/blk-crypto.h  |  36 +++
  include/linux/blk_types.h   |   3 +
  include/linux/fscrypt.h     |  14 ++
- 10 files changed, 508 insertions(+), 2 deletions(-)
+ 10 files changed, 523 insertions(+), 2 deletions(-)
  create mode 100644 drivers/md/dm-default-key.c
 
 diff --git a/block/bio.c b/block/bio.c
@@ -129,7 +129,7 @@ diff --git a/drivers/md/dm-default-key.c b/drivers/md/dm-default-key.c
 new file mode 100644
 --- /dev/null
 +++ b/drivers/md/dm-default-key.c
-@@ -0,0 +1,410 @@
+@@ -0,0 +1,425 @@
 +// SPDX-License-Identifier: GPL-2.0
 +/*
 + * Copyright (C) 2017 Google, Inc.
@@ -508,10 +508,25 @@ new file mode 100644
 +	limits->io_min = max_t(unsigned int, limits->io_min, sector_size);
 +}
 +
++#ifdef CONFIG_BLK_DEV_ZONED
++static int default_key_report_zones(struct dm_target *ti,
++		struct dm_report_zones_args *args, unsigned int nr_zones)
++{
++	struct default_key_c *dkc = ti->private;
++
++	return dm_report_zones(dkc->dev->bdev, dkc->start,
++			dkc->start + dm_target_offset(ti, args->next_sector),
++			args, nr_zones);
++}
++#else
++#define default_key_report_zones NULL
++#endif
++
 +static struct target_type default_key_target = {
 +	.name			= "default-key",
 +	.version		= {2, 0, 0},
-+	.features		= DM_TARGET_PASSES_CRYPTO,
++	.features		= DM_TARGET_PASSES_CRYPTO | DM_TARGET_ZONED_HM,
++	.report_zones		= default_key_report_zones,
 +	.module			= THIS_MODULE,
 +	.ctr			= default_key_ctr,
 +	.dtr			= default_key_dtr,
