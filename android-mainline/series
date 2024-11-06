@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 8400291e289e Linux v6.11-rc1
-# Matches android-mainline f8707dd6d0de ("Merge tag 'v6.11-rc1' into android-mainline")
+# Matches android-mainline bc7af8b7bf73 ("ANDROID: db845c: Enable sm8450-hdk and sm8650-hdk DTBs")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -23,7 +23,6 @@ Revert-fib-rules-no-longer-hold-RTNL-in-fib_nl_dumprule.patch
 ANDROID-Revert-neighbour-fix-neigh_dump_info-return-value.patch
 ANDROID-Revert-usb-gadget-f_fs-Add-the-missing-get_alt-callback.patch
 Revert-fs-don-t-block-i_writecount-during-exec.patch
-Revert-usb-typec-tcpm-avoid-resets-for-missing-source-capability-messages.patch
 _____ANNOTATION-pending-upstream_____.patch
 ONHOLD-FROMLIST-dma-buf-dma-heap-Keep-track-of-the-heap-device-struct.patch
 ONHOLD-FROMLIST-dma-buf-system_heap-Add-a-system-uncached-heap-re-using-the-system-heap.patch
@@ -40,6 +39,8 @@ TODO-BACKPORT-scsi-ufs-core-Add-fill_crypto_prdt-variant-op.patch
 FROMLIST-cfi-add-CONFIG_CFI_ICALL_NORMALIZE_INTEGERS.patch
 FROMGIT-arm64-dts-qcom-sm8550-hdk-add-the-Wifi-node.patch
 FROMLIST-binder-fix-UAF-caused-by-offsets-overwrite.patch
+UPSTREAM-ipv6-fix-ndisc_is_useropt-handling-for-PIO.patch
+FROMGIT-iommu-arm-smmu-qcom-Work-around-SDM845-Adreno-SMMU-w-16K-pages.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 ANDROID-binder-fold-common-setup-of-node_prio.patch
@@ -114,6 +115,7 @@ _____ANNOTATION-block-changes_____.patch
 ANDROID-block-add-basic-hardware-wrapped-key-support.patch
 ANDROID-fscrypt-add-support-for-hardware-wrapped-keys.patch
 _____ANNOTATION-device-mapper-changes_____.patch
+ANDROID-dm-bow-Add-dm-bow-feature.patch
 ANDROID-dm-add-dm-default-key-target-for-metadata-encryption.patch
 ANDROID-dm-dm-user-New-target-that-proxies-BIOs-to-userspace.patch
 ANDROID-dm-Add-wrapped-key-support-in-dm-default-key.patch
@@ -183,6 +185,7 @@ REVISIT-ANDROID-Revert-Revert-tty-serial-samsung_tty-build-it-for-any-platform.p
 NOUPSTREAM-ANDROID-Re-enable-menus-hidden-by-disabling-MEDIA_SUPPORT_FILTER.patch
 NOUPSTREAM-ANDROID-init-GKI-add-GKI_HACKS_TO_FIX.patch
 NOUPSTREAM-ANDROID-kbuild-Copy-out-of-tree-kernel-headers-to-INSTALL_HDR_PATH.patch
+ANDROID-Add-padding-to-kunit-structures-exposed-on-the-KMI.patch
 ANDROID-kbuild-add-Kconfig-support-for-external-modules.patch
 ANDROID-kbuild-add-support-for-compiling-external-device-trees.patch
 REVISIT-ANDROID-extract-cert-omit-PKCS-11-support-if-building-against-BoringSSL.patch
