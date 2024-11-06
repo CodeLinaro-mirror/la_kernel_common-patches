@@ -22,10 +22,10 @@ Change-Id: I2f06b2b79dbcbf197cb23d68b3c2f6786191e19d
 Signed-off-by: Matthias Maennich <maennich@google.com>
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
- BUILD.bazel | 2547 +++++++++++++++++++++++++++++++++++++++++++++++++++
+ BUILD.bazel | 2546 +++++++++++++++++++++++++++++++++++++++++++++++++++
  Makefile    |    4 +
  abi.bzl     |  155 ++++
- modules.bzl |  185 ++++
+ modules.bzl |  186 ++++
  4 files changed, 2891 insertions(+)
  create mode 100644 BUILD.bazel
  create mode 100644 abi.bzl
@@ -35,7 +35,7 @@ diff --git a/BUILD.bazel b/BUILD.bazel
 new file mode 100644
 --- /dev/null
 +++ b/BUILD.bazel
-@@ -0,0 +1,2547 @@
+@@ -0,0 +1,2546 @@
 +# SPDX-License-Identifier: GPL-2.0
 +# Copyright (C) 2021 The Android Open Source Project
 +
@@ -571,7 +571,6 @@ new file mode 100644
 +    "drivers/power/reset/qcom-pon.ko",
 +    "drivers/power/reset/reboot-mode.ko",
 +    "drivers/power/reset/syscon-reboot-mode.ko",
-+    "drivers/power/sequencing/pwrseq-core.ko",
 +    "drivers/power/sequencing/pwrseq-qcom-wcn.ko",
 +    "drivers/power/supply/qcom_battmgr.ko",
 +    "drivers/regulator/gpio-regulator.ko",
@@ -2761,7 +2760,7 @@ diff --git a/modules.bzl b/modules.bzl
 new file mode 100644
 --- /dev/null
 +++ b/modules.bzl
-@@ -0,0 +1,185 @@
+@@ -0,0 +1,186 @@
 +# SPDX-License-Identifier: GPL-2.0
 +# Copyright (C) 2022 The Android Open Source Project
 +
@@ -2800,6 +2799,7 @@ new file mode 100644
 +    "drivers/net/usb/rtl8150.ko",
 +    "drivers/net/usb/usbnet.ko",
 +    "drivers/net/wwan/wwan.ko",
++    "drivers/power/sequencing/pwrseq-core.ko",
 +    "drivers/pps/pps_core.ko",
 +    "drivers/ptp/ptp.ko",
 +    "drivers/usb/class/cdc-acm.ko",
