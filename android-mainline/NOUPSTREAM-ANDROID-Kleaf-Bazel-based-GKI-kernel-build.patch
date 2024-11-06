@@ -2585,7 +2585,7 @@ new file mode 100644
 diff --git a/Makefile b/Makefile
 --- a/Makefile
 +++ b/Makefile
-@@ -168,6 +168,10 @@ endif
+@@ -160,6 +160,10 @@ endif
  
  mixed-build-prefix = $(if $(KBUILD_MIXED_TREE),$(KBUILD_MIXED_TREE)/)
  export KBUILD_MIXED_TREE

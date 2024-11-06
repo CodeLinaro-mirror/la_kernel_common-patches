@@ -52,7 +52,7 @@ Signed-off-by: Alice Ryhl <aliceryhl@google.com>
 diff --git a/Makefile b/Makefile
 --- a/Makefile
 +++ b/Makefile
-@@ -967,6 +967,9 @@ endif
+@@ -953,6 +953,9 @@ endif
  
  ifdef CONFIG_CFI_CLANG
  CC_FLAGS_CFI	:= -fsanitize=kcfi
