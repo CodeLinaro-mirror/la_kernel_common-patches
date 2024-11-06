@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 33c9de2960d3 Linux v6.10-11306-g33c9de2960d3
-# Matches android-mainline b61dc582d48c ("ANDROID: Convert build_config to a class in create-tracefile.py")
+# Applies onto upstream 539fbb912321 Linux mm-stable-2024-07-21-14-50-12002-g539fbb912321
+# Matches android-mainline 445b0990f1a6 ("Merge 539fbb912321 ("Merge tag 'thermal-6.11-rc1-2' of git://git.kernel.org/pub/scm/linux/kernel/git/rafael/linux-pm") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch

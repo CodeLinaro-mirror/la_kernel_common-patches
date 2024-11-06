@@ -220,7 +220,7 @@ diff --git a/include/linux/sched.h b/include/linux/sched.h
  #include <asm/kmap_size.h>
  
  /* task_struct member predeclarations (sorted alphabetically): */
-@@ -1542,6 +1543,8 @@ struct task_struct {
+@@ -1543,6 +1544,8 @@ struct task_struct {
  	struct callback_head		mce_kill_me;
  	int				mce_count;
  #endif
@@ -525,7 +525,7 @@ diff --git a/init/init_task.c b/init/init_task.c
 diff --git a/kernel/fork.c b/kernel/fork.c
 --- a/kernel/fork.c
 +++ b/kernel/fork.c
-@@ -118,6 +118,8 @@
+@@ -119,6 +119,8 @@
  
  #include <kunit/visibility.h>
  
@@ -534,7 +534,7 @@ diff --git a/kernel/fork.c b/kernel/fork.c
  /*
   * Minimum number of threads to boot the kernel
   */
-@@ -591,6 +593,7 @@ void free_task(struct task_struct *tsk)
+@@ -593,6 +595,7 @@ void free_task(struct task_struct *tsk)
  	release_user_cpus_ptr(tsk);
  	scs_release(tsk);
  
@@ -542,7 +542,7 @@ diff --git a/kernel/fork.c b/kernel/fork.c
  #ifndef CONFIG_THREAD_INFO_IN_TASK
  	/*
  	 * The task is finally done with both the stack and thread_info,
-@@ -1198,6 +1201,9 @@ static struct task_struct *dup_task_struct(struct task_struct *orig, int node)
+@@ -1200,6 +1203,9 @@ static struct task_struct *dup_task_struct(struct task_struct *orig, int node)
  	tsk->mm_cid_active = 0;
  	tsk->migrate_from_cpu = -1;
  #endif

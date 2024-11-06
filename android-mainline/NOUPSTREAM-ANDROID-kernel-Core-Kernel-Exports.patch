@@ -161,7 +161,7 @@ diff --git a/kernel/dma/swiotlb.c b/kernel/dma/swiotlb.c
 diff --git a/kernel/events/core.c b/kernel/events/core.c
 --- a/kernel/events/core.c
 +++ b/kernel/events/core.c
-@@ -4635,6 +4635,7 @@ int perf_event_read_local(struct perf_event *event, u64 *value,
+@@ -4636,6 +4636,7 @@ int perf_event_read_local(struct perf_event *event, u64 *value,
  
  	return ret;
  }
@@ -172,7 +172,7 @@ diff --git a/kernel/events/core.c b/kernel/events/core.c
 diff --git a/kernel/fork.c b/kernel/fork.c
 --- a/kernel/fork.c
 +++ b/kernel/fork.c
-@@ -130,6 +130,8 @@
+@@ -131,6 +131,8 @@
   */
  #define MAX_THREADS FUTEX_TID_MASK
  
@@ -181,7 +181,7 @@ diff --git a/kernel/fork.c b/kernel/fork.c
  /*
   * Protected counters by write_lock_irq(&tasklist_lock)
   */
-@@ -150,6 +152,7 @@ static const char * const resident_page_types[] = {
+@@ -151,6 +153,7 @@ static const char * const resident_page_types[] = {
  DEFINE_PER_CPU(unsigned long, process_counts) = 0;
  
  __cacheline_aligned DEFINE_RWLOCK(tasklist_lock);  /* outer */
