@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream d1e9a63dcd72 Linux mm-stable-2024-07-21-14-50-12337-gd1e9a63dcd72
-# Matches android-mainline 00fecad3978c ("Merge d1e9a63dcd72 ("Merge tag 'vfs-6.11-rc1.fixes.2' of git://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs") into android-mainline")
+# Applies onto upstream 28e7241cb857 Linux mm-stable-2024-07-21-14-50-12587-g28e7241cb857
+# Matches android-mainline 994171408ae4 ("Merge 28e7241cb857 ("Merge tag 'mips_6.11_1' of git://git.kernel.org/pub/scm/linux/kernel/git/mips/linux") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
