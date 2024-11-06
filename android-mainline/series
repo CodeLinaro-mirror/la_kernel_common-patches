@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 33c9de2960d3 Linux v6.10-11306-g33c9de2960d3
-# Matches android-mainline 7818437b8371 ("Merge 33c9de2960d3 ("Merge tag '6.11-rc-part1-smb3-client-fixes' of git://git.samba.org/sfrench/cifs-2.6") into android-mainline")
+# Matches android-mainline b61dc582d48c ("ANDROID: Convert build_config to a class in create-tracefile.py")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
