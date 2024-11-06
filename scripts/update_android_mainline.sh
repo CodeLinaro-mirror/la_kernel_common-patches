@@ -9,10 +9,13 @@ trap "tput smam; exit 1" SIGINT SIGTERM
 
 REFRESH=""
 ONLYREFRESH=""
+REBUILD=""
+ONLYREBUILD=""
 
 function usage()
 {
-    echo "Usage: $(basename $0): [--refresh|--refresh-patches|--only-refresh|--only-refresh-patches]"
+    echo "Usage: $(basename $0): [--{only-}refresh | --{only-}refresh-quilt-patches]"
+    echo "                       [--{only-}rebuild | --{only-}rebuild-tree"
     exit 1
 }
 
@@ -24,6 +27,12 @@ function print_red()
 function print_blue()
 {
     echo -e "\e[01;34m$@\e[0m"
+}
+
+function rebuild_tree()
+{
+    git reset --hard ${base_commit}
+    git quiltimport
 }
 
 function is_merge_commit()
@@ -122,9 +131,8 @@ function preamble()
     if [ -z "${UNTESTABLE}" ]; then
 	# Ensure repo is in expected state
 	if ! git diff ${last_commit} --exit-code > /dev/null; then
-            print_blue "Tree is out of sync with 'common-patches' - resetting\n"
-            git reset --hard ${base_commit}
-            git quiltimport
+            print_blue "Tree is out of sync with 'common-patches' - rebuilding\n"
+	    rebuild_tree
 	fi
     fi
 
@@ -363,6 +371,15 @@ function start()
 
     read_series_file
 
+    if [ ! -z ${REBUILD} ]; then
+	print_blue "Forcibly rebuilding the tree"
+	rebuild_tree
+
+        if [ ! -z ${ONLYREBUILD} ]; then
+            exit 0
+        fi
+    fi
+
     if [ ! -z ${REFRESH} ]; then
         local commit=$(git --no-pager log -n1 --format=%H ${last_commit})    # HEAD
         print_blue "Refreshing Quilt patches\n"
@@ -392,6 +409,13 @@ while [ $# -gt 0 ]; do
     --only-refresh|--only-refresh-patches)
         REFRESH=true
         ONLYREFRESH=true
+        ;;
+    --rebuild|--rebuild-tree)
+        REBUILD=true
+        ;;
+    --only-rebuild|--only-rebuild-tree)
+        REBUILD=true
+        ONLYREBUILD=true
         ;;
     *)
         echo "Unknown argument: ${1}"
