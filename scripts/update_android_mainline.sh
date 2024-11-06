@@ -255,7 +255,26 @@ commit_patches () {
             echo
 
             print_blue "Either use another shell or Ctrl+z this one to fix, then \`fg\` and hit return"
-            read
+            print_blue "\nAlternatively use 's' to skip [continue as untestable] OR 'p' to provide a FIXME patch"
+            read CHOICE
+
+	    if [ "${CHOICE}" == "s" ]; then
+		UNTESTABLE=true
+		break
+	    fi
+
+	    if [ "${CHOICE}" == "p" ]; then
+		patchfile=$(mktemp)
+		git diff ..${commit} > ${patchfile}
+		git apply < ${patchfile}
+		rm ${patchfile}
+		git commit -asm "FIXME: "
+		git commit --amend
+
+                print_blue "\nHit return to continue either before or after squashing the FIXME commit"
+                read
+	    fi
+	    
 	done
     else
 	print_red "WARNING: Committing to Common Patches without testing\n"
@@ -312,12 +331,17 @@ function process_normal_commit()
 
     print_blue "Applying: "
 
-    if ! git cherry-pick ${commit} --exit-code; then
+    while ! git cherry-pick ${commit} --exit-code; do
         print_red "Failed to check-pick commit: $(git log --oneline -n1 ${commit})\n"
 
         print_blue "Either use another shell or Ctrl+z this one to fix, then \`fg\` and hit return"
-        read
-    fi
+        print_blue "\nAlternatively use 's' to skip"
+        read CHOICE
+
+	if [ "${CHOICE}" == "s" ]; then
+	    break
+	fi
+    done
     echo
 }
 
