@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 3f386cb8ee9f Linux v6.10-10670-g3f386cb8ee9f
-# Matches android-mainline e5bb4fe0544e ("Merge 3f386cb8ee9f ("Merge tag 'pci-v6.11-changes' of git://git.kernel.org/pub/scm/linux/kernel/git/pci/pci") into android-mainline")
+# Matches android-mainline b7259d0c9545 ("FROMLIST: binder: fix UAF caused by offsets overwrite")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -23,6 +23,7 @@ Revert-fib-rules-no-longer-hold-RTNL-in-fib_nl_dumprule.patch
 ANDROID-Revert-neighbour-fix-neigh_dump_info-return-value.patch
 ANDROID-Revert-usb-gadget-f_fs-Add-the-missing-get_alt-callback.patch
 Revert-fs-don-t-block-i_writecount-during-exec.patch
+Revert-usb-typec-tcpm-avoid-resets-for-missing-source-capability-messages.patch
 _____ANNOTATION-pending-upstream_____.patch
 ONHOLD-FROMLIST-dma-buf-dma-heap-Keep-track-of-the-heap-device-struct.patch
 ONHOLD-FROMLIST-dma-buf-system_heap-Add-a-system-uncached-heap-re-using-the-system-heap.patch
@@ -39,6 +40,7 @@ TODO-BACKPORT-scsi-ufs-core-Add-fill_crypto_prdt-variant-op.patch
 UPSTREAM-erofs-fix-race-in-z_erofs_get_gbuf.patch
 FROMLIST-cfi-add-CONFIG_CFI_ICALL_NORMALIZE_INTEGERS.patch
 FROMGIT-arm64-dts-qcom-sm8550-hdk-add-the-Wifi-node.patch
+FROMLIST-binder-fix-UAF-caused-by-offsets-overwrite.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 ANDROID-binder-fold-common-setup-of-node_prio.patch

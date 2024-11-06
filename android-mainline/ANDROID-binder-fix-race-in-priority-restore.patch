@@ -119,7 +119,7 @@ diff --git a/drivers/android/binder.c b/drivers/android/binder.c
  	if (!(t->flags & TF_ONE_WAY) &&
  	    binder_supported_policy(current->policy)) {
  		/* Inherit supported policies for synchronous transactions */
-@@ -3841,6 +3878,12 @@ static void binder_transaction(struct binder_proc *proc,
+@@ -3842,6 +3879,12 @@ static void binder_transaction(struct binder_proc *proc,
  		binder_enqueue_thread_work_ilocked(target_thread, &t->work);
  		target_proc->outstanding_txns++;
  		binder_inner_proc_unlock(target_proc);
@@ -132,7 +132,7 @@ diff --git a/drivers/android/binder.c b/drivers/android/binder.c
  		wake_up_interruptible_sync(&target_thread->wait);
  		binder_restore_priority(thread, &in_reply_to->saved_priority);
  		binder_free_transaction(in_reply_to);
-@@ -5109,6 +5152,8 @@ static struct binder_thread *binder_get_thread_ilocked(
+@@ -5110,6 +5153,8 @@ static struct binder_thread *binder_get_thread_ilocked(
  	thread->return_error.cmd = BR_OK;
  	thread->reply_error.work.type = BINDER_WORK_RETURN_ERROR;
  	thread->reply_error.cmd = BR_OK;
