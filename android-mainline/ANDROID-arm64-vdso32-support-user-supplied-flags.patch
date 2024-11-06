@@ -36,7 +36,7 @@ diff --git a/arch/arm64/kernel/vdso32/Makefile b/arch/arm64/kernel/vdso32/Makefi
 --- a/arch/arm64/kernel/vdso32/Makefile
 +++ b/arch/arm64/kernel/vdso32/Makefile
 @@ -101,6 +101,10 @@ VDSO_LDFLAGS += -z max-page-size=4096 -z common-page-size=4096
- VDSO_LDFLAGS += -shared --hash-style=sysv --build-id=sha1
+ VDSO_LDFLAGS += -shared --build-id=sha1
  VDSO_LDFLAGS += --orphan-handling=$(CONFIG_LD_ORPHAN_WARN_LEVEL)
  
 +# Add user-supplied KCPPFLAGS_COMPAT as the last assignments
