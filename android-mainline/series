@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 9c67f9084af3 Linux v6.10-9679-g9c67f9084af3
-# Matches android-mainline 3ec830399e5c ("FROMGIT: arm64: dts: qcom: sm8550-hdk: add the Wifi node")
+# Applies onto upstream 3f386cb8ee9f Linux v6.10-10670-g3f386cb8ee9f
+# Matches android-mainline e5bb4fe0544e ("Merge 3f386cb8ee9f ("Merge tag 'pci-v6.11-changes' of git://git.kernel.org/pub/scm/linux/kernel/git/pci/pci") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
