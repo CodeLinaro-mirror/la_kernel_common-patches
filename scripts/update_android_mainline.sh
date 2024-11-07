@@ -156,10 +156,19 @@ function preamble()
 
 function rebase_no_fail
 {
-    local args=${@}
+    local base_commit=${1}
+    local interactive=${2}
+    local aosp_commit=${3}
 
-    git rebase ${args} && true
+    git rebase ${interactive} ${base_commit} && true
     while [[ -f ${DOTGIT}/REBASE_HEAD ]]; do
+        print_blue "\nHere is the relevant diff between us and android-mainline ${aosp_commit}:\n"
+        local files=($(git --no-pager diff --name-only --diff-filter=U))
+        for f in ${files[*]}; do
+            print_blue "${f}:\n"
+            git --no-pager diff ${aosp_commit} -- ${f}
+        done
+
         print_red "\nRebase needs attention\n"
         print_blue "Either use another shell or Ctrl+z this one to fix, then \`fg\` and hit return"
         read
@@ -274,7 +283,7 @@ commit_patches () {
                 print_blue "\nHit return to continue either before or after squashing the FIXME commit"
                 read
 	    fi
-	    
+
 	done
     else
 	print_red "WARNING: Committing to Common Patches without testing\n"
@@ -285,7 +294,7 @@ commit_patches () {
         print_blue "Entering interactive rebase to rearrange (press return to continue or Ctrl+c to exit)"
         read
 
-        rebase_no_fail -i ${base_commit}
+        rebase_no_fail ${base_commit} -i # This one will invoke an interactive rebase
     fi
 
     create_series_and_patch_files ${commit}
@@ -319,7 +328,7 @@ function process_merge_commit()
 
     print_blue "  ${base_commit_oneline}\n"
 
-    rebase_no_fail ${base_commit}
+    rebase_no_fail ${base_commit} -n ${commit} # The -n becomes a no-op - it's there to specify not interactive
 
     commit_additional_text=" (rebase onto ${parent_commit_desc})"
     commit_patches ${commit}
