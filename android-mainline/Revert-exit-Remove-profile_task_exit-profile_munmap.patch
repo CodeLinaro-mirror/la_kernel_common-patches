@@ -24,7 +24,7 @@ Change-Id: Icea00bbf9abe2fb17312b25f2d575d29aa360999
 diff --git a/include/linux/profile.h b/include/linux/profile.h
 --- a/include/linux/profile.h
 +++ b/include/linux/profile.h
-@@ -25,6 +25,11 @@ static inline int create_proc_profile(void)
+@@ -24,6 +24,11 @@ static inline int create_proc_profile(void)
  }
  #endif
  
@@ -36,7 +36,7 @@ diff --git a/include/linux/profile.h b/include/linux/profile.h
  #ifdef CONFIG_PROFILING
  
  extern int prof_on __read_mostly;
-@@ -55,6 +60,15 @@ static inline void profile_hit(int type, void *ip)
+@@ -54,6 +59,15 @@ static inline void profile_hit(int type, void *ip)
  struct task_struct;
  struct mm_struct;
  
@@ -52,7 +52,7 @@ diff --git a/include/linux/profile.h b/include/linux/profile.h
  #else
  
  #define prof_on 0
-@@ -79,6 +93,18 @@ static inline void profile_hit(int type, void *ip)
+@@ -78,6 +92,18 @@ static inline void profile_hit(int type, void *ip)
  	return;
  }
  
@@ -85,7 +85,7 @@ diff --git a/kernel/exit.c b/kernel/exit.c
 diff --git a/kernel/profile.c b/kernel/profile.c
 --- a/kernel/profile.c
 +++ b/kernel/profile.c
-@@ -136,6 +136,59 @@ int __ref profile_init(void)
+@@ -114,6 +114,59 @@ int __ref profile_init(void)
  	return -ENOMEM;
  }
  
@@ -142,9 +142,9 @@ diff --git a/kernel/profile.c b/kernel/profile.c
 +}
 +EXPORT_SYMBOL_GPL(profile_event_unregister);
 +
- #if defined(CONFIG_SMP) && defined(CONFIG_PROC_FS)
- /*
-  * Each cpu has a pair of open-addressed hashtables for pending
+ static void do_profile_hits(int type, void *__pc, unsigned int nr_hits)
+ {
+ 	unsigned long pc;
 diff --git a/mm/mmap.c b/mm/mmap.c
 --- a/mm/mmap.c
 +++ b/mm/mmap.c
