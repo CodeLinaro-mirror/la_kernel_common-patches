@@ -38,7 +38,7 @@ diff --git a/Makefile b/Makefile
 diff --git a/scripts/Makefile.lib b/scripts/Makefile.lib
 --- a/scripts/Makefile.lib
 +++ b/scripts/Makefile.lib
-@@ -491,10 +491,10 @@ quiet_cmd_lzo_with_size = LZO     $@
+@@ -483,10 +483,10 @@ quiet_cmd_lzo_with_size = LZO     $@
        cmd_lzo_with_size = { cat $(real-prereqs) | $(KLZOP) -9; $(size_append); } > $@
  
  quiet_cmd_lz4 = LZ4     $@
