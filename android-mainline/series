@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 5be63fc19fca Linux v6.11-rc5
-# Matches android-mainline 65706f0ad706 ("ANDROID: set kernel_build.makefile for targets in //common.")
+# Applies onto upstream 431c1646e1f8 Linux v6.11-rc6
+# Matches android-mainline 6bf9b9c6e9c5 ("Merge tag 'v6.11-rc6' into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
