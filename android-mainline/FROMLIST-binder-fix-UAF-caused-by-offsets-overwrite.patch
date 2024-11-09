@@ -63,7 +63,7 @@ Signed-off-by: Carlos Llamas <cmllamas@google.com>
 diff --git a/drivers/android/binder.c b/drivers/android/binder.c
 --- a/drivers/android/binder.c
 +++ b/drivers/android/binder.c
-@@ -3425,6 +3425,7 @@ static void binder_transaction(struct binder_proc *proc,
+@@ -3422,6 +3422,7 @@ static void binder_transaction(struct binder_proc *proc,
  		 */
  		copy_size = object_offset - user_offset;
  		if (copy_size && (user_offset > object_offset ||
