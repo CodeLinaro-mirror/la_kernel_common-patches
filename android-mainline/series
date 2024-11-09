@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 91bd008d4e2b Linux v6.10-8090-g91bd008d4e2b
-# Matches android-mainline 5714d24869a6 ("ANDROID: dma-buf: Follow function parameter type change")
+# Applies onto upstream 1c7d0c3af5cc Linux v6.10-8382-g1c7d0c3af5cc
+# Matches android-mainline e337dea349f6 ("Merge 1c7d0c3af5cc ("Merge tag 's390-6.11-1' of git://git.kernel.org/pub/scm/linux/kernel/git/s390/linux") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
