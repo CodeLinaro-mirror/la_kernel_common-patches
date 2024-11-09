@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 86b405ad8d0d Linux mm-hotfixes-stable-2024-07-26-14-33-247-g86b405ad8d0d
-# Matches android-mainline 9942878d42a0 ("Merge 86b405ad8d0d ("Merge tag 'landlock-6.11-rc1-houdini-fix' of git://git.kernel.org/pub/scm/linux/kernel/git/mic/linux") into android-mainline")
+# Applies onto upstream a0c04bd55a46 Linux mm-hotfixes-stable-2024-07-26-14-33-380-ga0c04bd55a46
+# Matches android-mainline 79a187888051 ("Merge a0c04bd55a46 ("Merge tag 'kbuild-fixes-v6.11' of git://git.kernel.org/pub/scm/linux/kernel/git/masahiroy/linux-kbuild") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
