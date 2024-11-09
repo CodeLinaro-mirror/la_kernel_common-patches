@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 1c7d0c3af5cc Linux v6.10-8382-g1c7d0c3af5cc
-# Matches android-mainline 1e663182186e ("ANDROID: Set ddk_module_headers.")
+# Applies onto upstream ef7c8f2b1fb4 Linux v6.10-8788-gef7c8f2b1fb4
+# Matches android-mainline babebaeb5f48 ("Merge ef7c8f2b1fb4 ("Merge tag 'for-linus-iommufd' of git://git.kernel.org/pub/scm/linux/kernel/git/jgg/iommufd") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
