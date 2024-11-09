@@ -116,7 +116,7 @@ diff --git a/fs/exec.c b/fs/exec.c
  }
  
  static void free_bprm(struct linux_binprm *bprm)
-@@ -1870,6 +1877,7 @@ static int exec_binprm(struct linux_binprm *bprm)
+@@ -1876,6 +1883,7 @@ static int exec_binprm(struct linux_binprm *bprm)
  		bprm->file = bprm->interpreter;
  		bprm->interpreter = NULL;
  
