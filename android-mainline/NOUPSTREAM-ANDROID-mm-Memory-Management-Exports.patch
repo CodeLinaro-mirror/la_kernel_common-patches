@@ -95,7 +95,7 @@ diff --git a/mm/memory.c b/mm/memory.c
 diff --git a/mm/mmap.c b/mm/mmap.c
 --- a/mm/mmap.c
 +++ b/mm/mmap.c
-@@ -1703,6 +1703,7 @@ unsigned long vm_unmapped_area(struct vm_unmapped_area_info *info)
+@@ -1744,6 +1744,7 @@ unsigned long vm_unmapped_area(struct vm_unmapped_area_info *info)
  	trace_vm_unmapped_area(addr, info);
  	return addr;
  }

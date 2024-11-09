@@ -13,44 +13,44 @@ Change-Id: I3cf942bd0418ad55a6559d6933927b0da86da595
 Signed-off-by: Steve Muckle <smuckle@google.com>
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
- arch/x86/crypto/TEST_MAPPING                  | 259 +++++++++++++++++
+ arch/x86/crypto/TEST_MAPPING                  | 269 +++++++++++++++++
  arch/x86/entry/TEST_MAPPING                   | 248 ++++++++++++++++
- arch/x86/include/asm/TEST_MAPPING             | 259 +++++++++++++++++
- arch/x86/kernel/fpu/TEST_MAPPING              | 259 +++++++++++++++++
- arch/x86/net/TEST_MAPPING                     | 259 +++++++++++++++++
- block/TEST_MAPPING                            | 267 ++++++++++++++++++
- drivers/android/TEST_MAPPING                  | 259 +++++++++++++++++
- drivers/base/TEST_MAPPING                     | 259 +++++++++++++++++
+ arch/x86/include/asm/TEST_MAPPING             | 269 +++++++++++++++++
+ arch/x86/kernel/fpu/TEST_MAPPING              | 269 +++++++++++++++++
+ arch/x86/net/TEST_MAPPING                     | 259 ++++++++++++++++
+ block/TEST_MAPPING                            | 277 ++++++++++++++++++
+ drivers/android/TEST_MAPPING                  | 269 +++++++++++++++++
+ drivers/base/TEST_MAPPING                     | 269 +++++++++++++++++
  drivers/base/power/TEST_MAPPING               | 232 +++++++++++++++
- drivers/block/TEST_MAPPING                    | 208 ++++++++++++++
+ drivers/block/TEST_MAPPING                    | 218 ++++++++++++++
  drivers/block/zram/TEST_MAPPING               | 248 ++++++++++++++++
- drivers/char/TEST_MAPPING                     | 259 +++++++++++++++++
- drivers/cpufreq/TEST_MAPPING                  | 232 +++++++++++++++
+ drivers/char/TEST_MAPPING                     | 269 +++++++++++++++++
+ drivers/cpufreq/TEST_MAPPING                  | 242 +++++++++++++++
  drivers/cpuidle/TEST_MAPPING                  | 232 +++++++++++++++
- drivers/dma-buf/TEST_MAPPING                  | 259 +++++++++++++++++
- drivers/md/TEST_MAPPING                       | 259 +++++++++++++++++
- drivers/net/TEST_MAPPING                      | 259 +++++++++++++++++
+ drivers/dma-buf/TEST_MAPPING                  | 269 +++++++++++++++++
+ drivers/md/TEST_MAPPING                       | 269 +++++++++++++++++
+ drivers/net/TEST_MAPPING                      | 269 +++++++++++++++++
  drivers/usb/TEST_MAPPING                      | 197 +++++++++++++
  drivers/usb/core/TEST_MAPPING                 | 216 ++++++++++++++
- drivers/virtio/TEST_MAPPING                   | 259 +++++++++++++++++
- fs/TEST_MAPPING                               | 264 +++++++++++++++++
- include/asm-generic/TEST_MAPPING              | 259 +++++++++++++++++
- include/crypto/TEST_MAPPING                   | 259 +++++++++++++++++
- include/drm/TEST_MAPPING                      | 267 ++++++++++++++++++
- include/linux/TEST_MAPPING                    | 267 ++++++++++++++++++
+ drivers/virtio/TEST_MAPPING                   | 269 +++++++++++++++++
+ fs/TEST_MAPPING                               | 272 +++++++++++++++++
+ include/asm-generic/TEST_MAPPING              | 269 +++++++++++++++++
+ include/crypto/TEST_MAPPING                   | 269 +++++++++++++++++
+ include/drm/TEST_MAPPING                      | 277 ++++++++++++++++++
+ include/linux/TEST_MAPPING                    | 277 ++++++++++++++++++
  include/linux/device/TEST_MAPPING             | 248 ++++++++++++++++
  include/linux/sched/TEST_MAPPING              | 232 +++++++++++++++
- include/net/TEST_MAPPING                      | 267 ++++++++++++++++++
- include/trace/TEST_MAPPING                    | 267 ++++++++++++++++++
+ include/net/TEST_MAPPING                      | 277 ++++++++++++++++++
+ include/trace/TEST_MAPPING                    | 277 ++++++++++++++++++
  include/uapi/linux/TEST_MAPPING               | 248 ++++++++++++++++
  include/vdso/TEST_MAPPING                     | 248 ++++++++++++++++
  io_uring/TEST_MAPPING                         | 248 ++++++++++++++++
- kernel/bpf/TEST_MAPPING                       | 259 +++++++++++++++++
- kernel/cgroup/TEST_MAPPING                    | 259 +++++++++++++++++
- kernel/dma/TEST_MAPPING                       | 259 +++++++++++++++++
- kernel/sched/TEST_MAPPING                     | 251 ++++++++++++++++
- mm/TEST_MAPPING                               | 230 +++++++++++++++
- net/TEST_MAPPING                              | 246 ++++++++++++++++
+ kernel/bpf/TEST_MAPPING                       | 269 +++++++++++++++++
+ kernel/cgroup/TEST_MAPPING                    | 269 +++++++++++++++++
+ kernel/dma/TEST_MAPPING                       | 269 +++++++++++++++++
+ kernel/sched/TEST_MAPPING                     | 261 +++++++++++++++++
+ mm/TEST_MAPPING                               | 240 +++++++++++++++
+ net/TEST_MAPPING                              | 256 ++++++++++++++++
  .../selftests/breakpoints/TEST_MAPPING        |  12 +
  .../selftests/capabilities/TEST_MAPPING       |  12 +
  .../filesystems/binderfs/TEST_MAPPING         |  12 +
@@ -64,7 +64,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  tools/testing/selftests/timers/TEST_MAPPING   |  33 +++
  tools/testing/selftests/vDSO/TEST_MAPPING     |  21 ++
  tools/testing/selftests/x86/TEST_MAPPING      |  27 ++
- 51 files changed, 9801 insertions(+)
+ 51 files changed, 10059 insertions(+)
  create mode 100644 arch/x86/crypto/TEST_MAPPING
  create mode 100644 arch/x86/entry/TEST_MAPPING
  create mode 100644 arch/x86/include/asm/TEST_MAPPING
@@ -121,7 +121,7 @@ diff --git a/arch/x86/crypto/TEST_MAPPING b/arch/x86/crypto/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/arch/x86/crypto/TEST_MAPPING
-@@ -0,0 +1,259 @@
+@@ -0,0 +1,269 @@
 +{
 +  "imports": [
 +    {
@@ -376,6 +376,16 @@ new file mode 100644
 +        },
 +        {
 +          "include-filter": "android.telecom.cts.DefaultDialerOperationsTest"
++        }
++      ]
++    }
++  ],
++  "kernel-presubmit": [
++    {
++      "name": "CtsCameraTestCases",
++      "options": [
++        {
++          "include-filter": "android.hardware.camera2.cts.FastBasicsTest"
 +        }
 +      ]
 +    }
@@ -638,7 +648,7 @@ diff --git a/arch/x86/include/asm/TEST_MAPPING b/arch/x86/include/asm/TEST_MAPPI
 new file mode 100644
 --- /dev/null
 +++ b/arch/x86/include/asm/TEST_MAPPING
-@@ -0,0 +1,259 @@
+@@ -0,0 +1,269 @@
 +{
 +  "imports": [
 +    {
@@ -896,13 +906,23 @@ new file mode 100644
 +        }
 +      ]
 +    }
++  ],
++  "kernel-presubmit": [
++    {
++      "name": "CtsCameraTestCases",
++      "options": [
++        {
++          "include-filter": "android.hardware.camera2.cts.FastBasicsTest"
++        }
++      ]
++    }
 +  ]
 +}
 diff --git a/arch/x86/kernel/fpu/TEST_MAPPING b/arch/x86/kernel/fpu/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/arch/x86/kernel/fpu/TEST_MAPPING
-@@ -0,0 +1,259 @@
+@@ -0,0 +1,269 @@
 +{
 +  "imports": [
 +    {
@@ -1157,6 +1177,16 @@ new file mode 100644
 +        },
 +        {
 +          "include-filter": "android.telecom.cts.RttOperationsTest"
++        }
++      ]
++    }
++  ],
++  "kernel-presubmit": [
++    {
++      "name": "CtsCameraTestCases",
++      "options": [
++        {
++          "include-filter": "android.hardware.camera2.cts.FastBasicsTest"
 +        }
 +      ]
 +    }
@@ -1430,7 +1460,7 @@ diff --git a/block/TEST_MAPPING b/block/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/block/TEST_MAPPING
-@@ -0,0 +1,267 @@
+@@ -0,0 +1,277 @@
 +{
 +  "imports": [
 +    {
@@ -1696,13 +1726,23 @@ new file mode 100644
 +        }
 +      ]
 +    }
++  ],
++  "kernel-presubmit": [
++    {
++      "name": "CtsCameraTestCases",
++      "options": [
++        {
++          "include-filter": "android.hardware.camera2.cts.FastBasicsTest"
++        }
++      ]
++    }
 +  ]
 +}
 diff --git a/drivers/android/TEST_MAPPING b/drivers/android/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/drivers/android/TEST_MAPPING
-@@ -0,0 +1,259 @@
+@@ -0,0 +1,269 @@
 +{
 +  "imports": [
 +    {
@@ -1960,13 +2000,23 @@ new file mode 100644
 +        }
 +      ]
 +    }
++  ],
++  "kernel-presubmit": [
++    {
++      "name": "CtsCameraTestCases",
++      "options": [
++        {
++          "include-filter": "android.hardware.camera2.cts.FastBasicsTest"
++        }
++      ]
++    }
 +  ]
 +}
 diff --git a/drivers/base/TEST_MAPPING b/drivers/base/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/drivers/base/TEST_MAPPING
-@@ -0,0 +1,259 @@
+@@ -0,0 +1,269 @@
 +{
 +  "imports": [
 +    {
@@ -2224,6 +2274,16 @@ new file mode 100644
 +        }
 +      ]
 +    }
++  ],
++  "kernel-presubmit": [
++    {
++      "name": "CtsCameraTestCases",
++      "options": [
++        {
++          "include-filter": "android.hardware.camera2.cts.FastBasicsTest"
++        }
++      ]
++    }
 +  ]
 +}
 diff --git a/drivers/base/power/TEST_MAPPING b/drivers/base/power/TEST_MAPPING
@@ -2467,7 +2527,7 @@ diff --git a/drivers/block/TEST_MAPPING b/drivers/block/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/drivers/block/TEST_MAPPING
-@@ -0,0 +1,208 @@
+@@ -0,0 +1,218 @@
 +{
 +  "presubmit": [
 +    {
@@ -2671,6 +2731,16 @@ new file mode 100644
 +        },
 +        {
 +          "include-filter": "kselftest_x86_test_mremap_vdso"
++        }
++      ]
++    }
++  ],
++  "kernel-presubmit": [
++    {
++      "name": "CtsCameraTestCases",
++      "options": [
++        {
++          "include-filter": "android.hardware.camera2.cts.FastBasicsTest"
 +        }
 +      ]
 +    }
@@ -2933,7 +3003,7 @@ diff --git a/drivers/char/TEST_MAPPING b/drivers/char/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/drivers/char/TEST_MAPPING
-@@ -0,0 +1,259 @@
+@@ -0,0 +1,269 @@
 +{
 +  "imports": [
 +    {
@@ -3191,13 +3261,23 @@ new file mode 100644
 +        }
 +      ]
 +    }
++  ],
++  "kernel-presubmit": [
++    {
++      "name": "CtsCameraTestCases",
++      "options": [
++        {
++          "include-filter": "android.hardware.camera2.cts.FastBasicsTest"
++        }
++      ]
++    }
 +  ]
 +}
 diff --git a/drivers/cpufreq/TEST_MAPPING b/drivers/cpufreq/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/drivers/cpufreq/TEST_MAPPING
-@@ -0,0 +1,232 @@
+@@ -0,0 +1,242 @@
 +{
 +  "imports": [
 +    {
@@ -3425,6 +3505,16 @@ new file mode 100644
 +      "options": [
 +        {
 +          "exclude-annotation": "com.android.testutils.SkipPresubmit"
++        }
++      ]
++    }
++  ],
++  "kernel-presubmit": [
++    {
++      "name": "CtsCameraTestCases",
++      "options": [
++        {
++          "include-filter": "android.hardware.camera2.cts.FastBasicsTest"
 +        }
 +      ]
 +    }
@@ -3671,7 +3761,7 @@ diff --git a/drivers/dma-buf/TEST_MAPPING b/drivers/dma-buf/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/drivers/dma-buf/TEST_MAPPING
-@@ -0,0 +1,259 @@
+@@ -0,0 +1,269 @@
 +{
 +  "imports": [
 +    {
@@ -3929,13 +4019,23 @@ new file mode 100644
 +        }
 +      ]
 +    }
++  ],
++  "kernel-presubmit": [
++    {
++      "name": "CtsCameraTestCases",
++      "options": [
++        {
++          "include-filter": "android.hardware.camera2.cts.FastBasicsTest"
++        }
++      ]
++    }
 +  ]
 +}
 diff --git a/drivers/md/TEST_MAPPING b/drivers/md/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/drivers/md/TEST_MAPPING
-@@ -0,0 +1,259 @@
+@@ -0,0 +1,269 @@
 +{
 +  "imports": [
 +    {
@@ -4193,13 +4293,23 @@ new file mode 100644
 +        }
 +      ]
 +    }
++  ],
++  "kernel-presubmit": [
++    {
++      "name": "CtsCameraTestCases",
++      "options": [
++        {
++          "include-filter": "android.hardware.camera2.cts.FastBasicsTest"
++        }
++      ]
++    }
 +  ]
 +}
 diff --git a/drivers/net/TEST_MAPPING b/drivers/net/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/drivers/net/TEST_MAPPING
-@@ -0,0 +1,259 @@
+@@ -0,0 +1,269 @@
 +{
 +  "imports": [
 +    {
@@ -4454,6 +4564,16 @@ new file mode 100644
 +        },
 +        {
 +          "include-filter": "android.telecom.cts.AccessibilitySystemActionTest"
++        }
++      ]
++    }
++  ],
++  "kernel-presubmit": [
++    {
++      "name": "CtsCameraTestCases",
++      "options": [
++        {
++          "include-filter": "android.hardware.camera2.cts.FastBasicsTest"
 +        }
 +      ]
 +    }
@@ -4886,7 +5006,7 @@ diff --git a/drivers/virtio/TEST_MAPPING b/drivers/virtio/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/drivers/virtio/TEST_MAPPING
-@@ -0,0 +1,259 @@
+@@ -0,0 +1,269 @@
 +{
 +  "imports": [
 +    {
@@ -5144,13 +5264,23 @@ new file mode 100644
 +        }
 +      ]
 +    }
++  ],
++  "kernel-presubmit": [
++    {
++      "name": "CtsCameraTestCases",
++      "options": [
++        {
++          "include-filter": "android.hardware.camera2.cts.FastBasicsTest"
++        }
++      ]
++    }
 +  ]
 +}
 diff --git a/fs/TEST_MAPPING b/fs/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/fs/TEST_MAPPING
-@@ -0,0 +1,264 @@
+@@ -0,0 +1,272 @@
 +{
 +  "imports": [
 +    {
@@ -5396,6 +5526,14 @@ new file mode 100644
 +  ],
 +  "kernel-presubmit": [
 +    {
++      "name": "CtsCameraTestCases",
++      "options": [
++        {
++          "include-filter": "android.hardware.camera2.cts.FastBasicsTest"
++        }
++      ]
++    },
++    {
 +      "name": "libdm_test"
 +    },
 +    {
@@ -5419,7 +5557,7 @@ diff --git a/include/asm-generic/TEST_MAPPING b/include/asm-generic/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/include/asm-generic/TEST_MAPPING
-@@ -0,0 +1,259 @@
+@@ -0,0 +1,269 @@
 +{
 +  "imports": [
 +    {
@@ -5677,13 +5815,23 @@ new file mode 100644
 +        }
 +      ]
 +    }
++  ],
++  "kernel-presubmit": [
++    {
++      "name": "CtsCameraTestCases",
++      "options": [
++        {
++          "include-filter": "android.hardware.camera2.cts.FastBasicsTest"
++        }
++      ]
++    }
 +  ]
 +}
 diff --git a/include/crypto/TEST_MAPPING b/include/crypto/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/include/crypto/TEST_MAPPING
-@@ -0,0 +1,259 @@
+@@ -0,0 +1,269 @@
 +{
 +  "imports": [
 +    {
@@ -5941,13 +6089,23 @@ new file mode 100644
 +        }
 +      ]
 +    }
++  ],
++  "kernel-presubmit": [
++    {
++      "name": "CtsCameraTestCases",
++      "options": [
++        {
++          "include-filter": "android.hardware.camera2.cts.FastBasicsTest"
++        }
++      ]
++    }
 +  ]
 +}
 diff --git a/include/drm/TEST_MAPPING b/include/drm/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/include/drm/TEST_MAPPING
-@@ -0,0 +1,267 @@
+@@ -0,0 +1,277 @@
 +{
 +  "imports": [
 +    {
@@ -6213,13 +6371,23 @@ new file mode 100644
 +        }
 +      ]
 +    }
++  ],
++  "kernel-presubmit": [
++    {
++      "name": "CtsCameraTestCases",
++      "options": [
++        {
++          "include-filter": "android.hardware.camera2.cts.FastBasicsTest"
++        }
++      ]
++    }
 +  ]
 +}
 diff --git a/include/linux/TEST_MAPPING b/include/linux/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/include/linux/TEST_MAPPING
-@@ -0,0 +1,267 @@
+@@ -0,0 +1,277 @@
 +{
 +  "imports": [
 +    {
@@ -6482,6 +6650,16 @@ new file mode 100644
 +        },
 +        {
 +          "include-filter": "android.telecom.cts.ExtendedInCallServiceTest"
++        }
++      ]
++    }
++  ],
++  "kernel-presubmit": [
++    {
++      "name": "CtsCameraTestCases",
++      "options": [
++        {
++          "include-filter": "android.hardware.camera2.cts.FastBasicsTest"
 +        }
 +      ]
 +    }
@@ -6982,7 +7160,7 @@ diff --git a/include/net/TEST_MAPPING b/include/net/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/include/net/TEST_MAPPING
-@@ -0,0 +1,267 @@
+@@ -0,0 +1,277 @@
 +{
 +  "imports": [
 +    {
@@ -7248,13 +7426,23 @@ new file mode 100644
 +        }
 +      ]
 +    }
++  ],
++  "kernel-presubmit": [
++    {
++      "name": "CtsCameraTestCases",
++      "options": [
++        {
++          "include-filter": "android.hardware.camera2.cts.FastBasicsTest"
++        }
++      ]
++    }
 +  ]
 +}
 diff --git a/include/trace/TEST_MAPPING b/include/trace/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/include/trace/TEST_MAPPING
-@@ -0,0 +1,267 @@
+@@ -0,0 +1,277 @@
 +{
 +  "imports": [
 +    {
@@ -7517,6 +7705,16 @@ new file mode 100644
 +        },
 +        {
 +          "include-filter": "android.telecom.cts.PhoneAccountTest"
++        }
++      ]
++    }
++  ],
++  "kernel-presubmit": [
++    {
++      "name": "CtsCameraTestCases",
++      "options": [
++        {
++          "include-filter": "android.hardware.camera2.cts.FastBasicsTest"
 +        }
 +      ]
 +    }
@@ -8285,7 +8483,7 @@ diff --git a/kernel/bpf/TEST_MAPPING b/kernel/bpf/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/kernel/bpf/TEST_MAPPING
-@@ -0,0 +1,259 @@
+@@ -0,0 +1,269 @@
 +{
 +  "imports": [
 +    {
@@ -8540,6 +8738,16 @@ new file mode 100644
 +        },
 +        {
 +          "include-filter": "android.telecom.cts.ExtendedInCallServiceTest"
++        }
++      ]
++    }
++  ],
++  "kernel-presubmit": [
++    {
++      "name": "CtsCameraTestCases",
++      "options": [
++        {
++          "include-filter": "android.hardware.camera2.cts.FastBasicsTest"
 +        }
 +      ]
 +    }
@@ -8549,7 +8757,7 @@ diff --git a/kernel/cgroup/TEST_MAPPING b/kernel/cgroup/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/kernel/cgroup/TEST_MAPPING
-@@ -0,0 +1,259 @@
+@@ -0,0 +1,269 @@
 +{
 +  "imports": [
 +    {
@@ -8807,13 +9015,23 @@ new file mode 100644
 +        }
 +      ]
 +    }
++  ],
++  "kernel-presubmit": [
++    {
++      "name": "CtsCameraTestCases",
++      "options": [
++        {
++          "include-filter": "android.hardware.camera2.cts.FastBasicsTest"
++        }
++      ]
++    }
 +  ]
 +}
 diff --git a/kernel/dma/TEST_MAPPING b/kernel/dma/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/kernel/dma/TEST_MAPPING
-@@ -0,0 +1,259 @@
+@@ -0,0 +1,269 @@
 +{
 +  "imports": [
 +    {
@@ -9071,13 +9289,23 @@ new file mode 100644
 +        }
 +      ]
 +    }
++  ],
++  "kernel-presubmit": [
++    {
++      "name": "CtsCameraTestCases",
++      "options": [
++        {
++          "include-filter": "android.hardware.camera2.cts.FastBasicsTest"
++        }
++      ]
++    }
 +  ]
 +}
 diff --git a/kernel/sched/TEST_MAPPING b/kernel/sched/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/kernel/sched/TEST_MAPPING
-@@ -0,0 +1,251 @@
+@@ -0,0 +1,261 @@
 +{
 +  "imports": [
 +    {
@@ -9327,13 +9555,23 @@ new file mode 100644
 +        }
 +      ]
 +    }
++  ],
++  "kernel-presubmit": [
++    {
++      "name": "CtsCameraTestCases",
++      "options": [
++        {
++          "include-filter": "android.hardware.camera2.cts.FastBasicsTest"
++        }
++      ]
++    }
 +  ]
 +}
 diff --git a/mm/TEST_MAPPING b/mm/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/mm/TEST_MAPPING
-@@ -0,0 +1,230 @@
+@@ -0,0 +1,240 @@
 +{
 +  "imports": [
 +    {
@@ -9562,6 +9800,16 @@ new file mode 100644
 +        }
 +      ]
 +    }
++  ],
++  "kernel-presubmit": [
++    {
++      "name": "CtsCameraTestCases",
++      "options": [
++        {
++          "include-filter": "android.hardware.camera2.cts.FastBasicsTest"
++        }
++      ]
++    }
 +  ]
 +}
 \ No newline at end of file
@@ -9569,7 +9817,7 @@ diff --git a/net/TEST_MAPPING b/net/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/net/TEST_MAPPING
-@@ -0,0 +1,246 @@
+@@ -0,0 +1,256 @@
 +{
 +  "presubmit": [
 +    {
@@ -9813,6 +10061,16 @@ new file mode 100644
 +    },
 +    {
 +      "name": "vts_kernel_net_tests"
++    }
++  ],
++  "kernel-presubmit": [
++    {
++      "name": "CtsCameraTestCases",
++      "options": [
++        {
++          "include-filter": "android.hardware.camera2.cts.FastBasicsTest"
++        }
++      ]
 +    }
 +  ]
 +}
