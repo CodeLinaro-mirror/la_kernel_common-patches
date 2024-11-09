@@ -22,11 +22,11 @@ Change-Id: I2f06b2b79dbcbf197cb23d68b3c2f6786191e19d
 Signed-off-by: Matthias Maennich <maennich@google.com>
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
- BUILD.bazel | 2546 +++++++++++++++++++++++++++++++++++++++++++++++++++
+ BUILD.bazel | 2554 +++++++++++++++++++++++++++++++++++++++++++++++++++
  Makefile    |    4 +
  abi.bzl     |  155 ++++
  modules.bzl |  186 ++++
- 4 files changed, 2891 insertions(+)
+ 4 files changed, 2899 insertions(+)
  create mode 100644 BUILD.bazel
  create mode 100644 abi.bzl
  create mode 100644 modules.bzl
@@ -35,7 +35,7 @@ diff --git a/BUILD.bazel b/BUILD.bazel
 new file mode 100644
 --- /dev/null
 +++ b/BUILD.bazel
-@@ -0,0 +1,2546 @@
+@@ -0,0 +1,2554 @@
 +# SPDX-License-Identifier: GPL-2.0
 +# Copyright (C) 2021 The Android Open Source Project
 +
@@ -694,9 +694,11 @@ new file mode 100644
 +    outs = [
 +        "arch/arm64/boot/dts/qcom/qrb5165-rb5.dtb",
 +        "arch/arm64/boot/dts/qcom/sdm845-db845c.dtb",
++        "arch/arm64/boot/dts/qcom/sm8450-hdk.dtb",
 +        "arch/arm64/boot/dts/qcom/sm8450-qrd.dtb",
 +        "arch/arm64/boot/dts/qcom/sm8550-hdk.dtb",
 +        "arch/arm64/boot/dts/qcom/sm8550-qrd.dtb",
++        "arch/arm64/boot/dts/qcom/sm8650-hdk.dtb",
 +        "arch/arm64/boot/dts/qcom/sm8650-qrd.dtb",
 +    ],
 +    # Enable mixed build.
@@ -706,9 +708,11 @@ new file mode 100644
 +        "modules",
 +        "qcom/qrb5165-rb5.dtb",
 +        "qcom/sdm845-db845c.dtb",
++        "qcom/sm8450-hdk.dtb",
 +        "qcom/sm8450-qrd.dtb",
 +        "qcom/sm8550-hdk.dtb",
 +        "qcom/sm8550-qrd.dtb",
++        "qcom/sm8650-hdk.dtb",
 +        "qcom/sm8650-qrd.dtb",
 +    ],
 +    module_outs = _DB845C_MODULE_OUTS + _DB845C_WATCHDOG_MODULE_OUTS,
@@ -721,9 +725,11 @@ new file mode 100644
 +    outs = [
 +        "arch/arm64/boot/dts/qcom/qrb5165-rb5.dtb",
 +        "arch/arm64/boot/dts/qcom/sdm845-db845c.dtb",
++        "arch/arm64/boot/dts/qcom/sm8450-hdk.dtb",
 +        "arch/arm64/boot/dts/qcom/sm8450-qrd.dtb",
 +        "arch/arm64/boot/dts/qcom/sm8550-hdk.dtb",
 +        "arch/arm64/boot/dts/qcom/sm8550-qrd.dtb",
++        "arch/arm64/boot/dts/qcom/sm8650-hdk.dtb",
 +        "arch/arm64/boot/dts/qcom/sm8650-qrd.dtb",
 +    ],
 +    # Enable mixed build.
@@ -733,9 +739,11 @@ new file mode 100644
 +        "modules",
 +        "qcom/qrb5165-rb5.dtb",
 +        "qcom/sdm845-db845c.dtb",
++        "qcom/sm8450-hdk.dtb",
 +        "qcom/sm8450-qrd.dtb",
 +        "qcom/sm8550-hdk.dtb",
 +        "qcom/sm8550-qrd.dtb",
++        "qcom/sm8650-hdk.dtb",
 +        "qcom/sm8650-qrd.dtb",
 +    ],
 +    module_outs = _DB845C_MODULE_OUTS,

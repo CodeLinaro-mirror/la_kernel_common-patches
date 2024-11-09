@@ -8,8 +8,8 @@ Change-Id: Ic155709fbf07ec0575fa2fa954ee199e63051a97
 ---
  tools/testing/android/bin/acloudb.sh          |  43 ++
  tools/testing/android/bin/create-tracefile.py | 565 ++++++++++++++++++
- tools/testing/android/bin/kselftest.sh        | 217 +++++++
- tools/testing/android/bin/kunit.sh            | 203 +++++++
+ tools/testing/android/bin/kselftest.sh        | 219 +++++++
+ tools/testing/android/bin/kunit.sh            | 228 +++++++
  tools/testing/android/coverage_howto.md       |  98 +++
  tools/testing/kunit/android/README            | 110 ++++
  .../android/tradefed_configs/config_arm64.xml |  37 ++
@@ -27,7 +27,7 @@ Change-Id: Ic155709fbf07ec0575fa2fa954ee199e63051a97
  .../futex/functional/futex_wait_wouldblock.c  |  13 +-
  tools/testing/selftests/net/psock_tpacket.c   |   2 +
  tools/testing/selftests/rtc/rtctest.c         |   2 +
- 21 files changed, 1742 insertions(+), 7 deletions(-)
+ 21 files changed, 1769 insertions(+), 7 deletions(-)
  create mode 100755 tools/testing/android/bin/acloudb.sh
  create mode 100755 tools/testing/android/bin/create-tracefile.py
  create mode 100755 tools/testing/android/bin/kselftest.sh
@@ -666,7 +666,7 @@ diff --git a/tools/testing/android/bin/kselftest.sh b/tools/testing/android/bin/
 new file mode 100755
 --- /dev/null
 +++ b/tools/testing/android/bin/kselftest.sh
-@@ -0,0 +1,217 @@
+@@ -0,0 +1,219 @@
 +#!/usr/bin/env bash
 +# SPDX-License-Identifier: GPL-2.0
 +
@@ -790,6 +790,8 @@ new file mode 100755
 +            shift
 +            ;;
 +        *)
++            echo "unknown argument: $1"
++            exit 1
 +            ;;
 +    esac
 +done
@@ -888,7 +890,7 @@ diff --git a/tools/testing/android/bin/kunit.sh b/tools/testing/android/bin/kuni
 new file mode 100755
 --- /dev/null
 +++ b/tools/testing/android/bin/kunit.sh
-@@ -0,0 +1,203 @@
+@@ -0,0 +1,228 @@
 +#!/usr/bin/env bash
 +# SPDX-License-Identifier: GPL-2.0
 +
@@ -917,6 +919,7 @@ new file mode 100755
 +    echo "                        If serial is specified, virtual device launch will be skipped"
 +    echo "  -t, --test=TEST_NAME  The test target name. Can be repeated"
 +    echo "                        If test is not specified, all tests will be run"
++    echo "  --gcov                Collect coverage data from the test result"
 +    echo "  -h, --help            Display this help message and exit"
 +    echo ""
 +    echo "Examples:"
@@ -935,6 +938,7 @@ new file mode 100755
 +MODULE_NAME="kunit"
 +TEST_FILTERS=
 +SELECTED_TESTS=
++GCOV=false
 +
 +while test $# -gt 0; do
 +    case "$1" in
@@ -1005,15 +1009,28 @@ new file mode 100755
 +            TEST_FILTERS+="--include-filter '$MODULE_NAME $TEST_NAME'"
 +            shift
 +            ;;
++        --gcov)
++            GCOV=true
++            shift
++            ;;
 +        *)
++            echo "unknown argument: $1"
++            exit 1
 +            ;;
 +    esac
 +done
 +
++# Kernel and modules must be built with the same flags.
++BUILD_FLAGS=
++if $GCOV; then
++    BUILD_FLAGS+=" --gcov"
++fi
++
 +if $BUILD_KERNEL; then
 +    echo "Building kernel..."
 +    # TODO: add support to build kernel for physical device
-+    $BAZEL run //common-modules/virtual-device:virtual_device_x86_64_dist --  --dist_dir=$DIST_DIR
++    $BAZEL run $BUILD_FLAGS //common-modules/virtual-device:virtual_device_x86_64_dist -- \
++    --dist_dir=$DIST_DIR
 +    exit_code=$?
 +    if [ $exit_code -eq 0 ]; then
 +        echo "Command succeeded"
@@ -1053,11 +1070,11 @@ new file mode 100755
 +case $ABI in
 +	arm64*)
 +        TESTSDIR+="_arm64"
-+		$BAZEL run //common:kunit_tests_arm64 -- -v --destdir $TESTSDIR
++		$BAZEL run $BUILD_FLAGS //common:kunit_tests_arm64 -- -v --destdir $TESTSDIR
 +		;;
 +	x86_64*)
 +        TESTSDIR+="_x86_64"
-+		$BAZEL run //common:kunit_tests_x86_64 -- -v --destdir $TESTSDIR
++		$BAZEL run $BUILD_FLAGS //common:kunit_tests_x86_64 -- -v --destdir $TESTSDIR
 +		;;
 +	*)
 +		echo "$ABI not supported"
@@ -1084,6 +1101,10 @@ new file mode 100755
 +$TEST_FILTERS --tests-dir=$TESTSDIR --log-file-path=$LOG_DIR \
 +--primary-abi-only -s $SERIAL_NUMBER"
 +
++if $GCOV; then
++    tf_cli+=" --coverage --coverage-toolchain GCOV_KERNEL --auto-collect GCOV_KERNEL_COVERAGE"
++fi
++
 +echo "Runing tradefed command: $tf_cli"
 +
 +eval $tf_cli
@@ -1091,6 +1112,12 @@ new file mode 100755
 +if $LAUNCH_CVD && $KILL_CVD; then
 +    echo "Test finished. Deleting cvd instance $INSTANCE_NAME ..."
 +    $ACLOUD delete --instance-names $INSTANCE_NAME
++fi
++
++if $GCOV; then
++    echo "Creating tracefile ..."
++    common/tools/testing/android/bin/create-tracefile.py -t $LOG_DIR -o $LOG_DIR/cov.info && \
++    echo "Created tracefile at $LOG_DIR/cov.info"
 +fi
 diff --git a/tools/testing/android/coverage_howto.md b/tools/testing/android/coverage_howto.md
 new file mode 100644

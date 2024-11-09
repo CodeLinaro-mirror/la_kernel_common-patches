@@ -24,13 +24,13 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  arch/arm64/configs/amlogic_gki.fragment | 142 +++++
  arch/arm64/configs/crashdump_defconfig  |  81 +++
  arch/arm64/configs/db845c_gki.fragment  | 356 ++++++++++++
- arch/arm64/configs/gki_defconfig        | 738 ++++++++++++++++++++++++
+ arch/arm64/configs/gki_defconfig        | 739 ++++++++++++++++++++++++
  arch/arm64/configs/microdroid_defconfig | 217 +++++++
  arch/arm64/configs/rockpi4_gki.fragment |  84 +++
  arch/x86/configs/crashdump_defconfig    |  87 +++
- arch/x86/configs/gki_defconfig          | 683 ++++++++++++++++++++++
+ arch/x86/configs/gki_defconfig          | 684 ++++++++++++++++++++++
  arch/x86/configs/microdroid_defconfig   | 290 ++++++++++
- 9 files changed, 2678 insertions(+)
+ 9 files changed, 2680 insertions(+)
  create mode 100644 arch/arm64/configs/amlogic_gki.fragment
  create mode 100644 arch/arm64/configs/crashdump_defconfig
  create mode 100644 arch/arm64/configs/db845c_gki.fragment
@@ -639,7 +639,7 @@ diff --git a/arch/arm64/configs/gki_defconfig b/arch/arm64/configs/gki_defconfig
 new file mode 100644
 --- /dev/null
 +++ b/arch/arm64/configs/gki_defconfig
-@@ -0,0 +1,738 @@
+@@ -0,0 +1,739 @@
 +CONFIG_UAPI_HEADER_TEST=y
 +CONFIG_LOCALVERSION="-4k"
 +CONFIG_AUDIT=y
@@ -965,6 +965,7 @@ new file mode 100644
 +CONFIG_DM_UEVENT=y
 +CONFIG_DM_VERITY=y
 +CONFIG_DM_VERITY_FEC=y
++CONFIG_DM_BOW=y
 +CONFIG_NETDEVICES=y
 +CONFIG_DUMMY=y
 +CONFIG_WIREGUARD=y
@@ -1785,7 +1786,7 @@ diff --git a/arch/x86/configs/gki_defconfig b/arch/x86/configs/gki_defconfig
 new file mode 100644
 --- /dev/null
 +++ b/arch/x86/configs/gki_defconfig
-@@ -0,0 +1,683 @@
+@@ -0,0 +1,684 @@
 +CONFIG_UAPI_HEADER_TEST=y
 +CONFIG_KERNEL_LZ4=y
 +CONFIG_AUDIT=y
@@ -2101,6 +2102,7 @@ new file mode 100644
 +CONFIG_DM_UEVENT=y
 +CONFIG_DM_VERITY=y
 +CONFIG_DM_VERITY_FEC=y
++CONFIG_DM_BOW=y
 +CONFIG_NETDEVICES=y
 +CONFIG_DUMMY=y
 +CONFIG_WIREGUARD=y

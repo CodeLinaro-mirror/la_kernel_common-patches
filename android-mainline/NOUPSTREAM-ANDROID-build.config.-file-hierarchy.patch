@@ -25,7 +25,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  build.config.crashdump            |  1 +
  build.config.crashdump.aarch64    |  7 ++++++
  build.config.crashdump.x86_64     |  7 ++++++
- build.config.db845c               | 19 ++++++++++++++++
+ build.config.db845c               | 21 +++++++++++++++++
  build.config.gki                  |  2 ++
  build.config.gki.aarch64          | 21 +++++++++++++++++
  build.config.gki.x86_64           | 14 ++++++++++++
@@ -43,7 +43,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  build.config.microdroid.x86_64    |  7 ++++++
  build.config.rockpi4              | 18 +++++++++++++++
  build.config.x86_64               | 16 +++++++++++++
- 30 files changed, 325 insertions(+)
+ 30 files changed, 327 insertions(+)
  create mode 100644 build.config.aarch64
  create mode 100644 build.config.allmodconfig
  create mode 100644 build.config.allmodconfig.aarch64
@@ -277,7 +277,7 @@ diff --git a/build.config.db845c b/build.config.db845c
 new file mode 100644
 --- /dev/null
 +++ b/build.config.db845c
-@@ -0,0 +1,19 @@
+@@ -0,0 +1,21 @@
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.common
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.aarch64
 +
@@ -292,9 +292,11 @@ new file mode 100644
 +FILES="
 +arch/arm64/boot/dts/qcom/sdm845-db845c.dtb
 +arch/arm64/boot/dts/qcom/qrb5165-rb5.dtb
++arch/arm64/boot/dts/qcom/sm8450-hdk.dtb
 +arch/arm64/boot/dts/qcom/sm8450-qrd.dtb
 +arch/arm64/boot/dts/qcom/sm8550-hdk.dtb
 +arch/arm64/boot/dts/qcom/sm8550-qrd.dtb
++arch/arm64/boot/dts/qcom/sm8650-hdk.dtb
 +arch/arm64/boot/dts/qcom/sm8650-qrd.dtb
 +"
 diff --git a/build.config.gki b/build.config.gki
