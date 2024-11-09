@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 28e7241cb857 Linux mm-stable-2024-07-21-14-50-12587-g28e7241cb857
-# Matches android-mainline 994171408ae4 ("Merge 28e7241cb857 ("Merge tag 'mips_6.11_1' of git://git.kernel.org/pub/scm/linux/kernel/git/mips/linux") into android-mainline")
+# Applies onto upstream a6294b5b1fdc Linux mm-stable-2024-07-21-14-50-12669-ga6294b5b1fdc
+# Matches android-mainline 97f6145980f7 ("Merge a6294b5b1fdc ("Merge tag 'arm64-fixes' of git://git.kernel.org/pub/scm/linux/kernel/git/arm64/linux") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -37,7 +37,6 @@ FROMLIST-rust-add-flags-for-shadow-call-stack-sanitizer.patch
 FROMLIST-selftests-timers-Guard-LONG_MAX-LONG_MIN-defines.patch
 FIXME-android_rvh_update_thermal_stats-is-no-longer-used.patch
 TODO-BACKPORT-scsi-ufs-core-Add-fill_crypto_prdt-variant-op.patch
-UPSTREAM-erofs-fix-race-in-z_erofs_get_gbuf.patch
 FROMLIST-cfi-add-CONFIG_CFI_ICALL_NORMALIZE_INTEGERS.patch
 FROMGIT-arm64-dts-qcom-sm8550-hdk-add-the-Wifi-node.patch
 FROMLIST-binder-fix-UAF-caused-by-offsets-overwrite.patch
