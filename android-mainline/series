@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream a0c04bd55a46 Linux mm-hotfixes-stable-2024-07-26-14-33-380-ga0c04bd55a46
-# Matches android-mainline 79a187888051 ("Merge a0c04bd55a46 ("Merge tag 'kbuild-fixes-v6.11' of git://git.kernel.org/pub/scm/linux/kernel/git/masahiroy/linux-kbuild") into android-mainline")
+# Applies onto upstream 8400291e289e Linux v6.11-rc1
+# Matches android-mainline f8707dd6d0de ("Merge tag 'v6.11-rc1' into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
