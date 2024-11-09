@@ -33,7 +33,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 diff --git a/Makefile b/Makefile
 --- a/Makefile
 +++ b/Makefile
-@@ -1425,7 +1425,9 @@ kselftest-merge:
+@@ -1417,7 +1417,9 @@ kselftest-merge:
  # Devicetree files
  
  ifneq ($(wildcard $(srctree)/arch/$(SRCARCH)/boot/dts/),)
@@ -44,7 +44,7 @@ diff --git a/Makefile b/Makefile
  endif
  
  ifneq ($(dtstree),)
-@@ -1978,7 +1980,9 @@ $(clean-dirs):
+@@ -1970,7 +1972,9 @@ $(clean-dirs):
  
  clean: $(clean-dirs)
  	$(call cmd,rmfiles)
