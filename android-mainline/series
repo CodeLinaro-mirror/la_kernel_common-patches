@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 431c1646e1f8 Linux v6.11-rc6
-# Matches android-mainline 3cd9ef1c2800 ("ANDROID: gki_defconfig: Enable CONFIG_RTC_HCTOSYS for x86")
+# Applies onto upstream b831f83e40a2 Linux v6.11-rc6-183-gb831f83e40a2
+# Matches android-mainline 789fc697535a ("Merge b831f83e40a2 ("Merge tag 'bpf-6.11-rc7' of git://git.kernel.org/pub/scm/linux/kernel/git/bpf/bpf") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
