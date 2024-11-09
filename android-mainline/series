@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream a6294b5b1fdc Linux mm-stable-2024-07-21-14-50-12669-ga6294b5b1fdc
-# Matches android-mainline 97f6145980f7 ("Merge a6294b5b1fdc ("Merge tag 'arm64-fixes' of git://git.kernel.org/pub/scm/linux/kernel/git/arm64/linux") into android-mainline")
+# Applies onto upstream c85e1497dd10 Linux mm-hotfixes-stable-2024-07-26-14-33-212-gc85e1497dd10
+# Matches android-mainline 80654ca6dcfd ("Merge c85e1497dd10 ("Merge tag 'i3c/for-6.11' of git://git.kernel.org/pub/scm/linux/kernel/git/i3c/linux") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
