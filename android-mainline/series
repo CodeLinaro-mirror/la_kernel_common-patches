@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 5be63fc19fca Linux v6.11-rc5
-# Matches android-mainline c005598f8fcc ("Merge tag 'v6.11-rc5' into android-mainline")
+# Applies onto upstream 431c1646e1f8 Linux v6.11-rc6
+# Matches android-mainline 3cd9ef1c2800 ("ANDROID: gki_defconfig: Enable CONFIG_RTC_HCTOSYS for x86")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch

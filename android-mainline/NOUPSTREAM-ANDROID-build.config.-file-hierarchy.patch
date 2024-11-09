@@ -24,7 +24,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  build.config.constants            |  5 ++++
  build.config.crashdump            |  1 +
  build.config.crashdump.aarch64    |  7 ++++++
- build.config.crashdump.x86_64     |  7 ++++++
+ build.config.crashdump.x86_64     |  6 +++++
  build.config.db845c               | 21 +++++++++++++++++
  build.config.gki                  |  2 ++
  build.config.gki.aarch64          | 21 +++++++++++++++++
@@ -39,11 +39,11 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  build.config.kunit.aarch64        |  4 ++++
  build.config.kunit.x86_64         |  4 ++++
  build.config.microdroid           |  1 +
- build.config.microdroid.aarch64   |  7 ++++++
- build.config.microdroid.x86_64    |  7 ++++++
+ build.config.microdroid.aarch64   |  6 +++++
+ build.config.microdroid.x86_64    |  6 +++++
  build.config.rockpi4              | 18 +++++++++++++++
  build.config.x86_64               | 16 +++++++++++++
- 30 files changed, 327 insertions(+)
+ 30 files changed, 324 insertions(+)
  create mode 100644 build.config.aarch64
  create mode 100644 build.config.allmodconfig
  create mode 100644 build.config.allmodconfig.aarch64
@@ -265,8 +265,7 @@ diff --git a/build.config.crashdump.x86_64 b/build.config.crashdump.x86_64
 new file mode 100644
 --- /dev/null
 +++ b/build.config.crashdump.x86_64
-@@ -0,0 +1,7 @@
-+KERNEL_DIR=common
+@@ -0,0 +1,6 @@
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.common
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.x86_64
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.crashdump
@@ -488,8 +487,7 @@ diff --git a/build.config.microdroid.aarch64 b/build.config.microdroid.aarch64
 new file mode 100644
 --- /dev/null
 +++ b/build.config.microdroid.aarch64
-@@ -0,0 +1,7 @@
-+KERNEL_DIR=common
+@@ -0,0 +1,6 @@
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.common
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.aarch64
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.microdroid
@@ -500,8 +498,7 @@ diff --git a/build.config.microdroid.x86_64 b/build.config.microdroid.x86_64
 new file mode 100644
 --- /dev/null
 +++ b/build.config.microdroid.x86_64
-@@ -0,0 +1,7 @@
-+KERNEL_DIR=common
+@@ -0,0 +1,6 @@
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.common
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.x86_64
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.microdroid
