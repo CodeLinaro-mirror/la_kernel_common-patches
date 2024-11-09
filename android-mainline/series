@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 1c7d0c3af5cc Linux v6.10-8382-g1c7d0c3af5cc
-# Matches android-mainline e337dea349f6 ("Merge 1c7d0c3af5cc ("Merge tag 's390-6.11-1' of git://git.kernel.org/pub/scm/linux/kernel/git/s390/linux") into android-mainline")
+# Matches android-mainline 1e663182186e ("ANDROID: Set ddk_module_headers.")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
