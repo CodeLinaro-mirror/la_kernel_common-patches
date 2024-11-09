@@ -1,0 +1,31 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Lee Jones <joneslee@google.com>
+Date: Fri, 23 Aug 2024 07:58:05 +0100
+Subject: TODO: Revert "usb: typec: tcpm: avoid resets for missing source
+ capability messages"
+
+This reverts commit 122968f8dda8205c5735d7e1b1ccb041a54906d1.
+
+Causes Pixel 6 ADB failures.  Will be reapplied in due course.
+
+Bug: 361711314
+Signed-off-by: Lee Jones <joneslee@google.com>
+Change-Id: I07569d004923225969c7e04162ced0956fc27c59
+(cherry picked from commit a443d1473c27bb88cc3acac0e23e08f997a8d2ba)
+Signed-off-by: Lee Jones <joneslee@google.com>
+---
+ drivers/usb/typec/tcpm/tcpm.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/usb/typec/tcpm/tcpm.c b/drivers/usb/typec/tcpm/tcpm.c
+--- a/drivers/usb/typec/tcpm/tcpm.c
++++ b/drivers/usb/typec/tcpm/tcpm.c
+@@ -4515,7 +4515,7 @@ static inline enum tcpm_state hard_reset_state(struct tcpm_port *port)
+ 		return ERROR_RECOVERY;
+ 	if (port->pwr_role == TYPEC_SOURCE)
+ 		return SRC_UNATTACHED;
+-	if (port->state == SNK_WAIT_CAPABILITIES)
++	if (port->state == SNK_WAIT_CAPABILITIES_TIMEOUT)
+ 		return SNK_READY;
+ 	return SNK_UNATTACHED;
+ }
