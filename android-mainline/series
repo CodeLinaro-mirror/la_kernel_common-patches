@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream f488790059fe Linux mm-stable-2024-07-21-14-50-12169-gf488790059fe
-# Matches android-mainline 8230c15f7ec7 ("Merge f488790059fe ("Merge tag 'modules-6.11-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/mcgrof/linux") into android-mainline")
+# Matches android-mainline de66fc9eea5b ("ANDROID: GKI: db845c: Enable POWER_SEQUENCING_QCOM_WCN")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
