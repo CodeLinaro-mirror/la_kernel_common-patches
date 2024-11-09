@@ -163,7 +163,7 @@ function rebase_no_fail
         print_red "\nRebase needs attention\n"
         print_blue "Either use another shell or Ctrl+z this one to fix, then \`fg\` and hit return"
         read
-        if git rebase --show-current-patch 2>&1 | grep -q "No rebase in progress"; then
+        if git rebase --show-current-patch 2>&1 | grep -qi "No rebase in progress"; then
             print_blue "Rebase no longer in progress - assuming the issue was rectified"
         else
             git rebase --continue && true
@@ -250,8 +250,8 @@ commit_patches () {
 
     if [ -z "${UNTESTABLE}" ]; then
 	while ! git --no-pager diff ${commit} --exit-code > /dev/null; do
-            print_red "Failed to commit patches: Unexpected diff found:\n"
-            git --no-pager diff ${commit}
+            print_red "Failed to commit patches: Unexpected diff found: (base: ${commit})\n"
+            git --no-pager diff ..${commit}
             echo
 
             print_blue "Either use another shell or Ctrl+z this one to fix, then \`fg\` and hit return"
@@ -294,8 +294,11 @@ function process_merge_commit()
 	return
     fi
     base_commit=${parent_commit}
+    base_commit_oneline=$(git --no-pager log --oneline -n1 ${base_commit})
 
-    print_blue "Found merge (new base) commit - rebasing onto upstream commit ${parent_commit_desc}\n"
+    print_blue "Found merge (new base) commit - rebasing onto upstream commit ${parent_commit_desc}:\n"
+
+    print_blue "  ${base_commit_oneline}\n"
 
     rebase_no_fail ${base_commit}
 
@@ -403,10 +406,10 @@ while [ $# -gt 0 ]; do
     --local)
         LOCAL=true
         ;;
-    --refresh|--refresh-patches)
+    --refresh|--refresh-quilt-patches)
         REFRESH=true
         ;;
-    --only-refresh|--only-refresh-patches)
+    --only-refresh|--only-refresh-quilt-patches)
         REFRESH=true
         ONLYREFRESH=true
         ;;
