@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream ef7c8f2b1fb4 Linux v6.10-8788-gef7c8f2b1fb4
-# Matches android-mainline babebaeb5f48 ("Merge ef7c8f2b1fb4 ("Merge tag 'for-linus-iommufd' of git://git.kernel.org/pub/scm/linux/kernel/git/jgg/iommufd") into android-mainline")
+# Applies onto upstream 9c67f9084af3 Linux v6.10-9679-g9c67f9084af3
+# Matches android-mainline 7d6a2392c54a ("Merge 9c67f9084af3 ("Merge tag 'pwrseq-fixes-for-v6.11-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/brgl/linux") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -35,11 +35,7 @@ FROMLIST-kheaders-dereferences-the-source-tree.patch
 FROMLIST-rust-add-flags-for-shadow-call-stack-sanitizer.patch
 FROMLIST-selftests-timers-Guard-LONG_MAX-LONG_MIN-defines.patch
 FIXME-android_rvh_update_thermal_stats-is-no-longer-used.patch
-UPSTREAM-scsi-ufs-core-Add-UFSHCD_QUIRK_CUSTOM_CRYPTO_PROFILE.patch
-UPSTREAM-scsi-ufs-core-fold-ufshcd_clear_keyslot-into-its-caller.patch
-UPSTREAM-scsi-ufs-core-Add-UFSHCD_QUIRK_BROKEN_CRYPTO_ENABLE.patch
-BACKPORT-scsi-ufs-core-Add-fill_crypto_prdt-variant-op.patch
-UPSTREAM-scsi-ufs-core-Add-UFSHCD_QUIRK_KEYS_IN_PRDT.patch
+TODO-BACKPORT-scsi-ufs-core-Add-fill_crypto_prdt-variant-op.patch
 UPSTREAM-erofs-fix-race-in-z_erofs_get_gbuf.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
