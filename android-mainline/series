@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 8d8d276ba2fb Linux v6.11-rc7-20-g8d8d276ba2fb
-# Matches android-mainline 8c166be2faa1 ("ANDROID: Sched: Add vendor hooks required for WALT")
+# Applies onto upstream 77f587896757 Linux v6.11-rc7-39-g77f587896757
+# Matches android-mainline 73a6d174fec0 ("Merge 77f587896757 ("Merge tag 'arm-fixes-6.11-3' of git://git.kernel.org/pub/scm/linux/kernel/git/soc/soc") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
