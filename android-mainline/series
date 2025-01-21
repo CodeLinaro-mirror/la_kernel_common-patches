@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 196145c606d0 Linux v6.11-rc7-97-g196145c606d0
-# Matches android-mainline 55bf679df7e8 ("ANDROID: microdroid/crashdump uses pkg_install.")
+# Applies onto upstream b7718454f937 Linux v6.11-rc7-135-gb7718454f937
+# Matches android-mainline f50b3a30fea9 ("Merge b7718454f937 ("Merge tag 'pci-v6.11-fixes-4' of git://git.kernel.org/pub/scm/linux/kernel/git/pci/pci") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
