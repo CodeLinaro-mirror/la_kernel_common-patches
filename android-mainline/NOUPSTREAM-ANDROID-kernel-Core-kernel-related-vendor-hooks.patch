@@ -53,29 +53,29 @@ Signed-off-by: JianMin Liu <jian-min.liu@mediatek.com>
 Change-Id: I007a5e26f3db2adaeaf4e5ccea414ce7abfa83b8
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
- drivers/android/vendor_hooks.c      | 69 ++++++++++++-----------------
- include/trace/hooks/cgroup.h        | 32 +++++++++++++
- include/trace/hooks/creds.h         | 33 ++++++++++++++
- include/trace/hooks/epoch.h         | 23 ++++++++++
- include/trace/hooks/printk.h        | 19 ++++++++
- include/trace/hooks/sched.h         |  4 ++
- include/trace/hooks/sys.h           | 17 +++++++
- include/trace/hooks/syscall_check.h |  5 +++
- include/trace/hooks/timer.h         | 18 ++++++++
- include/trace/hooks/wqlockup.h      | 20 +++++++++
- kernel/bpf/syscall.c                |  4 ++
- kernel/cgroup/cgroup-v1.c           |  2 +
- kernel/cgroup/cgroup.c              |  4 ++
- kernel/cred.c                       |  6 +++
- kernel/printk/printk.c              |  8 ++++
+ drivers/android/vendor_hooks.c      | 28 ++++++++++++++++++++++++
+ include/trace/hooks/cgroup.h        | 32 ++++++++++++++++++++++++++++
+ include/trace/hooks/creds.h         | 33 +++++++++++++++++++++++++++++
+ include/trace/hooks/epoch.h         | 23 ++++++++++++++++++++
+ include/trace/hooks/printk.h        | 19 +++++++++++++++++
+ include/trace/hooks/sched.h         |  4 ++++
+ include/trace/hooks/sys.h           | 17 +++++++++++++++
+ include/trace/hooks/syscall_check.h |  5 +++++
+ include/trace/hooks/timer.h         | 18 ++++++++++++++++
+ include/trace/hooks/wqlockup.h      | 20 +++++++++++++++++
+ kernel/bpf/syscall.c                |  4 ++++
+ kernel/cgroup/cgroup-v1.c           |  2 ++
+ kernel/cgroup/cgroup.c              |  4 ++++
+ kernel/cred.c                       |  6 ++++++
+ kernel/printk/printk.c              |  8 +++++++
  kernel/sched/vendor_hooks.c         |  1 -
- kernel/sys.c                        |  3 ++
- kernel/time/sched_clock.c           |  3 ++
- kernel/time/tick-common.c           |  2 +
- kernel/time/tick-sched.c            |  5 ++-
- kernel/time/timer.c                 |  3 ++
- kernel/workqueue.c                  |  5 +++
- 22 files changed, 243 insertions(+), 43 deletions(-)
+ kernel/sys.c                        |  3 +++
+ kernel/time/sched_clock.c           |  3 +++
+ kernel/time/tick-common.c           |  2 ++
+ kernel/time/tick-sched.c            |  5 ++++-
+ kernel/time/timer.c                 |  3 +++
+ kernel/workqueue.c                  |  5 +++++
+ 22 files changed, 243 insertions(+), 2 deletions(-)
  create mode 100644 include/trace/hooks/cgroup.h
  create mode 100644 include/trace/hooks/creds.h
  create mode 100644 include/trace/hooks/epoch.h
@@ -87,7 +87,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
 --- a/drivers/android/vendor_hooks.c
 +++ b/drivers/android/vendor_hooks.c
-@@ -11,60 +11,47 @@
+@@ -11,10 +11,19 @@
  #include <linux/tracepoint.h>
  
  #include <trace/hooks/mpam.h>
@@ -104,35 +104,15 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
 +#include <trace/hooks/creds.h>
  #include <trace/hooks/syscall_check.h>
 +#include <trace/hooks/timer.h>
+ #include <trace/hooks/fpsimd.h>
  
  /*
-  * Export tracepoints that act as a bare tracehook (ie: have no trace event
+@@ -22,10 +31,29 @@
   * associated with them) to allow external modules to probe them.
   */
--EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_select_task_rq_fair);
--EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_select_task_rq_rt);
--EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_select_fallback_rq);
--EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_scheduler_tick);
--EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_enqueue_task);
--EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_dequeue_task);
--EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_can_migrate_task);
--EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_find_lowest_rq);
--EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_rtmutex_prepare_setprio);
--EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_prepare_prio_fork);
--EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_finish_prio_fork);
--EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_set_user_nice);
--EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_setscheduler);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_mpam_set);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_wq_lockup_pool);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_ipi_stop);
--EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_dump_throttled_rt_tasks);
--EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_sched_newidle_balance);
--EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_sched_nohz_balancer_kick);
--EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_sched_rebalance_domains);
--EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_find_busiest_queue);
--EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_migrate_queued_task);
--EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_cpu_overutilized);
--EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_sched_setaffinity);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_printk_hotplug);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_show_suspend_epoch_val);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_show_resume_epoch_val);
@@ -147,35 +127,16 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_syscall_prctl_finished);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_cgroup_attach);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_iommu_setup_dma_ops);
--EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_check_preempt_tick);
--EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_check_preempt_wakeup_ignore);
--EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_replace_next_task_fair);
--EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_build_sched_domains);
--EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_sched_balance_rt);
--EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_pick_next_entity);
--EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_check_preempt_wakeup);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_ptype_head);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_set_balance_anon_file_reclaim);
--EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_free_task);
--EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_after_enqueue_task);
--EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_after_dequeue_task);
--EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_enqueue_entity);
--EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_dequeue_entity);
--EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_entity_tick);
--EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_enqueue_task_fair);
--EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_dequeue_task_fair);
--EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_set_cpus_allowed_by_task);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_commit_creds);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_exit_creds);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_override_creds);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_revert_creds);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_check_mmap_file);
--EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_post_init_entity_util_avg);
--EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_uclamp_eff_get);
--EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_util_est_update);
--EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_setscheduler_uclamp);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_check_bpf_syscall);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_timer_calc_index);
+ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_is_fpsimd_save);
 diff --git a/include/trace/hooks/cgroup.h b/include/trace/hooks/cgroup.h
 new file mode 100644
 --- /dev/null

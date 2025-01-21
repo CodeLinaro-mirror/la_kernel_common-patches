@@ -37,8 +37,8 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
 +#include <trace/hooks/selinux.h>
  #include <trace/hooks/syscall_check.h>
  #include <trace/hooks/timer.h>
- 
-@@ -68,6 +70,11 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_cpuidle_psci_enter);
+ #include <trace/hooks/fpsimd.h>
+@@ -69,6 +71,11 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_cpuidle_psci_enter);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_cpuidle_psci_exit);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_set_balance_anon_file_reclaim);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_show_max_freq);

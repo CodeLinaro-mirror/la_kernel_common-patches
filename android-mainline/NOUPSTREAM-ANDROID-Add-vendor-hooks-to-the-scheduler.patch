@@ -80,7 +80,7 @@ Signed-off-by: Park Bumgyu <bumgyu.park@samsung.com>
 Signed-off-by: Lee Jones <lee.jones@linaro.org>
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
- drivers/android/vendor_hooks.c     |  44 +++++
+ drivers/android/vendor_hooks.c     |   3 +
  drivers/base/arch_topology.c       |   5 +
  drivers/cpufreq/cpufreq.c          |   8 +
  include/linux/sched.h              |   3 +
@@ -97,7 +97,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  kernel/sched/vendor_hooks.c        |  69 ++++++++
  kernel/sched/wait.c                |   6 +-
  net/core/sock.c                    |  13 +-
- 17 files changed, 536 insertions(+), 11 deletions(-)
+ 17 files changed, 495 insertions(+), 11 deletions(-)
  create mode 100644 include/trace/hooks/sched.h
  create mode 100644 kernel/sched/vendor_hooks.c
 
@@ -112,56 +112,14 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
  #include <trace/hooks/mpam.h>
  #include <trace/hooks/debug.h>
  #include <trace/hooks/iommu.h>
-@@ -17,6 +18,49 @@
-  * Export tracepoints that act as a bare tracehook (ie: have no trace event
-  * associated with them) to allow external modules to probe them.
+@@ -20,5 +21,7 @@
   */
-+EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_select_task_rq_fair);
-+EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_select_task_rq_rt);
-+EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_select_fallback_rq);
-+EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_scheduler_tick);
-+EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_enqueue_task);
-+EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_dequeue_task);
-+EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_can_migrate_task);
-+EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_find_lowest_rq);
-+EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_rtmutex_prepare_setprio);
-+EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_prepare_prio_fork);
-+EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_finish_prio_fork);
-+EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_set_user_nice);
-+EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_setscheduler);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_mpam_set);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_ipi_stop);
-+EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_dump_throttled_rt_tasks);
-+EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_sched_newidle_balance);
-+EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_sched_nohz_balancer_kick);
-+EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_sched_rebalance_domains);
-+EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_find_busiest_queue);
-+EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_migrate_queued_task);
-+EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_cpu_overutilized);
-+EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_sched_setaffinity);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_cpu_cgroup_attach);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_cpu_cgroup_online);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_iommu_setup_dma_ops);
-+EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_check_preempt_tick);
-+EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_check_preempt_wakeup_ignore);
-+EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_replace_next_task_fair);
-+EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_build_sched_domains);
-+EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_sched_balance_rt);
-+EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_pick_next_entity);
-+EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_check_preempt_wakeup);
-+EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_free_task);
-+EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_after_enqueue_task);
-+EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_after_dequeue_task);
-+EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_enqueue_entity);
-+EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_dequeue_entity);
-+EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_entity_tick);
-+EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_enqueue_task_fair);
-+EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_dequeue_task_fair);
-+EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_set_cpus_allowed_by_task);
-+EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_post_init_entity_util_avg);
-+EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_uclamp_eff_get);
-+EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_util_est_update);
-+EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_setscheduler_uclamp);
+ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_is_fpsimd_save);
 diff --git a/drivers/base/arch_topology.c b/drivers/base/arch_topology.c
 --- a/drivers/base/arch_topology.c
 +++ b/drivers/base/arch_topology.c

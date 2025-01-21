@@ -32,9 +32,9 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 diff --git a/net/xfrm/xfrm_state.c b/net/xfrm/xfrm_state.c
 --- a/net/xfrm/xfrm_state.c
 +++ b/net/xfrm/xfrm_state.c
-@@ -2690,16 +2690,17 @@ int xfrm_user_policy(struct sock *sk, int optname, sockptr_t optval, int optlen)
- 		if (in_compat_syscall()) {
- 			struct xfrm_translator *xtr = xfrm_get_translator();
+@@ -2688,16 +2688,17 @@ int xfrm_user_policy(struct sock *sk, int optname, sockptr_t optval, int optlen)
+ 	if (in_compat_syscall()) {
+ 		struct xfrm_translator *xtr = xfrm_get_translator();
  
 -		if (!xtr) {
 -			kfree(data);
@@ -62,9 +62,9 @@ diff --git a/net/xfrm/xfrm_state.c b/net/xfrm/xfrm_state.c
 diff --git a/net/xfrm/xfrm_user.c b/net/xfrm/xfrm_user.c
 --- a/net/xfrm/xfrm_user.c
 +++ b/net/xfrm/xfrm_user.c
-@@ -3267,16 +3267,17 @@ static int xfrm_user_rcv_msg(struct sk_buff *skb, struct nlmsghdr *nlh,
- 		if (in_compat_syscall()) {
- 			struct xfrm_translator *xtr = xfrm_get_translator();
+@@ -3265,16 +3265,17 @@ static int xfrm_user_rcv_msg(struct sk_buff *skb, struct nlmsghdr *nlh,
+ 	if (in_compat_syscall()) {
+ 		struct xfrm_translator *xtr = xfrm_get_translator();
  
 -		if (!xtr)
 -			return -EOPNOTSUPP;

@@ -20,12 +20,9 @@ Signed-off-by: Todd Kjos <tkjos@google.com>
 Signed-off-by: Lee Jones <lee.jones@linaro.org>
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
- init/Kconfig          |   2 +
- init/Kconfig.gki      | 294 ++++++++++++++++++++++++++++++++++++++++++
- net/xfrm/xfrm_algo.c  |   2 +-
- net/xfrm/xfrm_state.c |   2 +-
- net/xfrm/xfrm_user.c  |   2 +-
- 5 files changed, 299 insertions(+), 3 deletions(-)
+ init/Kconfig     |   2 +
+ init/Kconfig.gki | 288 +++++++++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 290 insertions(+)
  create mode 100644 init/Kconfig.gki
 
 diff --git a/init/Kconfig b/init/Kconfig
@@ -41,7 +38,7 @@ diff --git a/init/Kconfig.gki b/init/Kconfig.gki
 new file mode 100644
 --- /dev/null
 +++ b/init/Kconfig.gki
-@@ -0,0 +1,294 @@
+@@ -0,0 +1,288 @@
 +config GKI_HIDDEN_DRM_CONFIGS
 +	bool "Hidden DRM configs needed for GKI"
 +	select DRM_KMS_HELPER if (HAS_IOMEM && DRM)
@@ -290,11 +287,6 @@ new file mode 100644
 +	  Dummy config option used to enable the hidden DMA configs,
 +	  required by various SoC platforms.
 +
-+config GKI_NET_XFRM_HACKS
-+	bool "XFRM changes required by Android"
-+	help
-+	  Android Networking tests fail without this.
-+
 +# Atrocities needed for
 +# a) building GKI modules in separate tree, or
 +# b) building drivers that are not modularizable
@@ -304,7 +296,6 @@ new file mode 100644
 +#
 +config GKI_HACKS_TO_FIX
 +	bool "GKI Dummy config options"
-+	select GKI_NET_XFRM_HACKS
 +	select GKI_HIDDEN_CRYPTO_CONFIGS
 +	select GKI_HIDDEN_DRM_CONFIGS
 +	select GKI_HIDDEN_MCP251XFD_CONFIGS
@@ -336,39 +327,3 @@ new file mode 100644
 +
 +	  Unless you are building a GKI kernel to be used with modules
 +	  built from a different config, say N here.
-diff --git a/net/xfrm/xfrm_algo.c b/net/xfrm/xfrm_algo.c
---- a/net/xfrm/xfrm_algo.c
-+++ b/net/xfrm/xfrm_algo.c
-@@ -238,7 +238,7 @@ static struct xfrm_algo_desc aalg_list[] = {
- 
- 	.uinfo = {
- 		.auth = {
--			.icv_truncbits = IS_ENABLED(CONFIG_GKI_HACKS_TO_FIX) ? 128 : 96,
-+			.icv_truncbits = IS_ENABLED(CONFIG_GKI_NET_XFRM_HACKS) ? 128 : 96,
- 			.icv_fullbits = 256,
- 		}
- 	},
-diff --git a/net/xfrm/xfrm_state.c b/net/xfrm/xfrm_state.c
---- a/net/xfrm/xfrm_state.c
-+++ b/net/xfrm/xfrm_state.c
-@@ -2686,7 +2686,7 @@ int xfrm_user_policy(struct sock *sk, int optname, sockptr_t optval, int optlen)
- 		return PTR_ERR(data);
- 
- 	/* Use the 64-bit / untranslated format on Android, even for compat */
--	if (!IS_ENABLED(CONFIG_GKI_HACKS_TO_FIX) || IS_ENABLED(CONFIG_XFRM_USER_COMPAT)) {
-+	if (!IS_ENABLED(CONFIG_GKI_NET_XFRM_HACKS) || IS_ENABLED(CONFIG_XFRM_USER_COMPAT)) {
- 		if (in_compat_syscall()) {
- 			struct xfrm_translator *xtr = xfrm_get_translator();
- 
-diff --git a/net/xfrm/xfrm_user.c b/net/xfrm/xfrm_user.c
---- a/net/xfrm/xfrm_user.c
-+++ b/net/xfrm/xfrm_user.c
-@@ -3263,7 +3263,7 @@ static int xfrm_user_rcv_msg(struct sk_buff *skb, struct nlmsghdr *nlh,
- 		return -EPERM;
- 
- 	/* Use the 64-bit / untranslated format on Android, even for compat */
--	if (!IS_ENABLED(CONFIG_GKI_HACKS_TO_FIX) || IS_ENABLED(CONFIG_XFRM_USER_COMPAT)) {
-+	if (!IS_ENABLED(CONFIG_GKI_NET_XFRM_HACKS) || IS_ENABLED(CONFIG_XFRM_USER_COMPAT)) {
- 		if (in_compat_syscall()) {
- 			struct xfrm_translator *xtr = xfrm_get_translator();
- 

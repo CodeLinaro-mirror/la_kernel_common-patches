@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream b831f83e40a2 Linux v6.11-rc6-183-gb831f83e40a2
-# Matches android-mainline 789fc697535a ("Merge b831f83e40a2 ("Merge tag 'bpf-6.11-rc7' of git://git.kernel.org/pub/scm/linux/kernel/git/bpf/bpf") into android-mainline")
+# Matches android-mainline 2dd00822d429 ("ANDROID: Shorten the length of line in kunit/android/README.")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -23,6 +23,7 @@ Revert-fib-rules-no-longer-hold-RTNL-in-fib_nl_dumprule.patch
 ANDROID-Revert-neighbour-fix-neigh_dump_info-return-value.patch
 ANDROID-Revert-usb-gadget-f_fs-Add-the-missing-get_alt-callback.patch
 Revert-fs-don-t-block-i_writecount-during-exec.patch
+Revert-pidfd_poll-report-POLLHUP-when-pid_task-NULL.patch
 _____ANNOTATION-pending-upstream_____.patch
 ONHOLD-FROMLIST-dma-buf-dma-heap-Keep-track-of-the-heap-device-struct.patch
 ONHOLD-FROMLIST-dma-buf-system_heap-Add-a-system-uncached-heap-re-using-the-system-heap.patch
@@ -32,7 +33,6 @@ ANDROID-dma-heap-Let-dma-heap-use-dma_map_attrs-to-map-unmap-iova.patch
 FROMLIST-fs-select-mark-do_select-noinline_for_stack.patch
 UPSTREAM-cpuidle-dt-Push-RCU-idle-into-driver.patch
 FROMLIST-kheaders-dereferences-the-source-tree.patch
-FROMLIST-rust-add-flags-for-shadow-call-stack-sanitizer.patch
 FROMLIST-selftests-timers-Guard-LONG_MAX-LONG_MIN-defines.patch
 FIXME-android_rvh_update_thermal_stats-is-no-longer-used.patch
 TODO-BACKPORT-scsi-ufs-core-Add-fill_crypto_prdt-variant-op.patch
@@ -143,7 +143,6 @@ _____ANNOTATION-Android-vendor-hooks_____.patch
 NOUPSTREAM-ANDROID-GKI-add-android_vendor.h.patch
 NOUPSTREAM-ANDROID-add-support-for-vendor-hooks.patch
 NOUPSTREAM-ANDROID-arm64-ARM64-related-vendor-hooks.patch
-ANDROID-iommu-Use-restricted-vendor-hook-for-dma-ops.patch
 NOUPSTREAM-ANDROID-Add-vendor-hooks-to-the-scheduler.patch
 NOUPSTREAM-ANDROID-mm-Memory-Managment-related-vendor-hooks.patch
 NOUPSTREAM-ANDROID-kernel-Core-kernel-related-vendor-hooks.patch

@@ -11,7 +11,7 @@ Change-Id: Ic155709fbf07ec0575fa2fa954ee199e63051a97
  tools/testing/android/bin/kselftest.sh        | 227 +++++++
  tools/testing/android/bin/kunit.sh            | 236 ++++++++
  tools/testing/android/coverage_howto.md       |  98 +++
- tools/testing/kunit/android/README            | 110 ++++
+ tools/testing/kunit/android/README            | 122 ++++
  .../android/tradefed_configs/config_arm64.xml |  37 ++
  .../tradefed_configs/config_x86_64.xml        |  34 ++
  .../kunit/configs/android/kunit_clk_defconfig |   3 +
@@ -27,7 +27,7 @@ Change-Id: Ic155709fbf07ec0575fa2fa954ee199e63051a97
  .../futex/functional/futex_wait_wouldblock.c  |  13 +-
  tools/testing/selftests/net/psock_tpacket.c   |   2 +
  tools/testing/selftests/rtc/rtctest.c         |   2 +
- 21 files changed, 1789 insertions(+), 7 deletions(-)
+ 21 files changed, 1801 insertions(+), 7 deletions(-)
  create mode 100755 tools/testing/android/bin/acloudb.sh
  create mode 100755 tools/testing/android/bin/create-tracefile.py
  create mode 100755 tools/testing/android/bin/kselftest.sh
@@ -1246,7 +1246,7 @@ diff --git a/tools/testing/kunit/android/README b/tools/testing/kunit/android/RE
 new file mode 100644
 --- /dev/null
 +++ b/tools/testing/kunit/android/README
-@@ -0,0 +1,110 @@
+@@ -0,0 +1,122 @@
 +HOW TO RUN KUNIT TESTS IN ANDROID
 +=================================
 +
@@ -1258,8 +1258,8 @@ new file mode 100644
 +  $ common/tools/testing/android/bin/kunit.sh
 +
 +  By default, the script will build the kernel and launch an Android virtual
-+  device and then run the tests. Additional options may be passed to change
-+  the default behavior. The following are some examples on how to use it:
++  device and then run the tests. Additional options may be passed to change the
++  default behavior. The following are some examples on how to use it:
 +
 +  * Build kernel, launch a virtual device, run KUnit tests:
 +  $ common/tools/testing/android/bin/kunit.sh
@@ -1271,7 +1271,9 @@ new file mode 100644
 +  $ common/tools/testing/android/bin/kunit.sh -h
 +
 +Load and run a test module on Android device manually
-+ * Push the KUnit test framework module kunit.ko over to the device. For example:
++ * Push the KUnit test framework module kunit.ko over to the device. For
++ example:
++
 +   $ adb push kunit.ko /data
 +
 + * Load test module on device:
@@ -1321,7 +1323,8 @@ new file mode 100644
 + * With device connected and accessible via adb run the tests:
 +   $ prebuilts/tradefed/filegroups/tradefed/tradefed.sh run commandAndExit \
 +         template/local_min --template:map test=suite/test_mapping_suite   \
-+         --include-filter kunit --tests-dir=/tmp/kunit_tests --primary-abi-only
++         --include-filter kunit --tests-dir=/tmp/kunit_tests \
++         --primary-abi-only -s <your_device_serial_number>
 +   ....
 +   =======================================================
 +   =============== Summary ===============
@@ -1343,11 +1346,19 @@ new file mode 100644
 +likely running with a trimmed kernel where the symbols are not available.
 +Run with a "no trim" kernel.
 +
-+Check the test module dependency with `modinfo <module_name>.ko` on your local host machine or on the Android device with `adb shell modinfo /data/kunit-example-test.ko`. All dependent modules need to be installed before the test module can be installed successfully.
++Check the test module dependency with `modinfo <module_name>.ko` on your local
++host machine or on the Android device with `adb shell modinfo <module_name.ko>`.
++All dependent modules need to be installed before the test module can be
++installed successfully.
 +
-+Check if the module is already installed with `adb shell lsmod`. `adb shell rmmod` can be used to remove the already installed test module, and installing the test module again will trigger the test rerun.
++Check if the module is already installed with `adb shell lsmod`. The `adb shell
++rmmod` can be used to remove the already installed test module, and installing
++the test module again will trigger the test rerun.
 +
-+`adb shell lsmod` will also show the module dependency for your test module in the `Used by` column. You can not remove a module with `adb shell rmmod` if it is being used by another module. Other modules that are using it need to be removed first.
++`adb shell lsmod` will also show the module dependency for your test module in
++the `Used by` column. You can not remove a module with `adb shell rmmod` if it
++is being used by another module. Other modules that are using it need to be
++removed first.
 +
 +2. Test module loaded but no test results
 +
@@ -1356,8 +1367,8 @@ new file mode 100644
 +
 +If "kunit: disabled" is shown then kunit.ko is not installed with `enable=1`.
 +
-+If kunit.ko or kunit_<*test>.ko fails to install, check for whether they are already installed with `adb shell lsmod`.
-\ No newline at end of file
++If kunit.ko or kunit_<*test>.ko fails to install, check for whether they are
++already installed with `adb shell lsmod`.
 diff --git a/tools/testing/kunit/android/tradefed_configs/config_arm64.xml b/tools/testing/kunit/android/tradefed_configs/config_arm64.xml
 new file mode 100644
 --- /dev/null
