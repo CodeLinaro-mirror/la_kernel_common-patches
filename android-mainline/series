@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 196145c606d0 Linux v6.11-rc7-97-g196145c606d0
-# Matches android-mainline 618c859220f8 ("Merge 196145c606d0 ("Merge tag 'clk-fixes-for-linus' of git://git.kernel.org/pub/scm/linux/kernel/git/clk/linux") into android-mainline")
+# Matches android-mainline 55bf679df7e8 ("ANDROID: microdroid/crashdump uses pkg_install.")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
