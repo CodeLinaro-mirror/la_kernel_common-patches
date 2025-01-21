@@ -26,7 +26,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  Documentation/ABI/testing/OWNERS              |  1 +
  Documentation/filesystems/OWNERS              |  1 +
- OWNERS                                        | 20 ++++++++++++
+ OWNERS                                        | 21 +++++++++++++
  OWNERS_DrNo                                   | 31 +++++++++++++++++++
  arch/arm/OWNERS                               |  1 +
  arch/arm64/OWNERS                             |  4 +++
@@ -48,7 +48,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  tools/testing/android/OWNERS                  |  3 ++
  tools/testing/selftests/OWNERS                |  4 +++
  .../selftests/filesystems/incfs/OWNERS        |  1 +
- 24 files changed, 102 insertions(+)
+ 24 files changed, 103 insertions(+)
  create mode 100644 Documentation/ABI/testing/OWNERS
  create mode 100644 Documentation/filesystems/OWNERS
  create mode 100644 OWNERS
@@ -90,7 +90,7 @@ diff --git a/OWNERS b/OWNERS
 new file mode 100644
 --- /dev/null
 +++ b/OWNERS
-@@ -0,0 +1,20 @@
+@@ -0,0 +1,21 @@
 +# The full list of approvers is defined in
 +# https://android.googlesource.com/kernel/common/+/refs/meta/config/OWNERS
 +
@@ -102,9 +102,10 @@ new file mode 100644
 +joneslee@google.com
 +maennich@google.com
 +saravanak@google.com
-+smuckle@google.com
 +surenb@google.com
 +tkjos@google.com
++vmartensson@google.com
++willdeacon@google.com
 +
 +# Test mapping changes can be made by anyone
 +per-file */TEST_MAPPING = *

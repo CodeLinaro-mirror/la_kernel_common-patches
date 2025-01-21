@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream da3ea35007d0 Linux v6.11-rc7
-# Matches android-mainline c0af0e1249ea ("Merge da3ea35007d0 ("Linux 6.11-rc7") into android-mainline")
+# Matches android-mainline 3e7256c41c65 ("ANDROID: update RUSTC_VERSION to 1.80.1")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -39,6 +39,7 @@ TODO-BACKPORT-scsi-ufs-core-Add-fill_crypto_prdt-variant-op.patch
 FROMLIST-cfi-add-CONFIG_CFI_ICALL_NORMALIZE_INTEGERS.patch
 FROMGIT-arm64-dts-qcom-sm8550-hdk-add-the-Wifi-node.patch
 FROMGIT-iommu-arm-smmu-qcom-Work-around-SDM845-Adreno-SMMU-w-16K-pages.patch
+FROMGIT-ksmbd-make-__dir_empty-compatible-with-POSIX.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 ANDROID-binder-fold-common-setup-of-node_prio.patch
