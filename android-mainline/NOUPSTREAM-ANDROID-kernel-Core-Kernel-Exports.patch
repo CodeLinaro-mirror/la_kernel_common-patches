@@ -161,7 +161,7 @@ diff --git a/kernel/dma/swiotlb.c b/kernel/dma/swiotlb.c
 diff --git a/kernel/events/core.c b/kernel/events/core.c
 --- a/kernel/events/core.c
 +++ b/kernel/events/core.c
-@@ -4636,6 +4636,7 @@ int perf_event_read_local(struct perf_event *event, u64 *value,
+@@ -4637,6 +4637,7 @@ int perf_event_read_local(struct perf_event *event, u64 *value,
  
  	return ret;
  }

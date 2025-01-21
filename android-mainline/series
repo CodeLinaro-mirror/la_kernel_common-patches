@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream b831f83e40a2 Linux v6.11-rc6-183-gb831f83e40a2
-# Matches android-mainline 2dd00822d429 ("ANDROID: Shorten the length of line in kunit/android/README.")
+# Applies onto upstream da3ea35007d0 Linux v6.11-rc7
+# Matches android-mainline c0af0e1249ea ("Merge da3ea35007d0 ("Linux 6.11-rc7") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -38,7 +38,6 @@ FIXME-android_rvh_update_thermal_stats-is-no-longer-used.patch
 TODO-BACKPORT-scsi-ufs-core-Add-fill_crypto_prdt-variant-op.patch
 FROMLIST-cfi-add-CONFIG_CFI_ICALL_NORMALIZE_INTEGERS.patch
 FROMGIT-arm64-dts-qcom-sm8550-hdk-add-the-Wifi-node.patch
-FROMLIST-binder-fix-UAF-caused-by-offsets-overwrite.patch
 FROMGIT-iommu-arm-smmu-qcom-Work-around-SDM845-Adreno-SMMU-w-16K-pages.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
@@ -127,7 +126,6 @@ _____ANNOTATION-Incremental-filesystem_____.patch
 ANDROID-Initial-commit-of-Incremental-FS.patch
 ANDROID-Incremental-fs-Provide-self-tests.patch
 _____ANNOTATION-networking-changes_____.patch
-NOUPSTREAM-ANDROID-net-xfrm-make-PF_KEY-SHA256-use-RFC-compliant-truncation.patch
 ONHOLD-ANDROID-net-xfrm-always-export-pktgen_xfrm_outer_mode_output.patch
 ANDROID-netfilter-xt_quota2-add-quota2-from-xtables-addons.patch
 ANDROID-xt_quota2-remove-trailing-junk-which-might-have-a-digit-in-it.patch
@@ -135,7 +133,6 @@ ANDROID-xt_quota2-clear-quota2_log-message-before-sending.patch
 ANDROID-xt_quota2-set-usersize-in-xt_match-registration-object.patch
 ANDROID-net-ipv6-autoconf-routes-into-per-device-tables.patch
 NOUPSTREAM-ANDROID-Unconditionally-create-bridge-tracepoints.patch
-ANDROID-Temporarily-disable-XFRM_USER_COMPAT-filtering.patch
 ANDROID-netfilter-xt_IDLETIMER-Add-new-netlink-msg-type.patch
 ANDROID-uapi-icmp-Bionic-compat-with-__unused.patch
 ANDROID-always-add-the-struct-wireless_dev-to-struct-net_device.patch
