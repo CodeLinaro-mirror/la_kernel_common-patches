@@ -2015,8 +2015,8 @@ diff --git a/tools/testing/selftests/rtc/rtctest.c b/tools/testing/selftests/rtc
  }
 +#endif
  
- static void __attribute__((constructor))
- __constructor_order_last(void)
+ int main(int argc, char **argv)
+ {
 diff --git a/tools/testing/selftests/timers/posix_timers.c b/tools/testing/selftests/timers/posix_timers.c
 --- a/tools/testing/selftests/timers/posix_timers.c
 +++ b/tools/testing/selftests/timers/posix_timers.c
