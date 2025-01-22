@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 88264981f208 Linux v6.11-8481-g88264981f208
-# Matches android-mainline 662100c8e610 ("Merge 88264981f208 ("Merge tag 'sched_ext-for-6.12' of git://git.kernel.org/pub/scm/linux/kernel/git/tj/sched_ext") into android-mainline")
+# Matches android-mainline 09e5f051063e ("FROMLIST: sched: fix include for task_cpu_possible")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -39,6 +39,7 @@ FROMLIST-selftests-timers-Guard-LONG_MAX-LONG_MIN-defines.patch
 FIXME-android_rvh_update_thermal_stats-is-no-longer-used.patch
 TODO-BACKPORT-scsi-ufs-core-Add-fill_crypto_prdt-variant-op.patch
 FROMLIST-cfi-add-CONFIG_CFI_ICALL_NORMALIZE_INTEGERS.patch
+FROMLIST-sched-fix-include-for-task_cpu_possible.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 ANDROID-binder-fold-common-setup-of-node_prio.patch

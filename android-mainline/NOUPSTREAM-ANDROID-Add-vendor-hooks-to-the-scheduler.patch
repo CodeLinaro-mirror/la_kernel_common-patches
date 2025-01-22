@@ -1119,7 +1119,7 @@ diff --git a/kernel/sched/rt.c b/kernel/sched/rt.c
 diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
 --- a/kernel/sched/sched.h
 +++ b/kernel/sched/sched.h
-@@ -69,6 +69,7 @@
+@@ -70,6 +70,7 @@
  #include <linux/wait_bit.h>
  #include <linux/workqueue_api.h>
  #include <linux/delayacct.h>
@@ -1127,7 +1127,7 @@ diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
  
  #include <trace/events/power.h>
  #include <trace/events/sched.h>
-@@ -488,6 +489,8 @@ struct task_group {
+@@ -489,6 +490,8 @@ struct task_group {
  	struct uclamp_se	uclamp[UCLAMP_CNT];
  	/* Latency-sensitive flag used for a task group */
  	unsigned int		latency_sensitive;
@@ -1136,7 +1136,7 @@ diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
  #endif
  
  };
-@@ -1041,6 +1044,7 @@ static inline void set_rd_overloaded(struct root_domain *rd, int status)
+@@ -1042,6 +1045,7 @@ static inline void set_rd_overloaded(struct root_domain *rd, int status)
  #ifdef HAVE_RT_PUSH_IPI
  extern void rto_push_irq_work_func(struct irq_work *work);
  #endif
