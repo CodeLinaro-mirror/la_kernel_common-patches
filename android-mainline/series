@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 2f27fce67173 Linux v6.11-4557-g2f27fce67173
-# Matches android-mainline 2abc9bdfb0d9 ("Merge 2f27fce67173 ("Merge tag 'sound-6.12-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/tiwai/sound") into android-mainline")
+# Matches android-mainline 2c1488cabe58 ("ANDROID: Add bionic-compat.h to kselftests.")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -21,7 +21,6 @@ TODO-Revert-Makefile.extrawarn-turn-on-missing-prototypes-globally.patch
 ANDROID-Revert-HID-do-not-assume-HAT-Switch-logical-max-8.patch
 Revert-fib-rules-no-longer-hold-RTNL-in-fib_nl_dumprule.patch
 ANDROID-Revert-neighbour-fix-neigh_dump_info-return-value.patch
-ANDROID-Revert-usb-gadget-f_fs-Add-the-missing-get_alt-callback.patch
 Revert-fs-don-t-block-i_writecount-during-exec.patch
 Revert-pidfd_poll-report-POLLHUP-when-pid_task-NULL.patch
 Revert-xfrm-policy-remove-remaining-use-of-inexact-list.patch

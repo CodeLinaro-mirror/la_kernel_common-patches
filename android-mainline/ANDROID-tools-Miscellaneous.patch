@@ -21,6 +21,7 @@ Change-Id: Ic155709fbf07ec0575fa2fa954ee199e63051a97
  .../selftests/android/config_arm64.xml        |  82 +++
  .../testing/selftests/android/config_x86.xml  |  88 +++
  .../selftests/android/config_x86_64.xml       |  88 +++
+ .../selftests/android/include/bionic-compat.h |  14 +
  .../filesystems/binderfs/binderfs_test.c      |  10 +
  .../selftests/futex/functional/futex_wait.c   |   6 +
  .../futex/functional/futex_wait_timeout.c     |  11 +-
@@ -28,7 +29,7 @@ Change-Id: Ic155709fbf07ec0575fa2fa954ee199e63051a97
  tools/testing/selftests/net/psock_tpacket.c   |   2 +
  tools/testing/selftests/rtc/rtctest.c         |   2 +
  tools/testing/selftests/timers/posix_timers.c |   8 +-
- 22 files changed, 1808 insertions(+), 8 deletions(-)
+ 23 files changed, 1822 insertions(+), 8 deletions(-)
  create mode 100755 tools/testing/android/bin/acloudb.sh
  create mode 100755 tools/testing/android/bin/create-tracefile.py
  create mode 100755 tools/testing/android/bin/kselftest.sh
@@ -44,6 +45,7 @@ Change-Id: Ic155709fbf07ec0575fa2fa954ee199e63051a97
  create mode 100644 tools/testing/selftests/android/config_arm64.xml
  create mode 100644 tools/testing/selftests/android/config_x86.xml
  create mode 100644 tools/testing/selftests/android/config_x86_64.xml
+ create mode 100644 tools/testing/selftests/android/include/bionic-compat.h
 
 diff --git a/tools/testing/android/bin/acloudb.sh b/tools/testing/android/bin/acloudb.sh
 new file mode 100755
@@ -1884,6 +1886,25 @@ new file mode 100644
 +        <option name="test-command-line" key="kselftest_x86_test_mremap_vdso" value="cd &ktest_dir;; ./kselftest_x86_test_mremap_vdso" />
 +    </test>
 +</configuration>
+diff --git a/tools/testing/selftests/android/include/bionic-compat.h b/tools/testing/selftests/android/include/bionic-compat.h
+new file mode 100644
+--- /dev/null
++++ b/tools/testing/selftests/android/include/bionic-compat.h
+@@ -0,0 +1,14 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++
++#ifndef __BIONIC_COMPAT_H
++#define __BIONIC_COMPAT_H
++
++#define _GNU_SOURCE
++#include <sys/types.h>
++
++static inline int pthread_cancel(pthread_t thread)
++{
++	return 0;
++}
++
++#endif /* __BIONIC_COMPAT_H */
 diff --git a/tools/testing/selftests/filesystems/binderfs/binderfs_test.c b/tools/testing/selftests/filesystems/binderfs/binderfs_test.c
 --- a/tools/testing/selftests/filesystems/binderfs/binderfs_test.c
 +++ b/tools/testing/selftests/filesystems/binderfs/binderfs_test.c
