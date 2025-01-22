@@ -20,7 +20,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 diff --git a/drivers/pci/controller/dwc/pcie-designware-host.c b/drivers/pci/controller/dwc/pcie-designware-host.c
 --- a/drivers/pci/controller/dwc/pcie-designware-host.c
 +++ b/drivers/pci/controller/dwc/pcie-designware-host.c
-@@ -84,6 +84,7 @@ irqreturn_t dw_handle_msi_irq(struct dw_pcie_rp *pp)
+@@ -85,6 +85,7 @@ irqreturn_t dw_handle_msi_irq(struct dw_pcie_rp *pp)
  
  	return ret;
  }
