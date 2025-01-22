@@ -48,7 +48,7 @@ diff --git a/arch/arm64/include/asm/smp.h b/arch/arm64/include/asm/smp.h
 diff --git a/arch/arm64/kernel/cpufeature.c b/arch/arm64/kernel/cpufeature.c
 --- a/arch/arm64/kernel/cpufeature.c
 +++ b/arch/arm64/kernel/cpufeature.c
-@@ -1615,6 +1615,7 @@ const struct cpumask *system_32bit_el0_cpumask(void)
+@@ -1617,6 +1617,7 @@ const struct cpumask *system_32bit_el0_cpumask(void)
  
  	return cpu_possible_mask;
  }
@@ -88,7 +88,7 @@ diff --git a/arch/arm64/kernel/debug-monitors.c b/arch/arm64/kernel/debug-monito
 diff --git a/arch/arm64/kernel/process.c b/arch/arm64/kernel/process.c
 --- a/arch/arm64/kernel/process.c
 +++ b/arch/arm64/kernel/process.c
-@@ -247,6 +247,7 @@ void show_regs(struct pt_regs *regs)
+@@ -248,6 +248,7 @@ void show_regs(struct pt_regs *regs)
  	__show_regs(regs);
  	dump_backtrace(regs, NULL, KERN_DEFAULT);
  }
@@ -110,7 +110,7 @@ diff --git a/arch/arm64/kernel/smp.c b/arch/arm64/kernel/smp.c
  /*
   * as from 2.5, kernels no longer have an init_tasks structure
   * so we need some other way of telling a new secondary core
-@@ -1236,3 +1240,15 @@ bool cpus_are_stuck_in_kernel(void)
+@@ -1270,3 +1274,15 @@ bool cpus_are_stuck_in_kernel(void)
  	return !!cpus_stuck_in_kernel || smp_spin_tables ||
  		is_protected_kvm_enabled();
  }
