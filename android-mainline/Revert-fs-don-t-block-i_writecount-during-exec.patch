@@ -14,9 +14,9 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  fs/binfmt_elf.c       |  2 ++
  fs/binfmt_elf_fdpic.c |  5 ++++-
  fs/binfmt_misc.c      |  7 +++++--
- fs/exec.c             | 14 +++++++++++---
+ fs/exec.c             | 17 ++++++++++++++---
  kernel/fork.c         | 26 +++++++++++++++++++++++---
- 5 files changed, 45 insertions(+), 9 deletions(-)
+ 5 files changed, 48 insertions(+), 9 deletions(-)
 
 diff --git a/fs/binfmt_elf.c b/fs/binfmt_elf.c
 --- a/fs/binfmt_elf.c
@@ -82,18 +82,28 @@ diff --git a/fs/binfmt_misc.c b/fs/binfmt_misc.c
 diff --git a/fs/exec.c b/fs/exec.c
 --- a/fs/exec.c
 +++ b/fs/exec.c
-@@ -983,6 +983,10 @@ static struct file *do_open_execat(int fd, struct filename *name, int flags)
- 			 path_noexec(&file->f_path)))
- 		goto exit;
+@@ -952,6 +952,7 @@ EXPORT_SYMBOL(transfer_args_to_stack);
+ static struct file *do_open_execat(int fd, struct filename *name, int flags)
+ {
+ 	struct file *file;
++	int err;
+ 	struct open_flags open_exec_flags = {
+ 		.open_flag = O_LARGEFILE | O_RDONLY | __FMODE_EXEC,
+ 		.acc_mode = MAY_EXEC,
+@@ -981,6 +982,12 @@ static struct file *do_open_execat(int fd, struct filename *name, int flags)
+ 		return ERR_PTR(-EACCES);
+ 	}
  
 +	err = deny_write_access(file);
-+	if (err)
-+		goto exit;
++	if (err) {
++		fput(file);
++		return ERR_PTR(err);
++	}
 +
- out:
  	return file;
+ }
  
-@@ -998,7 +1002,8 @@ static struct file *do_open_execat(int fd, struct filename *name, int flags)
+@@ -991,7 +998,8 @@ static struct file *do_open_execat(int fd, struct filename *name, int flags)
   *
   * Returns ERR_PTR on failure or allocated struct file on success.
   *
@@ -103,7 +113,7 @@ diff --git a/fs/exec.c b/fs/exec.c
   * do_close_execat().
   */
  struct file *open_exec(const char *name)
-@@ -1550,8 +1555,10 @@ static int prepare_bprm_creds(struct linux_binprm *bprm)
+@@ -1543,8 +1551,10 @@ static int prepare_bprm_creds(struct linux_binprm *bprm)
  /* Matches do_open_execat() */
  static void do_close_execat(struct file *file)
  {
@@ -116,7 +126,7 @@ diff --git a/fs/exec.c b/fs/exec.c
  }
  
  static void free_bprm(struct linux_binprm *bprm)
-@@ -1876,6 +1883,7 @@ static int exec_binprm(struct linux_binprm *bprm)
+@@ -1869,6 +1879,7 @@ static int exec_binprm(struct linux_binprm *bprm)
  		bprm->file = bprm->interpreter;
  		bprm->interpreter = NULL;
  
