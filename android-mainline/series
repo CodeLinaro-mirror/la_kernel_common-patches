@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 4a39ac5b7d62 Linux v6.11-5319-g4a39ac5b7d62
-# Matches android-mainline 1281c3ccca87 ("ANDROID: vDSO tests need vdso_call.h now")
+# Applies onto upstream de848da12f75 Linux v6.11-7135-gde848da12f75
+# Matches android-mainline da0c10aefaf6 ("Merge de848da12f75 ("Merge tag 'drm-next-2024-09-19' of https://gitlab.freedesktop.org/drm/kernel") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -38,7 +38,6 @@ FROMLIST-selftests-timers-Guard-LONG_MAX-LONG_MIN-defines.patch
 FIXME-android_rvh_update_thermal_stats-is-no-longer-used.patch
 TODO-BACKPORT-scsi-ufs-core-Add-fill_crypto_prdt-variant-op.patch
 FROMLIST-cfi-add-CONFIG_CFI_ICALL_NORMALIZE_INTEGERS.patch
-FROMGIT-ksmbd-make-__dir_empty-compatible-with-POSIX.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 ANDROID-binder-fold-common-setup-of-node_prio.patch
@@ -195,3 +194,4 @@ ANDROID-tools-Miscellaneous.patch
 _____ANNOTATION-remove-ANNOTATIONS-file_____.patch
 TODO-FUSE-Leftovers-from-a-recent-upstream-overhaul.patch
 TODO-usb-gadget-f_fs-Move-MAX_ALT_SETTINGS-to-correct-place.patch
+ANDROID-dma-buf-dma-heap-Fix-incorrect-merge-conflict-resolution.patch

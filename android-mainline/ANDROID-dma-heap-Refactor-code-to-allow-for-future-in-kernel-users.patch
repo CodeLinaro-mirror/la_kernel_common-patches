@@ -18,7 +18,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 diff --git a/drivers/dma-buf/dma-heap.c b/drivers/dma-buf/dma-heap.c
 --- a/drivers/dma-buf/dma-heap.c
 +++ b/drivers/dma-buf/dma-heap.c
-@@ -52,13 +52,31 @@ static dev_t dma_heap_devt;
+@@ -51,13 +51,31 @@ static dev_t dma_heap_devt;
  static struct class *dma_heap_class;
  static DEFINE_XARRAY_ALLOC(dma_heap_minors);
  
@@ -52,7 +52,7 @@ diff --git a/drivers/dma-buf/dma-heap.c b/drivers/dma-buf/dma-heap.c
  	/*
  	 * Allocations from all heaps have to begin
  	 * and end on page boundaries.
-@@ -105,12 +123,6 @@ static long dma_heap_ioctl_allocate(struct file *file, void *data)
+@@ -104,12 +122,6 @@ static long dma_heap_ioctl_allocate(struct file *file, void *data)
  	if (heap_allocation->fd)
  		return -EINVAL;
  

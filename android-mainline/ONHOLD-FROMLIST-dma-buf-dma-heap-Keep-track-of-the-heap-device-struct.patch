@@ -28,15 +28,15 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 diff --git a/drivers/dma-buf/dma-heap.c b/drivers/dma-buf/dma-heap.c
 --- a/drivers/dma-buf/dma-heap.c
 +++ b/drivers/dma-buf/dma-heap.c
-@@ -31,6 +31,7 @@
-  * @heap_devt		heap device node
-  * @list		list head connecting to list of heaps
-  * @heap_cdev		heap char device
+@@ -30,6 +30,7 @@
+  * @heap_devt:		heap device node
+  * @list:		list head connecting to list of heaps
+  * @heap_cdev:		heap char device
 + * @heap_dev		heap device struct
   *
   * Represents a heap of memory from which buffers can be made.
   */
-@@ -41,6 +42,7 @@ struct dma_heap {
+@@ -40,6 +41,7 @@ struct dma_heap {
  	dev_t heap_devt;
  	struct list_head list;
  	struct cdev heap_cdev;
@@ -44,7 +44,7 @@ diff --git a/drivers/dma-buf/dma-heap.c b/drivers/dma-buf/dma-heap.c
  };
  
  static LIST_HEAD(heap_list);
-@@ -204,6 +206,18 @@ void *dma_heap_get_drvdata(struct dma_heap *heap)
+@@ -203,6 +205,18 @@ void *dma_heap_get_drvdata(struct dma_heap *heap)
  	return heap->priv;
  }
  
@@ -61,9 +61,9 @@ diff --git a/drivers/dma-buf/dma-heap.c b/drivers/dma-buf/dma-heap.c
 +}
 +
  /**
-  * dma_heap_get_name() - get heap name
-  * @heap: DMA-Heap to retrieve private data for
-@@ -219,7 +233,6 @@ const char *dma_heap_get_name(struct dma_heap *heap)
+  * dma_heap_get_name - get heap name
+  * @heap: DMA-Heap to retrieve the name of
+@@ -222,7 +236,6 @@ const char *dma_heap_get_name(struct dma_heap *heap)
  struct dma_heap *dma_heap_add(const struct dma_heap_export_info *exp_info)
  {
  	struct dma_heap *heap, *h, *err_ret;
@@ -71,7 +71,7 @@ diff --git a/drivers/dma-buf/dma-heap.c b/drivers/dma-buf/dma-heap.c
  	unsigned int minor;
  	int ret;
  
-@@ -261,17 +274,20 @@ struct dma_heap *dma_heap_add(const struct dma_heap_export_info *exp_info)
+@@ -264,17 +277,20 @@ struct dma_heap *dma_heap_add(const struct dma_heap_export_info *exp_info)
  		goto err1;
  	}
  
@@ -99,7 +99,7 @@ diff --git a/drivers/dma-buf/dma-heap.c b/drivers/dma-buf/dma-heap.c
  	mutex_lock(&heap_list_lock);
  	/* check the name is unique */
  	list_for_each_entry(h, &heap_list, list) {
-@@ -280,6 +296,7 @@ struct dma_heap *dma_heap_add(const struct dma_heap_export_info *exp_info)
+@@ -283,6 +299,7 @@ struct dma_heap *dma_heap_add(const struct dma_heap_export_info *exp_info)
  			pr_err("dma_heap: Already registered heap named %s\n",
  			       exp_info->name);
  			err_ret = ERR_PTR(-EINVAL);
@@ -110,8 +110,8 @@ diff --git a/drivers/dma-buf/dma-heap.c b/drivers/dma-buf/dma-heap.c
 diff --git a/include/linux/dma-heap.h b/include/linux/dma-heap.h
 --- a/include/linux/dma-heap.h
 +++ b/include/linux/dma-heap.h
-@@ -50,6 +50,15 @@ struct dma_heap_export_info {
-  */
+@@ -42,6 +42,15 @@ struct dma_heap_export_info {
+ 
  void *dma_heap_get_drvdata(struct dma_heap *heap);
  
 +/**
@@ -123,6 +123,6 @@ diff --git a/include/linux/dma-heap.h b/include/linux/dma-heap.h
 + */
 +struct device *dma_heap_get_dev(struct dma_heap *heap);
 +
- /**
-  * dma_heap_get_name() - get heap name
-  * @heap: DMA-Heap to retrieve private data for
+ const char *dma_heap_get_name(struct dma_heap *heap);
+ 
+ struct dma_heap *dma_heap_add(const struct dma_heap_export_info *exp_info);
