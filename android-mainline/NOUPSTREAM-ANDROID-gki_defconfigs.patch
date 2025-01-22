@@ -24,13 +24,13 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  arch/arm64/configs/amlogic_gki.fragment | 142 +++++
  arch/arm64/configs/crashdump_defconfig  |  81 +++
  arch/arm64/configs/db845c_gki.fragment  | 356 ++++++++++++
- arch/arm64/configs/gki_defconfig        | 738 ++++++++++++++++++++++++
+ arch/arm64/configs/gki_defconfig        | 739 ++++++++++++++++++++++++
  arch/arm64/configs/microdroid_defconfig | 217 +++++++
  arch/arm64/configs/rockpi4_gki.fragment |  84 +++
  arch/x86/configs/crashdump_defconfig    |  87 +++
  arch/x86/configs/gki_defconfig          | 682 ++++++++++++++++++++++
  arch/x86/configs/microdroid_defconfig   | 290 ++++++++++
- 9 files changed, 2677 insertions(+)
+ 9 files changed, 2678 insertions(+)
  create mode 100644 arch/arm64/configs/amlogic_gki.fragment
  create mode 100644 arch/arm64/configs/crashdump_defconfig
  create mode 100644 arch/arm64/configs/db845c_gki.fragment
@@ -639,7 +639,7 @@ diff --git a/arch/arm64/configs/gki_defconfig b/arch/arm64/configs/gki_defconfig
 new file mode 100644
 --- /dev/null
 +++ b/arch/arm64/configs/gki_defconfig
-@@ -0,0 +1,738 @@
+@@ -0,0 +1,739 @@
 +CONFIG_UAPI_HEADER_TEST=y
 +CONFIG_LOCALVERSION="-4k"
 +CONFIG_AUDIT=y
@@ -675,6 +675,7 @@ new file mode 100644
 +CONFIG_UCLAMP_TASK_GROUP=y
 +CONFIG_CGROUP_FREEZER=y
 +CONFIG_CPUSETS=y
++CONFIG_CPUSETS_V1=y
 +CONFIG_CGROUP_CPUACCT=y
 +CONFIG_CGROUP_BPF=y
 +CONFIG_NAMESPACES=y

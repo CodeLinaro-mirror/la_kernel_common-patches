@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream efdfcd40ad5e Linux v6.11-4706-gefdfcd40ad5e
-# Matches android-mainline df2ebc4bcb19 ("Merge efdfcd40ad5e ("Merge tag 'lkmm.2024.09.14b' of git://git.kernel.org/pub/scm/linux/kernel/git/paulmck/linux-rcu") into android-mainline")
+# Matches android-mainline 6a2c13a33b44 ("ANDROID: gki_defconfig: temporarily enable CONFIG_CPUSETS_V1=y")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
