@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 7856a565416e Linux v6.11-7983-g7856a565416e
-# Matches android-mainline a46d5ea00779 ("Revert "mm: remove PG_error"")
+# Applies onto upstream 440b65232829 Linux v6.11-8362-g440b65232829
+# Matches android-mainline ff6209de2b7e ("Merge 440b65232829 ("Merge tag 'bpf-next-6.12' of git://git.kernel.org/pub/scm/linux/kernel/git/bpf/bpf-next") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
