@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 440b65232829 Linux v6.11-8362-g440b65232829
-# Matches android-mainline 8865648056d9 ("ANDROID: gki_defconfig: Enable asynchronous scanning")
+# Applies onto upstream 88264981f208 Linux v6.11-8481-g88264981f208
+# Matches android-mainline 662100c8e610 ("Merge 88264981f208 ("Merge tag 'sched_ext-for-6.12' of git://git.kernel.org/pub/scm/linux/kernel/git/tj/sched_ext") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
