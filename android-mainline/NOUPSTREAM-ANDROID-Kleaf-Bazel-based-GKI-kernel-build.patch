@@ -22,11 +22,11 @@ Change-Id: I2f06b2b79dbcbf197cb23d68b3c2f6786191e19d
 Signed-off-by: Matthias Maennich <maennich@google.com>
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
- BUILD.bazel | 2669 +++++++++++++++++++++++++++++++++++++++++++++++++++
+ BUILD.bazel | 2674 +++++++++++++++++++++++++++++++++++++++++++++++++++
  Makefile    |    4 +
  abi.bzl     |  155 +++
  modules.bzl |  186 ++++
- 4 files changed, 3014 insertions(+)
+ 4 files changed, 3019 insertions(+)
  create mode 100644 BUILD.bazel
  create mode 100644 abi.bzl
  create mode 100644 modules.bzl
@@ -35,7 +35,7 @@ diff --git a/BUILD.bazel b/BUILD.bazel
 new file mode 100644
 --- /dev/null
 +++ b/BUILD.bazel
-@@ -0,0 +1,2669 @@
+@@ -0,0 +1,2674 @@
 +# SPDX-License-Identifier: GPL-2.0
 +# Copyright (C) 2021 The Android Open Source Project
 +
@@ -869,9 +869,9 @@ new file mode 100644
 +    kernel_modules_install = ":db845c_modules_install",
 +)
 +
-+copy_to_dist_dir(
-+    name = "db845c_dist",
-+    data = [
++pkg_files(
++    name = "db845c_dist_files",
++    srcs = [
 +        ":db845c",
 +        ":db845c_images",
 +        ":db845c_modules_install",
@@ -881,9 +881,14 @@ new file mode 100644
 +        ":kernel_aarch64_modules",
 +        ":kernel_aarch64_additional_artifacts",
 +    ],
-+    dist_dir = "out/db845/dist",
-+    flat = True,
-+    log = "info",
++    strip_prefix = strip_prefix.files_only(),
++    visibility = ["//visibility:private"],
++)
++
++pkg_install(
++    name = "db845c_dist",
++    srcs = [":db845c_dist_files"],
++    destdir = "out/db845/dist",
 +)
 +
 +_ROCKPI4_MODULE_OUTS = [

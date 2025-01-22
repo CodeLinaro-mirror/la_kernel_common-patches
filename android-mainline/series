@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 98f7e32f20d2 Linux v6.11
-# Matches android-mainline 9841a14ef270 ("Merge 98f7e32f20d2 ("Linux 6.11") into android-mainline")
+# Matches android-mainline 5e2d20677dfd ("ANDROID: crashdump stops using KERNEL_DIR.")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -120,7 +120,7 @@ ANDROID-dm-dm-user-New-target-that-proxies-BIOs-to-userspace.patch
 ANDROID-dm-Add-wrapped-key-support-in-dm-default-key.patch
 ANDROID-dm-add-support-for-passing-through-derive_sw_secret.patch
 _____ANNOTATION-filesystem-changes_____.patch
-TODO-FUSE-Leftovers-from-a-recent-upstream-overhaul.patch
+ANDROID-fuse-Allow-passthrough-without-CAP_SYS_ADMIN.patch
 ANDROID-vfs-d_canonical_path-for-stacked-FS.patch
 ANDROID-overlayfs-override_creds-off-option-bypass-creator_cred.patch
 _____ANNOTATION-Incremental-filesystem_____.patch
@@ -194,3 +194,4 @@ NOUPSTREAM-ANDROID-build.config.-file-hierarchy.patch
 NOUPSTREAM-ANDROID-gki_defconfigs.patch
 ANDROID-tools-Miscellaneous.patch
 _____ANNOTATION-remove-ANNOTATIONS-file_____.patch
+TODO-FUSE-Leftovers-from-a-recent-upstream-overhaul.patch

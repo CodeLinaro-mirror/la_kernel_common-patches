@@ -13,33 +13,31 @@ Signed-off-by: Lee Jones <lee.jones@linaro.org>
 Change-Id: I273c3968b70daaf60fd01106fb388475a8645c97
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
- build.config.aarch64              | 16 +++++++++++++
- build.config.allmodconfig         | 18 +++++++++++++++
+ build.config.aarch64              |  7 +++++++
+ build.config.allmodconfig         | 18 ++++++++++++++++++
  build.config.allmodconfig.aarch64 |  4 ++++
  build.config.allmodconfig.arm     |  4 ++++
  build.config.allmodconfig.x86_64  |  4 ++++
- build.config.amlogic              | 38 +++++++++++++++++++++++++++++++
- build.config.arm                  | 13 +++++++++++
- build.config.common               | 21 +++++++++++++++++
- build.config.constants            |  5 ++++
+ build.config.amlogic              | 30 ++++++++++++++++++++++++++++++
+ build.config.arm                  |  7 +++++++
+ build.config.common               | 21 +++++++++++++++++++++
+ build.config.constants            |  5 +++++
  build.config.crashdump            |  1 +
- build.config.crashdump.aarch64    |  7 ++++++
- build.config.crashdump.x86_64     |  6 +++++
- build.config.db845c               | 21 +++++++++++++++++
+ build.config.crashdump.aarch64    |  6 ++++++
+ build.config.crashdump.x86_64     |  6 ++++++
+ build.config.db845c               | 10 ++++++++++
  build.config.gki                  |  2 ++
- build.config.gki.aarch64          | 21 +++++++++++++++++
- build.config.gki.x86_64           | 14 ++++++++++++
- build.config.gki_kprobes          | 20 ++++++++++++++++
+ build.config.gki.aarch64          |  7 +++++++
+ build.config.gki.x86_64           |  7 +++++++
+ build.config.gki_kprobes          | 20 ++++++++++++++++++++
  build.config.gki_kprobes.aarch64  |  4 ++++
  build.config.gki_kprobes.x86_64   |  4 ++++
- build.config.kunit.aarch64        |  4 ++++
- build.config.kunit.x86_64         |  4 ++++
  build.config.microdroid           |  1 +
- build.config.microdroid.aarch64   |  6 +++++
- build.config.microdroid.x86_64    |  6 +++++
- build.config.rockpi4              | 18 +++++++++++++++
- build.config.x86_64               | 16 +++++++++++++
- 26 files changed, 278 insertions(+)
+ build.config.microdroid.aarch64   |  6 ++++++
+ build.config.microdroid.x86_64    |  6 ++++++
+ build.config.rockpi4              | 14 ++++++++++++++
+ build.config.x86_64               |  7 +++++++
+ 24 files changed, 201 insertions(+)
  create mode 100644 build.config.aarch64
  create mode 100644 build.config.allmodconfig
  create mode 100644 build.config.allmodconfig.aarch64
@@ -59,8 +57,6 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  create mode 100644 build.config.gki_kprobes
  create mode 100644 build.config.gki_kprobes.aarch64
  create mode 100644 build.config.gki_kprobes.x86_64
- create mode 100644 build.config.kunit.aarch64
- create mode 100644 build.config.kunit.x86_64
  create mode 100644 build.config.microdroid
  create mode 100644 build.config.microdroid.aarch64
  create mode 100644 build.config.microdroid.x86_64
@@ -71,20 +67,11 @@ diff --git a/build.config.aarch64 b/build.config.aarch64
 new file mode 100644
 --- /dev/null
 +++ b/build.config.aarch64
-@@ -0,0 +1,16 @@
+@@ -0,0 +1,7 @@
 +ARCH=arm64
 +MAKE_GOALS="
 +Image
 +modules
-+"
-+
-+FILES="
-+arch/arm64/boot/Image
-+vmlinux
-+System.map
-+vmlinux.symvers
-+modules.builtin
-+modules.builtin.modinfo
 +"
 +
 +NDK_TRIPLE=${AARCH64_NDK_TRIPLE}
@@ -142,7 +129,7 @@ diff --git a/build.config.amlogic b/build.config.amlogic
 new file mode 100644
 --- /dev/null
 +++ b/build.config.amlogic
-@@ -0,0 +1,38 @@
+@@ -0,0 +1,30 @@
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.gki.aarch64
 +
 +DEFCONFIG=amlogic_gki_defconfig
@@ -162,14 +149,6 @@ new file mode 100644
 +dtbs
 +"
 +
-+FILES="${FILES}
-+arch/arm64/boot/Image.lz4
-+arch/arm64/boot/dts/amlogic/meson-g12a-sei510*.dtb
-+arch/arm64/boot/dts/amlogic/meson-sm1-sei610*.dtb
-+arch/arm64/boot/dts/amlogic/meson-sm1-khadas-vim3l*.dtb
-+arch/arm64/boot/dts/amlogic/meson-g12b-a311d-khadas-vim3*.dtb
-+"
-+
 +#
 +# NOTE: Using Image.lz4 in MAKE_GOALS does not work because
 +#   kernel build passes legacy option (-l) to lz4 command
@@ -185,17 +164,11 @@ diff --git a/build.config.arm b/build.config.arm
 new file mode 100644
 --- /dev/null
 +++ b/build.config.arm
-@@ -0,0 +1,13 @@
+@@ -0,0 +1,7 @@
 +ARCH=arm
 +MAKE_GOALS="
 +zImage
 +modules
-+"
-+
-+FILES="
-+arch/arm/boot/zImage
-+vmlinux
-+System.map
 +"
 +
 +NDK_TRIPLE=${ARM_NDK_TRIPLE}
@@ -245,8 +218,7 @@ diff --git a/build.config.crashdump.aarch64 b/build.config.crashdump.aarch64
 new file mode 100644
 --- /dev/null
 +++ b/build.config.crashdump.aarch64
-@@ -0,0 +1,7 @@
-+KERNEL_DIR=common
+@@ -0,0 +1,6 @@
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.common
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.aarch64
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.crashdump
@@ -268,7 +240,7 @@ diff --git a/build.config.db845c b/build.config.db845c
 new file mode 100644
 --- /dev/null
 +++ b/build.config.db845c
-@@ -0,0 +1,21 @@
+@@ -0,0 +1,10 @@
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.common
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.aarch64
 +
@@ -279,17 +251,6 @@ new file mode 100644
 +POST_DEFCONFIG_CMDS="rm ${ROOT_DIR}/${KERNEL_DIR}/arch/arm64/configs/${DEFCONFIG}"
 +
 +DTC_FLAGS="${DTC_FLAGS} -@"
-+
-+FILES="
-+arch/arm64/boot/dts/qcom/sdm845-db845c.dtb
-+arch/arm64/boot/dts/qcom/qrb5165-rb5.dtb
-+arch/arm64/boot/dts/qcom/sm8450-hdk.dtb
-+arch/arm64/boot/dts/qcom/sm8450-qrd.dtb
-+arch/arm64/boot/dts/qcom/sm8550-hdk.dtb
-+arch/arm64/boot/dts/qcom/sm8550-qrd.dtb
-+arch/arm64/boot/dts/qcom/sm8650-hdk.dtb
-+arch/arm64/boot/dts/qcom/sm8650-qrd.dtb
-+"
 diff --git a/build.config.gki b/build.config.gki
 new file mode 100644
 --- /dev/null
@@ -301,24 +262,10 @@ diff --git a/build.config.gki.aarch64 b/build.config.gki.aarch64
 new file mode 100644
 --- /dev/null
 +++ b/build.config.gki.aarch64
-@@ -0,0 +1,21 @@
+@@ -0,0 +1,7 @@
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.common
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.aarch64
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.gki
-+
-+FILES="${FILES}
-+arch/arm64/boot/Image.lz4
-+arch/arm64/boot/Image.gz
-+"
-+
-+BUILD_SYSTEM_DLKM=1
-+
-+BUILD_GKI_CERTIFICATION_TOOLS=1
-+
-+BUILD_GKI_ARTIFACTS=1
-+BUILD_GKI_BOOT_IMG_SIZE=67108864
-+BUILD_GKI_BOOT_IMG_GZ_SIZE=47185920
-+BUILD_GKI_BOOT_IMG_LZ4_SIZE=53477376
 +
 +if [ -n "${GKI_BUILD_CONFIG_FRAGMENT}" ]; then
 +source ${GKI_BUILD_CONFIG_FRAGMENT}
@@ -327,17 +274,10 @@ diff --git a/build.config.gki.x86_64 b/build.config.gki.x86_64
 new file mode 100644
 --- /dev/null
 +++ b/build.config.gki.x86_64
-@@ -0,0 +1,14 @@
+@@ -0,0 +1,7 @@
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.common
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.x86_64
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.gki
-+
-+BUILD_SYSTEM_DLKM=1
-+
-+BUILD_GKI_CERTIFICATION_TOOLS=1
-+
-+BUILD_GKI_ARTIFACTS=1
-+BUILD_GKI_BOOT_IMG_SIZE=67108864
 +
 +if [ -n "${GKI_BUILD_CONFIG_FRAGMENT}" ]; then
 +source ${GKI_BUILD_CONFIG_FRAGMENT}
@@ -385,24 +325,6 @@ new file mode 100644
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.x86_64
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.gki_kprobes
 +
-diff --git a/build.config.kunit.aarch64 b/build.config.kunit.aarch64
-new file mode 100644
---- /dev/null
-+++ b/build.config.kunit.aarch64
-@@ -0,0 +1,4 @@
-+. ${ROOT_DIR}/${KERNEL_DIR}/build.config.common
-+. ${ROOT_DIR}/${KERNEL_DIR}/build.config.aarch64
-+
-+DEFCONFIG=gki_defconfig
-diff --git a/build.config.kunit.x86_64 b/build.config.kunit.x86_64
-new file mode 100644
---- /dev/null
-+++ b/build.config.kunit.x86_64
-@@ -0,0 +1,4 @@
-+. ${ROOT_DIR}/${KERNEL_DIR}/build.config.common
-+. ${ROOT_DIR}/${KERNEL_DIR}/build.config.x86_64
-+
-+DEFCONFIG=gki_defconfig
 diff --git a/build.config.microdroid b/build.config.microdroid
 new file mode 100644
 --- /dev/null
@@ -435,7 +357,7 @@ diff --git a/build.config.rockpi4 b/build.config.rockpi4
 new file mode 100644
 --- /dev/null
 +++ b/build.config.rockpi4
-@@ -0,0 +1,18 @@
+@@ -0,0 +1,14 @@
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.common
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.aarch64
 +TRIM_NONLISTED_KMI=""
@@ -450,28 +372,15 @@ new file mode 100644
 +
 +DTS_EXT_DIR=common-modules/virtual-device
 +DTC_INCLUDE=${ROOT_DIR}/${KERNEL_DIR}/arch/arm64/boot/dts/rockchip
-+
-+FILES="${FILES}
-+../common-modules/virtual-device/rk3399-rock-pi-4b.dtb
-+"
 diff --git a/build.config.x86_64 b/build.config.x86_64
 new file mode 100644
 --- /dev/null
 +++ b/build.config.x86_64
-@@ -0,0 +1,16 @@
+@@ -0,0 +1,7 @@
 +ARCH=x86_64
 +MAKE_GOALS="
 +bzImage
 +modules
-+"
-+
-+FILES="
-+arch/x86/boot/bzImage
-+vmlinux
-+System.map
-+vmlinux.symvers
-+modules.builtin
-+modules.builtin.modinfo
 +"
 +
 +NDK_TRIPLE=${X86_64_NDK_TRIPLE}
