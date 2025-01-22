@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 68e5c7d4cefb Linux v6.11-10392-g68e5c7d4cefb
-# Matches android-mainline 245273f9bfca ("Revert "kbuild: split device tree build rules into scripts/Makefile.dtbs"")
+# Applies onto upstream f7fccaa77271 Linux v6.11-10504-gf7fccaa77271
+# Matches android-mainline ae793389d9b9 ("Merge f7fccaa77271 ("Merge tag 'fuse-update-6.12' of git://git.kernel.org/pub/scm/linux/kernel/git/mszeredi/fuse") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch

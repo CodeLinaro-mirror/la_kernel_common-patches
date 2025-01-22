@@ -31,7 +31,7 @@ diff --git a/fs/fuse/passthrough.c b/fs/fuse/passthrough.c
  
  	res = -EINVAL;
  	if (map->flags || map->padding)
-@@ -275,9 +279,13 @@ int fuse_backing_close(struct fuse_conn *fc, int backing_id)
+@@ -272,9 +276,13 @@ int fuse_backing_close(struct fuse_conn *fc, int backing_id)
  	pr_debug("%s: backing_id=%d\n", __func__, backing_id);
  
  	/* TODO: relax CAP_SYS_ADMIN once backing files are visible to lsof */
