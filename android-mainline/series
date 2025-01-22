@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 4a39ac5b7d62 Linux v6.11-5319-g4a39ac5b7d62
-# Matches android-mainline f5bf391ca46d ("Merge 4a39ac5b7d62 ("Merge tag 'random-6.12-rc1-for-linus' of git://git.kernel.org/pub/scm/linux/kernel/git/crng/random") into android-mainline")
+# Matches android-mainline 1281c3ccca87 ("ANDROID: vDSO tests need vdso_call.h now")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -194,4 +194,4 @@ NOUPSTREAM-ANDROID-gki_defconfigs.patch
 ANDROID-tools-Miscellaneous.patch
 _____ANNOTATION-remove-ANNOTATIONS-file_____.patch
 TODO-FUSE-Leftovers-from-a-recent-upstream-overhaul.patch
-FIXME-usb-gadget-f_fs-Move-MAX_ALT_SETTINGS-to-correct-place.patch
+TODO-usb-gadget-f_fs-Move-MAX_ALT_SETTINGS-to-correct-place.patch
