@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 88264981f208 Linux v6.11-8481-g88264981f208
-# Matches android-mainline 09e5f051063e ("FROMLIST: sched: fix include for task_cpu_possible")
+# Applies onto upstream f8eb5bd9a818 Linux v6.11-8836-gf8eb5bd9a818
+# Matches android-mainline d915a11b1e1e ("Merge f8eb5bd9a818 ("mm: fix build on 32-bit targets without MAX_PHYSMEM_BITS") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
