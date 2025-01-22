@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 4491b85480c8 Linux v6.11-10181-g4491b85480c8
-# Matches android-mainline ab0b3fd697d8 ("Merge 4491b85480c8 ("Merge tag 'dma-mapping-6.12-2024-09-24' of git://git.infradead.org/users/hch/dma-mapping") into android-mainline")
+# Applies onto upstream 7f8de2bf0725 Linux v6.11-10340-g7f8de2bf0725
+# Matches android-mainline 5e35866a0e65 ("Merge 7f8de2bf0725 ("Merge tag 'linux-cpupower-6.12-rc1-fixes' of git://git.kernel.org/pub/scm/linux/kernel/git/shuah/linux") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
