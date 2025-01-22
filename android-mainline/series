@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 5c36498d06b9 Linux v6.11-9963-g5c36498d06b9
-# Matches android-mainline 796c314bdba6 ("Revert "FROMLIST: sign-file: Use OpenSSL provided define to compile out deprecated APIs"")
+# Applies onto upstream 24f772dec315 Linux v6.11-9969-g24f772dec315
+# Matches android-mainline 71d9620c95e1 ("Merge 24f772dec315 ("Merge tag 'keys-next-6.12-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/jarkko/linux-tpmdd") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
