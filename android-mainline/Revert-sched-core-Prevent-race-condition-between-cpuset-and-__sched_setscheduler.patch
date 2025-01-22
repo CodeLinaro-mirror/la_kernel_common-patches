@@ -30,8 +30,8 @@ Signed-off-by: Todd Kjos <tkjos@google.com>
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  kernel/cgroup/cpuset.c |   1 +
- kernel/sched/core.c    | 163 ++++++++++++++++++++++++++++++++++++++---
- 2 files changed, 155 insertions(+), 9 deletions(-)
+ kernel/sched/core.c    | 145 ++++++++++++++++++++++++++++++++++++++---
+ 2 files changed, 137 insertions(+), 9 deletions(-)
 
 diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
 --- a/kernel/cgroup/cpuset.c
@@ -473,32 +473,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  	/* XXX used to be waiter->prio, not waiter->task->prio */
  	prio = __rt_effective_prio(pi_task, p->normal_prio);
  
-@@ -7672,6 +7759,24 @@ void idle_task_exit(void)
- 	/* finish_cpu(), as ran on the BP, will clean up the active_mm state */
- }
- 
-+struct task_struct *pick_migrate_task(struct rq *rq)
-+{
-+	const struct sched_class *class;
-+	struct task_struct *next;
-+
-+	for_each_class(class) {
-+		next = class->pick_next_task(rq);
-+		if (next) {
-+			next->sched_class->put_prev_task(rq, next);
-+			return next;
-+		}
-+	}
-+
-+	/* The idle class should always have a runnable task */
-+	BUG();
-+}
-+EXPORT_SYMBOL_GPL(pick_migrate_task);
-+
- static int __balance_push_cpu_stop(void *arg)
- {
- 	struct task_struct *p = arg;
-@@ -8178,7 +8283,9 @@ int in_sched_functions(unsigned long addr)
+@@ -8178,7 +8265,9 @@ int in_sched_functions(unsigned long addr)
   * Every task in system belongs to this group at bootup.
   */
  struct task_group root_task_group;
@@ -508,7 +483,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  /* Cacheline aligned slab cache for task_group */
  static struct kmem_cache *task_group_cache __ro_after_init;
-@@ -8460,6 +8567,8 @@ void __might_resched(const char *file, int line, unsigned int offsets)
+@@ -8460,6 +8549,8 @@ void __might_resched(const char *file, int line, unsigned int offsets)
  	print_preempt_disable_ip(offsets & MIGHT_RESCHED_PREEMPT_MASK,
  				 preempt_disable_ip);
  
@@ -517,7 +492,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  	dump_stack();
  	add_taint(TAINT_WARN, LOCKDEP_STILL_OK);
  }
-@@ -8828,6 +8937,7 @@ static int cpu_cgroup_css_online(struct cgroup_subsys_state *css)
+@@ -8828,6 +8919,7 @@ static int cpu_cgroup_css_online(struct cgroup_subsys_state *css)
  	cpu_util_update_eff(css);
  #endif
  
@@ -525,7 +500,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  	return 0;
  }
  
-@@ -8869,6 +8979,8 @@ static void cpu_cgroup_attach(struct cgroup_taskset *tset)
+@@ -8869,6 +8961,8 @@ static void cpu_cgroup_attach(struct cgroup_taskset *tset)
  
  	cgroup_taskset_for_each(task, css, tset)
  		sched_move_task(task);
@@ -534,7 +509,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  }
  
  #ifdef CONFIG_UCLAMP_TASK_GROUP
-@@ -9043,6 +9155,27 @@ static int cpu_uclamp_max_show(struct seq_file *sf, void *v)
+@@ -9043,6 +9137,27 @@ static int cpu_uclamp_max_show(struct seq_file *sf, void *v)
  	cpu_uclamp_print(sf, UCLAMP_MAX);
  	return 0;
  }
@@ -562,7 +537,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  #endif /* CONFIG_UCLAMP_TASK_GROUP */
  
  #ifdef CONFIG_FAIR_GROUP_SCHED
-@@ -9511,6 +9644,12 @@ static struct cftype cpu_legacy_files[] = {
+@@ -9511,6 +9626,12 @@ static struct cftype cpu_legacy_files[] = {
  		.seq_show = cpu_uclamp_max_show,
  		.write = cpu_uclamp_max_write,
  	},
@@ -575,7 +550,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  #endif
  	{ }	/* Terminate */
  };
-@@ -9727,6 +9866,12 @@ static struct cftype cpu_files[] = {
+@@ -9727,6 +9848,12 @@ static struct cftype cpu_files[] = {
  		.seq_show = cpu_uclamp_max_show,
  		.write = cpu_uclamp_max_write,
  	},

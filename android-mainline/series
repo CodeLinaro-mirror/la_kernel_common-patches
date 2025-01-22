@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 509d2cd12a10 Linux v6.11-7272-g509d2cd12a10
-# Matches android-mainline 5d67ec6b2e2f ("Merge 509d2cd12a10 ("Merge tag 'Smack-for-6.12' of https://github.com/cschaufler/smack-next") into android-mainline")
+# Matches android-mainline 83f1e81c7fd5 ("Revert "ANDROID: sched: support pick_migrate_task in common kernel"")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch

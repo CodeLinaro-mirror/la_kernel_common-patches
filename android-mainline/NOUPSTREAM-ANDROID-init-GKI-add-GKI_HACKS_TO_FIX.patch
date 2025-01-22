@@ -20,11 +20,24 @@ Signed-off-by: Todd Kjos <tkjos@google.com>
 Signed-off-by: Lee Jones <lee.jones@linaro.org>
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
- init/Kconfig     |   2 +
- init/Kconfig.gki | 288 +++++++++++++++++++++++++++++++++++++++++++++++
- 2 files changed, 290 insertions(+)
+ arch/arm64/Kconfig |   2 +-
+ init/Kconfig       |   2 +
+ init/Kconfig.gki   | 288 +++++++++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 291 insertions(+), 1 deletion(-)
  create mode 100644 init/Kconfig.gki
 
+diff --git a/arch/arm64/Kconfig b/arch/arm64/Kconfig
+--- a/arch/arm64/Kconfig
++++ b/arch/arm64/Kconfig
+@@ -24,7 +24,7 @@ config ARM64
+ 	select ARCH_HAS_CURRENT_STACK_POINTER
+ 	select ARCH_HAS_DEBUG_VIRTUAL
+ 	select ARCH_HAS_DEBUG_VM_PGTABLE
+-	select ARCH_HAS_DMA_OPS if XEN
++	select ARCH_HAS_DMA_OPS if (XEN || GKI_HACKS_TO_FIX)
+ 	select ARCH_HAS_DMA_PREP_COHERENT
+ 	select ARCH_HAS_ACPI_TABLE_UPGRADE if ACPI
+ 	select ARCH_HAS_FAST_MULTIPLIER
 diff --git a/init/Kconfig b/init/Kconfig
 --- a/init/Kconfig
 +++ b/init/Kconfig
