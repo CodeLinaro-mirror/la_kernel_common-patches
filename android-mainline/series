@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 1868f9d0260e Linux v6.11-7462-g1868f9d0260e
-# Matches android-mainline e663f2409c51 ("Merge 1868f9d0260e ("Merge tag 'for-linux-6.12-ofs1' of git://git.kernel.org/pub/scm/linux/kernel/git/hubcap/linux") into android-mainline")
+# Applies onto upstream 7856a565416e Linux v6.11-7983-g7856a565416e
+# Matches android-mainline e9d92621d7c6 ("Merge 7856a565416e ("Merge tag 'mm-nonmm-stable-2024-09-21-07-52' of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -196,4 +196,3 @@ TODO-FUSE-Leftovers-from-a-recent-upstream-overhaul.patch
 TODO-usb-gadget-f_fs-Move-MAX_ALT_SETTINGS-to-correct-place.patch
 ANDROID-dma-buf-dma-heap-Fix-incorrect-merge-conflict-resolution.patch
 FIXME-scsi-ufshch-Wait-for-status-to-be-removed.patch
-fixup-Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch

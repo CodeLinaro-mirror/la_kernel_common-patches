@@ -82,7 +82,7 @@ diff --git a/fs/binfmt_misc.c b/fs/binfmt_misc.c
 diff --git a/fs/exec.c b/fs/exec.c
 --- a/fs/exec.c
 +++ b/fs/exec.c
-@@ -953,6 +953,7 @@ EXPORT_SYMBOL(transfer_args_to_stack);
+@@ -884,6 +884,7 @@ EXPORT_SYMBOL(transfer_args_to_stack);
  static struct file *do_open_execat(int fd, struct filename *name, int flags)
  {
  	struct file *file;
@@ -90,7 +90,7 @@ diff --git a/fs/exec.c b/fs/exec.c
  	struct open_flags open_exec_flags = {
  		.open_flag = O_LARGEFILE | O_RDONLY | __FMODE_EXEC,
  		.acc_mode = MAY_EXEC,
-@@ -982,6 +983,12 @@ static struct file *do_open_execat(int fd, struct filename *name, int flags)
+@@ -913,6 +914,12 @@ static struct file *do_open_execat(int fd, struct filename *name, int flags)
  		return ERR_PTR(-EACCES);
  	}
  
@@ -103,7 +103,7 @@ diff --git a/fs/exec.c b/fs/exec.c
  	return file;
  }
  
-@@ -992,7 +999,8 @@ static struct file *do_open_execat(int fd, struct filename *name, int flags)
+@@ -923,7 +930,8 @@ static struct file *do_open_execat(int fd, struct filename *name, int flags)
   *
   * Returns ERR_PTR on failure or allocated struct file on success.
   *
@@ -113,7 +113,7 @@ diff --git a/fs/exec.c b/fs/exec.c
   * do_close_execat().
   */
  struct file *open_exec(const char *name)
-@@ -1544,8 +1552,10 @@ static int prepare_bprm_creds(struct linux_binprm *bprm)
+@@ -1475,8 +1483,10 @@ static int prepare_bprm_creds(struct linux_binprm *bprm)
  /* Matches do_open_execat() */
  static void do_close_execat(struct file *file)
  {
@@ -126,7 +126,7 @@ diff --git a/fs/exec.c b/fs/exec.c
  }
  
  static void free_bprm(struct linux_binprm *bprm)
-@@ -1870,6 +1880,7 @@ static int exec_binprm(struct linux_binprm *bprm)
+@@ -1801,6 +1811,7 @@ static int exec_binprm(struct linux_binprm *bprm)
  		bprm->file = bprm->interpreter;
  		bprm->interpreter = NULL;
  

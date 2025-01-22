@@ -60,23 +60,23 @@ diff --git a/mm/cma.c b/mm/cma.c
  
  static unsigned long cma_bitmap_aligned_mask(const struct cma *cma,
  					     unsigned int align_order)
-@@ -559,6 +561,7 @@ struct page *cma_alloc(struct cma *cma, unsigned long count,
- 	return __cma_alloc(cma, count, align, GFP_KERNEL |
- 				(no_warn ? __GFP_NOWARN : 0));
+@@ -547,6 +549,7 @@ struct page *cma_alloc(struct cma *cma, unsigned long count,
+ {
+ 	return __cma_alloc(cma, count, align, GFP_KERNEL | (no_warn ? __GFP_NOWARN : 0));
  }
 +EXPORT_SYMBOL_GPL(cma_alloc);
  
- bool cma_pages_valid(struct cma *cma, const struct page *pages,
- 		     unsigned long count)
+ struct folio *cma_alloc_folio(struct cma *cma, int order, gfp_t gfp)
+ {
 @@ -610,6 +613,7 @@ bool cma_release(struct cma *cma, const struct page *pages,
  
  	return true;
  }
 +EXPORT_SYMBOL_GPL(cma_release);
  
- int cma_for_each_area(int (*it)(struct cma *cma, void *data), void *data)
+ bool cma_free_folio(struct cma *cma, const struct folio *folio)
  {
-@@ -624,3 +628,4 @@ int cma_for_each_area(int (*it)(struct cma *cma, void *data), void *data)
+@@ -632,3 +636,4 @@ int cma_for_each_area(int (*it)(struct cma *cma, void *data), void *data)
  
  	return 0;
  }
@@ -95,7 +95,7 @@ diff --git a/mm/memory.c b/mm/memory.c
 diff --git a/mm/mmap.c b/mm/mmap.c
 --- a/mm/mmap.c
 +++ b/mm/mmap.c
-@@ -1774,6 +1774,7 @@ unsigned long vm_unmapped_area(struct vm_unmapped_area_info *info)
+@@ -735,6 +735,7 @@ unsigned long vm_unmapped_area(struct vm_unmapped_area_info *info)
  	trace_vm_unmapped_area(addr, info);
  	return addr;
  }
@@ -126,7 +126,7 @@ diff --git a/mm/oom_kill.c b/mm/oom_kill.c
 diff --git a/mm/percpu.c b/mm/percpu.c
 --- a/mm/percpu.c
 +++ b/mm/percpu.c
-@@ -2414,6 +2414,7 @@ phys_addr_t per_cpu_ptr_to_phys(void *addr)
+@@ -2383,6 +2383,7 @@ phys_addr_t per_cpu_ptr_to_phys(void *addr)
  		return page_to_phys(pcpu_addr_to_page(addr)) +
  		       offset_in_page(addr);
  }
