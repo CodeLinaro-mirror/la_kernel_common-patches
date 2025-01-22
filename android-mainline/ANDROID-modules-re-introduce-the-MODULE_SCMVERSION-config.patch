@@ -84,7 +84,7 @@ diff --git a/include/linux/module.h b/include/linux/module.h
 diff --git a/kernel/module/Kconfig b/kernel/module/Kconfig
 --- a/kernel/module/Kconfig
 +++ b/kernel/module/Kconfig
-@@ -187,6 +187,20 @@ config MODULE_SRCVERSION_ALL
+@@ -188,6 +188,20 @@ config MODULE_SRCVERSION_ALL
  	  the version).  With this option, such a "srcversion" field
  	  will be created for all modules.  If unsure, say N.
  
