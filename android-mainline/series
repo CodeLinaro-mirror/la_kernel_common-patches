@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 9ab27b018649 Linux v6.11-9772-g9ab27b018649
-# Matches android-mainline 67bc38c73591 ("ANDROID: db845c: enable I2C_DESIGNWARE_CORE with I2C_DESIGNWARE_PLATFORM")
+# Applies onto upstream 5c36498d06b9 Linux v6.11-9963-g5c36498d06b9
+# Matches android-mainline 1cceb16709b8 ("Merge 5c36498d06b9 ("Merge tag 'lsm-pr-20240923' of git://git.kernel.org/pub/scm/linux/kernel/git/pcmoore/lsm") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
