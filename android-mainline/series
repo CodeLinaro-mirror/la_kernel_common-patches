@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream b707512b8b07 Linux v6.11-11092-gb707512b8b07
-# Matches android-mainline 475f1bb56293 ("Merge b707512b8b07 ("Merge tag 'staging-6.12-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/gregkh/staging") into android-mainline")
+# Applies onto upstream 62a0e2fa40c5 Linux v6.11-11500-g62a0e2fa40c5
+# Matches android-mainline 655feccf91eb ("Merge 62a0e2fa40c5 ("Merge tag 'net-6.12-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/netdev/net") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
