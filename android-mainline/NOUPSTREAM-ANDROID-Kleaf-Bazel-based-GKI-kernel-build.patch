@@ -22,11 +22,11 @@ Change-Id: I2f06b2b79dbcbf197cb23d68b3c2f6786191e19d
 Signed-off-by: Matthias Maennich <maennich@google.com>
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
- BUILD.bazel | 2674 +++++++++++++++++++++++++++++++++++++++++++++++++++
+ BUILD.bazel | 2680 +++++++++++++++++++++++++++++++++++++++++++++++++++
  Makefile    |    4 +
  abi.bzl     |  155 +++
  modules.bzl |  186 ++++
- 4 files changed, 3019 insertions(+)
+ 4 files changed, 3025 insertions(+)
  create mode 100644 BUILD.bazel
  create mode 100644 abi.bzl
  create mode 100644 modules.bzl
@@ -35,7 +35,7 @@ diff --git a/BUILD.bazel b/BUILD.bazel
 new file mode 100644
 --- /dev/null
 +++ b/BUILD.bazel
-@@ -0,0 +1,2674 @@
+@@ -0,0 +1,2680 @@
 +# SPDX-License-Identifier: GPL-2.0
 +# Copyright (C) 2021 The Android Open Source Project
 +
@@ -1019,15 +1019,21 @@ new file mode 100644
 +    kernel_modules_install = ":rockpi4_modules_install",
 +)
 +
-+copy_to_dist_dir(
-+    name = "rockpi4_dist",
-+    data = [
++pkg_files(
++    name = "rockpi4_dist_files",
++    srcs = [
 +        ":rockpi4",
 +        ":rockpi4_images",
 +        ":rockpi4_modules_install",
 +    ],
-+    dist_dir = "out/rockpi4/dist",
-+    flat = True,
++    strip_prefix = strip_prefix.files_only(),
++    visibility = ["//visibility:private"],
++)
++
++pkg_install(
++    name = "rockpi4_dist",
++    srcs = [":rockpi4_dist_files"],
++    destdir = "out/rockpi4/dist",
 +)
 +
 +# allmodconfig build tests.

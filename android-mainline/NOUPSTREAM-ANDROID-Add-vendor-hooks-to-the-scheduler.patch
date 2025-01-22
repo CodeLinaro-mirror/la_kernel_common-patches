@@ -84,21 +84,21 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  drivers/base/arch_topology.c       |   5 +
  drivers/cpufreq/cpufreq.c          |   8 +
  include/linux/sched.h              |   3 +
- include/trace/hooks/sched.h        | 318 +++++++++++++++++++++++++++++
+ include/trace/hooks/sched.h        | 322 +++++++++++++++++++++++++++++
  include/trace/hooks/vendor_hooks.h |   9 +
  init/init_task.c                   |   2 +
  kernel/fork.c                      |   6 +
  kernel/sched/Makefile              |   1 +
  kernel/sched/core.c                |  21 +-
  kernel/sched/cputime.c             |  11 +-
- kernel/sched/fair.c                |  92 ++++++++-
+ kernel/sched/fair.c                |  97 ++++++++-
  kernel/sched/rt.c                  |  35 +++-
  kernel/sched/sched.h               |   4 +
  kernel/sched/topology.c            |   7 +-
- kernel/sched/vendor_hooks.c        |  85 ++++++++
+ kernel/sched/vendor_hooks.c        |  86 ++++++++
  kernel/sched/wait.c                |   6 +-
  net/core/sock.c                    |  13 +-
- 18 files changed, 611 insertions(+), 18 deletions(-)
+ 18 files changed, 621 insertions(+), 18 deletions(-)
  create mode 100644 include/trace/hooks/sched.h
  create mode 100644 kernel/sched/vendor_hooks.c
 
@@ -192,7 +192,7 @@ diff --git a/include/trace/hooks/sched.h b/include/trace/hooks/sched.h
 new file mode 100644
 --- /dev/null
 +++ b/include/trace/hooks/sched.h
-@@ -0,0 +1,318 @@
+@@ -0,0 +1,322 @@
 +/* SPDX-License-Identifier: GPL-2.0 */
 +#undef TRACE_SYSTEM
 +#define TRACE_SYSTEM sched
@@ -505,6 +505,10 @@ new file mode 100644
 +DECLARE_HOOK(android_vh_set_wake_flags,
 +	TP_PROTO(int *wake_flags, unsigned int *mode),
 +	TP_ARGS(wake_flags, mode));
++
++DECLARE_RESTRICTED_HOOK(android_rvh_find_new_ilb,
++	TP_PROTO(struct cpumask *nohz_idle_cpus_mask, int *new_ilb),
++	TP_ARGS(nohz_idle_cpus_mask, new_ilb), 1);
 +
 +/* macro versions of hooks are no longer required */
 +
@@ -996,7 +1000,19 @@ diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
  	rcu_read_lock();
  	for_each_domain(cpu, sd) {
  		/*
-@@ -11939,6 +12009,7 @@ static void nohz_balancer_kick(struct rq *rq)
+@@ -11869,6 +11939,11 @@ static inline int find_new_ilb(void)
+ {
+ 	const struct cpumask *hk_mask;
+ 	int ilb_cpu;
++	int new_ilb = nr_cpu_ids;
++
++	trace_android_rvh_find_new_ilb(nohz.idle_cpus_mask, &new_ilb);
++	if (new_ilb != nr_cpu_ids)
++		return new_ilb;
+ 
+ 	hk_mask = housekeeping_cpumask(HK_TYPE_MISC);
+ 
+@@ -11939,6 +12014,7 @@ static void nohz_balancer_kick(struct rq *rq)
  	struct sched_domain *sd;
  	int nr_busy, i, cpu = rq->cpu;
  	unsigned int flags = 0;
@@ -1004,7 +1020,7 @@ diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
  
  	if (unlikely(rq->idle_balance))
  		return;
-@@ -11963,6 +12034,10 @@ static void nohz_balancer_kick(struct rq *rq)
+@@ -11963,6 +12039,10 @@ static void nohz_balancer_kick(struct rq *rq)
  	if (time_before(now, nohz.next_balance))
  		goto out;
  
@@ -1015,7 +1031,7 @@ diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
  	if (rq->nr_running >= 2) {
  		flags = NOHZ_STATS_KICK | NOHZ_BALANCE_KICK;
  		goto out;
-@@ -12382,6 +12457,11 @@ static int sched_balance_newidle(struct rq *this_rq, struct rq_flags *rf)
+@@ -12382,6 +12462,11 @@ static int sched_balance_newidle(struct rq *this_rq, struct rq_flags *rf)
  	u64 t0, t1, curr_cost = 0;
  	struct sched_domain *sd;
  	int pulled_task = 0;
@@ -1204,7 +1220,7 @@ diff --git a/kernel/sched/vendor_hooks.c b/kernel/sched/vendor_hooks.c
 new file mode 100644
 --- /dev/null
 +++ b/kernel/sched/vendor_hooks.c
-@@ -0,0 +1,85 @@
+@@ -0,0 +1,86 @@
 +// SPDX-License-Identifier: GPL-2.0-only
 +/* vendor_hook.c
 + *
@@ -1290,6 +1306,7 @@ new file mode 100644
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_update_thermal_stats);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_do_wake_up_sync);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_set_wake_flags);
++EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_find_new_ilb);
 diff --git a/kernel/sched/wait.c b/kernel/sched/wait.c
 --- a/kernel/sched/wait.c
 +++ b/kernel/sched/wait.c

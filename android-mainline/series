@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 64dd3b6a79f0 Linux v6.11-1806-g64dd3b6a79f0
-# Matches android-mainline 229df4e4816b ("Merge 64dd3b6a79f0 ("Merge tag 'for-linus-non-x86' of git://git.kernel.org/pub/scm/virt/kvm/kvm") into android-mainline")
+# Matches android-mainline 7f51114c2879 ("ANDROID: sched: add vendor hook in find_new_ilb")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch

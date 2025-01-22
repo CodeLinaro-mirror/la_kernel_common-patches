@@ -20,7 +20,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  build.config.allmodconfig.x86_64  |  4 ++++
  build.config.amlogic              | 30 ++++++++++++++++++++++++++++++
  build.config.arm                  |  7 +++++++
- build.config.common               | 21 +++++++++++++++++++++
+ build.config.common               | 19 +++++++++++++++++++
  build.config.constants            |  5 +++++
  build.config.crashdump            |  1 +
  build.config.crashdump.aarch64    |  6 ++++++
@@ -37,7 +37,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  build.config.microdroid.x86_64    |  6 ++++++
  build.config.rockpi4              | 14 ++++++++++++++
  build.config.x86_64               |  7 +++++++
- 24 files changed, 201 insertions(+)
+ 24 files changed, 199 insertions(+)
  create mode 100644 build.config.aarch64
  create mode 100644 build.config.allmodconfig
  create mode 100644 build.config.allmodconfig.aarch64
@@ -176,14 +176,12 @@ diff --git a/build.config.common b/build.config.common
 new file mode 100644
 --- /dev/null
 +++ b/build.config.common
-@@ -0,0 +1,21 @@
+@@ -0,0 +1,19 @@
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.constants
 +
 +BRANCH=android-mainline
 +LLVM=1
 +DEPMOD=depmod
-+CLANG_PREBUILT_BIN=prebuilts/clang/host/linux-x86/clang-${CLANG_VERSION}/bin
-+BUILDTOOLS_PREBUILT_BIN=build/kernel/build-tools/path/linux-x86
 +
 +# TODO(b/296265825): Turn this into a proper error
 +DTC=$(command -v dtc || { echo "WARNING: $BUILD_CONFIG loaded without Kleaf hermetic tools.

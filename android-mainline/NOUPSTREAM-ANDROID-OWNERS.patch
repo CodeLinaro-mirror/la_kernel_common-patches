@@ -26,8 +26,8 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  Documentation/ABI/testing/OWNERS              |  1 +
  Documentation/filesystems/OWNERS              |  1 +
- OWNERS                                        | 21 +++++++++++++
- OWNERS_DrNo                                   | 31 +++++++++++++++++++
+ OWNERS                                        | 21 ++++++++++++
+ OWNERS_DrNo                                   | 32 +++++++++++++++++++
  arch/arm/OWNERS                               |  1 +
  arch/arm64/OWNERS                             |  4 +++
  arch/x86/OWNERS                               |  3 ++
@@ -48,7 +48,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  tools/testing/android/OWNERS                  |  3 ++
  tools/testing/selftests/OWNERS                |  4 +++
  .../selftests/filesystems/incfs/OWNERS        |  1 +
- 24 files changed, 103 insertions(+)
+ 24 files changed, 104 insertions(+)
  create mode 100644 Documentation/ABI/testing/OWNERS
  create mode 100644 Documentation/filesystems/OWNERS
  create mode 100644 OWNERS
@@ -116,7 +116,7 @@ diff --git a/OWNERS_DrNo b/OWNERS_DrNo
 new file mode 100644
 --- /dev/null
 +++ b/OWNERS_DrNo
-@@ -0,0 +1,31 @@
+@@ -0,0 +1,32 @@
 +# Authoritative list of Dr. No reviewers to approve changes on GKI release
 +# branches, such as android12-5.10.
 +#
@@ -127,6 +127,7 @@ new file mode 100644
 +
 +# Main reviewers
 +adelva@google.com
++isaacmanjarres@google.com
 +joneslee@google.com
 +jstultz@google.com
 +maennich@google.com
