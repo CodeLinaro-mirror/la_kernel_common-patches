@@ -30,7 +30,7 @@ Signed-off-by: Ramji Jiyani <ramjiyani@google.com>
 diff --git a/include/linux/netdevice.h b/include/linux/netdevice.h
 --- a/include/linux/netdevice.h
 +++ b/include/linux/netdevice.h
-@@ -2164,10 +2164,9 @@ struct net_device {
+@@ -2148,10 +2148,9 @@ struct net_device {
  	atomic_t		carrier_up_count;
  	atomic_t		carrier_down_count;
  
@@ -42,7 +42,7 @@ diff --git a/include/linux/netdevice.h b/include/linux/netdevice.h
  	const struct ethtool_ops *ethtool_ops;
  #ifdef CONFIG_NET_L3_MASTER_DEV
  	const struct l3mdev_ops	*l3mdev_ops;
-@@ -2240,9 +2239,8 @@ struct net_device {
+@@ -2224,9 +2223,8 @@ struct net_device {
  #if IS_ENABLED(CONFIG_AX25)
  	void			*ax25_ptr;
  #endif
@@ -56,7 +56,7 @@ diff --git a/include/linux/netdevice.h b/include/linux/netdevice.h
 diff --git a/include/net/cfg80211.h b/include/net/cfg80211.h
 --- a/include/net/cfg80211.h
 +++ b/include/net/cfg80211.h
-@@ -9081,9 +9081,7 @@ int cfg80211_register_netdevice(struct net_device *dev);
+@@ -9084,9 +9084,7 @@ int cfg80211_register_netdevice(struct net_device *dev);
   */
  static inline void cfg80211_unregister_netdevice(struct net_device *dev)
  {
@@ -84,7 +84,7 @@ diff --git a/net/batman-adv/hard-interface.c b/net/batman-adv/hard-interface.c
 diff --git a/net/core/net-sysfs.c b/net/core/net-sysfs.c
 --- a/net/core/net-sysfs.c
 +++ b/net/core/net-sysfs.c
-@@ -776,14 +776,10 @@ static const struct attribute_group wireless_group = {
+@@ -780,14 +780,10 @@ static const struct attribute_group wireless_group = {
  
  static bool wireless_group_needed(struct net_device *ndev)
  {
