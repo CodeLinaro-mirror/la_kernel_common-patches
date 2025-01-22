@@ -59,7 +59,7 @@ diff --git a/Makefile b/Makefile
  # backward compatibility
  KBUILD_EXTRA_WARN ?= $(KBUILD_ENABLE_EXTRA_GCC_CHECKS)
  
-@@ -732,11 +746,13 @@ drivers-y	:=
+@@ -728,11 +742,13 @@ drivers-y	:=
  libs-y		:= lib/
  endif # KBUILD_EXTMOD
  
@@ -73,7 +73,7 @@ diff --git a/Makefile b/Makefile
  
  CFLAGS_GCOV	:= -fprofile-arcs -ftest-coverage
  ifdef CONFIG_CC_IS_GCC
-@@ -1176,6 +1192,7 @@ targets += vmlinux.a
+@@ -1172,6 +1188,7 @@ targets += vmlinux.a
  vmlinux.a: $(KBUILD_VMLINUX_OBJS) scripts/head-object-list.txt FORCE
  	$(call if_changed,ar_vmlinux.a)
  
@@ -81,7 +81,7 @@ diff --git a/Makefile b/Makefile
  PHONY += vmlinux_o
  vmlinux_o: vmlinux.a $(KBUILD_VMLINUX_LIBS)
  	$(Q)$(MAKE) -f $(srctree)/scripts/Makefile.vmlinux_o
-@@ -1198,6 +1215,7 @@ vmlinux: private _LDFLAGS_vmlinux := $(LDFLAGS_vmlinux)
+@@ -1194,6 +1211,7 @@ vmlinux: private _LDFLAGS_vmlinux := $(LDFLAGS_vmlinux)
  vmlinux: export LDFLAGS_vmlinux = $(_LDFLAGS_vmlinux)
  vmlinux: vmlinux.o $(KBUILD_LDS) modpost
  	$(Q)$(MAKE) -f $(srctree)/scripts/Makefile.vmlinux
@@ -89,7 +89,7 @@ diff --git a/Makefile b/Makefile
  
  # The actual objects are generated when descending,
  # make sure no implicit rule kicks in
-@@ -1479,7 +1497,7 @@ endif
+@@ -1475,7 +1493,7 @@ endif
  # is an exception.
  ifdef CONFIG_DEBUG_INFO_BTF_MODULES
  KBUILD_BUILTIN := 1
@@ -98,7 +98,7 @@ diff --git a/Makefile b/Makefile
  endif
  
  modules: modules_prepare
-@@ -1892,7 +1910,7 @@ KBUILD_MODULES :=
+@@ -1889,7 +1907,7 @@ KBUILD_MODULES :=
  endif # CONFIG_MODULES
  
  PHONY += modpost
@@ -107,7 +107,7 @@ diff --git a/Makefile b/Makefile
  	 $(if $(KBUILD_MODULES), modules_check)
  	$(Q)$(MAKE) -f $(srctree)/scripts/Makefile.modpost
  
-@@ -1942,7 +1960,7 @@ endif
+@@ -1939,7 +1957,7 @@ endif
  # Error messages still appears in the original language
  PHONY += $(build-dir)
  $(build-dir): prepare
@@ -116,7 +116,7 @@ diff --git a/Makefile b/Makefile
  
  clean-dirs := $(addprefix _clean_, $(clean-dirs))
  PHONY += $(clean-dirs) clean
-@@ -2001,7 +2019,7 @@ quiet_cmd_gen_compile_commands = GEN     $@
+@@ -1998,7 +2016,7 @@ quiet_cmd_gen_compile_commands = GEN     $@
        cmd_gen_compile_commands = $(PYTHON3) $< -a $(AR) -o $@ $(filter-out $<, $(real-prereqs))
  
  $(extmod_prefix)compile_commands.json: $(srctree)/scripts/clang-tools/gen_compile_commands.py \
@@ -166,7 +166,7 @@ diff --git a/scripts/Makefile.modfinal b/scripts/Makefile.modfinal
  # find all modules listed in modules.order
  modules := $(call read-file, $(MODORDER))
  
-@@ -38,11 +40,11 @@ quiet_cmd_ld_ko_o = LD [M]  $@
+@@ -41,11 +43,11 @@ quiet_cmd_ld_ko_o = LD [M]  $@
  
  quiet_cmd_btf_ko = BTF [M] $@
        cmd_btf_ko = 							\
@@ -182,13 +182,13 @@ diff --git a/scripts/Makefile.modfinal b/scripts/Makefile.modfinal
  	fi;
  
  # Same as newer-prereqs, but allows to exclude specified extra dependencies
-@@ -54,8 +56,8 @@ if_changed_except = $(if $(call newer_prereqs_except,$(2))$(cmd-check),      \
+@@ -57,8 +59,8 @@ if_changed_except = $(if $(call newer_prereqs_except,$(2))$(cmd-check),      \
  	printf '%s\n' 'savedcmd_$@ := $(make-cmd)' > $(dot-target).cmd, @:)
  
  # Re-generate module BTFs if either module's .ko or vmlinux changed
--%.ko: %.o %.mod.o scripts/module.lds $(and $(CONFIG_DEBUG_INFO_BTF_MODULES),$(KBUILD_BUILTIN),vmlinux) FORCE
+-%.ko: %.o %.mod.o $(extmod_prefix).module-common.o scripts/module.lds $(and $(CONFIG_DEBUG_INFO_BTF_MODULES),$(KBUILD_BUILTIN),vmlinux) FORCE
 -	+$(call if_changed_except,ld_ko_o,vmlinux)
-+%.ko: %.o %.mod.o scripts/module.lds $(and $(CONFIG_DEBUG_INFO_BTF_MODULES),$(KBUILD_BUILTIN),$(mixed-build-prefix)vmlinux) FORCE
++%.ko: %.o %.mod.o $(extmod_prefix).module-common.o scripts/module.lds $(and $(CONFIG_DEBUG_INFO_BTF_MODULES),$(KBUILD_BUILTIN),$(mixed-build-prefix)vmlinux) FORCE
 +	+$(call if_changed_except,ld_ko_o,$(mixed-build-prefix)vmlinux)
  ifdef CONFIG_DEBUG_INFO_BTF_MODULES
  	+$(if $(newer-prereqs),$(call cmd,btf_ko))
@@ -196,16 +196,16 @@ diff --git a/scripts/Makefile.modfinal b/scripts/Makefile.modfinal
 diff --git a/scripts/Makefile.modinst b/scripts/Makefile.modinst
 --- a/scripts/Makefile.modinst
 +++ b/scripts/Makefile.modinst
-@@ -33,7 +33,7 @@ quiet_cmd_install_modorder = INSTALL $@
- # Install modules.builtin(.modinfo) even when CONFIG_MODULES is disabled.
- install-y += $(addprefix $(MODLIB)/, modules.builtin modules.builtin.modinfo)
+@@ -35,7 +35,7 @@ install-y += $(addprefix $(MODLIB)/, modules.builtin modules.builtin.modinfo)
  
--$(addprefix $(MODLIB)/, modules.builtin modules.builtin.modinfo): $(MODLIB)/%: % FORCE
-+$(addprefix $(MODLIB)/, modules.builtin modules.builtin.modinfo): $(MODLIB)/%: $(mixed-build-prefix)% FORCE
+ install-$(CONFIG_BUILTIN_MODULE_RANGES) += $(MODLIB)/modules.builtin.ranges
+ 
+-$(addprefix $(MODLIB)/, modules.builtin modules.builtin.modinfo modules.builtin.ranges): $(MODLIB)/%: % FORCE
++$(addprefix $(MODLIB)/, modules.builtin modules.builtin.modinfo modules.builtin.ranges): $(MODLIB)/%: $(mixed-build-prefix)% FORCE
  	$(call cmd,install)
  
  endif
-@@ -140,7 +140,7 @@ depmod: $(install-y)
+@@ -142,7 +142,7 @@ depmod: $(install-y)
  	$(call cmd,depmod)
  
  quiet_cmd_depmod = DEPMOD  $(MODLIB)
