@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream efdfcd40ad5e Linux v6.11-4706-gefdfcd40ad5e
-# Matches android-mainline 6a2c13a33b44 ("ANDROID: gki_defconfig: temporarily enable CONFIG_CPUSETS_V1=y")
+# Applies onto upstream 4a39ac5b7d62 Linux v6.11-5319-g4a39ac5b7d62
+# Matches android-mainline f5bf391ca46d ("Merge 4a39ac5b7d62 ("Merge tag 'random-6.12-rc1-for-linus' of git://git.kernel.org/pub/scm/linux/kernel/git/crng/random") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -38,7 +38,6 @@ FROMLIST-selftests-timers-Guard-LONG_MAX-LONG_MIN-defines.patch
 FIXME-android_rvh_update_thermal_stats-is-no-longer-used.patch
 TODO-BACKPORT-scsi-ufs-core-Add-fill_crypto_prdt-variant-op.patch
 FROMLIST-cfi-add-CONFIG_CFI_ICALL_NORMALIZE_INTEGERS.patch
-FROMGIT-iommu-arm-smmu-qcom-Work-around-SDM845-Adreno-SMMU-w-16K-pages.patch
 FROMGIT-ksmbd-make-__dir_empty-compatible-with-POSIX.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch

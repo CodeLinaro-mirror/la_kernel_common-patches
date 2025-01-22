@@ -35,7 +35,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 diff --git a/drivers/power/supply/power_supply_core.c b/drivers/power/supply/power_supply_core.c
 --- a/drivers/power/supply/power_supply_core.c
 +++ b/drivers/power/supply/power_supply_core.c
-@@ -37,6 +37,13 @@ static const struct device_type power_supply_dev_type = {
+@@ -38,6 +38,13 @@ static const struct device_type power_supply_dev_type = {
  	.groups = power_supply_attr_groups,
  };
  
@@ -49,7 +49,7 @@ diff --git a/drivers/power/supply/power_supply_core.c b/drivers/power/supply/pow
  #define POWER_SUPPLY_DEFERRED_REGISTER_TIME	msecs_to_jiffies(10)
  
  static bool __power_supply_is_supplied_by(struct power_supply *supplier,
-@@ -533,6 +540,77 @@ struct power_supply *power_supply_get_by_phandle(struct device_node *np,
+@@ -534,6 +541,77 @@ struct power_supply *power_supply_get_by_phandle(struct device_node *np,
  }
  EXPORT_SYMBOL_GPL(power_supply_get_by_phandle);
  
@@ -130,7 +130,7 @@ diff --git a/drivers/power/supply/power_supply_core.c b/drivers/power/supply/pow
 diff --git a/include/linux/power_supply.h b/include/linux/power_supply.h
 --- a/include/linux/power_supply.h
 +++ b/include/linux/power_supply.h
-@@ -776,12 +776,22 @@ static inline struct power_supply *power_supply_get_by_name(const char *name)
+@@ -775,12 +775,22 @@ static inline struct power_supply *power_supply_get_by_name(const char *name)
  #ifdef CONFIG_OF
  extern struct power_supply *power_supply_get_by_phandle(struct device_node *np,
  							const char *property);
