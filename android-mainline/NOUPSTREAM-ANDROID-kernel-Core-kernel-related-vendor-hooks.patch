@@ -413,7 +413,7 @@ diff --git a/kernel/cgroup/cgroup-v1.c b/kernel/cgroup/cgroup-v1.c
  
  /*
   * pidlists linger the following amount before being destroyed.  The goal
-@@ -521,6 +522,7 @@ static ssize_t __cgroup1_procs_write(struct kernfs_open_file *of,
+@@ -527,6 +528,7 @@ static ssize_t __cgroup1_procs_write(struct kernfs_open_file *of,
  		goto out_finish;
  
  	ret = cgroup_attach_task(cgrp, task, threadgroup);
@@ -690,7 +690,7 @@ diff --git a/kernel/workqueue.c b/kernel/workqueue.c
  enum worker_pool_flags {
  	/*
  	 * worker_pool flags
-@@ -7516,6 +7520,7 @@ static void wq_watchdog_timer_fn(struct timer_list *unused)
+@@ -7570,6 +7574,7 @@ static void wq_watchdog_timer_fn(struct timer_list *unused)
  			pr_cont_pool_info(pool);
  			pr_cont(" stuck for %us!\n",
  				jiffies_to_msecs(now - pool_ts) / 1000);

@@ -36,14 +36,14 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
 --- a/kernel/cgroup/cpuset.c
 +++ b/kernel/cgroup/cpuset.c
-@@ -1366,6 +1366,7 @@ void rebuild_sched_domains(void)
+@@ -1050,6 +1050,7 @@ void rebuild_sched_domains(void)
  	rebuild_sched_domains_cpuslocked();
  	cpus_read_unlock();
  }
 +EXPORT_SYMBOL_GPL(rebuild_sched_domains);
  
  /**
-  * update_tasks_cpumask - Update the cpumasks of tasks in the cpuset.
+  * cpuset_update_tasks_cpumask - Update the cpumasks of tasks in the cpuset.
 diff --git a/kernel/sched/core.c b/kernel/sched/core.c
 --- a/kernel/sched/core.c
 +++ b/kernel/sched/core.c
