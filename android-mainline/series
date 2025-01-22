@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 509d2cd12a10 Linux v6.11-7272-g509d2cd12a10
-# Matches android-mainline 83f1e81c7fd5 ("Revert "ANDROID: sched: support pick_migrate_task in common kernel"")
+# Applies onto upstream 2004cef11ea0 Linux v6.11-7337-g2004cef11ea0
+# Matches android-mainline 35111ce255f9 ("Merge 2004cef11ea0 ("Merge tag 'sched-core-2024-09-19' of git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -196,3 +196,4 @@ TODO-FUSE-Leftovers-from-a-recent-upstream-overhaul.patch
 TODO-usb-gadget-f_fs-Move-MAX_ALT_SETTINGS-to-correct-place.patch
 ANDROID-dma-buf-dma-heap-Fix-incorrect-merge-conflict-resolution.patch
 FIXME-scsi-ufshch-Wait-for-status-to-be-removed.patch
+fixup-Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
