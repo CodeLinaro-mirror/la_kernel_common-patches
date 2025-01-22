@@ -1,0 +1,27 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Matthias Maennich <maennich@google.com>
+Date: Wed, 2 Oct 2024 22:51:16 +0000
+Subject: ANDROID: allmodconfig: disable address range information
+
+Disable generating address range information for builtin modules when
+building allmodconfig. This is a debug feature and it creates a
+dependency to gawk. Hence, disable.
+
+Bug: 367265496
+Change-Id: Ida68e84adc4f221712ab50ce4234247a8bce18c7
+Signed-off-by: Matthias Maennich <maennich@google.com>
+---
+ build.config.allmodconfig | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/build.config.allmodconfig b/build.config.allmodconfig
+--- a/build.config.allmodconfig
++++ b/build.config.allmodconfig
+@@ -12,6 +12,7 @@ function update_config() {
+          -d RANDSTRUCT \
+          -d AF_RXRPC \
+          -d AFS_FS \
++         -d BUILTIN_MODULE_RANGES \
+ 
+     (cd ${OUT_DIR} && \
+      make O=${OUT_DIR} $archsubarch CROSS_COMPILE=${CROSS_COMPILE} ${TOOL_ARGS} ${MAKE_ARGS} olddefconfig)
