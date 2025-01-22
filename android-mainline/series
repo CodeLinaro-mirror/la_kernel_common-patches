@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 9410645520e9 Linux v6.11-1458-g9410645520e9
-# Matches android-mainline 3e20564d1d27 ("Revert "xfrm: switch migrate to xfrm_policy_lookup_bytype"")
+# Applies onto upstream 8617d7d6298f Linux v6.11-1621-g8617d7d6298f
+# Matches android-mainline 95b1d1bdd930 ("Merge 8617d7d6298f ("Merge tag 'mips_6.12' of git://git.kernel.org/pub/scm/linux/kernel/git/mips/linux") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
