@@ -259,7 +259,7 @@ diff --git a/kernel/pid.c b/kernel/pid.c
 diff --git a/kernel/printk/printk.c b/kernel/printk/printk.c
 --- a/kernel/printk/printk.c
 +++ b/kernel/printk/printk.c
-@@ -4090,6 +4090,7 @@ int _printk_deferred(const char *fmt, ...)
+@@ -4573,6 +4573,7 @@ int _printk_deferred(const char *fmt, ...)
  
  	return r;
  }
@@ -483,7 +483,7 @@ diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
 diff --git a/kernel/sched/syscalls.c b/kernel/sched/syscalls.c
 --- a/kernel/sched/syscalls.c
 +++ b/kernel/sched/syscalls.c
-@@ -872,6 +872,7 @@ int sched_setscheduler(struct task_struct *p, int policy,
+@@ -880,6 +880,7 @@ int sched_setscheduler(struct task_struct *p, int policy,
  {
  	return _sched_setscheduler(p, policy, param, true);
  }
@@ -491,7 +491,7 @@ diff --git a/kernel/sched/syscalls.c b/kernel/sched/syscalls.c
  
  int sched_setattr(struct task_struct *p, const struct sched_attr *attr)
  {
-@@ -902,6 +903,7 @@ int sched_setscheduler_nocheck(struct task_struct *p, int policy,
+@@ -910,6 +911,7 @@ int sched_setscheduler_nocheck(struct task_struct *p, int policy,
  {
  	return _sched_setscheduler(p, policy, param, false);
  }

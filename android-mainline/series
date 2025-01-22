@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream a430d95c5efa Linux v6.11-2574-ga430d95c5efa
-# Matches android-mainline 4be14b7b159e ("ANDROID: Update test scripts to provide destdir instead of dist_dir")
+# Applies onto upstream c903327d3295 Linux v6.11-2765-gc903327d3295
+# Matches android-mainline b5aeebd6f1d5 ("Merge c903327d3295 ("Merge tag 'printk-for-6.12' of git://git.kernel.org/pub/scm/linux/kernel/git/printk/linux") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
