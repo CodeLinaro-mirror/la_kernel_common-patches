@@ -62,7 +62,7 @@ diff --git a/fs/notify/inotify/inotify_user.c b/fs/notify/inotify/inotify_user.c
  	/* inode held in place by reference to path; group by fget on fd */
 -	inode = path.dentry->d_inode;
 +	inode = canonical_path->dentry->d_inode;
- 	group = f.file->private_data;
+ 	group = fd_file(f)->private_data;
  
  	/* create/update an inode mark */
  	ret = inotify_update_watch(group, inode, mask);
