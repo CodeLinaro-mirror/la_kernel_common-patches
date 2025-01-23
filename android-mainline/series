@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream e5f0e38e7ece Linux v6.11-11594-ge5f0e38e7ece
-# Matches android-mainline 4e55d1ad9c32 ("Merge e5f0e38e7ece ("Merge tag 'driver-core-6.12-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/gregkh/driver-core") into android-mainline")
+# Applies onto upstream 34e1a5d43c5d Linux v6.11-11709-g34e1a5d43c5d
+# Matches android-mainline ee468af21f42 ("Merge 34e1a5d43c5d ("Merge tag 'random-6.12-rc1-for-linus' of git://git.kernel.org/pub/scm/linux/kernel/git/crng/random") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
