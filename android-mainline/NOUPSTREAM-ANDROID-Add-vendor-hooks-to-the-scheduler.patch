@@ -84,7 +84,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  drivers/base/arch_topology.c       |   5 +
  drivers/cpufreq/cpufreq.c          |   8 +
  include/linux/sched.h              |   3 +
- include/trace/hooks/sched.h        | 319 +++++++++++++++++++++++++++++
+ include/trace/hooks/sched.h        | 338 +++++++++++++++++++++++++++++
  include/trace/hooks/vendor_hooks.h |   9 +
  init/init_task.c                   |   2 +
  kernel/fork.c                      |   7 +
@@ -93,14 +93,16 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  kernel/sched/cputime.c             |  12 +-
  kernel/sched/ext.c                 |   1 +
  kernel/sched/fair.c                |  97 ++++++++-
- kernel/sched/rt.c                  |  36 +++-
+ kernel/sched/pelt.c                |  24 ++
+ kernel/sched/pelt.h                |   7 +
+ kernel/sched/rt.c                  |  36 ++-
  kernel/sched/sched.h               |   4 +
- kernel/sched/syscalls.c            |   7 +
+ kernel/sched/syscalls.c            |   8 +
  kernel/sched/topology.c            |   7 +-
- kernel/sched/vendor_hooks.c        |  86 ++++++++
+ kernel/sched/vendor_hooks.c        |  91 ++++++++
  kernel/sched/wait.c                |   6 +-
  net/core/sock.c                    |  13 +-
- 20 files changed, 631 insertions(+), 16 deletions(-)
+ 22 files changed, 687 insertions(+), 16 deletions(-)
  create mode 100644 include/trace/hooks/sched.h
  create mode 100644 kernel/sched/vendor_hooks.c
 
@@ -185,7 +187,7 @@ diff --git a/include/linux/sched.h b/include/linux/sched.h
  	struct callback_head		mce_kill_me;
  	int				mce_count;
  #endif
-+	ANDROID_VENDOR_DATA_ARRAY(1, 64);
++	ANDROID_VENDOR_DATA_ARRAY(1, 6);
 +	ANDROID_OEM_DATA_ARRAY(1, 6);
  
  #ifdef CONFIG_KRETPROBES
@@ -194,7 +196,7 @@ diff --git a/include/trace/hooks/sched.h b/include/trace/hooks/sched.h
 new file mode 100644
 --- /dev/null
 +++ b/include/trace/hooks/sched.h
-@@ -0,0 +1,319 @@
+@@ -0,0 +1,338 @@
 +/* SPDX-License-Identifier: GPL-2.0 */
 +#undef TRACE_SYSTEM
 +#define TRACE_SYSTEM sched
@@ -509,6 +511,25 @@ new file mode 100644
 +	TP_PROTO(struct task_struct *tsk, struct task_struct *orig),
 +	TP_ARGS(tsk, orig));
 +
++DECLARE_RESTRICTED_HOOK(android_rvh_update_rq_clock_pelt,
++	TP_PROTO(struct rq *rq, s64 delta, int *ret),
++	TP_ARGS(rq, delta, ret), 1);
++
++DECLARE_RESTRICTED_HOOK(android_rvh_update_load_avg_blocked_se,
++	TP_PROTO(u64 now, struct sched_entity *se, int *ret),
++	TP_ARGS(now, se, ret), 1);
++
++DECLARE_RESTRICTED_HOOK(android_rvh_update_load_avg_se,
++	TP_PROTO(u64 now, struct cfs_rq *cfs_rq, struct sched_entity *se, int *ret),
++	TP_ARGS(now, cfs_rq, se, ret), 1);
++
++DECLARE_RESTRICTED_HOOK(android_rvh_update_load_avg_cfs_rq,
++	TP_PROTO(u64 now, struct cfs_rq *cfs_rq, int *ret),
++	TP_ARGS(now, cfs_rq, ret), 1);
++
++DECLARE_RESTRICTED_HOOK(android_rvh_update_rt_rq_load_avg_internal,
++	TP_PROTO(u64 now, struct rq *rq, int running, int *ret),
++	TP_ARGS(now, rq, running, ret), 1);
 +/* macro versions of hooks are no longer required */
 +
 +#endif /* _TRACE_HOOK_SCHED_H */
@@ -1055,6 +1076,83 @@ diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
  
  	update_misfit_status(NULL, this_rq);
  
+diff --git a/kernel/sched/pelt.c b/kernel/sched/pelt.c
+--- a/kernel/sched/pelt.c
++++ b/kernel/sched/pelt.c
+@@ -294,6 +294,12 @@ ___update_load_avg(struct sched_avg *sa, unsigned long load)
+ 
+ int __update_load_avg_blocked_se(u64 now, struct sched_entity *se)
+ {
++	int ret = -1;
++
++	trace_android_rvh_update_load_avg_blocked_se(now, se, &ret);
++	if (ret != -1)
++		return ret;
++
+ 	if (___update_load_sum(now, &se->avg, 0, 0, 0)) {
+ 		___update_load_avg(&se->avg, se_weight(se));
+ 		trace_pelt_se_tp(se);
+@@ -305,6 +311,12 @@ int __update_load_avg_blocked_se(u64 now, struct sched_entity *se)
+ 
+ int __update_load_avg_se(u64 now, struct cfs_rq *cfs_rq, struct sched_entity *se)
+ {
++	int ret = -1;
++
++	trace_android_rvh_update_load_avg_se(now, cfs_rq, se, &ret);
++	if (ret != -1)
++		return ret;
++
+ 	if (___update_load_sum(now, &se->avg, !!se->on_rq, se_runnable(se),
+ 				cfs_rq->curr == se)) {
+ 
+@@ -319,6 +331,12 @@ int __update_load_avg_se(u64 now, struct cfs_rq *cfs_rq, struct sched_entity *se
+ 
+ int __update_load_avg_cfs_rq(u64 now, struct cfs_rq *cfs_rq)
+ {
++	int ret = -1;
++
++	trace_android_rvh_update_load_avg_cfs_rq(now, cfs_rq, &ret);
++	if (ret != -1)
++		return ret;
++
+ 	if (___update_load_sum(now, &cfs_rq->avg,
+ 				scale_load_down(cfs_rq->load.weight),
+ 				cfs_rq->h_nr_running,
+@@ -345,6 +363,12 @@ int __update_load_avg_cfs_rq(u64 now, struct cfs_rq *cfs_rq)
+ 
+ int update_rt_rq_load_avg(u64 now, struct rq *rq, int running)
+ {
++	int ret = -1;
++
++	trace_android_rvh_update_rt_rq_load_avg_internal(now, rq, running, &ret);
++	if (ret != -1)
++		return ret;
++
+ 	if (___update_load_sum(now, &rq->avg_rt,
+ 				running,
+ 				running,
+diff --git a/kernel/sched/pelt.h b/kernel/sched/pelt.h
+--- a/kernel/sched/pelt.h
++++ b/kernel/sched/pelt.h
+@@ -1,4 +1,5 @@
+ #ifdef CONFIG_SMP
++#include <trace/hooks/sched.h>
+ #include "sched-pelt.h"
+ 
+ int __update_load_avg_blocked_se(u64 now, struct sched_entity *se);
+@@ -95,6 +96,12 @@ static inline void _update_idle_rq_clock_pelt(struct rq *rq)
+  */
+ static inline void update_rq_clock_pelt(struct rq *rq, s64 delta)
+ {
++	int ret = 0;
++
++	trace_android_rvh_update_rq_clock_pelt(rq, delta, &ret);
++	if (ret)
++		return;
++
+ 	if (unlikely(is_idle_task(rq->curr))) {
+ 		_update_idle_rq_clock_pelt(rq);
+ 		return;
 diff --git a/kernel/sched/rt.c b/kernel/sched/rt.c
 --- a/kernel/sched/rt.c
 +++ b/kernel/sched/rt.c
@@ -1226,7 +1324,15 @@ diff --git a/kernel/sched/syscalls.c b/kernel/sched/syscalls.c
  	}
  }
  
-@@ -1406,6 +1411,8 @@ static void do_sched_yield(void)
+@@ -729,6 +734,7 @@ int __sched_setscheduler(struct task_struct *p,
+ 		__setscheduler_params(p, attr);
+ 		p->sched_class = next_class;
+ 		p->prio = newprio;
++		trace_android_rvh_setscheduler(p);
+ 	}
+ 	__setscheduler_uclamp(p, attr);
+ 	check_class_changing(rq, p, prev_class);
+@@ -1406,6 +1412,8 @@ static void do_sched_yield(void)
  	schedstat_inc(rq->yld_count);
  	current->sched_class->yield_task(rq);
  
@@ -1273,7 +1379,7 @@ diff --git a/kernel/sched/vendor_hooks.c b/kernel/sched/vendor_hooks.c
 new file mode 100644
 --- /dev/null
 +++ b/kernel/sched/vendor_hooks.c
-@@ -0,0 +1,86 @@
+@@ -0,0 +1,91 @@
 +// SPDX-License-Identifier: GPL-2.0-only
 +/* vendor_hook.c
 + *
@@ -1360,6 +1466,11 @@ new file mode 100644
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_set_wake_flags);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_find_new_ilb);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_dup_task_struct);
++EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_update_rq_clock_pelt);
++EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_update_load_avg_blocked_se);
++EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_update_load_avg_se);
++EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_update_load_avg_cfs_rq);
++EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_update_rt_rq_load_avg_internal);
 diff --git a/kernel/sched/wait.c b/kernel/sched/wait.c
 --- a/kernel/sched/wait.c
 +++ b/kernel/sched/wait.c

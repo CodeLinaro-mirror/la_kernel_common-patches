@@ -7,16 +7,16 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 Change-Id: Ic155709fbf07ec0575fa2fa954ee199e63051a97
 ---
  tools/testing/android/OWNERS                  |   3 -
- tools/testing/kunit/android/README            | 128 ++++++++++++++++++
- .../android/tradefed_configs/config_arm64.xml |  46 +++++++
+ tools/testing/kunit/android/README            | 138 ++++++++++++++++++
+ .../android/tradefed_configs/config_arm64.xml |  46 ++++++
  .../tradefed_configs/config_x86_64.xml        |  43 ++++++
  .../kunit/configs/android/kunit_clk_defconfig |   3 +
  .../kunit/configs/android/kunit_defconfig     |  37 +++++
- tools/testing/selftests/android/README        |  24 ++++
- .../testing/selftests/android/config_arm.xml  |  83 ++++++++++++
- .../selftests/android/config_arm64.xml        |  83 ++++++++++++
- .../testing/selftests/android/config_x86.xml  |  89 ++++++++++++
- .../selftests/android/config_x86_64.xml       |  89 ++++++++++++
+ tools/testing/selftests/android/README        |  24 +++
+ .../testing/selftests/android/config_arm.xml  |  83 +++++++++++
+ .../selftests/android/config_arm64.xml        |  84 +++++++++++
+ .../testing/selftests/android/config_x86.xml  |  89 +++++++++++
+ .../selftests/android/config_x86_64.xml       |  90 ++++++++++++
  .../selftests/android/include/bionic-compat.h |  14 ++
  .../filesystems/binderfs/binderfs_test.c      |  10 ++
  .../selftests/futex/functional/futex_wait.c   |   6 +
@@ -25,7 +25,7 @@ Change-Id: Ic155709fbf07ec0575fa2fa954ee199e63051a97
  tools/testing/selftests/net/psock_tpacket.c   |   2 +
  tools/testing/selftests/rtc/rtctest.c         |   2 +
  tools/testing/selftests/timers/posix_timers.c |   5 +-
- 19 files changed, 680 insertions(+), 11 deletions(-)
+ 19 files changed, 692 insertions(+), 11 deletions(-)
  delete mode 100644 tools/testing/android/OWNERS
  create mode 100644 tools/testing/kunit/android/README
  create mode 100644 tools/testing/kunit/android/tradefed_configs/config_arm64.xml
@@ -52,7 +52,7 @@ diff --git a/tools/testing/kunit/android/README b/tools/testing/kunit/android/RE
 new file mode 100644
 --- /dev/null
 +++ b/tools/testing/kunit/android/README
-@@ -0,0 +1,128 @@
+@@ -0,0 +1,138 @@
 +HOW TO RUN KUNIT TESTS IN ANDROID
 +=================================
 +
@@ -61,7 +61,10 @@ new file mode 100644
 +   "no trim" kernel (e.g. add `--notrim` to bazel build command).
 +
 +Run tests on a physical or virtual device:
-+  $ kernel/tests/tools/run_test_only.sh -t kunit -s <serial_number>
++  $ kernel/tests/tools/run_test_only.sh -t kunit -s <serial_number> -td <test_dir>
++
++  test_dir is the same directory as specified when running:
++  $ tools/bazel run //common:kunit_tests_arm64 -- -v --destdir <test_dir>
 +
 +Before the tests, you can use the following command to launch a virtual device:
 +  $ kernel/tests/tools/launch_cvd.sh
@@ -91,6 +94,10 @@ new file mode 100644
 + * Load test module on device:
 +    $ cd /data
 +    $ insmod kunit.ko enable=1
++
++   If the kunit.ko has been installed already but without enable=1 passed,
++   it needs to remove it first via the rmmod command, and install again
++   via the insmod command
 +
 + * Push the KUnit test module over to the device. For example using adb:
 +   $ adb push kunit-example-test.ko /data
@@ -130,7 +137,10 @@ new file mode 100644
 +
 +Run KUnit tests on Android Device via test automation infrastructure tradefed
 + * Build ACK KUnit tests and install (e.g. /tmp/kunit_tests):
-+   $ tools/bazel run -- //common:kunit_tests_x86_64 -v --destdir /tmp/kunit_tests
++     $ tools/bazel run -- //common:kunit_tests_x86_64 -v --destdir /tmp/kunit_tests
++   Or
++     $ tools/bazel run -- //common:kunit_tests_arm64 -v --destdir /tmp/kunit_tests
++
 +
 + * With device connected and accessible via adb run the tests:
 +   $ prebuilts/tradefed/filegroups/tradefed/tradefed.sh run commandAndExit \
@@ -451,7 +461,7 @@ diff --git a/tools/testing/selftests/android/config_arm64.xml b/tools/testing/se
 new file mode 100644
 --- /dev/null
 +++ b/tools/testing/selftests/android/config_arm64.xml
-@@ -0,0 +1,83 @@
+@@ -0,0 +1,84 @@
 +<?xml version="1.0" encoding="utf-8"?>
 +<!-- Copyright (C) 2023 The Android Open Source Project
 +SPDX-License-Identifier: GPL-2.0 OR Apache-2.0
@@ -511,6 +521,7 @@ new file mode 100644
 +        <option name="test-command-line" key="kselftest_futex_wait_uninitialized_heap" value="cd &ktest_dir;; ./futex_wait_uninitialized_heap" />
 +        <option name="test-command-line" key="kselftest_futex_wait_wouldblock" value="cd &ktest_dir;; ./futex_wait_wouldblock" />
 +        <option name="test-command-line" key="kselftest_kcmp_kcmp_test" value="cd &ktest_dir;; ./kselftest_kcmp_kcmp_test" />
++        <option name="test-command-line" key="kselftest_memfd_test" value="cd &ktest_dir;; ./kselftest_memfd_test" />
 +        <option name="test-command-line" key="kselftest_mm_mremap_dontunmap" value="cd &ktest_dir;; ./kselftest_mm_mremap_dontunmap" />
 +        <option name="test-command-line" key="kselftest_mm_mremap_test" value="cd &ktest_dir;; ./kselftest_mm_mremap_test" />
 +        <option name="test-command-line" key="kselftest_mm_uffd_unit_tests" value="cd &ktest_dir;; ./kselftest_mm_uffd_unit_tests" />
@@ -633,7 +644,7 @@ diff --git a/tools/testing/selftests/android/config_x86_64.xml b/tools/testing/s
 new file mode 100644
 --- /dev/null
 +++ b/tools/testing/selftests/android/config_x86_64.xml
-@@ -0,0 +1,89 @@
+@@ -0,0 +1,90 @@
 +<?xml version="1.0" encoding="utf-8"?>
 +<!-- Copyright (C) 2023 The Android Open Source Project
 +SPDX-License-Identifier: GPL-2.0 OR Apache-2.0
@@ -693,6 +704,7 @@ new file mode 100644
 +        <option name="test-command-line" key="kselftest_futex_wait_uninitialized_heap" value="cd &ktest_dir;; ./futex_wait_uninitialized_heap" />
 +        <option name="test-command-line" key="kselftest_futex_wait_wouldblock" value="cd &ktest_dir;; ./futex_wait_wouldblock" />
 +        <option name="test-command-line" key="kselftest_kcmp_kcmp_test" value="cd &ktest_dir;; ./kselftest_kcmp_kcmp_test" />
++        <option name="test-command-line" key="kselftest_memfd_test" value="cd &ktest_dir;; ./kselftest_memfd_test" />
 +        <option name="test-command-line" key="kselftest_mm_mremap_dontunmap" value="cd &ktest_dir;; ./kselftest_mm_mremap_dontunmap" />
 +        <option name="test-command-line" key="kselftest_mm_mremap_test" value="cd &ktest_dir;; ./kselftest_mm_mremap_test" />
 +        <option name="test-command-line" key="kselftest_mm_uffd_unit_tests" value="cd &ktest_dir;; ./kselftest_mm_uffd_unit_tests" />
