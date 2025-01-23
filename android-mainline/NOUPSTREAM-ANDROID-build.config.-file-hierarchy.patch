@@ -15,10 +15,9 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  BUILD.bazel                       |  1 -
  build.config.aarch64              |  4 ++++
- build.config.allmodconfig         | 19 +++++++++++++++++++
- build.config.allmodconfig.aarch64 |  4 ++++
- build.config.allmodconfig.arm     |  4 ++++
- build.config.allmodconfig.x86_64  |  4 ++++
+ build.config.allmodconfig.aarch64 |  3 +++
+ build.config.allmodconfig.arm     |  3 +++
+ build.config.allmodconfig.x86_64  |  3 +++
  build.config.amlogic              |  8 ++++++++
  build.config.arm                  |  4 ++++
  build.config.common               | 14 ++++++++++++++
@@ -27,17 +26,16 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  build.config.crashdump.aarch64    |  6 ++++++
  build.config.crashdump.x86_64     |  6 ++++++
  build.config.db845c               | 10 ++++++++++
- build.config.gki                  |  2 ++
- build.config.gki.aarch64          |  8 ++++++++
- build.config.gki.x86_64           |  8 ++++++++
+ build.config.gki                  |  5 +++++
+ build.config.gki.aarch64          | 13 +++++++++++++
+ build.config.gki.x86_64           | 13 +++++++++++++
  build.config.microdroid           |  1 +
  build.config.microdroid.aarch64   |  6 ++++++
  build.config.microdroid.x86_64    |  6 ++++++
  build.config.rockpi4              | 14 ++++++++++++++
  build.config.x86_64               |  4 ++++
- 22 files changed, 138 insertions(+), 1 deletion(-)
+ 21 files changed, 129 insertions(+), 1 deletion(-)
  create mode 100644 build.config.aarch64
- create mode 100644 build.config.allmodconfig
  create mode 100644 build.config.allmodconfig.aarch64
  create mode 100644 build.config.allmodconfig.arm
  create mode 100644 build.config.allmodconfig.x86_64
@@ -78,56 +76,29 @@ new file mode 100644
 +Image
 +modules
 +"
-diff --git a/build.config.allmodconfig b/build.config.allmodconfig
-new file mode 100644
---- /dev/null
-+++ b/build.config.allmodconfig
-@@ -0,0 +1,19 @@
-+DEFCONFIG=allmodconfig
-+
-+POST_DEFCONFIG_CMDS="update_config"
-+function update_config() {
-+    ${KERNEL_DIR}/scripts/config --file ${OUT_DIR}/.config \
-+         -e UNWINDER_FRAME_POINTER \
-+         -d WERROR \
-+         -d SAMPLES \
-+         -d BPFILTER \
-+         -e RANDSTRUCT_NONE \
-+         -d RANDSTRUCT_FULL \
-+         -d RANDSTRUCT \
-+         -d AF_RXRPC \
-+         -d AFS_FS \
-+         -d BUILTIN_MODULE_RANGES \
-+
-+    (cd ${OUT_DIR} && \
-+     make O=${OUT_DIR} $archsubarch CROSS_COMPILE=${CROSS_COMPILE} ${TOOL_ARGS} ${MAKE_ARGS} olddefconfig)
-+}
 diff --git a/build.config.allmodconfig.aarch64 b/build.config.allmodconfig.aarch64
 new file mode 100644
 --- /dev/null
 +++ b/build.config.allmodconfig.aarch64
-@@ -0,0 +1,4 @@
+@@ -0,0 +1,3 @@
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.common
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.aarch64
-+. ${ROOT_DIR}/${KERNEL_DIR}/build.config.allmodconfig
 +
 diff --git a/build.config.allmodconfig.arm b/build.config.allmodconfig.arm
 new file mode 100644
 --- /dev/null
 +++ b/build.config.allmodconfig.arm
-@@ -0,0 +1,4 @@
+@@ -0,0 +1,3 @@
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.common
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.arm
-+. ${ROOT_DIR}/${KERNEL_DIR}/build.config.allmodconfig
 +
 diff --git a/build.config.allmodconfig.x86_64 b/build.config.allmodconfig.x86_64
 new file mode 100644
 --- /dev/null
 +++ b/build.config.allmodconfig.x86_64
-@@ -0,0 +1,4 @@
+@@ -0,0 +1,3 @@
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.common
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.x86_64
-+. ${ROOT_DIR}/${KERNEL_DIR}/build.config.allmodconfig
 +
 diff --git a/build.config.amlogic b/build.config.amlogic
 new file mode 100644
@@ -175,7 +146,7 @@ new file mode 100644
 --- /dev/null
 +++ b/build.config.constants
 @@ -0,0 +1,5 @@
-+CLANG_VERSION=r522817
++CLANG_VERSION=r536225
 +RUSTC_VERSION=1.81.0.u1
 +AARCH64_NDK_TRIPLE=aarch64-linux-android31
 +X86_64_NDK_TRIPLE=x86_64-linux-android31
@@ -227,14 +198,22 @@ diff --git a/build.config.gki b/build.config.gki
 new file mode 100644
 --- /dev/null
 +++ b/build.config.gki
-@@ -0,0 +1,2 @@
+@@ -0,0 +1,5 @@
++echo "WARNING: Do not source build.config.gki.
++    Use kernel_build.defconfig and kernel_build.check_defconfig instead." >&2
++
 +DEFCONFIG=gki_defconfig
 +POST_DEFCONFIG_CMDS="check_defconfig"
 diff --git a/build.config.gki.aarch64 b/build.config.gki.aarch64
 new file mode 100644
 --- /dev/null
 +++ b/build.config.gki.aarch64
-@@ -0,0 +1,8 @@
+@@ -0,0 +1,13 @@
++# Note: This file is no longer used by the GKI to build. The file is kept
++# here because of external usages.
++# TODO(b/236012223): Deprecate and remove this file once build-config-less
++#   builds are fully supported.
++
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.common
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.aarch64
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.gki
@@ -247,7 +226,12 @@ diff --git a/build.config.gki.x86_64 b/build.config.gki.x86_64
 new file mode 100644
 --- /dev/null
 +++ b/build.config.gki.x86_64
-@@ -0,0 +1,8 @@
+@@ -0,0 +1,13 @@
++# Note: This file is no longer used by the GKI to build. The file is kept
++# here because of external usages.
++# TODO(b/236012223): Deprecate and remove this file once build-config-less
++#   builds are fully supported.
++
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.common
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.x86_64
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.gki

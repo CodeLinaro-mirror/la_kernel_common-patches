@@ -34,9 +34,9 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
  #include <trace/hooks/timer.h>
  #include <trace/hooks/fpsimd.h>
  
-@@ -90,5 +91,7 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_check_file_open);
+@@ -88,5 +89,7 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_check_mmap_file);
+ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_check_file_open);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_gic_set_affinity);
- EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_gic_v3_affinity_init);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_check_bpf_syscall);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_rproc_recovery);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_rproc_recovery_set);

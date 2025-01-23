@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream c964ced77262 Linux v6.12-rc3-87-gc964ced77262
-# Matches android-mainline cf234cc9d06d ("Merge c964ced77262 ("Merge tag 'for-linus' of git://git.kernel.org/pub/scm/linux/kernel/git/rdma/rdma") into android-mainline")
+# Matches android-mainline 51f84025bb00 ("FROMGIT: regmap: kunit: Fix repeated test param")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -41,6 +41,10 @@ FROMGIT-objtool-Also-include-tools-include-uapi.patch
 ANDROID-Allow-MODVERSIONS-Rust-with-no-symbol-export.patch
 FROMGIT-kbuild-rust-add-CONFIG_RUSTC_LLVM_VERSION.patch
 FROMGIT-cfi-fix-conditions-for-HAVE_CFI_ICALL_NORMALIZE_INTEGERS.patch
+FROMLIST-selftests-futex-Order-calls-in-futex_requeue.patch
+FROMGIT-Bluetooth-Fix-type-of-len-in-rfcomm_sock_getsockopt-_old.patch
+FROMLIST-kbuild-Move-Wenum-enum-conversion-to-W-2.patch
+FROMGIT-regmap-kunit-Fix-repeated-test-param.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 ANDROID-binder-fold-common-setup-of-node_prio.patch
@@ -72,6 +76,7 @@ NOUPSTREAM-ANDROID-sched-Allow-EAS-without-schedutil.patch
 NOUPSTREAM-ANDROID-trace-sched-add-sched-blocked-tracepoint-which-dumps-out-context-of-sleep.patch
 NOUPSTREAM-ANDROID-sched-Track-wake_q-length.patch
 ANDROID-sched-Re-enable-removed-from-mainline-support-required-for-CPU-Pause.patch
+ANDROID-sched-softirqs.patch
 _____ANNOTATION-uid_sys_stats-support_____.patch
 ANDROID-uid_sys_stats-Adds-accounting-for-the-cputimes-per-uid.patch
 ANDROID-taskstats-track-fsync-syscalls.patch

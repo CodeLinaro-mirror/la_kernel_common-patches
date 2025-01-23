@@ -472,7 +472,7 @@ diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
  #define sched_feat(x) (static_branch_##x(&sched_feat_keys[__SCHED_FEAT_##x]))
  
  #else /* !CONFIG_JUMP_LABEL: */
-@@ -2648,6 +2651,7 @@ static inline struct task_struct *get_push_task(struct rq *rq)
+@@ -2650,6 +2653,7 @@ static inline struct task_struct *get_push_task(struct rq *rq)
  
  extern int push_cpu_stop(void *arg);
  
@@ -483,7 +483,7 @@ diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
 diff --git a/kernel/sched/syscalls.c b/kernel/sched/syscalls.c
 --- a/kernel/sched/syscalls.c
 +++ b/kernel/sched/syscalls.c
-@@ -805,6 +805,7 @@ int sched_setscheduler(struct task_struct *p, int policy,
+@@ -809,6 +809,7 @@ int sched_setscheduler(struct task_struct *p, int policy,
  {
  	return _sched_setscheduler(p, policy, param, true);
  }
@@ -491,7 +491,7 @@ diff --git a/kernel/sched/syscalls.c b/kernel/sched/syscalls.c
  
  int sched_setattr(struct task_struct *p, const struct sched_attr *attr)
  {
-@@ -835,6 +836,7 @@ int sched_setscheduler_nocheck(struct task_struct *p, int policy,
+@@ -839,6 +840,7 @@ int sched_setscheduler_nocheck(struct task_struct *p, int policy,
  {
  	return _sched_setscheduler(p, policy, param, false);
  }
@@ -530,8 +530,8 @@ diff --git a/kernel/softirq.c b/kernel/softirq.c
  DEFINE_PER_CPU(struct task_struct *, ksoftirqd);
 +EXPORT_PER_CPU_SYMBOL_GPL(ksoftirqd);
  
- const char * const softirq_to_name[NR_SOFTIRQS] = {
- 	"HI", "TIMER", "NET_TX", "NET_RX", "BLOCK", "IRQ_POLL",
+ #ifdef CONFIG_RT_SOFTIRQ_AWARE_SCHED
+ /*
 diff --git a/kernel/stacktrace.c b/kernel/stacktrace.c
 --- a/kernel/stacktrace.c
 +++ b/kernel/stacktrace.c
