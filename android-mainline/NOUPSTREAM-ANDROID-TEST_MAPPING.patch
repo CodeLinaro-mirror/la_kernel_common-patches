@@ -13,44 +13,44 @@ Change-Id: I3cf942bd0418ad55a6559d6933927b0da86da595
 Signed-off-by: Steve Muckle <smuckle@google.com>
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
- arch/x86/crypto/TEST_MAPPING                  | 303 ++++++++++++++++
+ arch/x86/crypto/TEST_MAPPING                  | 308 ++++++++++++++++
  arch/x86/entry/TEST_MAPPING                   | 248 +++++++++++++
- arch/x86/include/asm/TEST_MAPPING             | 327 +++++++++++++++++
- arch/x86/kernel/fpu/TEST_MAPPING              | 327 +++++++++++++++++
+ arch/x86/include/asm/TEST_MAPPING             | 332 +++++++++++++++++
+ arch/x86/kernel/fpu/TEST_MAPPING              | 332 +++++++++++++++++
  arch/x86/net/TEST_MAPPING                     | 275 ++++++++++++++
- block/TEST_MAPPING                            | 335 ++++++++++++++++++
- drivers/android/TEST_MAPPING                  | 327 +++++++++++++++++
- drivers/base/TEST_MAPPING                     | 327 +++++++++++++++++
+ block/TEST_MAPPING                            | 340 ++++++++++++++++++
+ drivers/android/TEST_MAPPING                  | 332 +++++++++++++++++
+ drivers/base/TEST_MAPPING                     | 332 +++++++++++++++++
  drivers/base/power/TEST_MAPPING               | 232 ++++++++++++
- drivers/block/TEST_MAPPING                    | 261 ++++++++++++++
+ drivers/block/TEST_MAPPING                    | 266 ++++++++++++++
  drivers/block/zram/TEST_MAPPING               | 248 +++++++++++++
- drivers/char/TEST_MAPPING                     | 327 +++++++++++++++++
- drivers/cpufreq/TEST_MAPPING                  | 258 ++++++++++++++
+ drivers/char/TEST_MAPPING                     | 332 +++++++++++++++++
+ drivers/cpufreq/TEST_MAPPING                  | 258 +++++++++++++
  drivers/cpuidle/TEST_MAPPING                  | 232 ++++++++++++
- drivers/dma-buf/TEST_MAPPING                  | 310 ++++++++++++++++
- drivers/md/TEST_MAPPING                       | 312 ++++++++++++++++
- drivers/net/TEST_MAPPING                      | 318 +++++++++++++++++
+ drivers/dma-buf/TEST_MAPPING                  | 315 ++++++++++++++++
+ drivers/md/TEST_MAPPING                       | 317 ++++++++++++++++
+ drivers/net/TEST_MAPPING                      | 323 +++++++++++++++++
  drivers/usb/TEST_MAPPING                      | 197 ++++++++++
  drivers/usb/core/TEST_MAPPING                 | 216 +++++++++++
- drivers/virtio/TEST_MAPPING                   | 327 +++++++++++++++++
- fs/TEST_MAPPING                               | 330 +++++++++++++++++
- include/asm-generic/TEST_MAPPING              | 327 +++++++++++++++++
- include/crypto/TEST_MAPPING                   | 327 +++++++++++++++++
- include/drm/TEST_MAPPING                      | 318 +++++++++++++++++
- include/linux/TEST_MAPPING                    | 335 ++++++++++++++++++
+ drivers/virtio/TEST_MAPPING                   | 332 +++++++++++++++++
+ fs/TEST_MAPPING                               | 335 +++++++++++++++++
+ include/asm-generic/TEST_MAPPING              | 332 +++++++++++++++++
+ include/crypto/TEST_MAPPING                   | 332 +++++++++++++++++
+ include/drm/TEST_MAPPING                      | 323 +++++++++++++++++
+ include/linux/TEST_MAPPING                    | 340 ++++++++++++++++++
  include/linux/device/TEST_MAPPING             | 248 +++++++++++++
  include/linux/sched/TEST_MAPPING              | 232 ++++++++++++
- include/net/TEST_MAPPING                      | 335 ++++++++++++++++++
- include/trace/TEST_MAPPING                    | 335 ++++++++++++++++++
- include/uapi/linux/TEST_MAPPING               | 307 ++++++++++++++++
- include/vdso/TEST_MAPPING                     | 316 +++++++++++++++++
+ include/net/TEST_MAPPING                      | 340 ++++++++++++++++++
+ include/trace/TEST_MAPPING                    | 340 ++++++++++++++++++
+ include/uapi/linux/TEST_MAPPING               | 312 ++++++++++++++++
+ include/vdso/TEST_MAPPING                     | 321 +++++++++++++++++
  io_uring/TEST_MAPPING                         | 248 +++++++++++++
- kernel/bpf/TEST_MAPPING                       | 327 +++++++++++++++++
- kernel/cgroup/TEST_MAPPING                    | 327 +++++++++++++++++
+ kernel/bpf/TEST_MAPPING                       | 332 +++++++++++++++++
+ kernel/cgroup/TEST_MAPPING                    | 332 +++++++++++++++++
  kernel/dma/TEST_MAPPING                       | 280 +++++++++++++++
- kernel/sched/TEST_MAPPING                     | 316 +++++++++++++++++
- mm/TEST_MAPPING                               | 298 ++++++++++++++++
- net/TEST_MAPPING                              | 314 ++++++++++++++++
+ kernel/sched/TEST_MAPPING                     | 321 +++++++++++++++++
+ mm/TEST_MAPPING                               | 303 ++++++++++++++++
+ net/TEST_MAPPING                              | 319 ++++++++++++++++
  .../selftests/breakpoints/TEST_MAPPING        |  12 +
  .../selftests/capabilities/TEST_MAPPING       |  12 +
  .../filesystems/binderfs/TEST_MAPPING         |  12 +
@@ -64,7 +64,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  tools/testing/selftests/timers/TEST_MAPPING   |  33 ++
  tools/testing/selftests/vDSO/TEST_MAPPING     |  21 ++
  tools/testing/selftests/x86/TEST_MAPPING      |  27 ++
- 51 files changed, 11521 insertions(+)
+ 51 files changed, 11651 insertions(+)
  create mode 100644 arch/x86/crypto/TEST_MAPPING
  create mode 100644 arch/x86/entry/TEST_MAPPING
  create mode 100644 arch/x86/include/asm/TEST_MAPPING
@@ -121,7 +121,7 @@ diff --git a/arch/x86/crypto/TEST_MAPPING b/arch/x86/crypto/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/arch/x86/crypto/TEST_MAPPING
-@@ -0,0 +1,303 @@
+@@ -0,0 +1,308 @@
 +{
 +  "imports": [
 +    {
@@ -418,10 +418,15 @@ new file mode 100644
 +      "name": "binderLibTest"
 +    },
 +    {
-+      "name": "CtsLibcoreTestCases"
++      "name": "CtsUsbTests"
 +    },
 +    {
-+      "name": "CtsUsbTests"
++      "name": "CtsDrmTestCases",
++      "options": [
++        {
++          "exclude-filter": "android.drm.cts.DRMTest#testForwardLockAccess"
++        }
++      ]
 +    }
 +  ]
 +}
@@ -683,7 +688,7 @@ diff --git a/arch/x86/include/asm/TEST_MAPPING b/arch/x86/include/asm/TEST_MAPPI
 new file mode 100644
 --- /dev/null
 +++ b/arch/x86/include/asm/TEST_MAPPING
-@@ -0,0 +1,327 @@
+@@ -0,0 +1,332 @@
 +{
 +  "imports": [
 +    {
@@ -1004,10 +1009,15 @@ new file mode 100644
 +      "name": "CtsBionicTestCases"
 +    },
 +    {
-+      "name": "CtsLibcoreTestCases"
++      "name": "CtsUsbTests"
 +    },
 +    {
-+      "name": "CtsUsbTests"
++      "name": "CtsDrmTestCases",
++      "options": [
++        {
++          "exclude-filter": "android.drm.cts.DRMTest#testForwardLockAccess"
++        }
++      ]
 +    }
 +  ]
 +}
@@ -1015,7 +1025,7 @@ diff --git a/arch/x86/kernel/fpu/TEST_MAPPING b/arch/x86/kernel/fpu/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/arch/x86/kernel/fpu/TEST_MAPPING
-@@ -0,0 +1,327 @@
+@@ -0,0 +1,332 @@
 +{
 +  "imports": [
 +    {
@@ -1336,10 +1346,15 @@ new file mode 100644
 +      "name": "CtsBionicTestCases"
 +    },
 +    {
-+      "name": "CtsLibcoreTestCases"
++      "name": "CtsUsbTests"
 +    },
 +    {
-+      "name": "CtsUsbTests"
++      "name": "CtsDrmTestCases",
++      "options": [
++        {
++          "exclude-filter": "android.drm.cts.DRMTest#testForwardLockAccess"
++        }
++      ]
 +    }
 +  ]
 +}
@@ -1627,7 +1642,7 @@ diff --git a/block/TEST_MAPPING b/block/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/block/TEST_MAPPING
-@@ -0,0 +1,335 @@
+@@ -0,0 +1,340 @@
 +{
 +  "imports": [
 +    {
@@ -1956,10 +1971,15 @@ new file mode 100644
 +      "name": "CtsBionicTestCases"
 +    },
 +    {
-+      "name": "CtsLibcoreTestCases"
++      "name": "CtsUsbTests"
 +    },
 +    {
-+      "name": "CtsUsbTests"
++      "name": "CtsDrmTestCases",
++      "options": [
++        {
++          "exclude-filter": "android.drm.cts.DRMTest#testForwardLockAccess"
++        }
++      ]
 +    }
 +  ]
 +}
@@ -1967,7 +1987,7 @@ diff --git a/drivers/android/TEST_MAPPING b/drivers/android/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/drivers/android/TEST_MAPPING
-@@ -0,0 +1,327 @@
+@@ -0,0 +1,332 @@
 +{
 +  "imports": [
 +    {
@@ -2288,10 +2308,15 @@ new file mode 100644
 +      "name": "CtsBionicTestCases"
 +    },
 +    {
-+      "name": "CtsLibcoreTestCases"
++      "name": "CtsUsbTests"
 +    },
 +    {
-+      "name": "CtsUsbTests"
++      "name": "CtsDrmTestCases",
++      "options": [
++        {
++          "exclude-filter": "android.drm.cts.DRMTest#testForwardLockAccess"
++        }
++      ]
 +    }
 +  ]
 +}
@@ -2299,7 +2324,7 @@ diff --git a/drivers/base/TEST_MAPPING b/drivers/base/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/drivers/base/TEST_MAPPING
-@@ -0,0 +1,327 @@
+@@ -0,0 +1,332 @@
 +{
 +  "imports": [
 +    {
@@ -2620,10 +2645,15 @@ new file mode 100644
 +      "name": "CtsBionicTestCases"
 +    },
 +    {
-+      "name": "CtsLibcoreTestCases"
++      "name": "CtsUsbTests"
 +    },
 +    {
-+      "name": "CtsUsbTests"
++      "name": "CtsDrmTestCases",
++      "options": [
++        {
++          "exclude-filter": "android.drm.cts.DRMTest#testForwardLockAccess"
++        }
++      ]
 +    }
 +  ]
 +}
@@ -2868,7 +2898,7 @@ diff --git a/drivers/block/TEST_MAPPING b/drivers/block/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/drivers/block/TEST_MAPPING
-@@ -0,0 +1,261 @@
+@@ -0,0 +1,266 @@
 +{
 +  "presubmit": [
 +    {
@@ -3123,10 +3153,15 @@ new file mode 100644
 +      "name": "CtsBionicTestCases"
 +    },
 +    {
-+      "name": "CtsLibcoreTestCases"
++      "name": "CtsUsbTests"
 +    },
 +    {
-+      "name": "CtsUsbTests"
++      "name": "CtsDrmTestCases",
++      "options": [
++        {
++          "exclude-filter": "android.drm.cts.DRMTest#testForwardLockAccess"
++        }
++      ]
 +    }
 +  ]
 +}
@@ -3387,7 +3422,7 @@ diff --git a/drivers/char/TEST_MAPPING b/drivers/char/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/drivers/char/TEST_MAPPING
-@@ -0,0 +1,327 @@
+@@ -0,0 +1,332 @@
 +{
 +  "imports": [
 +    {
@@ -3708,10 +3743,15 @@ new file mode 100644
 +      "name": "CtsBionicTestCases"
 +    },
 +    {
-+      "name": "CtsLibcoreTestCases"
++      "name": "CtsUsbTests"
 +    },
 +    {
-+      "name": "CtsUsbTests"
++      "name": "CtsDrmTestCases",
++      "options": [
++        {
++          "exclude-filter": "android.drm.cts.DRMTest#testForwardLockAccess"
++        }
++      ]
 +    }
 +  ]
 +}
@@ -4219,7 +4259,7 @@ diff --git a/drivers/dma-buf/TEST_MAPPING b/drivers/dma-buf/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/drivers/dma-buf/TEST_MAPPING
-@@ -0,0 +1,310 @@
+@@ -0,0 +1,315 @@
 +{
 +  "imports": [
 +    {
@@ -4523,10 +4563,15 @@ new file mode 100644
 +      "name": "VtsHalBluetoothAudioTargetTest"
 +    },
 +    {
-+      "name": "CtsLibcoreTestCases"
++      "name": "CtsUsbTests"
 +    },
 +    {
-+      "name": "CtsUsbTests"
++      "name": "CtsDrmTestCases",
++      "options": [
++        {
++          "exclude-filter": "android.drm.cts.DRMTest#testForwardLockAccess"
++        }
++      ]
 +    }
 +  ]
 +}
@@ -4534,7 +4579,7 @@ diff --git a/drivers/md/TEST_MAPPING b/drivers/md/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/drivers/md/TEST_MAPPING
-@@ -0,0 +1,312 @@
+@@ -0,0 +1,317 @@
 +{
 +  "imports": [
 +    {
@@ -4840,10 +4885,15 @@ new file mode 100644
 +      "name": "CtsBionicTestCases"
 +    },
 +    {
-+      "name": "CtsLibcoreTestCases"
++      "name": "CtsUsbTests"
 +    },
 +    {
-+      "name": "CtsUsbTests"
++      "name": "CtsDrmTestCases",
++      "options": [
++        {
++          "exclude-filter": "android.drm.cts.DRMTest#testForwardLockAccess"
++        }
++      ]
 +    }
 +  ]
 +}
@@ -4851,7 +4901,7 @@ diff --git a/drivers/net/TEST_MAPPING b/drivers/net/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/drivers/net/TEST_MAPPING
-@@ -0,0 +1,318 @@
+@@ -0,0 +1,323 @@
 +{
 +  "imports": [
 +    {
@@ -5163,10 +5213,15 @@ new file mode 100644
 +      "name": "CtsBionicTestCases"
 +    },
 +    {
-+      "name": "CtsLibcoreTestCases"
++      "name": "CtsUsbTests"
 +    },
 +    {
-+      "name": "CtsUsbTests"
++      "name": "CtsDrmTestCases",
++      "options": [
++        {
++          "exclude-filter": "android.drm.cts.DRMTest#testForwardLockAccess"
++        }
++      ]
 +    }
 +  ]
 +}
@@ -5597,7 +5652,7 @@ diff --git a/drivers/virtio/TEST_MAPPING b/drivers/virtio/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/drivers/virtio/TEST_MAPPING
-@@ -0,0 +1,327 @@
+@@ -0,0 +1,332 @@
 +{
 +  "imports": [
 +    {
@@ -5918,10 +5973,15 @@ new file mode 100644
 +      "name": "CtsBionicTestCases"
 +    },
 +    {
-+      "name": "CtsLibcoreTestCases"
++      "name": "CtsUsbTests"
 +    },
 +    {
-+      "name": "CtsUsbTests"
++      "name": "CtsDrmTestCases",
++      "options": [
++        {
++          "exclude-filter": "android.drm.cts.DRMTest#testForwardLockAccess"
++        }
++      ]
 +    }
 +  ]
 +}
@@ -5929,7 +5989,7 @@ diff --git a/fs/TEST_MAPPING b/fs/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/fs/TEST_MAPPING
-@@ -0,0 +1,330 @@
+@@ -0,0 +1,335 @@
 +{
 +  "imports": [
 +    {
@@ -6253,10 +6313,15 @@ new file mode 100644
 +      "name": "CtsBionicTestCases"
 +    },
 +    {
-+      "name": "CtsLibcoreTestCases"
++      "name": "CtsUsbTests"
 +    },
 +    {
-+      "name": "CtsUsbTests"
++      "name": "CtsDrmTestCases",
++      "options": [
++        {
++          "exclude-filter": "android.drm.cts.DRMTest#testForwardLockAccess"
++        }
++      ]
 +    }
 +  ]
 +}
@@ -6264,7 +6329,7 @@ diff --git a/include/asm-generic/TEST_MAPPING b/include/asm-generic/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/include/asm-generic/TEST_MAPPING
-@@ -0,0 +1,327 @@
+@@ -0,0 +1,332 @@
 +{
 +  "imports": [
 +    {
@@ -6585,10 +6650,15 @@ new file mode 100644
 +      "name": "CtsBionicTestCases"
 +    },
 +    {
-+      "name": "CtsLibcoreTestCases"
++      "name": "CtsUsbTests"
 +    },
 +    {
-+      "name": "CtsUsbTests"
++      "name": "CtsDrmTestCases",
++      "options": [
++        {
++          "exclude-filter": "android.drm.cts.DRMTest#testForwardLockAccess"
++        }
++      ]
 +    }
 +  ]
 +}
@@ -6596,7 +6666,7 @@ diff --git a/include/crypto/TEST_MAPPING b/include/crypto/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/include/crypto/TEST_MAPPING
-@@ -0,0 +1,327 @@
+@@ -0,0 +1,332 @@
 +{
 +  "imports": [
 +    {
@@ -6917,10 +6987,15 @@ new file mode 100644
 +      "name": "CtsBionicTestCases"
 +    },
 +    {
-+      "name": "CtsLibcoreTestCases"
++      "name": "CtsUsbTests"
 +    },
 +    {
-+      "name": "CtsUsbTests"
++      "name": "CtsDrmTestCases",
++      "options": [
++        {
++          "exclude-filter": "android.drm.cts.DRMTest#testForwardLockAccess"
++        }
++      ]
 +    }
 +  ]
 +}
@@ -6928,7 +7003,7 @@ diff --git a/include/drm/TEST_MAPPING b/include/drm/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/include/drm/TEST_MAPPING
-@@ -0,0 +1,318 @@
+@@ -0,0 +1,323 @@
 +{
 +  "imports": [
 +    {
@@ -7240,10 +7315,15 @@ new file mode 100644
 +      "name": "VtsHalBluetoothAudioTargetTest"
 +    },
 +    {
-+      "name": "CtsLibcoreTestCases"
++      "name": "CtsUsbTests"
 +    },
 +    {
-+      "name": "CtsUsbTests"
++      "name": "CtsDrmTestCases",
++      "options": [
++        {
++          "exclude-filter": "android.drm.cts.DRMTest#testForwardLockAccess"
++        }
++      ]
 +    }
 +  ]
 +}
@@ -7251,7 +7331,7 @@ diff --git a/include/linux/TEST_MAPPING b/include/linux/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/include/linux/TEST_MAPPING
-@@ -0,0 +1,335 @@
+@@ -0,0 +1,340 @@
 +{
 +  "imports": [
 +    {
@@ -7580,10 +7660,15 @@ new file mode 100644
 +      "name": "CtsBionicTestCases"
 +    },
 +    {
-+      "name": "CtsLibcoreTestCases"
++      "name": "CtsUsbTests"
 +    },
 +    {
-+      "name": "CtsUsbTests"
++      "name": "CtsDrmTestCases",
++      "options": [
++        {
++          "exclude-filter": "android.drm.cts.DRMTest#testForwardLockAccess"
++        }
++      ]
 +    }
 +  ]
 +}
@@ -8082,7 +8167,7 @@ diff --git a/include/net/TEST_MAPPING b/include/net/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/include/net/TEST_MAPPING
-@@ -0,0 +1,335 @@
+@@ -0,0 +1,340 @@
 +{
 +  "imports": [
 +    {
@@ -8411,10 +8496,15 @@ new file mode 100644
 +      "name": "CtsBionicTestCases"
 +    },
 +    {
-+      "name": "CtsLibcoreTestCases"
++      "name": "CtsUsbTests"
 +    },
 +    {
-+      "name": "CtsUsbTests"
++      "name": "CtsDrmTestCases",
++      "options": [
++        {
++          "exclude-filter": "android.drm.cts.DRMTest#testForwardLockAccess"
++        }
++      ]
 +    }
 +  ]
 +}
@@ -8422,7 +8512,7 @@ diff --git a/include/trace/TEST_MAPPING b/include/trace/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/include/trace/TEST_MAPPING
-@@ -0,0 +1,335 @@
+@@ -0,0 +1,340 @@
 +{
 +  "imports": [
 +    {
@@ -8751,10 +8841,15 @@ new file mode 100644
 +      "name": "CtsBionicTestCases"
 +    },
 +    {
-+      "name": "CtsLibcoreTestCases"
++      "name": "CtsUsbTests"
 +    },
 +    {
-+      "name": "CtsUsbTests"
++      "name": "CtsDrmTestCases",
++      "options": [
++        {
++          "exclude-filter": "android.drm.cts.DRMTest#testForwardLockAccess"
++        }
++      ]
 +    }
 +  ]
 +}
@@ -8762,7 +8857,7 @@ diff --git a/include/uapi/linux/TEST_MAPPING b/include/uapi/linux/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/include/uapi/linux/TEST_MAPPING
-@@ -0,0 +1,307 @@
+@@ -0,0 +1,312 @@
 +{
 +  "imports": [
 +    {
@@ -9063,10 +9158,15 @@ new file mode 100644
 +      "name": "CtsBionicTestCases"
 +    },
 +    {
-+      "name": "CtsLibcoreTestCases"
++      "name": "CtsUsbTests"
 +    },
 +    {
-+      "name": "CtsUsbTests"
++      "name": "CtsDrmTestCases",
++      "options": [
++        {
++          "exclude-filter": "android.drm.cts.DRMTest#testForwardLockAccess"
++        }
++      ]
 +    }
 +  ]
 +}
@@ -9074,7 +9174,7 @@ diff --git a/include/vdso/TEST_MAPPING b/include/vdso/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/include/vdso/TEST_MAPPING
-@@ -0,0 +1,316 @@
+@@ -0,0 +1,321 @@
 +{
 +  "imports": [
 +    {
@@ -9384,10 +9484,15 @@ new file mode 100644
 +      "name": "CtsBionicTestCases"
 +    },
 +    {
-+      "name": "CtsLibcoreTestCases"
++      "name": "CtsUsbTests"
 +    },
 +    {
-+      "name": "CtsUsbTests"
++      "name": "CtsDrmTestCases",
++      "options": [
++        {
++          "exclude-filter": "android.drm.cts.DRMTest#testForwardLockAccess"
++        }
++      ]
 +    }
 +  ]
 +}
@@ -9648,7 +9753,7 @@ diff --git a/kernel/bpf/TEST_MAPPING b/kernel/bpf/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/kernel/bpf/TEST_MAPPING
-@@ -0,0 +1,327 @@
+@@ -0,0 +1,332 @@
 +{
 +  "imports": [
 +    {
@@ -9969,10 +10074,15 @@ new file mode 100644
 +      "name": "CtsBionicTestCases"
 +    },
 +    {
-+      "name": "CtsLibcoreTestCases"
++      "name": "CtsUsbTests"
 +    },
 +    {
-+      "name": "CtsUsbTests"
++      "name": "CtsDrmTestCases",
++      "options": [
++        {
++          "exclude-filter": "android.drm.cts.DRMTest#testForwardLockAccess"
++        }
++      ]
 +    }
 +  ]
 +}
@@ -9980,7 +10090,7 @@ diff --git a/kernel/cgroup/TEST_MAPPING b/kernel/cgroup/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/kernel/cgroup/TEST_MAPPING
-@@ -0,0 +1,327 @@
+@@ -0,0 +1,332 @@
 +{
 +  "imports": [
 +    {
@@ -10301,10 +10411,15 @@ new file mode 100644
 +      "name": "CtsBionicTestCases"
 +    },
 +    {
-+      "name": "CtsLibcoreTestCases"
++      "name": "CtsUsbTests"
 +    },
 +    {
-+      "name": "CtsUsbTests"
++      "name": "CtsDrmTestCases",
++      "options": [
++        {
++          "exclude-filter": "android.drm.cts.DRMTest#testForwardLockAccess"
++        }
++      ]
 +    }
 +  ]
 +}
@@ -10597,7 +10712,7 @@ diff --git a/kernel/sched/TEST_MAPPING b/kernel/sched/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/kernel/sched/TEST_MAPPING
-@@ -0,0 +1,316 @@
+@@ -0,0 +1,321 @@
 +{
 +  "imports": [
 +    {
@@ -10907,10 +11022,15 @@ new file mode 100644
 +      "name": "CtsBionicTestCases"
 +    },
 +    {
-+      "name": "CtsLibcoreTestCases"
++      "name": "CtsUsbTests"
 +    },
 +    {
-+      "name": "CtsUsbTests"
++      "name": "CtsDrmTestCases",
++      "options": [
++        {
++          "exclude-filter": "android.drm.cts.DRMTest#testForwardLockAccess"
++        }
++      ]
 +    }
 +  ]
 +}
@@ -10918,7 +11038,7 @@ diff --git a/mm/TEST_MAPPING b/mm/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/mm/TEST_MAPPING
-@@ -0,0 +1,298 @@
+@@ -0,0 +1,303 @@
 +{
 +  "imports": [
 +    {
@@ -11210,10 +11330,15 @@ new file mode 100644
 +      "name": "CtsBionicTestCases"
 +    },
 +    {
-+      "name": "CtsLibcoreTestCases"
++      "name": "CtsUsbTests"
 +    },
 +    {
-+      "name": "CtsUsbTests"
++      "name": "CtsDrmTestCases",
++      "options": [
++        {
++          "exclude-filter": "android.drm.cts.DRMTest#testForwardLockAccess"
++        }
++      ]
 +    }
 +  ]
 +}
@@ -11222,7 +11347,7 @@ diff --git a/net/TEST_MAPPING b/net/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/net/TEST_MAPPING
-@@ -0,0 +1,314 @@
+@@ -0,0 +1,319 @@
 +{
 +  "presubmit": [
 +    {
@@ -11530,10 +11655,15 @@ new file mode 100644
 +      "name": "CtsBionicTestCases"
 +    },
 +    {
-+      "name": "CtsLibcoreTestCases"
++      "name": "CtsUsbTests"
 +    },
 +    {
-+      "name": "CtsUsbTests"
++      "name": "CtsDrmTestCases",
++      "options": [
++        {
++          "exclude-filter": "android.drm.cts.DRMTest#testForwardLockAccess"
++        }
++      ]
 +    }
 +  ]
 +}

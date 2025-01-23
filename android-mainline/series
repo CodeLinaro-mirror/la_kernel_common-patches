@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 82339c49119f Linux v6.12-214-g82339c49119f
-# Matches android-mainline 8fa606ea3560 ("Merge 82339c49119f ("Merge tag 'pull-xattr' of git://git.kernel.org/pub/scm/linux/kernel/git/viro/vfs") into android-mainline")
+# Matches android-mainline 89f5c613b951 ("ANDROID: dissuade people from using some build configs.")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -23,7 +23,6 @@ Revert-fib-rules-no-longer-hold-RTNL-in-fib_nl_dumprule.patch
 ANDROID-Revert-neighbour-fix-neigh_dump_info-return-value.patch
 Revert-fs-don-t-block-i_writecount-during-exec.patch
 Revert-mm-remove-PG_error.patch
-Revert-netfilter-xtables-avoid-NFPROTO_UNSPEC-where-needed.patch
 Revert-f2fs-remove-unreachable-lazytime-mount-option-parsing.patch
 _____ANNOTATION-pending-upstream_____.patch
 ONHOLD-FROMLIST-dma-buf-dma-heap-Keep-track-of-the-heap-device-struct.patch
