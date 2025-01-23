@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 59b723cd2adb Linux v6.12-rc6
-# Matches android-mainline 3f9280f10078 ("ANDROID: microdroid_defconfig: remove CONFIG_MODULES")
+# Applies onto upstream ff7afaeca1a1 Linux v6.12-rc6-110-gff7afaeca1a1
+# Matches android-mainline 75da14602e22 ("Merge ff7afaeca1a1 ("Merge tag 'nfs-for-6.12-3' of git://git.linux-nfs.org/projects/anna/linux-nfs") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
