@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream adc218676eef Linux v6.12
-# Matches android-mainline aa11a835c3ca ("ANDROID: Add thermal_debugfs.h to aarch64 allowlist")
+# Applies onto upstream 23acd177540d Linux v6.12-171-g23acd177540d
+# Matches android-mainline b3bee94cffd1 ("Merge 23acd177540d ("Merge tag 'vfs-6.13.ecryptfs' of git://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch

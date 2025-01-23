@@ -20,9 +20,8 @@ Signed-off-by: Daniel Rosenberg <drosen@google.com>
  fs/notify/inotify/inotify_user.c | 18 +++++++++++-
  include/linux/dcache.h           |  1 +
  include/linux/fsnotify.h         | 25 ++++++++++++++++
- include/linux/wait.h             |  1 +
  include/uapi/linux/fuse.h        |  1 +
- 11 files changed, 138 insertions(+), 10 deletions(-)
+ 10 files changed, 137 insertions(+), 10 deletions(-)
 
 diff --git a/fs/fuse/dev.c b/fs/fuse/dev.c
 --- a/fs/fuse/dev.c
@@ -330,17 +329,6 @@ diff --git a/include/linux/fsnotify.h b/include/linux/fsnotify.h
  	return fsnotify_parent(path->dentry, mask, path, FSNOTIFY_EVENT_PATH);
  }
  
-diff --git a/include/linux/wait.h b/include/linux/wait.h
---- a/include/linux/wait.h
-+++ b/include/linux/wait.h
-@@ -226,6 +226,7 @@ void __wake_up_pollfree(struct wait_queue_head *wq_head);
- #define wake_up_interruptible_nr(x, nr)	__wake_up(x, TASK_INTERRUPTIBLE, nr, NULL)
- #define wake_up_interruptible_all(x)	__wake_up(x, TASK_INTERRUPTIBLE, 0, NULL)
- #define wake_up_interruptible_sync(x)	__wake_up_sync((x), TASK_INTERRUPTIBLE)
-+#define wake_up_sync(x)			__wake_up_sync((x), TASK_NORMAL)
- 
- /*
-  * Wakeup macros to be used to report events to the targets.
 diff --git a/include/uapi/linux/fuse.h b/include/uapi/linux/fuse.h
 --- a/include/uapi/linux/fuse.h
 +++ b/include/uapi/linux/fuse.h
