@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 819837584309 Linux v6.12-rc5
-# Matches android-mainline f0999a133a65 ("Merge tag 'v6.12-rc5' into android-mainline")
+# Matches android-mainline e4f5dbb4c489 ("Revert "usb: dwc3: core: Fix system suspend on TI AM62 platforms"")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -24,6 +24,7 @@ ANDROID-Revert-neighbour-fix-neigh_dump_info-return-value.patch
 Revert-fs-don-t-block-i_writecount-during-exec.patch
 Revert-mm-remove-PG_error.patch
 Revert-netfilter-xtables-avoid-NFPROTO_UNSPEC-where-needed.patch
+Revert-usb-dwc3-core-Fix-system-suspend-on-TI-AM62-platforms.patch
 _____ANNOTATION-pending-upstream_____.patch
 ONHOLD-FROMLIST-dma-buf-dma-heap-Keep-track-of-the-heap-device-struct.patch
 ONHOLD-FROMLIST-dma-buf-system_heap-Add-a-system-uncached-heap-re-using-the-system-heap.patch
@@ -203,4 +204,3 @@ TODO-ANDROID-dma-buf-dma-heap-Fix-incorrect-merge-conflict-resolution.patch
 TODO-scsi-ufshch-Wait-for-status-to-be-removed.patch
 TODO-ANDROID-scripts-Makefile.modinst-Fix-merge-resolution-issue.patch
 _____ANNOTATION-remove-ANNOTATIONS-file_____.patch
-fixup-NOUPSTREAM-ANDROID-gki_defconfigs.patch

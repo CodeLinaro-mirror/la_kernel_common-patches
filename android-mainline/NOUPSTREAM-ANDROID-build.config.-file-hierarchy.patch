@@ -13,36 +13,22 @@ Signed-off-by: Lee Jones <lee.jones@linaro.org>
 Change-Id: I273c3968b70daaf60fd01106fb388475a8645c97
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
- BUILD.bazel                       |  1 -
- build.config.aarch64              |  4 ++++
- build.config.allmodconfig.aarch64 |  3 +++
- build.config.allmodconfig.arm     |  3 +++
- build.config.allmodconfig.x86_64  |  3 +++
- build.config.amlogic              |  8 ++++++++
- build.config.arm                  |  4 ++++
- build.config.common               | 14 ++++++++++++++
- build.config.constants            |  5 +++++
- build.config.crashdump            |  1 +
- build.config.crashdump.aarch64    |  6 ++++++
- build.config.crashdump.x86_64     |  6 ++++++
- build.config.db845c               | 10 ++++++++++
- build.config.gki                  |  5 +++++
- build.config.gki.aarch64          | 13 +++++++++++++
- build.config.gki.x86_64           | 13 +++++++++++++
- build.config.rockpi4              | 14 ++++++++++++++
- build.config.x86_64               |  4 ++++
- 18 files changed, 116 insertions(+), 1 deletion(-)
+ BUILD.bazel              |  1 -
+ build.config.aarch64     |  4 ++++
+ build.config.arm         |  4 ++++
+ build.config.common      |  8 ++++++++
+ build.config.constants   |  5 +++++
+ build.config.db845c      |  3 +++
+ build.config.gki         |  5 +++++
+ build.config.gki.aarch64 | 13 +++++++++++++
+ build.config.gki.x86_64  | 13 +++++++++++++
+ build.config.rockpi4     |  3 +++
+ build.config.x86_64      |  4 ++++
+ 11 files changed, 62 insertions(+), 1 deletion(-)
  create mode 100644 build.config.aarch64
- create mode 100644 build.config.allmodconfig.aarch64
- create mode 100644 build.config.allmodconfig.arm
- create mode 100644 build.config.allmodconfig.x86_64
- create mode 100644 build.config.amlogic
  create mode 100644 build.config.arm
  create mode 100644 build.config.common
  create mode 100644 build.config.constants
- create mode 100644 build.config.crashdump
- create mode 100644 build.config.crashdump.aarch64
- create mode 100644 build.config.crashdump.x86_64
  create mode 100644 build.config.db845c
  create mode 100644 build.config.gki
  create mode 100644 build.config.gki.aarch64
@@ -70,43 +56,6 @@ new file mode 100644
 +Image
 +modules
 +"
-diff --git a/build.config.allmodconfig.aarch64 b/build.config.allmodconfig.aarch64
-new file mode 100644
---- /dev/null
-+++ b/build.config.allmodconfig.aarch64
-@@ -0,0 +1,3 @@
-+. ${ROOT_DIR}/${KERNEL_DIR}/build.config.common
-+. ${ROOT_DIR}/${KERNEL_DIR}/build.config.aarch64
-+
-diff --git a/build.config.allmodconfig.arm b/build.config.allmodconfig.arm
-new file mode 100644
---- /dev/null
-+++ b/build.config.allmodconfig.arm
-@@ -0,0 +1,3 @@
-+. ${ROOT_DIR}/${KERNEL_DIR}/build.config.common
-+. ${ROOT_DIR}/${KERNEL_DIR}/build.config.arm
-+
-diff --git a/build.config.allmodconfig.x86_64 b/build.config.allmodconfig.x86_64
-new file mode 100644
---- /dev/null
-+++ b/build.config.allmodconfig.x86_64
-@@ -0,0 +1,3 @@
-+. ${ROOT_DIR}/${KERNEL_DIR}/build.config.common
-+. ${ROOT_DIR}/${KERNEL_DIR}/build.config.x86_64
-+
-diff --git a/build.config.amlogic b/build.config.amlogic
-new file mode 100644
---- /dev/null
-+++ b/build.config.amlogic
-@@ -0,0 +1,8 @@
-+. ${ROOT_DIR}/${KERNEL_DIR}/build.config.common
-+. ${ROOT_DIR}/${KERNEL_DIR}/build.config.gki.aarch64
-+
-+DEFCONFIG=amlogic_gki_defconfig
-+FRAGMENT_CONFIG=${KERNEL_DIR}/arch/arm64/configs/amlogic_gki.fragment
-+
-+PRE_DEFCONFIG_CMDS="KCONFIG_CONFIG=${ROOT_DIR}/${KERNEL_DIR}/arch/arm64/configs/${DEFCONFIG} ${ROOT_DIR}/${KERNEL_DIR}/scripts/kconfig/merge_config.sh -m -r ${ROOT_DIR}/${KERNEL_DIR}/arch/arm64/configs/gki_defconfig ${ROOT_DIR}/${FRAGMENT_CONFIG}"
-+POST_DEFCONFIG_CMDS="rm ${ROOT_DIR}/${KERNEL_DIR}/arch/arm64/configs/${DEFCONFIG}"
 diff --git a/build.config.arm b/build.config.arm
 new file mode 100644
 --- /dev/null
@@ -120,7 +69,7 @@ diff --git a/build.config.common b/build.config.common
 new file mode 100644
 --- /dev/null
 +++ b/build.config.common
-@@ -0,0 +1,14 @@
+@@ -0,0 +1,8 @@
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.constants
 +
 +BRANCH=android-mainline
@@ -129,12 +78,6 @@ new file mode 100644
 +DTC=$(command -v dtc)
 +
 +KCFLAGS="${KCFLAGS} -D__ANDROID_COMMON_KERNEL__"
-+EXTRA_CMDS=''
-+STOP_SHIP_TRACEPRINTK=1
-+IN_KERNEL_MODULES=1
-+DO_NOT_STRIP_MODULES=1
-+
-+HERMETIC_TOOLCHAIN=${HERMETIC_TOOLCHAIN:-1}
 diff --git a/build.config.constants b/build.config.constants
 new file mode 100644
 --- /dev/null
@@ -145,47 +88,12 @@ new file mode 100644
 +AARCH64_NDK_TRIPLE=aarch64-linux-android31
 +X86_64_NDK_TRIPLE=x86_64-linux-android31
 +ARM_NDK_TRIPLE=arm-linux-androideabi31
-diff --git a/build.config.crashdump b/build.config.crashdump
-new file mode 100644
---- /dev/null
-+++ b/build.config.crashdump
-@@ -0,0 +1 @@
-+DEFCONFIG=crashdump_defconfig
-diff --git a/build.config.crashdump.aarch64 b/build.config.crashdump.aarch64
-new file mode 100644
---- /dev/null
-+++ b/build.config.crashdump.aarch64
-@@ -0,0 +1,6 @@
-+. ${ROOT_DIR}/${KERNEL_DIR}/build.config.common
-+. ${ROOT_DIR}/${KERNEL_DIR}/build.config.aarch64
-+. ${ROOT_DIR}/${KERNEL_DIR}/build.config.crashdump
-+
-+# No modules
-+IN_KERNEL_MODULES=
-diff --git a/build.config.crashdump.x86_64 b/build.config.crashdump.x86_64
-new file mode 100644
---- /dev/null
-+++ b/build.config.crashdump.x86_64
-@@ -0,0 +1,6 @@
-+. ${ROOT_DIR}/${KERNEL_DIR}/build.config.common
-+. ${ROOT_DIR}/${KERNEL_DIR}/build.config.x86_64
-+. ${ROOT_DIR}/${KERNEL_DIR}/build.config.crashdump
-+
-+# No modules
-+IN_KERNEL_MODULES=
 diff --git a/build.config.db845c b/build.config.db845c
 new file mode 100644
 --- /dev/null
 +++ b/build.config.db845c
-@@ -0,0 +1,10 @@
+@@ -0,0 +1,3 @@
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.common
-+. ${ROOT_DIR}/${KERNEL_DIR}/build.config.aarch64
-+
-+BUILD_INITRAMFS=1
-+DEFCONFIG=db845c_gki_defconfig
-+FRAGMENT_CONFIG=${KERNEL_DIR}/arch/arm64/configs/db845c_gki.fragment
-+PRE_DEFCONFIG_CMDS="KCONFIG_CONFIG=${ROOT_DIR}/${KERNEL_DIR}/arch/arm64/configs/${DEFCONFIG} ${ROOT_DIR}/${KERNEL_DIR}/scripts/kconfig/merge_config.sh -m -r ${ROOT_DIR}/${KERNEL_DIR}/arch/arm64/configs/gki_defconfig ${ROOT_DIR}/${FRAGMENT_CONFIG}"
-+POST_DEFCONFIG_CMDS="rm ${ROOT_DIR}/${KERNEL_DIR}/arch/arm64/configs/${DEFCONFIG}"
 +
 +DTC_FLAGS="${DTC_FLAGS} -@"
 diff --git a/build.config.gki b/build.config.gki
@@ -238,20 +146,9 @@ diff --git a/build.config.rockpi4 b/build.config.rockpi4
 new file mode 100644
 --- /dev/null
 +++ b/build.config.rockpi4
-@@ -0,0 +1,14 @@
+@@ -0,0 +1,3 @@
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.common
-+. ${ROOT_DIR}/${KERNEL_DIR}/build.config.aarch64
-+TRIM_NONLISTED_KMI=""
-+KMI_SYMBOL_LIST_STRICT_MODE=""
 +
-+BUILD_INITRAMFS=1
-+LZ4_RAMDISK=1
-+DEFCONFIG=rockpi4_gki_defconfig
-+FRAGMENT_CONFIG=${KERNEL_DIR}/arch/arm64/configs/rockpi4_gki.fragment
-+PRE_DEFCONFIG_CMDS="KCONFIG_CONFIG=${ROOT_DIR}/${KERNEL_DIR}/arch/arm64/configs/${DEFCONFIG} ${ROOT_DIR}/${KERNEL_DIR}/scripts/kconfig/merge_config.sh -m -r ${ROOT_DIR}/${KERNEL_DIR}/arch/arm64/configs/gki_defconfig ${ROOT_DIR}/${FRAGMENT_CONFIG}"
-+POST_DEFCONFIG_CMDS="rm ${ROOT_DIR}/${KERNEL_DIR}/arch/arm64/configs/${DEFCONFIG}"
-+
-+DTS_EXT_DIR=common-modules/virtual-device
 +DTC_INCLUDE=${ROOT_DIR}/${KERNEL_DIR}/arch/arm64/boot/dts/rockchip
 diff --git a/build.config.x86_64 b/build.config.x86_64
 new file mode 100644
