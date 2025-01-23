@@ -26,9 +26,8 @@ Signed-off-by: Will McVicker <willmcvicker@google.com>
 Change-Id: Ibf05544ee8250a68b882328817a267518ae478b5
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
- Makefile              | 8 ++++++--
- scripts/Makefile.dtbs | 4 +++-
- 2 files changed, 9 insertions(+), 3 deletions(-)
+ Makefile | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
 diff --git a/Makefile b/Makefile
 --- a/Makefile
@@ -55,17 +54,3 @@ diff --git a/Makefile b/Makefile
  		\( -name '*.[aios]' -o -name '*.rsi' -o -name '*.ko' -o -name '.*.cmd' \
  		-o -name '*.ko.*' \
  		-o -name '*.dtb' -o -name '*.dtbo' \
-diff --git a/scripts/Makefile.dtbs b/scripts/Makefile.dtbs
---- a/scripts/Makefile.dtbs
-+++ b/scripts/Makefile.dtbs
-@@ -111,7 +111,9 @@ DTC_FLAGS += $(DTC_FLAGS_$(target-stem))
- # Set -@ if the target is a base DTB that overlay is applied onto
- DTC_FLAGS += $(if $(filter $(patsubst $(obj)/%,%,$@), $(base-dtb-y)), -@)
- 
--DTC_INCLUDE := $(srctree)/scripts/dtc/include-prefixes
-+# ANDROID: Allow DTC_INCLUDE to be set by the BUILD_CONFIG. This allows one to
-+# compile an out-of-tree device tree.
-+DTC_INCLUDE += $(srctree)/scripts/dtc/include-prefixes
- 
- dtc_cpp_flags = -Wp,-MMD,$(depfile).pre.tmp -nostdinc -I $(DTC_INCLUDE) -undef -D__DTS__
- 
