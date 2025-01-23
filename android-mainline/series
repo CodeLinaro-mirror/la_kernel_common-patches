@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream d3d1556696c1 Linux v6.12-rc2-74-gd3d1556696c1
-# Matches android-mainline 03987cb2e077 ("ANDROID: Delete explicit NDK_TRIPLE.")
+# Applies onto upstream 1d227fcc7222 Linux v6.12-rc2-205-g1d227fcc7222
+# Matches android-mainline 1f45d18ad7b6 ("Merge 1d227fcc7222 ("Merge tag 'net-6.12-rc3' of git://git.kernel.org/pub/scm/linux/kernel/git/netdev/net") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
