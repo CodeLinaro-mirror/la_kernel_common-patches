@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 1d227fcc7222 Linux v6.12-rc2-205-g1d227fcc7222
-# Matches android-mainline 4c2b12a9dad4 ("ANDROID: Add CtsRootBluetoothTestCases, vts_kernel_net_tests to the kernel-presubmit group")
+# Applies onto upstream 8e929cb546ee Linux v6.12-rc3
+# Matches android-mainline 842cf3e93eb1 ("Merge tag 'v6.12-rc3' into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
