@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 23acd177540d Linux v6.12-171-g23acd177540d
-# Matches android-mainline 6bb63612964c ("Revert "ANDROID: taskstats: track fsync syscalls"")
+# Applies onto upstream 0f25f0e4efae Linux v6.12-200-g0f25f0e4efae
+# Matches android-mainline 4a6cfd13678f ("Merge 0f25f0e4efae ("Merge tag 'pull-fd' of git://git.kernel.org/pub/scm/linux/kernel/git/viro/vfs") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -128,7 +128,6 @@ ANDROID-dm-dm-user-New-target-that-proxies-BIOs-to-userspace.patch
 ANDROID-dm-add-support-for-passing-through-derive_sw_secret.patch
 _____ANNOTATION-filesystem-changes_____.patch
 ANDROID-fuse-Leftover-changes-from-latest-upstream-effort.patch
-ANDROID-vfs-d_canonical_path-for-stacked-FS.patch
 ANDROID-overlayfs-override_creds-off-option-bypass-creator_cred.patch
 _____ANNOTATION-Incremental-filesystem_____.patch
 ANDROID-Initial-commit-of-Incremental-FS.patch

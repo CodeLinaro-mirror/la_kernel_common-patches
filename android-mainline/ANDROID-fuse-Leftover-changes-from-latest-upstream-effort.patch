@@ -17,11 +17,11 @@ Signed-off-by: Daniel Rosenberg <drosen@google.com>
  fs/fuse/inode.c                  |  7 +----
  fs/fuse/iomode.c                 |  7 ++++-
  fs/fuse/passthrough.c            | 23 +++++++++++++--
- fs/notify/inotify/inotify_user.c | 18 +++++++++++-
- include/linux/dcache.h           |  1 +
+ fs/notify/inotify/inotify_user.c | 22 ++++++++++++--
+ include/linux/dcache.h           |  3 +-
  include/linux/fsnotify.h         | 25 ++++++++++++++++
  include/uapi/linux/fuse.h        |  1 +
- 10 files changed, 137 insertions(+), 10 deletions(-)
+ 10 files changed, 141 insertions(+), 12 deletions(-)
 
 diff --git a/fs/fuse/dev.c b/fs/fuse/dev.c
 --- a/fs/fuse/dev.c
@@ -252,9 +252,18 @@ diff --git a/fs/fuse/passthrough.c b/fs/fuse/passthrough.c
 diff --git a/fs/notify/inotify/inotify_user.c b/fs/notify/inotify/inotify_user.c
 --- a/fs/notify/inotify/inotify_user.c
 +++ b/fs/notify/inotify/inotify_user.c
-@@ -778,13 +778,29 @@ SYSCALL_DEFINE3(inotify_add_watch, int, fd, const char __user *, pathname,
+@@ -732,6 +732,8 @@ SYSCALL_DEFINE3(inotify_add_watch, int, fd, const char __user *, pathname,
+ 	struct fsnotify_group *group;
+ 	struct inode *inode;
+ 	struct path path;
++	struct path alteredpath;
++	struct path *canonical_path = &path;
+ 	int ret;
+ 	unsigned flags = 0;
+ 
+@@ -773,13 +775,29 @@ SYSCALL_DEFINE3(inotify_add_watch, int, fd, const char __user *, pathname,
  	if (ret)
- 		goto fput_and_out;
+ 		return ret;
  
 +	/* support stacked filesystems */
 +	if (path.dentry && path.dentry->d_op) {
@@ -272,7 +281,8 @@ diff --git a/fs/notify/inotify/inotify_user.c b/fs/notify/inotify/inotify_user.c
 +	}
 +
  	/* inode held in place by reference to path; group by fget on fd */
- 	inode = path.dentry->d_inode;
+-	inode = path.dentry->d_inode;
++	inode = canonical_path->dentry->d_inode;
  	group = fd_file(f)->private_data;
  
  	/* create/update an inode mark */
@@ -280,9 +290,9 @@ diff --git a/fs/notify/inotify/inotify_user.c b/fs/notify/inotify/inotify_user.c
 -	path_put(&path);
 +path_put_and_out:
 +	path_put(canonical_path);
- fput_and_out:
- 	fdput(f);
  	return ret;
+ }
+ 
 diff --git a/include/linux/dcache.h b/include/linux/dcache.h
 --- a/include/linux/dcache.h
 +++ b/include/linux/dcache.h
@@ -294,6 +304,15 @@ diff --git a/include/linux/dcache.h b/include/linux/dcache.h
  } ____cacheline_aligned;
  
  /*
+@@ -267,7 +268,7 @@ extern int path_has_submounts(const struct path *);
+  * This adds the entry to the hash queues.
+  */
+ extern void d_rehash(struct dentry *);
+- 
++
+ extern void d_add(struct dentry *, struct inode *);
+ 
+ /* used for rename() and baskets */
 diff --git a/include/linux/fsnotify.h b/include/linux/fsnotify.h
 --- a/include/linux/fsnotify.h
 +++ b/include/linux/fsnotify.h
