@@ -23,7 +23,7 @@ Signed-off-by: Matthew Maurer <mmaurer@google.com>
 diff --git a/init/Kconfig b/init/Kconfig
 --- a/init/Kconfig
 +++ b/init/Kconfig
-@@ -1942,7 +1942,6 @@ config RUST
+@@ -1946,7 +1946,6 @@ config RUST
  	bool "Rust support"
  	depends on HAVE_RUST
  	depends on RUST_IS_AVAILABLE

@@ -1,9 +1,9 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream c964ced77262 Linux v6.12-rc3-87-gc964ced77262
-# Matches android-mainline 51f84025bb00 ("FROMGIT: regmap: kunit: Fix repeated test param")
-# Status: Tested
+# Applies onto upstream 42f7652d3eb5 Linux v6.12-rc4
+# Matches android-mainline e3cec126d408 ("Merge tag 'v6.12-rc4' into android-mainline")
+# Status: Untested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch
@@ -39,8 +39,6 @@ TODO-BACKPORT-scsi-ufs-core-Add-fill_crypto_prdt-variant-op.patch
 FROMLIST-sched-fix-include-for-task_cpu_possible.patch
 FROMGIT-objtool-Also-include-tools-include-uapi.patch
 ANDROID-Allow-MODVERSIONS-Rust-with-no-symbol-export.patch
-FROMGIT-kbuild-rust-add-CONFIG_RUSTC_LLVM_VERSION.patch
-FROMGIT-cfi-fix-conditions-for-HAVE_CFI_ICALL_NORMALIZE_INTEGERS.patch
 FROMLIST-selftests-futex-Order-calls-in-futex_requeue.patch
 FROMGIT-Bluetooth-Fix-type-of-len-in-rfcomm_sock_getsockopt-_old.patch
 FROMLIST-kbuild-Move-Wenum-enum-conversion-to-W-2.patch

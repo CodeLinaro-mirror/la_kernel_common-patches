@@ -91,7 +91,7 @@ diff --git a/drivers/clk/clk_test.c b/drivers/clk/clk_test.c
  static const struct clk_ops empty_clk_ops = { };
  
  #define DUMMY_CLOCK_INIT_RATE	(42 * 1000 * 1000)
-@@ -2666,448 +2659,6 @@ static struct kunit_suite clk_mux_no_reparent_test_suite = {
+@@ -2633,448 +2626,6 @@ static struct kunit_suite clk_mux_no_reparent_test_suite = {
  	.test_cases = clk_mux_no_reparent_test_cases,
  };
  
@@ -540,7 +540,7 @@ diff --git a/drivers/clk/clk_test.c b/drivers/clk/clk_test.c
  kunit_test_suites(
  	&clk_leaf_mux_set_rate_parent_test_suite,
  	&clk_test_suite,
-@@ -3120,10 +2671,8 @@ kunit_test_suites(
+@@ -3087,10 +2638,8 @@ kunit_test_suites(
  	&clk_range_test_suite,
  	&clk_range_maximize_test_suite,
  	&clk_range_minimize_test_suite,
