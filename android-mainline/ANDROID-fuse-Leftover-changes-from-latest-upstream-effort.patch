@@ -1,0 +1,140 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Daniel Rosenberg <drosen@google.com>
+Date: Mon, 1 Jul 2024 15:18:20 -0700
+Subject: ANDROID: fuse: Leftover changes from latest upstream effort
+
+Android already restricts this to Media Provider, and we'd prefer not to
+elevate Media Provider's permissions unless absolutely necessary.
+
+Change-Id: I56301d1da1f4bb5e84585712b6cd36344f1c82d6
+Bug: 333497409
+Test: Can Open File in Passthrough Mode
+Signed-off-by: Daniel Rosenberg <drosen@google.com>
+---
+ fs/fuse/inode.c       |  7 +------
+ fs/fuse/iomode.c      |  7 ++++++-
+ fs/fuse/passthrough.c | 23 +++++++++++++++++++++--
+ include/linux/wait.h  |  1 +
+ 4 files changed, 29 insertions(+), 9 deletions(-)
+
+diff --git a/fs/fuse/inode.c b/fs/fuse/inode.c
+--- a/fs/fuse/inode.c
++++ b/fs/fuse/inode.c
+@@ -1332,16 +1332,11 @@ static void process_init_reply(struct fuse_mount *fm, struct fuse_args *args,
+ 			 * on a stacked fs (e.g. overlayfs) themselves and with
+ 			 * max_stack_depth == 1, FUSE fs can be stacked as the
+ 			 * underlying fs of a stacked fs (e.g. overlayfs).
+-			 *
+-			 * Also don't allow the combination of FUSE_PASSTHROUGH
+-			 * and FUSE_WRITEBACK_CACHE, current design doesn't handle
+-			 * them together.
+ 			 */
+ 			if (IS_ENABLED(CONFIG_FUSE_PASSTHROUGH) &&
+ 			    (flags & FUSE_PASSTHROUGH) &&
+ 			    arg->max_stack_depth > 0 &&
+-			    arg->max_stack_depth <= FILESYSTEM_MAX_STACK_DEPTH &&
+-			    !(flags & FUSE_WRITEBACK_CACHE))  {
++			    arg->max_stack_depth <= FILESYSTEM_MAX_STACK_DEPTH) {
+ 				fc->passthrough = 1;
+ 				fc->max_stack_depth = arg->max_stack_depth;
+ 				fm->sb->s_stack_depth = arg->max_stack_depth;
+diff --git a/fs/fuse/iomode.c b/fs/fuse/iomode.c
+--- a/fs/fuse/iomode.c
++++ b/fs/fuse/iomode.c
+@@ -51,11 +51,15 @@ int fuse_file_cached_io_open(struct inode *inode, struct fuse_file *ff)
+ 	 * Check if inode entered passthrough io mode while waiting for parallel
+ 	 * dio write completion.
+ 	 */
++	/* Android's use case requires opening files in both passthrough and non
++	 * passthrough modes */
++#if 0
+ 	if (fuse_inode_backing(fi)) {
+ 		clear_bit(FUSE_I_CACHE_IO_MODE, &fi->state);
+ 		spin_unlock(&fi->lock);
+ 		return -ETXTBSY;
+ 	}
++#endif
+ 
+ 	WARN_ON(ff->iomode == IOM_UNCACHED);
+ 	if (ff->iomode == IOM_NONE) {
+@@ -198,6 +202,7 @@ int fuse_file_io_open(struct file *file, struct inode *inode)
+ {
+ 	struct fuse_file *ff = file->private_data;
+ 	struct fuse_inode *fi = get_fuse_inode(inode);
++	struct fuse_conn *fc = get_fuse_conn(inode);
+ 	int err;
+ 
+ 	/*
+@@ -212,7 +217,7 @@ int fuse_file_io_open(struct file *file, struct inode *inode)
+ 	 * which is already open for passthrough.
+ 	 */
+ 	err = -EINVAL;
+-	if (fuse_inode_backing(fi) && !(ff->open_flags & FOPEN_PASSTHROUGH))
++	if (fuse_inode_backing(fi) && !(ff->open_flags & FOPEN_PASSTHROUGH) && !fc->writeback_cache)
+ 		goto fail;
+ 
+ 	/*
+diff --git a/fs/fuse/passthrough.c b/fs/fuse/passthrough.c
+--- a/fs/fuse/passthrough.c
++++ b/fs/fuse/passthrough.c
+@@ -21,8 +21,19 @@ static void fuse_file_accessed(struct file *file)
+ static void fuse_file_modified(struct file *file)
+ {
+ 	struct inode *inode = file_inode(file);
+-
+-	fuse_invalidate_attr_mask(inode, FUSE_STATX_MODSIZE);
++	struct fuse_conn *fc = get_fuse_conn(inode);
++	struct fuse_file *ff = file->private_data;
++	struct file *backing_file = fuse_file_passthrough(ff);
++	struct inode *backing_inode = file_inode(backing_file);
++
++	if (!fc->writeback_cache) {
++		fuse_invalidate_attr_mask(inode, FUSE_STATX_MODSIZE);
++	} else {
++		inode_set_mtime_to_ts(inode, inode_get_mtime(backing_inode));
++		inode_set_ctime_to_ts(inode, inode_get_ctime(backing_inode));
++		inode->i_blocks = backing_inode->i_blocks;
++		i_size_write(inode, i_size_read(backing_inode));
++	}
+ }
+ 
+ ssize_t fuse_passthrough_read_iter(struct kiocb *iocb, struct iov_iter *iter)
+@@ -220,9 +231,13 @@ int fuse_backing_open(struct fuse_conn *fc, struct fuse_backing_map *map)
+ 	pr_debug("%s: fd=%d flags=0x%x\n", __func__, map->fd, map->flags);
+ 
+ 	/* TODO: relax CAP_SYS_ADMIN once backing files are visible to lsof */
++	/* Android already restricts access here, and we don't want to grant extra
++	 * Permissions to the daemon */
++#if 0
+ 	res = -EPERM;
+ 	if (!fc->passthrough || !capable(CAP_SYS_ADMIN))
+ 		goto out;
++#endif
+ 
+ 	res = -EINVAL;
+ 	if (map->flags || map->padding)
+@@ -272,9 +287,13 @@ int fuse_backing_close(struct fuse_conn *fc, int backing_id)
+ 	pr_debug("%s: backing_id=%d\n", __func__, backing_id);
+ 
+ 	/* TODO: relax CAP_SYS_ADMIN once backing files are visible to lsof */
++	/* Android already restricts access here, and we don't want to grant extra
++	 * Permissions to the daemon */
++#if 0
+ 	err = -EPERM;
+ 	if (!fc->passthrough || !capable(CAP_SYS_ADMIN))
+ 		goto out;
++#endif
+ 
+ 	err = -EINVAL;
+ 	if (backing_id <= 0)
+diff --git a/include/linux/wait.h b/include/linux/wait.h
+--- a/include/linux/wait.h
++++ b/include/linux/wait.h
+@@ -226,6 +226,7 @@ void __wake_up_pollfree(struct wait_queue_head *wq_head);
+ #define wake_up_interruptible_nr(x, nr)	__wake_up(x, TASK_INTERRUPTIBLE, nr, NULL)
+ #define wake_up_interruptible_all(x)	__wake_up(x, TASK_INTERRUPTIBLE, 0, NULL)
+ #define wake_up_interruptible_sync(x)	__wake_up_sync((x), TASK_INTERRUPTIBLE)
++#define wake_up_sync(x)			__wake_up_sync((x), TASK_NORMAL)
+ 
+ /*
+  * Wakeup macros to be used to report events to the targets.

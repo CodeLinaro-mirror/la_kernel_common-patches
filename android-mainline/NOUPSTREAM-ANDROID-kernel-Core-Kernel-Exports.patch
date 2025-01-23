@@ -483,7 +483,7 @@ diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
 diff --git a/kernel/sched/syscalls.c b/kernel/sched/syscalls.c
 --- a/kernel/sched/syscalls.c
 +++ b/kernel/sched/syscalls.c
-@@ -799,6 +799,7 @@ int sched_setscheduler(struct task_struct *p, int policy,
+@@ -805,6 +805,7 @@ int sched_setscheduler(struct task_struct *p, int policy,
  {
  	return _sched_setscheduler(p, policy, param, true);
  }
@@ -491,7 +491,7 @@ diff --git a/kernel/sched/syscalls.c b/kernel/sched/syscalls.c
  
  int sched_setattr(struct task_struct *p, const struct sched_attr *attr)
  {
-@@ -829,6 +830,7 @@ int sched_setscheduler_nocheck(struct task_struct *p, int policy,
+@@ -835,6 +836,7 @@ int sched_setscheduler_nocheck(struct task_struct *p, int policy,
  {
  	return _sched_setscheduler(p, policy, param, false);
  }
