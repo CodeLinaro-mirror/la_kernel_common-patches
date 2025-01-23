@@ -1,9 +1,9 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 42f7652d3eb5 Linux v6.12-rc4
-# Matches android-mainline 7dceab7d60b0 ("ANDROID: delete build.config.microdroid*.")
-# Status: Untested
+# Applies onto upstream 819837584309 Linux v6.12-rc5
+# Matches android-mainline f0999a133a65 ("Merge tag 'v6.12-rc5' into android-mainline")
+# Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch
@@ -203,3 +203,4 @@ TODO-ANDROID-dma-buf-dma-heap-Fix-incorrect-merge-conflict-resolution.patch
 TODO-scsi-ufshch-Wait-for-status-to-be-removed.patch
 TODO-ANDROID-scripts-Makefile.modinst-Fix-merge-resolution-issue.patch
 _____ANNOTATION-remove-ANNOTATIONS-file_____.patch
+fixup-NOUPSTREAM-ANDROID-gki_defconfigs.patch

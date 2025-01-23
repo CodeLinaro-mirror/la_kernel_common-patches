@@ -1,0 +1,59 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Lee Jones <joneslee@google.com>
+Date: Thu, 23 Jan 2025 13:58:25 +0000
+Subject: fixup! NOUPSTREAM: ANDROID: gki_defconfigs
+
+Change-Id: I16d5bf3b3d38e0db58e40c2a9a90f710fc28b9cd
+---
+ kmi/aarch64/defconfig/allmodconfig |  9 +++++++++
+ kmi/arm/defconfig/allmodconfig     | 10 ++++++++++
+ kmi/x86_64/defconfig/allmodconfig  | 10 ++++++++++
+ 3 files changed, 29 insertions(+)
+ create mode 100644 kmi/aarch64/defconfig/allmodconfig
+ create mode 100644 kmi/arm/defconfig/allmodconfig
+ create mode 100644 kmi/x86_64/defconfig/allmodconfig
+
+diff --git a/kmi/aarch64/defconfig/allmodconfig b/kmi/aarch64/defconfig/allmodconfig
+new file mode 100644
+--- /dev/null
++++ b/kmi/aarch64/defconfig/allmodconfig
+@@ -0,0 +1,9 @@
++# CONFIG_AFS_FS is not set
++# CONFIG_AF_RXRPC is not set
++# CONFIG_BPFILTER is not set
++# CONFIG_BUILTIN_MODULE_RANGES is not set
++# CONFIG_RANDSTRUCT is not set
++# CONFIG_RANDSTRUCT_FULL is not set
++CONFIG_RANDSTRUCT_NONE=y
++# CONFIG_SAMPLES is not set
++# CONFIG_WERROR is not set
+diff --git a/kmi/arm/defconfig/allmodconfig b/kmi/arm/defconfig/allmodconfig
+new file mode 100644
+--- /dev/null
++++ b/kmi/arm/defconfig/allmodconfig
+@@ -0,0 +1,10 @@
++CONFIG_UNWINDER_FRAME_POINTER=y
++# CONFIG_AFS_FS is not set
++# CONFIG_AF_RXRPC is not set
++# CONFIG_BPFILTER is not set
++# CONFIG_BUILTIN_MODULE_RANGES is not set
++# CONFIG_RANDSTRUCT is not set
++# CONFIG_RANDSTRUCT_FULL is not set
++CONFIG_RANDSTRUCT_NONE=y
++# CONFIG_SAMPLES is not set
++# CONFIG_WERROR is not set
+diff --git a/kmi/x86_64/defconfig/allmodconfig b/kmi/x86_64/defconfig/allmodconfig
+new file mode 100644
+--- /dev/null
++++ b/kmi/x86_64/defconfig/allmodconfig
+@@ -0,0 +1,10 @@
++CONFIG_UNWINDER_FRAME_POINTER=y
++# CONFIG_AFS_FS is not set
++# CONFIG_AF_RXRPC is not set
++# CONFIG_BPFILTER is not set
++# CONFIG_BUILTIN_MODULE_RANGES is not set
++# CONFIG_RANDSTRUCT is not set
++# CONFIG_RANDSTRUCT_FULL is not set
++CONFIG_RANDSTRUCT_NONE=y
++# CONFIG_SAMPLES is not set
++# CONFIG_WERROR is not set
