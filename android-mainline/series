@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 6485cf5ea253 Linux v6.12-rc3-7-g6485cf5ea253
-# Matches android-mainline d326f904525a ("ANDROID: dm-default-key: Prevent kernel crash on invalid table")
+# Applies onto upstream c964ced77262 Linux v6.12-rc3-87-gc964ced77262
+# Matches android-mainline cf234cc9d06d ("Merge c964ced77262 ("Merge tag 'for-linus' of git://git.kernel.org/pub/scm/linux/kernel/git/rdma/rdma") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
