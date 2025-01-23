@@ -2034,7 +2034,7 @@ diff --git a/tools/testing/selftests/rtc/rtctest.c b/tools/testing/selftests/rtc
 diff --git a/tools/testing/selftests/timers/posix_timers.c b/tools/testing/selftests/timers/posix_timers.c
 --- a/tools/testing/selftests/timers/posix_timers.c
 +++ b/tools/testing/selftests/timers/posix_timers.c
-@@ -250,6 +250,8 @@ static void *ignore_thread(void *arg)
+@@ -254,6 +254,8 @@ static void *ignore_thread(void *arg)
  	return NULL;
  }
  
@@ -2043,7 +2043,7 @@ diff --git a/tools/testing/selftests/timers/posix_timers.c b/tools/testing/selft
  static void check_sig_ign(int thread)
  {
  	struct tmrsig tsig = { };
-@@ -335,6 +337,7 @@ static void check_sig_ign(int thread)
+@@ -339,6 +341,7 @@ static void check_sig_ign(int thread)
  				 "check_sig_ign SIGEV_THREAD_ID\n");
  	}
  }
@@ -2051,7 +2051,7 @@ diff --git a/tools/testing/selftests/timers/posix_timers.c b/tools/testing/selft
  
  static void check_rearm(void)
  {
-@@ -599,7 +602,7 @@ static void check_overrun(int which, const char *name)
+@@ -603,7 +606,7 @@ static void check_overrun(int which, const char *name)
  int main(int argc, char **argv)
  {
  	ksft_print_header();
@@ -2060,7 +2060,7 @@ diff --git a/tools/testing/selftests/timers/posix_timers.c b/tools/testing/selft
  
  	ksft_print_msg("Testing posix timers. False negative may happen on CPU execution \n");
  	ksft_print_msg("based timers if other threads run on the CPU...\n");
-@@ -621,10 +624,13 @@ int main(int argc, char **argv)
+@@ -625,10 +628,13 @@ int main(int argc, char **argv)
  	check_timer_create(CLOCK_PROCESS_CPUTIME_ID, "CLOCK_PROCESS_CPUTIME_ID");
  	check_timer_distribution();
  

@@ -58,7 +58,7 @@ diff --git a/Makefile b/Makefile
 diff --git a/scripts/Makefile.dtbs b/scripts/Makefile.dtbs
 --- a/scripts/Makefile.dtbs
 +++ b/scripts/Makefile.dtbs
-@@ -111,7 +111,9 @@ DTC_FLAGS += $(DTC_FLAGS_$(target-stem))
+@@ -113,7 +113,9 @@ DTC_FLAGS += $(DTC_FLAGS_$(target-stem))
  # Set -@ if the target is a base DTB that overlay is applied onto
  DTC_FLAGS += $(if $(filter $(patsubst $(obj)/%,%,$@), $(base-dtb-y)), -@)
  

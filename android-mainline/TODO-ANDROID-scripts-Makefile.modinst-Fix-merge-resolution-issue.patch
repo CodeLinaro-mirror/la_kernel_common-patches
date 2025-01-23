@@ -13,7 +13,7 @@ Change-Id: Ic4e24b8466a79b8678edd653a9e34d23a18939f4
 diff --git a/scripts/Makefile.dtbs b/scripts/Makefile.dtbs
 --- a/scripts/Makefile.dtbs
 +++ b/scripts/Makefile.dtbs
-@@ -115,7 +115,7 @@ DTC_FLAGS += $(if $(filter $(patsubst $(obj)/%,%,$@), $(base-dtb-y)), -@)
+@@ -117,7 +117,7 @@ DTC_FLAGS += $(if $(filter $(patsubst $(obj)/%,%,$@), $(base-dtb-y)), -@)
  # compile an out-of-tree device tree.
  DTC_INCLUDE += $(srctree)/scripts/dtc/include-prefixes
  

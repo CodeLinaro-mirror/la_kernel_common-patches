@@ -580,7 +580,7 @@ diff --git a/drivers/usb/gadget/composite.c b/drivers/usb/gadget/composite.c
 --- a/drivers/usb/gadget/composite.c
 +++ b/drivers/usb/gadget/composite.c
 @@ -22,6 +22,7 @@
- #include <asm/unaligned.h>
+ #include <linux/unaligned.h>
  
  #include "u_os_desc.h"
 +#include "android_configfs_uevent.h"
