@@ -19,7 +19,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  build.config.allmodconfig.aarch64 |  4 ++++
  build.config.allmodconfig.arm     |  4 ++++
  build.config.allmodconfig.x86_64  |  4 ++++
- build.config.amlogic              | 30 ++++++++++++++++++++++++++++++
+ build.config.amlogic              |  8 ++++++++
  build.config.arm                  |  7 +++++++
  build.config.common               | 19 +++++++++++++++++++
  build.config.constants            |  5 +++++
@@ -35,7 +35,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  build.config.microdroid.x86_64    |  6 ++++++
  build.config.rockpi4              | 14 ++++++++++++++
  build.config.x86_64               |  7 +++++++
- 22 files changed, 174 insertions(+), 1 deletion(-)
+ 22 files changed, 152 insertions(+), 1 deletion(-)
  create mode 100644 build.config.aarch64
  create mode 100644 build.config.allmodconfig
  create mode 100644 build.config.allmodconfig.aarch64
@@ -136,7 +136,8 @@ diff --git a/build.config.amlogic b/build.config.amlogic
 new file mode 100644
 --- /dev/null
 +++ b/build.config.amlogic
-@@ -0,0 +1,30 @@
+@@ -0,0 +1,8 @@
++. ${ROOT_DIR}/${KERNEL_DIR}/build.config.common
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.gki.aarch64
 +
 +DEFCONFIG=amlogic_gki_defconfig
@@ -144,29 +145,6 @@ new file mode 100644
 +
 +PRE_DEFCONFIG_CMDS="KCONFIG_CONFIG=${ROOT_DIR}/${KERNEL_DIR}/arch/arm64/configs/${DEFCONFIG} ${ROOT_DIR}/${KERNEL_DIR}/scripts/kconfig/merge_config.sh -m -r ${ROOT_DIR}/${KERNEL_DIR}/arch/arm64/configs/gki_defconfig ${ROOT_DIR}/${FRAGMENT_CONFIG}"
 +POST_DEFCONFIG_CMDS="rm ${ROOT_DIR}/${KERNEL_DIR}/arch/arm64/configs/${DEFCONFIG}"
-+
-+# needed for DT overlay support
-+DTC_FLAGS="-@"
-+
-+MAKE_GOALS="
-+Image
-+modules
-+Image.lz4
-+Image.gz
-+dtbs
-+"
-+
-+#
-+# NOTE: Using Image.lz4 in MAKE_GOALS does not work because
-+#   kernel build passes legacy option (-l) to lz4 command
-+#   and u-boot fails to decompress.  Instead, add custom
-+#   command to lz4 compress same options as kernel, but
-+#   without the -l.
-+#
-+EXTRA_CMDS="lz4_compress"
-+function lz4_compress() {
-+        lz4 -f -12 --favor-decSpeed ${OUT_DIR}/arch/arm64/boot/Image ${OUT_DIR}/arch/arm64/boot/Image.lz4
-+}
 diff --git a/build.config.arm b/build.config.arm
 new file mode 100644
 --- /dev/null

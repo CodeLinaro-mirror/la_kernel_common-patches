@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 75b607fab38d Linux v6.12-rc2-58-g75b607fab38d
-# Matches android-mainline 12c824a93840 ("Merge 75b607fab38d ("Merge tag 'sched_ext-for-6.12-rc2-fixes' of git://git.kernel.org/pub/scm/linux/kernel/git/tj/sched_ext") into android-mainline")
+# Matches android-mainline 9d239c320038 ("ANDROID: Allow MODVERSIONS + Rust with no symbol export")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -39,6 +39,9 @@ FROMLIST-selftests-timers-Guard-LONG_MAX-LONG_MIN-defines.patch
 FIXME-android_rvh_update_thermal_stats-is-no-longer-used.patch
 TODO-BACKPORT-scsi-ufs-core-Add-fill_crypto_prdt-variant-op.patch
 FROMLIST-sched-fix-include-for-task_cpu_possible.patch
+FROMLIST-cfi-fix-conditions-in-HAVE_CFI_ICALL_NORMALIZE_INTEGERS.patch
+FROMGIT-objtool-Also-include-tools-include-uapi.patch
+ANDROID-Allow-MODVERSIONS-Rust-with-no-symbol-export.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 ANDROID-binder-fold-common-setup-of-node_prio.patch

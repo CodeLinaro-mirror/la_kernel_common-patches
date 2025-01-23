@@ -24,9 +24,9 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  drivers/android/Kconfig       |  12 +++
  drivers/android/Makefile      |   1 +
- drivers/android/debug_kinfo.c | 188 ++++++++++++++++++++++++++++++++++
- drivers/android/debug_kinfo.h |  68 ++++++++++++
- 4 files changed, 269 insertions(+)
+ drivers/android/debug_kinfo.c | 190 ++++++++++++++++++++++++++++++++++
+ drivers/android/debug_kinfo.h |  69 ++++++++++++
+ 4 files changed, 272 insertions(+)
  create mode 100644 drivers/android/debug_kinfo.c
  create mode 100644 drivers/android/debug_kinfo.h
 
@@ -62,7 +62,7 @@ diff --git a/drivers/android/debug_kinfo.c b/drivers/android/debug_kinfo.c
 new file mode 100644
 --- /dev/null
 +++ b/drivers/android/debug_kinfo.c
-@@ -0,0 +1,188 @@
+@@ -0,0 +1,190 @@
 +// SPDX-License-Identifier: GPL-2.0
 +/*
 + * debug_kinfo.c - backup kernel information for bootloader usage
@@ -88,6 +88,7 @@ new file mode 100644
 +extern const unsigned long kallsyms_addresses[] __weak;
 +extern const int kallsyms_offsets[] __weak;
 +extern const u8 kallsyms_names[] __weak;
++extern const u8 kallsyms_seqs_of_names[] __weak;
 +
 +/*
 + * Tell the compiler that the count isn't in the small data section if the arch
@@ -221,6 +222,7 @@ new file mode 100644
 +	info->_token_table_pa = (u64)__pa_symbol((volatile void *)kallsyms_token_table);
 +	info->_token_index_pa = (u64)__pa_symbol((volatile void *)kallsyms_token_index);
 +	info->_markers_pa = (u64)__pa_symbol((volatile void *)kallsyms_markers);
++	info->_seqs_of_names_pa = (u64)__pa_symbol((volatile void *)kallsyms_seqs_of_names);
 +	info->thread_size = THREAD_SIZE;
 +	info->swapper_pg_dir_pa = (u64)__pa_symbol(swapper_pg_dir);
 +	strscpy(info->last_uts_release, init_utsname()->release, sizeof(info->last_uts_release));
@@ -255,7 +257,7 @@ diff --git a/drivers/android/debug_kinfo.h b/drivers/android/debug_kinfo.h
 new file mode 100644
 --- /dev/null
 +++ b/drivers/android/debug_kinfo.h
-@@ -0,0 +1,68 @@
+@@ -0,0 +1,69 @@
 +// SPDX-License-Identifier: GPL-2.0
 +/*
 + * debug_kinfo.h - backup kernel information for bootloader usage
@@ -298,6 +300,7 @@ new file mode 100644
 +	__u64 _token_table_pa;
 +	__u64 _token_index_pa;
 +	__u64 _markers_pa;
++	__u64 _seqs_of_names_pa;
 +
 +	/* For frame pointer */
 +	__u32 thread_size;
