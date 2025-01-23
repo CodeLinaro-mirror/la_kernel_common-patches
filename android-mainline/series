@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 3e7447ab48d1 Linux v6.12-273-g3e7447ab48d1
-# Matches android-mainline 91dc1b3a0fd6 ("Merge 3e7447ab48d1 ("Merge tag 'ext4_for_linus-6.13-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/tytso/ext4") into android-mainline")
+# Applies onto upstream c14a8a4c04c5 Linux v6.12-393-gc14a8a4c04c5
+# Matches android-mainline ecd65d38f2fe ("Merge c14a8a4c04c5 ("Merge tag 'for-6.13-tag' of git://git.kernel.org/pub/scm/linux/kernel/git/kdave/linux") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
