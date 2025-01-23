@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream de2f378f2b77 Linux v6.12-rc6-279-gde2f378f2b77
-# Matches android-mainline eedba4be301d ("Merge de2f378f2b77 ("Merge tag 'nfsd-6.12-4' of git://git.kernel.org/pub/scm/linux/kernel/git/cel/linux") into android-mainline")
+# Matches android-mainline e47e35a8ef2f ("Reapply "usb: dwc3: core: Fix system suspend on TI AM62 platforms"")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -24,7 +24,6 @@ ANDROID-Revert-neighbour-fix-neigh_dump_info-return-value.patch
 Revert-fs-don-t-block-i_writecount-during-exec.patch
 Revert-mm-remove-PG_error.patch
 Revert-netfilter-xtables-avoid-NFPROTO_UNSPEC-where-needed.patch
-Revert-usb-dwc3-core-Fix-system-suspend-on-TI-AM62-platforms.patch
 _____ANNOTATION-pending-upstream_____.patch
 ONHOLD-FROMLIST-dma-buf-dma-heap-Keep-track-of-the-heap-device-struct.patch
 ONHOLD-FROMLIST-dma-buf-system_heap-Add-a-system-uncached-heap-re-using-the-system-heap.patch
