@@ -528,7 +528,7 @@ diff --git a/net/netfilter/xt_IDLETIMER.c b/net/netfilter/xt_IDLETIMER.c
  		kfree(info->timer->attr.attr.name);
  		kfree(info->timer);
  	} else {
-@@ -561,3 +813,4 @@ MODULE_DESCRIPTION("Xtables: idle time monitor");
+@@ -540,3 +792,4 @@ MODULE_DESCRIPTION("Xtables: idle time monitor");
  MODULE_LICENSE("GPL v2");
  MODULE_ALIAS("ipt_IDLETIMER");
  MODULE_ALIAS("ip6t_IDLETIMER");

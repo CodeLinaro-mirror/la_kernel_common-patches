@@ -13,44 +13,44 @@ Change-Id: I3cf942bd0418ad55a6559d6933927b0da86da595
 Signed-off-by: Steve Muckle <smuckle@google.com>
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
- arch/x86/crypto/TEST_MAPPING                  | 288 +++++++++++++++++
- arch/x86/entry/TEST_MAPPING                   | 248 +++++++++++++++
- arch/x86/include/asm/TEST_MAPPING             | 288 +++++++++++++++++
- arch/x86/kernel/fpu/TEST_MAPPING              | 288 +++++++++++++++++
- arch/x86/net/TEST_MAPPING                     | 269 ++++++++++++++++
- block/TEST_MAPPING                            | 296 ++++++++++++++++++
- drivers/android/TEST_MAPPING                  | 288 +++++++++++++++++
- drivers/base/TEST_MAPPING                     | 288 +++++++++++++++++
+ arch/x86/crypto/TEST_MAPPING                  | 294 +++++++++++++++++
+ arch/x86/entry/TEST_MAPPING                   | 248 ++++++++++++++
+ arch/x86/include/asm/TEST_MAPPING             | 294 +++++++++++++++++
+ arch/x86/kernel/fpu/TEST_MAPPING              | 294 +++++++++++++++++
+ arch/x86/net/TEST_MAPPING                     | 275 ++++++++++++++++
+ block/TEST_MAPPING                            | 302 ++++++++++++++++++
+ drivers/android/TEST_MAPPING                  | 294 +++++++++++++++++
+ drivers/base/TEST_MAPPING                     | 294 +++++++++++++++++
  drivers/base/power/TEST_MAPPING               | 232 ++++++++++++++
- drivers/block/TEST_MAPPING                    | 237 ++++++++++++++
- drivers/block/zram/TEST_MAPPING               | 248 +++++++++++++++
- drivers/char/TEST_MAPPING                     | 288 +++++++++++++++++
+ drivers/block/TEST_MAPPING                    | 243 ++++++++++++++
+ drivers/block/zram/TEST_MAPPING               | 248 ++++++++++++++
+ drivers/char/TEST_MAPPING                     | 294 +++++++++++++++++
  drivers/cpufreq/TEST_MAPPING                  | 258 +++++++++++++++
  drivers/cpuidle/TEST_MAPPING                  | 232 ++++++++++++++
- drivers/dma-buf/TEST_MAPPING                  | 280 +++++++++++++++++
- drivers/md/TEST_MAPPING                       | 288 +++++++++++++++++
- drivers/net/TEST_MAPPING                      | 288 +++++++++++++++++
+ drivers/dma-buf/TEST_MAPPING                  | 286 +++++++++++++++++
+ drivers/md/TEST_MAPPING                       | 294 +++++++++++++++++
+ drivers/net/TEST_MAPPING                      | 294 +++++++++++++++++
  drivers/usb/TEST_MAPPING                      | 197 ++++++++++++
  drivers/usb/core/TEST_MAPPING                 | 216 +++++++++++++
- drivers/virtio/TEST_MAPPING                   | 288 +++++++++++++++++
- fs/TEST_MAPPING                               | 291 +++++++++++++++++
- include/asm-generic/TEST_MAPPING              | 288 +++++++++++++++++
- include/crypto/TEST_MAPPING                   | 288 +++++++++++++++++
- include/drm/TEST_MAPPING                      | 288 +++++++++++++++++
- include/linux/TEST_MAPPING                    | 296 ++++++++++++++++++
- include/linux/device/TEST_MAPPING             | 248 +++++++++++++++
+ drivers/virtio/TEST_MAPPING                   | 294 +++++++++++++++++
+ fs/TEST_MAPPING                               | 297 +++++++++++++++++
+ include/asm-generic/TEST_MAPPING              | 294 +++++++++++++++++
+ include/crypto/TEST_MAPPING                   | 294 +++++++++++++++++
+ include/drm/TEST_MAPPING                      | 294 +++++++++++++++++
+ include/linux/TEST_MAPPING                    | 302 ++++++++++++++++++
+ include/linux/device/TEST_MAPPING             | 248 ++++++++++++++
  include/linux/sched/TEST_MAPPING              | 232 ++++++++++++++
- include/net/TEST_MAPPING                      | 296 ++++++++++++++++++
- include/trace/TEST_MAPPING                    | 296 ++++++++++++++++++
- include/uapi/linux/TEST_MAPPING               | 277 ++++++++++++++++
- include/vdso/TEST_MAPPING                     | 277 ++++++++++++++++
- io_uring/TEST_MAPPING                         | 248 +++++++++++++++
- kernel/bpf/TEST_MAPPING                       | 288 +++++++++++++++++
- kernel/cgroup/TEST_MAPPING                    | 288 +++++++++++++++++
+ include/net/TEST_MAPPING                      | 302 ++++++++++++++++++
+ include/trace/TEST_MAPPING                    | 302 ++++++++++++++++++
+ include/uapi/linux/TEST_MAPPING               | 283 ++++++++++++++++
+ include/vdso/TEST_MAPPING                     | 283 ++++++++++++++++
+ io_uring/TEST_MAPPING                         | 248 ++++++++++++++
+ kernel/bpf/TEST_MAPPING                       | 294 +++++++++++++++++
+ kernel/cgroup/TEST_MAPPING                    | 294 +++++++++++++++++
  kernel/dma/TEST_MAPPING                       | 277 ++++++++++++++++
- kernel/sched/TEST_MAPPING                     | 280 +++++++++++++++++
- mm/TEST_MAPPING                               | 259 +++++++++++++++
- net/TEST_MAPPING                              | 275 ++++++++++++++++
+ kernel/sched/TEST_MAPPING                     | 283 ++++++++++++++++
+ mm/TEST_MAPPING                               | 265 +++++++++++++++
+ net/TEST_MAPPING                              | 281 ++++++++++++++++
  .../selftests/breakpoints/TEST_MAPPING        |  12 +
  .../selftests/capabilities/TEST_MAPPING       |  12 +
  .../filesystems/binderfs/TEST_MAPPING         |  12 +
@@ -64,7 +64,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  tools/testing/selftests/timers/TEST_MAPPING   |  33 ++
  tools/testing/selftests/vDSO/TEST_MAPPING     |  21 ++
  tools/testing/selftests/x86/TEST_MAPPING      |  27 ++
- 51 files changed, 10591 insertions(+)
+ 51 files changed, 10750 insertions(+)
  create mode 100644 arch/x86/crypto/TEST_MAPPING
  create mode 100644 arch/x86/entry/TEST_MAPPING
  create mode 100644 arch/x86/include/asm/TEST_MAPPING
@@ -121,7 +121,7 @@ diff --git a/arch/x86/crypto/TEST_MAPPING b/arch/x86/crypto/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/arch/x86/crypto/TEST_MAPPING
-@@ -0,0 +1,288 @@
+@@ -0,0 +1,294 @@
 +{
 +  "imports": [
 +    {
@@ -407,6 +407,12 @@ new file mode 100644
 +          "include-filter": "android.util.cts.FloatMathTest"
 +        }
 +      ]
++    },
++    {
++      "name": "CtsRootBluetoothTestCases"
++    },
++    {
++      "name": "vts_kernel_net_tests"
 +    }
 +  ]
 +}
@@ -667,7 +673,7 @@ diff --git a/arch/x86/include/asm/TEST_MAPPING b/arch/x86/include/asm/TEST_MAPPI
 new file mode 100644
 --- /dev/null
 +++ b/arch/x86/include/asm/TEST_MAPPING
-@@ -0,0 +1,288 @@
+@@ -0,0 +1,294 @@
 +{
 +  "imports": [
 +    {
@@ -953,6 +959,12 @@ new file mode 100644
 +          "include-filter": "android.util.cts.FloatMathTest"
 +        }
 +      ]
++    },
++    {
++      "name": "CtsRootBluetoothTestCases"
++    },
++    {
++      "name": "vts_kernel_net_tests"
 +    }
 +  ]
 +}
@@ -960,7 +972,7 @@ diff --git a/arch/x86/kernel/fpu/TEST_MAPPING b/arch/x86/kernel/fpu/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/arch/x86/kernel/fpu/TEST_MAPPING
-@@ -0,0 +1,288 @@
+@@ -0,0 +1,294 @@
 +{
 +  "imports": [
 +    {
@@ -1246,6 +1258,12 @@ new file mode 100644
 +          "include-filter": "android.util.cts.FloatMathTest"
 +        }
 +      ]
++    },
++    {
++      "name": "CtsRootBluetoothTestCases"
++    },
++    {
++      "name": "vts_kernel_net_tests"
 +    }
 +  ]
 +}
@@ -1253,7 +1271,7 @@ diff --git a/arch/x86/net/TEST_MAPPING b/arch/x86/net/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/arch/x86/net/TEST_MAPPING
-@@ -0,0 +1,269 @@
+@@ -0,0 +1,275 @@
 +{
 +  "imports": [
 +    {
@@ -1520,6 +1538,12 @@ new file mode 100644
 +          "include-filter": "android.incrementalinstall.cts.IncrementalInstallTest"
 +        }
 +      ]
++    },
++    {
++      "name": "CtsRootBluetoothTestCases"
++    },
++    {
++      "name": "vts_kernel_net_tests"
 +    }
 +  ]
 +}
@@ -1527,7 +1551,7 @@ diff --git a/block/TEST_MAPPING b/block/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/block/TEST_MAPPING
-@@ -0,0 +1,296 @@
+@@ -0,0 +1,302 @@
 +{
 +  "imports": [
 +    {
@@ -1821,6 +1845,12 @@ new file mode 100644
 +          "include-filter": "android.util.cts.FloatMathTest"
 +        }
 +      ]
++    },
++    {
++      "name": "CtsRootBluetoothTestCases"
++    },
++    {
++      "name": "vts_kernel_net_tests"
 +    }
 +  ]
 +}
@@ -1828,7 +1858,7 @@ diff --git a/drivers/android/TEST_MAPPING b/drivers/android/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/drivers/android/TEST_MAPPING
-@@ -0,0 +1,288 @@
+@@ -0,0 +1,294 @@
 +{
 +  "imports": [
 +    {
@@ -2114,6 +2144,12 @@ new file mode 100644
 +          "include-filter": "android.util.cts.FloatMathTest"
 +        }
 +      ]
++    },
++    {
++      "name": "CtsRootBluetoothTestCases"
++    },
++    {
++      "name": "vts_kernel_net_tests"
 +    }
 +  ]
 +}
@@ -2121,7 +2157,7 @@ diff --git a/drivers/base/TEST_MAPPING b/drivers/base/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/drivers/base/TEST_MAPPING
-@@ -0,0 +1,288 @@
+@@ -0,0 +1,294 @@
 +{
 +  "imports": [
 +    {
@@ -2407,6 +2443,12 @@ new file mode 100644
 +          "include-filter": "android.util.cts.FloatMathTest"
 +        }
 +      ]
++    },
++    {
++      "name": "CtsRootBluetoothTestCases"
++    },
++    {
++      "name": "vts_kernel_net_tests"
 +    }
 +  ]
 +}
@@ -2651,7 +2693,7 @@ diff --git a/drivers/block/TEST_MAPPING b/drivers/block/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/drivers/block/TEST_MAPPING
-@@ -0,0 +1,237 @@
+@@ -0,0 +1,243 @@
 +{
 +  "presubmit": [
 +    {
@@ -2886,6 +2928,12 @@ new file mode 100644
 +          "include-filter": "android.util.cts.FloatMathTest"
 +        }
 +      ]
++    },
++    {
++      "name": "CtsRootBluetoothTestCases"
++    },
++    {
++      "name": "vts_kernel_net_tests"
 +    }
 +  ]
 +}
@@ -3146,7 +3194,7 @@ diff --git a/drivers/char/TEST_MAPPING b/drivers/char/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/drivers/char/TEST_MAPPING
-@@ -0,0 +1,288 @@
+@@ -0,0 +1,294 @@
 +{
 +  "imports": [
 +    {
@@ -3432,6 +3480,12 @@ new file mode 100644
 +          "include-filter": "android.util.cts.FloatMathTest"
 +        }
 +      ]
++    },
++    {
++      "name": "CtsRootBluetoothTestCases"
++    },
++    {
++      "name": "vts_kernel_net_tests"
 +    }
 +  ]
 +}
@@ -3939,7 +3993,7 @@ diff --git a/drivers/dma-buf/TEST_MAPPING b/drivers/dma-buf/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/drivers/dma-buf/TEST_MAPPING
-@@ -0,0 +1,280 @@
+@@ -0,0 +1,286 @@
 +{
 +  "imports": [
 +    {
@@ -4217,6 +4271,12 @@ new file mode 100644
 +          "include-filter": "android.incrementalinstall.cts.IncrementalInstallTest"
 +        }
 +      ]
++    },
++    {
++      "name": "CtsRootBluetoothTestCases"
++    },
++    {
++      "name": "vts_kernel_net_tests"
 +    }
 +  ]
 +}
@@ -4224,7 +4284,7 @@ diff --git a/drivers/md/TEST_MAPPING b/drivers/md/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/drivers/md/TEST_MAPPING
-@@ -0,0 +1,288 @@
+@@ -0,0 +1,294 @@
 +{
 +  "imports": [
 +    {
@@ -4510,6 +4570,12 @@ new file mode 100644
 +          "include-filter": "android.util.cts.FloatMathTest"
 +        }
 +      ]
++    },
++    {
++      "name": "CtsRootBluetoothTestCases"
++    },
++    {
++      "name": "vts_kernel_net_tests"
 +    }
 +  ]
 +}
@@ -4517,7 +4583,7 @@ diff --git a/drivers/net/TEST_MAPPING b/drivers/net/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/drivers/net/TEST_MAPPING
-@@ -0,0 +1,288 @@
+@@ -0,0 +1,294 @@
 +{
 +  "imports": [
 +    {
@@ -4803,6 +4869,12 @@ new file mode 100644
 +          "include-filter": "android.util.cts.FloatMathTest"
 +        }
 +      ]
++    },
++    {
++      "name": "CtsRootBluetoothTestCases"
++    },
++    {
++      "name": "vts_kernel_net_tests"
 +    }
 +  ]
 +}
@@ -5233,7 +5305,7 @@ diff --git a/drivers/virtio/TEST_MAPPING b/drivers/virtio/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/drivers/virtio/TEST_MAPPING
-@@ -0,0 +1,288 @@
+@@ -0,0 +1,294 @@
 +{
 +  "imports": [
 +    {
@@ -5519,6 +5591,12 @@ new file mode 100644
 +          "include-filter": "android.util.cts.FloatMathTest"
 +        }
 +      ]
++    },
++    {
++      "name": "CtsRootBluetoothTestCases"
++    },
++    {
++      "name": "vts_kernel_net_tests"
 +    }
 +  ]
 +}
@@ -5526,7 +5604,7 @@ diff --git a/fs/TEST_MAPPING b/fs/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/fs/TEST_MAPPING
-@@ -0,0 +1,291 @@
+@@ -0,0 +1,297 @@
 +{
 +  "imports": [
 +    {
@@ -5815,6 +5893,12 @@ new file mode 100644
 +    },
 +    {
 +      "name": "KernelDynamicPartitionsTest"
++    },
++    {
++      "name": "CtsRootBluetoothTestCases"
++    },
++    {
++      "name": "vts_kernel_net_tests"
 +    }
 +  ]
 +}
@@ -5822,7 +5906,7 @@ diff --git a/include/asm-generic/TEST_MAPPING b/include/asm-generic/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/include/asm-generic/TEST_MAPPING
-@@ -0,0 +1,288 @@
+@@ -0,0 +1,294 @@
 +{
 +  "imports": [
 +    {
@@ -6108,6 +6192,12 @@ new file mode 100644
 +          "include-filter": "android.util.cts.FloatMathTest"
 +        }
 +      ]
++    },
++    {
++      "name": "CtsRootBluetoothTestCases"
++    },
++    {
++      "name": "vts_kernel_net_tests"
 +    }
 +  ]
 +}
@@ -6115,7 +6205,7 @@ diff --git a/include/crypto/TEST_MAPPING b/include/crypto/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/include/crypto/TEST_MAPPING
-@@ -0,0 +1,288 @@
+@@ -0,0 +1,294 @@
 +{
 +  "imports": [
 +    {
@@ -6401,6 +6491,12 @@ new file mode 100644
 +          "include-filter": "android.util.cts.FloatMathTest"
 +        }
 +      ]
++    },
++    {
++      "name": "CtsRootBluetoothTestCases"
++    },
++    {
++      "name": "vts_kernel_net_tests"
 +    }
 +  ]
 +}
@@ -6408,7 +6504,7 @@ diff --git a/include/drm/TEST_MAPPING b/include/drm/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/include/drm/TEST_MAPPING
-@@ -0,0 +1,288 @@
+@@ -0,0 +1,294 @@
 +{
 +  "imports": [
 +    {
@@ -6694,6 +6790,12 @@ new file mode 100644
 +          "include-filter": "android.incrementalinstall.cts.IncrementalInstallTest"
 +        }
 +      ]
++    },
++    {
++      "name": "CtsRootBluetoothTestCases"
++    },
++    {
++      "name": "vts_kernel_net_tests"
 +    }
 +  ]
 +}
@@ -6701,7 +6803,7 @@ diff --git a/include/linux/TEST_MAPPING b/include/linux/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/include/linux/TEST_MAPPING
-@@ -0,0 +1,296 @@
+@@ -0,0 +1,302 @@
 +{
 +  "imports": [
 +    {
@@ -6995,6 +7097,12 @@ new file mode 100644
 +          "include-filter": "android.util.cts.FloatMathTest"
 +        }
 +      ]
++    },
++    {
++      "name": "CtsRootBluetoothTestCases"
++    },
++    {
++      "name": "vts_kernel_net_tests"
 +    }
 +  ]
 +}
@@ -7493,7 +7601,7 @@ diff --git a/include/net/TEST_MAPPING b/include/net/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/include/net/TEST_MAPPING
-@@ -0,0 +1,296 @@
+@@ -0,0 +1,302 @@
 +{
 +  "imports": [
 +    {
@@ -7787,6 +7895,12 @@ new file mode 100644
 +          "include-filter": "android.util.cts.FloatMathTest"
 +        }
 +      ]
++    },
++    {
++      "name": "CtsRootBluetoothTestCases"
++    },
++    {
++      "name": "vts_kernel_net_tests"
 +    }
 +  ]
 +}
@@ -7794,7 +7908,7 @@ diff --git a/include/trace/TEST_MAPPING b/include/trace/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/include/trace/TEST_MAPPING
-@@ -0,0 +1,296 @@
+@@ -0,0 +1,302 @@
 +{
 +  "imports": [
 +    {
@@ -8088,6 +8202,12 @@ new file mode 100644
 +          "include-filter": "android.util.cts.FloatMathTest"
 +        }
 +      ]
++    },
++    {
++      "name": "CtsRootBluetoothTestCases"
++    },
++    {
++      "name": "vts_kernel_net_tests"
 +    }
 +  ]
 +}
@@ -8095,7 +8215,7 @@ diff --git a/include/uapi/linux/TEST_MAPPING b/include/uapi/linux/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/include/uapi/linux/TEST_MAPPING
-@@ -0,0 +1,277 @@
+@@ -0,0 +1,283 @@
 +{
 +  "imports": [
 +    {
@@ -8370,6 +8490,12 @@ new file mode 100644
 +          "include-filter": "android.util.cts.FloatMathTest"
 +        }
 +      ]
++    },
++    {
++      "name": "CtsRootBluetoothTestCases"
++    },
++    {
++      "name": "vts_kernel_net_tests"
 +    }
 +  ]
 +}
@@ -8377,7 +8503,7 @@ diff --git a/include/vdso/TEST_MAPPING b/include/vdso/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/include/vdso/TEST_MAPPING
-@@ -0,0 +1,277 @@
+@@ -0,0 +1,283 @@
 +{
 +  "imports": [
 +    {
@@ -8652,6 +8778,12 @@ new file mode 100644
 +          "include-filter": "android.util.cts.FloatMathTest"
 +        }
 +      ]
++    },
++    {
++      "name": "CtsRootBluetoothTestCases"
++    },
++    {
++      "name": "vts_kernel_net_tests"
 +    }
 +  ]
 +}
@@ -8912,7 +9044,7 @@ diff --git a/kernel/bpf/TEST_MAPPING b/kernel/bpf/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/kernel/bpf/TEST_MAPPING
-@@ -0,0 +1,288 @@
+@@ -0,0 +1,294 @@
 +{
 +  "imports": [
 +    {
@@ -9198,6 +9330,12 @@ new file mode 100644
 +          "include-filter": "android.util.cts.FloatMathTest"
 +        }
 +      ]
++    },
++    {
++      "name": "CtsRootBluetoothTestCases"
++    },
++    {
++      "name": "vts_kernel_net_tests"
 +    }
 +  ]
 +}
@@ -9205,7 +9343,7 @@ diff --git a/kernel/cgroup/TEST_MAPPING b/kernel/cgroup/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/kernel/cgroup/TEST_MAPPING
-@@ -0,0 +1,288 @@
+@@ -0,0 +1,294 @@
 +{
 +  "imports": [
 +    {
@@ -9491,6 +9629,12 @@ new file mode 100644
 +          "include-filter": "android.util.cts.FloatMathTest"
 +        }
 +      ]
++    },
++    {
++      "name": "CtsRootBluetoothTestCases"
++    },
++    {
++      "name": "vts_kernel_net_tests"
 +    }
 +  ]
 +}
@@ -9780,7 +9924,7 @@ diff --git a/kernel/sched/TEST_MAPPING b/kernel/sched/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/kernel/sched/TEST_MAPPING
-@@ -0,0 +1,280 @@
+@@ -0,0 +1,283 @@
 +{
 +  "imports": [
 +    {
@@ -10058,6 +10202,9 @@ new file mode 100644
 +          "include-filter": "android.util.cts.FloatMathTest"
 +        }
 +      ]
++    },
++    {
++      "name": "vts_kernel_net_tests"
 +    }
 +  ]
 +}
@@ -10065,7 +10212,7 @@ diff --git a/mm/TEST_MAPPING b/mm/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/mm/TEST_MAPPING
-@@ -0,0 +1,259 @@
+@@ -0,0 +1,265 @@
 +{
 +  "imports": [
 +    {
@@ -10322,6 +10469,12 @@ new file mode 100644
 +          "include-filter": "android.util.cts.FloatMathTest"
 +        }
 +      ]
++    },
++    {
++      "name": "CtsRootBluetoothTestCases"
++    },
++    {
++      "name": "vts_kernel_net_tests"
 +    }
 +  ]
 +}
@@ -10330,7 +10483,7 @@ diff --git a/net/TEST_MAPPING b/net/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/net/TEST_MAPPING
-@@ -0,0 +1,275 @@
+@@ -0,0 +1,281 @@
 +{
 +  "presubmit": [
 +    {
@@ -10603,6 +10756,12 @@ new file mode 100644
 +          "include-filter": "android.util.cts.FloatMathTest"
 +        }
 +      ]
++    },
++    {
++      "name": "CtsRootBluetoothTestCases"
++    },
++    {
++      "name": "vts_kernel_net_tests"
 +    }
 +  ]
 +}

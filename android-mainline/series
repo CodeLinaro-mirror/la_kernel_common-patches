@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 1d227fcc7222 Linux v6.12-rc2-205-g1d227fcc7222
-# Matches android-mainline 1f45d18ad7b6 ("Merge 1d227fcc7222 ("Merge tag 'net-6.12-rc3' of git://git.kernel.org/pub/scm/linux/kernel/git/netdev/net") into android-mainline")
+# Matches android-mainline 4c2b12a9dad4 ("ANDROID: Add CtsRootBluetoothTestCases, vts_kernel_net_tests to the kernel-presubmit group")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -27,6 +27,7 @@ Revert-xfrm-policy-remove-remaining-use-of-inexact-list.patch
 Revert-xfrm-switch-migrate-to-xfrm_policy_lookup_bytype.patch
 Revert-mm-remove-PG_error.patch
 Revert-clk-Add-KUnit-tests-for-clks-registered-with-struct-clk_parent_data.patch
+Revert-netfilter-xtables-avoid-NFPROTO_UNSPEC-where-needed.patch
 _____ANNOTATION-pending-upstream_____.patch
 ONHOLD-FROMLIST-dma-buf-dma-heap-Keep-track-of-the-heap-device-struct.patch
 ONHOLD-FROMLIST-dma-buf-system_heap-Add-a-system-uncached-heap-re-using-the-system-heap.patch
