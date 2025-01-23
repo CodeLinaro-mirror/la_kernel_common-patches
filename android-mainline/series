@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 75b607fab38d Linux v6.12-rc2-58-g75b607fab38d
-# Matches android-mainline 9d239c320038 ("ANDROID: Allow MODVERSIONS + Rust with no symbol export")
+# Applies onto upstream d3d1556696c1 Linux v6.12-rc2-74-gd3d1556696c1
+# Matches android-mainline 0d491d329f4a ("Merge d3d1556696c1 ("Merge tag 'mm-hotfixes-stable-2024-10-09-15-46' of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
