@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 8cf0b93919e1 Linux v6.12-rc2
-# Matches android-mainline 2572b61d8178 ("ANDROID: Delete build.config.gki_kprobes*.")
+# Applies onto upstream 75b607fab38d Linux v6.12-rc2-58-g75b607fab38d
+# Matches android-mainline 12c824a93840 ("Merge 75b607fab38d ("Merge tag 'sched_ext-for-6.12-rc2-fixes' of git://git.kernel.org/pub/scm/linux/kernel/git/tj/sched_ext") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch

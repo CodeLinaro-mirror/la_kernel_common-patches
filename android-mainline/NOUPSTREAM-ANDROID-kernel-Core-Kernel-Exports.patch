@@ -472,7 +472,7 @@ diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
  #define sched_feat(x) (static_branch_##x(&sched_feat_keys[__SCHED_FEAT_##x]))
  
  #else /* !CONFIG_JUMP_LABEL: */
-@@ -2645,6 +2648,7 @@ static inline struct task_struct *get_push_task(struct rq *rq)
+@@ -2648,6 +2651,7 @@ static inline struct task_struct *get_push_task(struct rq *rq)
  
  extern int push_cpu_stop(void *arg);
  

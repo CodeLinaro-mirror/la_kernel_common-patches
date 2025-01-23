@@ -594,16 +594,16 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  	}
  
  	__set_task_cpu(p, new_cpu);
-@@ -4326,6 +4327,8 @@ int try_to_wake_up(struct task_struct *p, unsigned int state, int wake_flags)
+@@ -4332,6 +4333,8 @@ int try_to_wake_up(struct task_struct *p, unsigned int state, int wake_flags)
  		 */
  		smp_cond_load_acquire(&p->on_cpu, !VAL);
  
 +		trace_android_rvh_try_to_wake_up(p);
 +
- 		cpu = select_task_rq(p, p->wake_cpu, wake_flags | WF_TTWU);
+ 		cpu = select_task_rq(p, p->wake_cpu, &wake_flags);
  		if (task_cpu(p) != cpu) {
  			if (p->in_iowait) {
-@@ -4344,9 +4347,10 @@ int try_to_wake_up(struct task_struct *p, unsigned int state, int wake_flags)
+@@ -4350,9 +4353,10 @@ int try_to_wake_up(struct task_struct *p, unsigned int state, int wake_flags)
  		ttwu_queue(p, cpu, wake_flags);
  	}
  out:
@@ -616,7 +616,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  	return success;
  }
  
-@@ -4729,6 +4733,8 @@ late_initcall(sched_core_sysctl_init);
+@@ -4735,6 +4739,8 @@ late_initcall(sched_core_sysctl_init);
   */
  int sched_fork(unsigned long clone_flags, struct task_struct *p)
  {
@@ -625,16 +625,16 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  	__sched_fork(clone_flags, p);
  	/*
  	 * We mark the process as NEW here. This guarantees that
-@@ -4872,6 +4878,8 @@ void wake_up_new_task(struct task_struct *p)
- 	struct rq_flags rf;
+@@ -4879,6 +4885,8 @@ void wake_up_new_task(struct task_struct *p)
  	struct rq *rq;
+ 	int wake_flags = WF_FORK;
  
 +	trace_android_rvh_wake_up_new_task(p);
 +
  	raw_spin_lock_irqsave(&p->pi_lock, rf.flags);
  	WRITE_ONCE(p->__state, TASK_RUNNING);
  #ifdef CONFIG_SMP
-@@ -4890,6 +4898,7 @@ void wake_up_new_task(struct task_struct *p)
+@@ -4897,6 +4905,7 @@ void wake_up_new_task(struct task_struct *p)
  	rq = __task_rq_lock(p, &rf);
  	update_rq_clock(rq);
  	post_init_entity_util_avg(p);
@@ -642,7 +642,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  	activate_task(rq, p, ENQUEUE_NOCLOCK | ENQUEUE_INITIAL);
  	trace_sched_wakeup_new(p);
-@@ -5297,6 +5306,8 @@ static struct rq *finish_task_switch(struct task_struct *prev)
+@@ -5304,6 +5313,8 @@ static struct rq *finish_task_switch(struct task_struct *prev)
  		if (prev->sched_class->task_dead)
  			prev->sched_class->task_dead(prev);
  
@@ -651,7 +651,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  		/* Task is done with its stack. */
  		put_task_stack(prev);
  
-@@ -5672,7 +5683,7 @@ void sched_tick(void)
+@@ -5679,7 +5690,7 @@ void sched_tick(void)
  	psi_account_irqtime(rq, curr, NULL);
  
  	update_rq_clock(rq);
@@ -660,7 +660,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  	hw_pressure = arch_scale_hw_pressure(cpu_of(rq));
  	update_hw_load_avg(rq_clock_task(rq), rq, hw_pressure);
  	curr->sched_class->task_tick(rq, curr, 0);
-@@ -6723,6 +6734,7 @@ static void __sched notrace __schedule(int sched_mode)
+@@ -6730,6 +6741,7 @@ static void __sched notrace __schedule(int sched_mode)
  	rq->last_seen_need_resched_ns = 0;
  #endif
  
@@ -668,7 +668,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  	if (likely(prev != next)) {
  		rq->nr_switches++;
  		/*
-@@ -8289,6 +8301,7 @@ int sched_cpu_starting(unsigned int cpu)
+@@ -8296,6 +8308,7 @@ int sched_cpu_starting(unsigned int cpu)
  	sched_core_cpu_starting(cpu);
  	sched_rq_cpu_starting(cpu);
  	sched_tick_start(cpu);
@@ -676,7 +676,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  	return 0;
  }
  
-@@ -8362,6 +8375,8 @@ int sched_cpu_dying(unsigned int cpu)
+@@ -8369,6 +8382,8 @@ int sched_cpu_dying(unsigned int cpu)
  	}
  	rq_unlock_irqrestore(rq, &rf);
  
