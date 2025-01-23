@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 2d5404caa8c7 Linux v6.12-rc7
-# Matches android-mainline 7566a425e3da ("Merge 'v6.12-rc7' into android-mainline")
+# Matches android-mainline eaa8ddfc6014 ("ANDROID: Update kunit README with correct kunit-example-test.ko name")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -24,6 +24,7 @@ ANDROID-Revert-neighbour-fix-neigh_dump_info-return-value.patch
 Revert-fs-don-t-block-i_writecount-during-exec.patch
 Revert-mm-remove-PG_error.patch
 Revert-netfilter-xtables-avoid-NFPROTO_UNSPEC-where-needed.patch
+Revert-f2fs-remove-unreachable-lazytime-mount-option-parsing.patch
 _____ANNOTATION-pending-upstream_____.patch
 ONHOLD-FROMLIST-dma-buf-dma-heap-Keep-track-of-the-heap-device-struct.patch
 ONHOLD-FROMLIST-dma-buf-system_heap-Add-a-system-uncached-heap-re-using-the-system-heap.patch
@@ -43,6 +44,7 @@ FROMGIT-Bluetooth-Fix-type-of-len-in-rfcomm_sock_getsockopt-_old.patch
 FROMLIST-kbuild-Move-Wenum-enum-conversion-to-W-2.patch
 FROMGIT-regmap-kunit-Fix-repeated-test-param.patch
 FROMGIT-block-add-partition-uuid-into-uevent-as-PARTUUID.patch
+FROMGIT-wifi-nl80211-fix-bounds-checker-error-in-nl80211_parse_sched_scan.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 ANDROID-binder-fold-common-setup-of-node_prio.patch

@@ -16,7 +16,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  BUILD.bazel              |  1 -
  build.config.aarch64     |  4 ++++
  build.config.arm         |  4 ++++
- build.config.common      |  8 ++++++++
+ build.config.common      |  5 +++++
  build.config.constants   |  5 +++++
  build.config.db845c      |  3 +++
  build.config.gki         |  5 +++++
@@ -24,7 +24,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  build.config.gki.x86_64  | 13 +++++++++++++
  build.config.rockpi4     |  3 +++
  build.config.x86_64      |  4 ++++
- 11 files changed, 62 insertions(+), 1 deletion(-)
+ 11 files changed, 59 insertions(+), 1 deletion(-)
  create mode 100644 build.config.aarch64
  create mode 100644 build.config.arm
  create mode 100644 build.config.common
@@ -69,13 +69,10 @@ diff --git a/build.config.common b/build.config.common
 new file mode 100644
 --- /dev/null
 +++ b/build.config.common
-@@ -0,0 +1,8 @@
+@@ -0,0 +1,5 @@
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.constants
 +
 +BRANCH=android-mainline
-+LLVM=1
-+DEPMOD=depmod
-+DTC=$(command -v dtc)
 +
 +KCFLAGS="${KCFLAGS} -D__ANDROID_COMMON_KERNEL__"
 diff --git a/build.config.constants b/build.config.constants
