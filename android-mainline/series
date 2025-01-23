@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream de2f378f2b77 Linux v6.12-rc6-279-gde2f378f2b77
-# Matches android-mainline e47e35a8ef2f ("Reapply "usb: dwc3: core: Fix system suspend on TI AM62 platforms"")
+# Applies onto upstream 2d5404caa8c7 Linux v6.12-rc7
+# Matches android-mainline 7566a425e3da ("Merge 'v6.12-rc7' into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
