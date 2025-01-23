@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 4a5df3796467 Linux v6.12-rc7-212-g4a5df3796467
-# Matches android-mainline b1349346cf70 ("ANDROID: gki_defconfig: Enable lz4 and lzo support for ZRAM")
+# Applies onto upstream adc218676eef Linux v6.12
+# Matches android-mainline 91a55eb2260e ("Merge tag 'v6.12' into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
