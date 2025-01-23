@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 4a5df3796467 Linux v6.12-rc7-212-g4a5df3796467
-# Matches android-mainline c57fad4c944e ("Merge 4a5df3796467 ("Merge tag 'mm-hotfixes-stable-2024-11-16-15-33' of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm") into android-mainline")
+# Matches android-mainline b1349346cf70 ("ANDROID: gki_defconfig: Enable lz4 and lzo support for ZRAM")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
