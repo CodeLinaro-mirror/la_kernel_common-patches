@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream ff7afaeca1a1 Linux v6.12-rc6-110-gff7afaeca1a1
-# Matches android-mainline d5815ee06165 ("FROMGIT: block: add partition uuid into uevent as "PARTUUID"")
+# Applies onto upstream 906bd684e4b1 Linux v6.12-rc6-169-g906bd684e4b1
+# Matches android-mainline c1f80a8b643c ("Merge 906bd684e4b1 ("Merge tag 'spi-fix-v6.12-rc6' of git://git.kernel.org/pub/scm/linux/kernel/git/broonie/spi") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
