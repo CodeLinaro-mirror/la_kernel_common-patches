@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 3efc57369a0c Linux v6.11-11993-g3efc57369a0c
-# Matches android-mainline 63a18b7e0d61 ("Merge 3efc57369a0c ("Merge tag 'for-linus' of git://git.kernel.org/pub/scm/virt/kvm/kvm") into android-mainline")
+# Applies onto upstream 9852d85ec9d4 Linux v6.12-rc1
+# Matches android-mainline 6b14bcd5c0ad ("Merge 9852d85ec9d4 ("Linux 6.12-rc1") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
