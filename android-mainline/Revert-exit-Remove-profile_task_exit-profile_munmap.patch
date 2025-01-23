@@ -148,7 +148,7 @@ diff --git a/kernel/profile.c b/kernel/profile.c
 diff --git a/mm/mmap.c b/mm/mmap.c
 --- a/mm/mmap.c
 +++ b/mm/mmap.c
-@@ -1624,6 +1624,7 @@ EXPORT_SYMBOL(vm_munmap);
+@@ -1627,6 +1627,7 @@ EXPORT_SYMBOL(vm_munmap);
  SYSCALL_DEFINE2(munmap, unsigned long, addr, size_t, len)
  {
  	addr = untagged_addr(addr);
