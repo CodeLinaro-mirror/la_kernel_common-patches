@@ -24,16 +24,16 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  arch/arm64/configs/amlogic_gki.fragment | 135 +++++
  arch/arm64/configs/crashdump_defconfig  |  79 +++
  arch/arm64/configs/db845c_gki.fragment  | 355 +++++++++++
- arch/arm64/configs/gki_defconfig        | 758 ++++++++++++++++++++++++
- arch/arm64/configs/microdroid_defconfig | 213 +++++++
+ arch/arm64/configs/gki_defconfig        | 760 ++++++++++++++++++++++++
+ arch/arm64/configs/microdroid_defconfig | 215 +++++++
  arch/arm64/configs/rockpi4_gki.fragment |  80 +++
  arch/x86/configs/crashdump_defconfig    |  83 +++
- arch/x86/configs/gki_defconfig          | 696 ++++++++++++++++++++++
+ arch/x86/configs/gki_defconfig          | 698 ++++++++++++++++++++++
  arch/x86/configs/microdroid_defconfig   | 286 +++++++++
  gki/aarch64/defconfig/allmodconfig      |  10 +
  gki/arm/defconfig/allmodconfig          |  11 +
  gki/x86_64/defconfig/allmodconfig       |  11 +
- 12 files changed, 2717 insertions(+)
+ 12 files changed, 2723 insertions(+)
  create mode 100644 arch/arm64/configs/amlogic_gki.fragment
  create mode 100644 arch/arm64/configs/crashdump_defconfig
  create mode 100644 arch/arm64/configs/db845c_gki.fragment
@@ -635,7 +635,7 @@ diff --git a/arch/arm64/configs/gki_defconfig b/arch/arm64/configs/gki_defconfig
 new file mode 100644
 --- /dev/null
 +++ b/arch/arm64/configs/gki_defconfig
-@@ -0,0 +1,758 @@
+@@ -0,0 +1,760 @@
 +CONFIG_UAPI_HEADER_TEST=y
 +CONFIG_LOCALVERSION="-4k"
 +CONFIG_AUDIT=y
@@ -687,6 +687,7 @@ new file mode 100644
 +# CONFIG_FHANDLE is not set
 +# CONFIG_RSEQ is not set
 +CONFIG_PROFILING=y
++CONFIG_RUST=y
 +CONFIG_ARCH_SUNXI=y
 +CONFIG_ARCH_HISI=y
 +CONFIG_ARCH_QCOM=y
@@ -707,6 +708,7 @@ new file mode 100644
 +CONFIG_CMDLINE="console=ttynull stack_depot_disable=on cgroup_disable=pressure kasan.stacktrace=off kvm-arm.mode=protected bootconfig ioremap_guard"
 +# CONFIG_DMI is not set
 +CONFIG_HIBERNATION=y
++CONFIG_PM_USERSPACE_AUTOSLEEP=y
 +CONFIG_PM_WAKELOCKS=y
 +CONFIG_PM_WAKELOCKS_LIMIT=0
 +# CONFIG_PM_WAKELOCKS_GC is not set
@@ -730,7 +732,6 @@ new file mode 100644
 +CONFIG_JUMP_LABEL=y
 +CONFIG_SHADOW_CALL_STACK=y
 +CONFIG_CFI_CLANG=y
-+CONFIG_CFI_ICALL_NORMALIZE_INTEGERS=y
 +CONFIG_MODULES=y
 +CONFIG_MODULE_UNLOAD=y
 +CONFIG_MODVERSIONS=y
@@ -757,6 +758,7 @@ new file mode 100644
 +CONFIG_TRANSPARENT_HUGEPAGE_MADVISE=y
 +CONFIG_CMA=y
 +CONFIG_CMA_DEBUGFS=y
++CONFIG_CMA_SYSFS=y
 +CONFIG_CMA_AREAS=16
 +# CONFIG_ZONE_DMA is not set
 +CONFIG_ANON_VMA_NAME=y
@@ -1398,7 +1400,7 @@ diff --git a/arch/arm64/configs/microdroid_defconfig b/arch/arm64/configs/microd
 new file mode 100644
 --- /dev/null
 +++ b/arch/arm64/configs/microdroid_defconfig
-@@ -0,0 +1,213 @@
+@@ -0,0 +1,215 @@
 +CONFIG_AUDIT=y
 +CONFIG_NO_HZ=y
 +CONFIG_HIGH_RES_TIMERS=y
@@ -1580,6 +1582,8 @@ new file mode 100644
 +CONFIG_CRYPTO_LZ4=y
 +CONFIG_CRYPTO_ZSTD=y
 +CONFIG_CRYPTO_ANSI_CPRNG=y
++CONFIG_CRYPTO_POLYVAL_ARM64_CE=y
++CONFIG_CRYPTO_AES_ARM64_CE_BLK=y
 +CONFIG_TRACE_MMIO_ACCESS=y
 +CONFIG_XZ_DEC=y
 +CONFIG_DMA_RESTRICTED_POOL=y
@@ -1789,7 +1793,7 @@ diff --git a/arch/x86/configs/gki_defconfig b/arch/x86/configs/gki_defconfig
 new file mode 100644
 --- /dev/null
 +++ b/arch/x86/configs/gki_defconfig
-@@ -0,0 +1,696 @@
+@@ -0,0 +1,698 @@
 +CONFIG_UAPI_HEADER_TEST=y
 +CONFIG_KERNEL_LZ4=y
 +CONFIG_AUDIT=y
@@ -1844,6 +1848,7 @@ new file mode 100644
 +# CONFIG_PCSPKR_PLATFORM is not set
 +# CONFIG_RSEQ is not set
 +CONFIG_PROFILING=y
++CONFIG_RUST=y
 +CONFIG_SMP=y
 +CONFIG_X86_X2APIC=y
 +CONFIG_HYPERVISOR_GUEST=y
@@ -1857,6 +1862,7 @@ new file mode 100644
 +CONFIG_CMDLINE_BOOL=y
 +CONFIG_CMDLINE="console=ttynull stack_depot_disable=on cgroup_disable=pressure bootconfig"
 +CONFIG_HIBERNATION=y
++CONFIG_PM_USERSPACE_AUTOSLEEP=y
 +CONFIG_PM_WAKELOCKS=y
 +CONFIG_PM_WAKELOCKS_LIMIT=0
 +# CONFIG_PM_WAKELOCKS_GC is not set
@@ -1878,7 +1884,6 @@ new file mode 100644
 +CONFIG_KPROBES=y
 +CONFIG_JUMP_LABEL=y
 +CONFIG_CFI_CLANG=y
-+CONFIG_CFI_ICALL_NORMALIZE_INTEGERS=y
 +CONFIG_MODULES=y
 +CONFIG_MODULE_UNLOAD=y
 +CONFIG_MODVERSIONS=y
@@ -1905,6 +1910,7 @@ new file mode 100644
 +CONFIG_TRANSPARENT_HUGEPAGE_MADVISE=y
 +CONFIG_CMA=y
 +CONFIG_CMA_DEBUGFS=y
++CONFIG_CMA_SYSFS=y
 +CONFIG_CMA_AREAS=16
 +# CONFIG_ZONE_DMA is not set
 +CONFIG_ANON_VMA_NAME=y

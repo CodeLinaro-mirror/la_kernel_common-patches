@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 0f25f0e4efae Linux v6.12-200-g0f25f0e4efae
-# Matches android-mainline 4a6cfd13678f ("Merge 0f25f0e4efae ("Merge tag 'pull-fd' of git://git.kernel.org/pub/scm/linux/kernel/git/viro/vfs") into android-mainline")
+# Matches android-mainline 54a00c0f7082 ("ANDROID: yukawa drops build_config.")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -46,6 +46,10 @@ FROMGIT-regmap-kunit-Fix-repeated-test-param.patch
 FROMGIT-block-add-partition-uuid-into-uevent-as-PARTUUID.patch
 FROMGIT-wifi-nl80211-fix-bounds-checker-error-in-nl80211_parse_sched_scan.patch
 FROMGIT-selftests-memfd-run-sysctl-tests-when-PID-namespace-support-is-enabled.patch
+FROMGIT-kheaders-rename-the-cpio_dir-variable-to-tmpdir.patch
+FROMGIT-kheaders-prevent-find-from-seeing-perl-temp-files.patch
+FROMGIT-kheaders-use-tar-instead-of-cpio-for-copying-files.patch
+FROMGIT-kbuild-rust-add-PROCMACROLDFLAGS.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 ANDROID-binder-fold-common-setup-of-node_prio.patch
@@ -184,6 +188,8 @@ ANDROID-GKI-enable-CONFIG_SUN4I_TIMER.patch
 ANDROID-GKI-Unhide-VIRTIO_DMA_SHARED_BUFFER.patch
 ANDROID-arm64-vdso32-support-user-supplied-flags.patch
 ANDROID-Force-FRAME_WARN-to-2048-for-32-bit-allmod-allyes-builds.patch
+ANDROID-adjust-version-numbers-for-RUST-KASAN.patch
+ANDROID-adjust-version-numbers-to-allow-CFI-with-KASAN-GCOV.patch
 REVISIT-ANDROID-Revert-Revert-tty-serial-samsung_tty-build-it-for-any-platform.patch
 NOUPSTREAM-ANDROID-Re-enable-menus-hidden-by-disabling-MEDIA_SUPPORT_FILTER.patch
 NOUPSTREAM-ANDROID-init-GKI-add-GKI_HACKS_TO_FIX.patch
