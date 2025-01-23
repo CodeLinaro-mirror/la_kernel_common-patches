@@ -30,15 +30,12 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  build.config.gki                  |  2 ++
  build.config.gki.aarch64          |  8 ++++++++
  build.config.gki.x86_64           |  8 ++++++++
- build.config.gki_kprobes          | 20 ++++++++++++++++++++
- build.config.gki_kprobes.aarch64  |  4 ++++
- build.config.gki_kprobes.x86_64   |  4 ++++
  build.config.microdroid           |  1 +
  build.config.microdroid.aarch64   |  6 ++++++
  build.config.microdroid.x86_64    |  6 ++++++
  build.config.rockpi4              | 14 ++++++++++++++
  build.config.x86_64               |  7 +++++++
- 25 files changed, 202 insertions(+), 1 deletion(-)
+ 22 files changed, 174 insertions(+), 1 deletion(-)
  create mode 100644 build.config.aarch64
  create mode 100644 build.config.allmodconfig
  create mode 100644 build.config.allmodconfig.aarch64
@@ -55,9 +52,6 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  create mode 100644 build.config.gki
  create mode 100644 build.config.gki.aarch64
  create mode 100644 build.config.gki.x86_64
- create mode 100644 build.config.gki_kprobes
- create mode 100644 build.config.gki_kprobes.aarch64
- create mode 100644 build.config.gki_kprobes.x86_64
  create mode 100644 build.config.microdroid
  create mode 100644 build.config.microdroid.aarch64
  create mode 100644 build.config.microdroid.x86_64
@@ -295,49 +289,6 @@ new file mode 100644
 +    echo "ERROR: GKI_BUILD_CONFIG_FRAGMENT is deprecated; use --gki_build_config_fragment instead.">&2
 +    exit 1
 +fi
-diff --git a/build.config.gki_kprobes b/build.config.gki_kprobes
-new file mode 100644
---- /dev/null
-+++ b/build.config.gki_kprobes
-@@ -0,0 +1,20 @@
-+DEFCONFIG=gki_defconfig
-+POST_DEFCONFIG_CMDS="check_defconfig && update_kprobes_config"
-+function update_kprobes_config() {
-+    ${KERNEL_DIR}/scripts/config --file ${OUT_DIR}/.config \
-+         -d LTO \
-+         -d LTO_CLANG_THIN \
-+         -d CFI \
-+         -d CFI_PERMISSIVE \
-+         -d CFI_CLANG \
-+         -e CONFIG_DYNAMIC_FTRACE \
-+         -e CONFIG_FUNCTION_TRACER \
-+         -e CONFIG_IRQSOFF_TRACER \
-+         -e CONFIG_FUNCTION_PROFILER \
-+         -e CONFIG_PREEMPT_TRACER \
-+         -e CONFIG_CHECKPOINT_RESTORE \
-+         -d CONFIG_RANDOMIZE_BASE
-+    (cd ${OUT_DIR} && \
-+     make ${TOOL_ARGS} O=${OUT_DIR} olddefconfig)
-+}
-+
-diff --git a/build.config.gki_kprobes.aarch64 b/build.config.gki_kprobes.aarch64
-new file mode 100644
---- /dev/null
-+++ b/build.config.gki_kprobes.aarch64
-@@ -0,0 +1,4 @@
-+. ${ROOT_DIR}/${KERNEL_DIR}/build.config.common
-+. ${ROOT_DIR}/${KERNEL_DIR}/build.config.aarch64
-+. ${ROOT_DIR}/${KERNEL_DIR}/build.config.gki_kprobes
-+
-diff --git a/build.config.gki_kprobes.x86_64 b/build.config.gki_kprobes.x86_64
-new file mode 100644
---- /dev/null
-+++ b/build.config.gki_kprobes.x86_64
-@@ -0,0 +1,4 @@
-+. ${ROOT_DIR}/${KERNEL_DIR}/build.config.common
-+. ${ROOT_DIR}/${KERNEL_DIR}/build.config.x86_64
-+. ${ROOT_DIR}/${KERNEL_DIR}/build.config.gki_kprobes
-+
 diff --git a/build.config.microdroid b/build.config.microdroid
 new file mode 100644
 --- /dev/null

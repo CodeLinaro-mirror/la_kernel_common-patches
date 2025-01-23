@@ -22,11 +22,11 @@ Change-Id: I2f06b2b79dbcbf197cb23d68b3c2f6786191e19d
 Signed-off-by: Matthias Maennich <maennich@google.com>
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
- BUILD.bazel | 2687 +++++++++++++++++++++++++++++++++++++++++++++++++++
+ BUILD.bazel | 2685 +++++++++++++++++++++++++++++++++++++++++++++++++++
  Makefile    |    4 +
  abi.bzl     |  155 +++
  modules.bzl |  189 ++++
- 4 files changed, 3035 insertions(+)
+ 4 files changed, 3033 insertions(+)
  create mode 100644 BUILD.bazel
  create mode 100644 abi.bzl
  create mode 100644 modules.bzl
@@ -35,7 +35,7 @@ diff --git a/BUILD.bazel b/BUILD.bazel
 new file mode 100644
 --- /dev/null
 +++ b/BUILD.bazel
-@@ -0,0 +1,2687 @@
+@@ -0,0 +1,2685 @@
 +# SPDX-License-Identifier: GPL-2.0
 +# Copyright (C) 2021 The Android Open Source Project
 +
@@ -57,9 +57,9 @@ new file mode 100644
 +    "checkpatch",
 +    "ddk_headers",
 +    "ddk_headers_archive",
++    "initramfs",
 +    "kernel_build",
 +    "kernel_compile_commands",
-+    "kernel_images",
 +    "kernel_kythe",
 +    "kernel_modules_install",
 +    "merge_kzip",
@@ -861,18 +861,17 @@ new file mode 100644
 +    kernel_build = ":db845c",
 +)
 +
-+kernel_images(
-+    name = "db845c_images",
-+    build_initramfs = True,
-+    kernel_build = ":db845c",
++initramfs(
++    name = "db845c_initramfs",
 +    kernel_modules_install = ":db845c_modules_install",
++    visibility = ["//visibility:private"],
 +)
 +
 +pkg_files(
 +    name = "db845c_dist_files",
 +    srcs = [
 +        ":db845c",
-+        ":db845c_images",
++        ":db845c_initramfs",
 +        ":db845c_modules_install",
 +        ":db845c_merged_kernel_uapi_headers",
 +        # Mixed build: Additional GKI artifacts.
@@ -1011,18 +1010,17 @@ new file mode 100644
 +    kernel_build = ":rockpi4",
 +)
 +
-+kernel_images(
-+    name = "rockpi4_images",
-+    build_initramfs = True,
-+    kernel_build = ":rockpi4",
++initramfs(
++    name = "rockpi4_initramfs",
 +    kernel_modules_install = ":rockpi4_modules_install",
++    visibility = ["//visibility:private"],
 +)
 +
 +pkg_files(
 +    name = "rockpi4_dist_files",
 +    srcs = [
 +        ":rockpi4",
-+        ":rockpi4_images",
++        ":rockpi4_initramfs",
 +        ":rockpi4_modules_install",
 +    ],
 +    strip_prefix = strip_prefix.files_only(),
