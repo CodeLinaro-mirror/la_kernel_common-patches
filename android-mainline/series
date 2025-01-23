@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 2d5404caa8c7 Linux v6.12-rc7
-# Matches android-mainline eaa8ddfc6014 ("ANDROID: Update kunit README with correct kunit-example-test.ko name")
+# Applies onto upstream 0a9b9d17f3a7 Linux v6.12-rc7-70-g0a9b9d17f3a7
+# Matches android-mainline 1cf5180bc7ef ("Merge 0a9b9d17f3a7 ("Merge tag 'pm-6.12-rc8' of git://git.kernel.org/pub/scm/linux/kernel/git/rafael/linux-pm") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
