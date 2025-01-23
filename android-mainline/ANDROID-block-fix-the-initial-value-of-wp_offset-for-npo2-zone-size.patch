@@ -1,0 +1,27 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: LongPing Wei <weilongping@oppo.com>
+Date: Tue, 5 Nov 2024 18:23:36 +0800
+Subject: ANDROID: block: fix the initial value of wp_offset for npo2 zone size
+
+The zone size of Zoned UFS may be not power of 2.
+
+Fixes: dd291d77cc90 ("block: Introduce zone write plugging")
+Bug: 377436528
+Change-Id: If97c7a214578567c6f813d433a4c9151c71b24c1
+Signed-off-by: LongPing Wei <weilongping@oppo.com>
+---
+ block/blk-zoned.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/block/blk-zoned.c b/block/blk-zoned.c
+--- a/block/blk-zoned.c
++++ b/block/blk-zoned.c
+@@ -537,7 +537,7 @@ static struct blk_zone_wplug *disk_get_and_lock_zone_wplug(struct gendisk *disk,
+ 	spin_lock_init(&zwplug->lock);
+ 	zwplug->flags = 0;
+ 	zwplug->zone_no = zno;
+-	zwplug->wp_offset = sector & (disk->queue->limits.chunk_sectors - 1);
++	zwplug->wp_offset = bdev_offset_from_zone_start(disk->part0, sector);
+ 	bio_list_init(&zwplug->bio_list);
+ 	INIT_WORK(&zwplug->bio_work, blk_zone_wplug_bio_work);
+ 	zwplug->disk = disk;

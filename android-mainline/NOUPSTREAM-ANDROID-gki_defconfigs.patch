@@ -25,15 +25,15 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  arch/arm64/configs/crashdump_defconfig  |  79 +++
  arch/arm64/configs/db845c_gki.fragment  | 355 ++++++++++++
  arch/arm64/configs/gki_defconfig        | 739 ++++++++++++++++++++++++
- arch/arm64/configs/microdroid_defconfig | 215 +++++++
+ arch/arm64/configs/microdroid_defconfig | 213 +++++++
  arch/arm64/configs/rockpi4_gki.fragment |  79 +++
  arch/x86/configs/crashdump_defconfig    |  83 +++
  arch/x86/configs/gki_defconfig          | 682 ++++++++++++++++++++++
- arch/x86/configs/microdroid_defconfig   | 288 +++++++++
+ arch/x86/configs/microdroid_defconfig   | 286 +++++++++
  kmi/aarch64/defconfig/allmodconfig      |   9 +
  kmi/arm/defconfig/allmodconfig          |  10 +
  kmi/x86_64/defconfig/allmodconfig       |  10 +
- 12 files changed, 2684 insertions(+)
+ 12 files changed, 2680 insertions(+)
  create mode 100644 arch/arm64/configs/amlogic_gki.fragment
  create mode 100644 arch/arm64/configs/crashdump_defconfig
  create mode 100644 arch/arm64/configs/db845c_gki.fragment
@@ -1379,7 +1379,7 @@ diff --git a/arch/arm64/configs/microdroid_defconfig b/arch/arm64/configs/microd
 new file mode 100644
 --- /dev/null
 +++ b/arch/arm64/configs/microdroid_defconfig
-@@ -0,0 +1,215 @@
+@@ -0,0 +1,213 @@
 +CONFIG_AUDIT=y
 +CONFIG_NO_HZ=y
 +CONFIG_HIGH_RES_TIMERS=y
@@ -1420,7 +1420,6 @@ new file mode 100644
 +CONFIG_JUMP_LABEL=y
 +CONFIG_SHADOW_CALL_STACK=y
 +CONFIG_CFI_CLANG=y
-+CONFIG_MODULES=y
 +CONFIG_BLK_DEV_ZONED=y
 +CONFIG_BLK_INLINE_ENCRYPTION=y
 +CONFIG_BLK_INLINE_ENCRYPTION_FALLBACK=y
@@ -1496,7 +1495,6 @@ new file mode 100644
 +CONFIG_MD=y
 +CONFIG_BLK_DEV_DM=y
 +CONFIG_DM_CRYPT=y
-+CONFIG_DM_INIT=y
 +CONFIG_DM_UEVENT=y
 +CONFIG_DM_VERITY=y
 +CONFIG_DM_VERITY_FEC=y
@@ -2458,7 +2456,7 @@ diff --git a/arch/x86/configs/microdroid_defconfig b/arch/x86/configs/microdroid
 new file mode 100644
 --- /dev/null
 +++ b/arch/x86/configs/microdroid_defconfig
-@@ -0,0 +1,288 @@
+@@ -0,0 +1,286 @@
 +CONFIG_KERNEL_LZ4=y
 +CONFIG_AUDIT=y
 +CONFIG_NO_HZ=y
@@ -2511,7 +2509,6 @@ new file mode 100644
 +CONFIG_CPU_FREQ_GOV_POWERSAVE=y
 +CONFIG_CPU_FREQ_GOV_CONSERVATIVE=y
 +CONFIG_JUMP_LABEL=y
-+CONFIG_MODULES=y
 +CONFIG_BLK_DEV_ZONED=y
 +CONFIG_BLK_CGROUP_IOCOST=y
 +CONFIG_BLK_INLINE_ENCRYPTION=y
@@ -2589,7 +2586,6 @@ new file mode 100644
 +CONFIG_MD=y
 +CONFIG_BLK_DEV_DM=y
 +CONFIG_DM_CRYPT=y
-+CONFIG_DM_INIT=y
 +CONFIG_DM_UEVENT=y
 +CONFIG_DM_VERITY=y
 +CONFIG_DM_VERITY_FEC=y
