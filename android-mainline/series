@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream d3d1556696c1 Linux v6.12-rc2-74-gd3d1556696c1
-# Matches android-mainline 0d491d329f4a ("Merge d3d1556696c1 ("Merge tag 'mm-hotfixes-stable-2024-10-09-15-46' of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm") into android-mainline")
+# Matches android-mainline 03987cb2e077 ("ANDROID: Delete explicit NDK_TRIPLE.")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -83,6 +83,7 @@ _____ANNOTATION-mm-memory-management-changes_____.patch
 NOUPSTREAM-ANDROID-GKI-Don-t-compact-data-structures-when-CONFIG_ZSMALLOC-n.patch
 ANDROID-mm-cma-retry-allocations-in-cma_alloc.patch
 ANDROID-mm-lru_cache_disable-skips-lru-cache-drainnig.patch
+ANDROID-arm64-mm-Add-command-line-option-to-make-ZONE_DMA32-empty.patch
 _____ANNOTATION-security-changes_____.patch
 ANDROID-selinux-modify-RTM_GETLINK-permission.patch
 _____ANNOTATION-dma-buf-changes_____.patch

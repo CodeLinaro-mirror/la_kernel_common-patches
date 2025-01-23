@@ -14,13 +14,13 @@ Change-Id: I273c3968b70daaf60fd01106fb388475a8645c97
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  BUILD.bazel                       |  1 -
- build.config.aarch64              |  7 +++++++
+ build.config.aarch64              |  4 ++++
  build.config.allmodconfig         | 19 +++++++++++++++++++
  build.config.allmodconfig.aarch64 |  4 ++++
  build.config.allmodconfig.arm     |  4 ++++
  build.config.allmodconfig.x86_64  |  4 ++++
  build.config.amlogic              |  8 ++++++++
- build.config.arm                  |  7 +++++++
+ build.config.arm                  |  4 ++++
  build.config.common               | 19 +++++++++++++++++++
  build.config.constants            |  5 +++++
  build.config.crashdump            |  1 +
@@ -34,8 +34,8 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  build.config.microdroid.aarch64   |  6 ++++++
  build.config.microdroid.x86_64    |  6 ++++++
  build.config.rockpi4              | 14 ++++++++++++++
- build.config.x86_64               |  7 +++++++
- 22 files changed, 152 insertions(+), 1 deletion(-)
+ build.config.x86_64               |  4 ++++
+ 22 files changed, 143 insertions(+), 1 deletion(-)
  create mode 100644 build.config.aarch64
  create mode 100644 build.config.allmodconfig
  create mode 100644 build.config.allmodconfig.aarch64
@@ -73,14 +73,11 @@ diff --git a/build.config.aarch64 b/build.config.aarch64
 new file mode 100644
 --- /dev/null
 +++ b/build.config.aarch64
-@@ -0,0 +1,7 @@
-+ARCH=arm64
+@@ -0,0 +1,4 @@
 +MAKE_GOALS="
 +Image
 +modules
 +"
-+
-+NDK_TRIPLE=${AARCH64_NDK_TRIPLE}
 diff --git a/build.config.allmodconfig b/build.config.allmodconfig
 new file mode 100644
 --- /dev/null
@@ -149,14 +146,11 @@ diff --git a/build.config.arm b/build.config.arm
 new file mode 100644
 --- /dev/null
 +++ b/build.config.arm
-@@ -0,0 +1,7 @@
-+ARCH=arm
+@@ -0,0 +1,4 @@
 +MAKE_GOALS="
 +zImage
 +modules
 +"
-+
-+NDK_TRIPLE=${ARM_NDK_TRIPLE}
 diff --git a/build.config.common b/build.config.common
 new file mode 100644
 --- /dev/null
@@ -187,7 +181,7 @@ new file mode 100644
 +++ b/build.config.constants
 @@ -0,0 +1,5 @@
 +CLANG_VERSION=r522817
-+RUSTC_VERSION=1.81.0
++RUSTC_VERSION=1.81.0.u1
 +AARCH64_NDK_TRIPLE=aarch64-linux-android31
 +X86_64_NDK_TRIPLE=x86_64-linux-android31
 +ARM_NDK_TRIPLE=arm-linux-androideabi31
@@ -318,11 +312,8 @@ diff --git a/build.config.x86_64 b/build.config.x86_64
 new file mode 100644
 --- /dev/null
 +++ b/build.config.x86_64
-@@ -0,0 +1,7 @@
-+ARCH=x86_64
+@@ -0,0 +1,4 @@
 +MAKE_GOALS="
 +bzImage
 +modules
 +"
-+
-+NDK_TRIPLE=${X86_64_NDK_TRIPLE}
