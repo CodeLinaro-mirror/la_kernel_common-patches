@@ -15,56 +15,56 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  arch/x86/crypto/TEST_MAPPING                  | 294 +++++++++++++++++
  arch/x86/entry/TEST_MAPPING                   | 248 ++++++++++++++
- arch/x86/include/asm/TEST_MAPPING             | 294 +++++++++++++++++
- arch/x86/kernel/fpu/TEST_MAPPING              | 294 +++++++++++++++++
+ arch/x86/include/asm/TEST_MAPPING             | 300 +++++++++++++++++
+ arch/x86/kernel/fpu/TEST_MAPPING              | 300 +++++++++++++++++
  arch/x86/net/TEST_MAPPING                     | 275 ++++++++++++++++
- block/TEST_MAPPING                            | 302 ++++++++++++++++++
- drivers/android/TEST_MAPPING                  | 294 +++++++++++++++++
- drivers/base/TEST_MAPPING                     | 294 +++++++++++++++++
- drivers/base/power/TEST_MAPPING               | 232 ++++++++++++++
- drivers/block/TEST_MAPPING                    | 243 ++++++++++++++
+ block/TEST_MAPPING                            | 308 ++++++++++++++++++
+ drivers/android/TEST_MAPPING                  | 300 +++++++++++++++++
+ drivers/base/TEST_MAPPING                     | 300 +++++++++++++++++
+ drivers/base/power/TEST_MAPPING               | 232 +++++++++++++
+ drivers/block/TEST_MAPPING                    | 246 ++++++++++++++
  drivers/block/zram/TEST_MAPPING               | 248 ++++++++++++++
- drivers/char/TEST_MAPPING                     | 294 +++++++++++++++++
+ drivers/char/TEST_MAPPING                     | 300 +++++++++++++++++
  drivers/cpufreq/TEST_MAPPING                  | 258 +++++++++++++++
- drivers/cpuidle/TEST_MAPPING                  | 232 ++++++++++++++
- drivers/dma-buf/TEST_MAPPING                  | 286 +++++++++++++++++
- drivers/md/TEST_MAPPING                       | 294 +++++++++++++++++
- drivers/net/TEST_MAPPING                      | 294 +++++++++++++++++
- drivers/usb/TEST_MAPPING                      | 197 ++++++++++++
- drivers/usb/core/TEST_MAPPING                 | 216 +++++++++++++
- drivers/virtio/TEST_MAPPING                   | 294 +++++++++++++++++
- fs/TEST_MAPPING                               | 297 +++++++++++++++++
- include/asm-generic/TEST_MAPPING              | 294 +++++++++++++++++
- include/crypto/TEST_MAPPING                   | 294 +++++++++++++++++
- include/drm/TEST_MAPPING                      | 294 +++++++++++++++++
- include/linux/TEST_MAPPING                    | 302 ++++++++++++++++++
+ drivers/cpuidle/TEST_MAPPING                  | 232 +++++++++++++
+ drivers/dma-buf/TEST_MAPPING                  | 289 ++++++++++++++++
+ drivers/md/TEST_MAPPING                       | 297 +++++++++++++++++
+ drivers/net/TEST_MAPPING                      | 300 +++++++++++++++++
+ drivers/usb/TEST_MAPPING                      | 197 +++++++++++
+ drivers/usb/core/TEST_MAPPING                 | 216 ++++++++++++
+ drivers/virtio/TEST_MAPPING                   | 300 +++++++++++++++++
+ fs/TEST_MAPPING                               | 303 +++++++++++++++++
+ include/asm-generic/TEST_MAPPING              | 300 +++++++++++++++++
+ include/crypto/TEST_MAPPING                   | 300 +++++++++++++++++
+ include/drm/TEST_MAPPING                      | 297 +++++++++++++++++
+ include/linux/TEST_MAPPING                    | 308 ++++++++++++++++++
  include/linux/device/TEST_MAPPING             | 248 ++++++++++++++
- include/linux/sched/TEST_MAPPING              | 232 ++++++++++++++
- include/net/TEST_MAPPING                      | 302 ++++++++++++++++++
- include/trace/TEST_MAPPING                    | 302 ++++++++++++++++++
- include/uapi/linux/TEST_MAPPING               | 283 ++++++++++++++++
- include/vdso/TEST_MAPPING                     | 283 ++++++++++++++++
+ include/linux/sched/TEST_MAPPING              | 232 +++++++++++++
+ include/net/TEST_MAPPING                      | 308 ++++++++++++++++++
+ include/trace/TEST_MAPPING                    | 308 ++++++++++++++++++
+ include/uapi/linux/TEST_MAPPING               | 289 ++++++++++++++++
+ include/vdso/TEST_MAPPING                     | 289 ++++++++++++++++
  io_uring/TEST_MAPPING                         | 248 ++++++++++++++
- kernel/bpf/TEST_MAPPING                       | 294 +++++++++++++++++
- kernel/cgroup/TEST_MAPPING                    | 294 +++++++++++++++++
- kernel/dma/TEST_MAPPING                       | 277 ++++++++++++++++
- kernel/sched/TEST_MAPPING                     | 283 ++++++++++++++++
- mm/TEST_MAPPING                               | 265 +++++++++++++++
- net/TEST_MAPPING                              | 281 ++++++++++++++++
+ kernel/bpf/TEST_MAPPING                       | 300 +++++++++++++++++
+ kernel/cgroup/TEST_MAPPING                    | 300 +++++++++++++++++
+ kernel/dma/TEST_MAPPING                       | 280 ++++++++++++++++
+ kernel/sched/TEST_MAPPING                     | 289 ++++++++++++++++
+ mm/TEST_MAPPING                               | 271 +++++++++++++++
+ net/TEST_MAPPING                              | 287 ++++++++++++++++
  .../selftests/breakpoints/TEST_MAPPING        |  12 +
  .../selftests/capabilities/TEST_MAPPING       |  12 +
  .../filesystems/binderfs/TEST_MAPPING         |  12 +
  tools/testing/selftests/futex/TEST_MAPPING    |  93 ++++++
  tools/testing/selftests/kcmp/TEST_MAPPING     |  12 +
- tools/testing/selftests/mm/TEST_MAPPING       |  18 ++
- tools/testing/selftests/net/TEST_MAPPING      |  18 ++
+ tools/testing/selftests/mm/TEST_MAPPING       |  18 +
+ tools/testing/selftests/net/TEST_MAPPING      |  18 +
  tools/testing/selftests/ptrace/TEST_MAPPING   |  12 +
  tools/testing/selftests/rtc/TEST_MAPPING      |  12 +
  tools/testing/selftests/size/TEST_MAPPING     |  12 +
  tools/testing/selftests/timers/TEST_MAPPING   |  33 ++
  tools/testing/selftests/vDSO/TEST_MAPPING     |  21 ++
  tools/testing/selftests/x86/TEST_MAPPING      |  27 ++
- 51 files changed, 10750 insertions(+)
+ 51 files changed, 10891 insertions(+)
  create mode 100644 arch/x86/crypto/TEST_MAPPING
  create mode 100644 arch/x86/entry/TEST_MAPPING
  create mode 100644 arch/x86/include/asm/TEST_MAPPING
@@ -673,7 +673,7 @@ diff --git a/arch/x86/include/asm/TEST_MAPPING b/arch/x86/include/asm/TEST_MAPPI
 new file mode 100644
 --- /dev/null
 +++ b/arch/x86/include/asm/TEST_MAPPING
-@@ -0,0 +1,294 @@
+@@ -0,0 +1,300 @@
 +{
 +  "imports": [
 +    {
@@ -965,6 +965,12 @@ new file mode 100644
 +    },
 +    {
 +      "name": "vts_kernel_net_tests"
++    },
++    {
++      "name": "KernelAbilistTest"
++    },
++    {
++      "name": "VtsAidlHalSensorsTargetTest"
 +    }
 +  ]
 +}
@@ -972,7 +978,7 @@ diff --git a/arch/x86/kernel/fpu/TEST_MAPPING b/arch/x86/kernel/fpu/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/arch/x86/kernel/fpu/TEST_MAPPING
-@@ -0,0 +1,294 @@
+@@ -0,0 +1,300 @@
 +{
 +  "imports": [
 +    {
@@ -1264,6 +1270,12 @@ new file mode 100644
 +    },
 +    {
 +      "name": "vts_kernel_net_tests"
++    },
++    {
++      "name": "KernelAbilistTest"
++    },
++    {
++      "name": "VtsAidlHalSensorsTargetTest"
 +    }
 +  ]
 +}
@@ -1551,7 +1563,7 @@ diff --git a/block/TEST_MAPPING b/block/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/block/TEST_MAPPING
-@@ -0,0 +1,302 @@
+@@ -0,0 +1,308 @@
 +{
 +  "imports": [
 +    {
@@ -1851,6 +1863,12 @@ new file mode 100644
 +    },
 +    {
 +      "name": "vts_kernel_net_tests"
++    },
++    {
++      "name": "KernelAbilistTest"
++    },
++    {
++      "name": "VtsAidlHalSensorsTargetTest"
 +    }
 +  ]
 +}
@@ -1858,7 +1876,7 @@ diff --git a/drivers/android/TEST_MAPPING b/drivers/android/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/drivers/android/TEST_MAPPING
-@@ -0,0 +1,294 @@
+@@ -0,0 +1,300 @@
 +{
 +  "imports": [
 +    {
@@ -2150,6 +2168,12 @@ new file mode 100644
 +    },
 +    {
 +      "name": "vts_kernel_net_tests"
++    },
++    {
++      "name": "KernelAbilistTest"
++    },
++    {
++      "name": "VtsAidlHalSensorsTargetTest"
 +    }
 +  ]
 +}
@@ -2157,7 +2181,7 @@ diff --git a/drivers/base/TEST_MAPPING b/drivers/base/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/drivers/base/TEST_MAPPING
-@@ -0,0 +1,294 @@
+@@ -0,0 +1,300 @@
 +{
 +  "imports": [
 +    {
@@ -2449,6 +2473,12 @@ new file mode 100644
 +    },
 +    {
 +      "name": "vts_kernel_net_tests"
++    },
++    {
++      "name": "KernelAbilistTest"
++    },
++    {
++      "name": "VtsAidlHalSensorsTargetTest"
 +    }
 +  ]
 +}
@@ -2693,7 +2723,7 @@ diff --git a/drivers/block/TEST_MAPPING b/drivers/block/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/drivers/block/TEST_MAPPING
-@@ -0,0 +1,243 @@
+@@ -0,0 +1,246 @@
 +{
 +  "presubmit": [
 +    {
@@ -2934,6 +2964,9 @@ new file mode 100644
 +    },
 +    {
 +      "name": "vts_kernel_net_tests"
++    },
++    {
++      "name": "VtsAidlHalSensorsTargetTest"
 +    }
 +  ]
 +}
@@ -3194,7 +3227,7 @@ diff --git a/drivers/char/TEST_MAPPING b/drivers/char/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/drivers/char/TEST_MAPPING
-@@ -0,0 +1,294 @@
+@@ -0,0 +1,300 @@
 +{
 +  "imports": [
 +    {
@@ -3486,6 +3519,12 @@ new file mode 100644
 +    },
 +    {
 +      "name": "vts_kernel_net_tests"
++    },
++    {
++      "name": "KernelAbilistTest"
++    },
++    {
++      "name": "VtsAidlHalSensorsTargetTest"
 +    }
 +  ]
 +}
@@ -3993,7 +4032,7 @@ diff --git a/drivers/dma-buf/TEST_MAPPING b/drivers/dma-buf/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/drivers/dma-buf/TEST_MAPPING
-@@ -0,0 +1,286 @@
+@@ -0,0 +1,289 @@
 +{
 +  "imports": [
 +    {
@@ -4277,6 +4316,9 @@ new file mode 100644
 +    },
 +    {
 +      "name": "vts_kernel_net_tests"
++    },
++    {
++      "name": "VtsAidlHalSensorsTargetTest"
 +    }
 +  ]
 +}
@@ -4284,7 +4326,7 @@ diff --git a/drivers/md/TEST_MAPPING b/drivers/md/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/drivers/md/TEST_MAPPING
-@@ -0,0 +1,294 @@
+@@ -0,0 +1,297 @@
 +{
 +  "imports": [
 +    {
@@ -4576,6 +4618,9 @@ new file mode 100644
 +    },
 +    {
 +      "name": "vts_kernel_net_tests"
++    },
++    {
++      "name": "VtsAidlHalSensorsTargetTest"
 +    }
 +  ]
 +}
@@ -4583,7 +4628,7 @@ diff --git a/drivers/net/TEST_MAPPING b/drivers/net/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/drivers/net/TEST_MAPPING
-@@ -0,0 +1,294 @@
+@@ -0,0 +1,300 @@
 +{
 +  "imports": [
 +    {
@@ -4875,6 +4920,12 @@ new file mode 100644
 +    },
 +    {
 +      "name": "vts_kernel_net_tests"
++    },
++    {
++      "name": "KernelAbilistTest"
++    },
++    {
++      "name": "VtsAidlHalSensorsTargetTest"
 +    }
 +  ]
 +}
@@ -5305,7 +5356,7 @@ diff --git a/drivers/virtio/TEST_MAPPING b/drivers/virtio/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/drivers/virtio/TEST_MAPPING
-@@ -0,0 +1,294 @@
+@@ -0,0 +1,300 @@
 +{
 +  "imports": [
 +    {
@@ -5597,6 +5648,12 @@ new file mode 100644
 +    },
 +    {
 +      "name": "vts_kernel_net_tests"
++    },
++    {
++      "name": "KernelAbilistTest"
++    },
++    {
++      "name": "VtsAidlHalSensorsTargetTest"
 +    }
 +  ]
 +}
@@ -5604,7 +5661,7 @@ diff --git a/fs/TEST_MAPPING b/fs/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/fs/TEST_MAPPING
-@@ -0,0 +1,297 @@
+@@ -0,0 +1,303 @@
 +{
 +  "imports": [
 +    {
@@ -5899,6 +5956,12 @@ new file mode 100644
 +    },
 +    {
 +      "name": "vts_kernel_net_tests"
++    },
++    {
++      "name": "KernelAbilistTest"
++    },
++    {
++      "name": "VtsAidlHalSensorsTargetTest"
 +    }
 +  ]
 +}
@@ -5906,7 +5969,7 @@ diff --git a/include/asm-generic/TEST_MAPPING b/include/asm-generic/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/include/asm-generic/TEST_MAPPING
-@@ -0,0 +1,294 @@
+@@ -0,0 +1,300 @@
 +{
 +  "imports": [
 +    {
@@ -6198,6 +6261,12 @@ new file mode 100644
 +    },
 +    {
 +      "name": "vts_kernel_net_tests"
++    },
++    {
++      "name": "KernelAbilistTest"
++    },
++    {
++      "name": "VtsAidlHalSensorsTargetTest"
 +    }
 +  ]
 +}
@@ -6205,7 +6274,7 @@ diff --git a/include/crypto/TEST_MAPPING b/include/crypto/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/include/crypto/TEST_MAPPING
-@@ -0,0 +1,294 @@
+@@ -0,0 +1,300 @@
 +{
 +  "imports": [
 +    {
@@ -6497,6 +6566,12 @@ new file mode 100644
 +    },
 +    {
 +      "name": "vts_kernel_net_tests"
++    },
++    {
++      "name": "KernelAbilistTest"
++    },
++    {
++      "name": "VtsAidlHalSensorsTargetTest"
 +    }
 +  ]
 +}
@@ -6504,7 +6579,7 @@ diff --git a/include/drm/TEST_MAPPING b/include/drm/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/include/drm/TEST_MAPPING
-@@ -0,0 +1,294 @@
+@@ -0,0 +1,297 @@
 +{
 +  "imports": [
 +    {
@@ -6796,6 +6871,9 @@ new file mode 100644
 +    },
 +    {
 +      "name": "vts_kernel_net_tests"
++    },
++    {
++      "name": "VtsAidlHalSensorsTargetTest"
 +    }
 +  ]
 +}
@@ -6803,7 +6881,7 @@ diff --git a/include/linux/TEST_MAPPING b/include/linux/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/include/linux/TEST_MAPPING
-@@ -0,0 +1,302 @@
+@@ -0,0 +1,308 @@
 +{
 +  "imports": [
 +    {
@@ -7103,6 +7181,12 @@ new file mode 100644
 +    },
 +    {
 +      "name": "vts_kernel_net_tests"
++    },
++    {
++      "name": "KernelAbilistTest"
++    },
++    {
++      "name": "VtsAidlHalSensorsTargetTest"
 +    }
 +  ]
 +}
@@ -7601,7 +7685,7 @@ diff --git a/include/net/TEST_MAPPING b/include/net/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/include/net/TEST_MAPPING
-@@ -0,0 +1,302 @@
+@@ -0,0 +1,308 @@
 +{
 +  "imports": [
 +    {
@@ -7901,6 +7985,12 @@ new file mode 100644
 +    },
 +    {
 +      "name": "vts_kernel_net_tests"
++    },
++    {
++      "name": "KernelAbilistTest"
++    },
++    {
++      "name": "VtsAidlHalSensorsTargetTest"
 +    }
 +  ]
 +}
@@ -7908,7 +7998,7 @@ diff --git a/include/trace/TEST_MAPPING b/include/trace/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/include/trace/TEST_MAPPING
-@@ -0,0 +1,302 @@
+@@ -0,0 +1,308 @@
 +{
 +  "imports": [
 +    {
@@ -8208,6 +8298,12 @@ new file mode 100644
 +    },
 +    {
 +      "name": "vts_kernel_net_tests"
++    },
++    {
++      "name": "KernelAbilistTest"
++    },
++    {
++      "name": "VtsAidlHalSensorsTargetTest"
 +    }
 +  ]
 +}
@@ -8215,7 +8311,7 @@ diff --git a/include/uapi/linux/TEST_MAPPING b/include/uapi/linux/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/include/uapi/linux/TEST_MAPPING
-@@ -0,0 +1,283 @@
+@@ -0,0 +1,289 @@
 +{
 +  "imports": [
 +    {
@@ -8496,6 +8592,12 @@ new file mode 100644
 +    },
 +    {
 +      "name": "vts_kernel_net_tests"
++    },
++    {
++      "name": "KernelAbilistTest"
++    },
++    {
++      "name": "VtsAidlHalSensorsTargetTest"
 +    }
 +  ]
 +}
@@ -8503,7 +8605,7 @@ diff --git a/include/vdso/TEST_MAPPING b/include/vdso/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/include/vdso/TEST_MAPPING
-@@ -0,0 +1,283 @@
+@@ -0,0 +1,289 @@
 +{
 +  "imports": [
 +    {
@@ -8784,6 +8886,12 @@ new file mode 100644
 +    },
 +    {
 +      "name": "vts_kernel_net_tests"
++    },
++    {
++      "name": "KernelAbilistTest"
++    },
++    {
++      "name": "VtsAidlHalSensorsTargetTest"
 +    }
 +  ]
 +}
@@ -9044,7 +9152,7 @@ diff --git a/kernel/bpf/TEST_MAPPING b/kernel/bpf/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/kernel/bpf/TEST_MAPPING
-@@ -0,0 +1,294 @@
+@@ -0,0 +1,300 @@
 +{
 +  "imports": [
 +    {
@@ -9336,6 +9444,12 @@ new file mode 100644
 +    },
 +    {
 +      "name": "vts_kernel_net_tests"
++    },
++    {
++      "name": "KernelAbilistTest"
++    },
++    {
++      "name": "VtsAidlHalSensorsTargetTest"
 +    }
 +  ]
 +}
@@ -9343,7 +9457,7 @@ diff --git a/kernel/cgroup/TEST_MAPPING b/kernel/cgroup/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/kernel/cgroup/TEST_MAPPING
-@@ -0,0 +1,294 @@
+@@ -0,0 +1,300 @@
 +{
 +  "imports": [
 +    {
@@ -9635,6 +9749,12 @@ new file mode 100644
 +    },
 +    {
 +      "name": "vts_kernel_net_tests"
++    },
++    {
++      "name": "KernelAbilistTest"
++    },
++    {
++      "name": "VtsAidlHalSensorsTargetTest"
 +    }
 +  ]
 +}
@@ -9642,7 +9762,7 @@ diff --git a/kernel/dma/TEST_MAPPING b/kernel/dma/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/kernel/dma/TEST_MAPPING
-@@ -0,0 +1,277 @@
+@@ -0,0 +1,280 @@
 +{
 +  "imports": [
 +    {
@@ -9917,6 +10037,9 @@ new file mode 100644
 +          "include-filter": "android.incrementalinstall.cts.IncrementalInstallTest"
 +        }
 +      ]
++    },
++    {
++      "name": "VtsAidlHalSensorsTargetTest"
 +    }
 +  ]
 +}
@@ -9924,7 +10047,7 @@ diff --git a/kernel/sched/TEST_MAPPING b/kernel/sched/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/kernel/sched/TEST_MAPPING
-@@ -0,0 +1,283 @@
+@@ -0,0 +1,289 @@
 +{
 +  "imports": [
 +    {
@@ -10205,6 +10328,12 @@ new file mode 100644
 +    },
 +    {
 +      "name": "vts_kernel_net_tests"
++    },
++    {
++      "name": "KernelAbilistTest"
++    },
++    {
++      "name": "VtsAidlHalSensorsTargetTest"
 +    }
 +  ]
 +}
@@ -10212,7 +10341,7 @@ diff --git a/mm/TEST_MAPPING b/mm/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/mm/TEST_MAPPING
-@@ -0,0 +1,265 @@
+@@ -0,0 +1,271 @@
 +{
 +  "imports": [
 +    {
@@ -10475,6 +10604,12 @@ new file mode 100644
 +    },
 +    {
 +      "name": "vts_kernel_net_tests"
++    },
++    {
++      "name": "KernelAbilistTest"
++    },
++    {
++      "name": "VtsAidlHalSensorsTargetTest"
 +    }
 +  ]
 +}
@@ -10483,7 +10618,7 @@ diff --git a/net/TEST_MAPPING b/net/TEST_MAPPING
 new file mode 100644
 --- /dev/null
 +++ b/net/TEST_MAPPING
-@@ -0,0 +1,281 @@
+@@ -0,0 +1,287 @@
 +{
 +  "presubmit": [
 +    {
@@ -10762,6 +10897,12 @@ new file mode 100644
 +    },
 +    {
 +      "name": "vts_kernel_net_tests"
++    },
++    {
++      "name": "KernelAbilistTest"
++    },
++    {
++      "name": "VtsAidlHalSensorsTargetTest"
 +    }
 +  ]
 +}

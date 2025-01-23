@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 6485cf5ea253 Linux v6.12-rc3-7-g6485cf5ea253
-# Matches android-mainline 6c15bc3c5b12 ("Merge 6485cf5ea253 ("Merge tag 'hid-for-linus-2024101301' of git://git.kernel.org/pub/scm/linux/kernel/git/hid/hid") into android-mainline")
+# Matches android-mainline d326f904525a ("ANDROID: dm-default-key: Prevent kernel crash on invalid table")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -22,9 +22,6 @@ ANDROID-Revert-HID-do-not-assume-HAT-Switch-logical-max-8.patch
 Revert-fib-rules-no-longer-hold-RTNL-in-fib_nl_dumprule.patch
 ANDROID-Revert-neighbour-fix-neigh_dump_info-return-value.patch
 Revert-fs-don-t-block-i_writecount-during-exec.patch
-Revert-pidfd_poll-report-POLLHUP-when-pid_task-NULL.patch
-Revert-xfrm-policy-remove-remaining-use-of-inexact-list.patch
-Revert-xfrm-switch-migrate-to-xfrm_policy_lookup_bytype.patch
 Revert-mm-remove-PG_error.patch
 Revert-clk-Add-KUnit-tests-for-clks-registered-with-struct-clk_parent_data.patch
 Revert-netfilter-xtables-avoid-NFPROTO_UNSPEC-where-needed.patch
@@ -40,9 +37,10 @@ FROMLIST-selftests-timers-Guard-LONG_MAX-LONG_MIN-defines.patch
 FIXME-android_rvh_update_thermal_stats-is-no-longer-used.patch
 TODO-BACKPORT-scsi-ufs-core-Add-fill_crypto_prdt-variant-op.patch
 FROMLIST-sched-fix-include-for-task_cpu_possible.patch
-FROMLIST-cfi-fix-conditions-in-HAVE_CFI_ICALL_NORMALIZE_INTEGERS.patch
 FROMGIT-objtool-Also-include-tools-include-uapi.patch
 ANDROID-Allow-MODVERSIONS-Rust-with-no-symbol-export.patch
+FROMGIT-kbuild-rust-add-CONFIG_RUSTC_LLVM_VERSION.patch
+FROMGIT-cfi-fix-conditions-for-HAVE_CFI_ICALL_NORMALIZE_INTEGERS.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 ANDROID-binder-fold-common-setup-of-node_prio.patch
@@ -122,7 +120,6 @@ _____ANNOTATION-device-mapper-changes_____.patch
 ANDROID-dm-bow-Add-dm-bow-feature.patch
 ANDROID-dm-add-dm-default-key-target-for-metadata-encryption.patch
 ANDROID-dm-dm-user-New-target-that-proxies-BIOs-to-userspace.patch
-ANDROID-dm-Add-wrapped-key-support-in-dm-default-key.patch
 ANDROID-dm-add-support-for-passing-through-derive_sw_secret.patch
 _____ANNOTATION-filesystem-changes_____.patch
 ANDROID-fuse-Leftover-changes-from-latest-upstream-effort.patch
@@ -187,6 +184,7 @@ NOUPSTREAM-ANDROID-Re-enable-menus-hidden-by-disabling-MEDIA_SUPPORT_FILTER.patc
 NOUPSTREAM-ANDROID-init-GKI-add-GKI_HACKS_TO_FIX.patch
 NOUPSTREAM-ANDROID-kbuild-Copy-out-of-tree-kernel-headers-to-INSTALL_HDR_PATH.patch
 ANDROID-Add-padding-to-kunit-structures-exposed-on-the-KMI.patch
+ANDROID-GKI-CONFIG_GKI_DYNAMIC_TASK_STRUCT_SIZE-vendor-padding-hacks.patch
 ANDROID-kbuild-add-Kconfig-support-for-external-modules.patch
 ANDROID-kbuild-add-support-for-compiling-external-device-trees.patch
 Revert-kbuild-Only-default-to-Werror-if-COMPILE_TEST.patch

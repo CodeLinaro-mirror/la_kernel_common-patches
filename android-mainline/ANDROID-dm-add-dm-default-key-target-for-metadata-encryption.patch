@@ -49,13 +49,13 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  block/blk-crypto-fallback.c |   2 +
  drivers/md/Kconfig          |  21 ++
  drivers/md/Makefile         |   1 +
- drivers/md/dm-default-key.c | 425 ++++++++++++++++++++++++++++++++++++
+ drivers/md/dm-default-key.c | 438 ++++++++++++++++++++++++++++++++++++
  fs/crypto/inline_crypt.c    |  14 +-
  fs/f2fs/data.c              |   6 +-
  include/linux/blk-crypto.h  |  36 +++
  include/linux/blk_types.h   |   3 +
  include/linux/fscrypt.h     |  14 ++
- 10 files changed, 523 insertions(+), 2 deletions(-)
+ 10 files changed, 536 insertions(+), 2 deletions(-)
  create mode 100644 drivers/md/dm-default-key.c
 
 diff --git a/block/bio.c b/block/bio.c
@@ -129,7 +129,7 @@ diff --git a/drivers/md/dm-default-key.c b/drivers/md/dm-default-key.c
 new file mode 100644
 --- /dev/null
 +++ b/drivers/md/dm-default-key.c
-@@ -0,0 +1,425 @@
+@@ -0,0 +1,438 @@
 +// SPDX-License-Identifier: GPL-2.0
 +/*
 + * Copyright (C) 2017 Google, Inc.
@@ -140,8 +140,6 @@ new file mode 100644
 +#include <linux/module.h>
 +
 +#define DM_MSG_PREFIX		"default-key"
-+
-+#define DM_DEFAULT_KEY_MAX_KEY_SIZE	64
 +
 +static const struct dm_default_key_cipher {
 +	const char *name;
@@ -180,6 +178,7 @@ new file mode 100644
 +	unsigned int sector_size;
 +	unsigned int sector_bits;
 +	struct blk_crypto_key key;
++	enum blk_crypto_key_type key_type;
 +	u64 max_dun;
 +};
 +
@@ -198,9 +197,11 @@ new file mode 100644
 +static void default_key_dtr(struct dm_target *ti)
 +{
 +	struct default_key_c *dkc = ti->private;
++	struct blk_crypto_key *blk_key = &dkc->key;
 +
 +	if (dkc->dev) {
-+		blk_crypto_evict_key(dkc->dev->bdev, &dkc->key);
++		if (blk_key->size > 0)
++			blk_crypto_evict_key(dkc->dev->bdev, blk_key);
 +		dm_put_device(ti, dkc->dev);
 +	}
 +	kfree_sensitive(dkc->cipher_string);
@@ -213,7 +214,7 @@ new file mode 100644
 +	struct default_key_c *dkc = ti->private;
 +	struct dm_arg_set as;
 +	static const struct dm_arg _args[] = {
-+		{0, 3, "Invalid number of feature args"},
++		{0, 4, "Invalid number of feature args"},
 +	};
 +	unsigned int opt_params;
 +	const char *opt_string;
@@ -246,6 +247,8 @@ new file mode 100644
 +			}
 +		} else if (!strcmp(opt_string, "iv_large_sectors")) {
 +			iv_large_sectors = true;
++		} else if (!strcmp(opt_string, "wrappedkey_v0")) {
++			dkc->key_type = BLK_CRYPTO_KEY_TYPE_HW_WRAPPED;
 +		} else {
 +			ti->error = "Invalid feature arguments";
 +			return -EINVAL;
@@ -273,7 +276,8 @@ new file mode 100644
 +{
 +	struct default_key_c *dkc;
 +	const struct dm_default_key_cipher *cipher;
-+	u8 raw_key[DM_DEFAULT_KEY_MAX_KEY_SIZE];
++	u8 raw_key[BLK_CRYPTO_MAX_ANY_KEY_SIZE];
++	unsigned int raw_key_size;
 +	unsigned int dun_bytes;
 +	unsigned long long tmpll;
 +	char dummy;
@@ -290,6 +294,7 @@ new file mode 100644
 +		return -ENOMEM;
 +	}
 +	ti->private = dkc;
++	dkc->key_type = BLK_CRYPTO_KEY_TYPE_STANDARD;
 +
 +	/* <cipher> */
 +	dkc->cipher_string = kstrdup(argv[0], GFP_KERNEL);
@@ -306,12 +311,15 @@ new file mode 100644
 +	}
 +
 +	/* <key> */
-+	if (strlen(argv[1]) != 2 * cipher->key_size) {
-+		ti->error = "Incorrect key size for cipher";
++	raw_key_size = strlen(argv[1]);
++	if (raw_key_size > 2 * BLK_CRYPTO_MAX_ANY_KEY_SIZE ||
++	    raw_key_size % 2) {
++		ti->error = "Invalid keysize";
 +		err = -EINVAL;
 +		goto bad;
 +	}
-+	if (hex2bin(raw_key, argv[1], cipher->key_size) != 0) {
++	raw_key_size /= 2;
++	if (hex2bin(raw_key, argv[1], raw_key_size) != 0) {
 +		ti->error = "Malformed key string";
 +		err = -EINVAL;
 +		goto bad;
@@ -359,7 +367,8 @@ new file mode 100644
 +		       (dkc->sector_bits - SECTOR_SHIFT);
 +	dun_bytes = DIV_ROUND_UP(fls64(dkc->max_dun), 8);
 +
-+	err = blk_crypto_init_key(&dkc->key, raw_key, cipher->mode_num,
++	err = blk_crypto_init_key(&dkc->key, raw_key, raw_key_size,
++				  dkc->key_type, cipher->mode_num,
 +				  dun_bytes, dkc->sector_size);
 +	if (err) {
 +		ti->error = "Error initializing blk-crypto key";
@@ -458,6 +467,8 @@ new file mode 100644
 +		num_feature_args += !!ti->num_discard_bios;
 +		if (dkc->sector_size != SECTOR_SIZE)
 +			num_feature_args += 2;
++		if (dkc->key_type == BLK_CRYPTO_KEY_TYPE_HW_WRAPPED)
++			num_feature_args += 1;
 +		if (num_feature_args != 0) {
 +			DMEMIT(" %d", num_feature_args);
 +			if (ti->num_discard_bios)
@@ -466,6 +477,8 @@ new file mode 100644
 +				DMEMIT(" sector_size:%u", dkc->sector_size);
 +				DMEMIT(" iv_large_sectors");
 +			}
++			if (dkc->key_type == BLK_CRYPTO_KEY_TYPE_HW_WRAPPED)
++				DMEMIT(" wrappedkey_v0");
 +		}
 +		break;
 +	}
@@ -524,7 +537,7 @@ new file mode 100644
 +
 +static struct target_type default_key_target = {
 +	.name			= "default-key",
-+	.version		= {2, 0, 0},
++	.version		= {2, 1, 0},
 +	.features		= DM_TARGET_PASSES_CRYPTO | DM_TARGET_ZONED_HM,
 +	.report_zones		= default_key_report_zones,
 +	.module			= THIS_MODULE,

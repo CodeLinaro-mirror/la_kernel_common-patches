@@ -21,7 +21,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  build.config.allmodconfig.x86_64  |  4 ++++
  build.config.amlogic              |  8 ++++++++
  build.config.arm                  |  4 ++++
- build.config.common               | 19 +++++++++++++++++++
+ build.config.common               | 14 ++++++++++++++
  build.config.constants            |  5 +++++
  build.config.crashdump            |  1 +
  build.config.crashdump.aarch64    |  6 ++++++
@@ -35,7 +35,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  build.config.microdroid.x86_64    |  6 ++++++
  build.config.rockpi4              | 14 ++++++++++++++
  build.config.x86_64               |  4 ++++
- 22 files changed, 143 insertions(+), 1 deletion(-)
+ 22 files changed, 138 insertions(+), 1 deletion(-)
  create mode 100644 build.config.aarch64
  create mode 100644 build.config.allmodconfig
  create mode 100644 build.config.allmodconfig.aarch64
@@ -155,18 +155,13 @@ diff --git a/build.config.common b/build.config.common
 new file mode 100644
 --- /dev/null
 +++ b/build.config.common
-@@ -0,0 +1,19 @@
+@@ -0,0 +1,14 @@
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.constants
 +
 +BRANCH=android-mainline
 +LLVM=1
 +DEPMOD=depmod
-+
-+# TODO(b/296265825): Turn this into a proper error
-+DTC=$(command -v dtc || { echo "WARNING: $BUILD_CONFIG loaded without Kleaf hermetic tools.
-+    This will become an error in the future." >&2;
-+    echo "${ROOT_DIR}/${BUILDTOOLS_PREBUILT_BIN}/dtc";
-+})
++DTC=$(command -v dtc)
 +
 +KCFLAGS="${KCFLAGS} -D__ANDROID_COMMON_KERNEL__"
 +EXTRA_CMDS=''
