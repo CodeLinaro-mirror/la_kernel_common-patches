@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 35219bc5c71f Linux v6.11-2218-g35219bc5c71f
-# Matches android-mainline 3461bbdefd69 ("Merge 35219bc5c71f ("Merge tag 'vfs-6.12.netfs' of git://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs") into android-mainline")
+# Applies onto upstream adfc3ded5c33 Linux v6.11-2520-gadfc3ded5c33
+# Matches android-mainline 87326db51880 ("Merge adfc3ded5c33 ("Merge tag 'for-6.12/io_uring-discard-20240913' of git://git.kernel.dk/linux") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
