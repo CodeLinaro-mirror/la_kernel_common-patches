@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 62a0e2fa40c5 Linux v6.11-11500-g62a0e2fa40c5
-# Matches android-mainline 655feccf91eb ("Merge 62a0e2fa40c5 ("Merge tag 'net-6.12-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/netdev/net") into android-mainline")
+# Matches android-mainline 5f2bd2d95dbf ("ANDROID: dm-user: no_llseek() is about to go away")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -197,5 +197,3 @@ TODO-usb-gadget-f_fs-Move-MAX_ALT_SETTINGS-to-correct-place.patch
 ANDROID-dma-buf-dma-heap-Fix-incorrect-merge-conflict-resolution.patch
 FIXME-scsi-ufshch-Wait-for-status-to-be-removed.patch
 ANDROID-scripts-Makefile.modinst-Fix-merge-resolution-issue.patch
-ANDROID-allmodconfig-disable-address-range-information.patch
-Revert-kbuild-split-device-tree-build-rules-into-scripts-Makefile.dtbs.patch

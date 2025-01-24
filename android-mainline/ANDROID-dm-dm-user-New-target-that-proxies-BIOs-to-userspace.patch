@@ -26,9 +26,9 @@ Signed-off-by: Lee Jones <lee.jones@linaro.org>
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  drivers/md/Makefile          |    1 -
- drivers/md/dm-user.c         | 1286 ++++++++++++++++++++++++++++++++++
+ drivers/md/dm-user.c         | 1285 ++++++++++++++++++++++++++++++++++
  include/uapi/linux/dm-user.h |   68 ++
- 3 files changed, 1354 insertions(+), 1 deletion(-)
+ 3 files changed, 1353 insertions(+), 1 deletion(-)
  create mode 100644 drivers/md/dm-user.c
  create mode 100644 include/uapi/linux/dm-user.h
 
@@ -47,7 +47,7 @@ diff --git a/drivers/md/dm-user.c b/drivers/md/dm-user.c
 new file mode 100644
 --- /dev/null
 +++ b/drivers/md/dm-user.c
-@@ -0,0 +1,1286 @@
+@@ -0,0 +1,1285 @@
 +// SPDX-License-Identifier: GPL-2.0+
 +/*
 + * Copyright (C) 2020 Google, Inc
@@ -1064,7 +1064,6 @@ new file mode 100644
 +static const struct file_operations file_operations = {
 +	.owner = THIS_MODULE,
 +	.open = dev_open,
-+	.llseek = no_llseek,
 +	.read_iter = dev_read,
 +	.write_iter = dev_write,
 +	.release = dev_release,
