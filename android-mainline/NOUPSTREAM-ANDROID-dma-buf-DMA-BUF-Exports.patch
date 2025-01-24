@@ -33,7 +33,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 diff --git a/drivers/dma-buf/dma-heap.c b/drivers/dma-buf/dma-heap.c
 --- a/drivers/dma-buf/dma-heap.c
 +++ b/drivers/dma-buf/dma-heap.c
-@@ -52,7 +52,7 @@ static dev_t dma_heap_devt;
+@@ -51,7 +51,7 @@ static dev_t dma_heap_devt;
  static struct class *dma_heap_class;
  static DEFINE_XARRAY_ALLOC(dma_heap_minors);
  
@@ -42,7 +42,7 @@ diff --git a/drivers/dma-buf/dma-heap.c b/drivers/dma-buf/dma-heap.c
  {
  	struct dma_heap *h;
  
-@@ -67,11 +67,14 @@ static struct dma_heap *dma_heap_find(const char *name)
+@@ -66,11 +66,14 @@ static struct dma_heap *dma_heap_find(const char *name)
  	mutex_unlock(&heap_list_lock);
  	return NULL;
  }
@@ -57,7 +57,7 @@ diff --git a/drivers/dma-buf/dma-heap.c b/drivers/dma-buf/dma-heap.c
  
  struct dma_buf *dma_heap_buffer_alloc(struct dma_heap *heap, size_t len,
  				      u32 fd_flags,
-@@ -92,6 +95,7 @@ struct dma_buf *dma_heap_buffer_alloc(struct dma_heap *heap, size_t len,
+@@ -91,6 +94,7 @@ struct dma_buf *dma_heap_buffer_alloc(struct dma_heap *heap, size_t len,
  
  	return heap->ops->allocate(heap, len, fd_flags, heap_flags);
  }
@@ -65,7 +65,7 @@ diff --git a/drivers/dma-buf/dma-heap.c b/drivers/dma-buf/dma-heap.c
  
  int dma_heap_bufferfd_alloc(struct dma_heap *heap, size_t len,
  			    unsigned int fd_flags,
-@@ -113,6 +117,7 @@ int dma_heap_bufferfd_alloc(struct dma_heap *heap, size_t len,
+@@ -112,6 +116,7 @@ int dma_heap_bufferfd_alloc(struct dma_heap *heap, size_t len,
  	return fd;
  
  }
@@ -73,7 +73,7 @@ diff --git a/drivers/dma-buf/dma-heap.c b/drivers/dma-buf/dma-heap.c
  
  static int dma_heap_open(struct inode *inode, struct file *file)
  {
-@@ -235,6 +240,7 @@ void *dma_heap_get_drvdata(struct dma_heap *heap)
+@@ -234,6 +239,7 @@ void *dma_heap_get_drvdata(struct dma_heap *heap)
  {
  	return heap->priv;
  }
@@ -81,7 +81,7 @@ diff --git a/drivers/dma-buf/dma-heap.c b/drivers/dma-buf/dma-heap.c
  
  static void dma_heap_release(struct kref *ref)
  {
-@@ -261,6 +267,7 @@ void dma_heap_put(struct dma_heap *h)
+@@ -260,6 +266,7 @@ void dma_heap_put(struct dma_heap *h)
  	kref_put(&h->refcount, dma_heap_release);
  	mutex_unlock(&heap_list_lock);
  }
@@ -89,23 +89,23 @@ diff --git a/drivers/dma-buf/dma-heap.c b/drivers/dma-buf/dma-heap.c
  
  /**
   * dma_heap_get_dev() - get device struct for the heap
-@@ -273,6 +280,7 @@ struct device *dma_heap_get_dev(struct dma_heap *heap)
+@@ -272,6 +279,7 @@ struct device *dma_heap_get_dev(struct dma_heap *heap)
  {
  	return heap->heap_dev;
  }
 +EXPORT_SYMBOL_GPL(dma_heap_get_dev);
  
  /**
-  * dma_heap_get_name() - get heap name
-@@ -285,6 +293,7 @@ const char *dma_heap_get_name(struct dma_heap *heap)
+  * dma_heap_get_name - get heap name
+@@ -284,6 +292,7 @@ const char *dma_heap_get_name(struct dma_heap *heap)
  {
  	return heap->name;
  }
 +EXPORT_SYMBOL_GPL(dma_heap_get_name);
  
- struct dma_heap *dma_heap_add(const struct dma_heap_export_info *exp_info)
- {
-@@ -374,6 +383,7 @@ struct dma_heap *dma_heap_add(const struct dma_heap_export_info *exp_info)
+ /**
+  * dma_heap_add - adds a heap to dmabuf heaps
+@@ -377,6 +386,7 @@ struct dma_heap *dma_heap_add(const struct dma_heap_export_info *exp_info)
  	kfree(heap);
  	return err_ret;
  }
@@ -152,7 +152,7 @@ diff --git a/drivers/dma-buf/heaps/system_heap.c b/drivers/dma-buf/heaps/system_
 diff --git a/include/linux/dma-heap.h b/include/linux/dma-heap.h
 --- a/include/linux/dma-heap.h
 +++ b/include/linux/dma-heap.h
-@@ -80,4 +80,43 @@ struct dma_heap *dma_heap_add(const struct dma_heap_export_info *exp_info);
+@@ -61,4 +61,43 @@ struct dma_heap *dma_heap_add(const struct dma_heap_export_info *exp_info);
   */
  void dma_heap_put(struct dma_heap *heap);
  

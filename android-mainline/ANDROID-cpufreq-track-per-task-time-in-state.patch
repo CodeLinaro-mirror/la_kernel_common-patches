@@ -321,7 +321,7 @@ diff --git a/fs/proc/base.c b/fs/proc/base.c
  #include <uapi/linux/lsm.h>
  #include <trace/events/oom.h>
  #include "internal.h"
-@@ -3403,6 +3404,9 @@ static const struct pid_entry tgid_base_stuff[] = {
+@@ -3404,6 +3405,9 @@ static const struct pid_entry tgid_base_stuff[] = {
  #ifdef CONFIG_LIVEPATCH
  	ONE("patch_state",  S_IRUSR, proc_pid_patch_state),
  #endif
@@ -331,7 +331,7 @@ diff --git a/fs/proc/base.c b/fs/proc/base.c
  #ifdef CONFIG_STACKLEAK_METRICS
  	ONE("stack_depth", S_IRUGO, proc_stack_depth),
  #endif
-@@ -3755,6 +3759,9 @@ static const struct pid_entry tid_base_stuff[] = {
+@@ -3756,6 +3760,9 @@ static const struct pid_entry tid_base_stuff[] = {
  	ONE("ksm_merging_pages",  S_IRUSR, proc_pid_ksm_merging_pages),
  	ONE("ksm_stat",  S_IRUSR, proc_pid_ksm_stat),
  #endif
@@ -391,7 +391,7 @@ new file mode 100644
 diff --git a/include/linux/sched.h b/include/linux/sched.h
 --- a/include/linux/sched.h
 +++ b/include/linux/sched.h
-@@ -1050,6 +1050,10 @@ struct task_struct {
+@@ -1069,6 +1069,10 @@ struct task_struct {
  	u64				stimescaled;
  #endif
  	u64				gtime;
@@ -430,7 +430,7 @@ diff --git a/kernel/fork.c b/kernel/fork.c
  	if (args->name)
  		strscpy_pad(p->comm, args->name, sizeof(p->comm));
  
-@@ -2804,6 +2808,8 @@ pid_t kernel_clone(struct kernel_clone_args *args)
+@@ -2803,6 +2807,8 @@ pid_t kernel_clone(struct kernel_clone_args *args)
  	if (IS_ERR(p))
  		return PTR_ERR(p);
  

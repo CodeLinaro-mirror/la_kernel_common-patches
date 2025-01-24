@@ -225,7 +225,7 @@ diff --git a/fs/backing-file.c b/fs/backing-file.c
 diff --git a/fs/overlayfs/copy_up.c b/fs/overlayfs/copy_up.c
 --- a/fs/overlayfs/copy_up.c
 +++ b/fs/overlayfs/copy_up.c
-@@ -1225,7 +1225,7 @@ static int ovl_copy_up_flags(struct dentry *dentry, int flags)
+@@ -1260,7 +1260,7 @@ static int ovl_copy_up_flags(struct dentry *dentry, int flags)
  		dput(parent);
  		dput(next);
  	}

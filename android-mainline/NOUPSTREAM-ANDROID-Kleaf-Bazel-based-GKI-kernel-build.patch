@@ -22,11 +22,11 @@ Change-Id: I2f06b2b79dbcbf197cb23d68b3c2f6786191e19d
 Signed-off-by: Matthias Maennich <maennich@google.com>
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
- BUILD.bazel | 2680 +++++++++++++++++++++++++++++++++++++++++++++++++++
+ BUILD.bazel | 2688 +++++++++++++++++++++++++++++++++++++++++++++++++++
  Makefile    |    4 +
  abi.bzl     |  155 +++
  modules.bzl |  186 ++++
- 4 files changed, 3025 insertions(+)
+ 4 files changed, 3033 insertions(+)
  create mode 100644 BUILD.bazel
  create mode 100644 abi.bzl
  create mode 100644 modules.bzl
@@ -35,7 +35,7 @@ diff --git a/BUILD.bazel b/BUILD.bazel
 new file mode 100644
 --- /dev/null
 +++ b/BUILD.bazel
-@@ -0,0 +1,2680 @@
+@@ -0,0 +1,2688 @@
 +# SPDX-License-Identifier: GPL-2.0
 +# Copyright (C) 2021 The Android Open Source Project
 +
@@ -1334,6 +1334,12 @@ new file mode 100644
 +    "-O3",
 +    "-pthread",
 +    "-std=gnu99",
++    "-include",
++    paths.join(
++        package_relative_label(":x").workspace_root,
++        package_relative_label(":x").package,
++        "tools/testing/selftests/android/include/bionic-compat.h",
++    ),
 +] + select({
 +    ":arm": ["-mcpu=cortex-a8"],
 +    "//conditions:default": [],
@@ -1365,7 +1371,9 @@ new file mode 100644
 +
 +cc_library(
 +    name = "kselftest_headers_lib",
-+    hdrs = glob(["tools/testing/selftests/*.h"]),
++    hdrs = glob(["tools/testing/selftests/*.h"]) + [
++        "tools/testing/selftests/android/include/bionic-compat.h",
++    ],
 +    copts = _KSELFTEST_COPTS,
 +    defines = [
 +        "_GNU_SOURCE=",
@@ -1433,10 +1441,14 @@ new file mode 100644
 +    srcs = ["tools/testing/selftests/vDSO/parse_vdso.c"],
 +    hdrs = [
 +        "tools/testing/selftests/vDSO/parse_vdso.h",
++        "tools/testing/selftests/vDSO/vdso_call.h",
 +        "tools/testing/selftests/vDSO/vdso_config.h",
 +    ],
 +    copts = _KSELFTEST_COPTS,
 +    visibility = ["//visibility:private"],
++    deps = [
++        ":kselftest_headers_lib",
++    ],
 +)
 +
 +cc_binary_with_abi(
@@ -1447,7 +1459,6 @@ new file mode 100644
 +    target_compatible_with = ["@platforms//os:android"],
 +    visibility = ["//visibility:private"],
 +    deps = [
-+        ":kselftest_headers_lib",
 +        ":kselftest_vdso",
 +    ],
 +)
@@ -1460,7 +1471,6 @@ new file mode 100644
 +    target_compatible_with = ["@platforms//os:android"],
 +    visibility = ["//visibility:private"],
 +    deps = [
-+        ":kselftest_headers_lib",
 +        ":kselftest_vdso",
 +    ],
 +)
@@ -1473,7 +1483,6 @@ new file mode 100644
 +    target_compatible_with = ["@platforms//os:android"],
 +    visibility = ["//visibility:private"],
 +    deps = [
-+        ":kselftest_headers_lib",
 +        ":kselftest_vdso",
 +    ],
 +)
@@ -1486,7 +1495,6 @@ new file mode 100644
 +    target_compatible_with = ["@platforms//os:android"],
 +    visibility = ["//visibility:private"],
 +    deps = [
-+        ":kselftest_headers_lib",
 +        ":kselftest_vdso",
 +    ],
 +)
