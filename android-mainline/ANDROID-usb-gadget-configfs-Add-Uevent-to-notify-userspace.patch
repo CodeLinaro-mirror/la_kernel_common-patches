@@ -624,14 +624,14 @@ diff --git a/drivers/usb/gadget/composite.c b/drivers/usb/gadget/composite.c
 diff --git a/drivers/usb/gadget/configfs.c b/drivers/usb/gadget/configfs.c
 --- a/drivers/usb/gadget/configfs.c
 +++ b/drivers/usb/gadget/configfs.c
-@@ -9,6 +9,7 @@
- #include <linux/usb/gadget_configfs.h>
+@@ -11,6 +11,7 @@
  #include <linux/usb/webusb.h>
  #include "configfs.h"
-+#include "android_configfs_uevent.h"
- #include "u_f.h"
  #include "u_os_desc.h"
++#include "android_configfs_uevent.h"
  
+ static int check_user_usb_string(const char *name,
+ 		struct usb_gadget_strings *stringtab_dev)
 @@ -286,7 +287,11 @@ static ssize_t gadget_dev_desc_UDC_store(struct config_item *item,
  
  	mutex_lock(&gi->lock);

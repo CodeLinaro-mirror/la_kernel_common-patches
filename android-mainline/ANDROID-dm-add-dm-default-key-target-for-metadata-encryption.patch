@@ -698,7 +698,7 @@ diff --git a/include/linux/blk_types.h b/include/linux/blk_types.h
 +#endif
  #endif
  
- 	union {
+ #if defined(CONFIG_BLK_DEV_INTEGRITY)
 diff --git a/include/linux/fscrypt.h b/include/linux/fscrypt.h
 --- a/include/linux/fscrypt.h
 +++ b/include/linux/fscrypt.h
