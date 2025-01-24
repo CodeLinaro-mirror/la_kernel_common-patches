@@ -54,8 +54,8 @@ diff --git a/fs/sync.c b/fs/sync.c
  #include <linux/syscalls.h>
  #include <linux/linkage.h>
 @@ -211,6 +211,7 @@ static int do_fsync(unsigned int fd, int datasync)
- 	if (f.file) {
- 		ret = vfs_fsync(f.file, datasync);
+ 	if (fd_file(f)) {
+ 		ret = vfs_fsync(fd_file(f), datasync);
  		fdput(f);
 +		inc_syscfs(current);
  	}

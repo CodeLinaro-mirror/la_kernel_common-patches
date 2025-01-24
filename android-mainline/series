@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream f8eb5bd9a818 Linux v6.11-8836-gf8eb5bd9a818
-# Matches android-mainline d915a11b1e1e ("Merge f8eb5bd9a818 ("mm: fix build on 32-bit targets without MAX_PHYSMEM_BITS") into android-mainline")
+# Applies onto upstream f8ffbc365f70 Linux v6.11-8840-gf8ffbc365f70
+# Matches android-mainline c9d108992283 ("Merge f8ffbc365f70 ("Merge tag 'pull-stable-struct_fd' of git://git.kernel.org/pub/scm/linux/kernel/git/viro/vfs") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
