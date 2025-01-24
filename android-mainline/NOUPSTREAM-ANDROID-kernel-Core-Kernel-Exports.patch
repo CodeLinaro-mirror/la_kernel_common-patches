@@ -172,7 +172,7 @@ diff --git a/kernel/events/core.c b/kernel/events/core.c
 diff --git a/kernel/fork.c b/kernel/fork.c
 --- a/kernel/fork.c
 +++ b/kernel/fork.c
-@@ -131,6 +131,8 @@
+@@ -132,6 +132,8 @@
   */
  #define MAX_THREADS FUTEX_TID_MASK
  
@@ -181,7 +181,7 @@ diff --git a/kernel/fork.c b/kernel/fork.c
  /*
   * Protected counters by write_lock_irq(&tasklist_lock)
   */
-@@ -151,6 +153,7 @@ static const char * const resident_page_types[] = {
+@@ -152,6 +154,7 @@ static const char * const resident_page_types[] = {
  DEFINE_PER_CPU(unsigned long, process_counts) = 0;
  
  __cacheline_aligned DEFINE_RWLOCK(tasklist_lock);  /* outer */
@@ -281,7 +281,7 @@ diff --git a/kernel/reboot.c b/kernel/reboot.c
 diff --git a/kernel/sched/core.c b/kernel/sched/core.c
 --- a/kernel/sched/core.c
 +++ b/kernel/sched/core.c
-@@ -2158,6 +2158,7 @@ void wakeup_preempt(struct rq *rq, struct task_struct *p, int flags)
+@@ -2180,6 +2180,7 @@ void wakeup_preempt(struct rq *rq, struct task_struct *p, int flags)
  	if (task_on_rq_queued(rq->curr) && test_tsk_need_resched(rq->curr))
  		rq_clock_skip_update(rq);
  }
@@ -393,7 +393,7 @@ diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
  /*
   * The initial- and re-scaling of tunables is configurable
   *
-@@ -5215,7 +5231,7 @@ static inline int task_fits_cpu(struct task_struct *p, int cpu)
+@@ -5216,7 +5232,7 @@ static inline int task_fits_cpu(struct task_struct *p, int cpu)
  	return (util_fits_cpu(util, uclamp_min, uclamp_max, cpu) > 0);
  }
  
@@ -402,7 +402,7 @@ diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
  {
  	int cpu = cpu_of(rq);
  	bool need_update = true;
-@@ -5242,6 +5258,7 @@ static inline void update_misfit_status(struct task_struct *p, struct rq *rq)
+@@ -5243,6 +5259,7 @@ static inline void update_misfit_status(struct task_struct *p, struct rq *rq)
  	 */
  	rq->misfit_task_load = max_t(unsigned long, task_h_load(p), 1);
  }
@@ -410,7 +410,7 @@ diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
  
  #else /* CONFIG_SMP */
  
-@@ -5580,8 +5597,7 @@ dequeue_entity(struct cfs_rq *cfs_rq, struct sched_entity *se, int flags)
+@@ -5581,8 +5598,7 @@ dequeue_entity(struct cfs_rq *cfs_rq, struct sched_entity *se, int flags)
  	return true;
  }
  
@@ -420,7 +420,7 @@ diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
  {
  	clear_buddies(cfs_rq, se);
  
-@@ -9212,7 +9228,8 @@ static bool yield_to_task_fair(struct rq *rq, struct task_struct *p)
+@@ -9213,7 +9229,8 @@ static bool yield_to_task_fair(struct rq *rq, struct task_struct *p)
   *      rewrite all of this once again.]
   */
  
@@ -444,7 +444,7 @@ diff --git a/kernel/sched/pelt.c b/kernel/sched/pelt.c
 diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
 --- a/kernel/sched/sched.h
 +++ b/kernel/sched/sched.h
-@@ -1827,8 +1827,6 @@ enum numa_faults_stats {
+@@ -1908,8 +1908,6 @@ enum numa_faults_stats {
  
  extern void sched_setnuma(struct task_struct *p, int node);
  extern int migrate_task_to(struct task_struct *p, int cpu);
@@ -453,7 +453,7 @@ diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
  extern void init_numa_balancing(unsigned long clone_flags, struct task_struct *p);
  
  #else /* !CONFIG_NUMA_BALANCING: */
-@@ -1842,6 +1840,9 @@ init_numa_balancing(unsigned long clone_flags, struct task_struct *p)
+@@ -1923,6 +1921,9 @@ init_numa_balancing(unsigned long clone_flags, struct task_struct *p)
  
  #ifdef CONFIG_SMP
  
@@ -463,7 +463,7 @@ diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
  static inline void
  queue_balance_callback(struct rq *rq,
  		       struct balance_callback *head,
-@@ -2149,6 +2150,8 @@ static __always_inline bool static_branch_##name(struct static_key *key) \
+@@ -2230,6 +2231,8 @@ static __always_inline bool static_branch_##name(struct static_key *key) \
  #undef SCHED_FEAT
  
  extern struct static_key sched_feat_keys[__SCHED_FEAT_NR];
@@ -472,18 +472,18 @@ diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
  #define sched_feat(x) (static_branch_##x(&sched_feat_keys[__SCHED_FEAT_##x]))
  
  #else /* !CONFIG_JUMP_LABEL: */
-@@ -2511,6 +2514,7 @@ static inline struct task_struct *get_push_task(struct rq *rq)
+@@ -2643,6 +2646,7 @@ static inline struct task_struct *get_push_task(struct rq *rq)
  
  extern int push_cpu_stop(void *arg);
  
 +extern unsigned long __read_mostly max_load_balance_interval;
  #else /* !CONFIG_SMP: */
  
- static inline int __set_cpus_allowed_ptr(struct task_struct *p,
+ static inline bool task_allowed_on_cpu(struct task_struct *p, int cpu)
 diff --git a/kernel/sched/syscalls.c b/kernel/sched/syscalls.c
 --- a/kernel/sched/syscalls.c
 +++ b/kernel/sched/syscalls.c
-@@ -794,6 +794,7 @@ int sched_setscheduler(struct task_struct *p, int policy,
+@@ -799,6 +799,7 @@ int sched_setscheduler(struct task_struct *p, int policy,
  {
  	return _sched_setscheduler(p, policy, param, true);
  }
@@ -491,7 +491,7 @@ diff --git a/kernel/sched/syscalls.c b/kernel/sched/syscalls.c
  
  int sched_setattr(struct task_struct *p, const struct sched_attr *attr)
  {
-@@ -824,6 +825,7 @@ int sched_setscheduler_nocheck(struct task_struct *p, int policy,
+@@ -829,6 +830,7 @@ int sched_setscheduler_nocheck(struct task_struct *p, int policy,
  {
  	return _sched_setscheduler(p, policy, param, false);
  }
