@@ -26,14 +26,14 @@ Signed-off-by: Will McVicker <willmcvicker@google.com>
 Change-Id: Ibf05544ee8250a68b882328817a267518ae478b5
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
- Makefile             | 8 ++++++--
- scripts/Makefile.lib | 4 +++-
+ Makefile              | 8 ++++++--
+ scripts/Makefile.dtbs | 4 +++-
  2 files changed, 9 insertions(+), 3 deletions(-)
 
 diff --git a/Makefile b/Makefile
 --- a/Makefile
 +++ b/Makefile
-@@ -1416,7 +1416,9 @@ kselftest-merge:
+@@ -1412,7 +1412,9 @@ kselftest-merge:
  # Devicetree files
  
  ifneq ($(wildcard $(srctree)/arch/$(SRCARCH)/boot/dts/),)
@@ -44,7 +44,7 @@ diff --git a/Makefile b/Makefile
  endif
  
  ifneq ($(dtstree),)
-@@ -1969,7 +1971,9 @@ $(clean-dirs):
+@@ -1966,7 +1968,9 @@ $(clean-dirs):
  
  clean: $(clean-dirs)
  	$(call cmd,rmfiles)
@@ -55,17 +55,17 @@ diff --git a/Makefile b/Makefile
  		\( -name '*.[aios]' -o -name '*.rsi' -o -name '*.ko' -o -name '.*.cmd' \
  		-o -name '*.ko.*' \
  		-o -name '*.dtb' -o -name '*.dtbo' \
-diff --git a/scripts/Makefile.lib b/scripts/Makefile.lib
---- a/scripts/Makefile.lib
-+++ b/scripts/Makefile.lib
-@@ -255,7 +255,9 @@ cpp_flags      = -Wp,-MMD,$(depfile) $(NOSTDINC_FLAGS) $(LINUXINCLUDE)     \
+diff --git a/scripts/Makefile.dtbs b/scripts/Makefile.dtbs
+--- a/scripts/Makefile.dtbs
++++ b/scripts/Makefile.dtbs
+@@ -111,7 +111,9 @@ DTC_FLAGS += $(DTC_FLAGS_$(target-stem))
+ # Set -@ if the target is a base DTB that overlay is applied onto
+ DTC_FLAGS += $(if $(filter $(patsubst $(obj)/%,%,$@), $(base-dtb-y)), -@)
  
- ld_flags       = $(KBUILD_LDFLAGS) $(ldflags-y) $(LDFLAGS_$(@F))
- 
--DTC_INCLUDE    := $(srctree)/scripts/dtc/include-prefixes
+-DTC_INCLUDE := $(srctree)/scripts/dtc/include-prefixes
 +# ANDROID: Allow DTC_INCLUDE to be set by the BUILD_CONFIG. This allows one to
 +# compile an out-of-tree device tree.
-+DTC_INCLUDE    += $(srctree)/scripts/dtc/include-prefixes
++DTC_INCLUDE += $(srctree)/scripts/dtc/include-prefixes
  
- dtc_cpp_flags  = -Wp,-MMD,$(depfile).pre.tmp -nostdinc                    \
- 		 $(addprefix -I,$(DTC_INCLUDE))                          \
+ dtc_cpp_flags = -Wp,-MMD,$(depfile).pre.tmp -nostdinc -I $(DTC_INCLUDE) -undef -D__DTS__
+ 

@@ -16,24 +16,16 @@ Change-Id: I2e2c7598612bea94267e6a9bc6d0793da53915ac
 Signed-off-by: Elliot Berman <eberman@codeaurora.org>
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
- Documentation/kbuild/modules.rst | 16 +++++++++
+ Documentation/kbuild/modules.rst | 15 ++++++++
  Makefile                         | 62 ++++++++++++++++++--------------
- 2 files changed, 52 insertions(+), 26 deletions(-)
+ 2 files changed, 51 insertions(+), 26 deletions(-)
 
 diff --git a/Documentation/kbuild/modules.rst b/Documentation/kbuild/modules.rst
 --- a/Documentation/kbuild/modules.rst
 +++ b/Documentation/kbuild/modules.rst
-@@ -21,6 +21,7 @@ This document describes how to build an out-of-tree kernel module.
- 	   --- 4.1 Kernel Includes
- 	   --- 4.2 Single Subdirectory
- 	   --- 4.3 Several Subdirectories
-+	   --- 4.4 UAPI Headers Installation
- 	=== 5. Module Installation
- 	   --- 5.1 INSTALL_MOD_PATH
- 	   --- 5.2 INSTALL_MOD_DIR
-@@ -131,6 +132,10 @@ executed to make module versioning work.
- 		/lib/modules/<kernel_release>/updates/, but a prefix may
- 		be added with INSTALL_MOD_PATH (discussed in section 5).
+@@ -106,6 +106,10 @@ Targets
+ 		be added with INSTALL_MOD_PATH (discussed in section
+ 		`Module Installation`_).
  
 +	headers_install
 +		Export headers in a format suitable for userspace. The default
@@ -42,12 +34,12 @@ diff --git a/Documentation/kbuild/modules.rst b/Documentation/kbuild/modules.rst
  	clean
  		Remove all generated files in the module directory only.
  
-@@ -406,6 +411,17 @@ according to the following rule:
+@@ -316,6 +320,17 @@ Several Subdirectories
  	pointing to the directory where the currently executing kbuild
  	file is located.
  
-+4.4 UAPI Headers Installation
-+-----------------------------
++UAPI Headers Installation
++-------------------------
 +
 +	External modules may export headers to userspace in a similar
 +	fashion to the in-tree counterpart drivers. kbuild supports
@@ -58,12 +50,12 @@ diff --git a/Documentation/kbuild/modules.rst b/Documentation/kbuild/modules.rst
 +	See also Documentation/kbuild/headers_install.rst.
 +
  
- 5. Module Installation
- ======================
+ Module Installation
+ ===================
 diff --git a/Makefile b/Makefile
 --- a/Makefile
 +++ b/Makefile
-@@ -1096,6 +1096,40 @@ export extmod_prefix = $(if $(KBUILD_EXTMOD),$(KBUILD_EXTMOD)/)
+@@ -1092,6 +1092,40 @@ export extmod_prefix = $(if $(KBUILD_EXTMOD),$(KBUILD_EXTMOD)/)
  export MODORDER := $(extmod_prefix)modules.order
  export MODULES_NSDEPS := $(extmod_prefix)modules.nsdeps
  
@@ -104,7 +96,7 @@ diff --git a/Makefile b/Makefile
  ifeq ($(KBUILD_EXTMOD),)
  
  build-dir	:= .
-@@ -1267,32 +1301,6 @@ headerdep:
+@@ -1263,32 +1297,6 @@ headerdep:
  	$(Q)find $(srctree)/include/ -name '*.h' | xargs --max-args 1 \
  	$(srctree)/scripts/headerdep.pl -I$(srctree)/include
  
@@ -137,7 +129,7 @@ diff --git a/Makefile b/Makefile
  ifdef CONFIG_HEADERS_INSTALL
  prepare: headers
  endif
-@@ -1812,6 +1820,8 @@ help:
+@@ -1809,6 +1817,8 @@ help:
  	@echo  ''
  	@echo  '  modules         - default target, build the module(s)'
  	@echo  '  modules_install - install the module'
