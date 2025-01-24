@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 5c36498d06b9 Linux v6.11-9963-g5c36498d06b9
-# Matches android-mainline 1cceb16709b8 ("Merge 5c36498d06b9 ("Merge tag 'lsm-pr-20240923' of git://git.kernel.org/pub/scm/linux/kernel/git/pcmoore/lsm") into android-mainline")
+# Applies onto upstream 24f772dec315 Linux v6.11-9969-g24f772dec315
+# Matches android-mainline 71d9620c95e1 ("Merge 24f772dec315 ("Merge tag 'keys-next-6.12-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/jarkko/linux-tpmdd") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -30,7 +30,6 @@ Revert-clk-Add-KUnit-tests-for-clks-registered-with-struct-clk_parent_data.patch
 _____ANNOTATION-pending-upstream_____.patch
 ONHOLD-FROMLIST-dma-buf-dma-heap-Keep-track-of-the-heap-device-struct.patch
 ONHOLD-FROMLIST-dma-buf-system_heap-Add-a-system-uncached-heap-re-using-the-system-heap.patch
-FROMLIST-sign-file-Use-OpenSSL-provided-define-to-compile-out-deprecated-APIs.patch
 FROMLIST-kbuild-install-the-modules.order-for-external-modules.patch
 ANDROID-dma-heap-Let-dma-heap-use-dma_map_attrs-to-map-unmap-iova.patch
 FROMLIST-fs-select-mark-do_select-noinline_for_stack.patch
@@ -185,7 +184,6 @@ NOUPSTREAM-ANDROID-kbuild-Copy-out-of-tree-kernel-headers-to-INSTALL_HDR_PATH.pa
 ANDROID-Add-padding-to-kunit-structures-exposed-on-the-KMI.patch
 ANDROID-kbuild-add-Kconfig-support-for-external-modules.patch
 ANDROID-kbuild-add-support-for-compiling-external-device-trees.patch
-REVISIT-ANDROID-extract-cert-omit-PKCS-11-support-if-building-against-BoringSSL.patch
 Revert-kbuild-Only-default-to-Werror-if-COMPILE_TEST.patch
 NOUPSTREAM-ANDROID-README.md.patch
 NOUPSTREAM-ANDROID-TEST_MAPPING.patch
