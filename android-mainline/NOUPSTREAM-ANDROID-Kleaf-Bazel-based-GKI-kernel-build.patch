@@ -22,11 +22,11 @@ Change-Id: I2f06b2b79dbcbf197cb23d68b3c2f6786191e19d
 Signed-off-by: Matthias Maennich <maennich@google.com>
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
- BUILD.bazel | 2688 +++++++++++++++++++++++++++++++++++++++++++++++++++
+ BUILD.bazel | 2687 +++++++++++++++++++++++++++++++++++++++++++++++++++
  Makefile    |    4 +
  abi.bzl     |  155 +++
- modules.bzl |  186 ++++
- 4 files changed, 3033 insertions(+)
+ modules.bzl |  189 ++++
+ 4 files changed, 3035 insertions(+)
  create mode 100644 BUILD.bazel
  create mode 100644 abi.bzl
  create mode 100644 modules.bzl
@@ -35,7 +35,7 @@ diff --git a/BUILD.bazel b/BUILD.bazel
 new file mode 100644
 --- /dev/null
 +++ b/BUILD.bazel
-@@ -0,0 +1,2688 @@
+@@ -0,0 +1,2687 @@
 +# SPDX-License-Identifier: GPL-2.0
 +# Copyright (C) 2021 The Android Open Source Project
 +
@@ -554,7 +554,6 @@ new file mode 100644
 +    "drivers/clk/qcom/dispcc-sdm845.ko",
 +    "drivers/clk/qcom/dispcc-sm8250.ko",
 +    "drivers/clk/qcom/dispcc-sm8550.ko",
-+    "drivers/clk/qcom/dispcc-sm8650.ko",
 +    "drivers/clk/qcom/gcc-sdm845.ko",
 +    "drivers/clk/qcom/gcc-sm8250.ko",
 +    "drivers/clk/qcom/gcc-sm8450.ko",
@@ -2902,7 +2901,7 @@ diff --git a/modules.bzl b/modules.bzl
 new file mode 100644
 --- /dev/null
 +++ b/modules.bzl
-@@ -0,0 +1,186 @@
+@@ -0,0 +1,189 @@
 +# SPDX-License-Identifier: GPL-2.0
 +# Copyright (C) 2022 The Android Open Source Project
 +
@@ -3045,12 +3044,14 @@ new file mode 100644
 +    "drivers/hid/hid-uclogic-test.ko",
 +    "drivers/iio/test/iio-test-format.ko",
 +    "drivers/input/tests/input_test.ko",
++    "drivers/of/of_kunit_helpers.ko",
 +    "drivers/rtc/lib_test.ko",
 +    "fs/ext4/ext4-inode-test.ko",
 +    "fs/fat/fat_test.ko",
 +    "kernel/time/time_test.ko",
 +    "lib/kunit/kunit-example-test.ko",
 +    "lib/kunit/kunit-test.ko",
++    "lib/kunit/platform-test.ko",
 +    # "mm/kfence/kfence_test.ko",
 +    "net/core/dev_addr_lists_test.ko",
 +    "sound/soc/soc-topology-test.ko",
@@ -3061,6 +3062,7 @@ new file mode 100644
 +_KUNIT_CLK_MODULES_LIST = [
 +    "drivers/clk/clk-gate_test.ko",
 +    "drivers/clk/clk_test.ko",
++    "drivers/clk/clk_kunit_helpers.ko",
 +]
 +
 +# buildifier: disable=unnamed-macro

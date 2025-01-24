@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 9ab27b018649 Linux v6.11-9772-g9ab27b018649
-# Matches android-mainline 50baa7a4c78e ("Merge 9ab27b018649 ("Merge tag 'clk-for-linus' of git://git.kernel.org/pub/scm/linux/kernel/git/clk/linux") into android-mainline")
+# Matches android-mainline 67bc38c73591 ("ANDROID: db845c: enable I2C_DESIGNWARE_CORE with I2C_DESIGNWARE_PLATFORM")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -26,6 +26,7 @@ Revert-pidfd_poll-report-POLLHUP-when-pid_task-NULL.patch
 Revert-xfrm-policy-remove-remaining-use-of-inexact-list.patch
 Revert-xfrm-switch-migrate-to-xfrm_policy_lookup_bytype.patch
 Revert-mm-remove-PG_error.patch
+Revert-clk-Add-KUnit-tests-for-clks-registered-with-struct-clk_parent_data.patch
 _____ANNOTATION-pending-upstream_____.patch
 ONHOLD-FROMLIST-dma-buf-dma-heap-Keep-track-of-the-heap-device-struct.patch
 ONHOLD-FROMLIST-dma-buf-system_heap-Add-a-system-uncached-heap-re-using-the-system-heap.patch
