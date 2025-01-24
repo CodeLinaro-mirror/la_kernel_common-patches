@@ -205,7 +205,7 @@ diff --git a/scripts/Makefile.modinst b/scripts/Makefile.modinst
  	$(call cmd,install)
  
  endif
-@@ -142,7 +142,7 @@ depmod: $(install-y)
+@@ -144,7 +144,7 @@ depmod: $(install-y)
  	$(call cmd,depmod)
  
  quiet_cmd_depmod = DEPMOD  $(MODLIB)
