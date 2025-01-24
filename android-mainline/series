@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 7856a565416e Linux v6.11-7983-g7856a565416e
-# Matches android-mainline e9d92621d7c6 ("Merge 7856a565416e ("Merge tag 'mm-nonmm-stable-2024-09-21-07-52' of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm") into android-mainline")
+# Applies onto upstream 440b65232829 Linux v6.11-8362-g440b65232829
+# Matches android-mainline ff6209de2b7e ("Merge 440b65232829 ("Merge tag 'bpf-next-6.12' of git://git.kernel.org/pub/scm/linux/kernel/git/bpf/bpf-next") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -25,6 +25,7 @@ Revert-fs-don-t-block-i_writecount-during-exec.patch
 Revert-pidfd_poll-report-POLLHUP-when-pid_task-NULL.patch
 Revert-xfrm-policy-remove-remaining-use-of-inexact-list.patch
 Revert-xfrm-switch-migrate-to-xfrm_policy_lookup_bytype.patch
+Revert-mm-remove-PG_error.patch
 _____ANNOTATION-pending-upstream_____.patch
 ONHOLD-FROMLIST-dma-buf-dma-heap-Keep-track-of-the-heap-device-struct.patch
 ONHOLD-FROMLIST-dma-buf-system_heap-Add-a-system-uncached-heap-re-using-the-system-heap.patch
