@@ -28,8 +28,8 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  build.config.crashdump.x86_64     |  6 ++++++
  build.config.db845c               | 10 ++++++++++
  build.config.gki                  |  2 ++
- build.config.gki.aarch64          |  7 +++++++
- build.config.gki.x86_64           |  7 +++++++
+ build.config.gki.aarch64          |  8 ++++++++
+ build.config.gki.x86_64           |  8 ++++++++
  build.config.gki_kprobes          | 20 ++++++++++++++++++++
  build.config.gki_kprobes.aarch64  |  4 ++++
  build.config.gki_kprobes.x86_64   |  4 ++++
@@ -38,7 +38,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  build.config.microdroid.x86_64    |  6 ++++++
  build.config.rockpi4              | 14 ++++++++++++++
  build.config.x86_64               |  7 +++++++
- 25 files changed, 199 insertions(+), 1 deletion(-)
+ 25 files changed, 201 insertions(+), 1 deletion(-)
  create mode 100644 build.config.aarch64
  create mode 100644 build.config.allmodconfig
  create mode 100644 build.config.allmodconfig.aarch64
@@ -272,25 +272,27 @@ diff --git a/build.config.gki.aarch64 b/build.config.gki.aarch64
 new file mode 100644
 --- /dev/null
 +++ b/build.config.gki.aarch64
-@@ -0,0 +1,7 @@
+@@ -0,0 +1,8 @@
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.common
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.aarch64
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.gki
 +
 +if [ -n "${GKI_BUILD_CONFIG_FRAGMENT}" ]; then
-+source ${GKI_BUILD_CONFIG_FRAGMENT}
++    echo "ERROR: GKI_BUILD_CONFIG_FRAGMENT is deprecated; use --gki_build_config_fragment instead.">&2
++    exit 1
 +fi
 diff --git a/build.config.gki.x86_64 b/build.config.gki.x86_64
 new file mode 100644
 --- /dev/null
 +++ b/build.config.gki.x86_64
-@@ -0,0 +1,7 @@
+@@ -0,0 +1,8 @@
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.common
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.x86_64
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.gki
 +
 +if [ -n "${GKI_BUILD_CONFIG_FRAGMENT}" ]; then
-+source ${GKI_BUILD_CONFIG_FRAGMENT}
++    echo "ERROR: GKI_BUILD_CONFIG_FRAGMENT is deprecated; use --gki_build_config_fragment instead.">&2
++    exit 1
 +fi
 diff --git a/build.config.gki_kprobes b/build.config.gki_kprobes
 new file mode 100644

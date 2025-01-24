@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 24f772dec315 Linux v6.11-9969-g24f772dec315
-# Matches android-mainline 71d9620c95e1 ("Merge 24f772dec315 ("Merge tag 'keys-next-6.12-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/jarkko/linux-tpmdd") into android-mainline")
+# Applies onto upstream 7f8de2bf0725 Linux v6.11-10340-g7f8de2bf0725
+# Matches android-mainline 77fd179707f2 ("ANDROID: Fix gcno mappings")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
