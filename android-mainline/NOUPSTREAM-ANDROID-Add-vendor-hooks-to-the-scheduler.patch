@@ -90,16 +90,17 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  kernel/fork.c                      |   7 +
  kernel/sched/Makefile              |   1 +
  kernel/sched/core.c                |  21 +-
- kernel/sched/cputime.c             |  11 +-
+ kernel/sched/cputime.c             |  12 +-
+ kernel/sched/ext.c                 |   1 +
  kernel/sched/fair.c                |  97 ++++++++-
- kernel/sched/rt.c                  |  35 +++-
+ kernel/sched/rt.c                  |  36 +++-
  kernel/sched/sched.h               |   4 +
- kernel/sched/syscalls.c            |   6 +
+ kernel/sched/syscalls.c            |   7 +
  kernel/sched/topology.c            |   7 +-
  kernel/sched/vendor_hooks.c        |  86 ++++++++
  kernel/sched/wait.c                |   6 +-
  net/core/sock.c                    |  13 +-
- 19 files changed, 627 insertions(+), 16 deletions(-)
+ 20 files changed, 631 insertions(+), 16 deletions(-)
  create mode 100644 include/trace/hooks/sched.h
  create mode 100644 kernel/sched/vendor_hooks.c
 
@@ -692,15 +693,16 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
 diff --git a/kernel/sched/cputime.c b/kernel/sched/cputime.c
 --- a/kernel/sched/cputime.c
 +++ b/kernel/sched/cputime.c
-@@ -3,6 +3,7 @@
+@@ -3,6 +3,8 @@
   * Simple CPU accounting cgroup controller
   */
  #include <linux/cpufreq_times.h>
 +#include <trace/hooks/sched.h>
++#undef TRACE_INCLUDE_PATH
  
  #ifdef CONFIG_VIRT_CPU_ACCOUNTING_NATIVE
   #include <asm/cputime.h>
-@@ -57,6 +58,7 @@ void irqtime_account_irq(struct task_struct *curr, unsigned int offset)
+@@ -57,6 +59,7 @@ void irqtime_account_irq(struct task_struct *curr, unsigned int offset)
  	unsigned int pc;
  	s64 delta;
  	int cpu;
@@ -708,7 +710,7 @@ diff --git a/kernel/sched/cputime.c b/kernel/sched/cputime.c
  
  	if (!sched_clock_irqtime)
  		return;
-@@ -72,10 +74,15 @@ void irqtime_account_irq(struct task_struct *curr, unsigned int offset)
+@@ -72,10 +75,15 @@ void irqtime_account_irq(struct task_struct *curr, unsigned int offset)
  	 * in that case, so as not to confuse scheduler with a special task
  	 * that do not consume any time, but still wants to run.
  	 */
@@ -726,6 +728,17 @@ diff --git a/kernel/sched/cputime.c b/kernel/sched/cputime.c
  }
  
  static u64 irqtime_tick_accounted(u64 maxtime)
+diff --git a/kernel/sched/ext.c b/kernel/sched/ext.c
+--- a/kernel/sched/ext.c
++++ b/kernel/sched/ext.c
+@@ -1003,6 +1003,7 @@ static struct kobject *scx_root_kobj;
+ 
+ #define CREATE_TRACE_POINTS
+ #include <trace/events/sched_ext.h>
++#undef CREATE_TRACE_POINTS
+ 
+ static void process_ddsp_deferred_locals(struct rq *rq);
+ static void scx_bpf_kick_cpu(s32 cpu, u64 flags);
 diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
 --- a/kernel/sched/fair.c
 +++ b/kernel/sched/fair.c
@@ -1045,16 +1058,17 @@ diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
 diff --git a/kernel/sched/rt.c b/kernel/sched/rt.c
 --- a/kernel/sched/rt.c
 +++ b/kernel/sched/rt.c
-@@ -4,6 +4,8 @@
+@@ -4,6 +4,9 @@
   * policies)
   */
  
 +#include <trace/hooks/sched.h>
++#undef TRACE_INCLUDE_PATH
 +
  int sched_rr_timeslice = RR_TIMESLICE;
  /* More than 4 hours if BW_SHIFT equals 20. */
  static const u64 max_rt_runtime = MAX_BW;
-@@ -898,6 +900,13 @@ static int sched_rt_runtime_exceeded(struct rt_rq *rt_rq)
+@@ -898,6 +901,13 @@ static int sched_rt_runtime_exceeded(struct rt_rq *rt_rq)
  		if (likely(rt_b->rt_runtime)) {
  			rt_rq->rt_throttled = 1;
  			printk_deferred_once("sched: RT throttling activated\n");
@@ -1068,7 +1082,7 @@ diff --git a/kernel/sched/rt.c b/kernel/sched/rt.c
  		} else {
  			/*
  			 * In case we did anyway, make it go away,
-@@ -1588,9 +1597,15 @@ select_task_rq_rt(struct task_struct *p, int cpu, int flags)
+@@ -1588,9 +1598,15 @@ select_task_rq_rt(struct task_struct *p, int cpu, int flags)
  	struct rq *rq;
  	struct rq *this_cpu_rq;
  	bool test;
@@ -1084,7 +1098,7 @@ diff --git a/kernel/sched/rt.c b/kernel/sched/rt.c
  	/* For anything but wake ups, just return the task_cpu */
  	if (!(flags & (WF_TTWU | WF_FORK)))
  		goto out;
-@@ -1699,6 +1714,8 @@ static void check_preempt_equal_prio(struct rq *rq, struct task_struct *p)
+@@ -1699,6 +1715,8 @@ static void check_preempt_equal_prio(struct rq *rq, struct task_struct *p)
  static int balance_rt(struct rq *rq, struct task_struct *p, struct rq_flags *rf)
  {
  	if (!on_rt_rq(&p->rt) && need_pull_rt_task(rq, p)) {
@@ -1093,7 +1107,7 @@ diff --git a/kernel/sched/rt.c b/kernel/sched/rt.c
  		/*
  		 * This is OK, because current is on_cpu, which avoids it being
  		 * picked for load-balance and preemption/IRQs are still
-@@ -1706,7 +1723,9 @@ static int balance_rt(struct rq *rq, struct task_struct *p, struct rq_flags *rf)
+@@ -1706,7 +1724,9 @@ static int balance_rt(struct rq *rq, struct task_struct *p, struct rq_flags *rf)
  		 * not yet started the picking loop.
  		 */
  		rq_unpin_lock(rq, rf);
@@ -1104,7 +1118,7 @@ diff --git a/kernel/sched/rt.c b/kernel/sched/rt.c
  		rq_repin_lock(rq, rf);
  	}
  
-@@ -1851,7 +1870,7 @@ static int pick_rt_task(struct rq *rq, struct task_struct *p, int cpu)
+@@ -1851,7 +1871,7 @@ static int pick_rt_task(struct rq *rq, struct task_struct *p, int cpu)
   * Return the highest pushable rq's task, which is suitable to be executed
   * on the CPU, NULL otherwise
   */
@@ -1113,7 +1127,7 @@ diff --git a/kernel/sched/rt.c b/kernel/sched/rt.c
  {
  	struct plist_head *head = &rq->rt.pushable_tasks;
  	struct task_struct *p;
-@@ -1866,6 +1885,7 @@ static struct task_struct *pick_highest_pushable_task(struct rq *rq, int cpu)
+@@ -1866,6 +1886,7 @@ static struct task_struct *pick_highest_pushable_task(struct rq *rq, int cpu)
  
  	return NULL;
  }
@@ -1121,7 +1135,7 @@ diff --git a/kernel/sched/rt.c b/kernel/sched/rt.c
  
  static DEFINE_PER_CPU(cpumask_var_t, local_cpu_mask);
  
-@@ -1874,7 +1894,7 @@ static int find_lowest_rq(struct task_struct *task)
+@@ -1874,7 +1895,7 @@ static int find_lowest_rq(struct task_struct *task)
  	struct sched_domain *sd;
  	struct cpumask *lowest_mask = this_cpu_cpumask_var_ptr(local_cpu_mask);
  	int this_cpu = smp_processor_id();
@@ -1130,7 +1144,7 @@ diff --git a/kernel/sched/rt.c b/kernel/sched/rt.c
  	int ret;
  
  	/* Make sure the mask is initialized first */
-@@ -1902,9 +1922,15 @@ static int find_lowest_rq(struct task_struct *task)
+@@ -1902,9 +1923,15 @@ static int find_lowest_rq(struct task_struct *task)
  				  task, lowest_mask);
  	}
  
@@ -1146,7 +1160,7 @@ diff --git a/kernel/sched/rt.c b/kernel/sched/rt.c
  	/*
  	 * At this point we have built a mask of CPUs representing the
  	 * lowest priority tasks in the system.  Now we want to elect
-@@ -2242,6 +2268,9 @@ static int rto_next_cpu(struct root_domain *rd)
+@@ -2242,6 +2269,9 @@ static int rto_next_cpu(struct root_domain *rd)
  		/* When rto_cpu is -1 this acts like cpumask_first() */
  		cpu = cpumask_next(rd->rto_cpu, rd->rto_mask);
  
@@ -1187,16 +1201,17 @@ diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
 diff --git a/kernel/sched/syscalls.c b/kernel/sched/syscalls.c
 --- a/kernel/sched/syscalls.c
 +++ b/kernel/sched/syscalls.c
-@@ -16,6 +16,8 @@
+@@ -16,6 +16,9 @@
  #include "sched.h"
  #include "autogroup.h"
  
 +#include <trace/hooks/sched.h>
++#undef TRACE_INCLUDE_PATH
 +
  static inline int __normal_prio(int policy, int rt_prio, int nice)
  {
  	int prio;
-@@ -440,12 +442,14 @@ static void __setscheduler_uclamp(struct task_struct *p,
+@@ -440,12 +443,14 @@ static void __setscheduler_uclamp(struct task_struct *p,
  	    attr->sched_util_min != -1) {
  		uclamp_se_set(&p->uclamp_req[UCLAMP_MIN],
  			      attr->sched_util_min, true);
@@ -1211,7 +1226,7 @@ diff --git a/kernel/sched/syscalls.c b/kernel/sched/syscalls.c
  	}
  }
  
-@@ -1406,6 +1410,8 @@ static void do_sched_yield(void)
+@@ -1406,6 +1411,8 @@ static void do_sched_yield(void)
  	schedstat_inc(rq->yld_count);
  	current->sched_class->yield_task(rq);
  
@@ -1382,7 +1397,7 @@ diff --git a/net/core/sock.c b/net/core/sock.c
  
  #include <net/tcp.h>
  #include <net/busy_poll.h>
-@@ -3438,9 +3439,19 @@ void sock_def_readable(struct sock *sk)
+@@ -3444,9 +3445,19 @@ void sock_def_readable(struct sock *sk)
  
  	rcu_read_lock();
  	wq = rcu_dereference(sk->sk_wq);
