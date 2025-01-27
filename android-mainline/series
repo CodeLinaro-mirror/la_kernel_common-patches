@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 23acd177540d Linux v6.12-171-g23acd177540d
-# Matches android-mainline b3bee94cffd1 ("Merge 23acd177540d ("Merge tag 'vfs-6.13.ecryptfs' of git://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs") into android-mainline")
+# Matches android-mainline 6bb63612964c ("Revert "ANDROID: taskstats: track fsync syscalls"")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -80,7 +80,6 @@ ANDROID-sched-Re-enable-removed-from-mainline-support-required-for-CPU-Pause.pat
 ANDROID-sched-softirqs.patch
 _____ANNOTATION-uid_sys_stats-support_____.patch
 ANDROID-uid_sys_stats-Adds-accounting-for-the-cputimes-per-uid.patch
-ANDROID-taskstats-track-fsync-syscalls.patch
 _____ANNOTATION-cpufreq-changes_____.patch
 ANDROID-cpufreq-track-per-task-time-in-state.patch
 ANDROID-cpufreq-create-dummy-cpufreq-driver.patch
