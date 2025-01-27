@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 59b723cd2adb Linux v6.12-rc6
-# Matches android-mainline 7fc0276001fd ("Merge 'v6.12-rc6' into android-mainline")
+# Matches android-mainline 3f9280f10078 ("ANDROID: microdroid_defconfig: remove CONFIG_MODULES")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -43,6 +43,7 @@ FROMLIST-selftests-futex-Order-calls-in-futex_requeue.patch
 FROMGIT-Bluetooth-Fix-type-of-len-in-rfcomm_sock_getsockopt-_old.patch
 FROMLIST-kbuild-Move-Wenum-enum-conversion-to-W-2.patch
 FROMGIT-regmap-kunit-Fix-repeated-test-param.patch
+FROMLIST-media-videobuf2-core-copy-vb-planes-unconditionally.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 ANDROID-binder-fold-common-setup-of-node_prio.patch
@@ -119,6 +120,7 @@ ANDROID-Allow-DRM_IOCTL_MODE_-_DUMB-for-render-clients.patch
 _____ANNOTATION-block-changes_____.patch
 ANDROID-block-add-basic-hardware-wrapped-key-support.patch
 ANDROID-fscrypt-add-support-for-hardware-wrapped-keys.patch
+ANDROID-block-fix-the-initial-value-of-wp_offset-for-npo2-zone-size.patch
 _____ANNOTATION-device-mapper-changes_____.patch
 ANDROID-dm-bow-Add-dm-bow-feature.patch
 ANDROID-dm-add-dm-default-key-target-for-metadata-encryption.patch
