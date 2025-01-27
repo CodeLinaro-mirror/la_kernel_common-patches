@@ -13,12 +13,12 @@ Bug: 266450121
 Change-Id: I4a17ed20f8e868a6479fd53c0230b22652595b01
 Signed-off-by: Guru Das Srinagesh <quic_gurus@quicinc.com>
 ---
- drivers/android/vendor_hooks.c |  4 ++++
- drivers/irqchip/irq-gic-v3.c   | 12 ++++++++++--
+ drivers/android/vendor_hooks.c |  3 +++
+ drivers/irqchip/irq-gic-v3.c   |  4 ++++
  drivers/irqchip/irq-gic.c      |  3 +++
  include/trace/hooks/gic.h      | 20 ++++++++++++++++++++
- include/trace/hooks/gic_v3.h   | 29 +++++++++++++++++++++++++++++
- 5 files changed, 66 insertions(+), 2 deletions(-)
+ include/trace/hooks/gic_v3.h   | 26 ++++++++++++++++++++++++++
+ 5 files changed, 56 insertions(+)
  create mode 100644 include/trace/hooks/gic.h
  create mode 100644 include/trace/hooks/gic_v3.h
 
@@ -34,12 +34,11 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
  #include <trace/hooks/timer.h>
  #include <trace/hooks/fpsimd.h>
  
-@@ -85,6 +87,8 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_override_creds);
+@@ -84,6 +86,7 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_override_creds);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_revert_creds);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_check_mmap_file);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_check_file_open);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_gic_set_affinity);
-+EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_gic_v3_affinity_init);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_check_bpf_syscall);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_timer_calc_index);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_is_fpsimd_save);
@@ -54,25 +53,7 @@ diff --git a/drivers/irqchip/irq-gic-v3.c b/drivers/irqchip/irq-gic-v3.c
  
  #include <linux/irqchip.h>
  #include <linux/irqchip/arm-gic-common.h>
-@@ -992,11 +993,15 @@ static void __init gic_dist_init(void)
- 	 * enabled.
- 	 */
- 	affinity = gic_cpu_to_affinity(smp_processor_id());
--	for (i = 32; i < GIC_LINE_NR; i++)
-+	for (i = 32; i < GIC_LINE_NR; i++) {
-+		trace_android_vh_gic_v3_affinity_init(i, GICD_IROUTER, &affinity);
- 		gic_write_irouter(affinity, base + GICD_IROUTER + i * 8);
-+	}
- 
--	for (i = 0; i < GIC_ESPI_NR; i++)
-+	for (i = 0; i < GIC_ESPI_NR; i++) {
-+		trace_android_vh_gic_v3_affinity_init(i, GICD_IROUTERnE, &affinity);
- 		gic_write_irouter(affinity, base + GICD_IROUTERnE + i * 8);
-+	}
- }
- 
- static int gic_iterate_rdists(int (*fn)(struct redist_region *, void __iomem *))
-@@ -1472,6 +1477,9 @@ static int gic_set_affinity(struct irq_data *d, const struct cpumask *mask_val,
+@@ -1472,6 +1473,9 @@ static int gic_set_affinity(struct irq_data *d, const struct cpumask *mask_val,
  	reg = gic_dist_base(d) + offset + (index * 8);
  	val = gic_cpu_to_affinity(cpu);
  
@@ -131,7 +112,7 @@ diff --git a/include/trace/hooks/gic_v3.h b/include/trace/hooks/gic_v3.h
 new file mode 100644
 --- /dev/null
 +++ b/include/trace/hooks/gic_v3.h
-@@ -0,0 +1,29 @@
+@@ -0,0 +1,26 @@
 +/* SPDX-License-Identifier: GPL-2.0-only */
 +#undef TRACE_SYSTEM
 +#define TRACE_SYSTEM gic_v3
@@ -148,9 +129,6 @@ new file mode 100644
 + */
 +struct irq_data;
 +struct cpumask;
-+DECLARE_HOOK(android_vh_gic_v3_affinity_init,
-+	TP_PROTO(int irq, u32 offset, u64 *affinity),
-+	TP_ARGS(irq, offset, affinity));
 +DECLARE_RESTRICTED_HOOK(android_rvh_gic_v3_set_affinity,
 +	TP_PROTO(struct irq_data *d, const struct cpumask *mask_val,
 +		 u64 *affinity, bool force, void __iomem *base,

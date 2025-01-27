@@ -79,10 +79,9 @@ Signed-off-by: Nathan Chancellor <nathan@kernel.org>
  include/linux/sched/task.h |  3 +++
  init/Kconfig.gki           | 16 ++++++++++++++++
  init/init_task.c           |  5 +++++
- init/main.c                | 10 ++++++++++
- kernel/fork.c              | 18 ++++++++++++++++++
+ init/main.c                | 28 ++++++++++++++++++++++++++++
  kernel/sched/sched.h       | 10 ++++++++++
- 7 files changed, 66 insertions(+)
+ 6 files changed, 66 insertions(+)
 
 diff --git a/arch/x86/kernel/fpu/init.c b/arch/x86/kernel/fpu/init.c
 --- a/arch/x86/kernel/fpu/init.c
@@ -162,39 +161,17 @@ diff --git a/init/init_task.c b/init/init_task.c
 diff --git a/init/main.c b/init/main.c
 --- a/init/main.c
 +++ b/init/main.c
-@@ -899,6 +899,13 @@ static void __init early_numa_node_init(void)
+@@ -899,6 +899,31 @@ static void __init early_numa_node_init(void)
  #endif
  }
  
-+#ifdef CONFIG_ARCH_WANTS_DYNAMIC_TASK_STRUCT
++#ifdef CONFIG_GKI_DYNAMIC_TASK_STRUCT_SIZE
 +static void __init setup_arch_task_struct_size(void)
 +{
 +	arch_task_struct_size = sizeof(struct task_struct);
 +}
-+#endif
 +
- asmlinkage __visible __init __no_sanitize_address __noreturn __no_stack_protector
- void start_kernel(void)
- {
-@@ -922,6 +929,9 @@ void start_kernel(void)
- 	boot_cpu_init();
- 	page_address_init();
- 	pr_notice("%s", linux_banner);
-+#ifdef CONFIG_ARCH_WANTS_DYNAMIC_TASK_STRUCT
-+        setup_arch_task_struct_size();
-+#endif
- 	setup_arch(&command_line);
- 	/* Static keys and static calls are needed by LSMs */
- 	jump_label_init();
-diff --git a/kernel/fork.c b/kernel/fork.c
---- a/kernel/fork.c
-+++ b/kernel/fork.c
-@@ -1034,6 +1034,24 @@ static void __init set_max_threads(unsigned int max_threads_suggested)
- #ifdef CONFIG_ARCH_WANTS_DYNAMIC_TASK_STRUCT
- /* Initialized by the architecture: */
- int arch_task_struct_size __read_mostly;
-+
-+static int __init arch_task_struct_size_setup(char *str)
++static int __init task_struct_vendor_size_setup(char *str)
 +{
 +	u64 size;
 +
@@ -210,14 +187,26 @@ diff --git a/kernel/fork.c b/kernel/fork.c
 +
 +	return 0;
 +}
-+early_param("android_task_struct_vendor_size", arch_task_struct_size_setup);
- #endif
- 
- static void __init task_struct_whitelist(unsigned long *offset, unsigned long *size)
++early_param("android_arch_task_struct_size", task_struct_vendor_size_setup);
++#endif
++
+ asmlinkage __visible __init __no_sanitize_address __noreturn __no_stack_protector
+ void start_kernel(void)
+ {
+@@ -922,6 +947,9 @@ void start_kernel(void)
+ 	boot_cpu_init();
+ 	page_address_init();
+ 	pr_notice("%s", linux_banner);
++#ifdef CONFIG_GKI_DYNAMIC_TASK_STRUCT_SIZE
++	setup_arch_task_struct_size();
++#endif
+ 	setup_arch(&command_line);
+ 	/* Static keys and static calls are needed by LSMs */
+ 	jump_label_init();
 diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
 --- a/kernel/sched/sched.h
 +++ b/kernel/sched/sched.h
-@@ -3865,4 +3865,14 @@ void sched_enq_and_set_task(struct sched_enq_and_set_ctx *ctx);
+@@ -3867,4 +3867,14 @@ void sched_enq_and_set_task(struct sched_enq_and_set_ctx *ctx);
  
  #include "ext.h"
  
