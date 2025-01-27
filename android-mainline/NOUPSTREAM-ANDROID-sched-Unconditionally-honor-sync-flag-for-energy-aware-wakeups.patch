@@ -31,7 +31,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
 --- a/kernel/sched/fair.c
 +++ b/kernel/sched/fair.c
-@@ -8391,7 +8391,7 @@ compute_energy(struct energy_env *eenv, struct perf_domain *pd,
+@@ -8394,7 +8394,7 @@ compute_energy(struct energy_env *eenv, struct perf_domain *pd,
   * other use-cases too. So, until someone finds a better way to solve this,
   * let's keep things simple by re-using the existing slow path.
   */
@@ -40,7 +40,7 @@ diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
  {
  	struct cpumask *cpus = this_cpu_cpumask_var_ptr(select_rq_mask);
  	unsigned long prev_delta = ULONG_MAX, best_delta = ULONG_MAX;
-@@ -8411,6 +8411,14 @@ static int find_energy_efficient_cpu(struct task_struct *p, int prev_cpu)
+@@ -8414,6 +8414,14 @@ static int find_energy_efficient_cpu(struct task_struct *p, int prev_cpu)
  	if (!pd)
  		goto unlock;
  
@@ -55,7 +55,7 @@ diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
  	/*
  	 * Energy-aware wake-up happens on the lowest sched_domain starting
  	 * from sd_asym_cpucapacity spanning over this_cpu and prev_cpu.
-@@ -8611,7 +8619,7 @@ select_task_rq_fair(struct task_struct *p, int prev_cpu, int wake_flags)
+@@ -8614,7 +8622,7 @@ select_task_rq_fair(struct task_struct *p, int prev_cpu, int wake_flags)
  			return cpu;
  
  		if (!is_rd_overutilized(this_rq()->rd)) {
