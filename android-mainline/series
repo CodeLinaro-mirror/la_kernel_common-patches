@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 59b723cd2adb Linux v6.12-rc6
-# Matches android-mainline 3f9280f10078 ("ANDROID: microdroid_defconfig: remove CONFIG_MODULES")
+# Applies onto upstream ff7afaeca1a1 Linux v6.12-rc6-110-gff7afaeca1a1
+# Matches android-mainline d5815ee06165 ("FROMGIT: block: add partition uuid into uevent as "PARTUUID"")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -44,6 +44,7 @@ FROMGIT-Bluetooth-Fix-type-of-len-in-rfcomm_sock_getsockopt-_old.patch
 FROMLIST-kbuild-Move-Wenum-enum-conversion-to-W-2.patch
 FROMGIT-regmap-kunit-Fix-repeated-test-param.patch
 FROMLIST-media-videobuf2-core-copy-vb-planes-unconditionally.patch
+FROMGIT-block-add-partition-uuid-into-uevent-as-PARTUUID.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 ANDROID-binder-fold-common-setup-of-node_prio.patch
