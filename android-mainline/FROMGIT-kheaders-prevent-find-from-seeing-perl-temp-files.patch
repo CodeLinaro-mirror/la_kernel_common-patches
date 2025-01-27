@@ -1,0 +1,90 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: HONG Yifan <elsk@google.com>
+Date: Wed, 18 Dec 2024 20:20:11 +0000
+Subject: FROMGIT: kheaders: prevent `find` from seeing perl temp files
+
+Symptom:
+
+The command
+
+    find ... | xargs ... perl -i
+
+occasionally triggers error messages like the following, with the build
+still succeeding:
+
+    Can't open <redacted>/kernel/.tmp_dir/include/dt-bindings/clock/XXNX4nW9: No such file or directory.
+
+Analysis:
+
+With strace, the root cause has been identified to be `perl -i` creating
+temporary files inside ${tmpdir}, which causes `find` to see the
+temporary files and emit the names. `find` is likely implemented with
+readdir. POSIX `readdir` says:
+
+    If a file is removed from or added to the directory after the most
+    recent call to opendir() or rewinddir(), whether a subsequent call
+    to readdir() returns an entry for that file is unspecified.
+
+So if the libc that `find` links against choose to return that entry
+in readdir(), a possible sequence of events is the following:
+
+1. find emits foo.h
+2. xargs executes `perl -i foo.h`
+3. perl (pid=100) creates temporary file `XXXXXXXX`
+4. find sees file `XXXXXXXX` and emit it
+5. PID 100 exits, cleaning up the temporary file `XXXXXXXX`
+6. xargs executes `perl -i XXXXXXXX`
+7. perl (pid=200) tries to read the file, but it doesn't exist any more.
+
+... triggering the error message.
+
+One can reproduce the bug with the following command (assuming PWD
+contains the list of headers in kheaders.tar.xz)
+
+    for i in $(seq 100); do
+        find -type f -print0 |
+            xargs -0 -P8 -n1 perl -pi -e 'BEGIN {undef $/;}; s/\/\*((?!SPDX).)*?\*\///smg;';
+    done
+
+With a `find` linking against musl libc, the error message is emitted
+6/100 times.
+
+The fix:
+
+This change stores the results of `find` before feeding them into xargs.
+find and xargs will no longer be able to see temporary files that perl
+creates after this change.
+
+Signed-off-by: HONG Yifan <elsk@google.com>
+Signed-off-by: Masahiro Yamada <masahiroy@kernel.org>
+
+Bug: 354775288
+Bug: 368667510
+Bug: 291611617
+Change-Id: Ie42c1caad74785f0820893df2ea833a7602832fe
+(cherry picked from commit 2408b872458e8a9cd9e01971f4e89e2fb836ed16
+ https://git.kernel.org/pub/scm/linux/kernel/git/masahiroy/linux-kbuild.git for-next)
+Signed-off-by: HONG Yifan <elsk@google.com>
+---
+ kernel/gen_kheaders.sh | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/kernel/gen_kheaders.sh b/kernel/gen_kheaders.sh
+--- a/kernel/gen_kheaders.sh
++++ b/kernel/gen_kheaders.sh
+@@ -84,8 +84,13 @@ for f in $dir_list;
+ done | cpio --quiet -L -pdu "${tmpdir}" >/dev/null 2>&1
+ 
+ # Remove comments except SDPX lines
+-find "${tmpdir}" -type f -print0 |
+-	xargs -0 -P8 -n1 perl -pi -e 'BEGIN {undef $/;}; s/\/\*((?!SPDX).)*?\*\///smg;'
++# Use a temporary file to store directory contents to prevent find/xargs from
++# seeing temporary files created by perl.
++find "${tmpdir}" -type f -print0 > "${tmpdir}.contents.txt"
++xargs -0 -P8 -n1 \
++	perl -pi -e 'BEGIN {undef $/;}; s/\/\*((?!SPDX).)*?\*\///smg;' \
++	< "${tmpdir}.contents.txt"
++rm -f "${tmpdir}.contents.txt"
+ 
+ # Create archive and try to normalize metadata for reproducibility.
+ tar "${KBUILD_BUILD_TIMESTAMP:+--mtime=$KBUILD_BUILD_TIMESTAMP}" \

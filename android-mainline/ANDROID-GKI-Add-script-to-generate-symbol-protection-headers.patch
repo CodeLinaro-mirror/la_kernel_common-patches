@@ -23,10 +23,10 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  kernel/module/Makefile             |  34 ++++++++
  kernel/module/gki_module.c         |  70 ++++++++++++++++
  kernel/module/internal.h           |  14 ++++
- kernel/module/main.c               |  42 +++++++++-
+ kernel/module/main.c               |  44 ++++++++++-
  kernel/module/signing.c            |  25 ++++--
  scripts/gen_gki_modules_headers.sh | 123 +++++++++++++++++++++++++++++
- 8 files changed, 315 insertions(+), 8 deletions(-)
+ 8 files changed, 317 insertions(+), 8 deletions(-)
  create mode 100644 kernel/module/gki_module.c
  create mode 100755 scripts/gen_gki_modules_headers.sh
 
@@ -277,15 +277,24 @@ diff --git a/kernel/module/main.c b/kernel/module/main.c
  			break;
  
  		default:
-@@ -2068,6 +2102,8 @@ static void module_augment_kernel_taints(struct module *mod, struct load_info *i
- 			       "kernel\n", mod->name);
+@@ -2062,6 +2096,7 @@ static void module_augment_kernel_taints(struct module *mod, struct load_info *i
+ 	}
+ #ifdef CONFIG_MODULE_SIG
+ 	mod->sig_ok = info->sig_ok;
++#ifndef CONFIG_MODULE_SIG_PROTECT
+ 	if (!mod->sig_ok) {
+ 		pr_notice_once("%s: module verification failed: signature "
+ 			       "and/or required key missing - tainting "
+@@ -2069,6 +2104,9 @@ static void module_augment_kernel_taints(struct module *mod, struct load_info *i
  		add_taint_module(mod, TAINT_UNSIGNED_MODULE, LOCKDEP_STILL_OK);
  	}
+ #endif
 +#else
 +	mod->sig_ok = 0;
- #endif
++#endif
  
  	/*
+ 	 * ndiswrapper is under GPL by itself, but loads proprietary modules.
 diff --git a/kernel/module/signing.c b/kernel/module/signing.c
 --- a/kernel/module/signing.c
 +++ b/kernel/module/signing.c

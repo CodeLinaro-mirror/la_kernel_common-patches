@@ -14,17 +14,17 @@ Change-Id: I273c3968b70daaf60fd01106fb388475a8645c97
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  BUILD.bazel              |  1 -
- build.config.aarch64     |  4 ++++
- build.config.arm         |  4 ++++
- build.config.common      |  5 +++++
- build.config.constants   |  5 +++++
+ build.config.aarch64     |  7 +++++++
+ build.config.arm         |  7 +++++++
+ build.config.common      | 10 ++++++++++
+ build.config.constants   |  6 ++++++
  build.config.db845c      |  3 +++
  build.config.gki         |  5 +++++
- build.config.gki.aarch64 | 13 +++++++++++++
- build.config.gki.x86_64  | 13 +++++++++++++
+ build.config.gki.aarch64 | 15 +++++++++++++++
+ build.config.gki.x86_64  | 15 +++++++++++++++
  build.config.rockpi4     |  3 +++
- build.config.x86_64      |  4 ++++
- 11 files changed, 59 insertions(+), 1 deletion(-)
+ build.config.x86_64      |  7 +++++++
+ 11 files changed, 78 insertions(+), 1 deletion(-)
  create mode 100644 build.config.aarch64
  create mode 100644 build.config.arm
  create mode 100644 build.config.common
@@ -39,7 +39,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 diff --git a/BUILD.bazel b/BUILD.bazel
 --- a/BUILD.bazel
 +++ b/BUILD.bazel
-@@ -7,7 +7,6 @@ load("@bazel_skylib//rules:write_file.bzl", "write_file")
+@@ -8,7 +8,6 @@ load("@rules_cc//cc:defs.bzl", "cc_library")
  load("@rules_pkg//pkg:install.bzl", "pkg_install")
  load("@rules_pkg//pkg:mappings.bzl", "pkg_filegroup", "pkg_files", "strip_prefix")
  load("@rules_pkg//pkg:pkg.bzl", "pkg_zip")
@@ -51,7 +51,10 @@ diff --git a/build.config.aarch64 b/build.config.aarch64
 new file mode 100644
 --- /dev/null
 +++ b/build.config.aarch64
-@@ -0,0 +1,4 @@
+@@ -0,0 +1,7 @@
++echo 'WARNING: Do not source build.config.aarch64.
++    Instead, set kernel_build.make_goals.' >&2
++
 +MAKE_GOALS="
 +Image
 +modules
@@ -60,7 +63,10 @@ diff --git a/build.config.arm b/build.config.arm
 new file mode 100644
 --- /dev/null
 +++ b/build.config.arm
-@@ -0,0 +1,4 @@
+@@ -0,0 +1,7 @@
++echo 'WARNING: Do not source build.config.arm.
++    Instead, set kernel_build.make_goals.' >&2
++
 +MAKE_GOALS="
 +zImage
 +modules
@@ -69,19 +75,25 @@ diff --git a/build.config.common b/build.config.common
 new file mode 100644
 --- /dev/null
 +++ b/build.config.common
-@@ -0,0 +1,5 @@
-+. ${ROOT_DIR}/${KERNEL_DIR}/build.config.constants
+@@ -0,0 +1,10 @@
++echo 'WARNING: Do not source build.config.common. Instead:
++    - If you need -D__ANDROID_COMMON_KERNEL__ in KCFLAGS, set kernel_build.kcflags.
++    - If you still have build configs, use:
++        . ${ROOT_DIR}/${KERNEL_DIR}/build.config.constants
++    - If you do not have any build configs, delete kernel_build.build_config entirely.
++' >&2
 +
-+BRANCH=android-mainline
++. ${ROOT_DIR}/${KERNEL_DIR}/build.config.constants
 +
 +KCFLAGS="${KCFLAGS} -D__ANDROID_COMMON_KERNEL__"
 diff --git a/build.config.constants b/build.config.constants
 new file mode 100644
 --- /dev/null
 +++ b/build.config.constants
-@@ -0,0 +1,5 @@
+@@ -0,0 +1,6 @@
++BRANCH=android-mainline
 +CLANG_VERSION=r536225
-+RUSTC_VERSION=1.81.0.u1
++RUSTC_VERSION=1.82.0
 +AARCH64_NDK_TRIPLE=aarch64-linux-android31
 +X86_64_NDK_TRIPLE=x86_64-linux-android31
 +ARM_NDK_TRIPLE=arm-linux-androideabi31
@@ -90,7 +102,7 @@ new file mode 100644
 --- /dev/null
 +++ b/build.config.db845c
 @@ -0,0 +1,3 @@
-+. ${ROOT_DIR}/${KERNEL_DIR}/build.config.common
++. ${ROOT_DIR}/${KERNEL_DIR}/build.config.constants
 +
 +DTC_FLAGS="${DTC_FLAGS} -@"
 diff --git a/build.config.gki b/build.config.gki
@@ -107,11 +119,13 @@ diff --git a/build.config.gki.aarch64 b/build.config.gki.aarch64
 new file mode 100644
 --- /dev/null
 +++ b/build.config.gki.aarch64
-@@ -0,0 +1,13 @@
+@@ -0,0 +1,15 @@
 +# Note: This file is no longer used by the GKI to build. The file is kept
 +# here because of external usages.
 +# TODO(b/236012223): Deprecate and remove this file once build-config-less
 +#   builds are fully supported.
++
++echo 'WARNING: Do not source build.config.gki.aarch64. See warnings below for details.' >&2
 +
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.common
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.aarch64
@@ -125,11 +139,13 @@ diff --git a/build.config.gki.x86_64 b/build.config.gki.x86_64
 new file mode 100644
 --- /dev/null
 +++ b/build.config.gki.x86_64
-@@ -0,0 +1,13 @@
+@@ -0,0 +1,15 @@
 +# Note: This file is no longer used by the GKI to build. The file is kept
 +# here because of external usages.
 +# TODO(b/236012223): Deprecate and remove this file once build-config-less
 +#   builds are fully supported.
++
++echo 'WARNING: Do not source build.config.gki.x86_64. See warnings below for details.' >&2
 +
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.common
 +. ${ROOT_DIR}/${KERNEL_DIR}/build.config.x86_64
@@ -144,14 +160,17 @@ new file mode 100644
 --- /dev/null
 +++ b/build.config.rockpi4
 @@ -0,0 +1,3 @@
-+. ${ROOT_DIR}/${KERNEL_DIR}/build.config.common
++. ${ROOT_DIR}/${KERNEL_DIR}/build.config.constants
 +
 +DTC_INCLUDE=${ROOT_DIR}/${KERNEL_DIR}/arch/arm64/boot/dts/rockchip
 diff --git a/build.config.x86_64 b/build.config.x86_64
 new file mode 100644
 --- /dev/null
 +++ b/build.config.x86_64
-@@ -0,0 +1,4 @@
+@@ -0,0 +1,7 @@
++echo 'WARNING: Do not source build.config.x86_64.
++    Instead, set kernel_build.make_goals.' >&2
++
 +MAKE_GOALS="
 +bzImage
 +modules
