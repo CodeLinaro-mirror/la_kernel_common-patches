@@ -101,13 +101,13 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  kernel/sched/sched.h        |  8 ++++++--
  kernel/sched/syscalls.c     |  2 ++
  kernel/sched/topology.c     |  3 +++
- kernel/softirq.c            |  3 +++
+ kernel/softirq.c            |  4 ++++
  kernel/stacktrace.c         |  1 +
  kernel/stop_machine.c       |  1 +
  kernel/time/tick-sched.c    |  2 ++
  kernel/time/time.c          |  1 +
  kernel/trace/power-traces.c |  4 +++-
- 27 files changed, 72 insertions(+), 10 deletions(-)
+ 27 files changed, 73 insertions(+), 10 deletions(-)
 
 diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
 --- a/kernel/cgroup/cgroup.c
@@ -433,7 +433,7 @@ diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
 diff --git a/kernel/sched/pelt.c b/kernel/sched/pelt.c
 --- a/kernel/sched/pelt.c
 +++ b/kernel/sched/pelt.c
-@@ -302,6 +302,7 @@ int __update_load_avg_blocked_se(u64 now, struct sched_entity *se)
+@@ -308,6 +308,7 @@ int __update_load_avg_blocked_se(u64 now, struct sched_entity *se)
  
  	return 0;
  }
@@ -483,7 +483,7 @@ diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
 diff --git a/kernel/sched/syscalls.c b/kernel/sched/syscalls.c
 --- a/kernel/sched/syscalls.c
 +++ b/kernel/sched/syscalls.c
-@@ -815,6 +815,7 @@ int sched_setscheduler(struct task_struct *p, int policy,
+@@ -816,6 +816,7 @@ int sched_setscheduler(struct task_struct *p, int policy,
  {
  	return _sched_setscheduler(p, policy, param, true);
  }
@@ -491,7 +491,7 @@ diff --git a/kernel/sched/syscalls.c b/kernel/sched/syscalls.c
  
  int sched_setattr(struct task_struct *p, const struct sched_attr *attr)
  {
-@@ -845,6 +846,7 @@ int sched_setscheduler_nocheck(struct task_struct *p, int policy,
+@@ -846,6 +847,7 @@ int sched_setscheduler_nocheck(struct task_struct *p, int policy,
  {
  	return _sched_setscheduler(p, policy, param, false);
  }
@@ -532,6 +532,14 @@ diff --git a/kernel/softirq.c b/kernel/softirq.c
  
  #ifdef CONFIG_RT_SOFTIRQ_AWARE_SCHED
  /*
+@@ -730,6 +733,7 @@ void raise_softirq(unsigned int nr)
+ 	raise_softirq_irqoff(nr);
+ 	local_irq_restore(flags);
+ }
++EXPORT_SYMBOL_GPL(raise_softirq);
+ 
+ void __raise_softirq_irqoff(unsigned int nr)
+ {
 diff --git a/kernel/stacktrace.c b/kernel/stacktrace.c
 --- a/kernel/stacktrace.c
 +++ b/kernel/stacktrace.c

@@ -30,8 +30,8 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  arch/arm64/kernel/debug-monitors.c |  4 ++++
  arch/arm64/kernel/process.c        |  1 +
  arch/arm64/kernel/smp.c            | 16 ++++++++++++++++
- arch/arm64/kernel/stacktrace.c     |  1 +
- 6 files changed, 25 insertions(+)
+ arch/arm64/kernel/stacktrace.c     |  2 ++
+ 6 files changed, 26 insertions(+)
 
 diff --git a/arch/arm64/include/asm/smp.h b/arch/arm64/include/asm/smp.h
 --- a/arch/arm64/include/asm/smp.h
@@ -129,7 +129,15 @@ diff --git a/arch/arm64/kernel/smp.c b/arch/arm64/kernel/smp.c
 diff --git a/arch/arm64/kernel/stacktrace.c b/arch/arm64/kernel/stacktrace.c
 --- a/arch/arm64/kernel/stacktrace.c
 +++ b/arch/arm64/kernel/stacktrace.c
-@@ -320,6 +320,7 @@ void dump_backtrace(struct pt_regs *regs, struct task_struct *tsk,
+@@ -293,6 +293,7 @@ noinline noinstr void arch_bpf_stack_walk(bool (*consume_entry)(void *cookie, u6
+ 
+ 	kunwind_stack_walk(arch_bpf_unwind_consume_entry, &data, current, NULL);
+ }
++EXPORT_SYMBOL_GPL(arch_stack_walk);
+ 
+ static bool dump_backtrace_entry(void *arg, unsigned long where)
+ {
+@@ -320,6 +321,7 @@ void dump_backtrace(struct pt_regs *regs, struct task_struct *tsk,
  
  	put_task_stack(tsk);
  }
