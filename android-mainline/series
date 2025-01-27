@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream de2f378f2b77 Linux v6.12-rc6-279-gde2f378f2b77
-# Matches android-mainline e47e35a8ef2f ("Reapply "usb: dwc3: core: Fix system suspend on TI AM62 platforms"")
+# Applies onto upstream 0a9b9d17f3a7 Linux v6.12-rc7-70-g0a9b9d17f3a7
+# Matches android-mainline 1cf5180bc7ef ("Merge 0a9b9d17f3a7 ("Merge tag 'pm-6.12-rc8' of git://git.kernel.org/pub/scm/linux/kernel/git/rafael/linux-pm") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -24,6 +24,7 @@ ANDROID-Revert-neighbour-fix-neigh_dump_info-return-value.patch
 Revert-fs-don-t-block-i_writecount-during-exec.patch
 Revert-mm-remove-PG_error.patch
 Revert-netfilter-xtables-avoid-NFPROTO_UNSPEC-where-needed.patch
+Revert-f2fs-remove-unreachable-lazytime-mount-option-parsing.patch
 _____ANNOTATION-pending-upstream_____.patch
 ONHOLD-FROMLIST-dma-buf-dma-heap-Keep-track-of-the-heap-device-struct.patch
 ONHOLD-FROMLIST-dma-buf-system_heap-Add-a-system-uncached-heap-re-using-the-system-heap.patch
@@ -43,6 +44,7 @@ FROMGIT-Bluetooth-Fix-type-of-len-in-rfcomm_sock_getsockopt-_old.patch
 FROMLIST-kbuild-Move-Wenum-enum-conversion-to-W-2.patch
 FROMGIT-regmap-kunit-Fix-repeated-test-param.patch
 FROMGIT-block-add-partition-uuid-into-uevent-as-PARTUUID.patch
+FROMGIT-wifi-nl80211-fix-bounds-checker-error-in-nl80211_parse_sched_scan.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 ANDROID-binder-fold-common-setup-of-node_prio.patch

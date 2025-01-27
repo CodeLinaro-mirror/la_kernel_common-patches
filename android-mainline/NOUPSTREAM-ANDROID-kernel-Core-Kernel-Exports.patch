@@ -444,7 +444,7 @@ diff --git a/kernel/sched/pelt.c b/kernel/sched/pelt.c
 diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
 --- a/kernel/sched/sched.h
 +++ b/kernel/sched/sched.h
-@@ -1910,8 +1910,6 @@ enum numa_faults_stats {
+@@ -1911,8 +1911,6 @@ enum numa_faults_stats {
  
  extern void sched_setnuma(struct task_struct *p, int node);
  extern int migrate_task_to(struct task_struct *p, int cpu);
@@ -453,7 +453,7 @@ diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
  extern void init_numa_balancing(unsigned long clone_flags, struct task_struct *p);
  
  #else /* !CONFIG_NUMA_BALANCING: */
-@@ -1925,6 +1923,9 @@ init_numa_balancing(unsigned long clone_flags, struct task_struct *p)
+@@ -1926,6 +1924,9 @@ init_numa_balancing(unsigned long clone_flags, struct task_struct *p)
  
  #ifdef CONFIG_SMP
  
@@ -463,7 +463,7 @@ diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
  static inline void
  queue_balance_callback(struct rq *rq,
  		       struct balance_callback *head,
-@@ -2232,6 +2233,8 @@ static __always_inline bool static_branch_##name(struct static_key *key) \
+@@ -2233,6 +2234,8 @@ static __always_inline bool static_branch_##name(struct static_key *key) \
  #undef SCHED_FEAT
  
  extern struct static_key sched_feat_keys[__SCHED_FEAT_NR];
@@ -472,7 +472,7 @@ diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
  #define sched_feat(x) (static_branch_##x(&sched_feat_keys[__SCHED_FEAT_##x]))
  
  #else /* !CONFIG_JUMP_LABEL: */
-@@ -2650,6 +2653,7 @@ static inline struct task_struct *get_push_task(struct rq *rq)
+@@ -2651,6 +2654,7 @@ static inline struct task_struct *get_push_task(struct rq *rq)
  
  extern int push_cpu_stop(void *arg);
  
