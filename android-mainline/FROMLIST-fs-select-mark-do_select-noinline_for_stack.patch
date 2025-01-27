@@ -64,7 +64,7 @@ diff --git a/fs/select.c b/fs/select.c
   *     of fds to overcome nfds < 16390 descriptors limit (Tigran Aivazian).
   */
  
-@@ -645,7 +645,7 @@ int core_sys_select(int n, fd_set __user *inp, fd_set __user *outp,
+@@ -644,7 +644,7 @@ int core_sys_select(int n, fd_set __user *inp, fd_set __user *outp,
  	/*
  	 * We need 6 bitmaps (in/out/ex for both incoming and outgoing),
  	 * since we used fdset we need to allocate memory in units of

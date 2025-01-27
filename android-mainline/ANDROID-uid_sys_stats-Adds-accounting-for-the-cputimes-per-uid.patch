@@ -47,8 +47,8 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  drivers/misc/Kconfig         |   8 +
  drivers/misc/Makefile        |   1 +
- drivers/misc/uid_sys_stats.c | 596 +++++++++++++++++++++++++++++++++++
- 3 files changed, 605 insertions(+)
+ drivers/misc/uid_sys_stats.c | 594 +++++++++++++++++++++++++++++++++++
+ 3 files changed, 603 insertions(+)
  create mode 100644 drivers/misc/uid_sys_stats.c
 
 diff --git a/drivers/misc/Kconfig b/drivers/misc/Kconfig
@@ -81,7 +81,7 @@ diff --git a/drivers/misc/uid_sys_stats.c b/drivers/misc/uid_sys_stats.c
 new file mode 100644
 --- /dev/null
 +++ b/drivers/misc/uid_sys_stats.c
-@@ -0,0 +1,596 @@
+@@ -0,0 +1,594 @@
 +/* drivers/misc/uid_sys_stats.c
 + *
 + * Copyright (C) 2014 - 2015 Google, Inc.
@@ -399,7 +399,6 @@ new file mode 100644
 +	io_slot->write_bytes += compute_write_bytes(ioac);
 +	io_slot->rchar += ioac->rchar;
 +	io_slot->wchar += ioac->wchar;
-+	io_slot->fsync += ioac->syscfs;
 +}
 +
 +static void add_uid_io_stats(struct uid_entry *uid_entry,
@@ -436,7 +435,6 @@ new file mode 100644
 +				io.write_bytes += compute_write_bytes(&t->ioac);
 +				io.rchar += t->ioac.rchar;
 +				io.wchar += t->ioac.wchar;
-+				io.fsync += t->ioac.syscfs;
 +			}
 +		}
 +	}
