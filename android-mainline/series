@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream cfaaa7d010d1 Linux v6.12-rc7-125-gcfaaa7d010d1
-# Matches android-mainline 0b08a5a1f277 ("Merge cfaaa7d010d1 ("Merge tag 'net-6.12-rc8' of git://git.kernel.org/pub/scm/linux/kernel/git/netdev/net") into android-mainline")
+# Applies onto upstream 4a5df3796467 Linux v6.12-rc7-212-g4a5df3796467
+# Matches android-mainline c57fad4c944e ("Merge 4a5df3796467 ("Merge tag 'mm-hotfixes-stable-2024-11-16-15-33' of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
