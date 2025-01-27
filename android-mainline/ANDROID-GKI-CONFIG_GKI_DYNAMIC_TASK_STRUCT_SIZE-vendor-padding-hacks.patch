@@ -206,7 +206,7 @@ diff --git a/init/main.c b/init/main.c
 diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
 --- a/kernel/sched/sched.h
 +++ b/kernel/sched/sched.h
-@@ -3867,4 +3867,14 @@ void sched_enq_and_set_task(struct sched_enq_and_set_ctx *ctx);
+@@ -3897,4 +3897,14 @@ void sched_enq_and_set_task(struct sched_enq_and_set_ctx *ctx);
  
  #include "ext.h"
  

@@ -21,16 +21,19 @@ Signed-off-by: Matthias Maennich <maennich@google.com>
 Signed-off-by: Lee Jones <lee.jones@linaro.org>
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
- arch/arm64/configs/amlogic_gki.fragment | 142 +++++
- arch/arm64/configs/crashdump_defconfig  |  81 +++
- arch/arm64/configs/db845c_gki.fragment  | 358 ++++++++++++
+ arch/arm64/configs/amlogic_gki.fragment | 135 +++++
+ arch/arm64/configs/crashdump_defconfig  |  79 +++
+ arch/arm64/configs/db845c_gki.fragment  | 355 ++++++++++++
  arch/arm64/configs/gki_defconfig        | 739 ++++++++++++++++++++++++
  arch/arm64/configs/microdroid_defconfig | 215 +++++++
- arch/arm64/configs/rockpi4_gki.fragment |  84 +++
- arch/x86/configs/crashdump_defconfig    |  87 +++
+ arch/arm64/configs/rockpi4_gki.fragment |  79 +++
+ arch/x86/configs/crashdump_defconfig    |  83 +++
  arch/x86/configs/gki_defconfig          | 682 ++++++++++++++++++++++
  arch/x86/configs/microdroid_defconfig   | 288 +++++++++
- 9 files changed, 2676 insertions(+)
+ kmi/aarch64/defconfig/allmodconfig      |   9 +
+ kmi/arm/defconfig/allmodconfig          |  10 +
+ kmi/x86_64/defconfig/allmodconfig       |  10 +
+ 12 files changed, 2684 insertions(+)
  create mode 100644 arch/arm64/configs/amlogic_gki.fragment
  create mode 100644 arch/arm64/configs/crashdump_defconfig
  create mode 100644 arch/arm64/configs/db845c_gki.fragment
@@ -40,12 +43,15 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  create mode 100644 arch/x86/configs/crashdump_defconfig
  create mode 100644 arch/x86/configs/gki_defconfig
  create mode 100644 arch/x86/configs/microdroid_defconfig
+ create mode 100644 kmi/aarch64/defconfig/allmodconfig
+ create mode 100644 kmi/arm/defconfig/allmodconfig
+ create mode 100644 kmi/x86_64/defconfig/allmodconfig
 
 diff --git a/arch/arm64/configs/amlogic_gki.fragment b/arch/arm64/configs/amlogic_gki.fragment
 new file mode 100644
 --- /dev/null
 +++ b/arch/arm64/configs/amlogic_gki.fragment
-@@ -0,0 +1,142 @@
+@@ -0,0 +1,135 @@
 +#
 +# Generic drivers/frameworks
 +#
@@ -67,10 +73,6 @@ new file mode 100644
 +# WLAN
 +#
 +CONFIG_WLAN_VENDOR_BROADCOM=y
-+CONFIG_BRCMUTIL=m
-+CONFIG_BRCMFMAC=m
-+CONFIG_BRCMFMAC_PROTO_BCDC=y
-+CONFIG_BRCMFMAC_SDIO=y
 +
 +#
 +# Amlogic
@@ -89,13 +91,13 @@ new file mode 100644
 +CONFIG_MESON_IRQ_GPIO=m
 +
 +# clocks
-+CONFIG_COMMON_CLK_MESON_REGMAP=m
-+CONFIG_COMMON_CLK_MESON_DUALDIV=m
-+CONFIG_COMMON_CLK_MESON_MPLL=m
++CONFIG_COMMON_CLK_MESON_REGMAP=y
++CONFIG_COMMON_CLK_MESON_DUALDIV=y
++CONFIG_COMMON_CLK_MESON_MPLL=y
 +CONFIG_COMMON_CLK_MESON_PHASE=m
-+CONFIG_COMMON_CLK_MESON_PLL=m
++CONFIG_COMMON_CLK_MESON_PLL=y
 +CONFIG_COMMON_CLK_MESON_SCLK_DIV=m
-+CONFIG_COMMON_CLK_MESON_VID_PLL_DIV=m
++CONFIG_COMMON_CLK_MESON_VID_PLL_DIV=y
 +CONFIG_COMMON_CLK_MESON_AO_CLKC=m
 +CONFIG_COMMON_CLK_MESON_EE_CLKC=m
 +CONFIG_COMMON_CLK_MESON_CPU_DYNDIV=m
@@ -131,10 +133,8 @@ new file mode 100644
 +CONFIG_PINCTRL_MESON_G12A=m
 +CONFIG_MESON_GXBB_WATCHDOG=m
 +CONFIG_MESON_WATCHDOG=m
-+CONFIG_MTD_NAND_MESON=m
 +CONFIG_PWM_MESON=m
 +CONFIG_IR_MESON=m
-+CONFIG_MESON_EFUSE=m
 +CONFIG_MFD_KHADAS_MCU=m
 +CONFIG_KHADAS_MCU_FAN_THERMAL=m
 +CONFIG_AMLOGIC_THERMAL=m
@@ -158,7 +158,6 @@ new file mode 100644
 +# SoC drivers
 +CONFIG_MESON_CANVAS=m
 +CONFIG_MESON_CLK_MEASURE=m
-+CONFIG_MESON_GX_PM_DOMAINS=m
 +CONFIG_MESON_EE_PM_DOMAINS=m
 +CONFIG_MESON_SECURE_PM_DOMAINS=m
 +
@@ -192,10 +191,9 @@ diff --git a/arch/arm64/configs/crashdump_defconfig b/arch/arm64/configs/crashdu
 new file mode 100644
 --- /dev/null
 +++ b/arch/arm64/configs/crashdump_defconfig
-@@ -0,0 +1,81 @@
+@@ -0,0 +1,79 @@
 +# CONFIG_WERROR is not set
 +# CONFIG_LOCALVERSION_AUTO is not set
-+# CONFIG_SWAP is not set
 +# CONFIG_CROSS_MEMORY_ATTACH is not set
 +CONFIG_NO_HZ_IDLE=y
 +CONFIG_PREEMPT=y
@@ -213,17 +211,13 @@ new file mode 100644
 +# CONFIG_RD_LZ4 is not set
 +# CONFIG_RD_ZSTD is not set
 +CONFIG_CC_OPTIMIZE_FOR_SIZE=y
-+# CONFIG_COMPAT_BRK is not set
-+# CONFIG_SLAB_MERGE_DEFAULT is not set
-+# CONFIG_SLUB_CPU_PARTIAL is not set
++CONFIG_KEXEC=y
 +CONFIG_ARM64_VA_BITS_48=y
 +CONFIG_NR_CPUS=2
-+CONFIG_CRASH_DUMP=y
 +# CONFIG_RODATA_FULL_DEFAULT_ENABLED is not set
 +# CONFIG_ARM64_TAGGED_ADDR_ABI is not set
 +# CONFIG_ARM64_SVE is not set
 +# CONFIG_EFI is not set
-+# CONFIG_SUSPEND is not set
 +CONFIG_JUMP_LABEL=y
 +# CONFIG_SECCOMP is not set
 +# CONFIG_STACKPROTECTOR is not set
@@ -232,7 +226,10 @@ new file mode 100644
 +# CONFIG_MQ_IOSCHED_KYBER is not set
 +# CONFIG_CORE_DUMP_DEFAULT_ELF_HEADERS is not set
 +# CONFIG_BINFMT_SCRIPT is not set
-+# CONFIG_SPECULATIVE_PAGE_FAULT is not set
++# CONFIG_SWAP is not set
++# CONFIG_SLAB_MERGE_DEFAULT is not set
++# CONFIG_SLUB_CPU_PARTIAL is not set
++# CONFIG_COMPAT_BRK is not set
 +CONFIG_PCI=y
 +CONFIG_PCI_HOST_GENERIC=y
 +CONFIG_PCI_ENDPOINT=y
@@ -278,7 +275,7 @@ diff --git a/arch/arm64/configs/db845c_gki.fragment b/arch/arm64/configs/db845c_
 new file mode 100644
 --- /dev/null
 +++ b/arch/arm64/configs/db845c_gki.fragment
-@@ -0,0 +1,358 @@
+@@ -0,0 +1,355 @@
 +# CONFIG_MODULE_SIG_ALL is not set
 +CONFIG_QRTR=m
 +CONFIG_QRTR_TUN=m
@@ -310,7 +307,7 @@ new file mode 100644
 +# CONFIG_USB_DWC3_OF_SIMPLE is not set
 +CONFIG_USB_GADGET_VBUS_DRAW=500
 +# CONFIG_USB_DUMMY_HCD is not set
-+CONFIG_USB_ROLE_SWITCH=m
++CONFIG_USB_ROLE_SWITCH=y
 +CONFIG_USB_ULPI_BUS=m
 +CONFIG_MMC_SDHCI_MSM=m
 +CONFIG_RTC_DRV_PM8XXX=m
@@ -356,7 +353,6 @@ new file mode 100644
 +CONFIG_QCOM_SMP2P=m
 +CONFIG_QCOM_SOCINFO=m
 +CONFIG_QCOM_APR=m
-+CONFIG_QCOM_GLINK_SSR=m
 +CONFIG_RPMSG_QCOM_GLINK_RPM=m
 +CONFIG_QCOM_PDC=m
 +CONFIG_QCOM_SCM=m
@@ -568,7 +564,6 @@ new file mode 100644
 +CONFIG_PINCTRL_SM8250_LPASS_LPI=m
 +CONFIG_PINCTRL_LPASS_LPI=m
 +CONFIG_QCOM_SPMI_ADC_TM5=m
-+CONFIG_MFD_QCOM_QCA639X=m
 +CONFIG_REGULATOR_QCOM_USB_VBUS=m
 +CONFIG_DRM_DISPLAY_CONNECTOR=m
 +CONFIG_DRM_LONTIUM_LT9611UXC=m
@@ -623,7 +618,6 @@ new file mode 100644
 +CONFIG_INTERCONNECT_QCOM_SM8650=m
 +CONFIG_PINCTRL_SM8650=m
 +CONFIG_PINCTRL_SM8650_LPASS_LPI=m
-+CONFIG_SM_DISPCC_8650=m
 +CONFIG_SM_GCC_8650=m
 +CONFIG_SM_GPUCC_8650=m
 +CONFIG_SM_TCSRCC_8650=m
@@ -1605,7 +1599,7 @@ diff --git a/arch/arm64/configs/rockpi4_gki.fragment b/arch/arm64/configs/rockpi
 new file mode 100644
 --- /dev/null
 +++ b/arch/arm64/configs/rockpi4_gki.fragment
-@@ -0,0 +1,84 @@
+@@ -0,0 +1,79 @@
 +# Core features
 +CONFIG_ARCH_ROCKCHIP=y
 +# CONFIG_CLK_PX30 is not set
@@ -1629,9 +1623,7 @@ new file mode 100644
 +CONFIG_PWRSEQ_SIMPLE=m
 +CONFIG_REGULATOR_FAN53555=m
 +CONFIG_REGULATOR_PWM=m
-+CONFIG_REGULATOR_RK8XX=m
 +CONFIG_REGULATOR_RK808=m
-+CONFIG_ROCKCHIP_EFUSE=m
 +CONFIG_ROCKCHIP_IOMMU=y
 +CONFIG_ROCKCHIP_IODOMAIN=m
 +CONFIG_ROCKCHIP_MBOX=y
@@ -1679,9 +1671,6 @@ new file mode 100644
 +# SAR ADC
 +CONFIG_ROCKCHIP_SARADC=m
 +
-+# Audio
-+CONFIG_SND_SOC_ROCKCHIP_I2S=m
-+
 +# To boot Linux distributions like Debian
 +CONFIG_DEVTMPFS=y
 +
@@ -1694,16 +1683,14 @@ diff --git a/arch/x86/configs/crashdump_defconfig b/arch/x86/configs/crashdump_d
 new file mode 100644
 --- /dev/null
 +++ b/arch/x86/configs/crashdump_defconfig
-@@ -0,0 +1,87 @@
+@@ -0,0 +1,83 @@
 +# CONFIG_WERROR is not set
 +# CONFIG_LOCALVERSION_AUTO is not set
 +CONFIG_KERNEL_LZ4=y
-+# CONFIG_SWAP is not set
 +# CONFIG_CROSS_MEMORY_ATTACH is not set
 +CONFIG_NO_HZ_IDLE=y
 +CONFIG_PREEMPT=y
 +CONFIG_LOG_BUF_SHIFT=12
-+CONFIG_PRINTK_SAFE_LOG_BUF_SHIFT=12
 +# CONFIG_UTS_NS is not set
 +# CONFIG_TIME_NS is not set
 +# CONFIG_PID_NS is not set
@@ -1716,19 +1703,15 @@ new file mode 100644
 +# CONFIG_RD_LZ4 is not set
 +# CONFIG_RD_ZSTD is not set
 +CONFIG_CC_OPTIMIZE_FOR_SIZE=y
-+# CONFIG_COMPAT_BRK is not set
-+# CONFIG_SLAB_MERGE_DEFAULT is not set
-+# CONFIG_RETPOLINE is not set
++CONFIG_KEXEC=y
 +# CONFIG_X86_EXTENDED_PLATFORM is not set
 +# CONFIG_SCHED_OMIT_FRAME_POINTER is not set
 +# CONFIG_X86_MCE is not set
 +# CONFIG_PERF_EVENTS_AMD_UNCORE is not set
 +# CONFIG_X86_IOPL_IOPERM is not set
-+# CONFIG_MICROCODE is not set
 +# CONFIG_X86_5LEVEL is not set
 +# CONFIG_MTRR_SANITIZER is not set
 +# CONFIG_X86_INTEL_MEMORY_PROTECTION_KEYS is not set
-+CONFIG_CRASH_DUMP=y
 +CONFIG_PHYSICAL_START=0x100000
 +# CONFIG_RANDOMIZE_BASE is not set
 +CONFIG_LEGACY_VSYSCALL_NONE=y
@@ -1743,6 +1726,9 @@ new file mode 100644
 +# CONFIG_MQ_IOSCHED_KYBER is not set
 +# CONFIG_CORE_DUMP_DEFAULT_ELF_HEADERS is not set
 +# CONFIG_BINFMT_SCRIPT is not set
++# CONFIG_SWAP is not set
++# CONFIG_SLAB_MERGE_DEFAULT is not set
++# CONFIG_COMPAT_BRK is not set
 +# CONFIG_SPARSEMEM_VMEMMAP is not set
 +# CONFIG_COMPACTION is not set
 +CONFIG_PCI=y
@@ -1778,7 +1764,6 @@ new file mode 100644
 +# CONFIG_INOTIFY_USER is not set
 +CONFIG_TMPFS=y
 +# CONFIG_MISC_FILESYSTEMS is not set
-+# CONFIG_PAGE_TABLE_ISOLATION is not set
 +# CONFIG_SYMBOLIC_ERRNAME is not set
 +# CONFIG_X86_VERBOSE_BOOTUP is not set
 +# CONFIG_RUNTIME_TESTING_MENU is not set
@@ -2762,3 +2747,47 @@ new file mode 100644
 +CONFIG_BUG_ON_DATA_CORRUPTION=y
 +CONFIG_HIST_TRIGGERS=y
 +CONFIG_UNWINDER_FRAME_POINTER=y
+diff --git a/kmi/aarch64/defconfig/allmodconfig b/kmi/aarch64/defconfig/allmodconfig
+new file mode 100644
+--- /dev/null
++++ b/kmi/aarch64/defconfig/allmodconfig
+@@ -0,0 +1,9 @@
++# CONFIG_AFS_FS is not set
++# CONFIG_AF_RXRPC is not set
++# CONFIG_BPFILTER is not set
++# CONFIG_BUILTIN_MODULE_RANGES is not set
++# CONFIG_RANDSTRUCT is not set
++# CONFIG_RANDSTRUCT_FULL is not set
++CONFIG_RANDSTRUCT_NONE=y
++# CONFIG_SAMPLES is not set
++# CONFIG_WERROR is not set
+diff --git a/kmi/arm/defconfig/allmodconfig b/kmi/arm/defconfig/allmodconfig
+new file mode 100644
+--- /dev/null
++++ b/kmi/arm/defconfig/allmodconfig
+@@ -0,0 +1,10 @@
++CONFIG_UNWINDER_FRAME_POINTER=y
++# CONFIG_AFS_FS is not set
++# CONFIG_AF_RXRPC is not set
++# CONFIG_BPFILTER is not set
++# CONFIG_BUILTIN_MODULE_RANGES is not set
++# CONFIG_RANDSTRUCT is not set
++# CONFIG_RANDSTRUCT_FULL is not set
++CONFIG_RANDSTRUCT_NONE=y
++# CONFIG_SAMPLES is not set
++# CONFIG_WERROR is not set
+diff --git a/kmi/x86_64/defconfig/allmodconfig b/kmi/x86_64/defconfig/allmodconfig
+new file mode 100644
+--- /dev/null
++++ b/kmi/x86_64/defconfig/allmodconfig
+@@ -0,0 +1,10 @@
++CONFIG_UNWINDER_FRAME_POINTER=y
++# CONFIG_AFS_FS is not set
++# CONFIG_AF_RXRPC is not set
++# CONFIG_BPFILTER is not set
++# CONFIG_BUILTIN_MODULE_RANGES is not set
++# CONFIG_RANDSTRUCT is not set
++# CONFIG_RANDSTRUCT_FULL is not set
++CONFIG_RANDSTRUCT_NONE=y
++# CONFIG_SAMPLES is not set
++# CONFIG_WERROR is not set

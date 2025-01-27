@@ -201,18 +201,18 @@ diff --git a/fs/fuse/passthrough.c b/fs/fuse/passthrough.c
 --- a/fs/fuse/passthrough.c
 +++ b/fs/fuse/passthrough.c
 @@ -21,8 +21,19 @@ static void fuse_file_accessed(struct file *file)
- static void fuse_file_modified(struct file *file)
+ static void fuse_passthrough_end_write(struct file *file, loff_t pos, ssize_t ret)
  {
  	struct inode *inode = file_inode(file);
 -
--	fuse_invalidate_attr_mask(inode, FUSE_STATX_MODSIZE);
+-	fuse_write_update_attr(inode, pos, ret);
 +	struct fuse_conn *fc = get_fuse_conn(inode);
 +	struct fuse_file *ff = file->private_data;
 +	struct file *backing_file = fuse_file_passthrough(ff);
 +	struct inode *backing_inode = file_inode(backing_file);
 +
 +	if (!fc->writeback_cache) {
-+		fuse_invalidate_attr_mask(inode, FUSE_STATX_MODSIZE);
++		fuse_write_update_attr(inode, pos, ret);
 +	} else {
 +		inode_set_mtime_to_ts(inode, inode_get_mtime(backing_inode));
 +		inode_set_ctime_to_ts(inode, inode_get_ctime(backing_inode));
@@ -236,7 +236,7 @@ diff --git a/fs/fuse/passthrough.c b/fs/fuse/passthrough.c
  
  	res = -EINVAL;
  	if (map->flags || map->padding)
-@@ -272,9 +287,13 @@ int fuse_backing_close(struct fuse_conn *fc, int backing_id)
+@@ -271,9 +286,13 @@ int fuse_backing_close(struct fuse_conn *fc, int backing_id)
  	pr_debug("%s: backing_id=%d\n", __func__, backing_id);
  
  	/* TODO: relax CAP_SYS_ADMIN once backing files are visible to lsof */

@@ -410,10 +410,10 @@ diff --git a/kernel/fork.c b/kernel/fork.c
  #include <uapi/linux/pidfd.h>
  #include <linux/pidfs.h>
 +#include <linux/cpufreq_times.h>
+ #include <linux/tick.h>
  
  #include <asm/pgalloc.h>
- #include <linux/uaccess.h>
-@@ -589,6 +590,7 @@ void free_task(struct task_struct *tsk)
+@@ -590,6 +591,7 @@ void free_task(struct task_struct *tsk)
  #ifdef CONFIG_SECCOMP
  	WARN_ON_ONCE(tsk->seccomp.filter);
  #endif
@@ -421,7 +421,7 @@ diff --git a/kernel/fork.c b/kernel/fork.c
  	release_user_cpus_ptr(tsk);
  	scs_release(tsk);
  
-@@ -2237,6 +2239,8 @@ __latent_entropy struct task_struct *copy_process(
+@@ -2238,6 +2240,8 @@ __latent_entropy struct task_struct *copy_process(
  	if (args->io_thread)
  		p->flags |= PF_IO_WORKER;
  
@@ -430,7 +430,7 @@ diff --git a/kernel/fork.c b/kernel/fork.c
  	if (args->name)
  		strscpy_pad(p->comm, args->name, sizeof(p->comm));
  
-@@ -2807,6 +2811,8 @@ pid_t kernel_clone(struct kernel_clone_args *args)
+@@ -2809,6 +2813,8 @@ pid_t kernel_clone(struct kernel_clone_args *args)
  	if (IS_ERR(p))
  		return PTR_ERR(p);
  

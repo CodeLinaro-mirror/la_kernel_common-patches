@@ -1,9 +1,9 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 42f7652d3eb5 Linux v6.12-rc4
-# Matches android-mainline 7dceab7d60b0 ("ANDROID: delete build.config.microdroid*.")
-# Status: Untested
+# Applies onto upstream 59b723cd2adb Linux v6.12-rc6
+# Matches android-mainline 7fc0276001fd ("Merge 'v6.12-rc6' into android-mainline")
+# Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch
@@ -24,6 +24,7 @@ ANDROID-Revert-neighbour-fix-neigh_dump_info-return-value.patch
 Revert-fs-don-t-block-i_writecount-during-exec.patch
 Revert-mm-remove-PG_error.patch
 Revert-netfilter-xtables-avoid-NFPROTO_UNSPEC-where-needed.patch
+Revert-usb-dwc3-core-Fix-system-suspend-on-TI-AM62-platforms.patch
 _____ANNOTATION-pending-upstream_____.patch
 ONHOLD-FROMLIST-dma-buf-dma-heap-Keep-track-of-the-heap-device-struct.patch
 ONHOLD-FROMLIST-dma-buf-system_heap-Add-a-system-uncached-heap-re-using-the-system-heap.patch
