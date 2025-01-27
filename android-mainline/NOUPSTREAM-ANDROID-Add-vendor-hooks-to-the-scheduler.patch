@@ -1332,7 +1332,7 @@ diff --git a/kernel/sched/syscalls.c b/kernel/sched/syscalls.c
  	}
  	__setscheduler_uclamp(p, attr);
  	check_class_changing(rq, p, prev_class);
-@@ -1406,6 +1412,8 @@ static void do_sched_yield(void)
+@@ -1368,6 +1374,8 @@ static void do_sched_yield(void)
  	schedstat_inc(rq->yld_count);
  	current->sched_class->yield_task(rq);
  
