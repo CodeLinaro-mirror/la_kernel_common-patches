@@ -325,7 +325,7 @@ diff --git a/fs/crypto/inline_crypt.c b/fs/crypto/inline_crypt.c
 diff --git a/fs/crypto/keyring.c b/fs/crypto/keyring.c
 --- a/fs/crypto/keyring.c
 +++ b/fs/crypto/keyring.c
-@@ -148,11 +148,11 @@ static int fscrypt_user_key_instantiate(struct key *key,
+@@ -149,11 +149,11 @@ static int fscrypt_user_key_instantiate(struct key *key,
  					struct key_preparsed_payload *prep)
  {
  	/*
@@ -341,7 +341,7 @@ diff --git a/fs/crypto/keyring.c b/fs/crypto/keyring.c
  }
  
  static void fscrypt_user_key_describe(const struct key *key, struct seq_file *m)
-@@ -557,20 +557,36 @@ static int add_master_key(struct super_block *sb,
+@@ -558,20 +558,36 @@ static int add_master_key(struct super_block *sb,
  	int err;
  
  	if (key_spec->type == FSCRYPT_KEY_SPEC_TYPE_IDENTIFIER) {
@@ -387,7 +387,7 @@ diff --git a/fs/crypto/keyring.c b/fs/crypto/keyring.c
  					  key_spec->u.identifier,
  					  FSCRYPT_KEY_IDENTIFIER_SIZE);
  		if (err)
-@@ -584,7 +600,7 @@ static int fscrypt_provisioning_key_preparse(struct key_preparsed_payload *prep)
+@@ -585,7 +601,7 @@ static int fscrypt_provisioning_key_preparse(struct key_preparsed_payload *prep)
  	const struct fscrypt_provisioning_key_payload *payload = prep->data;
  
  	if (prep->datalen < sizeof(*payload) + FSCRYPT_MIN_KEY_SIZE ||
@@ -396,7 +396,7 @@ diff --git a/fs/crypto/keyring.c b/fs/crypto/keyring.c
  		return -EINVAL;
  
  	if (payload->type != FSCRYPT_KEY_SPEC_TYPE_DESCRIPTOR &&
-@@ -733,15 +749,30 @@ int fscrypt_ioctl_add_key(struct file *filp, void __user *_uarg)
+@@ -734,15 +750,30 @@ int fscrypt_ioctl_add_key(struct file *filp, void __user *_uarg)
  		return -EACCES;
  
  	memset(&secret, 0, sizeof(secret));
@@ -428,7 +428,7 @@ diff --git a/fs/crypto/keyring.c b/fs/crypto/keyring.c
  			return -EINVAL;
  		secret.size = arg.raw_size;
  		err = -EFAULT;
-@@ -769,13 +800,13 @@ EXPORT_SYMBOL_GPL(fscrypt_ioctl_add_key);
+@@ -770,13 +801,13 @@ EXPORT_SYMBOL_GPL(fscrypt_ioctl_add_key);
  static void
  fscrypt_get_test_dummy_secret(struct fscrypt_master_key_secret *secret)
  {
