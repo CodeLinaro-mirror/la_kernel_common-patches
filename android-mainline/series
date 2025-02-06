@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 8350142a4b4c Linux v6.12-609-g8350142a4b4c
-# Matches android-mainline 8ffb017b124a ("Merge 8350142a4b4c ("Merge tag 'for-6.13/io_uring-20241118' of git://git.kernel.dk/linux") into android-mainline")
+# Applies onto upstream a8220b0ca798 Linux v6.12-612-ga8220b0ca798
+# Matches android-mainline b25780876a30 ("Merge a8220b0ca798 ("Merge tag 'audit-pr-20241112' of git://git.kernel.org/pub/scm/linux/kernel/git/pcmoore/audit") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
