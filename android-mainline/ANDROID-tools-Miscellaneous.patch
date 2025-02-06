@@ -15,8 +15,8 @@ Change-Id: Ic155709fbf07ec0575fa2fa954ee199e63051a97
  tools/testing/selftests/android/README        |  24 +++
  .../testing/selftests/android/config_arm.xml  |  83 +++++++++++
  .../selftests/android/config_arm64.xml        |  84 +++++++++++
- .../testing/selftests/android/config_x86.xml  |  89 +++++++++++
- .../selftests/android/config_x86_64.xml       |  90 ++++++++++++
+ .../testing/selftests/android/config_x86.xml  |  88 +++++++++++
+ .../selftests/android/config_x86_64.xml       |  89 +++++++++++
  .../selftests/android/include/bionic-compat.h |  14 ++
  .../filesystems/binderfs/binderfs_test.c      |  10 ++
  .../selftests/futex/functional/futex_wait.c   |   6 +
@@ -25,7 +25,8 @@ Change-Id: Ic155709fbf07ec0575fa2fa954ee199e63051a97
  tools/testing/selftests/net/psock_tpacket.c   |   2 +
  tools/testing/selftests/rtc/rtctest.c         |   2 +
  tools/testing/selftests/timers/posix_timers.c |   5 +-
- 19 files changed, 692 insertions(+), 11 deletions(-)
+ tools/testing/selftests/x86/TEST_MAPPING      |   5 +-
+ 20 files changed, 691 insertions(+), 15 deletions(-)
  delete mode 100644 tools/testing/android/OWNERS
  create mode 100644 tools/testing/kunit/android/README
  create mode 100644 tools/testing/kunit/android/tradefed_configs/config_arm64.xml
@@ -550,7 +551,7 @@ diff --git a/tools/testing/selftests/android/config_x86.xml b/tools/testing/self
 new file mode 100644
 --- /dev/null
 +++ b/tools/testing/selftests/android/config_x86.xml
-@@ -0,0 +1,89 @@
+@@ -0,0 +1,88 @@
 +<?xml version="1.0" encoding="utf-8"?>
 +<!-- Copyright (C) 2023 The Android Open Source Project
 +SPDX-License-Identifier: GPL-2.0 OR Apache-2.0
@@ -637,14 +638,13 @@ new file mode 100644
 +        <option name="test-command-line" key="kselftest_x86_ptrace_syscall" value="cd &ktest_dir;; ./kselftest_x86_ptrace_syscall" />
 +        <option name="test-command-line" key="kselftest_x86_single_step_syscall" value="cd &ktest_dir;; ./kselftest_x86_single_step_syscall" />
 +        <option name="test-command-line" key="kselftest_x86_syscall_nt" value="cd &ktest_dir;; ./kselftest_x86_syscall_nt" />
-+        <option name="test-command-line" key="kselftest_x86_test_mremap_vdso" value="cd &ktest_dir;; ./kselftest_x86_test_mremap_vdso" />
 +    </test>
 +</configuration>
 diff --git a/tools/testing/selftests/android/config_x86_64.xml b/tools/testing/selftests/android/config_x86_64.xml
 new file mode 100644
 --- /dev/null
 +++ b/tools/testing/selftests/android/config_x86_64.xml
-@@ -0,0 +1,90 @@
+@@ -0,0 +1,89 @@
 +<?xml version="1.0" encoding="utf-8"?>
 +<!-- Copyright (C) 2023 The Android Open Source Project
 +SPDX-License-Identifier: GPL-2.0 OR Apache-2.0
@@ -732,7 +732,6 @@ new file mode 100644
 +        <option name="test-command-line" key="kselftest_x86_ptrace_syscall" value="cd &ktest_dir;; ./kselftest_x86_ptrace_syscall" />
 +        <option name="test-command-line" key="kselftest_x86_single_step_syscall" value="cd &ktest_dir;; ./kselftest_x86_single_step_syscall" />
 +        <option name="test-command-line" key="kselftest_x86_syscall_nt" value="cd &ktest_dir;; ./kselftest_x86_syscall_nt" />
-+        <option name="test-command-line" key="kselftest_x86_test_mremap_vdso" value="cd &ktest_dir;; ./kselftest_x86_test_mremap_vdso" />
 +    </test>
 +</configuration>
 diff --git a/tools/testing/selftests/android/include/bionic-compat.h b/tools/testing/selftests/android/include/bionic-compat.h
@@ -913,3 +912,20 @@ diff --git a/tools/testing/selftests/timers/posix_timers.c b/tools/testing/selft
  	check_sigev_none(CLOCK_MONOTONIC, "CLOCK_MONOTONIC");
  	check_sigev_none(CLOCK_PROCESS_CPUTIME_ID, "CLOCK_PROCESS_CPUTIME_ID");
  	check_gettime(CLOCK_MONOTONIC, "CLOCK_MONOTONIC");
+diff --git a/tools/testing/selftests/x86/TEST_MAPPING b/tools/testing/selftests/x86/TEST_MAPPING
+--- a/tools/testing/selftests/x86/TEST_MAPPING
++++ b/tools/testing/selftests/x86/TEST_MAPPING
+@@ -17,11 +17,8 @@
+         },
+         {
+           "include-filter": "kselftest_x86_syscall_nt"
+-        },
+-        {
+-          "include-filter": "kselftest_x86_test_mremap_vdso"
+         }
+       ]
+     }
+   ]
+-}
+\ No newline at end of file
++}
