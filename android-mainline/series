@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 3d1b536c13f7 Linux v6.12-405-g3d1b536c13f7
-# Matches android-mainline 6ab8cf3e119e ("ANDROID: microdroid: remove unneeded crypto and compression options")
+# Matches android-mainline 61c774b95fcd ("UPSTREAM: mq-deadline: don't call req_get_ioprio from the I/O completion handler")
 # Status: Untested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -49,6 +49,7 @@ FROMGIT-kheaders-rename-the-cpio_dir-variable-to-tmpdir.patch
 FROMGIT-kheaders-prevent-find-from-seeing-perl-temp-files.patch
 FROMGIT-kheaders-use-tar-instead-of-cpio-for-copying-files.patch
 FROMGIT-kbuild-rust-add-PROCMACROLDFLAGS.patch
+UPSTREAM-mq-deadline-don-t-call-req_get_ioprio-from-the-I-O-completion-handler.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 ANDROID-binder-fold-common-setup-of-node_prio.patch
