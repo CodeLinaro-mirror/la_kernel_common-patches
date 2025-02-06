@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream cd7fa3e1b0bc Linux v6.12-1217-gcd7fa3e1b0bc
-# Matches android-mainline dcbb43284ce5 ("Merge cd7fa3e1b0bc ("Merge tag 'thermal-6.13-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/rafael/linux-pm") into android-mainline")
+# Applies onto upstream 77286b868f93 Linux v6.12-1363-g77286b868f93
+# Matches android-mainline ba938c6b44fc ("Merge 77286b868f93 ("Merge tag 'edac_updates_for_v6.13' of git://git.kernel.org/pub/scm/linux/kernel/git/ras/ras") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
