@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 5591fd5e0348 Linux v6.12-633-g5591fd5e0348
-# Matches android-mainline 190e0b19f35e ("Merge 5591fd5e0348 ("Merge tag 'lsm-pr-20241112' of git://git.kernel.org/pub/scm/linux/kernel/git/pcmoore/lsm") into android-mainline")
+# Matches android-mainline 5f191bee6f94 ("ANDROID: KABI macros to release excess KABI fields for use with backports")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
