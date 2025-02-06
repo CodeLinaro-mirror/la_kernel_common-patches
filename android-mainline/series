@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream a8220b0ca798 Linux v6.12-612-ga8220b0ca798
-# Matches android-mainline f188471271f4 ("Revert "ANDROID: selinux: modify RTM_GETLINK permission"")
+# Applies onto upstream 8ffc7dbce2d5 Linux v6.12-619-g8ffc7dbce2d5
+# Matches android-mainline 27cceb6d0476 ("Merge 8ffc7dbce2d5 ("Merge tag 'selinux-pr-20241112' of git://git.kernel.org/pub/scm/linux/kernel/git/pcmoore/selinux") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
