@@ -566,7 +566,7 @@ diff --git a/kernel/sched/vendor_hooks.c b/kernel/sched/vendor_hooks.c
 -EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_update_cpus_allowed);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_build_sched_domains);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_check_preempt_tick);
- EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_check_preempt_wakeup_ignore);
+ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_sched_balance_rt);
 diff --git a/kernel/sys.c b/kernel/sys.c
 --- a/kernel/sys.c
 +++ b/kernel/sys.c
