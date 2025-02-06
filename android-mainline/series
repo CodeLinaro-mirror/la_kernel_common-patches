@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 3f020399e4f1 Linux v6.12-1507-g3f020399e4f1
-# Matches android-mainline 109c3b558900 ("Merge 3f020399e4f1 ("Merge tag 'sched-core-2024-11-18' of git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip") into android-mainline")
+# Applies onto upstream fb1dd1403c7b Linux v6.12-1544-gfb1dd1403c7b
+# Matches android-mainline d9c1ec8e2c93 ("Merge fb1dd1403c7b ("Merge tag 'core-debugobjects-2024-11-18' of git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
