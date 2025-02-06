@@ -175,7 +175,7 @@ diff --git a/security/selinux/ss/services.c b/security/selinux/ss/services.c
  struct selinux_policy_convert_data {
  	struct convert_context_args args;
  	struct sidtab_convert_params sidtab_params;
-@@ -2230,6 +2232,7 @@ void selinux_policy_commit(struct selinux_load_state *load_state)
+@@ -2226,6 +2228,7 @@ void selinux_policy_commit(struct selinux_load_state *load_state)
  		 */
  		selinux_mark_initialized();
  		selinux_complete_init();

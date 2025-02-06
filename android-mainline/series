@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream a8220b0ca798 Linux v6.12-612-ga8220b0ca798
-# Matches android-mainline b25780876a30 ("Merge a8220b0ca798 ("Merge tag 'audit-pr-20241112' of git://git.kernel.org/pub/scm/linux/kernel/git/pcmoore/audit") into android-mainline")
+# Matches android-mainline f188471271f4 ("Revert "ANDROID: selinux: modify RTM_GETLINK permission"")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -92,7 +92,6 @@ ANDROID-mm-cma-retry-allocations-in-cma_alloc.patch
 ANDROID-mm-lru_cache_disable-skips-lru-cache-drainnig.patch
 ANDROID-arm64-mm-Add-command-line-option-to-make-ZONE_DMA32-empty.patch
 _____ANNOTATION-security-changes_____.patch
-ANDROID-selinux-modify-RTM_GETLINK-permission.patch
 _____ANNOTATION-dma-buf-changes_____.patch
 ANDROID-dma-buf-Add-support-for-partial-cache-maintenance.patch
 ANDROID-dma-buf-Add-support-for-mapping-buffers-with-DMA-attributes.patch
