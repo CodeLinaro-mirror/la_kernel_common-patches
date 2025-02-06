@@ -192,7 +192,7 @@ diff --git a/kernel/fork.c b/kernel/fork.c
 diff --git a/kernel/irq/irqdesc.c b/kernel/irq/irqdesc.c
 --- a/kernel/irq/irqdesc.c
 +++ b/kernel/irq/irqdesc.c
-@@ -428,9 +428,7 @@ struct irq_desc *irq_to_desc(unsigned int irq)
+@@ -450,9 +450,7 @@ struct irq_desc *irq_to_desc(unsigned int irq)
  {
  	return mtree_load(&sparse_irqs, irq);
  }
@@ -202,7 +202,7 @@ diff --git a/kernel/irq/irqdesc.c b/kernel/irq/irqdesc.c
  
  void irq_lock_sparse(void)
  {
-@@ -968,6 +966,7 @@ unsigned int kstat_irqs_cpu(unsigned int irq, int cpu)
+@@ -990,6 +988,7 @@ unsigned int kstat_irqs_cpu(unsigned int irq, int cpu)
  
  	return desc && desc->kstat_irqs ? per_cpu(desc->kstat_irqs->cnt, cpu) : 0;
  }
@@ -210,7 +210,7 @@ diff --git a/kernel/irq/irqdesc.c b/kernel/irq/irqdesc.c
  
  unsigned int kstat_irqs_desc(struct irq_desc *desc, const struct cpumask *cpumask)
  {
-@@ -1051,3 +1050,4 @@ void __irq_set_lockdep_class(unsigned int irq, struct lock_class_key *lock_class
+@@ -1073,3 +1072,4 @@ void __irq_set_lockdep_class(unsigned int irq, struct lock_class_key *lock_class
  }
  EXPORT_SYMBOL_GPL(__irq_set_lockdep_class);
  #endif
@@ -532,7 +532,7 @@ diff --git a/kernel/softirq.c b/kernel/softirq.c
  
  #ifdef CONFIG_RT_SOFTIRQ_AWARE_SCHED
  /*
-@@ -730,6 +733,7 @@ void raise_softirq(unsigned int nr)
+@@ -752,6 +755,7 @@ void raise_softirq(unsigned int nr)
  	raise_softirq_irqoff(nr);
  	local_irq_restore(flags);
  }
