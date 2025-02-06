@@ -22,11 +22,11 @@ Change-Id: I2f06b2b79dbcbf197cb23d68b3c2f6786191e19d
 Signed-off-by: Matthias Maennich <maennich@google.com>
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
- BUILD.bazel | 3039 +++++++++++++++++++++++++++++++++++++++++++++++++++
+ BUILD.bazel | 3038 +++++++++++++++++++++++++++++++++++++++++++++++++++
  Makefile    |    4 +
  abi.bzl     |  155 +++
  modules.bzl |  210 ++++
- 4 files changed, 3408 insertions(+)
+ 4 files changed, 3407 insertions(+)
  create mode 100644 BUILD.bazel
  create mode 100644 abi.bzl
  create mode 100644 modules.bzl
@@ -35,7 +35,7 @@ diff --git a/BUILD.bazel b/BUILD.bazel
 new file mode 100644
 --- /dev/null
 +++ b/BUILD.bazel
-@@ -0,0 +1,3039 @@
+@@ -0,0 +1,3038 @@
 +# SPDX-License-Identifier: GPL-2.0
 +# Copyright (C) 2021 The Android Open Source Project
 +
@@ -47,7 +47,6 @@ new file mode 100644
 +load("@rules_pkg//pkg:mappings.bzl", "pkg_filegroup", "pkg_files", "strip_prefix")
 +load("@rules_pkg//pkg:pkg.bzl", "pkg_zip")
 +load("@rules_python//python:defs.bzl", "py_library")
-+load("//build/bazel_common_rules/dist:dist.bzl", "copy_to_dist_dir")
 +load(
 +    "//build/kernel/kleaf:common_kernels.bzl",
 +    "common_kernel",

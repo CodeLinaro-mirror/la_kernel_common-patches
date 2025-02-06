@@ -145,7 +145,7 @@ diff --git a/init/Kconfig b/init/Kconfig
 diff --git a/kernel/sched/core.c b/kernel/sched/core.c
 --- a/kernel/sched/core.c
 +++ b/kernel/sched/core.c
-@@ -3725,6 +3725,9 @@ ttwu_do_activate(struct rq *rq, struct task_struct *p, int wake_flags,
+@@ -3765,6 +3765,9 @@ ttwu_do_activate(struct rq *rq, struct task_struct *p, int wake_flags,
  {
  	int en_flags = ENQUEUE_WAKEUP | ENQUEUE_NOCLOCK;
  
@@ -237,7 +237,7 @@ diff --git a/kernel/sched/rt.c b/kernel/sched/rt.c
  static int
  select_task_rq_rt(struct task_struct *p, int cpu, int flags)
  {
- 	struct task_struct *curr;
+ 	struct task_struct *curr, *donor;
  	struct rq *rq;
 +	struct rq *this_cpu_rq;
  	bool test;
@@ -246,16 +246,16 @@ diff --git a/kernel/sched/rt.c b/kernel/sched/rt.c
  
  	/* For anything but wake ups, just return the task_cpu */
  	if (!(flags & (WF_TTWU | WF_FORK)))
-@@ -1547,6 +1599,8 @@ select_task_rq_rt(struct task_struct *p, int cpu, int flags)
- 
+@@ -1548,6 +1600,8 @@ select_task_rq_rt(struct task_struct *p, int cpu, int flags)
  	rcu_read_lock();
  	curr = READ_ONCE(rq->curr); /* unlocked access */
+ 	donor = READ_ONCE(rq->donor);
 +	this_cpu = smp_processor_id();
 +	this_cpu_rq = cpu_rq(this_cpu);
  
  	/*
  	 * If the current task on @p's runqueue is an RT task, then
-@@ -1570,22 +1624,33 @@ select_task_rq_rt(struct task_struct *p, int cpu, int flags)
+@@ -1571,22 +1625,33 @@ select_task_rq_rt(struct task_struct *p, int cpu, int flags)
  	 * This test is optimistic, if we get it wrong the load-balancer
  	 * will have to sort it out.
  	 *
@@ -269,8 +269,8 @@ diff --git a/kernel/sched/rt.c b/kernel/sched/rt.c
 +	 * heterogeneous systems like big.LITTLE.
  	 */
  	test = curr &&
- 	       unlikely(rt_task(curr)) &&
- 	       (curr->nr_cpus_allowed < 2 || curr->prio <= p->prio);
+ 	       unlikely(rt_task(donor)) &&
+ 	       (curr->nr_cpus_allowed < 2 || donor->prio <= p->prio);
  
 -	if (test || !rt_task_fits_capacity(p, cpu)) {
 +	/*
@@ -294,7 +294,7 @@ diff --git a/kernel/sched/rt.c b/kernel/sched/rt.c
  			goto out_unlock;
  
  		/*
-@@ -1820,14 +1885,17 @@ static int find_lowest_rq(struct task_struct *task)
+@@ -1810,14 +1875,17 @@ static int find_lowest_rq(struct task_struct *task)
  		return -1; /* No other targets possible */
  
  	/*
@@ -319,7 +319,7 @@ diff --git a/kernel/sched/rt.c b/kernel/sched/rt.c
 diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
 --- a/kernel/sched/sched.h
 +++ b/kernel/sched/sched.h
-@@ -2375,6 +2375,8 @@ extern const u32		sched_prio_to_wmult[40];
+@@ -2369,6 +2369,8 @@ extern const u32		sched_prio_to_wmult[40];
  #define ENQUEUE_DELAYED		0x200
  #define ENQUEUE_RQ_SELECTED	0x400
  
