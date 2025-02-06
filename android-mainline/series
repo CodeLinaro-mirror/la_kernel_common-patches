@@ -1,9 +1,9 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 3d1b536c13f7 Linux v6.12-405-g3d1b536c13f7
-# Matches android-mainline 61c774b95fcd ("UPSTREAM: mq-deadline: don't call req_get_ioprio from the I/O completion handler")
-# Status: Untested
+# Applies onto upstream 77a0cfafa9af Linux v6.12-529-g77a0cfafa9af
+# Matches android-mainline 0bd43802cbea ("Merge 77a0cfafa9af ("Merge tag 'for-6.13/block-20241118' of git://git.kernel.dk/linux") into android-mainline")
+# Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch
@@ -42,7 +42,6 @@ FROMLIST-selftests-futex-Order-calls-in-futex_requeue.patch
 FROMGIT-Bluetooth-Fix-type-of-len-in-rfcomm_sock_getsockopt-_old.patch
 FROMLIST-kbuild-Move-Wenum-enum-conversion-to-W-2.patch
 FROMGIT-regmap-kunit-Fix-repeated-test-param.patch
-FROMGIT-block-add-partition-uuid-into-uevent-as-PARTUUID.patch
 FROMGIT-wifi-nl80211-fix-bounds-checker-error-in-nl80211_parse_sched_scan.patch
 FROMGIT-selftests-memfd-run-sysctl-tests-when-PID-namespace-support-is-enabled.patch
 FROMGIT-kheaders-rename-the-cpio_dir-variable-to-tmpdir.patch
