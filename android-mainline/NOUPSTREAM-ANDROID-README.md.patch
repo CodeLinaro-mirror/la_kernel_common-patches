@@ -16,15 +16,15 @@ Signed-off-by: Matthias Maennich <maennich@google.com>
 Signed-off-by: Lee Jones <lee.jones@linaro.org>
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
- README.md | 153 ++++++++++++++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 153 insertions(+)
+ README.md | 159 ++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 159 insertions(+)
  create mode 100644 README.md
 
 diff --git a/README.md b/README.md
 new file mode 100644
 --- /dev/null
 +++ b/README.md
-@@ -0,0 +1,153 @@
+@@ -0,0 +1,159 @@
 +# How do I submit patches to Android Common Kernels
 +
 +1. BEST: Make all of your changes to upstream Linux. If appropriate, backport to the stable releases.
@@ -157,6 +157,12 @@ new file mode 100644
 +        Change-Id: I4caaaa566ea080fa148c5e768bb1a0b6f7201c01
 +        Signed-off-by: Joe Smith <joe.smith@foo.org>
 +```
++
++- If a patch has been submitted to the community, but rejected, do NOT use the
++  `FROMLIST:` tag to try to hide this fact.  Use the `ANDROID:` tag as
++  described below as this must be considered as an Android-specific submission,
++  not an upstream submission as the community will not accept these changes
++  as-is.
 +
 +## Requirements for Android-specific patches: `ANDROID:`
 +

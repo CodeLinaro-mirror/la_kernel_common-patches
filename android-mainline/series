@@ -2,8 +2,8 @@
 # android-mainline patches
 #
 # Applies onto upstream 3d1b536c13f7 Linux v6.12-405-g3d1b536c13f7
-# Matches android-mainline cf4c99598764 ("Merge 3d1b536c13f7 ("Merge tag 'ata-6.13-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/libata/linux") into android-mainline")
-# Status: Tested
+# Matches android-mainline 748f0759bbcc ("ANDROID: README.md: document FROMLIST not being allowed for rejected changes")
+# Status: Untested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch
