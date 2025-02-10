@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream ba1f9c8fe3d4 Linux v6.12-964-gba1f9c8fe3d4
-# Matches android-mainline 683bf83a7720 ("Merge ba1f9c8fe3d4 ("Merge tag 'arm64-upstream' of git://git.kernel.org/pub/scm/linux/kernel/git/arm64/linux") into android-mainline")
+# Applies onto upstream ad52c55e1d3a Linux v6.12-1170-gad52c55e1d3a
+# Matches android-mainline 0fbb7ca1a0e0 ("ANDROID: selftests: Disable mremap vDSO test")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
