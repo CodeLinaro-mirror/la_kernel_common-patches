@@ -25,15 +25,15 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  arch/arm64/configs/crashdump_defconfig  |  79 +++
  arch/arm64/configs/db845c_gki.fragment  | 355 +++++++++++
  arch/arm64/configs/gki_defconfig        | 760 ++++++++++++++++++++++++
- arch/arm64/configs/microdroid_defconfig | 215 +++++++
+ arch/arm64/configs/microdroid_defconfig | 203 +++++++
  arch/arm64/configs/rockpi4_gki.fragment |  80 +++
  arch/x86/configs/crashdump_defconfig    |  83 +++
  arch/x86/configs/gki_defconfig          | 698 ++++++++++++++++++++++
- arch/x86/configs/microdroid_defconfig   | 286 +++++++++
+ arch/x86/configs/microdroid_defconfig   | 272 +++++++++
  gki/aarch64/defconfig/allmodconfig      |  10 +
  gki/arm/defconfig/allmodconfig          |  11 +
  gki/x86_64/defconfig/allmodconfig       |  11 +
- 12 files changed, 2723 insertions(+)
+ 12 files changed, 2697 insertions(+)
  create mode 100644 arch/arm64/configs/amlogic_gki.fragment
  create mode 100644 arch/arm64/configs/crashdump_defconfig
  create mode 100644 arch/arm64/configs/db845c_gki.fragment
@@ -1400,7 +1400,7 @@ diff --git a/arch/arm64/configs/microdroid_defconfig b/arch/arm64/configs/microd
 new file mode 100644
 --- /dev/null
 +++ b/arch/arm64/configs/microdroid_defconfig
-@@ -0,0 +1,215 @@
+@@ -0,0 +1,203 @@
 +CONFIG_AUDIT=y
 +CONFIG_NO_HZ=y
 +CONFIG_HIGH_RES_TIMERS=y
@@ -1442,8 +1442,6 @@ new file mode 100644
 +CONFIG_SHADOW_CALL_STACK=y
 +CONFIG_CFI_CLANG=y
 +CONFIG_BLK_DEV_ZONED=y
-+CONFIG_BLK_INLINE_ENCRYPTION=y
-+CONFIG_BLK_INLINE_ENCRYPTION_FALLBACK=y
 +CONFIG_PARTITION_ADVANCED=y
 +# CONFIG_MSDOS_PARTITION is not set
 +CONFIG_IOSCHED_BFQ=y
@@ -1570,22 +1568,12 @@ new file mode 100644
 +CONFIG_STATIC_USERMODEHELPER_PATH=""
 +CONFIG_SECURITY_SELINUX=y
 +CONFIG_INIT_ON_ALLOC_DEFAULT_ON=y
-+CONFIG_CRYPTO_DES=y
-+CONFIG_CRYPTO_ADIANTUM=y
 +CONFIG_CRYPTO_HCTR2=y
-+CONFIG_CRYPTO_CHACHA20POLY1305=y
-+CONFIG_CRYPTO_BLAKE2B=y
-+CONFIG_CRYPTO_MD5=y
-+CONFIG_CRYPTO_SHA1=y
-+CONFIG_CRYPTO_XCBC=y
 +CONFIG_CRYPTO_LZO=y
-+CONFIG_CRYPTO_LZ4=y
-+CONFIG_CRYPTO_ZSTD=y
-+CONFIG_CRYPTO_ANSI_CPRNG=y
++CONFIG_CRYPTO_SHA2_ARM64_CE=y
 +CONFIG_CRYPTO_POLYVAL_ARM64_CE=y
 +CONFIG_CRYPTO_AES_ARM64_CE_BLK=y
 +CONFIG_TRACE_MMIO_ACCESS=y
-+CONFIG_XZ_DEC=y
 +CONFIG_DMA_RESTRICTED_POOL=y
 +CONFIG_PRINTK_TIME=y
 +CONFIG_PRINTK_CALLER=y
@@ -2496,7 +2484,7 @@ diff --git a/arch/x86/configs/microdroid_defconfig b/arch/x86/configs/microdroid
 new file mode 100644
 --- /dev/null
 +++ b/arch/x86/configs/microdroid_defconfig
-@@ -0,0 +1,286 @@
+@@ -0,0 +1,272 @@
 +CONFIG_KERNEL_LZ4=y
 +CONFIG_AUDIT=y
 +CONFIG_NO_HZ=y
@@ -2551,8 +2539,6 @@ new file mode 100644
 +CONFIG_JUMP_LABEL=y
 +CONFIG_BLK_DEV_ZONED=y
 +CONFIG_BLK_CGROUP_IOCOST=y
-+CONFIG_BLK_INLINE_ENCRYPTION=y
-+CONFIG_BLK_INLINE_ENCRYPTION_FALLBACK=y
 +CONFIG_PARTITION_ADVANCED=y
 +# CONFIG_MSDOS_PARTITION is not set
 +CONFIG_IOSCHED_BFQ=y
@@ -2738,24 +2724,12 @@ new file mode 100644
 +CONFIG_STATIC_USERMODEHELPER_PATH=""
 +CONFIG_SECURITY_SELINUX=y
 +CONFIG_INIT_ON_ALLOC_DEFAULT_ON=y
-+CONFIG_CRYPTO_DES=y
-+CONFIG_CRYPTO_ADIANTUM=y
 +CONFIG_CRYPTO_HCTR2=y
-+CONFIG_CRYPTO_CHACHA20POLY1305=y
-+CONFIG_CRYPTO_BLAKE2B=y
-+CONFIG_CRYPTO_MD5=y
-+CONFIG_CRYPTO_SHA1=y
-+CONFIG_CRYPTO_XCBC=y
 +CONFIG_CRYPTO_LZO=y
-+CONFIG_CRYPTO_LZ4=y
-+CONFIG_CRYPTO_ZSTD=y
-+CONFIG_CRYPTO_ANSI_CPRNG=y
 +CONFIG_CRYPTO_AES_NI_INTEL=y
 +CONFIG_CRYPTO_POLYVAL_CLMUL_NI=y
 +CONFIG_CRYPTO_SHA256_SSSE3=y
 +CONFIG_CRYPTO_SHA512_SSSE3=y
-+CONFIG_CRC8=y
-+CONFIG_XZ_DEC=y
 +CONFIG_PRINTK_TIME=y
 +CONFIG_DYNAMIC_DEBUG_CORE=y
 +CONFIG_DEBUG_KERNEL=y
