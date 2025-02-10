@@ -21,7 +21,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 diff --git a/fs/binfmt_elf.c b/fs/binfmt_elf.c
 --- a/fs/binfmt_elf.c
 +++ b/fs/binfmt_elf.c
-@@ -1251,6 +1251,7 @@ static int load_elf_binary(struct linux_binprm *bprm)
+@@ -1257,6 +1257,7 @@ static int load_elf_binary(struct linux_binprm *bprm)
  		}
  		reloc_func_desc = interp_load_addr;
  
@@ -29,7 +29,7 @@ diff --git a/fs/binfmt_elf.c b/fs/binfmt_elf.c
  		fput(interpreter);
  
  		kfree(interp_elf_ex);
-@@ -1347,6 +1348,7 @@ static int load_elf_binary(struct linux_binprm *bprm)
+@@ -1353,6 +1354,7 @@ static int load_elf_binary(struct linux_binprm *bprm)
  	kfree(interp_elf_ex);
  	kfree(interp_elf_phdata);
  out_free_file:

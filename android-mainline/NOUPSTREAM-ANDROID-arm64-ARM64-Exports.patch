@@ -48,7 +48,7 @@ diff --git a/arch/arm64/include/asm/smp.h b/arch/arm64/include/asm/smp.h
 diff --git a/arch/arm64/kernel/cpufeature.c b/arch/arm64/kernel/cpufeature.c
 --- a/arch/arm64/kernel/cpufeature.c
 +++ b/arch/arm64/kernel/cpufeature.c
-@@ -1617,6 +1617,7 @@ const struct cpumask *system_32bit_el0_cpumask(void)
+@@ -1621,6 +1621,7 @@ const struct cpumask *system_32bit_el0_cpumask(void)
  
  	return cpu_possible_mask;
  }
@@ -88,7 +88,7 @@ diff --git a/arch/arm64/kernel/debug-monitors.c b/arch/arm64/kernel/debug-monito
 diff --git a/arch/arm64/kernel/process.c b/arch/arm64/kernel/process.c
 --- a/arch/arm64/kernel/process.c
 +++ b/arch/arm64/kernel/process.c
-@@ -248,6 +248,7 @@ void show_regs(struct pt_regs *regs)
+@@ -249,6 +249,7 @@ void show_regs(struct pt_regs *regs)
  	__show_regs(regs);
  	dump_backtrace(regs, NULL, KERN_DEFAULT);
  }
@@ -129,15 +129,15 @@ diff --git a/arch/arm64/kernel/smp.c b/arch/arm64/kernel/smp.c
 diff --git a/arch/arm64/kernel/stacktrace.c b/arch/arm64/kernel/stacktrace.c
 --- a/arch/arm64/kernel/stacktrace.c
 +++ b/arch/arm64/kernel/stacktrace.c
-@@ -293,6 +293,7 @@ noinline noinstr void arch_bpf_stack_walk(bool (*consume_entry)(void *cookie, u6
+@@ -428,6 +428,7 @@ noinline noinstr void arch_bpf_stack_walk(bool (*consume_entry)(void *cookie, u6
  
  	kunwind_stack_walk(arch_bpf_unwind_consume_entry, &data, current, NULL);
  }
 +EXPORT_SYMBOL_GPL(arch_stack_walk);
  
- static bool dump_backtrace_entry(void *arg, unsigned long where)
+ static const char *state_source_string(const struct kunwind_state *state)
  {
-@@ -320,6 +321,7 @@ void dump_backtrace(struct pt_regs *regs, struct task_struct *tsk,
+@@ -478,6 +479,7 @@ void dump_backtrace(struct pt_regs *regs, struct task_struct *tsk,
  
  	put_task_stack(tsk);
  }

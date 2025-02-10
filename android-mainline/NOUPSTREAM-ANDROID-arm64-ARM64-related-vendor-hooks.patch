@@ -54,10 +54,10 @@ diff --git a/arch/arm64/include/asm/processor.h b/arch/arm64/include/asm/process
  
  #include <vdso/processor.h>
  
-@@ -185,6 +186,7 @@ struct thread_struct {
- 	u64			svcr;
- 	u64			tpidr2_el0;
- 	u64			por_el0;
+@@ -192,6 +193,7 @@ struct thread_struct {
+ 	u64			gcs_base;
+ 	u64			gcs_size;
+ #endif
 +	ANDROID_VENDOR_DATA(1);
  };
  
@@ -74,9 +74,9 @@ diff --git a/arch/arm64/kernel/process.c b/arch/arm64/kernel/process.c
  
  #include <asm/alternative.h>
  #include <asm/arch_timer.h>
-@@ -584,6 +586,12 @@ struct task_struct *__switch_to(struct task_struct *prev,
- 	ptrauth_thread_switch_user(next);
+@@ -679,6 +681,12 @@ struct task_struct *__switch_to(struct task_struct *prev,
  	permission_overlay_switch(next);
+ 	gcs_thread_switch(next);
  
 +	/*
 +	 *  vendor hook is needed before the dsb(),
@@ -87,7 +87,7 @@ diff --git a/arch/arm64/kernel/process.c b/arch/arm64/kernel/process.c
  	/*
  	 * Complete any pending TLB or cache maintenance on this CPU in case
  	 * the thread migrates to a different CPU.
-@@ -602,6 +610,8 @@ struct task_struct *__switch_to(struct task_struct *prev,
+@@ -697,6 +705,8 @@ struct task_struct *__switch_to(struct task_struct *prev,
  	if (prev->thread.sctlr_user != next->thread.sctlr_user)
  		update_sctlr_el1(next->thread.sctlr_user);
  
