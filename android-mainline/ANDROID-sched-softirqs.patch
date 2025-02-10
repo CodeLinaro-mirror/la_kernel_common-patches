@@ -111,7 +111,7 @@ diff --git a/include/linux/interrupt.h b/include/linux/interrupt.h
  
  /* map softirq index to softirq name. update 'softirq_to_name' in
   * kernel/softirq.c when adding a new softirq.
-@@ -618,6 +635,10 @@ extern void raise_softirq(unsigned int nr);
+@@ -665,6 +682,10 @@ static inline unsigned int local_timers_pending(void)
  
  DECLARE_PER_CPU(struct task_struct *, ksoftirqd);
  
