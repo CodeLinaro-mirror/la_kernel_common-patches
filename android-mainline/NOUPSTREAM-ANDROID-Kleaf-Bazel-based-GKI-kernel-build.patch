@@ -22,11 +22,11 @@ Change-Id: I2f06b2b79dbcbf197cb23d68b3c2f6786191e19d
 Signed-off-by: Matthias Maennich <maennich@google.com>
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
- BUILD.bazel | 3017 +++++++++++++++++++++++++++++++++++++++++++++++++++
+ BUILD.bazel | 3027 +++++++++++++++++++++++++++++++++++++++++++++++++++
  Makefile    |    4 +
  abi.bzl     |  155 +++
  modules.bzl |  210 ++++
- 4 files changed, 3386 insertions(+)
+ 4 files changed, 3396 insertions(+)
  create mode 100644 BUILD.bazel
  create mode 100644 abi.bzl
  create mode 100644 modules.bzl
@@ -35,7 +35,7 @@ diff --git a/BUILD.bazel b/BUILD.bazel
 new file mode 100644
 --- /dev/null
 +++ b/BUILD.bazel
-@@ -0,0 +1,3017 @@
+@@ -0,0 +1,3027 @@
 +# SPDX-License-Identifier: GPL-2.0
 +# Copyright (C) 2021 The Android Open Source Project
 +
@@ -66,6 +66,7 @@ new file mode 100644
 +    "kernel_modules_install",
 +    "merge_kzip",
 +    "merged_kernel_uapi_headers",
++    "modinfo_summary_report",
 +)
 +load(":abi.bzl", "cc_binary_with_abi")
 +load(
@@ -1371,6 +1372,15 @@ new file mode 100644
 +    makefile = ":Makefile",
 +    post_defconfig_fragments = [":gki/x86_64/defconfig/allmodconfig"],
 +    visibility = ["//visibility:private"],
++)
++
++# tools/bazel build //common:allmodconfig_modinfo_summaries --allow_undeclared_modules
++modinfo_summary_report(
++    name = "allmodconfig_modinfo_summaries",
++    deps = [
++        ":kernel_aarch64_allmodconfig",
++        ":kernel_x86_64_allmodconfig",
++    ],
 +)
 +
 +# tools/bazel build --allow_undeclared_modules //common:kernel_arm_allmodconfig
