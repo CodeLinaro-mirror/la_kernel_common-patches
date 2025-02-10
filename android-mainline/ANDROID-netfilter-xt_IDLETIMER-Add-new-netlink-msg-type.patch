@@ -277,8 +277,8 @@ diff --git a/net/netfilter/xt_IDLETIMER.c b/net/netfilter/xt_IDLETIMER.c
 +	return NOTIFY_DONE;
  }
  
- static enum alarmtimer_restart idletimer_tg_alarmproc(struct alarm *alarm,
-@@ -158,17 +323,34 @@ static int idletimer_tg_create(struct idletimer_tg_info *info)
+ static void idletimer_tg_alarmproc(struct alarm *alarm, ktime_t now)
+@@ -156,17 +321,34 @@ static int idletimer_tg_create(struct idletimer_tg_info *info)
  
  	ret = sysfs_create_file(idletimer_tg_kobj, &info->timer->attr.attr);
  	if (ret < 0) {
@@ -316,7 +316,7 @@ diff --git a/net/netfilter/xt_IDLETIMER.c b/net/netfilter/xt_IDLETIMER.c
  	mod_timer(&info->timer->timer,
  		  msecs_to_jiffies(info->timeout * 1000) + jiffies);
  
-@@ -186,7 +368,7 @@ static int idletimer_tg_create_v1(struct idletimer_tg_info_v1 *info)
+@@ -184,7 +366,7 @@ static int idletimer_tg_create_v1(struct idletimer_tg_info_v1 *info)
  {
  	int ret;
  
@@ -325,7 +325,7 @@ diff --git a/net/netfilter/xt_IDLETIMER.c b/net/netfilter/xt_IDLETIMER.c
  	if (!info->timer) {
  		ret = -ENOMEM;
  		goto out;
-@@ -207,7 +389,7 @@ static int idletimer_tg_create_v1(struct idletimer_tg_info_v1 *info)
+@@ -205,7 +387,7 @@ static int idletimer_tg_create_v1(struct idletimer_tg_info_v1 *info)
  
  	ret = sysfs_create_file(idletimer_tg_kobj, &info->timer->attr.attr);
  	if (ret < 0) {
@@ -334,7 +334,7 @@ diff --git a/net/netfilter/xt_IDLETIMER.c b/net/netfilter/xt_IDLETIMER.c
  		goto out_free_attr;
  	}
  
-@@ -215,9 +397,25 @@ static int idletimer_tg_create_v1(struct idletimer_tg_info_v1 *info)
+@@ -213,9 +395,25 @@ static int idletimer_tg_create_v1(struct idletimer_tg_info_v1 *info)
  	kobject_uevent(idletimer_tg_kobj,KOBJ_ADD);
  
  	list_add(&info->timer->entry, &idletimer_tg_list);
@@ -361,7 +361,7 @@ diff --git a/net/netfilter/xt_IDLETIMER.c b/net/netfilter/xt_IDLETIMER.c
  
  	INIT_WORK(&info->timer->work, idletimer_tg_work);
  
-@@ -231,7 +429,7 @@ static int idletimer_tg_create_v1(struct idletimer_tg_info_v1 *info)
+@@ -229,7 +427,7 @@ static int idletimer_tg_create_v1(struct idletimer_tg_info_v1 *info)
  	} else {
  		timer_setup(&info->timer->timer, idletimer_tg_expired, 0);
  		mod_timer(&info->timer->timer,
@@ -370,7 +370,7 @@ diff --git a/net/netfilter/xt_IDLETIMER.c b/net/netfilter/xt_IDLETIMER.c
  	}
  
  	return 0;
-@@ -244,6 +442,41 @@ static int idletimer_tg_create_v1(struct idletimer_tg_info_v1 *info)
+@@ -242,6 +440,41 @@ static int idletimer_tg_create_v1(struct idletimer_tg_info_v1 *info)
  	return ret;
  }
  
@@ -412,7 +412,7 @@ diff --git a/net/netfilter/xt_IDLETIMER.c b/net/netfilter/xt_IDLETIMER.c
  /*
   * The actual xt_tables plugin.
   */
-@@ -251,12 +484,21 @@ static unsigned int idletimer_tg_target(struct sk_buff *skb,
+@@ -249,12 +482,21 @@ static unsigned int idletimer_tg_target(struct sk_buff *skb,
  					 const struct xt_action_param *par)
  {
  	const struct idletimer_tg_info *info = par->targinfo;
@@ -436,7 +436,7 @@ diff --git a/net/netfilter/xt_IDLETIMER.c b/net/netfilter/xt_IDLETIMER.c
  
  	return XT_CONTINUE;
  }
-@@ -268,6 +510,7 @@ static unsigned int idletimer_tg_target_v1(struct sk_buff *skb,
+@@ -266,6 +508,7 @@ static unsigned int idletimer_tg_target_v1(struct sk_buff *skb,
  					 const struct xt_action_param *par)
  {
  	const struct idletimer_tg_info_v1 *info = par->targinfo;
@@ -444,7 +444,7 @@ diff --git a/net/netfilter/xt_IDLETIMER.c b/net/netfilter/xt_IDLETIMER.c
  
  	pr_debug("resetting timer %s, timeout period %u\n",
  		 info->label, info->timeout);
-@@ -276,8 +519,16 @@ static unsigned int idletimer_tg_target_v1(struct sk_buff *skb,
+@@ -274,8 +517,16 @@ static unsigned int idletimer_tg_target_v1(struct sk_buff *skb,
  		ktime_t tout = ktime_set(info->timeout, 0);
  		alarm_start_relative(&info->timer->alarm, tout);
  	} else {
@@ -463,7 +463,7 @@ diff --git a/net/netfilter/xt_IDLETIMER.c b/net/netfilter/xt_IDLETIMER.c
  	}
  
  	return XT_CONTINUE;
-@@ -321,9 +572,7 @@ static int idletimer_tg_checkentry(const struct xt_tgchk_param *par)
+@@ -319,9 +570,7 @@ static int idletimer_tg_checkentry(const struct xt_tgchk_param *par)
  	info->timer = __idletimer_tg_find_by_label(info->label);
  	if (info->timer) {
  		info->timer->refcnt++;
@@ -474,7 +474,7 @@ diff --git a/net/netfilter/xt_IDLETIMER.c b/net/netfilter/xt_IDLETIMER.c
  		pr_debug("increased refcnt of timer %s to %u\n",
  			 info->label, info->timer->refcnt);
  	} else {
-@@ -346,9 +595,6 @@ static int idletimer_tg_checkentry_v1(const struct xt_tgchk_param *par)
+@@ -344,9 +593,6 @@ static int idletimer_tg_checkentry_v1(const struct xt_tgchk_param *par)
  
  	pr_debug("checkentry targinfo%s\n", info->label);
  
@@ -484,7 +484,7 @@ diff --git a/net/netfilter/xt_IDLETIMER.c b/net/netfilter/xt_IDLETIMER.c
  	ret = idletimer_tg_helper((struct idletimer_tg_info *)info);
  	if(ret < 0)
  	{
-@@ -361,6 +607,11 @@ static int idletimer_tg_checkentry_v1(const struct xt_tgchk_param *par)
+@@ -359,6 +605,11 @@ static int idletimer_tg_checkentry_v1(const struct xt_tgchk_param *par)
  		return -EINVAL;
  	}
  
@@ -496,7 +496,7 @@ diff --git a/net/netfilter/xt_IDLETIMER.c b/net/netfilter/xt_IDLETIMER.c
  	mutex_lock(&list_mutex);
  
  	info->timer = __idletimer_tg_find_by_label(info->label);
-@@ -383,8 +634,7 @@ static int idletimer_tg_checkentry_v1(const struct xt_tgchk_param *par)
+@@ -381,8 +632,7 @@ static int idletimer_tg_checkentry_v1(const struct xt_tgchk_param *par)
  				alarm_start_relative(&info->timer->alarm, tout);
  			}
  		} else {
@@ -506,7 +506,7 @@ diff --git a/net/netfilter/xt_IDLETIMER.c b/net/netfilter/xt_IDLETIMER.c
  		}
  		pr_debug("increased refcnt of timer %s to %u\n",
  			 info->label, info->timer->refcnt);
-@@ -414,8 +664,9 @@ static void idletimer_tg_destroy(const struct xt_tgdtor_param *par)
+@@ -412,8 +662,9 @@ static void idletimer_tg_destroy(const struct xt_tgdtor_param *par)
  
  		list_del(&info->timer->entry);
  		timer_shutdown_sync(&info->timer->timer);
@@ -517,7 +517,7 @@ diff --git a/net/netfilter/xt_IDLETIMER.c b/net/netfilter/xt_IDLETIMER.c
  		kfree(info->timer->attr.attr.name);
  		kfree(info->timer);
  	} else {
-@@ -443,8 +694,9 @@ static void idletimer_tg_destroy_v1(const struct xt_tgdtor_param *par)
+@@ -441,8 +692,9 @@ static void idletimer_tg_destroy_v1(const struct xt_tgdtor_param *par)
  		} else {
  			timer_shutdown_sync(&info->timer->timer);
  		}
@@ -528,7 +528,7 @@ diff --git a/net/netfilter/xt_IDLETIMER.c b/net/netfilter/xt_IDLETIMER.c
  		kfree(info->timer->attr.attr.name);
  		kfree(info->timer);
  	} else {
-@@ -561,3 +813,4 @@ MODULE_DESCRIPTION("Xtables: idle time monitor");
+@@ -559,3 +811,4 @@ MODULE_DESCRIPTION("Xtables: idle time monitor");
  MODULE_LICENSE("GPL v2");
  MODULE_ALIAS("ipt_IDLETIMER");
  MODULE_ALIAS("ip6t_IDLETIMER");

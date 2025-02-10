@@ -171,7 +171,7 @@ diff --git a/init/Kconfig.gki b/init/Kconfig.gki
 diff --git a/init/init_task.c b/init/init_task.c
 --- a/init/init_task.c
 +++ b/init/init_task.c
-@@ -226,6 +226,11 @@ struct task_struct init_task __aligned(L1_CACHE_BYTES) = {
+@@ -227,6 +227,11 @@ struct task_struct init_task __aligned(L1_CACHE_BYTES) = {
  };
  EXPORT_SYMBOL(init_task);
  
