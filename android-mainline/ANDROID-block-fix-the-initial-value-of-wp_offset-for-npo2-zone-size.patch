@@ -16,7 +16,7 @@ Signed-off-by: LongPing Wei <weilongping@oppo.com>
 diff --git a/block/blk-zoned.c b/block/blk-zoned.c
 --- a/block/blk-zoned.c
 +++ b/block/blk-zoned.c
-@@ -537,7 +537,7 @@ static struct blk_zone_wplug *disk_get_and_lock_zone_wplug(struct gendisk *disk,
+@@ -530,7 +530,7 @@ static struct blk_zone_wplug *disk_get_and_lock_zone_wplug(struct gendisk *disk,
  	spin_lock_init(&zwplug->lock);
  	zwplug->flags = 0;
  	zwplug->zone_no = zno;

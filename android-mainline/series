@@ -1,9 +1,9 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 3d1b536c13f7 Linux v6.12-405-g3d1b536c13f7
-# Matches android-mainline 6ab8cf3e119e ("ANDROID: microdroid: remove unneeded crypto and compression options")
-# Status: Untested
+# Applies onto upstream 8ffc7dbce2d5 Linux v6.12-619-g8ffc7dbce2d5
+# Matches android-mainline 27cceb6d0476 ("Merge 8ffc7dbce2d5 ("Merge tag 'selinux-pr-20241112' of git://git.kernel.org/pub/scm/linux/kernel/git/pcmoore/selinux") into android-mainline")
+# Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch
@@ -42,13 +42,13 @@ FROMLIST-selftests-futex-Order-calls-in-futex_requeue.patch
 FROMGIT-Bluetooth-Fix-type-of-len-in-rfcomm_sock_getsockopt-_old.patch
 FROMLIST-kbuild-Move-Wenum-enum-conversion-to-W-2.patch
 FROMGIT-regmap-kunit-Fix-repeated-test-param.patch
-FROMGIT-block-add-partition-uuid-into-uevent-as-PARTUUID.patch
 FROMGIT-wifi-nl80211-fix-bounds-checker-error-in-nl80211_parse_sched_scan.patch
 FROMGIT-selftests-memfd-run-sysctl-tests-when-PID-namespace-support-is-enabled.patch
 FROMGIT-kheaders-rename-the-cpio_dir-variable-to-tmpdir.patch
 FROMGIT-kheaders-prevent-find-from-seeing-perl-temp-files.patch
 FROMGIT-kheaders-use-tar-instead-of-cpio-for-copying-files.patch
 FROMGIT-kbuild-rust-add-PROCMACROLDFLAGS.patch
+UPSTREAM-mq-deadline-don-t-call-req_get_ioprio-from-the-I-O-completion-handler.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 ANDROID-binder-fold-common-setup-of-node_prio.patch
@@ -92,7 +92,6 @@ ANDROID-mm-cma-retry-allocations-in-cma_alloc.patch
 ANDROID-mm-lru_cache_disable-skips-lru-cache-drainnig.patch
 ANDROID-arm64-mm-Add-command-line-option-to-make-ZONE_DMA32-empty.patch
 _____ANNOTATION-security-changes_____.patch
-ANDROID-selinux-modify-RTM_GETLINK-permission.patch
 _____ANNOTATION-dma-buf-changes_____.patch
 ANDROID-dma-buf-Add-support-for-partial-cache-maintenance.patch
 ANDROID-dma-buf-Add-support-for-mapping-buffers-with-DMA-attributes.patch
