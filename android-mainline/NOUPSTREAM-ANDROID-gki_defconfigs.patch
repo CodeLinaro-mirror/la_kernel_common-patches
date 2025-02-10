@@ -25,15 +25,15 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  arch/arm64/configs/crashdump_defconfig  |  79 +++
  arch/arm64/configs/db845c_gki.fragment  | 355 +++++++++++
  arch/arm64/configs/gki_defconfig        | 760 ++++++++++++++++++++++++
- arch/arm64/configs/microdroid_defconfig | 203 +++++++
+ arch/arm64/configs/microdroid_defconfig | 178 ++++++
  arch/arm64/configs/rockpi4_gki.fragment |  80 +++
  arch/x86/configs/crashdump_defconfig    |  83 +++
  arch/x86/configs/gki_defconfig          | 698 ++++++++++++++++++++++
- arch/x86/configs/microdroid_defconfig   | 272 +++++++++
+ arch/x86/configs/microdroid_defconfig   | 246 ++++++++
  gki/aarch64/defconfig/allmodconfig      |  10 +
  gki/arm/defconfig/allmodconfig          |  11 +
  gki/x86_64/defconfig/allmodconfig       |  11 +
- 12 files changed, 2697 insertions(+)
+ 12 files changed, 2646 insertions(+)
  create mode 100644 arch/arm64/configs/amlogic_gki.fragment
  create mode 100644 arch/arm64/configs/crashdump_defconfig
  create mode 100644 arch/arm64/configs/db845c_gki.fragment
@@ -1400,7 +1400,7 @@ diff --git a/arch/arm64/configs/microdroid_defconfig b/arch/arm64/configs/microd
 new file mode 100644
 --- /dev/null
 +++ b/arch/arm64/configs/microdroid_defconfig
-@@ -0,0 +1,203 @@
+@@ -0,0 +1,178 @@
 +CONFIG_AUDIT=y
 +CONFIG_NO_HZ=y
 +CONFIG_HIGH_RES_TIMERS=y
@@ -1461,33 +1461,8 @@ new file mode 100644
 +CONFIG_USERFAULTFD=y
 +CONFIG_LRU_GEN=y
 +CONFIG_NET=y
-+CONFIG_PACKET=y
 +CONFIG_UNIX=y
-+CONFIG_XFRM_USER=y
-+CONFIG_XFRM_INTERFACE=y
-+CONFIG_XFRM_MIGRATE=y
-+CONFIG_XFRM_STATISTICS=y
-+CONFIG_NET_KEY=y
 +CONFIG_INET=y
-+CONFIG_IP_MULTICAST=y
-+CONFIG_IP_ADVANCED_ROUTER=y
-+CONFIG_IP_MULTIPLE_TABLES=y
-+CONFIG_NET_IPIP=y
-+CONFIG_NET_IPGRE_DEMUX=y
-+CONFIG_NET_IPGRE=y
-+CONFIG_NET_IPVTI=y
-+CONFIG_INET_ESP=y
-+CONFIG_INET_UDP_DIAG=y
-+CONFIG_INET_DIAG_DESTROY=y
-+CONFIG_IPV6_ROUTER_PREF=y
-+CONFIG_IPV6_ROUTE_INFO=y
-+CONFIG_IPV6_OPTIMISTIC_DAD=y
-+CONFIG_INET6_ESP=y
-+CONFIG_INET6_IPCOMP=y
-+CONFIG_IPV6_MIP6=y
-+CONFIG_IPV6_VTI=y
-+CONFIG_IPV6_GRE=y
-+CONFIG_IPV6_MULTIPLE_TABLES=y
 +CONFIG_VSOCKETS=y
 +CONFIG_VIRTIO_VSOCKETS=y
 +# CONFIG_WIRELESS is not set
@@ -2484,7 +2459,7 @@ diff --git a/arch/x86/configs/microdroid_defconfig b/arch/x86/configs/microdroid
 new file mode 100644
 --- /dev/null
 +++ b/arch/x86/configs/microdroid_defconfig
-@@ -0,0 +1,272 @@
+@@ -0,0 +1,246 @@
 +CONFIG_KERNEL_LZ4=y
 +CONFIG_AUDIT=y
 +CONFIG_NO_HZ=y
@@ -2562,36 +2537,10 @@ new file mode 100644
 +CONFIG_DAMON_PADDR=y
 +CONFIG_DAMON_RECLAIM=y
 +CONFIG_NET=y
-+CONFIG_PACKET=y
 +CONFIG_UNIX=y
-+CONFIG_XFRM_USER=y
-+CONFIG_XFRM_INTERFACE=y
-+CONFIG_XFRM_MIGRATE=y
-+CONFIG_XFRM_STATISTICS=y
-+CONFIG_NET_KEY=y
 +CONFIG_INET=y
-+CONFIG_IP_MULTICAST=y
-+CONFIG_IP_ADVANCED_ROUTER=y
-+CONFIG_IP_MULTIPLE_TABLES=y
-+CONFIG_NET_IPIP=y
-+CONFIG_NET_IPGRE_DEMUX=y
-+CONFIG_NET_IPGRE=y
-+CONFIG_NET_IPVTI=y
-+CONFIG_INET_ESP=y
-+CONFIG_INET_UDP_DIAG=y
-+CONFIG_INET_DIAG_DESTROY=y
-+CONFIG_IPV6_ROUTER_PREF=y
-+CONFIG_IPV6_ROUTE_INFO=y
-+CONFIG_IPV6_OPTIMISTIC_DAD=y
-+CONFIG_INET6_ESP=y
-+CONFIG_INET6_IPCOMP=y
-+CONFIG_IPV6_MIP6=y
-+CONFIG_IPV6_VTI=y
-+CONFIG_IPV6_GRE=y
-+CONFIG_IPV6_MULTIPLE_TABLES=y
 +CONFIG_VSOCKETS=y
 +CONFIG_VIRTIO_VSOCKETS=y
-+CONFIG_CGROUP_NET_PRIO=y
 +# CONFIG_WIRELESS is not set
 +CONFIG_PCI=y
 +CONFIG_PCIEPORTBUS=y

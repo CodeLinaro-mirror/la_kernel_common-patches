@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream ad52c55e1d3a Linux v6.12-1170-gad52c55e1d3a
-# Matches android-mainline 0fbb7ca1a0e0 ("ANDROID: selftests: Disable mremap vDSO test")
+# Applies onto upstream fb1dd1403c7b Linux v6.12-1544-gfb1dd1403c7b
+# Matches android-mainline d9c1ec8e2c93 ("Merge fb1dd1403c7b ("Merge tag 'core-debugobjects-2024-11-18' of git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -36,7 +36,6 @@ FROMLIST-selftests-timers-Guard-LONG_MAX-LONG_MIN-defines.patch
 FIXME-android_rvh_update_thermal_stats-is-no-longer-used.patch
 TODO-BACKPORT-scsi-ufs-core-Add-fill_crypto_prdt-variant-op.patch
 FROMLIST-sched-fix-include-for-task_cpu_possible.patch
-FROMGIT-objtool-Also-include-tools-include-uapi.patch
 ANDROID-Allow-MODVERSIONS-Rust-with-no-symbol-export.patch
 FROMLIST-selftests-futex-Order-calls-in-futex_requeue.patch
 FROMGIT-Bluetooth-Fix-type-of-len-in-rfcomm_sock_getsockopt-_old.patch
@@ -189,6 +188,7 @@ ANDROID-Force-FRAME_WARN-to-2048-for-32-bit-allmod-allyes-builds.patch
 ANDROID-adjust-version-numbers-for-RUST-KASAN.patch
 ANDROID-adjust-version-numbers-to-allow-CFI-with-KASAN-GCOV.patch
 REVISIT-ANDROID-Revert-Revert-tty-serial-samsung_tty-build-it-for-any-platform.patch
+ANDROID-fix-kernelci-build-break-due-to-GCC-plugin-issue.patch
 NOUPSTREAM-ANDROID-Re-enable-menus-hidden-by-disabling-MEDIA_SUPPORT_FILTER.patch
 NOUPSTREAM-ANDROID-init-GKI-add-GKI_HACKS_TO_FIX.patch
 NOUPSTREAM-ANDROID-kbuild-Copy-out-of-tree-kernel-headers-to-INSTALL_HDR_PATH.patch

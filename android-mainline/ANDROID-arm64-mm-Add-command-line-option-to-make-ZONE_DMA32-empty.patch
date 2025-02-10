@@ -136,7 +136,7 @@ diff --git a/arch/x86/mm/init.c b/arch/x86/mm/init.c
  /*
   * Pages returned are already directly mapped.
   *
-@@ -997,7 +1003,7 @@ void __init zone_sizes_init(void)
+@@ -1002,7 +1008,7 @@ void __init zone_sizes_init(void)
  	max_zone_pfns[ZONE_DMA]		= min(MAX_DMA_PFN, max_low_pfn);
  #endif
  #ifdef CONFIG_ZONE_DMA32
@@ -145,7 +145,7 @@ diff --git a/arch/x86/mm/init.c b/arch/x86/mm/init.c
  #endif
  	max_zone_pfns[ZONE_NORMAL]	= max_low_pfn;
  #ifdef CONFIG_HIGHMEM
-@@ -1007,6 +1013,18 @@ void __init zone_sizes_init(void)
+@@ -1012,6 +1018,18 @@ void __init zone_sizes_init(void)
  	free_area_init(max_zone_pfns);
  }
  

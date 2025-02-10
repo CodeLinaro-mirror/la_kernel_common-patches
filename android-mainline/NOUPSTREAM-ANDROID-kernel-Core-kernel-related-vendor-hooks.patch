@@ -498,7 +498,7 @@ diff --git a/kernel/printk/printk.c b/kernel/printk/printk.c
  
  #include "printk_ringbuffer.h"
  #include "console_cmdline.h"
-@@ -665,10 +667,14 @@ static ssize_t info_print_ext_header(char *buf, size_t size,
+@@ -666,10 +668,14 @@ static ssize_t info_print_ext_header(char *buf, size_t size,
  	u64 ts_usec = info->ts_nsec;
  	char caller[20];
  #ifdef CONFIG_PRINTK_CALLER
@@ -515,7 +515,7 @@ diff --git a/kernel/printk/printk.c b/kernel/printk/printk.c
  #else
  	caller[0] = '\0';
  #endif
-@@ -1367,9 +1373,12 @@ static size_t print_time(u64 ts, char *buf)
+@@ -1368,9 +1374,12 @@ static size_t print_time(u64 ts, char *buf)
  static size_t print_caller(u32 id, char *buf)
  {
  	char caller[12];
@@ -530,7 +530,7 @@ diff --git a/kernel/printk/printk.c b/kernel/printk/printk.c
  	return sprintf(buf, "[%6s]", caller);
  }
  #else
-@@ -2138,6 +2147,12 @@ static inline void printk_delay(int level)
+@@ -2139,6 +2148,12 @@ static inline void printk_delay(int level)
  
  static inline u32 printk_caller_id(void)
  {
@@ -543,7 +543,7 @@ diff --git a/kernel/printk/printk.c b/kernel/printk/printk.c
  	return in_task() ? task_pid_nr(current) :
  		0x80000000 + smp_processor_id();
  }
-@@ -2775,6 +2790,12 @@ void resume_console(void)
+@@ -2776,6 +2791,12 @@ void resume_console(void)
   */
  static int console_cpu_notify(unsigned int cpu)
  {
@@ -566,7 +566,7 @@ diff --git a/kernel/sched/vendor_hooks.c b/kernel/sched/vendor_hooks.c
 -EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_update_cpus_allowed);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_build_sched_domains);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_check_preempt_tick);
- EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_check_preempt_wakeup_ignore);
+ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_sched_balance_rt);
 diff --git a/kernel/sys.c b/kernel/sys.c
 --- a/kernel/sys.c
 +++ b/kernel/sys.c
@@ -598,7 +598,7 @@ diff --git a/kernel/time/sched_clock.c b/kernel/time/sched_clock.c
  
  #include "timekeeping.h"
  
-@@ -279,6 +280,7 @@ int sched_clock_suspend(void)
+@@ -293,6 +294,7 @@ int sched_clock_suspend(void)
  	update_sched_clock();
  	hrtimer_cancel(&sched_clock_timer);
  	rd->read_sched_clock = suspended_sched_clock_read;
@@ -606,7 +606,7 @@ diff --git a/kernel/time/sched_clock.c b/kernel/time/sched_clock.c
  
  	return 0;
  }
-@@ -290,6 +292,7 @@ void sched_clock_resume(void)
+@@ -304,6 +306,7 @@ void sched_clock_resume(void)
  	rd->epoch_cyc = cd.actual_read_sched_clock();
  	hrtimer_start(&sched_clock_timer, cd.wrap_kt, HRTIMER_MODE_REL_HARD);
  	rd->read_sched_clock = cd.actual_read_sched_clock;
