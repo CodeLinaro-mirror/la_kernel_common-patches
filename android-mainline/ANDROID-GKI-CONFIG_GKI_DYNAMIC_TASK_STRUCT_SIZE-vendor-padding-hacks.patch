@@ -186,7 +186,7 @@ diff --git a/init/init_task.c b/init/init_task.c
 diff --git a/init/main.c b/init/main.c
 --- a/init/main.c
 +++ b/init/main.c
-@@ -899,6 +899,31 @@ static void __init early_numa_node_init(void)
+@@ -896,6 +896,31 @@ static void __init early_numa_node_init(void)
  #endif
  }
  
@@ -218,7 +218,7 @@ diff --git a/init/main.c b/init/main.c
  asmlinkage __visible __init __no_sanitize_address __noreturn __no_stack_protector
  void start_kernel(void)
  {
-@@ -922,6 +947,9 @@ void start_kernel(void)
+@@ -919,6 +944,9 @@ void start_kernel(void)
  	boot_cpu_init();
  	page_address_init();
  	pr_notice("%s", linux_banner);

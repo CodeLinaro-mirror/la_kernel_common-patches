@@ -183,7 +183,7 @@ diff --git a/include/linux/sched.h b/include/linux/sched.h
  #include <asm/kmap_size.h>
  
  /* task_struct member predeclarations (sorted alphabetically): */
-@@ -1566,6 +1567,8 @@ struct task_struct {
+@@ -1567,6 +1568,8 @@ struct task_struct {
  	struct callback_head		mce_kill_me;
  	int				mce_count;
  #endif
@@ -748,7 +748,7 @@ diff --git a/kernel/sched/cputime.c b/kernel/sched/cputime.c
 diff --git a/kernel/sched/ext.c b/kernel/sched/ext.c
 --- a/kernel/sched/ext.c
 +++ b/kernel/sched/ext.c
-@@ -1003,6 +1003,7 @@ static struct kobject *scx_root_kobj;
+@@ -1016,6 +1016,7 @@ static struct kobject *scx_root_kobj;
  
  #define CREATE_TRACE_POINTS
  #include <trace/events/sched_ext.h>

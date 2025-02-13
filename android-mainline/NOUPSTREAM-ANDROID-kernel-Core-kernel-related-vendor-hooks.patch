@@ -515,7 +515,7 @@ diff --git a/kernel/printk/printk.c b/kernel/printk/printk.c
  #else
  	caller[0] = '\0';
  #endif
-@@ -1368,9 +1374,12 @@ static size_t print_time(u64 ts, char *buf)
+@@ -1386,9 +1392,12 @@ static size_t print_time(u64 ts, char *buf)
  static size_t print_caller(u32 id, char *buf)
  {
  	char caller[12];
@@ -530,7 +530,7 @@ diff --git a/kernel/printk/printk.c b/kernel/printk/printk.c
  	return sprintf(buf, "[%6s]", caller);
  }
  #else
-@@ -2139,6 +2148,12 @@ static inline void printk_delay(int level)
+@@ -2157,6 +2166,12 @@ static inline void printk_delay(int level)
  
  static inline u32 printk_caller_id(void)
  {
@@ -543,7 +543,7 @@ diff --git a/kernel/printk/printk.c b/kernel/printk/printk.c
  	return in_task() ? task_pid_nr(current) :
  		0x80000000 + smp_processor_id();
  }
-@@ -2776,6 +2791,12 @@ void resume_console(void)
+@@ -2800,6 +2815,12 @@ void resume_console(void)
   */
  static int console_cpu_notify(unsigned int cpu)
  {
@@ -690,7 +690,7 @@ diff --git a/kernel/workqueue.c b/kernel/workqueue.c
  enum worker_pool_flags {
  	/*
  	 * worker_pool flags
-@@ -7570,6 +7574,7 @@ static void wq_watchdog_timer_fn(struct timer_list *unused)
+@@ -7584,6 +7588,7 @@ static void wq_watchdog_timer_fn(struct timer_list *unused)
  			pr_cont_pool_info(pool);
  			pr_cont(" stuck for %us!\n",
  				jiffies_to_msecs(now - pool_ts) / 1000);
