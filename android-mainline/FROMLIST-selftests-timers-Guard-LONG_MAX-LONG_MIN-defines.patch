@@ -35,7 +35,7 @@ Signed-off-by: Edward Liaw <edliaw@google.com>
 diff --git a/tools/testing/selftests/timers/valid-adjtimex.c b/tools/testing/selftests/timers/valid-adjtimex.c
 --- a/tools/testing/selftests/timers/valid-adjtimex.c
 +++ b/tools/testing/selftests/timers/valid-adjtimex.c
-@@ -102,8 +102,12 @@ long outofrange_freq[NUM_FREQ_OUTOFRANGE] = {
+@@ -100,8 +100,12 @@ long outofrange_freq[NUM_FREQ_OUTOFRANGE] = {
  	 1000 * SHIFTED_PPM,
  };
  

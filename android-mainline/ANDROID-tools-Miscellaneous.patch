@@ -870,7 +870,7 @@ diff --git a/tools/testing/selftests/net/psock_tpacket.c b/tools/testing/selftes
 diff --git a/tools/testing/selftests/rtc/rtctest.c b/tools/testing/selftests/rtc/rtctest.c
 --- a/tools/testing/selftests/rtc/rtctest.c
 +++ b/tools/testing/selftests/rtc/rtctest.c
-@@ -122,6 +122,7 @@ TEST_F_TIMEOUT(rtc, date_read_loop, READ_LOOP_DURATION_SEC + 2) {
+@@ -146,6 +146,7 @@ TEST_F_TIMEOUT(rtc, date_read_loop, READ_LOOP_DURATION_SEC + 2) {
  	TH_LOG("Performed %ld RTC time reads.", iter_count);
  }
  
@@ -878,7 +878,7 @@ diff --git a/tools/testing/selftests/rtc/rtctest.c b/tools/testing/selftests/rtc
  TEST_F_TIMEOUT(rtc, uie_read, NUM_UIE + 2) {
  	int i, rc, irq = 0;
  	unsigned long data;
-@@ -409,6 +410,7 @@ TEST_F_TIMEOUT(rtc, alarm_wkalm_set_minute, 65) {
+@@ -473,6 +474,7 @@ TEST_F_TIMEOUT(rtc, alarm_wkalm_set_minute, 65) {
  	new = timegm((struct tm *)&tm);
  	ASSERT_EQ(new, secs);
  }
@@ -889,7 +889,7 @@ diff --git a/tools/testing/selftests/rtc/rtctest.c b/tools/testing/selftests/rtc
 diff --git a/tools/testing/selftests/timers/posix_timers.c b/tools/testing/selftests/timers/posix_timers.c
 --- a/tools/testing/selftests/timers/posix_timers.c
 +++ b/tools/testing/selftests/timers/posix_timers.c
-@@ -603,7 +603,7 @@ static void check_overrun(int which, const char *name)
+@@ -602,7 +602,7 @@ static void check_overrun(int which, const char *name)
  int main(int argc, char **argv)
  {
  	ksft_print_header();
@@ -898,7 +898,7 @@ diff --git a/tools/testing/selftests/timers/posix_timers.c b/tools/testing/selft
  
  	ksft_print_msg("Testing posix timers. False negative may happen on CPU execution \n");
  	ksft_print_msg("based timers if other threads run on the CPU...\n");
-@@ -625,10 +625,13 @@ int main(int argc, char **argv)
+@@ -624,10 +624,13 @@ int main(int argc, char **argv)
  	check_timer_create(CLOCK_PROCESS_CPUTIME_ID, "CLOCK_PROCESS_CPUTIME_ID");
  	check_timer_distribution();
  

@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream f89a687aaeae Linux v6.12-1923-gf89a687aaeae
-# Matches android-mainline 984581c60b6c ("ANDROID: tests: Add new header library for timer tests")
+# Applies onto upstream 856385e0c56e Linux v6.12-1947-g856385e0c56e
+# Matches android-mainline 92fe32388c25 ("Merge 856385e0c56e ("Merge tag 'linux_kselftest-next-6.13-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/shuah/linux-kselftest") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
