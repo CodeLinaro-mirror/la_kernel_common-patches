@@ -22,11 +22,11 @@ Change-Id: I2f06b2b79dbcbf197cb23d68b3c2f6786191e19d
 Signed-off-by: Matthias Maennich <maennich@google.com>
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
- BUILD.bazel | 3038 +++++++++++++++++++++++++++++++++++++++++++++++++++
+ BUILD.bazel | 3079 +++++++++++++++++++++++++++++++++++++++++++++++++++
  Makefile    |    4 +
  abi.bzl     |  155 +++
  modules.bzl |  210 ++++
- 4 files changed, 3407 insertions(+)
+ 4 files changed, 3448 insertions(+)
  create mode 100644 BUILD.bazel
  create mode 100644 abi.bzl
  create mode 100644 modules.bzl
@@ -35,7 +35,7 @@ diff --git a/BUILD.bazel b/BUILD.bazel
 new file mode 100644
 --- /dev/null
 +++ b/BUILD.bazel
-@@ -0,0 +1,3038 @@
+@@ -0,0 +1,3079 @@
 +# SPDX-License-Identifier: GPL-2.0
 +# Copyright (C) 2021 The Android Open Source Project
 +
@@ -2278,7 +2278,10 @@ new file mode 100644
 +    path_prefix = _KSELFTEST_DIR,
 +    target_compatible_with = ["@platforms//os:android"],
 +    visibility = ["//visibility:private"],
-+    deps = [":kselftest_headers_lib"],
++    deps = [
++        ":kselftest_headers_lib",
++        ":kselftest_timers_common_hdrs",
++    ],
 +)
 +
 +cc_binary_with_abi(
@@ -2288,7 +2291,10 @@ new file mode 100644
 +    path_prefix = _KSELFTEST_DIR,
 +    target_compatible_with = ["@platforms//os:android"],
 +    visibility = ["//visibility:private"],
-+    deps = [":kselftest_headers_lib"],
++    deps = [
++        ":kselftest_headers_lib",
++        ":kselftest_timers_common_hdrs",
++    ],
 +)
 +
 +cc_binary_with_abi(
@@ -2338,7 +2344,10 @@ new file mode 100644
 +    path_prefix = _KSELFTEST_DIR,
 +    target_compatible_with = ["@platforms//os:android"],
 +    visibility = ["//visibility:private"],
-+    deps = [":kselftest_headers_lib"],
++    deps = [
++        ":kselftest_headers_lib",
++        ":kselftest_timers_common_hdrs",
++    ],
 +)
 +
 +cc_binary_with_abi(
@@ -2348,7 +2357,10 @@ new file mode 100644
 +    path_prefix = _KSELFTEST_DIR,
 +    target_compatible_with = ["@platforms//os:android"],
 +    visibility = ["//visibility:private"],
-+    deps = [":kselftest_headers_lib"],
++    deps = [
++        ":kselftest_headers_lib",
++        ":kselftest_timers_common_hdrs",
++    ],
 +)
 +
 +cc_binary_with_abi(
@@ -2369,7 +2381,20 @@ new file mode 100644
 +    path_prefix = _KSELFTEST_DIR,
 +    target_compatible_with = ["@platforms//os:android"],
 +    visibility = ["//visibility:private"],
-+    deps = [":kselftest_headers_lib"],
++    deps = [
++        ":kselftest_headers_lib",
++        ":kselftest_timers_common_hdrs",
++    ],
++)
++
++cc_library(
++    name = "kselftest_timers_common_hdrs",
++    hdrs = [
++        "include/vdso/time64.h",
++    ],
++    copts = _KSELFTEST_COPTS,
++    includes = ["."],
++    visibility = ["//visibility:private"],
 +)
 +
 +cc_binary_with_abi(
@@ -2380,7 +2405,10 @@ new file mode 100644
 +    path_prefix = _KSELFTEST_DIR,
 +    target_compatible_with = ["@platforms//os:android"],
 +    visibility = ["//visibility:private"],
-+    deps = [":kselftest_headers_lib"],
++    deps = [
++        ":kselftest_headers_lib",
++        ":kselftest_timers_common_hdrs",
++    ],
 +)
 +
 +cc_binary_with_abi(
@@ -2390,7 +2418,10 @@ new file mode 100644
 +    path_prefix = _KSELFTEST_DIR,
 +    target_compatible_with = ["@platforms//os:android"],
 +    visibility = ["//visibility:private"],
-+    deps = [":kselftest_headers_lib"],
++    deps = [
++        ":kselftest_headers_lib",
++        ":kselftest_timers_common_hdrs",
++    ],
 +)
 +
 +cc_binary_with_abi(
@@ -2401,7 +2432,10 @@ new file mode 100644
 +    path_prefix = _KSELFTEST_DIR,
 +    target_compatible_with = ["@platforms//os:android"],
 +    visibility = ["//visibility:private"],
-+    deps = [":kselftest_headers_lib"],
++    deps = [
++        ":kselftest_headers_lib",
++        ":kselftest_timers_common_hdrs",
++    ],
 +)
 +
 +cc_binary_with_abi(
@@ -2413,6 +2447,7 @@ new file mode 100644
 +    visibility = ["//visibility:private"],
 +    deps = [
 +        ":kselftest_headers_lib",
++        ":kselftest_timers_common_hdrs",
 +        ":kselftest_timers_inconsistency_check",
 +        ":kselftest_timers_nanosleep",
 +        ":kselftest_timers_nsleep_lat",
@@ -2436,7 +2471,10 @@ new file mode 100644
 +    path_prefix = _KSELFTEST_DIR,
 +    target_compatible_with = ["@platforms//os:android"],
 +    visibility = ["//visibility:private"],
-+    deps = [":kselftest_headers_lib"],
++    deps = [
++        ":kselftest_headers_lib",
++        ":kselftest_timers_common_hdrs",
++    ],
 +)
 +
 +cc_binary_with_abi(
@@ -2479,7 +2517,10 @@ new file mode 100644
 +    path_prefix = _KSELFTEST_DIR,
 +    target_compatible_with = ["@platforms//os:android"],
 +    visibility = ["//visibility:private"],
-+    deps = [":kselftest_headers_lib"],
++    deps = [
++        ":kselftest_headers_lib",
++        ":kselftest_timers_common_hdrs",
++    ],
 +)
 +
 +cc_binary_with_abi(
