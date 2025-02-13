@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 06e47dce8fc3 Linux v6.12-3646-g06e47dce8fc3
-# Matches android-mainline 19bbd01aa48d ("Merge 06e47dce8fc3 ("Merge tag 'soc-defconfig-6.13' of git://git.kernel.org/pub/scm/linux/kernel/git/soc/soc") into android-mainline")
+# Matches android-mainline 610f86469e66 ("ANDROID: fuse: Add flag for Android passthrough support")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -128,7 +128,7 @@ ANDROID-dm-add-dm-default-key-target-for-metadata-encryption.patch
 ANDROID-dm-dm-user-New-target-that-proxies-BIOs-to-userspace.patch
 ANDROID-dm-add-support-for-passing-through-derive_sw_secret.patch
 _____ANNOTATION-filesystem-changes_____.patch
-ANDROID-fuse-Leftover-changes-from-latest-upstream-effort.patch
+ANDROID-fuse-Add-additional-support-for-FUSE.patch
 ANDROID-overlayfs-override_creds-off-option-bypass-creator_cred.patch
 _____ANNOTATION-Incremental-filesystem_____.patch
 ANDROID-Initial-commit-of-Incremental-FS.patch

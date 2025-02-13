@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Daniel Rosenberg <drosen@google.com>
 Date: Mon, 1 Jul 2024 15:18:20 -0700
-Subject: ANDROID: fuse: Leftover changes from latest upstream effort
+Subject: ANDROID: fuse: Add additional support for FUSE
 
 Android already restricts this to Media Provider, and we'd prefer not to
 elevate Media Provider's permissions unless absolutely necessary.
@@ -11,18 +11,33 @@ Bug: 333497409
 Test: Can Open File in Passthrough Mode
 Signed-off-by: Daniel Rosenberg <drosen@google.com>
 ---
- fs/fuse/dev.c                    |  9 ++++++
- fs/fuse/dir.c                    | 50 ++++++++++++++++++++++++++++++++
- fs/fuse/fuse_i.h                 |  6 ++++
- fs/fuse/inode.c                  |  7 +----
- fs/fuse/iomode.c                 |  7 ++++-
- fs/fuse/passthrough.c            | 23 +++++++++++++--
- fs/notify/inotify/inotify_user.c | 22 ++++++++++++--
- include/linux/dcache.h           |  3 +-
- include/linux/fsnotify.h         | 25 ++++++++++++++++
- include/uapi/linux/fuse.h        |  1 +
- 10 files changed, 141 insertions(+), 12 deletions(-)
+ Documentation/ABI/testing/sysfs-fs-fuse |  7 ++++
+ fs/fuse/dev.c                           |  9 +++++
+ fs/fuse/dir.c                           | 50 +++++++++++++++++++++++++
+ fs/fuse/file.c                          |  9 +++++
+ fs/fuse/fuse_i.h                        | 11 +++++-
+ fs/fuse/inode.c                         | 42 ++++++++++++++++++---
+ fs/fuse/iomode.c                        | 48 +++++++++++++++++++++---
+ fs/fuse/passthrough.c                   | 32 +++++++++++++++-
+ fs/notify/inotify/inotify_user.c        | 22 ++++++++++-
+ include/linux/dcache.h                  |  3 +-
+ include/linux/fsnotify.h                | 25 +++++++++++++
+ include/uapi/linux/fuse.h               |  1 +
+ 12 files changed, 241 insertions(+), 18 deletions(-)
+ create mode 100644 Documentation/ABI/testing/sysfs-fs-fuse
 
+diff --git a/Documentation/ABI/testing/sysfs-fs-fuse b/Documentation/ABI/testing/sysfs-fs-fuse
+new file mode 100644
+--- /dev/null
++++ b/Documentation/ABI/testing/sysfs-fs-fuse
+@@ -0,0 +1,7 @@
++What:		/sys/fs/fuse/features/fuse_passthrough
++Date:		February 2025
++Contact:	Daniel Rosenberg <drosen@google.com>
++Description:
++		Read-only file that contains the word 'supported' if fuse
++		passthrough with Android modifications is supported, does not
++		exist otherwise
 diff --git a/fs/fuse/dev.c b/fs/fuse/dev.c
 --- a/fs/fuse/dev.c
 +++ b/fs/fuse/dev.c
@@ -116,10 +131,57 @@ diff --git a/fs/fuse/dir.c b/fs/fuse/dir.c
  };
  
  const struct dentry_operations fuse_root_dentry_operations = {
+diff --git a/fs/fuse/file.c b/fs/fuse/file.c
+--- a/fs/fuse/file.c
++++ b/fs/fuse/file.c
+@@ -2557,8 +2557,16 @@ static int fuse_file_mmap(struct file *file, struct vm_area_struct *vma)
+ 	 */
+ 	if (fuse_file_passthrough(ff))
+ 		return fuse_passthrough_mmap(file, vma);
++	/*
++	 * Old Android passthrough did not handle this case, but did allow the mmap to continue.
++	 * This will not cleanly handle the case of a shared mmap across passthrough and
++	 * nonpassthrough at the same time, although shared mmap through cache and file io through
++	 * the lower filesystem should work as expected, at a performance penalty.
++	 */
++#if 0
+ 	else if (fuse_inode_backing(get_fuse_inode(inode)))
+ 		return -ENODEV;
++#endif
+ 
+ 	/*
+ 	 * FOPEN_DIRECT_IO handling is special compared to O_DIRECT,
+@@ -3354,6 +3362,7 @@ void fuse_init_file_inode(struct inode *inode, unsigned int flags)
+ 	INIT_LIST_HEAD(&fi->queued_writes);
+ 	fi->writectr = 0;
+ 	fi->iocachectr = 0;
++	fi->iopassctr = 0;
+ 	init_waitqueue_head(&fi->page_waitq);
+ 	init_waitqueue_head(&fi->direct_io_waitq);
+ 	fi->writepages = RB_ROOT;
 diff --git a/fs/fuse/fuse_i.h b/fs/fuse/fuse_i.h
 --- a/fs/fuse/fuse_i.h
 +++ b/fs/fuse/fuse_i.h
-@@ -312,6 +312,9 @@ struct fuse_args {
+@@ -136,6 +136,9 @@ struct fuse_inode {
+ 			/** Number of files/maps using page cache */
+ 			int iocachectr;
+ 
++			/* Number of files using passthrough */
++			int iopassctr;
++
+ 			/* Waitq for writepage completion */
+ 			wait_queue_head_t page_waitq;
+ 
+@@ -261,7 +264,7 @@ struct fuse_file {
+ 	wait_queue_head_t poll_wait;
+ 
+ 	/** Does file hold a fi->iocachectr refcount? */
+-	enum { IOM_NONE, IOM_CACHED, IOM_UNCACHED } iomode;
++	enum { IOM_NONE, IOM_CACHED, IOM_UNCACHED, IOM_PASSTHROUGH } iomode;
+ 
+ #ifdef CONFIG_FUSE_PASSTHROUGH
+ 	/** Reference to backing file in passthrough mode */
+@@ -312,6 +315,9 @@ struct fuse_args {
  	struct fuse_in_arg in_args[3];
  	struct fuse_arg out_args[2];
  	void (*end)(struct fuse_mount *fm, struct fuse_args *args, int error);
@@ -129,7 +191,7 @@ diff --git a/fs/fuse/fuse_i.h b/fs/fuse/fuse_i.h
  };
  
  struct fuse_args_pages {
-@@ -770,6 +773,9 @@ struct fuse_conn {
+@@ -770,6 +776,9 @@ struct fuse_conn {
  	/** Is bmap not implemented by fs? */
  	unsigned no_bmap:1;
  
@@ -142,7 +204,15 @@ diff --git a/fs/fuse/fuse_i.h b/fs/fuse/fuse_i.h
 diff --git a/fs/fuse/inode.c b/fs/fuse/inode.c
 --- a/fs/fuse/inode.c
 +++ b/fs/fuse/inode.c
-@@ -1332,16 +1332,11 @@ static void process_init_reply(struct fuse_mount *fm, struct fuse_args *args,
+@@ -176,6 +176,7 @@ static void fuse_evict_inode(struct inode *inode)
+ 	}
+ 	if (S_ISREG(inode->i_mode) && !fuse_is_bad(inode)) {
+ 		WARN_ON(fi->iocachectr != 0);
++		WARN_ON(fi->iopassctr != 0);
+ 		WARN_ON(!list_empty(&fi->write_files));
+ 		WARN_ON(!list_empty(&fi->queued_writes));
+ 	}
+@@ -1332,16 +1333,11 @@ static void process_init_reply(struct fuse_mount *fm, struct fuse_args *args,
  			 * on a stacked fs (e.g. overlayfs) themselves and with
  			 * max_stack_depth == 1, FUSE fs can be stacked as the
  			 * underlying fs of a stacked fs (e.g. overlayfs).
@@ -160,10 +230,67 @@ diff --git a/fs/fuse/inode.c b/fs/fuse/inode.c
  				fc->passthrough = 1;
  				fc->max_stack_depth = arg->max_stack_depth;
  				fm->sb->s_stack_depth = arg->max_stack_depth;
+@@ -2088,6 +2084,34 @@ static void fuse_fs_cleanup(void)
+ 
+ static struct kobject *fuse_kobj;
+ 
++#ifdef CONFIG_FUSE_PASSTHROUGH
++static ssize_t fuse_passthrough_show(struct kobject *kobj,
++				     struct kobj_attribute *attr, char *buff)
++{
++	return sysfs_emit(buff, "supported\n");
++}
++
++static struct kobj_attribute fuse_passthrough_attr =
++		__ATTR_RO(fuse_passthrough);
++#endif
++
++static struct attribute *fuse_features[] = {
++#ifdef CONFIG_FUSE_PASSTHROUGH
++	&fuse_passthrough_attr.attr,
++#endif
++	NULL,
++};
++
++static const struct attribute_group fuse_features_group = {
++	.name = "features",
++	.attrs = fuse_features,
++};
++
++static const struct attribute_group *attribute_groups[] = {
++	&fuse_features_group,
++	NULL
++};
++
+ static int fuse_sysfs_init(void)
+ {
+ 	int err;
+@@ -2102,8 +2126,13 @@ static int fuse_sysfs_init(void)
+ 	if (err)
+ 		goto out_fuse_unregister;
+ 
++	err = sysfs_create_groups(fuse_kobj, attribute_groups);
++	if (err)
++		goto out_fuse_remove_mount_point;
+ 	return 0;
+ 
++out_fuse_remove_mount_point:
++	sysfs_remove_mount_point(fuse_kobj, "connections");
+  out_fuse_unregister:
+ 	kobject_put(fuse_kobj);
+  out_err:
+@@ -2112,6 +2141,7 @@ static int fuse_sysfs_init(void)
+ 
+ static void fuse_sysfs_cleanup(void)
+ {
++	sysfs_remove_groups(fuse_kobj, attribute_groups);
+ 	sysfs_remove_mount_point(fuse_kobj, "connections");
+ 	kobject_put(fuse_kobj);
+ }
 diff --git a/fs/fuse/iomode.c b/fs/fuse/iomode.c
 --- a/fs/fuse/iomode.c
 +++ b/fs/fuse/iomode.c
-@@ -51,11 +51,15 @@ int fuse_file_cached_io_open(struct inode *inode, struct fuse_file *ff)
+@@ -51,13 +51,18 @@ int fuse_file_cached_io_open(struct inode *inode, struct fuse_file *ff)
  	 * Check if inode entered passthrough io mode while waiting for parallel
  	 * dio write completion.
  	 */
@@ -178,8 +305,86 @@ diff --git a/fs/fuse/iomode.c b/fs/fuse/iomode.c
 +#endif
  
  	WARN_ON(ff->iomode == IOM_UNCACHED);
++	WARN_ON(ff->iomode == IOM_PASSTHROUGH);
  	if (ff->iomode == IOM_NONE) {
-@@ -198,6 +202,7 @@ int fuse_file_io_open(struct file *file, struct inode *inode)
+ 		ff->iomode = IOM_CACHED;
+ 		if (fi->iocachectr == 0)
+@@ -81,7 +86,7 @@ static void fuse_file_cached_io_release(struct fuse_file *ff,
+ 	spin_unlock(&fi->lock);
+ }
+ 
+-/* Start strictly uncached io mode where cache access is not allowed */
++/* Start strictly uncached io mode where cache access is not allowed if not in passthrough mode */
+ int fuse_inode_uncached_io_start(struct fuse_inode *fi, struct fuse_backing *fb)
+ {
+ 	struct fuse_backing *oldfb;
+@@ -94,11 +99,14 @@ int fuse_inode_uncached_io_start(struct fuse_inode *fi, struct fuse_backing *fb)
+ 		err = -EBUSY;
+ 		goto unlock;
+ 	}
+-	if (fi->iocachectr > 0) {
++	if (!fb && fi->iocachectr > 0) {
+ 		err = -ETXTBSY;
+ 		goto unlock;
+ 	}
+-	fi->iocachectr--;
++	if (fb)
++		fi->iopassctr++;
++	else
++		fi->iocachectr--;
+ 
+ 	/* fuse inode holds a single refcount of backing file */
+ 	if (fb && !oldfb) {
+@@ -125,7 +133,7 @@ static int fuse_file_uncached_io_open(struct inode *inode,
+ 		return err;
+ 
+ 	WARN_ON(ff->iomode != IOM_NONE);
+-	ff->iomode = IOM_UNCACHED;
++	ff->iomode = IOM_PASSTHROUGH;
+ 	return 0;
+ }
+ 
+@@ -154,6 +162,30 @@ static void fuse_file_uncached_io_release(struct fuse_file *ff,
+ 	fuse_inode_uncached_io_end(fi);
+ }
+ 
++static void fuse_inode_passthrough_io_end(struct fuse_inode *fi)
++{
++	struct fuse_backing *oldfb = NULL;
++
++	spin_lock(&fi->lock);
++	WARN_ON(fi->iopassctr == 0);
++	fi->iopassctr--;
++	if (!fi->iopassctr) {
++		oldfb = fuse_inode_backing_set(fi, NULL);
++	}
++	spin_unlock(&fi->lock);
++	if (oldfb)
++		fuse_backing_put(oldfb);
++}
++
++/* Drop uncached_io reference from passthrough open */
++static void fuse_file_passthrough_io_release(struct fuse_file *ff,
++					  struct fuse_inode *fi)
++{
++	WARN_ON(ff->iomode != IOM_PASSTHROUGH);
++	ff->iomode = IOM_NONE;
++	fuse_inode_passthrough_io_end(fi);
++}
++
+ /*
+  * Open flags that are allowed in combination with FOPEN_PASSTHROUGH.
+  * A combination of FOPEN_PASSTHROUGH and FOPEN_DIRECT_IO means that read/write
+@@ -163,7 +195,7 @@ static void fuse_file_uncached_io_release(struct fuse_file *ff,
+  */
+ #define FOPEN_PASSTHROUGH_MASK \
+ 	(FOPEN_PASSTHROUGH | FOPEN_DIRECT_IO | FOPEN_PARALLEL_DIRECT_WRITES | \
+-	 FOPEN_NOFLUSH)
++	 FOPEN_NOFLUSH | FOPEN_KEEP_CACHE)
+ 
+ static int fuse_file_passthrough_open(struct inode *inode, struct file *file)
+ {
+@@ -198,6 +230,7 @@ int fuse_file_io_open(struct file *file, struct inode *inode)
  {
  	struct fuse_file *ff = file->private_data;
  	struct fuse_inode *fi = get_fuse_inode(inode);
@@ -187,7 +392,7 @@ diff --git a/fs/fuse/iomode.c b/fs/fuse/iomode.c
  	int err;
  
  	/*
-@@ -212,7 +217,7 @@ int fuse_file_io_open(struct file *file, struct inode *inode)
+@@ -212,7 +245,7 @@ int fuse_file_io_open(struct file *file, struct inode *inode)
  	 * which is already open for passthrough.
  	 */
  	err = -EINVAL;
@@ -196,10 +401,27 @@ diff --git a/fs/fuse/iomode.c b/fs/fuse/iomode.c
  		goto fail;
  
  	/*
+@@ -272,5 +305,8 @@ void fuse_file_io_release(struct fuse_file *ff, struct inode *inode)
+ 	case IOM_CACHED:
+ 		fuse_file_cached_io_release(ff, fi);
+ 		break;
++	case IOM_PASSTHROUGH:
++		fuse_file_passthrough_io_release(ff, fi);
++		break;
+ 	}
+ }
 diff --git a/fs/fuse/passthrough.c b/fs/fuse/passthrough.c
 --- a/fs/fuse/passthrough.c
 +++ b/fs/fuse/passthrough.c
-@@ -21,8 +21,19 @@ static void fuse_file_accessed(struct file *file)
+@@ -10,6 +10,7 @@
+ #include <linux/file.h>
+ #include <linux/backing-file.h>
+ #include <linux/splice.h>
++#include <linux/pagemap.h>
+ 
+ static void fuse_file_accessed(struct file *file)
+ {
+@@ -21,8 +22,23 @@ static void fuse_file_accessed(struct file *file)
  static void fuse_passthrough_end_write(struct file *file, loff_t pos, ssize_t ret)
  {
  	struct inode *inode = file_inode(file);
@@ -218,10 +440,32 @@ diff --git a/fs/fuse/passthrough.c b/fs/fuse/passthrough.c
 +		inode->i_blocks = backing_inode->i_blocks;
 +		i_size_write(inode, i_size_read(backing_inode));
 +	}
++	if (ret > 0) {
++		invalidate_inode_pages2_range(inode->i_mapping,
++				(pos - ret) >> PAGE_SHIFT, pos >> PAGE_SHIFT);
++	}
  }
  
  ssize_t fuse_passthrough_read_iter(struct kiocb *iocb, struct iov_iter *iter)
-@@ -220,9 +231,13 @@ int fuse_backing_open(struct fuse_conn *fc, struct fuse_backing_map *map)
+@@ -45,6 +61,8 @@ ssize_t fuse_passthrough_read_iter(struct kiocb *iocb, struct iov_iter *iter)
+ 	if (!count)
+ 		return 0;
+ 
++	/* Flush any dirtied cache pages from fuse cache */
++	write_inode_now(file_inode(file), 1);
+ 	ret = backing_file_read_iter(backing_file, iter, iocb, iocb->ki_flags,
+ 				     &ctx);
+ 
+@@ -95,6 +113,8 @@ ssize_t fuse_passthrough_splice_read(struct file *in, loff_t *ppos,
+ 	pr_debug("%s: backing_file=0x%p, pos=%lld, len=%zu, flags=0x%x\n", __func__,
+ 		 backing_file, ppos ? *ppos : 0, len, flags);
+ 
++	/* Flush any dirtied cache pages from fuse cache */
++	write_inode_now(file_inode(in), 1);
+ 	return backing_file_splice_read(backing_file, ppos, pipe, len, flags,
+ 					&ctx);
+ }
+@@ -220,9 +240,13 @@ int fuse_backing_open(struct fuse_conn *fc, struct fuse_backing_map *map)
  	pr_debug("%s: fd=%d flags=0x%x\n", __func__, map->fd, map->flags);
  
  	/* TODO: relax CAP_SYS_ADMIN once backing files are visible to lsof */
@@ -235,7 +479,7 @@ diff --git a/fs/fuse/passthrough.c b/fs/fuse/passthrough.c
  
  	res = -EINVAL;
  	if (map->flags || map->padding)
-@@ -271,9 +286,13 @@ int fuse_backing_close(struct fuse_conn *fc, int backing_id)
+@@ -271,9 +295,13 @@ int fuse_backing_close(struct fuse_conn *fc, int backing_id)
  	pr_debug("%s: backing_id=%d\n", __func__, backing_id);
  
  	/* TODO: relax CAP_SYS_ADMIN once backing files are visible to lsof */
