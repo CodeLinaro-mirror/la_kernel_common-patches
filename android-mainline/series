@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 856385e0c56e Linux v6.12-1947-g856385e0c56e
-# Matches android-mainline 6ce0e9e8ca4b ("ANDROID: add .bazelignore file")
+# Applies onto upstream c66fbc6c3df9 Linux v6.12-2720-gc66fbc6c3df9
+# Matches android-mainline 6a3796757021 ("Merge c66fbc6c3df9 ("Merge tag 'for-linus' of https://github.com/openrisc/linux") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -40,7 +40,6 @@ ANDROID-Allow-MODVERSIONS-Rust-with-no-symbol-export.patch
 FROMLIST-selftests-futex-Order-calls-in-futex_requeue.patch
 FROMGIT-Bluetooth-Fix-type-of-len-in-rfcomm_sock_getsockopt-_old.patch
 FROMLIST-kbuild-Move-Wenum-enum-conversion-to-W-2.patch
-FROMGIT-regmap-kunit-Fix-repeated-test-param.patch
 FROMGIT-wifi-nl80211-fix-bounds-checker-error-in-nl80211_parse_sched_scan.patch
 FROMGIT-selftests-memfd-run-sysctl-tests-when-PID-namespace-support-is-enabled.patch
 FROMGIT-kheaders-rename-the-cpio_dir-variable-to-tmpdir.patch
