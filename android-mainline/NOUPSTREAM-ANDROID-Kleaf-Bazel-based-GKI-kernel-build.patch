@@ -22,15 +22,23 @@ Change-Id: I2f06b2b79dbcbf197cb23d68b3c2f6786191e19d
 Signed-off-by: Matthias Maennich <maennich@google.com>
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
- BUILD.bazel | 3079 +++++++++++++++++++++++++++++++++++++++++++++++++++
- Makefile    |    4 +
- abi.bzl     |  155 +++
- modules.bzl |  210 ++++
- 4 files changed, 3448 insertions(+)
+ .bazelignore |    1 +
+ BUILD.bazel  | 3079 ++++++++++++++++++++++++++++++++++++++++++++++++++
+ Makefile     |    4 +
+ abi.bzl      |  155 +++
+ modules.bzl  |  210 ++++
+ 5 files changed, 3449 insertions(+)
+ create mode 100644 .bazelignore
  create mode 100644 BUILD.bazel
  create mode 100644 abi.bzl
  create mode 100644 modules.bzl
 
+diff --git a/.bazelignore b/.bazelignore
+new file mode 100644
+--- /dev/null
++++ b/.bazelignore
+@@ -0,0 +1 @@
++common/.kunit
 diff --git a/BUILD.bazel b/BUILD.bazel
 new file mode 100644
 --- /dev/null
