@@ -20,9 +20,8 @@ Signed-off-by: Will McVicker <willmcvicker@google.com>
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  drivers/base/arch_topology.c  | 3 +++
- drivers/base/power/qos.c      | 1 +
  include/linux/arch_topology.h | 1 +
- 3 files changed, 5 insertions(+)
+ 2 files changed, 4 insertions(+)
 
 diff --git a/drivers/base/arch_topology.c b/drivers/base/arch_topology.c
 --- a/drivers/base/arch_topology.c
@@ -44,17 +43,6 @@ diff --git a/drivers/base/arch_topology.c b/drivers/base/arch_topology.c
  	trace_android_vh_update_topology_flags_workfn(NULL);
  	pr_debug("sched_domain hierarchy rebuilt, flags updated\n");
  	update_topology = 0;
-diff --git a/drivers/base/power/qos.c b/drivers/base/power/qos.c
---- a/drivers/base/power/qos.c
-+++ b/drivers/base/power/qos.c
-@@ -137,6 +137,7 @@ s32 dev_pm_qos_read_value(struct device *dev, enum dev_pm_qos_req_type type)
- 
- 	return ret;
- }
-+EXPORT_SYMBOL_GPL(dev_pm_qos_read_value);
- 
- /**
-  * apply_constraint - Add/modify/remove device PM QoS request.
 diff --git a/include/linux/arch_topology.h b/include/linux/arch_topology.h
 --- a/include/linux/arch_topology.h
 +++ b/include/linux/arch_topology.h
