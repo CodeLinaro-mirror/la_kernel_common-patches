@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 43fb83c17ba2 Linux v6.12-3657-g43fb83c17ba2
-# Matches android-mainline 0f61aad65aaf ("Merge 43fb83c17ba2 ("Merge tag 'soc-arm-6.13' of git://git.kernel.org/pub/scm/linux/kernel/git/soc/soc") into android-mainline")
+# Applies onto upstream 6e95ef0258ff Linux v6.12-3834-g6e95ef0258ff
+# Matches android-mainline 01c5dfcaadf9 ("Merge 6e95ef0258ff ("Merge tag 'bpf-next-6.13' of git://git.kernel.org/pub/scm/linux/kernel/git/bpf/bpf-next") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -179,7 +179,6 @@ ANDROID-GKI-export-thermal_cdev_update.patch
 ANDROID-binder-Export-binder_transaction_received-trace-point.patch
 ANDROID-cpufreq-Export-cpu_frequency_limits-tracepoint.patch
 _____ANNOTATION-Android-kconfigs-and-build-scripts_____.patch
-ANDROID-pahole-J-j1-for-reproducible-BTF.patch
 ANDROID-GKI-Android-KABI-and-Android-Vendor.patch
 ANDROID-GKI-enable-CONFIG_SUN4I_TIMER.patch
 ANDROID-GKI-Unhide-VIRTIO_DMA_SHARED_BUFFER.patch
