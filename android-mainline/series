@@ -2,8 +2,8 @@
 # android-mainline patches
 #
 # Applies onto upstream 6e95ef0258ff Linux v6.12-3834-g6e95ef0258ff
-# Matches android-mainline 01c5dfcaadf9 ("Merge 6e95ef0258ff ("Merge tag 'bpf-next-6.13' of git://git.kernel.org/pub/scm/linux/kernel/git/bpf/bpf-next") into android-mainline")
-# Status: Tested
+# Matches android-mainline a9581513db4e ("ANDROID: GKI: disable CONFIG_PTP_1588_CLOCK_VMCLOCK for x86 target")
+# Status: Untested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch
