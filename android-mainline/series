@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream be4202228e68 Linux v6.12-7776-gbe4202228e68
-# Matches android-mainline 5f409cbcf429 ("ANDROID: selinux: modify RTM_GETNEIGH{TBL}")
+# Applies onto upstream f1db825805d4 Linux v6.12-7781-gf1db825805d4
+# Matches android-mainline 352e19c02453 ("Merge f1db825805d4 ("Merge tag 'trace-ring-buffer-v6.13' of git://git.kernel.org/pub/scm/linux/kernel/git/trace/linux-trace") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
