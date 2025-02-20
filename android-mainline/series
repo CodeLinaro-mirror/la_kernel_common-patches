@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 071b34dcf715 Linux v6.12-6130-g071b34dcf715
-# Matches android-mainline bf6f279ef9c7 ("Revert "ANDROID: overlayfs: inode_owner_or_capable called during execv"")
+# Applies onto upstream be4202228e68 Linux v6.12-7776-gbe4202228e68
+# Matches android-mainline 09c164d05263 ("Merge be4202228e68 ("Merge tag 'x86_tdx_for_6.13-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch

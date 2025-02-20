@@ -134,7 +134,7 @@ diff --git a/drivers/dma-buf/heaps/Kconfig b/drivers/dma-buf/heaps/Kconfig
 diff --git a/drivers/dma-buf/heaps/cma_heap.c b/drivers/dma-buf/heaps/cma_heap.c
 --- a/drivers/dma-buf/heaps/cma_heap.c
 +++ b/drivers/dma-buf/heaps/cma_heap.c
-@@ -405,4 +405,5 @@ static int add_default_cma_heap(void)
+@@ -405,4 +405,5 @@ static int __init add_default_cma_heap(void)
  }
  module_init(add_default_cma_heap);
  MODULE_DESCRIPTION("DMA-BUF CMA Heap");
@@ -143,7 +143,7 @@ diff --git a/drivers/dma-buf/heaps/cma_heap.c b/drivers/dma-buf/heaps/cma_heap.c
 diff --git a/drivers/dma-buf/heaps/system_heap.c b/drivers/dma-buf/heaps/system_heap.c
 --- a/drivers/dma-buf/heaps/system_heap.c
 +++ b/drivers/dma-buf/heaps/system_heap.c
-@@ -547,4 +547,5 @@ static int system_heap_create(void)
+@@ -547,4 +547,5 @@ static int __init system_heap_create(void)
  	return 0;
  }
  module_init(system_heap_create);
