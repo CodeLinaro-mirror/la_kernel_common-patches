@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 06e47dce8fc3 Linux v6.12-3646-g06e47dce8fc3
-# Matches android-mainline 610f86469e66 ("ANDROID: fuse: Add flag for Android passthrough support")
+# Applies onto upstream 43fb83c17ba2 Linux v6.12-3657-g43fb83c17ba2
+# Matches android-mainline 0f61aad65aaf ("Merge 43fb83c17ba2 ("Merge tag 'soc-arm-6.13' of git://git.kernel.org/pub/scm/linux/kernel/git/soc/soc") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
