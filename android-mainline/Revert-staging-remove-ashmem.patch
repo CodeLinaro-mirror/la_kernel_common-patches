@@ -30,7 +30,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 diff --git a/drivers/staging/Kconfig b/drivers/staging/Kconfig
 --- a/drivers/staging/Kconfig
 +++ b/drivers/staging/Kconfig
-@@ -48,6 +48,8 @@ source "drivers/staging/nvec/Kconfig"
+@@ -46,6 +46,8 @@ source "drivers/staging/nvec/Kconfig"
  
  source "drivers/staging/media/Kconfig"
  
@@ -42,7 +42,7 @@ diff --git a/drivers/staging/Kconfig b/drivers/staging/Kconfig
 diff --git a/drivers/staging/Makefile b/drivers/staging/Makefile
 --- a/drivers/staging/Makefile
 +++ b/drivers/staging/Makefile
-@@ -14,6 +14,7 @@ obj-$(CONFIG_VME_BUS)		+= vme_user/
+@@ -13,6 +13,7 @@ obj-$(CONFIG_VME_BUS)		+= vme_user/
  obj-$(CONFIG_IIO)		+= iio/
  obj-$(CONFIG_FB_SM750)		+= sm750fb/
  obj-$(CONFIG_MFD_NVEC)		+= nvec/
