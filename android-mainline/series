@@ -2,8 +2,8 @@
 # android-mainline patches
 #
 # Applies onto upstream 4b01712311c6 Linux v6.12-7802-g4b01712311c6
-# Matches android-mainline b6c1ebddcbc3 ("Merge 4b01712311c6 ("Merge tag 'trace-tools-v6.13' of git://git.kernel.org/pub/scm/linux/kernel/git/trace/linux-trace") into android-mainline")
-# Status: Tested
+# Matches android-mainline d0165600482b ("ANDROID: GKI: move android tracehooks to use static branch apis")
+# Status: Untested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch
