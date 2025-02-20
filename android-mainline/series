@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 4b01712311c6 Linux v6.12-7802-g4b01712311c6
-# Matches android-mainline d0165600482b ("ANDROID: GKI: move android tracehooks to use static branch apis")
+# Matches android-mainline 2e5252e0086c ("ANDROID: GKI: update Android tracehook macros")
 # Status: Untested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
