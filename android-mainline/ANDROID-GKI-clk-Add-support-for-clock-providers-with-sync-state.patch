@@ -35,7 +35,7 @@ diff --git a/drivers/clk/clk.c b/drivers/clk/clk.c
  	unsigned int		enable_count;
  	unsigned int		prepare_count;
  	unsigned int		protect_count;
-@@ -1569,6 +1571,38 @@ static int __init clk_disable_unused(void)
+@@ -1563,6 +1565,38 @@ static int __init clk_disable_unused(void)
  }
  late_initcall_sync(clk_disable_unused);
  
@@ -74,7 +74,7 @@ diff --git a/drivers/clk/clk.c b/drivers/clk/clk.c
  static int clk_core_determine_round_nolock(struct clk_core *core,
  					   struct clk_rate_request *req)
  {
-@@ -2074,6 +2108,33 @@ int clk_hw_get_parent_index(struct clk_hw *hw)
+@@ -2068,6 +2102,33 @@ int clk_hw_get_parent_index(struct clk_hw *hw)
  }
  EXPORT_SYMBOL_GPL(clk_hw_get_parent_index);
  
@@ -108,7 +108,7 @@ diff --git a/drivers/clk/clk.c b/drivers/clk/clk.c
  /*
   * Update the orphan status of @core and all its children.
   */
-@@ -3865,6 +3926,7 @@ static void clk_core_reparent_orphans_nolock(void)
+@@ -3859,6 +3920,7 @@ static void clk_core_reparent_orphans_nolock(void)
  			__clk_set_parent_after(orphan, parent, NULL);
  			__clk_recalc_accuracies(orphan);
  			__clk_recalc_rates(orphan, true, 0);
@@ -116,7 +116,7 @@ diff --git a/drivers/clk/clk.c b/drivers/clk/clk.c
  
  			/*
  			 * __clk_init_parent() will set the initial req_rate to
-@@ -4048,6 +4110,8 @@ static int __clk_core_init(struct clk_core *core)
+@@ -4042,6 +4104,8 @@ static int __clk_core_init(struct clk_core *core)
  		rate = 0;
  	core->rate = core->req_rate = rate;
  
@@ -125,7 +125,7 @@ diff --git a/drivers/clk/clk.c b/drivers/clk/clk.c
  	/*
  	 * Enable CLK_IS_CRITICAL clocks so newly added critical clocks
  	 * don't get accidentally disabled when walking the orphan tree and
-@@ -4070,6 +4134,7 @@ static int __clk_core_init(struct clk_core *core)
+@@ -4064,6 +4128,7 @@ static int __clk_core_init(struct clk_core *core)
  		}
  	}
  
@@ -144,7 +144,7 @@ diff --git a/include/linux/clk-provider.h b/include/linux/clk-provider.h
  
  struct clk;
  struct clk_hw;
-@@ -1343,6 +1344,7 @@ int __must_check of_clk_hw_register(struct device_node *node, struct clk_hw *hw)
+@@ -1369,6 +1370,7 @@ int __must_check of_clk_hw_register(struct device_node *node, struct clk_hw *hw)
  void clk_unregister(struct clk *clk);
  
  void clk_hw_unregister(struct clk_hw *hw);

@@ -39,7 +39,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 diff --git a/drivers/cpufreq/Kconfig b/drivers/cpufreq/Kconfig
 --- a/drivers/cpufreq/Kconfig
 +++ b/drivers/cpufreq/Kconfig
-@@ -234,6 +234,15 @@ config CPUFREQ_DT_PLATDEV
+@@ -248,6 +248,15 @@ config CPUFREQ_DT_PLATDEV
  
  	  If in doubt, say N.
  
@@ -58,9 +58,9 @@ diff --git a/drivers/cpufreq/Kconfig b/drivers/cpufreq/Kconfig
 diff --git a/drivers/cpufreq/Makefile b/drivers/cpufreq/Makefile
 --- a/drivers/cpufreq/Makefile
 +++ b/drivers/cpufreq/Makefile
-@@ -20,6 +20,8 @@ obj-$(CONFIG_CPU_FREQ_GOV_ATTR_SET)	+= cpufreq_governor_attr_set.o
- obj-$(CONFIG_CPUFREQ_DT)		+= cpufreq-dt.o
+@@ -21,6 +21,8 @@ obj-$(CONFIG_CPUFREQ_DT)		+= cpufreq-dt.o
  obj-$(CONFIG_CPUFREQ_DT_PLATDEV)	+= cpufreq-dt-platdev.o
+ obj-$(CONFIG_CPUFREQ_VIRT)		+= virtual-cpufreq.o
  
 +obj-$(CONFIG_CPUFREQ_DUMMY)		+= dummy-cpufreq.o
 +

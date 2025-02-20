@@ -46,7 +46,7 @@ diff --git a/drivers/base/arch_topology.c b/drivers/base/arch_topology.c
 diff --git a/include/linux/arch_topology.h b/include/linux/arch_topology.h
 --- a/include/linux/arch_topology.h
 +++ b/include/linux/arch_topology.h
-@@ -97,5 +97,6 @@ void reset_cpu_topology(void);
+@@ -98,5 +98,6 @@ void reset_cpu_topology(void);
  int parse_acpi_topology(void);
  void freq_inv_set_max_ratio(int cpu, u64 max_rate);
  #endif
