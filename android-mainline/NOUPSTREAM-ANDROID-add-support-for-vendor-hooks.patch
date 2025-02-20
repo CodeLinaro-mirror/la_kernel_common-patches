@@ -282,7 +282,7 @@ diff --git a/kernel/tracepoint.c b/kernel/tracepoint.c
  
  enum tp_func_state {
  	TP_FUNC_0,
-@@ -827,3 +828,82 @@ void syscall_unregfunc(void)
+@@ -780,3 +781,82 @@ void syscall_unregfunc(void)
  	}
  }
  #endif
