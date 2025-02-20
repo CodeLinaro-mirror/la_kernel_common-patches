@@ -1,0 +1,138 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Thi=C3=A9baud=20Weksteen?= <tweek@google.com>
+Date: Wed, 5 Feb 2025 12:02:06 +1100
+Subject: ANDROID: selinux: modify RTM_GETNEIGH{TBL}
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Map the permission gating RTM_GETNEIGH/RTM_GETNEIGHTBL messages to a
+new permission so that it can be distinguished from the other netlink
+route permissions in selinux policy. The new permission is triggered by
+a flag set in system images T and up.
+
+While the kernel supports the new nlmsg extended permission, the policy
+does not yet contain the new rules. Keep the support for the
+Android-specific policy until the new policy lands.
+
+Bug: 392913234
+Bug: 353255679
+Test: atest CtsSelinuxTargetSdk25TestCases
+Test: atest CtsSelinuxTargetSdk27TestCases
+Test: atest CtsSelinuxTargetSdk28TestCases
+Test: atest CtsSelinuxTargetSdk29TestCases
+Test: atest CtsSelinuxTargetSdk30TestCases
+Test: atest CtsSelinuxTargetSdkCurrentTestCases
+Signed-off-by: Bram Bonné <brambonne@google.com>
+Signed-off-by: Thiébaud Weksteen <tweek@google.com>
+Change-Id: I8b34841d7afc97ec1db5dc01444fa26eb68a6e4b
+---
+ security/selinux/include/classmap.h | 3 ++-
+ security/selinux/include/security.h | 6 ++++++
+ security/selinux/nlmsgtab.c         | 7 +++++++
+ security/selinux/ss/policydb.c      | 4 ++++
+ security/selinux/ss/policydb.h      | 2 ++
+ security/selinux/ss/services.c      | 2 ++
+ 6 files changed, 23 insertions(+), 1 deletion(-)
+
+diff --git a/security/selinux/include/classmap.h b/security/selinux/include/classmap.h
+--- a/security/selinux/include/classmap.h
++++ b/security/selinux/include/classmap.h
+@@ -98,7 +98,8 @@ const struct security_class_mapping secclass_map[] = {
+ 	{ "ipc", { COMMON_IPC_PERMS, NULL } },
+ 	{ "netlink_route_socket",
+ 	  { COMMON_SOCK_PERMS,
+-	    "nlmsg_read", "nlmsg_write", "nlmsg_readpriv", "nlmsg", NULL } },
++	    "nlmsg_read", "nlmsg_write", "nlmsg_readpriv", "nlmsg_getneigh",
++	    "nlmsg", NULL } },
+ 	{ "netlink_tcpdiag_socket",
+ 	  { COMMON_SOCK_PERMS, "nlmsg_read", "nlmsg_write", "nlmsg", NULL } },
+ 	{ "netlink_nflog_socket", { COMMON_SOCK_PERMS, NULL } },
+diff --git a/security/selinux/include/security.h b/security/selinux/include/security.h
+--- a/security/selinux/include/security.h
++++ b/security/selinux/include/security.h
+@@ -96,6 +96,7 @@ struct selinux_state {
+ 	bool initialized;
+ 	bool policycap[__POLICYDB_CAP_MAX];
+ 	bool android_netlink_route;
++	bool android_netlink_getneigh;
+ 
+ 	struct page *status_page;
+ 	struct mutex status_lock;
+@@ -207,6 +208,11 @@ static inline bool selinux_android_nlroute_getlink(void)
+ 	return READ_ONCE(selinux_state.android_netlink_route);
+ }
+ 
++static inline bool selinux_android_nlroute_getneigh(void)
++{
++	return READ_ONCE(selinux_state.android_netlink_getneigh);
++}
++
+ struct selinux_policy_convert_data;
+ 
+ struct selinux_load_state {
+diff --git a/security/selinux/nlmsgtab.c b/security/selinux/nlmsgtab.c
+--- a/security/selinux/nlmsgtab.c
++++ b/security/selinux/nlmsgtab.c
+@@ -248,9 +248,16 @@ static void nlmsg_set_perm_for_type(u16 type, u32 perm)
+ /**
+  * Use nlmsg_readpriv as the permission for RTM_GETLINK messages if the
+  * netlink_route_getlink policy capability is set.
++ * Similarly, use nlmsg_getneigh for RTM_GETNEIGH and RTM_GETNEIGHTBL if the
++ * netlink_route_getneigh policy capability is set.
+  */
+ void selinux_nlmsg_init(void)
+ {
+ 	if (selinux_android_nlroute_getlink())
+ 		nlmsg_set_perm_for_type(RTM_GETLINK, NETLINK_ROUTE_SOCKET__NLMSG_READPRIV);
++
++	if (selinux_android_nlroute_getneigh()) {
++		nlmsg_set_perm_for_type(RTM_GETNEIGH, NETLINK_ROUTE_SOCKET__NLMSG_GETNEIGH);
++		nlmsg_set_perm_for_type(RTM_GETNEIGHTBL, NETLINK_ROUTE_SOCKET__NLMSG_GETNEIGH);
++	}
+ }
+diff --git a/security/selinux/ss/policydb.c b/security/selinux/ss/policydb.c
+--- a/security/selinux/ss/policydb.c
++++ b/security/selinux/ss/policydb.c
+@@ -2538,6 +2538,10 @@ int policydb_read(struct policydb *p, void *fp)
+ 		p->android_netlink_route = 1;
+ 	}
+ 
++	if ((le32_to_cpu(buf[1]) & POLICYDB_CONFIG_ANDROID_NETLINK_GETNEIGH)) {
++		p->android_netlink_getneigh = 1;
++	}
++
+ 	if (p->policyvers >= POLICYDB_VERSION_POLCAP) {
+ 		rc = ebitmap_read(&p->policycaps, fp);
+ 		if (rc)
+diff --git a/security/selinux/ss/policydb.h b/security/selinux/ss/policydb.h
+--- a/security/selinux/ss/policydb.h
++++ b/security/selinux/ss/policydb.h
+@@ -236,6 +236,7 @@ struct genfs {
+ struct policydb {
+ 	int mls_enabled;
+ 	int android_netlink_route;
++	int android_netlink_getneigh;
+ 
+ 	/* symbol tables */
+ 	struct symtab symtab[SYM_NUM];
+@@ -333,6 +334,7 @@ policydb_roletr_search(struct policydb *p, struct role_trans_key *key);
+ 
+ #define POLICYDB_CONFIG_MLS 1
+ #define POLICYDB_CONFIG_ANDROID_NETLINK_ROUTE    (1 << 31)
++#define POLICYDB_CONFIG_ANDROID_NETLINK_GETNEIGH (1 << 30)
+ 
+ /* the config flags related to unknown classes/perms are bits 2 and 3 */
+ #define REJECT_UNKNOWN 0x00000002
+diff --git a/security/selinux/ss/services.c b/security/selinux/ss/services.c
+--- a/security/selinux/ss/services.c
++++ b/security/selinux/ss/services.c
+@@ -2146,6 +2146,8 @@ static void security_load_policycaps(struct selinux_policy *policy)
+ 	}
+ 
+ 	WRITE_ONCE(selinux_state.android_netlink_route, p->android_netlink_route);
++	WRITE_ONCE(selinux_state.android_netlink_getneigh,
++			p->android_netlink_getneigh);
+ 	selinux_nlmsg_init();
+ }
+ 
