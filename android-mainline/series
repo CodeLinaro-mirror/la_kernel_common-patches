@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 071b34dcf715 Linux v6.12-6130-g071b34dcf715
-# Matches android-mainline 0bf503afc01e ("Merge 071b34dcf715 ("Merge tag 'sound-6.13-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/tiwai/sound") into android-mainline")
+# Matches android-mainline bf6f279ef9c7 ("Revert "ANDROID: overlayfs: inode_owner_or_capable called during execv"")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
