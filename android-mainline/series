@@ -1,9 +1,9 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 6e95ef0258ff Linux v6.12-3834-g6e95ef0258ff
-# Matches android-mainline a9581513db4e ("ANDROID: GKI: disable CONFIG_PTP_1588_CLOCK_VMCLOCK for x86 target")
-# Status: Untested
+# Applies onto upstream 90a19b744de3 Linux v6.12-5493-g90a19b744de3
+# Matches android-mainline 8d9b57e36610 ("Merge 90a19b744de3 ("Merge tag 'erofs-for-6.13-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/xiang/erofs") into android-mainline")
+# Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch
@@ -38,9 +38,7 @@ TODO-BACKPORT-scsi-ufs-core-Add-fill_crypto_prdt-variant-op.patch
 FROMLIST-sched-fix-include-for-task_cpu_possible.patch
 ANDROID-Allow-MODVERSIONS-Rust-with-no-symbol-export.patch
 FROMLIST-selftests-futex-Order-calls-in-futex_requeue.patch
-FROMGIT-Bluetooth-Fix-type-of-len-in-rfcomm_sock_getsockopt-_old.patch
 FROMLIST-kbuild-Move-Wenum-enum-conversion-to-W-2.patch
-FROMGIT-wifi-nl80211-fix-bounds-checker-error-in-nl80211_parse_sched_scan.patch
 FROMGIT-selftests-memfd-run-sysctl-tests-when-PID-namespace-support-is-enabled.patch
 FROMGIT-kheaders-rename-the-cpio_dir-variable-to-tmpdir.patch
 FROMGIT-kheaders-prevent-find-from-seeing-perl-temp-files.patch
