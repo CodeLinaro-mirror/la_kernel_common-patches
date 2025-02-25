@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream ceba6f6f33f2 Linux v6.12-8346-gceba6f6f33f2
-# Matches android-mainline 8e21ce25c1f9 ("Revert "ANDROID: overlayfs: override_creds=off option bypass creator_cred"")
+# Applies onto upstream 060fc106b685 Linux v6.12-8416-g060fc106b685
+# Matches android-mainline d56eee360afd ("Merge 060fc106b685 ("Merge tag 'unicode-next-6.13' of git://git.kernel.org/pub/scm/linux/kernel/git/krisman/unicode") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
