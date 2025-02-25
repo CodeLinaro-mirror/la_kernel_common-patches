@@ -473,7 +473,7 @@ diff --git a/kernel/cred.c b/kernel/cred.c
 @@ -500,6 +504,7 @@ const struct cred *override_creds(const struct cred *new)
  	 */
  	get_new_cred((struct cred *)new);
- 	rcu_assign_pointer(current->cred, new);
+ 	old = override_creds_light(new);
 +	trace_android_rvh_override_creds(current, new);
  
  	kdebug("override_creds() = %p{%ld}", old,
@@ -481,7 +481,7 @@ diff --git a/kernel/cred.c b/kernel/cred.c
 @@ -522,6 +527,7 @@ void revert_creds(const struct cred *old)
  	       atomic_long_read(&old->usage));
  
- 	rcu_assign_pointer(current->cred, old);
+ 	revert_creds_light(old);
 +	trace_android_rvh_revert_creds(current, old);
  	put_cred(override);
  }

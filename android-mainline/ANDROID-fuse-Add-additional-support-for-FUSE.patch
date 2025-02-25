@@ -18,12 +18,12 @@ Signed-off-by: Daniel Rosenberg <drosen@google.com>
  fs/fuse/fuse_i.h                        | 11 +++++-
  fs/fuse/inode.c                         | 42 ++++++++++++++++++---
  fs/fuse/iomode.c                        | 48 +++++++++++++++++++++---
- fs/fuse/passthrough.c                   | 32 +++++++++++++++-
+ fs/fuse/passthrough.c                   | 33 +++++++++++++++-
  fs/notify/inotify/inotify_user.c        | 22 ++++++++++-
  include/linux/dcache.h                  |  3 +-
  include/linux/fsnotify.h                | 25 +++++++++++++
  include/uapi/linux/fuse.h               |  1 +
- 12 files changed, 241 insertions(+), 18 deletions(-)
+ 12 files changed, 242 insertions(+), 18 deletions(-)
  create mode 100644 Documentation/ABI/testing/sysfs-fs-fuse
 
 diff --git a/Documentation/ABI/testing/sysfs-fs-fuse b/Documentation/ABI/testing/sysfs-fs-fuse
@@ -422,18 +422,18 @@ diff --git a/fs/fuse/passthrough.c b/fs/fuse/passthrough.c
  static void fuse_file_accessed(struct file *file)
  {
 @@ -21,8 +22,23 @@ static void fuse_file_accessed(struct file *file)
- static void fuse_passthrough_end_write(struct file *file, loff_t pos, ssize_t ret)
+ static void fuse_passthrough_end_write(struct kiocb *iocb, ssize_t ret)
  {
- 	struct inode *inode = file_inode(file);
+ 	struct inode *inode = file_inode(iocb->ki_filp);
 -
--	fuse_write_update_attr(inode, pos, ret);
+-	fuse_write_update_attr(inode, iocb->ki_pos, ret);
 +	struct fuse_conn *fc = get_fuse_conn(inode);
-+	struct fuse_file *ff = file->private_data;
++	struct fuse_file *ff = iocb->ki_filp->private_data;
 +	struct file *backing_file = fuse_file_passthrough(ff);
 +	struct inode *backing_inode = file_inode(backing_file);
 +
 +	if (!fc->writeback_cache) {
-+		fuse_write_update_attr(inode, pos, ret);
++		fuse_write_update_attr(inode, iocb->ki_pos, ret);
 +	} else {
 +		inode_set_mtime_to_ts(inode, inode_get_mtime(backing_inode));
 +		inode_set_ctime_to_ts(inode, inode_get_ctime(backing_inode));
@@ -442,12 +442,12 @@ diff --git a/fs/fuse/passthrough.c b/fs/fuse/passthrough.c
 +	}
 +	if (ret > 0) {
 +		invalidate_inode_pages2_range(inode->i_mapping,
-+				(pos - ret) >> PAGE_SHIFT, pos >> PAGE_SHIFT);
++				(iocb->ki_pos - ret) >> PAGE_SHIFT, iocb->ki_pos >> PAGE_SHIFT);
 +	}
  }
  
  ssize_t fuse_passthrough_read_iter(struct kiocb *iocb, struct iov_iter *iter)
-@@ -45,6 +61,8 @@ ssize_t fuse_passthrough_read_iter(struct kiocb *iocb, struct iov_iter *iter)
+@@ -44,6 +60,8 @@ ssize_t fuse_passthrough_read_iter(struct kiocb *iocb, struct iov_iter *iter)
  	if (!count)
  		return 0;
  
@@ -456,16 +456,17 @@ diff --git a/fs/fuse/passthrough.c b/fs/fuse/passthrough.c
  	ret = backing_file_read_iter(backing_file, iter, iocb, iocb->ki_flags,
  				     &ctx);
  
-@@ -95,6 +113,8 @@ ssize_t fuse_passthrough_splice_read(struct file *in, loff_t *ppos,
+@@ -94,6 +112,9 @@ ssize_t fuse_passthrough_splice_read(struct file *in, loff_t *ppos,
  	pr_debug("%s: backing_file=0x%p, pos=%lld, len=%zu, flags=0x%x\n", __func__,
- 		 backing_file, ppos ? *ppos : 0, len, flags);
+ 		 backing_file, *ppos, len, flags);
  
 +	/* Flush any dirtied cache pages from fuse cache */
 +	write_inode_now(file_inode(in), 1);
- 	return backing_file_splice_read(backing_file, ppos, pipe, len, flags,
- 					&ctx);
- }
-@@ -220,9 +240,13 @@ int fuse_backing_open(struct fuse_conn *fc, struct fuse_backing_map *map)
++
+ 	init_sync_kiocb(&iocb, in);
+ 	iocb.ki_pos = *ppos;
+ 	ret = backing_file_splice_read(backing_file, &iocb, pipe, len, flags, &ctx);
+@@ -224,9 +245,13 @@ int fuse_backing_open(struct fuse_conn *fc, struct fuse_backing_map *map)
  	pr_debug("%s: fd=%d flags=0x%x\n", __func__, map->fd, map->flags);
  
  	/* TODO: relax CAP_SYS_ADMIN once backing files are visible to lsof */
@@ -479,7 +480,7 @@ diff --git a/fs/fuse/passthrough.c b/fs/fuse/passthrough.c
  
  	res = -EINVAL;
  	if (map->flags || map->padding)
-@@ -271,9 +295,13 @@ int fuse_backing_close(struct fuse_conn *fc, int backing_id)
+@@ -275,9 +300,13 @@ int fuse_backing_close(struct fuse_conn *fc, int backing_id)
  	pr_debug("%s: backing_id=%d\n", __func__, backing_id);
  
  	/* TODO: relax CAP_SYS_ADMIN once backing files are visible to lsof */
