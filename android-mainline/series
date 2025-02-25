@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream e7675238b9bf Linux v6.12-8430-ge7675238b9bf
-# Matches android-mainline 13f7b7b492a3 ("Merge e7675238b9bf ("Merge tag 'ovl-update-6.13' of git://git.kernel.org/pub/scm/linux/kernel/git/overlayfs/vfs") into android-mainline")
+# Applies onto upstream 228a1157fb9f Linux v6.12-8446-g228a1157fb9f
+# Matches android-mainline 49f64046456f ("Merge 228a1157fb9f ("Merge tag '6.13-rc-part1-SMB3-client-fixes' of git://git.samba.org/sfrench/cifs-2.6") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
