@@ -137,7 +137,7 @@ diff --git a/fs/exec.c b/fs/exec.c
 diff --git a/kernel/fork.c b/kernel/fork.c
 --- a/kernel/fork.c
 +++ b/kernel/fork.c
-@@ -622,6 +622,12 @@ static void dup_mm_exe_file(struct mm_struct *mm, struct mm_struct *oldmm)
+@@ -621,6 +621,12 @@ static void dup_mm_exe_file(struct mm_struct *mm, struct mm_struct *oldmm)
  
  	exe_file = get_mm_exe_file(oldmm);
  	RCU_INIT_POINTER(mm->exe_file, exe_file);
@@ -150,7 +150,7 @@ diff --git a/kernel/fork.c b/kernel/fork.c
  }
  
  #ifdef CONFIG_MMU
-@@ -1414,11 +1420,20 @@ int set_mm_exe_file(struct mm_struct *mm, struct file *new_exe_file)
+@@ -1413,11 +1419,20 @@ int set_mm_exe_file(struct mm_struct *mm, struct file *new_exe_file)
  	 */
  	old_exe_file = rcu_dereference_raw(mm->exe_file);
  
@@ -173,7 +173,7 @@ diff --git a/kernel/fork.c b/kernel/fork.c
  	return 0;
  }
  
-@@ -1457,6 +1472,9 @@ int replace_mm_exe_file(struct mm_struct *mm, struct file *new_exe_file)
+@@ -1456,6 +1471,9 @@ int replace_mm_exe_file(struct mm_struct *mm, struct file *new_exe_file)
  			return ret;
  	}
  
@@ -183,7 +183,7 @@ diff --git a/kernel/fork.c b/kernel/fork.c
  	get_file(new_exe_file);
  
  	/* set the new file */
-@@ -1465,8 +1483,10 @@ int replace_mm_exe_file(struct mm_struct *mm, struct file *new_exe_file)
+@@ -1464,8 +1482,10 @@ int replace_mm_exe_file(struct mm_struct *mm, struct file *new_exe_file)
  	rcu_assign_pointer(mm->exe_file, new_exe_file);
  	mmap_write_unlock(mm);
  

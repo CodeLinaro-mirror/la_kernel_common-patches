@@ -1,9 +1,9 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 228a1157fb9f Linux v6.12-8446-g228a1157fb9f
-# Matches android-mainline e50c1e9235b5 ("Revert "ANDROID: cgroup: Add vendor hook to the cgroup"")
-# Status: Untested
+# Applies onto upstream 5c00ff742bf5 Linux v6.12-8664-g5c00ff742bf5
+# Matches android-mainline 1193a8cfa870 ("Merge 5c00ff742bf5 ("Merge tag 'mm-stable-2024-11-18-19-27' of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm") into android-mainline")
+# Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch

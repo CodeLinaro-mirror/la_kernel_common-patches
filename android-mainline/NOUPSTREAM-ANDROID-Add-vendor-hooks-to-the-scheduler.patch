@@ -569,7 +569,7 @@ diff --git a/init/init_task.c b/init/init_task.c
 diff --git a/kernel/fork.c b/kernel/fork.c
 --- a/kernel/fork.c
 +++ b/kernel/fork.c
-@@ -121,6 +121,8 @@
+@@ -120,6 +120,8 @@
  
  #include <kunit/visibility.h>
  
@@ -578,7 +578,7 @@ diff --git a/kernel/fork.c b/kernel/fork.c
  /*
   * Minimum number of threads to boot the kernel
   */
-@@ -595,6 +597,7 @@ void free_task(struct task_struct *tsk)
+@@ -594,6 +596,7 @@ void free_task(struct task_struct *tsk)
  	release_user_cpus_ptr(tsk);
  	scs_release(tsk);
  
@@ -586,7 +586,7 @@ diff --git a/kernel/fork.c b/kernel/fork.c
  #ifndef CONFIG_THREAD_INFO_IN_TASK
  	/*
  	 * The task is finally done with both the stack and thread_info,
-@@ -1203,6 +1206,10 @@ static struct task_struct *dup_task_struct(struct task_struct *orig, int node)
+@@ -1202,6 +1205,10 @@ static struct task_struct *dup_task_struct(struct task_struct *orig, int node)
  	tsk->mm_cid_active = 0;
  	tsk->migrate_from_cpu = -1;
  #endif
