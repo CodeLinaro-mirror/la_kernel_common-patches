@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream ceba6f6f33f2 Linux v6.12-8346-gceba6f6f33f2
-# Matches android-mainline 45072073741a ("ANDROID: Fix invalid caller output in trace_sched_blocked_reason")
+# Matches android-mainline 8e21ce25c1f9 ("Revert "ANDROID: overlayfs: override_creds=off option bypass creator_cred"")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
