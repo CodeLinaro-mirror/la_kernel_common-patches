@@ -2,8 +2,8 @@
 # android-mainline patches
 #
 # Applies onto upstream 228a1157fb9f Linux v6.12-8446-g228a1157fb9f
-# Matches android-mainline 49f64046456f ("Merge 228a1157fb9f ("Merge tag '6.13-rc-part1-SMB3-client-fixes' of git://git.samba.org/sfrench/cifs-2.6") into android-mainline")
-# Status: Tested
+# Matches android-mainline e50c1e9235b5 ("Revert "ANDROID: cgroup: Add vendor hook to the cgroup"")
+# Status: Untested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch
