@@ -113,7 +113,7 @@ diff --git a/fs/exec.c b/fs/exec.c
   * do_close_execat().
   */
  struct file *open_exec(const char *name)
-@@ -1475,8 +1483,10 @@ static int prepare_bprm_creds(struct linux_binprm *bprm)
+@@ -1465,8 +1473,10 @@ static int prepare_bprm_creds(struct linux_binprm *bprm)
  /* Matches do_open_execat() */
  static void do_close_execat(struct file *file)
  {
@@ -126,7 +126,7 @@ diff --git a/fs/exec.c b/fs/exec.c
  }
  
  static void free_bprm(struct linux_binprm *bprm)
-@@ -1801,6 +1811,7 @@ static int exec_binprm(struct linux_binprm *bprm)
+@@ -1791,6 +1801,7 @@ static int exec_binprm(struct linux_binprm *bprm)
  		bprm->file = bprm->interpreter;
  		bprm->interpreter = NULL;
  

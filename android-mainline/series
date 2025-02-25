@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 7f4f3b14e807 Linux v6.12-9204-g7f4f3b14e807
-# Matches android-mainline 569777f96e71 ("Merge 7f4f3b14e807 ("Merge tag 'trace-rust-v6.13' of git://git.kernel.org/pub/scm/linux/kernel/git/trace/linux-trace") into android-mainline")
+# Applies onto upstream f5f4745a7f05 Linux v6.12-9276-gf5f4745a7f05
+# Matches android-mainline 1be8e3c6afe5 ("Merge f5f4745a7f05 ("Merge tag 'mm-nonmm-stable-2024-11-24-02-05' of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
