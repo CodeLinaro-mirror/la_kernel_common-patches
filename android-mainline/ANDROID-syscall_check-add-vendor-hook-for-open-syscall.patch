@@ -22,7 +22,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
 --- a/drivers/android/vendor_hooks.c
 +++ b/drivers/android/vendor_hooks.c
-@@ -83,6 +83,7 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_exit_creds);
+@@ -82,6 +82,7 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_exit_creds);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_override_creds);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_revert_creds);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_check_mmap_file);

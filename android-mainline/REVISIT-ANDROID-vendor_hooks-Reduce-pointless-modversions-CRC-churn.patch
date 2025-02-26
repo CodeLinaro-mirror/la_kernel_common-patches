@@ -74,7 +74,7 @@ diff --git a/include/trace/hooks/cgroup.h b/include/trace/hooks/cgroup.h
 -#include <linux/tracepoint.h>
  #include <trace/hooks/vendor_hooks.h>
  
- struct task_struct;
+ struct cgroup_taskset;
 diff --git a/include/trace/hooks/cpufreq.h b/include/trace/hooks/cpufreq.h
 --- a/include/trace/hooks/cpufreq.h
 +++ b/include/trace/hooks/cpufreq.h

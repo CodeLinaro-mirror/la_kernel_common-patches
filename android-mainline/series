@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 228a1157fb9f Linux v6.12-8446-g228a1157fb9f
-# Matches android-mainline 49f64046456f ("Merge 228a1157fb9f ("Merge tag '6.13-rc-part1-SMB3-client-fixes' of git://git.samba.org/sfrench/cifs-2.6") into android-mainline")
+# Applies onto upstream 5c00ff742bf5 Linux v6.12-8664-g5c00ff742bf5
+# Matches android-mainline 1193a8cfa870 ("Merge 5c00ff742bf5 ("Merge tag 'mm-stable-2024-11-18-19-27' of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch

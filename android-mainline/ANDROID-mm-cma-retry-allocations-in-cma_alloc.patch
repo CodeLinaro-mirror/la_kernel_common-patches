@@ -92,7 +92,7 @@ diff --git a/mm/cma.c b/mm/cma.c
  #include <trace/events/cma.h>
  
  #include "internal.h"
-@@ -403,7 +405,7 @@ static void cma_debug_show_areas(struct cma *cma)
+@@ -411,7 +413,7 @@ static void cma_debug_show_areas(struct cma *cma)
  	spin_unlock_irq(&cma->lock);
  }
  
@@ -101,7 +101,7 @@ diff --git a/mm/cma.c b/mm/cma.c
  				unsigned int align, gfp_t gfp)
  {
  	unsigned long mask, offset;
-@@ -414,6 +416,12 @@ static struct page *__cma_alloc(struct cma *cma, unsigned long count,
+@@ -422,6 +424,12 @@ static struct page *__cma_alloc(struct cma *cma, unsigned long count,
  	struct page *page = NULL;
  	int ret = -ENOMEM;
  	const char *name = cma ? cma->name : NULL;
@@ -114,7 +114,7 @@ diff --git a/mm/cma.c b/mm/cma.c
  
  	trace_cma_alloc_start(name, count, align);
  
-@@ -440,8 +448,29 @@ static struct page *__cma_alloc(struct cma *cma, unsigned long count,
+@@ -448,8 +456,29 @@ static struct page *__cma_alloc(struct cma *cma, unsigned long count,
  				bitmap_maxno, start, bitmap_count, mask,
  				offset);
  		if (bitmap_no >= bitmap_maxno) {
@@ -146,7 +146,7 @@ diff --git a/mm/cma.c b/mm/cma.c
  		}
  		bitmap_set(cma->bitmap, bitmap_no, bitmap_count);
  		/*
-@@ -501,6 +530,7 @@ static struct page *__cma_alloc(struct cma *cma, unsigned long count,
+@@ -509,6 +538,7 @@ static struct page *__cma_alloc(struct cma *cma, unsigned long count,
  
  	return page;
  }

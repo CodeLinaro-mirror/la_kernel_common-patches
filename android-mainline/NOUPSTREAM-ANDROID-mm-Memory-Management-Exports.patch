@@ -32,7 +32,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 diff --git a/include/linux/oom.h b/include/linux/oom.h
 --- a/include/linux/oom.h
 +++ b/include/linux/oom.h
-@@ -110,6 +110,8 @@ extern int unregister_oom_notifier(struct notifier_block *nb);
+@@ -109,6 +109,8 @@ extern int unregister_oom_notifier(struct notifier_block *nb);
  extern bool oom_killer_disable(signed long timeout);
  extern void oom_killer_enable(void);
  
@@ -60,7 +60,7 @@ diff --git a/mm/cma.c b/mm/cma.c
  
  static unsigned long cma_bitmap_aligned_mask(const struct cma *cma,
  					     unsigned int align_order)
-@@ -547,6 +549,7 @@ struct page *cma_alloc(struct cma *cma, unsigned long count,
+@@ -555,6 +557,7 @@ struct page *cma_alloc(struct cma *cma, unsigned long count,
  {
  	return __cma_alloc(cma, count, align, GFP_KERNEL | (no_warn ? __GFP_NOWARN : 0));
  }
@@ -68,7 +68,7 @@ diff --git a/mm/cma.c b/mm/cma.c
  
  struct folio *cma_alloc_folio(struct cma *cma, int order, gfp_t gfp)
  {
-@@ -610,6 +613,7 @@ bool cma_release(struct cma *cma, const struct page *pages,
+@@ -618,6 +621,7 @@ bool cma_release(struct cma *cma, const struct page *pages,
  
  	return true;
  }
@@ -76,7 +76,7 @@ diff --git a/mm/cma.c b/mm/cma.c
  
  bool cma_free_folio(struct cma *cma, const struct folio *folio)
  {
-@@ -632,3 +636,4 @@ int cma_for_each_area(int (*it)(struct cma *cma, void *data), void *data)
+@@ -640,3 +644,4 @@ int cma_for_each_area(int (*it)(struct cma *cma, void *data), void *data)
  
  	return 0;
  }
@@ -84,7 +84,7 @@ diff --git a/mm/cma.c b/mm/cma.c
 diff --git a/mm/memory.c b/mm/memory.c
 --- a/mm/memory.c
 +++ b/mm/memory.c
-@@ -181,6 +181,7 @@ void mm_trace_rss_stat(struct mm_struct *mm, int member)
+@@ -179,6 +179,7 @@ void mm_trace_rss_stat(struct mm_struct *mm, int member)
  {
  	trace_rss_stat(mm, member);
  }
@@ -95,7 +95,7 @@ diff --git a/mm/memory.c b/mm/memory.c
 diff --git a/mm/mmap.c b/mm/mmap.c
 --- a/mm/mmap.c
 +++ b/mm/mmap.c
-@@ -735,6 +735,7 @@ unsigned long vm_unmapped_area(struct vm_unmapped_area_info *info)
+@@ -719,6 +719,7 @@ unsigned long vm_unmapped_area(struct vm_unmapped_area_info *info)
  	trace_vm_unmapped_area(addr, info);
  	return addr;
  }
@@ -103,7 +103,7 @@ diff --git a/mm/mmap.c b/mm/mmap.c
  
  /* Get an address range which is currently unmapped.
   * For shmat() with addr=0.
-@@ -920,6 +921,7 @@ __get_unmapped_area(struct file *file, unsigned long addr, unsigned long len,
+@@ -908,6 +909,7 @@ __get_unmapped_area(struct file *file, unsigned long addr, unsigned long len,
  	error = security_mmap_addr(addr);
  	return error ? error : addr;
  }
@@ -114,7 +114,7 @@ diff --git a/mm/mmap.c b/mm/mmap.c
 diff --git a/mm/oom_kill.c b/mm/oom_kill.c
 --- a/mm/oom_kill.c
 +++ b/mm/oom_kill.c
-@@ -422,7 +422,7 @@ static int dump_task(struct task_struct *p, void *arg)
+@@ -421,7 +421,7 @@ static int dump_task(struct task_struct *p, void *arg)
   * State information includes task's pid, uid, tgid, vm size, rss,
   * pgtables_bytes, swapents, oom_score_adj value, and name.
   */
@@ -123,7 +123,7 @@ diff --git a/mm/oom_kill.c b/mm/oom_kill.c
  {
  	pr_info("Tasks state (memory values in pages):\n");
  	pr_info("[  pid  ]   uid  tgid total_vm      rss rss_anon rss_file rss_shmem pgtables_bytes swapents oom_score_adj name\n");
-@@ -438,6 +438,7 @@ static void dump_tasks(struct oom_control *oc)
+@@ -437,6 +437,7 @@ static void dump_tasks(struct oom_control *oc)
  		rcu_read_unlock();
  	}
  }
@@ -134,7 +134,7 @@ diff --git a/mm/oom_kill.c b/mm/oom_kill.c
 diff --git a/mm/percpu.c b/mm/percpu.c
 --- a/mm/percpu.c
 +++ b/mm/percpu.c
-@@ -2383,6 +2383,7 @@ phys_addr_t per_cpu_ptr_to_phys(void *addr)
+@@ -2384,6 +2384,7 @@ phys_addr_t per_cpu_ptr_to_phys(void *addr)
  		return page_to_phys(pcpu_addr_to_page(addr)) +
  		       offset_in_page(addr);
  }
