@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream aaf20f870da0 Linux v6.12-10296-gaaf20f870da0
-# Matches android-mainline 31d7fec70086 ("Merge aaf20f870da0 ("Merge tag 'rpmsg-v6.13' of git://git.kernel.org/pub/scm/linux/kernel/git/remoteproc/linux") into android-mainline")
+# Applies onto upstream b5287c55deda Linux v6.12-10298-gb5287c55deda
+# Matches android-mainline c4b847d8dee6 ("Merge b5287c55deda ("Merge tag 'vfs-6.13.exec.deny_write_access.revert' of git://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -21,7 +21,6 @@ TODO-Revert-Makefile.extrawarn-turn-on-missing-prototypes-globally.patch
 ANDROID-Revert-HID-do-not-assume-HAT-Switch-logical-max-8.patch
 Revert-fib-rules-no-longer-hold-RTNL-in-fib_nl_dumprule.patch
 ANDROID-Revert-neighbour-fix-neigh_dump_info-return-value.patch
-Revert-fs-don-t-block-i_writecount-during-exec.patch
 Revert-mm-remove-PG_error.patch
 _____ANNOTATION-pending-upstream_____.patch
 ONHOLD-FROMLIST-dma-buf-dma-heap-Keep-track-of-the-heap-device-struct.patch
