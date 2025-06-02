@@ -2,8 +2,8 @@
 # android-mainline patches
 #
 # Applies onto upstream 78a2cbd809ef Linux v6.12-9440-g78a2cbd809ef
-# Matches android-mainline ef143cc9d68a ("Merge 78a2cbd809ef ("Merge tag 'libnvdimm-for-6.13' of git://git.kernel.org/pub/scm/linux/kernel/git/nvdimm/nvdimm") into android-mainline")
-# Status: Tested
+# Matches android-mainline e3307b7f3bb2 ("ANDROID: dma: Select CONFIG_DMA_ENGINE_RAID in Kconfig.gki")
+# Status: Untested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch

@@ -138,7 +138,7 @@ diff --git a/include/linux/sched/task.h b/include/linux/sched/task.h
 diff --git a/init/Kconfig.gki b/init/Kconfig.gki
 --- a/init/Kconfig.gki
 +++ b/init/Kconfig.gki
-@@ -246,6 +246,21 @@ config GKI_HIDDEN_DMA_CONFIGS
+@@ -247,6 +247,21 @@ config GKI_HIDDEN_DMA_CONFIGS
  	  Dummy config option used to enable the hidden DMA configs,
  	  required by various SoC platforms.
  
@@ -160,7 +160,7 @@ diff --git a/init/Kconfig.gki b/init/Kconfig.gki
  # Atrocities needed for
  # a) building GKI modules in separate tree, or
  # b) building drivers that are not modularizable
-@@ -279,6 +294,7 @@ config GKI_HACKS_TO_FIX
+@@ -280,6 +295,7 @@ config GKI_HACKS_TO_FIX
  	select GKI_HIDDEN_MM_CONFIGS
  	select GKI_HIDDEN_ETHERNET_CONFIGS
  	select GKI_HIDDEN_DMA_CONFIGS
