@@ -27,23 +27,22 @@ Change-Id: Icd07b5e475555ef3eaa0ae9e18a1ae9a4b981679
 Signed-off-by: Eric Biggers <ebiggers@google.com>
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
- drivers/android/vendor_hooks.c |  4 +++
- drivers/ufs/core/ufshcd.c      | 25 +++++++++++++-
- include/trace/hooks/ufshcd.h   | 61 ++++++++++++++++++++++++++++++++++
- 3 files changed, 89 insertions(+), 1 deletion(-)
+ drivers/android/vendor_hooks.c |  3 ++
+ drivers/ufs/core/ufshcd.c      | 23 +++++++++++++-
+ include/trace/hooks/ufshcd.h   | 56 ++++++++++++++++++++++++++++++++++
+ 3 files changed, 81 insertions(+), 1 deletion(-)
  create mode 100644 include/trace/hooks/ufshcd.h
 
 diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
 --- a/drivers/android/vendor_hooks.c
 +++ b/drivers/android/vendor_hooks.c
-@@ -56,6 +56,10 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_ufs_update_sysfs);
+@@ -56,6 +56,9 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_ufs_update_sysfs);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_ufs_send_command);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_ufs_compl_command);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_syscall_prctl_finished);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_ufs_send_uic_command);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_ufs_send_tm_command);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_ufs_check_int_errors);
-+EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_ufs_update_sdev);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_cgroup_attach);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_iommu_setup_dma_ops);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_ptype_head);
@@ -108,16 +107,7 @@ diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
  	err = ufshcd_map_sg(hba, lrbp);
  	if (err) {
  		ufshcd_release(hba);
-@@ -5197,6 +5213,8 @@ static int ufshcd_slave_alloc(struct scsi_device *sdev)
- 
- 	ufshcd_setup_links(hba, sdev);
- 
-+	trace_android_vh_ufs_update_sdev(sdev);
-+
- 	return 0;
- }
- 
-@@ -5530,6 +5548,7 @@ void ufshcd_compl_one_cqe(struct ufs_hba *hba, int task_tag,
+@@ -5530,6 +5546,7 @@ void ufshcd_compl_one_cqe(struct ufs_hba *hba, int task_tag,
  	lrbp->compl_time_stamp = ktime_get();
  	cmd = lrbp->cmd;
  	if (cmd) {
@@ -125,7 +115,7 @@ diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
  		if (unlikely(ufshcd_should_inform_monitor(hba, lrbp)))
  			ufshcd_update_monitor(hba, lrbp);
  		ufshcd_add_command_trace(hba, task_tag, UFS_CMD_COMP);
-@@ -5538,6 +5557,7 @@ void ufshcd_compl_one_cqe(struct ufs_hba *hba, int task_tag,
+@@ -5538,6 +5555,7 @@ void ufshcd_compl_one_cqe(struct ufs_hba *hba, int task_tag,
  		/* Do not touch lrbp after scsi done */
  		scsi_done(cmd);
  	} else if (hba->dev_cmd.complete) {
@@ -133,7 +123,7 @@ diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
  		if (cqe) {
  			ocs = le32_to_cpu(cqe->status) & MASK_OCS;
  			lrbp->utr_descriptor_ptr->header.ocs = ocs;
-@@ -6809,6 +6829,8 @@ static irqreturn_t ufshcd_check_errors(struct ufs_hba *hba, u32 intr_status)
+@@ -6809,6 +6827,8 @@ static irqreturn_t ufshcd_check_errors(struct ufs_hba *hba, u32 intr_status)
  		queue_eh_work = true;
  	}
  
@@ -142,7 +132,7 @@ diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
  	if (queue_eh_work) {
  		/*
  		 * update the transfer error masks to sticky bits, let's do this
-@@ -10636,7 +10658,8 @@ int ufshcd_init(struct ufs_hba *hba, void __iomem *mmio_base, unsigned int irq)
+@@ -10636,7 +10656,8 @@ int ufshcd_init(struct ufs_hba *hba, void __iomem *mmio_base, unsigned int irq)
  		goto out_disable;
  
  	async_schedule(ufshcd_async_scan, hba);
@@ -156,7 +146,7 @@ diff --git a/include/trace/hooks/ufshcd.h b/include/trace/hooks/ufshcd.h
 new file mode 100644
 --- /dev/null
 +++ b/include/trace/hooks/ufshcd.h
-@@ -0,0 +1,61 @@
+@@ -0,0 +1,56 @@
 +/* SPDX-License-Identifier: GPL-2.0 */
 +#undef TRACE_SYSTEM
 +#define TRACE_SYSTEM ufshcd
@@ -209,11 +199,6 @@ new file mode 100644
 +DECLARE_HOOK(android_vh_ufs_check_int_errors,
 +	TP_PROTO(struct ufs_hba *hba, bool queue_eh_work),
 +	TP_ARGS(hba, queue_eh_work));
-+
-+struct scsi_device;
-+DECLARE_HOOK(android_vh_ufs_update_sdev,
-+	TP_PROTO(struct scsi_device *sdev),
-+	TP_ARGS(sdev));
 +
 +#endif /* _TRACE_HOOK_UFSHCD_H */
 +/* This part must be outside protection */

@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream fb527fc1f36e Linux v6.12-9620-gfb527fc1f36e
-# Matches android-mainline d9f5e07300cf ("Merge fb527fc1f36e ("Merge tag 'fuse-update-6.13' of git://git.kernel.org/pub/scm/linux/kernel/git/mszeredi/fuse") into android-mainline")
+# Matches android-mainline 59aeb0cc4e8c ("ANDROID: gki - set CONFIG_BPF_LSM=y")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
