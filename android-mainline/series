@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream fb527fc1f36e Linux v6.12-9620-gfb527fc1f36e
-# Matches android-mainline 59aeb0cc4e8c ("ANDROID: gki - set CONFIG_BPF_LSM=y")
+# Applies onto upstream 44b4d13b70f6 Linux v6.12-9661-g44b4d13b70f6
+# Matches android-mainline 8e8a446126fd ("Merge 44b4d13b70f6 ("Merge tag 'f2fs-for-6.13-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/jaegeuk/f2fs") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -23,7 +23,6 @@ Revert-fib-rules-no-longer-hold-RTNL-in-fib_nl_dumprule.patch
 ANDROID-Revert-neighbour-fix-neigh_dump_info-return-value.patch
 Revert-fs-don-t-block-i_writecount-during-exec.patch
 Revert-mm-remove-PG_error.patch
-Revert-f2fs-remove-unreachable-lazytime-mount-option-parsing.patch
 _____ANNOTATION-pending-upstream_____.patch
 ONHOLD-FROMLIST-dma-buf-dma-heap-Keep-track-of-the-heap-device-struct.patch
 ONHOLD-FROMLIST-dma-buf-system_heap-Add-a-system-uncached-heap-re-using-the-system-heap.patch
