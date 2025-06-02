@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 1746db26f85e Linux v6.12-10238-g1746db26f85e
-# Matches android-mainline dd0e581bf507 ("ANDROID: GKI: rename the pwrctl modules")
+# Applies onto upstream 750909d55a9d Linux v6.12-10259-g750909d55a9d
+# Matches android-mainline d72704cdddee ("Merge 750909d55a9d ("Merge tag 'i3c/for-6.13' of git://git.kernel.org/pub/scm/linux/kernel/git/i3c/linux") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
