@@ -24,16 +24,16 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  arch/arm64/configs/amlogic_gki.fragment | 135 +++++
  arch/arm64/configs/crashdump_defconfig  |  79 +++
  arch/arm64/configs/db845c_gki.fragment  | 355 +++++++++++
- arch/arm64/configs/gki_defconfig        | 760 ++++++++++++++++++++++++
+ arch/arm64/configs/gki_defconfig        | 759 ++++++++++++++++++++++++
  arch/arm64/configs/microdroid_defconfig | 178 ++++++
  arch/arm64/configs/rockpi4_gki.fragment |  80 +++
  arch/x86/configs/crashdump_defconfig    |  83 +++
- arch/x86/configs/gki_defconfig          | 699 ++++++++++++++++++++++
+ arch/x86/configs/gki_defconfig          | 698 ++++++++++++++++++++++
  arch/x86/configs/microdroid_defconfig   | 246 ++++++++
  gki/aarch64/defconfig/allmodconfig      |  10 +
  gki/arm/defconfig/allmodconfig          |  11 +
  gki/x86_64/defconfig/allmodconfig       |  11 +
- 12 files changed, 2647 insertions(+)
+ 12 files changed, 2645 insertions(+)
  create mode 100644 arch/arm64/configs/amlogic_gki.fragment
  create mode 100644 arch/arm64/configs/crashdump_defconfig
  create mode 100644 arch/arm64/configs/db845c_gki.fragment
@@ -635,7 +635,7 @@ diff --git a/arch/arm64/configs/gki_defconfig b/arch/arm64/configs/gki_defconfig
 new file mode 100644
 --- /dev/null
 +++ b/arch/arm64/configs/gki_defconfig
-@@ -0,0 +1,760 @@
+@@ -0,0 +1,759 @@
 +CONFIG_UAPI_HEADER_TEST=y
 +CONFIG_LOCALVERSION="-4k"
 +CONFIG_AUDIT=y
@@ -1381,7 +1381,6 @@ new file mode 100644
 +CONFIG_KFENCE=y
 +CONFIG_KFENCE_SAMPLE_INTERVAL=500
 +CONFIG_KFENCE_NUM_OBJECTS=63
-+CONFIG_KFENCE_STATIC_KEYS=y
 +CONFIG_PANIC_ON_OOPS=y
 +CONFIG_PANIC_TIMEOUT=-1
 +CONFIG_SOFTLOCKUP_DETECTOR=y
@@ -1756,7 +1755,7 @@ diff --git a/arch/x86/configs/gki_defconfig b/arch/x86/configs/gki_defconfig
 new file mode 100644
 --- /dev/null
 +++ b/arch/x86/configs/gki_defconfig
-@@ -0,0 +1,699 @@
+@@ -0,0 +1,698 @@
 +CONFIG_UAPI_HEADER_TEST=y
 +CONFIG_KERNEL_LZ4=y
 +CONFIG_AUDIT=y
@@ -2442,7 +2441,6 @@ new file mode 100644
 +CONFIG_KFENCE=y
 +CONFIG_KFENCE_SAMPLE_INTERVAL=500
 +CONFIG_KFENCE_NUM_OBJECTS=63
-+CONFIG_KFENCE_STATIC_KEYS=y
 +CONFIG_PANIC_ON_OOPS=y
 +CONFIG_PANIC_TIMEOUT=-1
 +CONFIG_SOFTLOCKUP_DETECTOR=y

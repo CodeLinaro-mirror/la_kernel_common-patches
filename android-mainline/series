@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 0637a68b9c6c Linux v6.12-9547-g0637a68b9c6c
-# Matches android-mainline a9b5a6d2cd0a ("Merge 0637a68b9c6c ("Merge tag 'scsi-misc' of git://git.kernel.org/pub/scm/linux/kernel/git/jejb/scsi") into android-mainline")
+# Matches android-mainline 32044f75b864 ("Revert "ANDROID: gki_defconfig: enable CONFIG_KFENCE_STATIC_KEYS"")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
