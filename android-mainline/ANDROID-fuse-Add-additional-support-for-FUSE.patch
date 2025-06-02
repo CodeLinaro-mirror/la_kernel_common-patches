@@ -15,7 +15,7 @@ Signed-off-by: Daniel Rosenberg <drosen@google.com>
  fs/fuse/dev.c                           |  9 +++++
  fs/fuse/dir.c                           | 50 +++++++++++++++++++++++++
  fs/fuse/file.c                          |  9 +++++
- fs/fuse/fuse_i.h                        | 11 +++++-
+ fs/fuse/fuse_i.h                        | 12 +++++-
  fs/fuse/inode.c                         | 42 ++++++++++++++++++---
  fs/fuse/iomode.c                        | 48 +++++++++++++++++++++---
  fs/fuse/passthrough.c                   | 33 +++++++++++++++-
@@ -23,7 +23,7 @@ Signed-off-by: Daniel Rosenberg <drosen@google.com>
  include/linux/dcache.h                  |  3 +-
  include/linux/fsnotify.h                | 25 +++++++++++++
  include/uapi/linux/fuse.h               |  1 +
- 12 files changed, 242 insertions(+), 18 deletions(-)
+ 12 files changed, 243 insertions(+), 18 deletions(-)
  create mode 100644 Documentation/ABI/testing/sysfs-fs-fuse
 
 diff --git a/Documentation/ABI/testing/sysfs-fs-fuse b/Documentation/ABI/testing/sysfs-fs-fuse
@@ -49,7 +49,7 @@ diff --git a/fs/fuse/dev.c b/fs/fuse/dev.c
  #include <linux/pagemap.h>
  #include <linux/file.h>
  #include <linux/slab.h>
-@@ -2040,6 +2041,14 @@ static ssize_t fuse_dev_do_write(struct fuse_dev *fud,
+@@ -2052,6 +2053,14 @@ static ssize_t fuse_dev_do_write(struct fuse_dev *fud,
  		err = copy_out_args(cs, req->args, nbytes);
  	fuse_copy_finish(cs);
  
@@ -134,7 +134,7 @@ diff --git a/fs/fuse/dir.c b/fs/fuse/dir.c
 diff --git a/fs/fuse/file.c b/fs/fuse/file.c
 --- a/fs/fuse/file.c
 +++ b/fs/fuse/file.c
-@@ -2557,8 +2557,16 @@ static int fuse_file_mmap(struct file *file, struct vm_area_struct *vma)
+@@ -2624,8 +2624,16 @@ static int fuse_file_mmap(struct file *file, struct vm_area_struct *vma)
  	 */
  	if (fuse_file_passthrough(ff))
  		return fuse_passthrough_mmap(file, vma);
@@ -151,7 +151,7 @@ diff --git a/fs/fuse/file.c b/fs/fuse/file.c
  
  	/*
  	 * FOPEN_DIRECT_IO handling is special compared to O_DIRECT,
-@@ -3354,6 +3362,7 @@ void fuse_init_file_inode(struct inode *inode, unsigned int flags)
+@@ -3421,6 +3429,7 @@ void fuse_init_file_inode(struct inode *inode, unsigned int flags)
  	INIT_LIST_HEAD(&fi->queued_writes);
  	fi->writectr = 0;
  	fi->iocachectr = 0;
@@ -181,17 +181,20 @@ diff --git a/fs/fuse/fuse_i.h b/fs/fuse/fuse_i.h
  
  #ifdef CONFIG_FUSE_PASSTHROUGH
  	/** Reference to backing file in passthrough mode */
-@@ -312,6 +315,9 @@ struct fuse_args {
+@@ -313,8 +316,12 @@ struct fuse_args {
  	struct fuse_in_arg in_args[3];
  	struct fuse_arg out_args[2];
  	void (*end)(struct fuse_mount *fm, struct fuse_args *args, int error);
++
+ 	/* Used for kvec iter backed by vmalloc address */
+ 	void *vmap_base;
 +
 +	/* Path used for completing d_canonical_path */
 +	struct path *canonical_path;
  };
  
  struct fuse_args_pages {
-@@ -770,6 +776,9 @@ struct fuse_conn {
+@@ -773,6 +780,9 @@ struct fuse_conn {
  	/** Is bmap not implemented by fs? */
  	unsigned no_bmap:1;
  
@@ -204,7 +207,7 @@ diff --git a/fs/fuse/fuse_i.h b/fs/fuse/fuse_i.h
 diff --git a/fs/fuse/inode.c b/fs/fuse/inode.c
 --- a/fs/fuse/inode.c
 +++ b/fs/fuse/inode.c
-@@ -176,6 +176,7 @@ static void fuse_evict_inode(struct inode *inode)
+@@ -186,6 +186,7 @@ static void fuse_evict_inode(struct inode *inode)
  	}
  	if (S_ISREG(inode->i_mode) && !fuse_is_bad(inode)) {
  		WARN_ON(fi->iocachectr != 0);
@@ -212,7 +215,7 @@ diff --git a/fs/fuse/inode.c b/fs/fuse/inode.c
  		WARN_ON(!list_empty(&fi->write_files));
  		WARN_ON(!list_empty(&fi->queued_writes));
  	}
-@@ -1332,16 +1333,11 @@ static void process_init_reply(struct fuse_mount *fm, struct fuse_args *args,
+@@ -1365,16 +1366,11 @@ static void process_init_reply(struct fuse_mount *fm, struct fuse_args *args,
  			 * on a stacked fs (e.g. overlayfs) themselves and with
  			 * max_stack_depth == 1, FUSE fs can be stacked as the
  			 * underlying fs of a stacked fs (e.g. overlayfs).
@@ -230,7 +233,7 @@ diff --git a/fs/fuse/inode.c b/fs/fuse/inode.c
  				fc->passthrough = 1;
  				fc->max_stack_depth = arg->max_stack_depth;
  				fm->sb->s_stack_depth = arg->max_stack_depth;
-@@ -2088,6 +2084,34 @@ static void fuse_fs_cleanup(void)
+@@ -2129,6 +2125,34 @@ static void fuse_fs_cleanup(void)
  
  static struct kobject *fuse_kobj;
  
@@ -265,7 +268,7 @@ diff --git a/fs/fuse/inode.c b/fs/fuse/inode.c
  static int fuse_sysfs_init(void)
  {
  	int err;
-@@ -2102,8 +2126,13 @@ static int fuse_sysfs_init(void)
+@@ -2143,8 +2167,13 @@ static int fuse_sysfs_init(void)
  	if (err)
  		goto out_fuse_unregister;
  
@@ -279,7 +282,7 @@ diff --git a/fs/fuse/inode.c b/fs/fuse/inode.c
   out_fuse_unregister:
  	kobject_put(fuse_kobj);
   out_err:
-@@ -2112,6 +2141,7 @@ static int fuse_sysfs_init(void)
+@@ -2153,6 +2182,7 @@ static int fuse_sysfs_init(void)
  
  static void fuse_sysfs_cleanup(void)
  {
