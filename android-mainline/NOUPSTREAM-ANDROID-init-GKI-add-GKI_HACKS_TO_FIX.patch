@@ -22,8 +22,8 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  arch/arm64/Kconfig |   2 +-
  init/Kconfig       |   4 +
- init/Kconfig.gki   | 289 +++++++++++++++++++++++++++++++++++++++++++++
- 3 files changed, 294 insertions(+), 1 deletion(-)
+ init/Kconfig.gki   | 290 +++++++++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 295 insertions(+), 1 deletion(-)
  create mode 100644 init/Kconfig.gki
 
 diff --git a/arch/arm64/Kconfig b/arch/arm64/Kconfig
@@ -53,7 +53,7 @@ diff --git a/init/Kconfig.gki b/init/Kconfig.gki
 new file mode 100644
 --- /dev/null
 +++ b/init/Kconfig.gki
-@@ -0,0 +1,289 @@
+@@ -0,0 +1,290 @@
 +config GKI_HIDDEN_DRM_CONFIGS
 +	bool "Hidden DRM configs needed for GKI"
 +	select DRM_KMS_HELPER if (HAS_IOMEM && DRM)
@@ -97,6 +97,7 @@ new file mode 100644
 +
 +config GKI_HIDDEN_SND_CONFIGS
 +	bool "Hidden SND configs needed for GKI"
++	select SND_COMPRESS_ACCEL
 +	select SND_VMASTER
 +	select SND_PCM_ELD
 +	select SND_JACK
