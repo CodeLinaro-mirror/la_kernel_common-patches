@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream b50ecc5aca4d Linux v6.12-10077-gb50ecc5aca4d
-# Matches android-mainline 55670275a4b2 ("ANDROID: GKI: Enable SND_COMPRESS_ACCEL")
+# Applies onto upstream 1746db26f85e Linux v6.12-10238-g1746db26f85e
+# Matches android-mainline 3476d2cdea2e ("Merge 1746db26f85e ("Merge tag 'pci-v6.13-changes' of git://git.kernel.org/pub/scm/linux/kernel/git/pci/pci") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
