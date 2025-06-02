@@ -81,7 +81,7 @@ diff --git a/Documentation/kbuild/kbuild.rst b/Documentation/kbuild/kbuild.rst
 diff --git a/Makefile b/Makefile
 --- a/Makefile
 +++ b/Makefile
-@@ -467,6 +467,7 @@ KBUILD_HOSTRUSTFLAGS := $(rust_common_flags) -O -Cstrip=debuginfo \
+@@ -472,6 +472,7 @@ KBUILD_HOSTRUSTFLAGS := $(rust_common_flags) -O -Cstrip=debuginfo \
  			-Zallow-features= $(HOSTRUSTFLAGS)
  KBUILD_HOSTLDFLAGS  := $(HOST_LFS_LDFLAGS) $(HOSTLDFLAGS)
  KBUILD_HOSTLDLIBS   := $(HOST_LFS_LIBS) $(HOSTLDLIBS)
@@ -89,7 +89,7 @@ diff --git a/Makefile b/Makefile
  
  # Make variables (CC, etc...)
  CPP		= $(CC) -E
-@@ -588,7 +589,7 @@ export HOSTRUSTC KBUILD_HOSTRUSTFLAGS
+@@ -596,7 +597,7 @@ export HOSTRUSTC KBUILD_HOSTRUSTFLAGS
  export CPP AR NM STRIP OBJCOPY OBJDUMP READELF PAHOLE RESOLVE_BTFIDS LEX YACC AWK INSTALLKERNEL
  export PERL PYTHON3 CHECK CHECKFLAGS MAKE UTS_MACHINE HOSTCXX
  export KGZIP KBZIP2 KLZOP LZMA LZ4 XZ ZSTD
@@ -101,7 +101,7 @@ diff --git a/Makefile b/Makefile
 diff --git a/rust/Makefile b/rust/Makefile
 --- a/rust/Makefile
 +++ b/rust/Makefile
-@@ -338,7 +338,7 @@ quiet_cmd_rustc_procmacro = $(RUSTC_OR_CLIPPY_QUIET) P $@
+@@ -346,7 +346,7 @@ quiet_cmd_rustc_procmacro = $(RUSTC_OR_CLIPPY_QUIET) P $@
        cmd_rustc_procmacro = \
  	$(RUSTC_OR_CLIPPY) $(rust_common_flags) \
  		-Clinker-flavor=gcc -Clinker=$(HOSTCC) \
