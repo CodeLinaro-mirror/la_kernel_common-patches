@@ -98,7 +98,7 @@ diff --git a/Makefile b/Makefile
  endif
  
  modules: modules_prepare
-@@ -1908,7 +1926,7 @@ KBUILD_MODULES :=
+@@ -1907,7 +1925,7 @@ KBUILD_MODULES :=
  endif # CONFIG_MODULES
  
  PHONY += modpost
@@ -107,7 +107,7 @@ diff --git a/Makefile b/Makefile
  	 $(if $(KBUILD_MODULES), modules_check)
  	$(Q)$(MAKE) -f $(srctree)/scripts/Makefile.modpost
  
-@@ -1958,7 +1976,7 @@ endif
+@@ -1957,7 +1975,7 @@ endif
  # Error messages still appears in the original language
  PHONY += $(build-dir)
  $(build-dir): prepare
@@ -116,7 +116,7 @@ diff --git a/Makefile b/Makefile
  
  clean-dirs := $(addprefix _clean_, $(clean-dirs))
  PHONY += $(clean-dirs) clean
-@@ -2017,7 +2035,7 @@ quiet_cmd_gen_compile_commands = GEN     $@
+@@ -2016,7 +2034,7 @@ quiet_cmd_gen_compile_commands = GEN     $@
        cmd_gen_compile_commands = $(PYTHON3) $< -a $(AR) -o $@ $(filter-out $<, $(real-prereqs))
  
  $(extmod_prefix)compile_commands.json: $(srctree)/scripts/clang-tools/gen_compile_commands.py \

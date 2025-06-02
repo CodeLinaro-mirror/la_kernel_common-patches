@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream b5287c55deda Linux v6.12-10298-gb5287c55deda
-# Matches android-mainline c4b847d8dee6 ("Merge b5287c55deda ("Merge tag 'vfs-6.13.exec.deny_write_access.revert' of git://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs") into android-mainline")
+# Applies onto upstream 93e064ce854a Linux v6.12-10763-g93e064ce854a
+# Matches android-mainline 00c949f1cd5e ("Merge 93e064ce854a ("Merge tag 'modules-6.13-rc1-v2' of git://git.kernel.org/pub/scm/linux/kernel/git/modules/linux") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
