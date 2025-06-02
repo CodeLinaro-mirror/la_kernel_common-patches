@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 78a2cbd809ef Linux v6.12-9440-g78a2cbd809ef
-# Matches android-mainline e3307b7f3bb2 ("ANDROID: dma: Select CONFIG_DMA_ENGINE_RAID in Kconfig.gki")
+# Matches android-mainline 4d8ce1cb55cb ("UPSTREAM: cpufreq: intel_pstate: Use CPPC to get scaling factors")
 # Status: Untested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -47,6 +47,7 @@ FROMGIT-kbuild-rust-add-PROCMACROLDFLAGS.patch
 UPSTREAM-mq-deadline-don-t-call-req_get_ioprio-from-the-I-O-completion-handler.patch
 UPSTREAM-selinux-ignore-unknown-extended-permissions.patch
 UPSTREAM-drm-rockchip-avoid-64-bit-division.patch
+UPSTREAM-cpufreq-intel_pstate-Use-CPPC-to-get-scaling-factors.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 ANDROID-binder-fold-common-setup-of-node_prio.patch
