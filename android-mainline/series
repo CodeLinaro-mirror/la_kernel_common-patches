@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 0637a68b9c6c Linux v6.12-9547-g0637a68b9c6c
-# Matches android-mainline 32044f75b864 ("Revert "ANDROID: gki_defconfig: enable CONFIG_KFENCE_STATIC_KEYS"")
+# Applies onto upstream ff2a7a064a69 Linux v6.12-9589-gff2a7a064a69
+# Matches android-mainline 7e8717092d5b ("Merge ff2a7a064a69 ("Merge tag 'gfs2-for-6.13' of git://git.kernel.org/pub/scm/linux/kernel/git/gfs2/linux-gfs2") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
