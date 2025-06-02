@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream a0c1ca3934dd Linux v6.12-11135-ga0c1ca3934dd
-# Matches android-mainline a1540ac74c19 ("Merge a0c1ca3934dd ("Merge tag 'staging-6.13-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/gregkh/staging") into android-mainline")
+# Applies onto upstream 0e287d31b62b Linux v6.12-11930-g0e287d31b62b
+# Matches android-mainline e3a0561486b1 ("Merge 0e287d31b62b ("Merge tag 'rtc-6.13' of git://git.kernel.org/pub/scm/linux/kernel/git/abelloni/linux") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -44,7 +44,6 @@ FROMGIT-kheaders-use-tar-instead-of-cpio-for-copying-files.patch
 FROMGIT-kbuild-rust-add-PROCMACROLDFLAGS.patch
 UPSTREAM-mq-deadline-don-t-call-req_get_ioprio-from-the-I-O-completion-handler.patch
 UPSTREAM-selinux-ignore-unknown-extended-permissions.patch
-UPSTREAM-drm-rockchip-avoid-64-bit-division.patch
 UPSTREAM-cpufreq-intel_pstate-Use-CPPC-to-get-scaling-factors.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
