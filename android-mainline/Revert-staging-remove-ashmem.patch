@@ -12,14 +12,14 @@ Change-Id: Ie0a443d55e6e72df97c3d3eabb7358ae3a12548a
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  drivers/staging/Kconfig               |    2 +
- drivers/staging/Makefile              |    1 +
+ drivers/staging/Makefile              |    2 +
  drivers/staging/android/Kconfig       |   15 +
  drivers/staging/android/Makefile      |    4 +
  drivers/staging/android/TODO          |    8 +
  drivers/staging/android/ashmem.c      | 1002 +++++++++++++++++++++++++
  drivers/staging/android/ashmem.h      |   24 +
  drivers/staging/android/uapi/ashmem.h |   44 ++
- 8 files changed, 1100 insertions(+)
+ 8 files changed, 1101 insertions(+)
  create mode 100644 drivers/staging/android/Kconfig
  create mode 100644 drivers/staging/android/Makefile
  create mode 100644 drivers/staging/android/TODO
@@ -30,26 +30,22 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 diff --git a/drivers/staging/Kconfig b/drivers/staging/Kconfig
 --- a/drivers/staging/Kconfig
 +++ b/drivers/staging/Kconfig
-@@ -46,6 +46,8 @@ source "drivers/staging/nvec/Kconfig"
+@@ -50,4 +50,6 @@ source "drivers/staging/vme_user/Kconfig"
  
- source "drivers/staging/media/Kconfig"
+ source "drivers/staging/gpib/Kconfig"
  
 +source "drivers/staging/android/Kconfig"
 +
- source "drivers/staging/gdm724x/Kconfig"
- 
- source "drivers/staging/fbtft/Kconfig"
+ endif # STAGING
 diff --git a/drivers/staging/Makefile b/drivers/staging/Makefile
 --- a/drivers/staging/Makefile
 +++ b/drivers/staging/Makefile
-@@ -13,6 +13,7 @@ obj-$(CONFIG_VME_BUS)		+= vme_user/
- obj-$(CONFIG_IIO)		+= iio/
- obj-$(CONFIG_FB_SM750)		+= sm750fb/
- obj-$(CONFIG_MFD_NVEC)		+= nvec/
+@@ -14,3 +14,5 @@ obj-$(CONFIG_GREYBUS)		+= greybus/
+ obj-$(CONFIG_BCM2835_VCHIQ)	+= vc04_services/
+ obj-$(CONFIG_XIL_AXIS_FIFO)	+= axis-fifo/
+ obj-$(CONFIG_GPIB)	 	+= gpib/
++
 +obj-$(CONFIG_ASHMEM)		+= android/
- obj-$(CONFIG_LTE_GDM724X)	+= gdm724x/
- obj-$(CONFIG_FB_TFT)		+= fbtft/
- obj-$(CONFIG_MOST)		+= most/
 diff --git a/drivers/staging/android/Kconfig b/drivers/staging/android/Kconfig
 new file mode 100644
 --- /dev/null
