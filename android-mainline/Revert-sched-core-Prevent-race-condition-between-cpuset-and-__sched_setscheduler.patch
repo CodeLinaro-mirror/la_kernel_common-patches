@@ -36,7 +36,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
 --- a/kernel/cgroup/cpuset.c
 +++ b/kernel/cgroup/cpuset.c
-@@ -1079,6 +1079,7 @@ void rebuild_sched_domains(void)
+@@ -1082,6 +1082,7 @@ void rebuild_sched_domains(void)
  	rebuild_sched_domains_cpuslocked();
  	cpus_read_unlock();
  }

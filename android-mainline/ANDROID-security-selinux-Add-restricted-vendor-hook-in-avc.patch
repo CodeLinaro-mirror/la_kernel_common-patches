@@ -127,7 +127,7 @@ diff --git a/security/selinux/avc.c b/security/selinux/avc.c
  struct avc_entry {
  	u32			ssid;
  	u32			tsid;
-@@ -430,6 +433,7 @@ static void avc_node_free(struct rcu_head *rhead)
+@@ -436,6 +439,7 @@ static void avc_node_free(struct rcu_head *rhead)
  
  static void avc_node_delete(struct avc_node *node)
  {
@@ -135,7 +135,7 @@ diff --git a/security/selinux/avc.c b/security/selinux/avc.c
  	hlist_del_rcu(&node->list);
  	call_rcu(&node->rhead, avc_node_free);
  	atomic_dec(&selinux_avc.avc_cache.active_nodes);
-@@ -445,6 +449,7 @@ static void avc_node_kill(struct avc_node *node)
+@@ -451,6 +455,7 @@ static void avc_node_kill(struct avc_node *node)
  
  static void avc_node_replace(struct avc_node *new, struct avc_node *old)
  {
@@ -143,7 +143,7 @@ diff --git a/security/selinux/avc.c b/security/selinux/avc.c
  	hlist_replace_rcu(&old->list, &new->list);
  	call_rcu(&old->rhead, avc_node_free);
  	atomic_dec(&selinux_avc.avc_cache.active_nodes);
-@@ -551,8 +556,10 @@ static struct avc_node *avc_lookup(u32 ssid, u32 tsid, u16 tclass)
+@@ -557,8 +562,10 @@ static struct avc_node *avc_lookup(u32 ssid, u32 tsid, u16 tclass)
  	avc_cache_stats_incr(lookups);
  	node = avc_search_node(ssid, tsid, tclass);
  
@@ -155,7 +155,7 @@ diff --git a/security/selinux/avc.c b/security/selinux/avc.c
  
  	avc_cache_stats_incr(misses);
  	return NULL;
-@@ -632,6 +639,7 @@ static void avc_insert(u32 ssid, u32 tsid, u16 tclass,
+@@ -638,6 +645,7 @@ static void avc_insert(u32 ssid, u32 tsid, u16 tclass,
  		}
  	}
  	hlist_add_head_rcu(&node->list, head);
@@ -175,7 +175,7 @@ diff --git a/security/selinux/ss/services.c b/security/selinux/ss/services.c
  struct selinux_policy_convert_data {
  	struct convert_context_args args;
  	struct sidtab_convert_params sidtab_params;
-@@ -2241,6 +2243,7 @@ void selinux_policy_commit(struct selinux_load_state *load_state)
+@@ -2255,6 +2257,7 @@ void selinux_policy_commit(struct selinux_load_state *load_state)
  		 */
  		selinux_mark_initialized();
  		selinux_complete_init();

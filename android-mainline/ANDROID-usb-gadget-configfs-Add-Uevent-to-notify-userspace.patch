@@ -60,7 +60,7 @@ new file mode 100644
 diff --git a/drivers/usb/gadget/Kconfig b/drivers/usb/gadget/Kconfig
 --- a/drivers/usb/gadget/Kconfig
 +++ b/drivers/usb/gadget/Kconfig
-@@ -235,6 +235,17 @@ config USB_CONFIGFS
+@@ -237,6 +237,17 @@ config USB_CONFIGFS
  	  appropriate symbolic links.
  	  For more information see Documentation/usb/gadget_configfs.rst.
  
@@ -645,7 +645,7 @@ diff --git a/drivers/usb/gadget/configfs.c b/drivers/usb/gadget/configfs.c
  		ret = unregister_gadget(gi);
  		if (ret)
  			goto err;
-@@ -2037,10 +2042,16 @@ static struct config_group *gadgets_make(
+@@ -2041,10 +2046,16 @@ static struct config_group *gadgets_make(
  	if (!gi->composite.gadget_driver.function)
  		goto out_free_driver_name;
  
@@ -662,7 +662,7 @@ diff --git a/drivers/usb/gadget/configfs.c b/drivers/usb/gadget/configfs.c
  err:
  	kfree(gi);
  	return ERR_PTR(-ENOMEM);
-@@ -2048,6 +2059,10 @@ static struct config_group *gadgets_make(
+@@ -2052,6 +2063,10 @@ static struct config_group *gadgets_make(
  
  static void gadgets_drop(struct config_group *group, struct config_item *item)
  {
@@ -673,7 +673,7 @@ diff --git a/drivers/usb/gadget/configfs.c b/drivers/usb/gadget/configfs.c
  	config_item_put(item);
  }
  
-@@ -2087,7 +2102,13 @@ static int __init gadget_cfs_init(void)
+@@ -2091,7 +2106,13 @@ static int __init gadget_cfs_init(void)
  
  	config_group_init(&gadget_subsys.su_group);
  
@@ -687,7 +687,7 @@ diff --git a/drivers/usb/gadget/configfs.c b/drivers/usb/gadget/configfs.c
  	return ret;
  }
  module_init(gadget_cfs_init);
-@@ -2095,5 +2116,6 @@ module_init(gadget_cfs_init);
+@@ -2099,5 +2120,6 @@ module_init(gadget_cfs_init);
  static void __exit gadget_cfs_exit(void)
  {
  	configfs_unregister_subsystem(&gadget_subsys);

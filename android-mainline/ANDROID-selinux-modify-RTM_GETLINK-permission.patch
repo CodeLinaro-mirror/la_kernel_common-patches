@@ -64,7 +64,7 @@ diff --git a/security/selinux/include/security.h b/security/selinux/include/secu
  struct selinux_policy_convert_data;
  
  struct selinux_load_state {
-@@ -388,5 +394,6 @@ extern void avtab_cache_init(void);
+@@ -391,5 +397,6 @@ extern void avtab_cache_init(void);
  extern void ebitmap_cache_init(void);
  extern void hashtab_cache_init(void);
  extern int security_sidtab_hash_stats(char *page);
@@ -145,7 +145,7 @@ diff --git a/security/selinux/ss/policydb.h b/security/selinux/ss/policydb.h
 diff --git a/security/selinux/ss/services.c b/security/selinux/ss/services.c
 --- a/security/selinux/ss/services.c
 +++ b/security/selinux/ss/services.c
-@@ -2144,6 +2144,9 @@ static void security_load_policycaps(struct selinux_policy *policy)
+@@ -2158,6 +2158,9 @@ static void security_load_policycaps(struct selinux_policy *policy)
  			pr_info("SELinux:  unknown policy capability %u\n",
  				i);
  	}
