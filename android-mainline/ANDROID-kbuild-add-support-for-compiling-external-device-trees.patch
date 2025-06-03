@@ -26,14 +26,14 @@ Signed-off-by: Will McVicker <willmcvicker@google.com>
 Change-Id: Ibf05544ee8250a68b882328817a267518ae478b5
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
- Makefile              | 8 ++++++--
+ Makefile              | 7 +++++--
  scripts/Makefile.dtbs | 4 +++-
- 2 files changed, 9 insertions(+), 3 deletions(-)
+ 2 files changed, 8 insertions(+), 3 deletions(-)
 
 diff --git a/Makefile b/Makefile
 --- a/Makefile
 +++ b/Makefile
-@@ -1423,7 +1423,9 @@ kselftest-merge:
+@@ -1475,7 +1475,9 @@ kselftest-merge:
  # Devicetree files
  
  ifneq ($(wildcard $(srctree)/arch/$(SRCARCH)/boot/dts/),)
@@ -44,13 +44,12 @@ diff --git a/Makefile b/Makefile
  endif
  
  ifneq ($(dtstree),)
-@@ -1974,7 +1976,9 @@ $(clean-dirs):
+@@ -2020,7 +2022,8 @@ $(clean-dirs):
  
  clean: $(clean-dirs)
  	$(call cmd,rmfiles)
--	@find $(or $(KBUILD_EXTMOD), .) $(RCS_FIND_IGNORE) \
-+	@find $(or $(KBUILD_EXTMOD), .) \
-+		$(if $(filter-out arch/$(SRCARCH)/boot/dts, $(dtstree)), $(dtstree)) \
+-	@find . $(RCS_FIND_IGNORE) \
++	@find . $(if $(filter-out arch/$(SRCARCH)/boot/dts, $(dtstree)), $(dtstree)) \
 +		$(RCS_FIND_IGNORE) \
  		\( -name '*.[aios]' -o -name '*.rsi' -o -name '*.ko' -o -name '.*.cmd' \
  		-o -name '*.ko.*' \

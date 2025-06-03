@@ -38,7 +38,7 @@ diff --git a/scripts/Makefile.modinst b/scripts/Makefile.modinst
 @@ -60,6 +60,10 @@ suffix-$(CONFIG_MODULE_COMPRESS_ZSTD)	:= .zst
  endif
  
- modules := $(patsubst $(extmod_prefix)%.o, $(dst)/%.ko$(suffix-y), $(modules))
+ modules := $(patsubst %.o, $(dst)/%.ko$(suffix-y), $(modules))
 +ifneq ($(KBUILD_EXTMOD),)
 +extmod_suffix := $(shell echo "${KBUILD_EXTMOD}" | md5sum | cut -d " " -f 1)
 +modules += $(dst)/modules.order.$(extmod_suffix)
@@ -46,7 +46,7 @@ diff --git a/scripts/Makefile.modinst b/scripts/Makefile.modinst
  install-$(CONFIG_MODULES) += $(modules)
  
  __modinst: $(install-y)
-@@ -124,6 +128,14 @@ $(dst)/%.ko: $(extmod_prefix)%.ko FORCE
+@@ -124,6 +128,14 @@ $(dst)/%.ko: %.ko FORCE
  	$(call cmd,strip)
  	$(call cmd,sign)
  

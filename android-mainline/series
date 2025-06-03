@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 0e287d31b62b Linux v6.12-11930-g0e287d31b62b
-# Matches android-mainline 1e42b2a2840f ("Revert "ANDROID: kbuild: Add support for installing out-of-tree kernel headers"")
+# Applies onto upstream 6a34dfa15d6e Linux v6.12-12016-g6a34dfa15d6e
+# Matches android-mainline f9d46163004f ("Merge 'Merge tag 'kbuild-v6.13' of git://git.kernel.org/pub/scm/linux/kernel/git/masahiroy/linux-kbuild'")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch

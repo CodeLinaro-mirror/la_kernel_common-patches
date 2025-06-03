@@ -20,7 +20,7 @@ Signed-off-by: Alice Ryhl <aliceryhl@google.com>
 diff --git a/arch/Kconfig b/arch/Kconfig
 --- a/arch/Kconfig
 +++ b/arch/Kconfig
-@@ -856,14 +856,16 @@ config HAVE_CFI_ICALL_NORMALIZE_INTEGERS_CLANG
+@@ -895,14 +895,16 @@ config HAVE_CFI_ICALL_NORMALIZE_INTEGERS_CLANG
  	def_bool y
  	depends on $(cc-option,-fsanitize=kcfi -fsanitize-cfi-icall-experimental-normalize-integers)
  	# With GCOV/KASAN we need this fix: https://github.com/llvm/llvm-project/pull/104826
