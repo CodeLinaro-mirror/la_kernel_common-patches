@@ -150,7 +150,7 @@ diff --git a/mm/util.c b/mm/util.c
  /**
   * kfree_const - conditionally free memory
   * @x: pointer to the memory
-@@ -584,6 +588,7 @@ unsigned long vm_mmap_pgoff(struct file *file, unsigned long addr,
+@@ -579,6 +583,7 @@ unsigned long vm_mmap_pgoff(struct file *file, unsigned long addr,
  		if (populate)
  			mm_populate(ret, populate);
  	}
@@ -171,7 +171,7 @@ diff --git a/mm/vmscan.c b/mm/vmscan.c
  struct scan_control {
  	/* How many pages shrink_list() should reclaim */
  	unsigned long nr_to_reclaim;
-@@ -2379,6 +2382,7 @@ static void get_scan_count(struct lruvec *lruvec, struct scan_control *sc,
+@@ -2386,6 +2389,7 @@ static void get_scan_count(struct lruvec *lruvec, struct scan_control *sc,
  	enum scan_balance scan_balance;
  	unsigned long ap, fp;
  	enum lru_list lru;
@@ -179,7 +179,7 @@ diff --git a/mm/vmscan.c b/mm/vmscan.c
  
  	/* If we have no swap space, do not bother scanning anon folios. */
  	if (!sc->may_swap || !can_reclaim_anon_pages(memcg, pgdat->node_id, sc)) {
-@@ -2416,11 +2420,15 @@ static void get_scan_count(struct lruvec *lruvec, struct scan_control *sc,
+@@ -2423,11 +2427,15 @@ static void get_scan_count(struct lruvec *lruvec, struct scan_control *sc,
  		goto out;
  	}
  

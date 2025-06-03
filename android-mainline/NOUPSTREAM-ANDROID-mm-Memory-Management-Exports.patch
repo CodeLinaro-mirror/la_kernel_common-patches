@@ -95,7 +95,7 @@ diff --git a/mm/memory.c b/mm/memory.c
 diff --git a/mm/mmap.c b/mm/mmap.c
 --- a/mm/mmap.c
 +++ b/mm/mmap.c
-@@ -719,6 +719,7 @@ unsigned long vm_unmapped_area(struct vm_unmapped_area_info *info)
+@@ -723,6 +723,7 @@ unsigned long vm_unmapped_area(struct vm_unmapped_area_info *info)
  	trace_vm_unmapped_area(addr, info);
  	return addr;
  }
@@ -103,7 +103,7 @@ diff --git a/mm/mmap.c b/mm/mmap.c
  
  /* Get an address range which is currently unmapped.
   * For shmat() with addr=0.
-@@ -909,6 +910,7 @@ __get_unmapped_area(struct file *file, unsigned long addr, unsigned long len,
+@@ -913,6 +914,7 @@ __get_unmapped_area(struct file *file, unsigned long addr, unsigned long len,
  	error = security_mmap_addr(addr);
  	return error ? error : addr;
  }
