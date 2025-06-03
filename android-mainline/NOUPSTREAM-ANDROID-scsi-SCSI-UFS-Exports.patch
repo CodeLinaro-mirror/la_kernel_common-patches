@@ -85,7 +85,7 @@ diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
  
  /**
   * struct uc_string_id - unicode string
-@@ -5914,7 +5920,7 @@ static inline int ufshcd_get_bkops_status(struct ufs_hba *hba, u32 *status)
+@@ -5951,7 +5957,7 @@ static inline int ufshcd_get_bkops_status(struct ufs_hba *hba, u32 *status)
   * to know whether auto bkops is enabled or disabled after this function
   * returns control to it.
   */
@@ -94,7 +94,7 @@ diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
  {
  	enum bkops_status status = hba->urgent_bkops_lvl;
  	u32 curr_status = 0;
-@@ -5939,6 +5945,7 @@ static int ufshcd_bkops_ctrl(struct ufs_hba *hba)
+@@ -5976,6 +5982,7 @@ static int ufshcd_bkops_ctrl(struct ufs_hba *hba)
  out:
  	return err;
  }
@@ -105,7 +105,7 @@ diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
 diff --git a/include/ufs/ufshcd.h b/include/ufs/ufshcd.h
 --- a/include/ufs/ufshcd.h
 +++ b/include/ufs/ufshcd.h
-@@ -1427,6 +1427,11 @@ static inline int ufshcd_disable_host_tx_lcc(struct ufs_hba *hba)
+@@ -1429,6 +1429,11 @@ static inline int ufshcd_disable_host_tx_lcc(struct ufs_hba *hba)
  	return ufshcd_dme_set(hba, UIC_ARG_MIB(PA_LOCAL_TX_LCC_ENABLE), 0);
  }
  
