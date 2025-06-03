@@ -2,8 +2,8 @@
 # android-mainline patches
 #
 # Applies onto upstream a6640c8c2fc0 Linux v6.13-1044-ga6640c8c2fc0
-# Matches android-mainline 7d9b0878e950 ("Merge a6640c8c2fc0 ("Merge tag 'objtool-core-2025-01-20' of git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip") into android-mainline")
-# Status: Tested
+# Matches android-mainline 89b828f617cd ("UPSTREAM: arm64/mm: Fix Boot panic on Ampere Altra")
+# Status: Untested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch
@@ -43,6 +43,7 @@ FROMGIT-kheaders-use-tar-instead-of-cpio-for-copying-files.patch
 FROMGIT-kbuild-rust-add-PROCMACROLDFLAGS.patch
 UPSTREAM-cpufreq-intel_pstate-Use-CPPC-to-get-scaling-factors.patch
 FROMLIST-setlocalversion-use-objtree-include-config-auto.conf.patch
+UPSTREAM-arm64-mm-Fix-Boot-panic-on-Ampere-Altra.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 ANDROID-binder-fold-common-setup-of-node_prio.patch
