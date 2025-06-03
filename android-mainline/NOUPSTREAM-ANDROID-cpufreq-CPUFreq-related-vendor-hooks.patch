@@ -17,11 +17,11 @@ Signed-off-by: Todd Kjos <tkjos@google.com>
 Change-Id: Ida11256f399f0730bc1228524b9687df3e7b8bf4
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
- drivers/android/vendor_hooks.c |  4 ++++
+ drivers/android/vendor_hooks.c |  8 ++++++++
  drivers/cpufreq/cpufreq.c      |  6 ++++--
  drivers/cpufreq/freq_table.c   |  1 +
  include/trace/hooks/cpufreq.h  | 25 +++++++++++++++++++++++++
- 4 files changed, 34 insertions(+), 2 deletions(-)
+ 4 files changed, 38 insertions(+), 2 deletions(-)
  create mode 100644 include/trace/hooks/cpufreq.h
 
 diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
@@ -35,7 +35,7 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
  #include <trace/hooks/ufshcd.h>
  #include <trace/hooks/cgroup.h>
  #include <trace/hooks/sys.h>
-@@ -38,12 +39,14 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_cpu_idle_exit);
+@@ -37,12 +38,14 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_cpu_idle_exit);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_mpam_set);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_wq_lockup_pool);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_ipi_stop);
@@ -50,14 +50,18 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_cpu_cgroup_attach);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_cpu_cgroup_online);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_ufs_fill_prdt);
-@@ -59,6 +62,7 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_allow_domain_state);
+@@ -58,6 +61,11 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_allow_domain_state);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_cpuidle_psci_enter);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_cpuidle_psci_exit);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_set_balance_anon_file_reclaim);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_show_max_freq);
- EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_commit_creds);
- EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_exit_creds);
- EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_override_creds);
++EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_commit_creds);
++EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_exit_creds);
++EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_override_creds);
++EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_revert_creds);
+ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_check_mmap_file);
+ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_check_bpf_syscall);
+ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_timer_calc_index);
 diff --git a/drivers/cpufreq/cpufreq.c b/drivers/cpufreq/cpufreq.c
 --- a/drivers/cpufreq/cpufreq.c
 +++ b/drivers/cpufreq/cpufreq.c

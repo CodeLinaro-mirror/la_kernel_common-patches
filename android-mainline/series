@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream ffd294d346d1 Linux v6.13
-# Matches android-mainline 2c6e6df57ed5 ("Merge tag 'v6.13' into android-mainline")
+# Matches android-mainline 5e5d81fed553 ("Revert "ANDROID: kernel: Add restricted vendor hook in creds"")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
