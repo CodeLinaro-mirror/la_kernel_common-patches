@@ -340,7 +340,7 @@ diff --git a/kernel/bpf/syscall.c b/kernel/bpf/syscall.c
  #define IS_FD_ARRAY(map) ((map)->map_type == BPF_MAP_TYPE_PERF_EVENT_ARRAY || \
  			  (map)->map_type == BPF_MAP_TYPE_CGROUP_ARRAY || \
  			  (map)->map_type == BPF_MAP_TYPE_ARRAY_OF_MAPS)
-@@ -5763,6 +5765,8 @@ static int __sys_bpf(enum bpf_cmd cmd, bpfptr_t uattr, unsigned int size)
+@@ -5767,6 +5769,8 @@ static int __sys_bpf(enum bpf_cmd cmd, bpfptr_t uattr, unsigned int size)
  	if (copy_from_bpfptr(&attr, uattr, size) != 0)
  		return -EFAULT;
  
@@ -454,7 +454,7 @@ diff --git a/kernel/sched/vendor_hooks.c b/kernel/sched/vendor_hooks.c
 diff --git a/kernel/sys.c b/kernel/sys.c
 --- a/kernel/sys.c
 +++ b/kernel/sys.c
-@@ -77,6 +77,8 @@
+@@ -79,6 +79,8 @@
  
  #include "uid16.h"
  
@@ -463,7 +463,7 @@ diff --git a/kernel/sys.c b/kernel/sys.c
  #ifndef SET_UNALIGN_CTL
  # define SET_UNALIGN_CTL(a, b)	(-EINVAL)
  #endif
-@@ -2813,6 +2815,7 @@ SYSCALL_DEFINE5(prctl, int, option, unsigned long, arg2, unsigned long, arg3,
+@@ -2816,6 +2818,7 @@ SYSCALL_DEFINE5(prctl, int, option, unsigned long, arg2, unsigned long, arg3,
  		error = -EINVAL;
  		break;
  	}

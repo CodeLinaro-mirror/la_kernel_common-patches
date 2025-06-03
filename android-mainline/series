@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 9cb2bf599b2c Linux v6.13-4791-g9cb2bf599b2c
-# Matches android-mainline 18b7754108c1 ("ANDROID: vendor_hooks: add dequeue_task_result in after_dequeue_task vh")
+# Applies onto upstream b477ff98d903 Linux v6.13-5128-gb477ff98d903
+# Matches android-mainline 612025d73327 ("Merge b477ff98d903 ("Merge tag 'xfs-merge-6.14' of git://git.kernel.org/pub/scm/fs/xfs/xfs-linux") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
