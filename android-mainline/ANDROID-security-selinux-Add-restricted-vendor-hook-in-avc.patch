@@ -16,29 +16,28 @@ Signed-off-by: Kuan-Ying Lee <Kuan-Ying.Lee@mediatek.com>
 Change-Id: Idbebeca926c2cb407264f2872b032e1f18462697
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
- drivers/android/vendor_hooks.c |  8 ++++++++
+ drivers/android/vendor_hooks.c |  7 +++++++
  include/trace/hooks/avc.h      | 33 +++++++++++++++++++++++++++++++++
  include/trace/hooks/selinux.h  | 21 +++++++++++++++++++++
  security/selinux/avc.c         | 10 +++++++++-
  security/selinux/ss/services.c |  3 +++
- 5 files changed, 74 insertions(+), 1 deletion(-)
+ 5 files changed, 73 insertions(+), 1 deletion(-)
  create mode 100644 include/trace/hooks/avc.h
  create mode 100644 include/trace/hooks/selinux.h
 
 diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
 --- a/drivers/android/vendor_hooks.c
 +++ b/drivers/android/vendor_hooks.c
-@@ -26,6 +26,9 @@
+@@ -26,6 +26,8 @@
  #include <trace/hooks/pm_domain.h>
  #include <trace/hooks/cpuidle_psci.h>
  #include <trace/hooks/vmscan.h>
 +#include <trace/hooks/avc.h>
-+#include <trace/hooks/creds.h>
 +#include <trace/hooks/selinux.h>
  #include <trace/hooks/syscall_check.h>
  #include <trace/hooks/timer.h>
  #include <trace/hooks/fpsimd.h>
-@@ -68,6 +71,11 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_cpuidle_psci_enter);
+@@ -68,6 +70,11 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_cpuidle_psci_enter);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_cpuidle_psci_exit);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_set_balance_anon_file_reclaim);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_show_max_freq);
@@ -47,9 +46,9 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_selinux_avc_node_replace);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_selinux_avc_lookup);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_selinux_is_initialized);
- EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_commit_creds);
- EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_exit_creds);
- EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_override_creds);
+ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_check_mmap_file);
+ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_check_bpf_syscall);
+ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_timer_calc_index);
 diff --git a/include/trace/hooks/avc.h b/include/trace/hooks/avc.h
 new file mode 100644
 --- /dev/null

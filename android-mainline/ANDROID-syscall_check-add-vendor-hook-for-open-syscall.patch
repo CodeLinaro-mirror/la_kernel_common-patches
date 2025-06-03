@@ -22,9 +22,9 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
 --- a/drivers/android/vendor_hooks.c
 +++ b/drivers/android/vendor_hooks.c
-@@ -81,6 +81,7 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_exit_creds);
- EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_override_creds);
- EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_revert_creds);
+@@ -76,6 +76,7 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_selinux_avc_node_replace);
+ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_selinux_avc_lookup);
+ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_selinux_is_initialized);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_check_mmap_file);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_check_file_open);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_check_bpf_syscall);
@@ -41,7 +41,7 @@ diff --git a/fs/open.c b/fs/open.c
  
  int do_truncate(struct mnt_idmap *idmap, struct dentry *dentry,
  		loff_t length, unsigned int time_attrs, struct file *filp)
-@@ -924,6 +925,7 @@ static int do_dentry_open(struct file *f,
+@@ -917,6 +918,7 @@ static int do_dentry_open(struct file *f,
  		error = -ENODEV;
  		goto cleanup_all;
  	}

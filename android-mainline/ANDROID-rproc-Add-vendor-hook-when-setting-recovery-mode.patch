@@ -26,7 +26,7 @@ Signed-off-by: Gokul krishna Krishnakumar <quic_gokukris@quicinc.com>
 diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
 --- a/drivers/android/vendor_hooks.c
 +++ b/drivers/android/vendor_hooks.c
-@@ -32,6 +32,7 @@
+@@ -31,6 +31,7 @@
  #include <trace/hooks/syscall_check.h>
  #include <trace/hooks/gic.h>
  #include <trace/hooks/gic_v3.h>
@@ -34,7 +34,7 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
  #include <trace/hooks/timer.h>
  #include <trace/hooks/fpsimd.h>
  
-@@ -86,5 +87,7 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_check_mmap_file);
+@@ -81,5 +82,7 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_check_mmap_file);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_check_file_open);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_gic_set_affinity);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_check_bpf_syscall);
