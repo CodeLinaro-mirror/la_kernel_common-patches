@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 8883957b3c9d Linux v6.13-5154-g8883957b3c9d
-# Matches android-mainline 19445c15edab ("Merge 8883957b3c9d ("Merge tag 'fsnotify_hsm_for_v6.14-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/jack/linux-fs") into android-mainline")
+# Applies onto upstream c9c0543b52d8 Linux v6.13-5613-gc9c0543b52d8
+# Matches android-mainline 2eaedeef49e7 ("Merge c9c0543b52d8 ("Merge tag 'platform-drivers-x86-v6.14-1' of git://git.kernel.org/pub/scm/linux/kernel/git/pdx86/platform-drivers-x86") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
