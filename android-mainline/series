@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 9cb2bf599b2c Linux v6.13-4791-g9cb2bf599b2c
-# Matches android-mainline 07ea573a0c17 ("Merge 9cb2bf599b2c ("Merge tag 'keys-next-6.14-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/jarkko/linux-tpmdd") into android-mainline")
+# Matches android-mainline 18b7754108c1 ("ANDROID: vendor_hooks: add dequeue_task_result in after_dequeue_task vh")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
