@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 0cb71708c581 Linux v6.12-12093-g0cb71708c581
-# Matches android-mainline bfd2a774f138 ("Merge 0cb71708c581 ("Merge tag 'pci-v6.13-fixes-1' of git://git.kernel.org/pub/scm/linux/kernel/git/pci/pci") into android-mainline")
+# Applies onto upstream 63f4993b792e Linux v6.12-12124-g63f4993b792e
+# Matches android-mainline b8e7220e8690 ("Merge 63f4993b792e ("Merge tag 'irq_urgent_for_v6.13_rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
