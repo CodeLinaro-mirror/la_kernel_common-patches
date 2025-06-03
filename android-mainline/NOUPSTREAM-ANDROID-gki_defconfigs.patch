@@ -31,9 +31,9 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  arch/arm64/configs/rockpi4_gki.fragment  |  80 +++
  arch/x86/configs/allmodconfig.fragment   |  11 +
  arch/x86/configs/crashdump_defconfig     |  83 +++
- arch/x86/configs/gki_defconfig           | 699 +++++++++++++++++++++
+ arch/x86/configs/gki_defconfig           | 700 +++++++++++++++++++++
  arch/x86/configs/microdroid_defconfig    | 246 ++++++++
- 12 files changed, 2647 insertions(+)
+ 12 files changed, 2648 insertions(+)
  create mode 100644 arch/arm/configs/allmodconfig.fragment
  create mode 100644 arch/arm64/configs/allmodconfig.fragment
  create mode 100644 arch/arm64/configs/amlogic_gki.fragment
@@ -1803,7 +1803,7 @@ diff --git a/arch/x86/configs/gki_defconfig b/arch/x86/configs/gki_defconfig
 new file mode 100644
 --- /dev/null
 +++ b/arch/x86/configs/gki_defconfig
-@@ -0,0 +1,699 @@
+@@ -0,0 +1,700 @@
 +CONFIG_UAPI_HEADER_TEST=y
 +CONFIG_KERNEL_LZ4=y
 +CONFIG_AUDIT=y
@@ -1841,6 +1841,7 @@ new file mode 100644
 +CONFIG_UCLAMP_TASK_GROUP=y
 +CONFIG_CGROUP_FREEZER=y
 +CONFIG_CPUSETS=y
++CONFIG_CPUSETS_V1=y
 +CONFIG_CGROUP_CPUACCT=y
 +CONFIG_CGROUP_BPF=y
 +CONFIG_NAMESPACES=y

@@ -587,7 +587,7 @@ new file mode 100644
 diff --git a/fs/crypto/inline_crypt.c b/fs/crypto/inline_crypt.c
 --- a/fs/crypto/inline_crypt.c
 +++ b/fs/crypto/inline_crypt.c
-@@ -298,6 +298,8 @@ static void fscrypt_generate_dun(const struct fscrypt_inode_info *ci,
+@@ -297,6 +297,8 @@ static void fscrypt_generate_dun(const struct fscrypt_inode_info *ci,
   * otherwise fscrypt_mergeable_bio() won't work as intended.
   *
   * The encryption context will be freed automatically when the bio is freed.
@@ -596,7 +596,7 @@ diff --git a/fs/crypto/inline_crypt.c b/fs/crypto/inline_crypt.c
   */
  void fscrypt_set_bio_crypt_ctx(struct bio *bio, const struct inode *inode,
  			       u64 first_lblk, gfp_t gfp_mask)
-@@ -305,6 +307,9 @@ void fscrypt_set_bio_crypt_ctx(struct bio *bio, const struct inode *inode,
+@@ -304,6 +306,9 @@ void fscrypt_set_bio_crypt_ctx(struct bio *bio, const struct inode *inode,
  	const struct fscrypt_inode_info *ci;
  	u64 dun[BLK_CRYPTO_DUN_ARRAY_SIZE];
  
@@ -606,7 +606,7 @@ diff --git a/fs/crypto/inline_crypt.c b/fs/crypto/inline_crypt.c
  	if (!fscrypt_inode_uses_inline_crypto(inode))
  		return;
  	ci = inode->i_crypt_info;
-@@ -379,6 +384,9 @@ EXPORT_SYMBOL_GPL(fscrypt_set_bio_crypt_ctx_bh);
+@@ -378,6 +383,9 @@ EXPORT_SYMBOL_GPL(fscrypt_set_bio_crypt_ctx_bh);
   * another way, such as I/O targeting only a single file (and thus a single key)
   * combined with fscrypt_limit_io_blocks() to ensure DUN contiguity.
   *
@@ -616,7 +616,7 @@ diff --git a/fs/crypto/inline_crypt.c b/fs/crypto/inline_crypt.c
   * Return: true iff the I/O is mergeable
   */
  bool fscrypt_mergeable_bio(struct bio *bio, const struct inode *inode,
-@@ -389,6 +397,9 @@ bool fscrypt_mergeable_bio(struct bio *bio, const struct inode *inode,
+@@ -388,6 +396,9 @@ bool fscrypt_mergeable_bio(struct bio *bio, const struct inode *inode,
  
  	if (!!bc != fscrypt_inode_uses_inline_crypto(inode))
  		return false;
@@ -626,7 +626,7 @@ diff --git a/fs/crypto/inline_crypt.c b/fs/crypto/inline_crypt.c
  	if (!bc)
  		return true;
  
-@@ -422,7 +433,8 @@ bool fscrypt_mergeable_bio_bh(struct bio *bio,
+@@ -421,7 +432,8 @@ bool fscrypt_mergeable_bio_bh(struct bio *bio,
  	u64 next_lblk;
  
  	if (!bh_get_inode_and_lblk_num(next_bh, &inode, &next_lblk))
@@ -662,7 +662,7 @@ diff --git a/fs/f2fs/data.c b/fs/f2fs/data.c
 diff --git a/include/linux/blk-crypto.h b/include/linux/blk-crypto.h
 --- a/include/linux/blk-crypto.h
 +++ b/include/linux/blk-crypto.h
-@@ -172,6 +172,9 @@ static inline bool bio_has_crypt_ctx(struct bio *bio)
+@@ -171,6 +171,9 @@ static inline bool bio_has_crypt_ctx(struct bio *bio)
  
  #endif /* CONFIG_BLK_INLINE_ENCRYPTION */
  
@@ -672,7 +672,7 @@ diff --git a/include/linux/blk-crypto.h b/include/linux/blk-crypto.h
  int __bio_crypt_clone(struct bio *dst, struct bio *src, gfp_t gfp_mask);
  /**
   * bio_crypt_clone - clone bio encryption context
-@@ -187,9 +190,42 @@ int __bio_crypt_clone(struct bio *dst, struct bio *src, gfp_t gfp_mask);
+@@ -186,9 +189,42 @@ int __bio_crypt_clone(struct bio *dst, struct bio *src, gfp_t gfp_mask);
  static inline int bio_crypt_clone(struct bio *dst, struct bio *src,
  				  gfp_t gfp_mask)
  {

@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream c9c0543b52d8 Linux v6.13-5613-gc9c0543b52d8
-# Matches android-mainline 2eaedeef49e7 ("Merge c9c0543b52d8 ("Merge tag 'platform-drivers-x86-v6.14-1' of git://git.kernel.org/pub/scm/linux/kernel/git/pdx86/platform-drivers-x86") into android-mainline")
+# Matches android-mainline c33a5a24e0f2 ("ANDROID: gki_defconfig: add CONFIG_CPUSETS_V1=y for x86 to match arm64")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -44,6 +44,14 @@ FROMGIT-kheaders-use-tar-instead-of-cpio-for-copying-files.patch
 FROMLIST-setlocalversion-use-objtree-include-config-auto.conf.patch
 UPSTREAM-arm64-mm-Fix-Boot-panic-on-Ampere-Altra.patch
 FROMLIST-libbpf-Fix-implicit-memfd_create-for-bionic.patch
+UPSTREAM-scsi-ufs-qcom-Fix-crypto-key-eviction.patch
+UPSTREAM-scsi-ufs-crypto-Add-ufs_hba_from_crypto_profile.patch
+UPSTREAM-scsi-ufs-qcom-Convert-to-use-UFSHCD_QUIRK_CUSTOM_CRYPTO_PROFILE.patch
+UPSTREAM-scsi-ufs-crypto-Remove-ufs_hba_variant_ops-program_key.patch
+UPSTREAM-blk-crypto-add-basic-hardware-wrapped-key-support.patch
+UPSTREAM-blk-crypto-show-supported-key-types-in-sysfs.patch
+UPSTREAM-blk-crypto-add-ioctls-to-create-and-prepare-hardware-wrapped-keys.patch
+FROMLIST-fscrypt-add-support-for-hardware-wrapped-keys.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 ANDROID-binder-fold-common-setup-of-node_prio.patch
@@ -116,8 +124,6 @@ ANDROID-Add-more-hvc-devices-for-virtio-console.patch
 _____ANNOTATION-graphics-changes_____.patch
 ANDROID-Allow-DRM_IOCTL_MODE_-_DUMB-for-render-clients.patch
 _____ANNOTATION-block-changes_____.patch
-ANDROID-block-add-basic-hardware-wrapped-key-support.patch
-ANDROID-fscrypt-add-support-for-hardware-wrapped-keys.patch
 _____ANNOTATION-device-mapper-changes_____.patch
 ANDROID-dm-bow-Add-dm-bow-feature.patch
 ANDROID-dm-add-dm-default-key-target-for-metadata-encryption.patch
@@ -126,6 +132,7 @@ ANDROID-dm-add-support-for-passing-through-derive_sw_secret.patch
 _____ANNOTATION-filesystem-changes_____.patch
 ANDROID-fuse-Add-additional-support-for-FUSE.patch
 ANDROID-overlayfs-override_creds-off-option-bypass-creator_cred.patch
+ANDROID-fscrypt-restore-compatibility-with-old-Android-HW-wrapped-keys.patch
 _____ANNOTATION-Incremental-filesystem_____.patch
 ANDROID-Initial-commit-of-Incremental-FS.patch
 ANDROID-Incremental-fs-Provide-self-tests.patch

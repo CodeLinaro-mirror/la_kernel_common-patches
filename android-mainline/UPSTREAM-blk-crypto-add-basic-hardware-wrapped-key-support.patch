@@ -1,53 +1,50 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Eric Biggers <ebiggers@google.com>
-Date: Thu, 21 Oct 2021 11:16:06 -0700
-Subject: ANDROID: block: add basic hardware-wrapped key support
+Date: Mon, 3 Feb 2025 22:00:35 -0800
+Subject: UPSTREAM: blk-crypto: add basic hardware-wrapped key support
 
 To prevent keys from being compromised if an attacker acquires read
 access to kernel memory, some inline encryption hardware can accept keys
 which are wrapped by a per-boot hardware-internal key.  This avoids
-needing to keep the plaintext keys in kernel memory, without restricting
-the number of keys that can be used.  Such keys can be initially
-generated either by software (in which case they must be imported to
-hardware to be wrapped) or directly by the hardware.  There is also a
-mechanism to derive a "software secret" for cryptographic tasks that
-can't be handled by inline encryption.
+needing to keep the raw keys in kernel memory, without limiting the
+number of keys that can be used.  Such hardware also supports deriving a
+"software secret" for cryptographic tasks that can't be handled by
+inline encryption; this is needed for fscrypt to work properly.
 
 To support this hardware, allow struct blk_crypto_key to represent a
-hardware-wrapped key as an alternative to a standard key, and make
-drivers set flags in struct blk_crypto_profile to indicate which types
-of keys they support.  Also add the derive_sw_secret() low-level
-operation, which drivers supporting wrapped keys must implement.
+hardware-wrapped key as an alternative to a raw key, and make drivers
+set flags in struct blk_crypto_profile to indicate which types of keys
+they support.  Also add the ->derive_sw_secret() low-level operation,
+which drivers supporting wrapped keys must implement.
 
 For more information, see the detailed documentation which this patch
 adds to Documentation/block/inline-encryption.rst.
 
-This is a reworked version of a patch which was temporily reverted by
-https://android-review.googlesource.com/c/kernel/common/+/1867367, and
-which originated from several ANDROID patches that were consolidated by
-https://android-review.googlesource.com/c/kernel/common-patches/+/1350782.
-This version of the patch matches the patch in the below "Link:" tag
-that was sent upstream as an RFC.  However, due to its history as
-ANDROID, it remains tagged as ANDROID rather than FROMLIST.
-
-Bug: 160883801
-Link: https://lore.kernel.org/r/20211021181608.54127-2-ebiggers@kernel.org
-Change-Id: I4d18c261c279d606457b33374234c0a037e1d45a
 Signed-off-by: Eric Biggers <ebiggers@google.com>
-Signed-off-by: Lee Jones <joneslee@google.com>
+Tested-by: Bartosz Golaszewski <bartosz.golaszewski@linaro.org> # sm8650
+Link: https://lore.kernel.org/r/20250204060041.409950-2-ebiggers@kernel.org
+Signed-off-by: Jens Axboe <axboe@kernel.dk>
+
+(cherry picked from commit ebc4176551cdd021d02f4d2ed734e7b65e44442a)
+Bug: 160883801
+Change-Id: I7a708fa9dd4b4f484770fc78019a0f15e860a109
+Signed-off-by: Eric Biggers <ebiggers@google.com>
 ---
- Documentation/block/inline-encryption.rst | 221 +++++++++++++++++++++-
- block/blk-crypto-fallback.c               |   5 +-
+ Documentation/block/inline-encryption.rst | 219 +++++++++++++++++++++-
+ block/blk-crypto-fallback.c               |   7 +-
  block/blk-crypto-internal.h               |   1 +
- block/blk-crypto-profile.c                |  62 ++++++
- block/blk-crypto.c                        |  50 ++++-
+ block/blk-crypto-profile.c                |  46 +++++
+ block/blk-crypto.c                        |  61 ++++--
  drivers/md/dm-table.c                     |   1 +
- drivers/mmc/host/cqhci-crypto.c           |   2 +
- drivers/ufs/core/ufshcd-crypto.c          |   1 +
- fs/crypto/inline_crypt.c                  |   3 +-
+ drivers/mmc/host/cqhci-crypto.c           |   8 +-
+ drivers/mmc/host/sdhci-msm.c              |   3 +-
+ drivers/ufs/core/ufshcd-crypto.c          |   7 +-
+ drivers/ufs/host/ufs-exynos.c             |   3 +-
+ drivers/ufs/host/ufs-qcom.c               |   3 +-
+ fs/crypto/inline_crypt.c                  |   4 +-
  include/linux/blk-crypto-profile.h        |  20 ++
- include/linux/blk-crypto.h                |  77 +++++++-
- 11 files changed, 419 insertions(+), 24 deletions(-)
+ include/linux/blk-crypto.h                |  72 ++++++-
+ 14 files changed, 417 insertions(+), 38 deletions(-)
 
 diff --git a/Documentation/block/inline-encryption.rst b/Documentation/block/inline-encryption.rst
 --- a/Documentation/block/inline-encryption.rst
@@ -60,14 +57,14 @@ diff --git a/Documentation/block/inline-encryption.rst b/Documentation/block/inl
 -key; the algorithm and data unit size the key will be used with; and the number
 -of bytes needed to represent the maximum data unit number the key will be used
 -with.
-+how it will be used.  This includes the type of the key (standard or
++how it will be used.  This includes the type of the key (raw or
 +hardware-wrapped); the actual bytes of the key; the size of the key; the
 +algorithm and data unit size the key will be used with; and the number of bytes
 +needed to represent the maximum data unit number the key will be used with.
  
  We introduce ``struct bio_crypt_ctx`` to represent an encryption context.  It
  contains a data unit number and a pointer to a blk_crypto_key.  We add pointers
-@@ -301,3 +301,216 @@ kernel will pretend that the device does not support hardware inline encryption
+@@ -301,3 +301,214 @@ kernel will pretend that the device does not support hardware inline encryption
  When the crypto API fallback is enabled, this means that all bios with and
  encryption context will use the fallback, and IO will complete as usual.  When
  the fallback is disabled, a bio with an encryption context will be failed.
@@ -125,19 +122,25 @@ diff --git a/Documentation/block/inline-encryption.rst b/Documentation/block/inl
 +if the kernel simply erased its copy of the key(s) after programming them into
 +keyslot(s) and thereafter only referred to them via keyslot number.
 +
-+However, that naive approach runs into the problem that it limits the number of
-+unlocked keys to the number of keyslots, which typically is a small number.  In
-+cases where there is only one encryption key system-wide (e.g., a full-disk
-+encryption key), that can be tolerable.  However, in general there can be many
-+logged-in users with many different keys, and/or many running applications with
-+application-specific encrypted storage areas.  This is especially true if
-+file-based encryption (e.g. fscrypt) is being used.
++However, that naive approach runs into a couple problems:
++
++- It limits the number of unlocked keys to the number of keyslots, which
++  typically is a small number.  In cases where there is only one encryption key
++  system-wide (e.g., a full-disk encryption key), that can be tolerable.
++  However, in general there can be many logged-in users with many different
++  keys, and/or many running applications with application-specific encrypted
++  storage areas.  This is especially true if file-based encryption (e.g.
++  fscrypt) is being used.
++
++- Inline crypto engines typically lose the contents of their keyslots if the
++  storage controller (usually UFS or eMMC) is reset.  Resetting the storage
++  controller is a standard error recovery procedure that is executed if certain
++  types of storage errors occur, and such errors can occur at any time.
++  Therefore, when inline crypto is being used, the operating system must always
++  be ready to reprogram the keyslots without user intervention.
 +
 +Thus, it is important for the kernel to still have a way to "remind" the
-+hardware about a key, without actually having the raw key itself.  This would
-+ensure that the number of hardware keyslots only limits the number of active I/O
-+requests, not other things such as the number of logged-in users, the number of
-+running apps, or the number of encrypted storage areas that apps can create.
++hardware about a key, without actually having the raw key itself.
 +
 +Somewhat less importantly, it is also desirable that the raw keys are never
 +visible to software at all, even while being initially unlocked.  This would
@@ -230,18 +233,18 @@ diff --git a/Documentation/block/inline-encryption.rst b/Documentation/block/inl
 +--------------
 +
 +The inline encryption support of the kernel's block layer ("blk-crypto") has
-+been extended to support hardware-wrapped keys as an alternative to standard
-+keys, when hardware support is available.  This works in the following way:
++been extended to support hardware-wrapped keys as an alternative to raw keys,
++when hardware support is available.  This works in the following way:
 +
 +- A ``key_types_supported`` field is added to the crypto capabilities in
 +  ``struct blk_crypto_profile``.  This allows device drivers to declare that
-+  they support standard keys, hardware-wrapped keys, or both.
++  they support raw keys, hardware-wrapped keys, or both.
 +
 +- ``struct blk_crypto_key`` can now contain a hardware-wrapped key as an
-+  alternative to a standard key; a ``key_type`` field is added to
++  alternative to a raw key; a ``key_type`` field is added to
 +  ``struct blk_crypto_config`` to distinguish between the different key types.
 +  This allows users of blk-crypto to en/decrypt data using a hardware-wrapped
-+  key in a way very similar to using a standard key.
++  key in a way very similar to using a raw key.
 +
 +- A new method ``blk_crypto_ll_ops::derive_sw_secret`` is added.  Device drivers
 +  that support hardware-wrapped keys must implement this method.  Users of
@@ -249,20 +252,12 @@ diff --git a/Documentation/block/inline-encryption.rst b/Documentation/block/inl
 +
 +- The programming and eviction of hardware-wrapped keys happens via
 +  ``blk_crypto_ll_ops::keyslot_program`` and
-+  ``blk_crypto_ll_ops::keyslot_evict``, just like it does for standard keys.  If
-+  a driver supports hardware-wrapped keys, then it must handle hardware-wrapped
++  ``blk_crypto_ll_ops::keyslot_evict``, just like it does for raw keys.  If a
++  driver supports hardware-wrapped keys, then it must handle hardware-wrapped
 +  keys being passed to these methods.
 +
 +blk-crypto-fallback doesn't support hardware-wrapped keys.  Therefore,
 +hardware-wrapped keys can only be used with actual inline encryption hardware.
-+
-+Currently, the kernel only works with hardware-wrapped keys in
-+ephemerally-wrapped form.  No generic kernel interfaces are provided for
-+generating or importing hardware-wrapped keys in the first place, or converting
-+them to ephemerally-wrapped form.  In Android, SoC vendors are required to
-+support these operations in their KeyMint implementation (a hardware abstraction
-+layer in userspace); for details, see the `Android documentation
-+<https://source.android.com/security/encryption/hw-wrapped-keys>`_.
 +
 +Testability
 +-----------
@@ -283,7 +278,7 @@ diff --git a/Documentation/block/inline-encryption.rst b/Documentation/block/inl
 +For an example of a test that verifies the ciphertext written to disk in the
 +"import" mode, see the fscrypt hardware-wrapped key tests in xfstests, or
 +`Android's vts_kernel_encryption_test
-+<https://android.googlesource.com/platform/test/vts-testcase/kernel/+/refs/heads/master/encryption/>`_.
++<https://android.googlesource.com/platform/test/vts-testcase/kernel/+/refs/heads/main/encryption/>`_.
 diff --git a/block/blk-crypto-fallback.c b/block/blk-crypto-fallback.c
 --- a/block/blk-crypto-fallback.c
 +++ b/block/blk-crypto-fallback.c
@@ -292,10 +287,19 @@ diff --git a/block/blk-crypto-fallback.c b/block/blk-crypto-fallback.c
   * key, but AES-XTS rejects that key, so we use some random bytes instead.
   */
 -static u8 blank_key[BLK_CRYPTO_MAX_KEY_SIZE];
-+static u8 blank_key[BLK_CRYPTO_MAX_STANDARD_KEY_SIZE];
++static u8 blank_key[BLK_CRYPTO_MAX_RAW_KEY_SIZE];
  
  static void blk_crypto_fallback_evict_keyslot(unsigned int slot)
  {
+@@ -119,7 +119,7 @@ blk_crypto_fallback_keyslot_program(struct blk_crypto_profile *profile,
+ 		blk_crypto_fallback_evict_keyslot(slot);
+ 
+ 	slotp->crypto_mode = crypto_mode;
+-	err = crypto_skcipher_setkey(slotp->tfms[crypto_mode], key->raw,
++	err = crypto_skcipher_setkey(slotp->tfms[crypto_mode], key->bytes,
+ 				     key->size);
+ 	if (err) {
+ 		blk_crypto_fallback_evict_keyslot(slot);
 @@ -539,7 +539,7 @@ static int blk_crypto_fallback_init(void)
  	if (blk_crypto_fallback_inited)
  		return 0;
@@ -309,7 +313,7 @@ diff --git a/block/blk-crypto-fallback.c b/block/blk-crypto-fallback.c
  
  	blk_crypto_fallback_profile->ll_ops = blk_crypto_fallback_ll_ops;
  	blk_crypto_fallback_profile->max_dun_bytes_supported = BLK_CRYPTO_MAX_IV_SIZE;
-+	blk_crypto_fallback_profile->key_types_supported = BLK_CRYPTO_KEY_TYPE_STANDARD;
++	blk_crypto_fallback_profile->key_types_supported = BLK_CRYPTO_KEY_TYPE_RAW;
  
  	/* All blk-crypto modes have a crypto API fallback. */
  	for (i = 0; i < BLK_ENCRYPTION_MODE_MAX; i++)
@@ -336,16 +340,14 @@ diff --git a/block/blk-crypto-profile.c b/block/blk-crypto-profile.c
  	return true;
  }
  
-@@ -462,6 +464,60 @@ bool blk_crypto_register(struct blk_crypto_profile *profile,
+@@ -462,6 +464,44 @@ bool blk_crypto_register(struct blk_crypto_profile *profile,
  }
  EXPORT_SYMBOL_GPL(blk_crypto_register);
  
 +/**
 + * blk_crypto_derive_sw_secret() - Derive software secret from wrapped key
-+ * @bdev: a block device whose hardware-wrapped keys implementation is
-+ *	  compatible (blk_crypto_hw_wrapped_keys_compatible()) with all block
-+ *	  devices on which the key will be used.
-+ * @eph_key: the hardware-wrapped key in ephemerally-wrapped form
++ * @bdev: a block device that supports hardware-wrapped keys
++ * @eph_key: a hardware-wrapped key in ephemerally-wrapped form
 + * @eph_key_size: size of @eph_key in bytes
 + * @sw_secret: (output) the software secret
 + *
@@ -357,7 +359,7 @@ diff --git a/block/blk-crypto-profile.c b/block/blk-crypto-profile.c
 + *
 + * Return: 0 on success, -EOPNOTSUPP if the block device doesn't support
 + *	   hardware-wrapped keys, -EBADMSG if the key isn't a valid
-+ *	   hardware-wrapped key, or another -errno code.
++ *	   ephemerally-wrapped key, or another -errno code.
 + */
 +int blk_crypto_derive_sw_secret(struct block_device *bdev,
 +				const u8 *eph_key, size_t eph_key_size,
@@ -380,24 +382,10 @@ diff --git a/block/blk-crypto-profile.c b/block/blk-crypto-profile.c
 +	return err;
 +}
 +
-+/**
-+ * blk_crypto_hw_wrapped_keys_compatible() - Check HW-wrapped key compatibility
-+ * @bdev1: the first block device
-+ * @bdev2: the second block device
-+ *
-+ * Return: true if HW-wrapped keys used on @bdev1 can also be used on @bdev2.
-+ */
-+bool blk_crypto_hw_wrapped_keys_compatible(struct block_device *bdev1,
-+					   struct block_device *bdev2)
-+{
-+	return bdev_get_queue(bdev1)->crypto_profile ==
-+		bdev_get_queue(bdev2)->crypto_profile;
-+}
-+
  /**
   * blk_crypto_intersect_capabilities() - restrict supported crypto capabilities
   *					 by child device
-@@ -485,10 +541,12 @@ void blk_crypto_intersect_capabilities(struct blk_crypto_profile *parent,
+@@ -485,10 +525,12 @@ void blk_crypto_intersect_capabilities(struct blk_crypto_profile *parent,
  			    child->max_dun_bytes_supported);
  		for (i = 0; i < ARRAY_SIZE(child->modes_supported); i++)
  			parent->modes_supported[i] &= child->modes_supported[i];
@@ -410,7 +398,7 @@ diff --git a/block/blk-crypto-profile.c b/block/blk-crypto-profile.c
  	}
  }
  EXPORT_SYMBOL_GPL(blk_crypto_intersect_capabilities);
-@@ -521,6 +579,9 @@ bool blk_crypto_has_capabilities(const struct blk_crypto_profile *target,
+@@ -521,6 +563,9 @@ bool blk_crypto_has_capabilities(const struct blk_crypto_profile *target,
  	    target->max_dun_bytes_supported)
  		return false;
  
@@ -420,7 +408,7 @@ diff --git a/block/blk-crypto-profile.c b/block/blk-crypto-profile.c
  	return true;
  }
  EXPORT_SYMBOL_GPL(blk_crypto_has_capabilities);
-@@ -555,5 +616,6 @@ void blk_crypto_update_capabilities(struct blk_crypto_profile *dst,
+@@ -555,5 +600,6 @@ void blk_crypto_update_capabilities(struct blk_crypto_profile *dst,
  	       sizeof(dst->modes_supported));
  
  	dst->max_dun_bytes_supported = src->max_dun_bytes_supported;
@@ -430,7 +418,7 @@ diff --git a/block/blk-crypto-profile.c b/block/blk-crypto-profile.c
 diff --git a/block/blk-crypto.c b/block/blk-crypto.c
 --- a/block/blk-crypto.c
 +++ b/block/blk-crypto.c
-@@ -23,18 +23,21 @@ const struct blk_crypto_mode blk_crypto_modes[] = {
+@@ -23,24 +23,28 @@ const struct blk_crypto_mode blk_crypto_modes[] = {
  		.name = "AES-256-XTS",
  		.cipher_str = "xts(aes)",
  		.keysize = 64,
@@ -452,7 +440,14 @@ diff --git a/block/blk-crypto.c b/block/blk-crypto.c
  		.ivsize = 32,
  	},
  	[BLK_ENCRYPTION_MODE_SM4_XTS] = {
-@@ -76,9 +79,15 @@ static int __init bio_crypt_ctx_init(void)
+ 		.name = "SM4-XTS",
+ 		.cipher_str = "xts(sm4)",
+ 		.keysize = 32,
++		.security_strength = 16,
+ 		.ivsize = 16,
+ 	},
+ };
+@@ -76,9 +80,15 @@ static int __init bio_crypt_ctx_init(void)
  	/* This is assumed in various places. */
  	BUILD_BUG_ON(BLK_ENCRYPTION_MODE_INVALID != 0);
  
@@ -464,48 +459,50 @@ diff --git a/block/blk-crypto.c b/block/blk-crypto.c
  	for (i = 0; i < BLK_ENCRYPTION_MODE_MAX; i++) {
 -		BUG_ON(blk_crypto_modes[i].keysize > BLK_CRYPTO_MAX_KEY_SIZE);
 +		BUG_ON(blk_crypto_modes[i].keysize >
-+		       BLK_CRYPTO_MAX_STANDARD_KEY_SIZE);
++		       BLK_CRYPTO_MAX_RAW_KEY_SIZE);
 +		BUG_ON(blk_crypto_modes[i].security_strength >
 +		       blk_crypto_modes[i].keysize);
  		BUG_ON(blk_crypto_modes[i].ivsize > BLK_CRYPTO_MAX_IV_SIZE);
  	}
  
-@@ -315,8 +324,9 @@ int __blk_crypto_rq_bio_prep(struct request *rq, struct bio *bio,
+@@ -315,17 +325,20 @@ int __blk_crypto_rq_bio_prep(struct request *rq, struct bio *bio,
  /**
   * blk_crypto_init_key() - Prepare a key for use with blk-crypto
   * @blk_key: Pointer to the blk_crypto_key to initialize.
 - * @raw_key: Pointer to the raw key. Must be the correct length for the chosen
 - *	     @crypto_mode; see blk_crypto_modes[].
-+ * @raw_key: the raw bytes of the key
-+ * @raw_key_size: size of the raw key in bytes
-+ * @key_type: type of the key -- either standard or hardware-wrapped
++ * @key_bytes: the bytes of the key
++ * @key_size: size of the key in bytes
++ * @key_type: type of the key -- either raw or hardware-wrapped
   * @crypto_mode: identifier for the encryption algorithm to use
   * @dun_bytes: number of bytes that will be used to specify the DUN when this
   *	       key is used
-@@ -325,7 +335,9 @@ int __blk_crypto_rq_bio_prep(struct request *rq, struct bio *bio,
+  * @data_unit_size: the data unit size to use for en/decryption
+  *
   * Return: 0 on success, -errno on failure.  The caller is responsible for
-  *	   zeroizing both blk_key and raw_key when done with them.
+- *	   zeroizing both blk_key and raw_key when done with them.
++ *	   zeroizing both blk_key and key_bytes when done with them.
   */
 -int blk_crypto_init_key(struct blk_crypto_key *blk_key, const u8 *raw_key,
 +int blk_crypto_init_key(struct blk_crypto_key *blk_key,
-+			const u8 *raw_key, size_t raw_key_size,
++			const u8 *key_bytes, size_t key_size,
 +			enum blk_crypto_key_type key_type,
  			enum blk_crypto_mode_num crypto_mode,
  			unsigned int dun_bytes,
  			unsigned int data_unit_size)
-@@ -338,8 +350,19 @@ int blk_crypto_init_key(struct blk_crypto_key *blk_key, const u8 *raw_key,
+@@ -338,8 +351,19 @@ int blk_crypto_init_key(struct blk_crypto_key *blk_key, const u8 *raw_key,
  		return -EINVAL;
  
  	mode = &blk_crypto_modes[crypto_mode];
 -	if (mode->keysize == 0)
 +	switch (key_type) {
-+	case BLK_CRYPTO_KEY_TYPE_STANDARD:
-+		if (raw_key_size != mode->keysize)
++	case BLK_CRYPTO_KEY_TYPE_RAW:
++		if (key_size != mode->keysize)
 +			return -EINVAL;
 +		break;
 +	case BLK_CRYPTO_KEY_TYPE_HW_WRAPPED:
-+		if (raw_key_size < mode->security_strength ||
-+		    raw_key_size > BLK_CRYPTO_MAX_HW_WRAPPED_KEY_SIZE)
++		if (key_size < mode->security_strength ||
++		    key_size > BLK_CRYPTO_MAX_HW_WRAPPED_KEY_SIZE)
 +			return -EINVAL;
 +		break;
 +	default:
@@ -514,7 +511,7 @@ diff --git a/block/blk-crypto.c b/block/blk-crypto.c
  
  	if (dun_bytes == 0 || dun_bytes > mode->ivsize)
  		return -EINVAL;
-@@ -350,9 +373,10 @@ int blk_crypto_init_key(struct blk_crypto_key *blk_key, const u8 *raw_key,
+@@ -350,9 +374,10 @@ int blk_crypto_init_key(struct blk_crypto_key *blk_key, const u8 *raw_key,
  	blk_key->crypto_cfg.crypto_mode = crypto_mode;
  	blk_key->crypto_cfg.dun_bytes = dun_bytes;
  	blk_key->crypto_cfg.data_unit_size = data_unit_size;
@@ -522,30 +519,44 @@ diff --git a/block/blk-crypto.c b/block/blk-crypto.c
  	blk_key->data_unit_size_bits = ilog2(data_unit_size);
 -	blk_key->size = mode->keysize;
 -	memcpy(blk_key->raw, raw_key, mode->keysize);
-+	blk_key->size = raw_key_size;
-+	memcpy(blk_key->raw, raw_key, raw_key_size);
++	blk_key->size = key_size;
++	memcpy(blk_key->bytes, key_bytes, key_size);
  
  	return 0;
  }
-@@ -372,8 +396,10 @@ bool blk_crypto_config_supported_natively(struct block_device *bdev,
+@@ -372,8 +397,10 @@ bool blk_crypto_config_supported_natively(struct block_device *bdev,
  bool blk_crypto_config_supported(struct block_device *bdev,
  				 const struct blk_crypto_config *cfg)
  {
 -	return IS_ENABLED(CONFIG_BLK_INLINE_ENCRYPTION_FALLBACK) ||
 -	       blk_crypto_config_supported_natively(bdev, cfg);
 +	if (IS_ENABLED(CONFIG_BLK_INLINE_ENCRYPTION_FALLBACK) &&
-+	    cfg->key_type == BLK_CRYPTO_KEY_TYPE_STANDARD)
++	    cfg->key_type == BLK_CRYPTO_KEY_TYPE_RAW)
 +		return true;
 +	return blk_crypto_config_supported_natively(bdev, cfg);
  }
  
  /**
-@@ -396,6 +422,10 @@ int blk_crypto_start_using_key(struct block_device *bdev,
+@@ -387,15 +414,21 @@ bool blk_crypto_config_supported(struct block_device *bdev,
+  * an skcipher, and *should not* be called from the data path, since that might
+  * cause a deadlock
+  *
+- * Return: 0 on success; -ENOPKG if the hardware doesn't support the key and
+- *	   blk-crypto-fallback is either disabled or the needed algorithm
+- *	   is disabled in the crypto API; or another -errno code.
++ * Return: 0 on success; -EOPNOTSUPP if the key is wrapped but the hardware does
++ *	   not support wrapped keys; -ENOPKG if the key is a raw key but the
++ *	   hardware does not support raw keys and blk-crypto-fallback is either
++ *	   disabled or the needed algorithm is disabled in the crypto API; or
++ *	   another -errno code if something else went wrong.
+  */
+ int blk_crypto_start_using_key(struct block_device *bdev,
+ 			       const struct blk_crypto_key *key)
  {
  	if (blk_crypto_config_supported_natively(bdev, &key->crypto_cfg))
  		return 0;
-+	if (key->crypto_cfg.key_type != BLK_CRYPTO_KEY_TYPE_STANDARD) {
-+		pr_warn_once("tried to use wrapped key, but hardware doesn't support it\n");
++	if (key->crypto_cfg.key_type != BLK_CRYPTO_KEY_TYPE_RAW) {
++		pr_warn_ratelimited("%pg: no support for wrapped keys\n", bdev);
 +		return -EOPNOTSUPP;
 +	}
  	return blk_crypto_fallback_start_using_mode(key->crypto_cfg.crypto_mode);
@@ -565,26 +576,116 @@ diff --git a/drivers/md/dm-table.c b/drivers/md/dm-table.c
 diff --git a/drivers/mmc/host/cqhci-crypto.c b/drivers/mmc/host/cqhci-crypto.c
 --- a/drivers/mmc/host/cqhci-crypto.c
 +++ b/drivers/mmc/host/cqhci-crypto.c
+@@ -84,11 +84,11 @@ static int cqhci_crypto_keyslot_program(struct blk_crypto_profile *profile,
+ 
+ 	if (ccap_array[cap_idx].algorithm_id == CQHCI_CRYPTO_ALG_AES_XTS) {
+ 		/* In XTS mode, the blk_crypto_key's size is already doubled */
+-		memcpy(cfg.crypto_key, key->raw, key->size/2);
++		memcpy(cfg.crypto_key, key->bytes, key->size/2);
+ 		memcpy(cfg.crypto_key + CQHCI_CRYPTO_KEY_MAX_SIZE/2,
+-		       key->raw + key->size/2, key->size/2);
++		       key->bytes + key->size/2, key->size/2);
+ 	} else {
+-		memcpy(cfg.crypto_key, key->raw, key->size);
++		memcpy(cfg.crypto_key, key->bytes, key->size);
+ 	}
+ 
+ 	cqhci_crypto_program_key(cq_host, &cfg, slot);
 @@ -204,6 +204,8 @@ int cqhci_crypto_init(struct cqhci_host *cq_host)
  	/* Unfortunately, CQHCI crypto only supports 32 DUN bits. */
  	profile->max_dun_bytes_supported = 4;
  
-+	profile->key_types_supported = BLK_CRYPTO_KEY_TYPE_STANDARD;
++	profile->key_types_supported = BLK_CRYPTO_KEY_TYPE_RAW;
 +
  	/*
  	 * Cache all the crypto capabilities and advertise the supported crypto
  	 * modes and data unit sizes to the block layer.
+diff --git a/drivers/mmc/host/sdhci-msm.c b/drivers/mmc/host/sdhci-msm.c
+--- a/drivers/mmc/host/sdhci-msm.c
++++ b/drivers/mmc/host/sdhci-msm.c
+@@ -1895,6 +1895,7 @@ static int sdhci_msm_ice_init(struct sdhci_msm_host *msm_host,
+ 
+ 	profile->ll_ops = sdhci_msm_crypto_ops;
+ 	profile->max_dun_bytes_supported = 4;
++	profile->key_types_supported = BLK_CRYPTO_KEY_TYPE_RAW;
+ 	profile->dev = dev;
+ 
+ 	/*
+@@ -1968,7 +1969,7 @@ static int sdhci_msm_ice_keyslot_program(struct blk_crypto_profile *profile,
+ 	return qcom_ice_program_key(msm_host->ice,
+ 				    QCOM_ICE_CRYPTO_ALG_AES_XTS,
+ 				    QCOM_ICE_CRYPTO_KEY_SIZE_256,
+-				    key->raw,
++				    key->bytes,
+ 				    key->crypto_cfg.data_unit_size / 512,
+ 				    slot);
+ }
 diff --git a/drivers/ufs/core/ufshcd-crypto.c b/drivers/ufs/core/ufshcd-crypto.c
 --- a/drivers/ufs/core/ufshcd-crypto.c
 +++ b/drivers/ufs/core/ufshcd-crypto.c
-@@ -195,6 +195,7 @@ int ufshcd_hba_init_crypto_capabilities(struct ufs_hba *hba)
+@@ -72,11 +72,11 @@ static int ufshcd_crypto_keyslot_program(struct blk_crypto_profile *profile,
+ 
+ 	if (ccap_array[cap_idx].algorithm_id == UFS_CRYPTO_ALG_AES_XTS) {
+ 		/* In XTS mode, the blk_crypto_key's size is already doubled */
+-		memcpy(cfg.crypto_key, key->raw, key->size/2);
++		memcpy(cfg.crypto_key, key->bytes, key->size/2);
+ 		memcpy(cfg.crypto_key + UFS_CRYPTO_KEY_MAX_SIZE/2,
+-		       key->raw + key->size/2, key->size/2);
++		       key->bytes + key->size/2, key->size/2);
+ 	} else {
+-		memcpy(cfg.crypto_key, key->raw, key->size);
++		memcpy(cfg.crypto_key, key->bytes, key->size);
+ 	}
+ 
+ 	ufshcd_program_key(hba, &cfg, slot);
+@@ -185,6 +185,7 @@ int ufshcd_hba_init_crypto_capabilities(struct ufs_hba *hba)
  	hba->crypto_profile.ll_ops = ufshcd_crypto_ops;
  	/* UFS only supports 8 bytes for any DUN */
  	hba->crypto_profile.max_dun_bytes_supported = 8;
-+	hba->crypto_profile.key_types_supported = BLK_CRYPTO_KEY_TYPE_STANDARD;
++	hba->crypto_profile.key_types_supported = BLK_CRYPTO_KEY_TYPE_RAW;
  	hba->crypto_profile.dev = hba->dev;
  
  	/*
+diff --git a/drivers/ufs/host/ufs-exynos.c b/drivers/ufs/host/ufs-exynos.c
+--- a/drivers/ufs/host/ufs-exynos.c
++++ b/drivers/ufs/host/ufs-exynos.c
+@@ -1320,6 +1320,7 @@ static void exynos_ufs_fmp_init(struct ufs_hba *hba, struct exynos_ufs *ufs)
+ 		return;
+ 	}
+ 	profile->max_dun_bytes_supported = AES_BLOCK_SIZE;
++	profile->key_types_supported = BLK_CRYPTO_KEY_TYPE_RAW;
+ 	profile->dev = hba->dev;
+ 	profile->modes_supported[BLK_ENCRYPTION_MODE_AES_256_XTS] =
+ 		DATA_UNIT_SIZE;
+@@ -1366,7 +1367,7 @@ static int exynos_ufs_fmp_fill_prdt(struct ufs_hba *hba,
+ 				    void *prdt, unsigned int num_segments)
+ {
+ 	struct fmp_sg_entry *fmp_prdt = prdt;
+-	const u8 *enckey = crypt_ctx->bc_key->raw;
++	const u8 *enckey = crypt_ctx->bc_key->bytes;
+ 	const u8 *twkey = enckey + AES_KEYSIZE_256;
+ 	u64 dun_lo = crypt_ctx->bc_dun[0];
+ 	u64 dun_hi = crypt_ctx->bc_dun[1];
+diff --git a/drivers/ufs/host/ufs-qcom.c b/drivers/ufs/host/ufs-qcom.c
+--- a/drivers/ufs/host/ufs-qcom.c
++++ b/drivers/ufs/host/ufs-qcom.c
+@@ -147,6 +147,7 @@ static int ufs_qcom_ice_init(struct ufs_qcom_host *host)
+ 
+ 	profile->ll_ops = ufs_qcom_crypto_ops;
+ 	profile->max_dun_bytes_supported = 8;
++	profile->key_types_supported = BLK_CRYPTO_KEY_TYPE_RAW;
+ 	profile->dev = dev;
+ 
+ 	/*
+@@ -202,7 +203,7 @@ static int ufs_qcom_ice_keyslot_program(struct blk_crypto_profile *profile,
+ 	err = qcom_ice_program_key(host->ice,
+ 				   QCOM_ICE_CRYPTO_ALG_AES_XTS,
+ 				   QCOM_ICE_CRYPTO_KEY_SIZE_256,
+-				   key->raw,
++				   key->bytes,
+ 				   key->crypto_cfg.data_unit_size / 512,
+ 				   slot);
+ 	ufshcd_release(hba);
 diff --git a/fs/crypto/inline_crypt.c b/fs/crypto/inline_crypt.c
 --- a/fs/crypto/inline_crypt.c
 +++ b/fs/crypto/inline_crypt.c
@@ -592,16 +693,17 @@ diff --git a/fs/crypto/inline_crypt.c b/fs/crypto/inline_crypt.c
  	crypto_cfg.crypto_mode = ci->ci_mode->blk_crypto_mode;
  	crypto_cfg.data_unit_size = 1U << ci->ci_data_unit_bits;
  	crypto_cfg.dun_bytes = fscrypt_get_dun_bytes(ci);
-+	crypto_cfg.key_type = BLK_CRYPTO_KEY_TYPE_STANDARD;
++	crypto_cfg.key_type = BLK_CRYPTO_KEY_TYPE_RAW;
  
  	devs = fscrypt_get_devices(sb, &num_devs);
  	if (IS_ERR(devs))
-@@ -166,7 +167,7 @@ int fscrypt_prepare_inline_crypt_key(struct fscrypt_prepared_key *prep_key,
+@@ -166,7 +167,8 @@ int fscrypt_prepare_inline_crypt_key(struct fscrypt_prepared_key *prep_key,
  	if (!blk_key)
  		return -ENOMEM;
  
 -	err = blk_crypto_init_key(blk_key, raw_key, crypto_mode,
 +	err = blk_crypto_init_key(blk_key, raw_key, ci->ci_mode->keysize,
++				  BLK_CRYPTO_KEY_TYPE_RAW, crypto_mode,
  				  fscrypt_get_dun_bytes(ci),
  				  1U << ci->ci_data_unit_bits);
  	if (err) {
@@ -635,7 +737,7 @@ diff --git a/include/linux/blk-crypto-profile.h b/include/linux/blk-crypto-profi
  
 +	/**
 +	 * @key_types_supported: A bitmask of the supported key types:
-+	 * BLK_CRYPTO_KEY_TYPE_STANDARD and/or BLK_CRYPTO_KEY_TYPE_HW_WRAPPED.
++	 * BLK_CRYPTO_KEY_TYPE_RAW and/or BLK_CRYPTO_KEY_TYPE_HW_WRAPPED.
 +	 */
 +	unsigned int key_types_supported;
 +
@@ -645,7 +747,15 @@ diff --git a/include/linux/blk-crypto-profile.h b/include/linux/blk-crypto-profi
 diff --git a/include/linux/blk-crypto.h b/include/linux/blk-crypto.h
 --- a/include/linux/blk-crypto.h
 +++ b/include/linux/blk-crypto.h
-@@ -17,7 +17,58 @@ enum blk_crypto_mode_num {
+@@ -6,6 +6,7 @@
+ #ifndef __LINUX_BLK_CRYPTO_H
+ #define __LINUX_BLK_CRYPTO_H
+ 
++#include <linux/minmax.h>
+ #include <linux/types.h>
+ 
+ enum blk_crypto_mode_num {
+@@ -17,7 +18,55 @@ enum blk_crypto_mode_num {
  	BLK_ENCRYPTION_MODE_MAX,
  };
  
@@ -656,10 +766,10 @@ diff --git a/include/linux/blk-crypto.h b/include/linux/blk-crypto.h
 + */
 +enum blk_crypto_key_type {
 +	/*
-+	 * Standard keys (i.e. "software keys").  These keys are simply kept in
-+	 * raw, plaintext form in kernel memory.
++	 * Raw keys (i.e. "software keys").  These keys are simply kept in raw,
++	 * plaintext form in kernel memory.
 +	 */
-+	BLK_CRYPTO_KEY_TYPE_STANDARD = 1 << 0,
++	BLK_CRYPTO_KEY_TYPE_RAW = 0x1,
 +
 +	/*
 +	 * Hardware-wrapped keys.  These keys are only present in kernel memory
@@ -667,12 +777,12 @@ diff --git a/include/linux/blk-crypto.h b/include/linux/blk-crypto.h
 +	 * dedicated hardware.  For details, see the "Hardware-wrapped keys"
 +	 * section of Documentation/block/inline-encryption.rst.
 +	 */
-+	BLK_CRYPTO_KEY_TYPE_HW_WRAPPED = 1 << 1,
++	BLK_CRYPTO_KEY_TYPE_HW_WRAPPED = 0x2,
 +};
 +
 +/*
-+ * Currently the maximum standard key size is 64 bytes, as that is the key size
-+ * of BLK_ENCRYPTION_MODE_AES_256_XTS which takes the longest key.
++ * Currently the maximum raw key size is 64 bytes, as that is the key size of
++ * BLK_ENCRYPTION_MODE_AES_256_XTS which takes the longest key.
 + *
 + * The maximum hardware-wrapped key size depends on the hardware's key wrapping
 + * algorithm, which is a hardware implementation detail, so it isn't precisely
@@ -682,14 +792,11 @@ diff --git a/include/linux/blk-crypto.h b/include/linux/blk-crypto.h
 + *
 + * Both of these values can trivially be increased if ever needed.
 + */
-+#define BLK_CRYPTO_MAX_STANDARD_KEY_SIZE	64
++#define BLK_CRYPTO_MAX_RAW_KEY_SIZE		64
 +#define BLK_CRYPTO_MAX_HW_WRAPPED_KEY_SIZE	128
 +
-+/* This should use max(), but max() doesn't work in a struct definition. */
 +#define BLK_CRYPTO_MAX_ANY_KEY_SIZE \
-+	(BLK_CRYPTO_MAX_HW_WRAPPED_KEY_SIZE > \
-+	 BLK_CRYPTO_MAX_STANDARD_KEY_SIZE ? \
-+	 BLK_CRYPTO_MAX_HW_WRAPPED_KEY_SIZE : BLK_CRYPTO_MAX_STANDARD_KEY_SIZE)
++	MAX(BLK_CRYPTO_MAX_RAW_KEY_SIZE, BLK_CRYPTO_MAX_HW_WRAPPED_KEY_SIZE)
 +
 +/*
 + * Size of the "software secret" which can be derived from a hardware-wrapped
@@ -705,11 +812,11 @@ diff --git a/include/linux/blk-crypto.h b/include/linux/blk-crypto.h
  /**
   * struct blk_crypto_config - an inline encryption key's crypto configuration
   * @crypto_mode: encryption algorithm this key is for
-@@ -26,20 +77,23 @@ enum blk_crypto_mode_num {
+@@ -26,20 +75,23 @@ enum blk_crypto_mode_num {
   *	ciphertext.  This is always a power of 2.  It might be e.g. the
   *	filesystem block size or the disk sector size.
   * @dun_bytes: the maximum number of bytes of DUN used when using this key
-+ * @key_type: the type of this key -- either standard or hardware-wrapped
++ * @key_type: the type of this key -- either raw or hardware-wrapped
   */
  struct blk_crypto_config {
  	enum blk_crypto_mode_num crypto_mode;
@@ -727,42 +834,39 @@ diff --git a/include/linux/blk-crypto.h b/include/linux/blk-crypto.h
   * @data_unit_size_bits: log2 of data_unit_size
 - * @size: size of this key in bytes (determined by @crypto_cfg.crypto_mode)
 - * @raw: the raw bytes of this key.  Only the first @size bytes are used.
-+ * @size: size of this key in bytes.  The size of a standard key is fixed for a
-+ *	  given crypto mode, but the size of a hardware-wrapped key can vary.
-+ * @raw: the bytes of this key.  Only the first @size bytes are significant.
++ * @size: size of this key in bytes.  The size of a raw key is fixed for a given
++ *	  crypto mode, but the size of a hardware-wrapped key can vary.
++ * @bytes: the bytes of this key.  Only the first @size bytes are significant.
   *
   * A blk_crypto_key is immutable once created, and many bios can reference it at
   * the same time.  It must not be freed until all bios using it have completed
-@@ -49,7 +103,7 @@ struct blk_crypto_key {
+@@ -49,7 +101,7 @@ struct blk_crypto_key {
  	struct blk_crypto_config crypto_cfg;
  	unsigned int data_unit_size_bits;
  	unsigned int size;
 -	u8 raw[BLK_CRYPTO_MAX_KEY_SIZE];
-+	u8 raw[BLK_CRYPTO_MAX_ANY_KEY_SIZE];
++	u8 bytes[BLK_CRYPTO_MAX_ANY_KEY_SIZE];
  };
  
  #define BLK_CRYPTO_MAX_IV_SIZE		32
-@@ -87,7 +141,9 @@ bool bio_crypt_dun_is_contiguous(const struct bio_crypt_ctx *bc,
+@@ -87,7 +139,9 @@ bool bio_crypt_dun_is_contiguous(const struct bio_crypt_ctx *bc,
  				 unsigned int bytes,
  				 const u64 next_dun[BLK_CRYPTO_DUN_ARRAY_SIZE]);
  
 -int blk_crypto_init_key(struct blk_crypto_key *blk_key, const u8 *raw_key,
 +int blk_crypto_init_key(struct blk_crypto_key *blk_key,
-+			const u8 *raw_key, size_t raw_key_size,
++			const u8 *key_bytes, size_t key_size,
 +			enum blk_crypto_key_type key_type,
  			enum blk_crypto_mode_num crypto_mode,
  			unsigned int dun_bytes,
  			unsigned int data_unit_size);
-@@ -103,6 +159,13 @@ bool blk_crypto_config_supported_natively(struct block_device *bdev,
+@@ -103,6 +157,10 @@ bool blk_crypto_config_supported_natively(struct block_device *bdev,
  bool blk_crypto_config_supported(struct block_device *bdev,
  				 const struct blk_crypto_config *cfg);
  
 +int blk_crypto_derive_sw_secret(struct block_device *bdev,
 +				const u8 *eph_key, size_t eph_key_size,
 +				u8 sw_secret[BLK_CRYPTO_SW_SECRET_SIZE]);
-+
-+bool blk_crypto_hw_wrapped_keys_compatible(struct block_device *bdev1,
-+					   struct block_device *bdev2);
 +
  #else /* CONFIG_BLK_INLINE_ENCRYPTION */
  
