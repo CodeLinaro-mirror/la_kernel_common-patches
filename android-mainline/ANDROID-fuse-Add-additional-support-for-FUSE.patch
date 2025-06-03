@@ -13,17 +13,16 @@ Signed-off-by: Daniel Rosenberg <drosen@google.com>
 ---
  Documentation/ABI/testing/sysfs-fs-fuse |  7 ++++
  fs/fuse/dev.c                           |  9 +++++
- fs/fuse/dir.c                           | 50 +++++++++++++++++++++++++
+ fs/fuse/dir.c                           | 40 +++++++++++++++++++++
  fs/fuse/file.c                          |  9 +++++
- fs/fuse/fuse_i.h                        | 12 +++++-
- fs/fuse/inode.c                         | 42 ++++++++++++++++++---
- fs/fuse/iomode.c                        | 48 +++++++++++++++++++++---
- fs/fuse/passthrough.c                   | 33 +++++++++++++++-
- fs/notify/inotify/inotify_user.c        | 22 ++++++++++-
+ fs/fuse/fuse_i.h                        |  9 ++++-
+ fs/fuse/inode.c                         | 42 ++++++++++++++++++----
+ fs/fuse/iomode.c                        | 48 +++++++++++++++++++++----
+ fs/fuse/passthrough.c                   | 33 +++++++++++++++--
+ fs/notify/inotify/inotify_user.c        | 16 +++++++--
  include/linux/dcache.h                  |  3 +-
- include/linux/fsnotify.h                | 25 +++++++++++++
  include/uapi/linux/fuse.h               |  1 +
- 12 files changed, 243 insertions(+), 18 deletions(-)
+ 11 files changed, 199 insertions(+), 18 deletions(-)
  create mode 100644 Documentation/ABI/testing/sysfs-fs-fuse
 
 diff --git a/Documentation/ABI/testing/sysfs-fs-fuse b/Documentation/ABI/testing/sysfs-fs-fuse
@@ -53,7 +52,7 @@ diff --git a/fs/fuse/dev.c b/fs/fuse/dev.c
  		err = copy_out_args(cs, req->args, nbytes);
  	fuse_copy_finish(cs);
  
-+	if (!err && req->in.h.opcode == FUSE_CANONICAL_PATH && !oh.error) {
++	if (!err && req->in.h.opcode == FUSE_CANONICAL_PATH) {
 +		char *path = (char *)req->args->out_args[0].value;
 +
 +		path[req->args->out_args[0].size - 1] = 0;
@@ -67,7 +66,7 @@ diff --git a/fs/fuse/dev.c b/fs/fuse/dev.c
 diff --git a/fs/fuse/dir.c b/fs/fuse/dir.c
 --- a/fs/fuse/dir.c
 +++ b/fs/fuse/dir.c
-@@ -327,6 +327,55 @@ static struct vfsmount *fuse_dentry_automount(struct path *path)
+@@ -327,6 +327,45 @@ static struct vfsmount *fuse_dentry_automount(struct path *path)
  	return mnt;
  }
  
@@ -77,7 +76,7 @@ diff --git a/fs/fuse/dir.c b/fs/fuse/dir.c
 + * look up paths on its own. Instead, we handle the lookup as a special case
 + * inside of the write request.
 + */
-+static int fuse_dentry_canonical_path(const struct path *path,
++static void fuse_dentry_canonical_path(const struct path *path,
 +				       struct path *canonical_path)
 +{
 +	struct inode *inode = d_inode(path->dentry);
@@ -87,12 +86,9 @@ diff --git a/fs/fuse/dir.c b/fs/fuse/dir.c
 +	char *path_name;
 +	int err;
 +
-+	if (fm->fc->no_dentry_canonical_path)
-+		goto out;
-+
 +	path_name = (char *)get_zeroed_page(GFP_KERNEL);
 +	if (!path_name)
-+		return -ENOMEM;
++		goto default_path;
 +
 +	args.opcode = FUSE_CANONICAL_PATH;
 +	args.nodeid = get_node_id(inode);
@@ -106,24 +102,17 @@ diff --git a/fs/fuse/dir.c b/fs/fuse/dir.c
 +	err = fuse_simple_request(fm, &args);
 +	free_page((unsigned long)path_name);
 +	if (err > 0)
-+		return 0;
-+	if (err < 0 && err != -ENOSYS)
-+		return err;
-+
-+	if (err == -ENOSYS)
-+		fm->fc->no_dentry_canonical_path = 1;
-+
-+out:
++		return;
++default_path:
 +	canonical_path->dentry = path->dentry;
 +	canonical_path->mnt = path->mnt;
 +	path_get(canonical_path);
-+	return 0;
 +}
 +
  const struct dentry_operations fuse_dentry_operations = {
  	.d_revalidate	= fuse_dentry_revalidate,
  	.d_delete	= fuse_dentry_delete,
-@@ -335,6 +384,7 @@ const struct dentry_operations fuse_dentry_operations = {
+@@ -335,6 +374,7 @@ const struct dentry_operations fuse_dentry_operations = {
  	.d_release	= fuse_dentry_release,
  #endif
  	.d_automount	= fuse_dentry_automount,
@@ -194,16 +183,6 @@ diff --git a/fs/fuse/fuse_i.h b/fs/fuse/fuse_i.h
  };
  
  struct fuse_args_pages {
-@@ -773,6 +780,9 @@ struct fuse_conn {
- 	/** Is bmap not implemented by fs? */
- 	unsigned no_bmap:1;
- 
-+	/** Is dentry_canonical_path not implemented by fs? */
-+	unsigned no_dentry_canonical_path:1;
-+
- 	/** Is poll not implemented by fs? */
- 	unsigned no_poll:1;
- 
 diff --git a/fs/fuse/inode.c b/fs/fuse/inode.c
 --- a/fs/fuse/inode.c
 +++ b/fs/fuse/inode.c
@@ -509,22 +488,17 @@ diff --git a/fs/notify/inotify/inotify_user.c b/fs/notify/inotify/inotify_user.c
  	int ret;
  	unsigned flags = 0;
  
-@@ -773,13 +775,29 @@ SYSCALL_DEFINE3(inotify_add_watch, int, fd, const char __user *, pathname,
+@@ -773,13 +775,23 @@ SYSCALL_DEFINE3(inotify_add_watch, int, fd, const char __user *, pathname,
  	if (ret)
  		return ret;
  
 +	/* support stacked filesystems */
 +	if (path.dentry && path.dentry->d_op) {
 +		if (path.dentry->d_op->d_canonical_path) {
-+			ret = path.dentry->d_op->d_canonical_path(&path,
++			path.dentry->d_op->d_canonical_path(&path,
 +							    &alteredpath);
-+			if (ret != -ENOSYS) {
-+				if (ret) {
-+					goto path_put_and_out;
-+				}
-+				canonical_path = &alteredpath;
-+				path_put(&path);
-+			}
++			canonical_path = &alteredpath;
++			path_put(&path);
 +		}
 +	}
 +
@@ -536,7 +510,6 @@ diff --git a/fs/notify/inotify/inotify_user.c b/fs/notify/inotify/inotify_user.c
  	/* create/update an inode mark */
  	ret = inotify_update_watch(group, inode, mask);
 -	path_put(&path);
-+path_put_and_out:
 +	path_put(canonical_path);
  	return ret;
  }
@@ -548,7 +521,7 @@ diff --git a/include/linux/dcache.h b/include/linux/dcache.h
  	struct vfsmount *(*d_automount)(struct path *);
  	int (*d_manage)(const struct path *, bool);
  	struct dentry *(*d_real)(struct dentry *, enum d_real_type type);
-+	int (*d_canonical_path)(const struct path *, struct path *);
++	void (*d_canonical_path)(const struct path *, struct path *);
  } ____cacheline_aligned;
  
  /*
@@ -561,41 +534,6 @@ diff --git a/include/linux/dcache.h b/include/linux/dcache.h
  extern void d_add(struct dentry *, struct inode *);
  
  /* used for rename() and baskets */
-diff --git a/include/linux/fsnotify.h b/include/linux/fsnotify.h
---- a/include/linux/fsnotify.h
-+++ b/include/linux/fsnotify.h
-@@ -128,6 +128,31 @@ static inline int fsnotify_file(struct file *file, __u32 mask)
- 					       FSNOTIFY_PRIO_CONTENT))
- 		return 0;
- 
-+	/*
-+	 * Open calls notify early on, so lower file system must be notified
-+	 */
-+	if (mask & FS_OPEN) {
-+		if (path->dentry->d_op &&
-+		    path->dentry->d_op->d_canonical_path) {
-+			struct path lower_path;
-+			int ret;
-+
-+			ret = path->dentry->d_op->d_canonical_path(path,
-+								   &lower_path);
-+			if (ret != -ENOSYS) {
-+				if (ret)
-+					return ret;
-+
-+				ret = fsnotify_parent(lower_path.dentry, mask,
-+						      &lower_path, FSNOTIFY_EVENT_PATH);
-+				path_put(&lower_path);
-+
-+				if (ret)
-+					return ret;
-+			}
-+		}
-+	}
-+
- 	return fsnotify_parent(path->dentry, mask, path, FSNOTIFY_EVENT_PATH);
- }
- 
 diff --git a/include/uapi/linux/fuse.h b/include/uapi/linux/fuse.h
 --- a/include/uapi/linux/fuse.h
 +++ b/include/uapi/linux/fuse.h

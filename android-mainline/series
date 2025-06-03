@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream b477ff98d903 Linux v6.13-5128-gb477ff98d903
-# Matches android-mainline 612025d73327 ("Merge b477ff98d903 ("Merge tag 'xfs-merge-6.14' of git://git.kernel.org/pub/scm/fs/xfs/xfs-linux") into android-mainline")
+# Matches android-mainline c6850347ea42 ("Revert "ANDROID: fsnotify: Notify lower fs of open"")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -22,6 +22,7 @@ ANDROID-Revert-HID-do-not-assume-HAT-Switch-logical-max-8.patch
 Revert-fib-rules-no-longer-hold-RTNL-in-fib_nl_dumprule.patch
 ANDROID-Revert-neighbour-fix-neigh_dump_info-return-value.patch
 Revert-mm-remove-PG_error.patch
+Revert-kbuild-btf-Propagate-CONFIG_WERROR-to-resolve_btfids.patch
 _____ANNOTATION-pending-upstream_____.patch
 ONHOLD-FROMLIST-dma-buf-dma-heap-Keep-track-of-the-heap-device-struct.patch
 ONHOLD-FROMLIST-dma-buf-system_heap-Add-a-system-uncached-heap-re-using-the-system-heap.patch
@@ -42,6 +43,7 @@ FROMGIT-kheaders-prevent-find-from-seeing-perl-temp-files.patch
 FROMGIT-kheaders-use-tar-instead-of-cpio-for-copying-files.patch
 FROMLIST-setlocalversion-use-objtree-include-config-auto.conf.patch
 UPSTREAM-arm64-mm-Fix-Boot-panic-on-Ampere-Altra.patch
+FROMLIST-libbpf-Fix-implicit-memfd_create-for-bionic.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 ANDROID-binder-fold-common-setup-of-node_prio.patch
