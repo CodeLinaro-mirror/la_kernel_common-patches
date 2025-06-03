@@ -23,11 +23,11 @@ Signed-off-by: Matthias Maennich <maennich@google.com>
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  .bazelignore |    1 +
- BUILD.bazel  | 3079 ++++++++++++++++++++++++++++++++++++++++++++++++++
+ BUILD.bazel  | 3058 ++++++++++++++++++++++++++++++++++++++++++++++++++
  Makefile     |    4 +
  abi.bzl      |  155 +++
  modules.bzl  |  210 ++++
- 5 files changed, 3449 insertions(+)
+ 5 files changed, 3428 insertions(+)
  create mode 100644 .bazelignore
  create mode 100644 BUILD.bazel
  create mode 100644 abi.bzl
@@ -43,7 +43,7 @@ diff --git a/BUILD.bazel b/BUILD.bazel
 new file mode 100644
 --- /dev/null
 +++ b/BUILD.bazel
-@@ -0,0 +1,3079 @@
+@@ -0,0 +1,3058 @@
 +# SPDX-License-Identifier: GPL-2.0
 +# Copyright (C) 2021 The Android Open Source Project
 +
@@ -303,27 +303,6 @@ new file mode 100644
 +Consider building @@//common:kernel_aarch64 with:
 +    * --notrim to disable trimming, or
 +    * --debug to enable additional debug options.""",
-+    visibility = ["//visibility:public"],
-+)
-+
-+common_kernel(
-+    name = "kernel_aarch64_interceptor",
-+    outs = DEFAULT_GKI_OUTS,
-+    arch = "arm64",
-+    ddk_headers_archive = ":kernel_aarch64_ddk_headers_archive",
-+    ddk_module_headers = [":all_headers_aarch64"],
-+    defconfig = "arch/arm64/configs/gki_defconfig",
-+    enable_interceptor = True,
-+    extra_dist = [
-+        ":test_mappings_zip",
-+        ":tests_zip_arm64",
-+    ],
-+    gki_system_dlkm_modules = ":gki_system_dlkm_modules_arm64",
-+    kcflags = COMMON_KCFLAGS,
-+    make_goals = _GKI_AARCH64_MAKE_GOALS,
-+    makefile = ":Makefile",
-+    module_implicit_outs = get_gki_modules_list("arm64") + get_kunit_modules_list("arm64"),
-+    system_dlkm_extra_archive_files = [":generate_gki_module_info_arm64"],
 +    visibility = ["//visibility:public"],
 +)
 +
