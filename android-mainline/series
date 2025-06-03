@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 78d4f34e2115 Linux v6.13-rc3
-# Matches android-mainline 01222b46195e ("Merge tag 'v6.13-rc3' into android-mainline")
+# Applies onto upstream 4bbf9020becb Linux v6.13-rc4
+# Matches android-mainline 604a1024d869 ("Merge tag 'v6.13-rc4' into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -37,12 +37,10 @@ FROMLIST-sched-fix-include-for-task_cpu_possible.patch
 ANDROID-Allow-MODVERSIONS-Rust-with-no-symbol-export.patch
 FROMLIST-selftests-futex-Order-calls-in-futex_requeue.patch
 FROMLIST-kbuild-Move-Wenum-enum-conversion-to-W-2.patch
-FROMGIT-selftests-memfd-run-sysctl-tests-when-PID-namespace-support-is-enabled.patch
 FROMGIT-kheaders-rename-the-cpio_dir-variable-to-tmpdir.patch
 FROMGIT-kheaders-prevent-find-from-seeing-perl-temp-files.patch
 FROMGIT-kheaders-use-tar-instead-of-cpio-for-copying-files.patch
 FROMGIT-kbuild-rust-add-PROCMACROLDFLAGS.patch
-UPSTREAM-selinux-ignore-unknown-extended-permissions.patch
 UPSTREAM-cpufreq-intel_pstate-Use-CPPC-to-get-scaling-factors.patch
 FROMLIST-setlocalversion-use-objtree-include-config-auto.conf.patch
 _____ANNOTATION-binder-changes_____.patch
