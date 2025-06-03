@@ -139,7 +139,7 @@ diff --git a/drivers/dma-buf/heaps/cma_heap.c b/drivers/dma-buf/heaps/cma_heap.c
  module_init(add_default_cma_heap);
  MODULE_DESCRIPTION("DMA-BUF CMA Heap");
 +MODULE_LICENSE("GPL v2");
- MODULE_IMPORT_NS(DMA_BUF);
+ MODULE_IMPORT_NS("DMA_BUF");
 diff --git a/drivers/dma-buf/heaps/system_heap.c b/drivers/dma-buf/heaps/system_heap.c
 --- a/drivers/dma-buf/heaps/system_heap.c
 +++ b/drivers/dma-buf/heaps/system_heap.c
@@ -148,7 +148,7 @@ diff --git a/drivers/dma-buf/heaps/system_heap.c b/drivers/dma-buf/heaps/system_
  }
  module_init(system_heap_create);
 +MODULE_LICENSE("GPL v2");
- MODULE_IMPORT_NS(DMA_BUF);
+ MODULE_IMPORT_NS("DMA_BUF");
 diff --git a/include/linux/dma-heap.h b/include/linux/dma-heap.h
 --- a/include/linux/dma-heap.h
 +++ b/include/linux/dma-heap.h
