@@ -49,13 +49,13 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  block/blk-crypto-fallback.c |   2 +
  drivers/md/Kconfig          |  21 ++
  drivers/md/Makefile         |   1 +
- drivers/md/dm-default-key.c | 454 ++++++++++++++++++++++++++++++++++++
+ drivers/md/dm-default-key.c | 453 ++++++++++++++++++++++++++++++++++++
  fs/crypto/inline_crypt.c    |  14 +-
  fs/f2fs/data.c              |   6 +-
  include/linux/blk-crypto.h  |  36 +++
  include/linux/blk_types.h   |   3 +
  include/linux/fscrypt.h     |  14 ++
- 10 files changed, 552 insertions(+), 2 deletions(-)
+ 10 files changed, 551 insertions(+), 2 deletions(-)
  create mode 100644 drivers/md/dm-default-key.c
 
 diff --git a/block/bio.c b/block/bio.c
@@ -129,7 +129,7 @@ diff --git a/drivers/md/dm-default-key.c b/drivers/md/dm-default-key.c
 new file mode 100644
 --- /dev/null
 +++ b/drivers/md/dm-default-key.c
-@@ -0,0 +1,454 @@
+@@ -0,0 +1,453 @@
 +// SPDX-License-Identifier: GPL-2.0
 +/*
 + * Copyright (C) 2017 Google, Inc.
@@ -276,8 +276,8 @@ new file mode 100644
 +{
 +	struct default_key_c *dkc;
 +	const struct dm_default_key_cipher *cipher;
-+	u8 raw_key[BLK_CRYPTO_MAX_ANY_KEY_SIZE];
-+	unsigned int raw_key_size;
++	u8 key_bytes[BLK_CRYPTO_MAX_ANY_KEY_SIZE];
++	unsigned int key_size;
 +	unsigned int dun_bytes;
 +	unsigned long long tmpll;
 +	char dummy;
@@ -294,7 +294,7 @@ new file mode 100644
 +		return -ENOMEM;
 +	}
 +	ti->private = dkc;
-+	dkc->key_type = BLK_CRYPTO_KEY_TYPE_STANDARD;
++	dkc->key_type = BLK_CRYPTO_KEY_TYPE_RAW;
 +
 +	/* <cipher> */
 +	dkc->cipher_string = kstrdup(argv[0], GFP_KERNEL);
@@ -311,15 +311,14 @@ new file mode 100644
 +	}
 +
 +	/* <key> */
-+	raw_key_size = strlen(argv[1]);
-+	if (raw_key_size > 2 * BLK_CRYPTO_MAX_ANY_KEY_SIZE ||
-+	    raw_key_size % 2) {
++	key_size = strlen(argv[1]);
++	if (key_size > 2 * BLK_CRYPTO_MAX_ANY_KEY_SIZE || key_size % 2) {
 +		ti->error = "Invalid keysize";
 +		err = -EINVAL;
 +		goto bad;
 +	}
-+	raw_key_size /= 2;
-+	if (hex2bin(raw_key, argv[1], raw_key_size) != 0) {
++	key_size /= 2;
++	if (hex2bin(key_bytes, argv[1], key_size) != 0) {
 +		ti->error = "Malformed key string";
 +		err = -EINVAL;
 +		goto bad;
@@ -383,7 +382,7 @@ new file mode 100644
 +		       (dkc->sector_bits - SECTOR_SHIFT);
 +	dun_bytes = DIV_ROUND_UP(fls64(dkc->max_dun), 8);
 +
-+	err = blk_crypto_init_key(&dkc->key, raw_key, raw_key_size,
++	err = blk_crypto_init_key(&dkc->key, key_bytes, key_size,
 +				  dkc->key_type, cipher->mode_num,
 +				  dun_bytes, dkc->sector_size);
 +	if (err) {
@@ -405,7 +404,7 @@ new file mode 100644
 +bad:
 +	default_key_dtr(ti);
 +out:
-+	memzero_explicit(raw_key, sizeof(raw_key));
++	memzero_explicit(key_bytes, sizeof(key_bytes));
 +	return err;
 +}
 +
