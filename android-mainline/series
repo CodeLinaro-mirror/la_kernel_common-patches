@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 62de6e168526 Linux v6.13-1141-g62de6e168526
-# Matches android-mainline 97c8923aa32c ("ANDROID: dma-buf: align fd_flags and heap_flags with uapi")
+# Applies onto upstream c4b9570cfb63 Linux v6.13-2526-gc4b9570cfb63
+# Matches android-mainline 9e9fd166884b ("Merge c4b9570cfb63 ("Merge tag 'audit-pr-20250121' of git://git.kernel.org/pub/scm/linux/kernel/git/pcmoore/audit") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -40,7 +40,6 @@ FROMLIST-kbuild-Move-Wenum-enum-conversion-to-W-2.patch
 FROMGIT-kheaders-rename-the-cpio_dir-variable-to-tmpdir.patch
 FROMGIT-kheaders-prevent-find-from-seeing-perl-temp-files.patch
 FROMGIT-kheaders-use-tar-instead-of-cpio-for-copying-files.patch
-FROMGIT-kbuild-rust-add-PROCMACROLDFLAGS.patch
 UPSTREAM-cpufreq-intel_pstate-Use-CPPC-to-get-scaling-factors.patch
 FROMLIST-setlocalversion-use-objtree-include-config-auto.conf.patch
 UPSTREAM-arm64-mm-Fix-Boot-panic-on-Ampere-Altra.patch

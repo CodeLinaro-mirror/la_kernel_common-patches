@@ -48,13 +48,13 @@ diff --git a/arch/arm64/include/asm/smp.h b/arch/arm64/include/asm/smp.h
 diff --git a/arch/arm64/kernel/cpufeature.c b/arch/arm64/kernel/cpufeature.c
 --- a/arch/arm64/kernel/cpufeature.c
 +++ b/arch/arm64/kernel/cpufeature.c
-@@ -1643,6 +1643,7 @@ const struct cpumask *system_32bit_el0_cpumask(void)
+@@ -1644,6 +1644,7 @@ const struct cpumask *system_32bit_el0_cpumask(void)
  
  	return cpu_possible_mask;
  }
 +EXPORT_SYMBOL_GPL(system_32bit_el0_cpumask);
  
- static int __init parse_32bit_el0_param(char *str)
+ const struct cpumask *task_cpu_fallback_mask(struct task_struct *p)
  {
 diff --git a/arch/arm64/kernel/debug-monitors.c b/arch/arm64/kernel/debug-monitors.c
 --- a/arch/arm64/kernel/debug-monitors.c

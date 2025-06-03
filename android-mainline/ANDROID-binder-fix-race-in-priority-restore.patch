@@ -95,7 +95,7 @@ diff --git a/drivers/android/binder.c b/drivers/android/binder.c
  	binder_set_priority(thread, &desired);
  }
  
-@@ -3159,6 +3193,7 @@ static void binder_transaction(struct binder_proc *proc,
+@@ -3158,6 +3192,7 @@ static void binder_transaction(struct binder_proc *proc,
  	struct list_head pf_head;
  	const void __user *user_buffer = (const void __user *)
  				(uintptr_t)tr->data.ptr.buffer;
@@ -103,7 +103,7 @@ diff --git a/drivers/android/binder.c b/drivers/android/binder.c
  	INIT_LIST_HEAD(&sgc_head);
  	INIT_LIST_HEAD(&pf_head);
  
-@@ -3355,6 +3390,7 @@ static void binder_transaction(struct binder_proc *proc,
+@@ -3354,6 +3389,7 @@ static void binder_transaction(struct binder_proc *proc,
  					atomic_inc(&from->tmp_ref);
  					target_thread = from;
  					spin_unlock(&tmp->lock);
@@ -111,7 +111,7 @@ diff --git a/drivers/android/binder.c b/drivers/android/binder.c
  					break;
  				}
  				spin_unlock(&tmp->lock);
-@@ -3425,6 +3461,7 @@ static void binder_transaction(struct binder_proc *proc,
+@@ -3424,6 +3460,7 @@ static void binder_transaction(struct binder_proc *proc,
  	t->to_thread = target_thread;
  	t->code = tr->code;
  	t->flags = tr->flags;
@@ -119,7 +119,7 @@ diff --git a/drivers/android/binder.c b/drivers/android/binder.c
  	if (!(t->flags & TF_ONE_WAY) &&
  	    binder_supported_policy(current->policy)) {
  		/* Inherit supported policies for synchronous transactions */
-@@ -3846,6 +3883,12 @@ static void binder_transaction(struct binder_proc *proc,
+@@ -3845,6 +3882,12 @@ static void binder_transaction(struct binder_proc *proc,
  		binder_enqueue_thread_work_ilocked(target_thread, &t->work);
  		target_proc->outstanding_txns++;
  		binder_inner_proc_unlock(target_proc);
@@ -132,7 +132,7 @@ diff --git a/drivers/android/binder.c b/drivers/android/binder.c
  		wake_up_interruptible_sync(&target_thread->wait);
  		binder_restore_priority(thread, &in_reply_to->saved_priority);
  		binder_free_transaction(in_reply_to);
-@@ -5349,6 +5392,8 @@ static struct binder_thread *binder_get_thread_ilocked(
+@@ -5348,6 +5391,8 @@ static struct binder_thread *binder_get_thread_ilocked(
  	thread->return_error.cmd = BR_OK;
  	thread->reply_error.work.type = BINDER_WORK_RETURN_ERROR;
  	thread->reply_error.cmd = BR_OK;

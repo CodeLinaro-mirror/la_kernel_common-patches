@@ -229,15 +229,15 @@ diff --git a/kernel/irq_work.c b/kernel/irq_work.c
 diff --git a/kernel/kthread.c b/kernel/kthread.c
 --- a/kernel/kthread.c
 +++ b/kernel/kthread.c
-@@ -542,6 +542,7 @@ void kthread_bind_mask(struct task_struct *p, const struct cpumask *mask)
- {
+@@ -619,6 +619,7 @@ void kthread_bind_mask(struct task_struct *p, const struct cpumask *mask)
  	__kthread_bind_mask(p, mask, TASK_UNINTERRUPTIBLE);
+ 	WARN_ON_ONCE(kthread->started);
  }
 +EXPORT_SYMBOL_GPL(kthread_bind_mask);
  
  /**
   * kthread_bind - bind a just-created kthread to a cpu.
-@@ -601,6 +602,7 @@ void kthread_set_per_cpu(struct task_struct *k, int cpu)
+@@ -680,6 +681,7 @@ void kthread_set_per_cpu(struct task_struct *k, int cpu)
  	kthread->cpu = cpu;
  	set_bit(KTHREAD_IS_PER_CPU, &kthread->flags);
  }
