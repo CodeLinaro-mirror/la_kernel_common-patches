@@ -1,9 +1,9 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 858df1de2158 Linux v6.13-1091-g858df1de2158
-# Matches android-mainline e2c721586d7c ("Revert "ANDROID: Fix invalid caller output in trace_sched_blocked_reason"")
-# Status: Untested
+# Applies onto upstream 62de6e168526 Linux v6.13-1141-g62de6e168526
+# Matches android-mainline 8b60e1cfb1e4 ("Merge 62de6e168526 ("Merge tag 'sched-core-2025-01-21' of git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip") into android-mainline")
+# Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch
@@ -205,3 +205,4 @@ TODO-ANDROID-dma-buf-dma-heap-Fix-incorrect-merge-conflict-resolution.patch
 TODO-scsi-ufshch-Wait-for-status-to-be-removed.patch
 TODO-ANDROID-scripts-Makefile.modinst-Fix-merge-resolution-issue.patch
 _____ANNOTATION-remove-ANNOTATIONS-file_____.patch
+FIXME-perf-x86-rapl-Fix-a-potential-merge-error.patch
