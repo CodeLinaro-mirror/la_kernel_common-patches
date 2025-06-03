@@ -23,12 +23,12 @@ Change-Id: I7e63c8e757d8cbbfaa1ef34eba8f589d70ba0b91
 Signed-off-by: Lee Jones <lee.jones@linaro.org>
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
- drivers/dma-buf/dma-heap.c          | 12 ++++++++-
+ drivers/dma-buf/dma-heap.c          | 16 +++++++++---
  drivers/dma-buf/heaps/Kconfig       |  4 +--
  drivers/dma-buf/heaps/cma_heap.c    |  1 +
  drivers/dma-buf/heaps/system_heap.c |  1 +
  include/linux/dma-heap.h            | 39 +++++++++++++++++++++++++++++
- 5 files changed, 54 insertions(+), 3 deletions(-)
+ 5 files changed, 56 insertions(+), 5 deletions(-)
 
 diff --git a/drivers/dma-buf/dma-heap.c b/drivers/dma-buf/dma-heap.c
 --- a/drivers/dma-buf/dma-heap.c
@@ -57,14 +57,20 @@ diff --git a/drivers/dma-buf/dma-heap.c b/drivers/dma-buf/dma-heap.c
  
  struct dma_buf *dma_heap_buffer_alloc(struct dma_heap *heap, size_t len,
  				      u32 fd_flags,
-@@ -91,6 +94,7 @@ struct dma_buf *dma_heap_buffer_alloc(struct dma_heap *heap, size_t len,
+@@ -91,10 +94,11 @@ struct dma_buf *dma_heap_buffer_alloc(struct dma_heap *heap, size_t len,
  
  	return heap->ops->allocate(heap, len, fd_flags, heap_flags);
  }
 +EXPORT_SYMBOL_GPL(dma_heap_buffer_alloc);
  
  int dma_heap_bufferfd_alloc(struct dma_heap *heap, size_t len,
- 			    unsigned int fd_flags,
+-			    unsigned int fd_flags,
+-			    unsigned int heap_flags)
++			    u32 fd_flags,
++			    u64 heap_flags)
+ {
+ 	struct dma_buf *dmabuf;
+ 	int fd;
 @@ -112,6 +116,7 @@ int dma_heap_bufferfd_alloc(struct dma_heap *heap, size_t len,
  	return fd;
  
@@ -193,6 +199,6 @@ diff --git a/include/linux/dma-heap.h b/include/linux/dma-heap.h
 + * @heap_flags:	flags to pass to the dma heap
 + */
 +int dma_heap_bufferfd_alloc(struct dma_heap *heap, size_t len,
-+			    unsigned int fd_flags,
-+			    unsigned int heap_flags);
++			    u32 fd_flags,
++			    u64 heap_flags);
  #endif /* _DMA_HEAPS_H */
