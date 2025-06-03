@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream dd54fcced81d Linux v6.12-12051-gdd54fcced81d
-# Matches android-mainline 03bc40432aca ("Merge dd54fcced81d ("Merge tag 'io_uring-6.13-20242901' of git://git.kernel.dk/linux") into android-mainline")
+# Applies onto upstream 0cb71708c581 Linux v6.12-12093-g0cb71708c581
+# Matches android-mainline bfd2a774f138 ("Merge 0cb71708c581 ("Merge tag 'pci-v6.13-fixes-1' of git://git.kernel.org/pub/scm/linux/kernel/git/pci/pci") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -42,7 +42,6 @@ FROMGIT-kheaders-rename-the-cpio_dir-variable-to-tmpdir.patch
 FROMGIT-kheaders-prevent-find-from-seeing-perl-temp-files.patch
 FROMGIT-kheaders-use-tar-instead-of-cpio-for-copying-files.patch
 FROMGIT-kbuild-rust-add-PROCMACROLDFLAGS.patch
-UPSTREAM-mq-deadline-don-t-call-req_get_ioprio-from-the-I-O-completion-handler.patch
 UPSTREAM-selinux-ignore-unknown-extended-permissions.patch
 UPSTREAM-cpufreq-intel_pstate-Use-CPPC-to-get-scaling-factors.patch
 FROMLIST-setlocalversion-use-objtree-include-config-auto.conf.patch
