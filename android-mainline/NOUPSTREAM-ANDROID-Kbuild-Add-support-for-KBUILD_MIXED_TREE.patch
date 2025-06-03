@@ -26,14 +26,10 @@ Change-Id: I614f3e87519236c4e2c5da74937cb0ecd98a278a
 Signed-off-by: Elliot Berman <eberman@codeaurora.org>
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
- Makefile                  | 26 ++++++++++++++++++++++----
- arch/arm64/Makefile       |  3 +++
- arch/x86/Makefile         |  3 +++
- scripts/Makefile.modfinal |  4 +++-
- scripts/Makefile.modinst  |  4 ++--
+ Makefile                  | 24 +++++++++++++++++++++---
+ scripts/Makefile.modfinal |  2 +-
  scripts/Makefile.modpost  | 39 +++++++++++++++++++++++++++++++++++++++
- scripts/depmod.sh         |  4 ++--
- 7 files changed, 74 insertions(+), 9 deletions(-)
+ 3 files changed, 61 insertions(+), 4 deletions(-)
 
 diff --git a/Makefile b/Makefile
 --- a/Makefile
@@ -89,15 +85,6 @@ diff --git a/Makefile b/Makefile
  
  # The actual objects are generated when descending,
  # make sure no implicit rule kicks in
-@@ -1542,7 +1560,7 @@ endif
- # is an exception.
- ifdef CONFIG_DEBUG_INFO_BTF_MODULES
- KBUILD_BUILTIN := 1
--modules: vmlinux
-+modules: $(mixed-build-prefix)vmlinux
- endif
- 
- modules: modules_prepare
 @@ -1941,7 +1959,7 @@ KBUILD_MODULES :=
  endif # CONFIG_MODULES
  
@@ -125,48 +112,10 @@ diff --git a/Makefile b/Makefile
  	$(if $(CONFIG_MODULES), modules.order) FORCE
  	$(call if_changed,gen_compile_commands)
  
-diff --git a/arch/arm64/Makefile b/arch/arm64/Makefile
---- a/arch/arm64/Makefile
-+++ b/arch/arm64/Makefile
-@@ -174,7 +174,10 @@ else
- KBUILD_IMAGE	:= $(boot)/vmlinuz.efi
- endif
- 
-+# Don't compile Image in mixed build with "all" target
-+ifndef KBUILD_MIXED_TREE
- all:	$(notdir $(KBUILD_IMAGE))
-+endif
- 
- image.fit: dtbs
- 
-diff --git a/arch/x86/Makefile b/arch/x86/Makefile
---- a/arch/x86/Makefile
-+++ b/arch/x86/Makefile
-@@ -299,8 +299,11 @@ BOOT_TARGETS = bzdisk fdimage fdimage144 fdimage288 hdimage isoimage
- 
- PHONY += bzImage $(BOOT_TARGETS)
- 
-+# Don't compile Image in mixed build with "all" target
-+ifndef KBUILD_MIXED_TREE
- # Default kernel to build
- all: bzImage
-+endif
- 
- # KBUILD_IMAGE specify target image being built
- KBUILD_IMAGE := $(boot)/bzImage
 diff --git a/scripts/Makefile.modfinal b/scripts/Makefile.modfinal
 --- a/scripts/Makefile.modfinal
 +++ b/scripts/Makefile.modfinal
-@@ -10,6 +10,8 @@ include $(objtree)/include/config/auto.conf
- include $(srctree)/scripts/Kbuild.include
- include $(srctree)/scripts/Makefile.lib
- 
-+mixed-build-prefix = $(if $(KBUILD_MIXED_TREE),$(KBUILD_MIXED_TREE)/)
-+
- # find all modules listed in modules.order
- modules := $(call read-file, modules.order)
- 
-@@ -52,7 +54,7 @@ if_changed_except = $(if $(call newer_prereqs_except,$(2))$(cmd-check),      \
+@@ -52,7 +52,7 @@ if_changed_except = $(if $(call newer_prereqs_except,$(2))$(cmd-check),      \
  	printf '%s\n' 'savedcmd_$@ := $(make-cmd)' > $(dot-target).cmd, @:)
  
  # Re-generate module BTFs if either module's .ko or vmlinux changed
@@ -175,27 +124,6 @@ diff --git a/scripts/Makefile.modfinal b/scripts/Makefile.modfinal
  	+$(call if_changed_except,ld_ko_o,$(objtree)/vmlinux)
  ifdef CONFIG_DEBUG_INFO_BTF_MODULES
  	+$(if $(newer-prereqs),$(call cmd,btf_ko))
-diff --git a/scripts/Makefile.modinst b/scripts/Makefile.modinst
---- a/scripts/Makefile.modinst
-+++ b/scripts/Makefile.modinst
-@@ -35,7 +35,7 @@ install-y += $(addprefix $(MODLIB)/, modules.builtin modules.builtin.modinfo)
- 
- install-$(CONFIG_BUILTIN_MODULE_RANGES) += $(MODLIB)/modules.builtin.ranges
- 
--$(addprefix $(MODLIB)/, modules.builtin modules.builtin.modinfo modules.builtin.ranges): $(MODLIB)/%: % FORCE
-+$(addprefix $(MODLIB)/, modules.builtin modules.builtin.modinfo modules.builtin.ranges): $(MODLIB)/%: $(mixed-build-prefix)% FORCE
- 	$(call cmd,install)
- 
- endif
-@@ -144,7 +144,7 @@ depmod: $(install-y)
- 	$(call cmd,depmod)
- 
- quiet_cmd_depmod = DEPMOD  $(MODLIB)
--      cmd_depmod = $(srctree)/scripts/depmod.sh $(KERNELRELEASE)
-+      cmd_depmod = $(srctree)/scripts/depmod.sh $(KERNELRELEASE) $(mixed-build-prefix)
- endif
- 
- else
 diff --git a/scripts/Makefile.modpost b/scripts/Makefile.modpost
 --- a/scripts/Makefile.modpost
 +++ b/scripts/Makefile.modpost
@@ -271,17 +199,3 @@ diff --git a/scripts/Makefile.modpost b/scripts/Makefile.modpost
  else
  
  # set src + obj - they may be used in the modules's Makefile
-diff --git a/scripts/depmod.sh b/scripts/depmod.sh
---- a/scripts/depmod.sh
-+++ b/scripts/depmod.sh
-@@ -3,8 +3,8 @@
- #
- # A depmod wrapper
- 
--if test $# -ne 1; then
--	echo "Usage: $0 <kernelrelease>" >&2
-+if test $# -ne 1 -a $# -ne 2; then
-+	echo "Usage: $0 <kernelrelease> [System.map folder]" >&2
- 	exit 1
- fi
- 

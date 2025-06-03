@@ -29,8 +29,8 @@ Signed-off-by: Will McVicker <willmcvicker@google.com>
 Change-Id: I3c23098d551ef17427436feee78bfddc9f9d36c6
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
- scripts/Makefile.modinst | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ scripts/Makefile.modinst | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
 diff --git a/scripts/Makefile.modinst b/scripts/Makefile.modinst
 --- a/scripts/Makefile.modinst
@@ -46,15 +46,14 @@ diff --git a/scripts/Makefile.modinst b/scripts/Makefile.modinst
  install-$(CONFIG_MODULES) += $(modules)
  
  __modinst: $(install-y)
-@@ -124,6 +128,14 @@ $(dst)/%.ko: %.ko FORCE
+@@ -124,6 +128,13 @@ $(dst)/%.ko: %.ko FORCE
  	$(call cmd,strip)
  	$(call cmd,sign)
  
 +ifneq ($(KBUILD_EXTMOD),)
-+$(dst)/modules.order.$(extmod_suffix): $(MODORDER) FORCE
++$(dst)/modules.order.$(extmod_suffix): modules.order FORCE
 +	$(call cmd,install)
-+	@sed -e "s:^$(KBUILD_EXTMOD):$(INSTALL_MOD_DIR):g" \
-+	     -e 's:^\(.*\)\.o$$:\1.ko:' \
++	@sed -e 's:^\(.*\)\.o$$:$(INSTALL_MOD_DIR)/\1.ko:' \
 +	     -i $@
 +endif
 +
