@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 50ee4a6fe352 Linux v6.12-12020-g50ee4a6fe352
-# Matches android-mainline 989c990d957a ("Merge 50ee4a6fe352 ("Merge tag 'arm64-fixes' of git://git.kernel.org/pub/scm/linux/kernel/git/arm64/linux") into android-mainline")
+# Applies onto upstream dd54fcced81d Linux v6.12-12051-gdd54fcced81d
+# Matches android-mainline 03bc40432aca ("Merge dd54fcced81d ("Merge tag 'io_uring-6.13-20242901' of git://git.kernel.dk/linux") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
