@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream b477ff98d903 Linux v6.13-5128-gb477ff98d903
-# Matches android-mainline c6850347ea42 ("Revert "ANDROID: fsnotify: Notify lower fs of open"")
+# Applies onto upstream 8883957b3c9d Linux v6.13-5154-g8883957b3c9d
+# Matches android-mainline 19445c15edab ("Merge 8883957b3c9d ("Merge tag 'fsnotify_hsm_for_v6.14-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/jack/linux-fs") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch

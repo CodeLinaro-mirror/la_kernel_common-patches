@@ -84,7 +84,7 @@ diff --git a/mm/cma.c b/mm/cma.c
 diff --git a/mm/memory.c b/mm/memory.c
 --- a/mm/memory.c
 +++ b/mm/memory.c
-@@ -179,6 +179,7 @@ void mm_trace_rss_stat(struct mm_struct *mm, int member)
+@@ -180,6 +180,7 @@ void mm_trace_rss_stat(struct mm_struct *mm, int member)
  {
  	trace_rss_stat(mm, member);
  }
