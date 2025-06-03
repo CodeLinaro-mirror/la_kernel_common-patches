@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 63f4993b792e Linux v6.12-12124-g63f4993b792e
-# Matches android-mainline 5d68de72ab53 ("ANDROID: kbuild: partially clean up symvers generation for mixed build.")
+# Applies onto upstream 40384c840ea1 Linux v6.13-rc1
+# Matches android-mainline 5edc4bb18236 ("Merge tag 'v6.13-rc1' into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
