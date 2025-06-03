@@ -565,7 +565,7 @@ diff --git a/drivers/md/dm-table.c b/drivers/md/dm-table.c
 diff --git a/drivers/mmc/host/cqhci-crypto.c b/drivers/mmc/host/cqhci-crypto.c
 --- a/drivers/mmc/host/cqhci-crypto.c
 +++ b/drivers/mmc/host/cqhci-crypto.c
-@@ -210,6 +210,8 @@ int cqhci_crypto_init(struct cqhci_host *cq_host)
+@@ -204,6 +204,8 @@ int cqhci_crypto_init(struct cqhci_host *cq_host)
  	/* Unfortunately, CQHCI crypto only supports 32 DUN bits. */
  	profile->max_dun_bytes_supported = 4;
  

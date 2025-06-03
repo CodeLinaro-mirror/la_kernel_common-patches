@@ -54,7 +54,7 @@ new file mode 100644
 diff --git a/net/core/dev.c b/net/core/dev.c
 --- a/net/core/dev.c
 +++ b/net/core/dev.c
-@@ -159,6 +159,7 @@
+@@ -161,6 +161,7 @@
  #include <net/page_pool/helpers.h>
  #include <net/rps.h>
  #include <linux/phy_link_topology.h>

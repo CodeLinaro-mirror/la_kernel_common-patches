@@ -79,7 +79,7 @@ diff --git a/drivers/cpufreq/cpufreq.c b/drivers/cpufreq/cpufreq.c
  #include <linux/cpu_cooling.h>
  #include <linux/delay.h>
  #include <linux/device.h>
-@@ -393,6 +394,7 @@ static void cpufreq_notify_transition(struct cpufreq_policy *policy,
+@@ -394,6 +395,7 @@ static void cpufreq_notify_transition(struct cpufreq_policy *policy,
  					 CPUFREQ_POSTCHANGE, freqs);
  
  		cpufreq_stats_record_transition(policy, freqs->new);
@@ -87,7 +87,7 @@ diff --git a/drivers/cpufreq/cpufreq.c b/drivers/cpufreq/cpufreq.c
  		policy->cur = freqs->new;
  	}
  }
-@@ -1531,6 +1533,7 @@ static int cpufreq_online(unsigned int cpu)
+@@ -1532,6 +1534,7 @@ static int cpufreq_online(unsigned int cpu)
  			goto out_destroy_policy;
  
  		cpufreq_stats_create_table(policy);

@@ -157,7 +157,7 @@ diff --git a/drivers/base/arch_topology.c b/drivers/base/arch_topology.c
 diff --git a/drivers/cpufreq/cpufreq.c b/drivers/cpufreq/cpufreq.c
 --- a/drivers/cpufreq/cpufreq.c
 +++ b/drivers/cpufreq/cpufreq.c
-@@ -724,6 +724,14 @@ static ssize_t show_##file_name				\
+@@ -725,6 +725,14 @@ static ssize_t show_##file_name				\
  	return sysfs_emit(buf, "%u\n", policy->object);	\
  }
  
@@ -1499,7 +1499,7 @@ diff --git a/net/core/sock.c b/net/core/sock.c
  
  #include <net/tcp.h>
  #include <net/busy_poll.h>
-@@ -3452,9 +3453,19 @@ void sock_def_readable(struct sock *sk)
+@@ -3472,9 +3473,19 @@ void sock_def_readable(struct sock *sk)
  
  	rcu_read_lock();
  	wq = rcu_dereference(sk->sk_wq);
