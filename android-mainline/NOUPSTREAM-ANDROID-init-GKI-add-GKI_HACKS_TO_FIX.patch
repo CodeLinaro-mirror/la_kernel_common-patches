@@ -21,9 +21,9 @@ Signed-off-by: Lee Jones <lee.jones@linaro.org>
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  arch/arm64/Kconfig |   2 +-
- init/Kconfig       |   4 +
- init/Kconfig.gki   | 290 +++++++++++++++++++++++++++++++++++++++++++++
- 3 files changed, 295 insertions(+), 1 deletion(-)
+ init/Kconfig       |   2 +
+ init/Kconfig.gki   | 296 +++++++++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 299 insertions(+), 1 deletion(-)
  create mode 100644 init/Kconfig.gki
 
 diff --git a/arch/arm64/Kconfig b/arch/arm64/Kconfig
@@ -41,19 +41,17 @@ diff --git a/arch/arm64/Kconfig b/arch/arm64/Kconfig
 diff --git a/init/Kconfig b/init/Kconfig
 --- a/init/Kconfig
 +++ b/init/Kconfig
-@@ -2073,3 +2073,7 @@ config ARCH_HAS_SYNC_CORE_BEFORE_USERMODE
+@@ -2073,3 +2073,5 @@ config ARCH_HAS_SYNC_CORE_BEFORE_USERMODE
  # <asm/syscall_wrapper.h>.
  config ARCH_HAS_SYSCALL_WRAPPER
  	def_bool n
 +
-+if 64BIT
 +source "init/Kconfig.gki"
-+endif
 diff --git a/init/Kconfig.gki b/init/Kconfig.gki
 new file mode 100644
 --- /dev/null
 +++ b/init/Kconfig.gki
-@@ -0,0 +1,290 @@
+@@ -0,0 +1,296 @@
 +config GKI_HIDDEN_DRM_CONFIGS
 +	bool "Hidden DRM configs needed for GKI"
 +	select DRM_KMS_HELPER if (HAS_IOMEM && DRM)
@@ -146,11 +144,17 @@ new file mode 100644
 +	  These are normally selected implicitly when a module
 +	  that relies on it is configured.
 +
++# If this file is included on a 32-bit allmodconfig build, the select for
++# IOMMU_IO_PGTABLE_LPAE will trigger an "unmet direct dependency" warning
++# because this option is incompatible with GENERIC_ATOMIC64, which is
++# required by CPU_V6 and implied by ARCH_BCM2835. ARCH_BCM2835 is enabled
++# in the ARM defconfig (multi_v7_defconfig) and implied by many BCM2835
++# drivers, so it is lower impact to disable IOMMU_IO_PGTABLE_LPAE here
 +config GKI_HIDDEN_QCOM_CONFIGS
 +	bool "Hidden QCOM configs needed for GKI"
 +	select QCOM_SMEM_STATE
 +	select QCOM_GDSC if (ARCH_QCOM)
-+	select IOMMU_IO_PGTABLE_LPAE if (ARCH_QCOM)
++	select IOMMU_IO_PGTABLE_LPAE if (ARCH_QCOM && 64BIT)
 +	select INTERCONNECT_QCOM if (ARCH_QCOM)
 +	select AUXILIARY_BUS if (ARCH_QCOM)
 +

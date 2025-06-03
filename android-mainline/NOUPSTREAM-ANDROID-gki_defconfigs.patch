@@ -21,32 +21,63 @@ Signed-off-by: Matthias Maennich <maennich@google.com>
 Signed-off-by: Lee Jones <lee.jones@linaro.org>
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
- arch/arm64/configs/amlogic_gki.fragment | 135 +++++
- arch/arm64/configs/crashdump_defconfig  |  79 +++
- arch/arm64/configs/db845c_gki.fragment  | 355 +++++++++++
- arch/arm64/configs/gki_defconfig        | 760 ++++++++++++++++++++++++
- arch/arm64/configs/microdroid_defconfig | 178 ++++++
- arch/arm64/configs/rockpi4_gki.fragment |  80 +++
- arch/x86/configs/crashdump_defconfig    |  83 +++
- arch/x86/configs/gki_defconfig          | 699 ++++++++++++++++++++++
- arch/x86/configs/microdroid_defconfig   | 246 ++++++++
- gki/aarch64/defconfig/allmodconfig      |  10 +
- gki/arm/defconfig/allmodconfig          |  11 +
- gki/x86_64/defconfig/allmodconfig       |  11 +
+ arch/arm/configs/allmodconfig.fragment   |  11 +
+ arch/arm64/configs/allmodconfig.fragment |  10 +
+ arch/arm64/configs/amlogic_gki.fragment  | 135 ++++
+ arch/arm64/configs/crashdump_defconfig   |  79 +++
+ arch/arm64/configs/db845c_gki.fragment   | 355 +++++++++++
+ arch/arm64/configs/gki_defconfig         | 760 +++++++++++++++++++++++
+ arch/arm64/configs/microdroid_defconfig  | 178 ++++++
+ arch/arm64/configs/rockpi4_gki.fragment  |  80 +++
+ arch/x86/configs/allmodconfig.fragment   |  11 +
+ arch/x86/configs/crashdump_defconfig     |  83 +++
+ arch/x86/configs/gki_defconfig           | 699 +++++++++++++++++++++
+ arch/x86/configs/microdroid_defconfig    | 246 ++++++++
  12 files changed, 2647 insertions(+)
+ create mode 100644 arch/arm/configs/allmodconfig.fragment
+ create mode 100644 arch/arm64/configs/allmodconfig.fragment
  create mode 100644 arch/arm64/configs/amlogic_gki.fragment
  create mode 100644 arch/arm64/configs/crashdump_defconfig
  create mode 100644 arch/arm64/configs/db845c_gki.fragment
  create mode 100644 arch/arm64/configs/gki_defconfig
  create mode 100644 arch/arm64/configs/microdroid_defconfig
  create mode 100644 arch/arm64/configs/rockpi4_gki.fragment
+ create mode 100644 arch/x86/configs/allmodconfig.fragment
  create mode 100644 arch/x86/configs/crashdump_defconfig
  create mode 100644 arch/x86/configs/gki_defconfig
  create mode 100644 arch/x86/configs/microdroid_defconfig
- create mode 100644 gki/aarch64/defconfig/allmodconfig
- create mode 100644 gki/arm/defconfig/allmodconfig
- create mode 100644 gki/x86_64/defconfig/allmodconfig
 
+diff --git a/arch/arm/configs/allmodconfig.fragment b/arch/arm/configs/allmodconfig.fragment
+new file mode 100644
+--- /dev/null
++++ b/arch/arm/configs/allmodconfig.fragment
+@@ -0,0 +1,11 @@
++CONFIG_UNWINDER_FRAME_POINTER=y
++# CONFIG_AFS_FS is not set
++# CONFIG_AF_RXRPC is not set
++# CONFIG_BPFILTER is not set
++# CONFIG_BUILTIN_MODULE_RANGES is not set
++# CONFIG_RANDSTRUCT is not set
++# CONFIG_RANDSTRUCT_FULL is not set
++CONFIG_RANDSTRUCT_NONE=y
++# CONFIG_SAMPLES is not set
++# CONFIG_WERROR is not set
++# CONFIG_MODULE_COMPRESS is not set
+diff --git a/arch/arm64/configs/allmodconfig.fragment b/arch/arm64/configs/allmodconfig.fragment
+new file mode 100644
+--- /dev/null
++++ b/arch/arm64/configs/allmodconfig.fragment
+@@ -0,0 +1,10 @@
++# CONFIG_AFS_FS is not set
++# CONFIG_AF_RXRPC is not set
++# CONFIG_BPFILTER is not set
++# CONFIG_BUILTIN_MODULE_RANGES is not set
++# CONFIG_RANDSTRUCT is not set
++# CONFIG_RANDSTRUCT_FULL is not set
++CONFIG_RANDSTRUCT_NONE=y
++# CONFIG_SAMPLES is not set
++# CONFIG_WERROR is not set
++# CONFIG_MODULE_COMPRESS is not set
 diff --git a/arch/arm64/configs/amlogic_gki.fragment b/arch/arm64/configs/amlogic_gki.fragment
 new file mode 100644
 --- /dev/null
@@ -1664,6 +1695,22 @@ new file mode 100644
 +CONFIG_VIRTIO_BLK=m
 +CONFIG_VIRTIO_NET=m
 +CONFIG_VIRTIO_PCI_LEGACY=y
+diff --git a/arch/x86/configs/allmodconfig.fragment b/arch/x86/configs/allmodconfig.fragment
+new file mode 100644
+--- /dev/null
++++ b/arch/x86/configs/allmodconfig.fragment
+@@ -0,0 +1,11 @@
++CONFIG_UNWINDER_FRAME_POINTER=y
++# CONFIG_AFS_FS is not set
++# CONFIG_AF_RXRPC is not set
++# CONFIG_BPFILTER is not set
++# CONFIG_BUILTIN_MODULE_RANGES is not set
++# CONFIG_RANDSTRUCT is not set
++# CONFIG_RANDSTRUCT_FULL is not set
++CONFIG_RANDSTRUCT_NONE=y
++# CONFIG_SAMPLES is not set
++# CONFIG_WERROR is not set
++# CONFIG_MODULE_COMPRESS is not set
 diff --git a/arch/x86/configs/crashdump_defconfig b/arch/x86/configs/crashdump_defconfig
 new file mode 100644
 --- /dev/null
@@ -2707,50 +2754,3 @@ new file mode 100644
 +CONFIG_BUG_ON_DATA_CORRUPTION=y
 +CONFIG_HIST_TRIGGERS=y
 +CONFIG_UNWINDER_FRAME_POINTER=y
-diff --git a/gki/aarch64/defconfig/allmodconfig b/gki/aarch64/defconfig/allmodconfig
-new file mode 100644
---- /dev/null
-+++ b/gki/aarch64/defconfig/allmodconfig
-@@ -0,0 +1,10 @@
-+# CONFIG_AFS_FS is not set
-+# CONFIG_AF_RXRPC is not set
-+# CONFIG_BPFILTER is not set
-+# CONFIG_BUILTIN_MODULE_RANGES is not set
-+# CONFIG_RANDSTRUCT is not set
-+# CONFIG_RANDSTRUCT_FULL is not set
-+CONFIG_RANDSTRUCT_NONE=y
-+# CONFIG_SAMPLES is not set
-+# CONFIG_WERROR is not set
-+# CONFIG_MODULE_COMPRESS is not set
-diff --git a/gki/arm/defconfig/allmodconfig b/gki/arm/defconfig/allmodconfig
-new file mode 100644
---- /dev/null
-+++ b/gki/arm/defconfig/allmodconfig
-@@ -0,0 +1,11 @@
-+CONFIG_UNWINDER_FRAME_POINTER=y
-+# CONFIG_AFS_FS is not set
-+# CONFIG_AF_RXRPC is not set
-+# CONFIG_BPFILTER is not set
-+# CONFIG_BUILTIN_MODULE_RANGES is not set
-+# CONFIG_RANDSTRUCT is not set
-+# CONFIG_RANDSTRUCT_FULL is not set
-+CONFIG_RANDSTRUCT_NONE=y
-+# CONFIG_SAMPLES is not set
-+# CONFIG_WERROR is not set
-+# CONFIG_MODULE_COMPRESS is not set
-diff --git a/gki/x86_64/defconfig/allmodconfig b/gki/x86_64/defconfig/allmodconfig
-new file mode 100644
---- /dev/null
-+++ b/gki/x86_64/defconfig/allmodconfig
-@@ -0,0 +1,11 @@
-+CONFIG_UNWINDER_FRAME_POINTER=y
-+# CONFIG_AFS_FS is not set
-+# CONFIG_AF_RXRPC is not set
-+# CONFIG_BPFILTER is not set
-+# CONFIG_BUILTIN_MODULE_RANGES is not set
-+# CONFIG_RANDSTRUCT is not set
-+# CONFIG_RANDSTRUCT_FULL is not set
-+CONFIG_RANDSTRUCT_NONE=y
-+# CONFIG_SAMPLES is not set
-+# CONFIG_WERROR is not set
-+# CONFIG_MODULE_COMPRESS is not set
