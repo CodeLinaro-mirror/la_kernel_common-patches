@@ -101,7 +101,7 @@ diff --git a/Makefile b/Makefile
 diff --git a/rust/Makefile b/rust/Makefile
 --- a/rust/Makefile
 +++ b/rust/Makefile
-@@ -346,7 +346,7 @@ quiet_cmd_rustc_procmacro = $(RUSTC_OR_CLIPPY_QUIET) P $@
+@@ -359,7 +359,7 @@ quiet_cmd_rustc_procmacro = $(RUSTC_OR_CLIPPY_QUIET) P $@
        cmd_rustc_procmacro = \
  	$(RUSTC_OR_CLIPPY) $(rust_common_flags) \
  		-Clinker-flavor=gcc -Clinker=$(HOSTCC) \

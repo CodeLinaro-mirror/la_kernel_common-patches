@@ -38,7 +38,7 @@ diff --git a/include/linux/sched.h b/include/linux/sched.h
 diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
 --- a/kernel/sched/sched.h
 +++ b/kernel/sched/sched.h
-@@ -1720,6 +1720,11 @@ struct rq_flags {
+@@ -1729,6 +1729,11 @@ struct rq_flags {
  #endif
  };
  

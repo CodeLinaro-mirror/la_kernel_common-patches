@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream fac04efc5c79 Linux v6.13-rc2
-# Matches android-mainline 9d25842232e8 ("ANDROID: dma-buf: cma_heap: Convert symbol namespace to string literal")
+# Applies onto upstream 78d4f34e2115 Linux v6.13-rc3
+# Matches android-mainline 01222b46195e ("Merge tag 'v6.13-rc3' into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -119,7 +119,6 @@ ANDROID-Allow-DRM_IOCTL_MODE_-_DUMB-for-render-clients.patch
 _____ANNOTATION-block-changes_____.patch
 ANDROID-block-add-basic-hardware-wrapped-key-support.patch
 ANDROID-fscrypt-add-support-for-hardware-wrapped-keys.patch
-ANDROID-block-fix-the-initial-value-of-wp_offset-for-npo2-zone-size.patch
 _____ANNOTATION-device-mapper-changes_____.patch
 ANDROID-dm-bow-Add-dm-bow-feature.patch
 ANDROID-dm-add-dm-default-key-target-for-metadata-encryption.patch

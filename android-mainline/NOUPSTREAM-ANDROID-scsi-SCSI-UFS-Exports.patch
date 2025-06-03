@@ -85,7 +85,7 @@ diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
  
  /**
   * struct uc_string_id - unicode string
-@@ -5951,7 +5957,7 @@ static inline int ufshcd_get_bkops_status(struct ufs_hba *hba, u32 *status)
+@@ -5952,7 +5958,7 @@ static inline int ufshcd_get_bkops_status(struct ufs_hba *hba, u32 *status)
   * to know whether auto bkops is enabled or disabled after this function
   * returns control to it.
   */
@@ -94,7 +94,7 @@ diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
  {
  	enum bkops_status status = hba->urgent_bkops_lvl;
  	u32 curr_status = 0;
-@@ -5976,6 +5982,7 @@ static int ufshcd_bkops_ctrl(struct ufs_hba *hba)
+@@ -5977,6 +5983,7 @@ static int ufshcd_bkops_ctrl(struct ufs_hba *hba)
  out:
  	return err;
  }

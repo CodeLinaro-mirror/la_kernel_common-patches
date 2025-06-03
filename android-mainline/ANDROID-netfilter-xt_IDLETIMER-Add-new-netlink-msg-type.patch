@@ -32,8 +32,8 @@ Signed-off-by: Matthias Maennich <maennich@google.com>
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  include/uapi/linux/netfilter/xt_IDLETIMER.h |   2 +-
- net/netfilter/xt_IDLETIMER.c                | 299 ++++++++++++++++++--
- 2 files changed, 277 insertions(+), 24 deletions(-)
+ net/netfilter/xt_IDLETIMER.c                | 293 ++++++++++++++++++--
+ 2 files changed, 273 insertions(+), 22 deletions(-)
 
 diff --git a/include/uapi/linux/netfilter/xt_IDLETIMER.h b/include/uapi/linux/netfilter/xt_IDLETIMER.h
 --- a/include/uapi/linux/netfilter/xt_IDLETIMER.h
@@ -506,29 +506,7 @@ diff --git a/net/netfilter/xt_IDLETIMER.c b/net/netfilter/xt_IDLETIMER.c
  		}
  		pr_debug("increased refcnt of timer %s to %u\n",
  			 info->label, info->timer->refcnt);
-@@ -412,8 +662,9 @@ static void idletimer_tg_destroy(const struct xt_tgdtor_param *par)
- 
- 		list_del(&info->timer->entry);
- 		timer_shutdown_sync(&info->timer->timer);
--		cancel_work_sync(&info->timer->work);
- 		sysfs_remove_file(idletimer_tg_kobj, &info->timer->attr.attr);
-+		unregister_pm_notifier(&info->timer->pm_nb);
-+		cancel_work_sync(&info->timer->work);
- 		kfree(info->timer->attr.attr.name);
- 		kfree(info->timer);
- 	} else {
-@@ -441,8 +692,9 @@ static void idletimer_tg_destroy_v1(const struct xt_tgdtor_param *par)
- 		} else {
- 			timer_shutdown_sync(&info->timer->timer);
- 		}
--		cancel_work_sync(&info->timer->work);
- 		sysfs_remove_file(idletimer_tg_kobj, &info->timer->attr.attr);
-+		unregister_pm_notifier(&info->timer->pm_nb);
-+		cancel_work_sync(&info->timer->work);
- 		kfree(info->timer->attr.attr.name);
- 		kfree(info->timer);
- 	} else {
-@@ -559,3 +811,4 @@ MODULE_DESCRIPTION("Xtables: idle time monitor");
+@@ -563,3 +813,4 @@ MODULE_DESCRIPTION("Xtables: idle time monitor");
  MODULE_LICENSE("GPL v2");
  MODULE_ALIAS("ipt_IDLETIMER");
  MODULE_ALIAS("ip6t_IDLETIMER");
