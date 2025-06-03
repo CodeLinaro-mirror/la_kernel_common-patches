@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream b9d8a295ed6b Linux v6.13-1005-gb9d8a295ed6b
-# Matches android-mainline 8cae941bac02 ("Merge b9d8a295ed6b ("Merge tag 'x86_misc_for_v6.14_rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip") into android-mainline")
+# Applies onto upstream 8838a1a2d219 Linux v6.13-1025-g8838a1a2d219
+# Matches android-mainline 9aaecbbf7287 ("Merge 8838a1a2d219 ("Merge tag 'locking-core-2025-01-20' of git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
