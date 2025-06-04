@@ -517,7 +517,7 @@ diff --git a/fs/notify/inotify/inotify_user.c b/fs/notify/inotify/inotify_user.c
 diff --git a/include/linux/dcache.h b/include/linux/dcache.h
 --- a/include/linux/dcache.h
 +++ b/include/linux/dcache.h
-@@ -161,6 +161,7 @@ struct dentry_operations {
+@@ -162,6 +162,7 @@ struct dentry_operations {
  	struct dentry *(*d_real)(struct dentry *, enum d_real_type type);
  	bool (*d_unalias_trylock)(const struct dentry *);
  	void (*d_unalias_unlock)(const struct dentry *);
@@ -525,7 +525,7 @@ diff --git a/include/linux/dcache.h b/include/linux/dcache.h
  } ____cacheline_aligned;
  
  /*
-@@ -278,7 +279,7 @@ extern int path_has_submounts(const struct path *);
+@@ -279,7 +280,7 @@ extern int path_has_submounts(const struct path *);
   * This adds the entry to the hash queues.
   */
  extern void d_rehash(struct dentry *);
