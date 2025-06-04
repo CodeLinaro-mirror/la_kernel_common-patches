@@ -19,7 +19,7 @@ Signed-off-by: Alice Ryhl <aliceryhl@google.com>
 diff --git a/init/Kconfig b/init/Kconfig
 --- a/init/Kconfig
 +++ b/init/Kconfig
-@@ -1987,7 +1987,8 @@ config RUST
+@@ -1988,7 +1988,8 @@ config RUST
  	select CFI_ICALL_NORMALIZE_INTEGERS if CFI_CLANG
  	depends on !CALL_PADDING || RUSTC_VERSION >= 108100
  	depends on !KASAN_SW_TAGS

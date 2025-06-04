@@ -136,7 +136,7 @@ diff --git a/scripts/Makefile.modpost b/scripts/Makefile.modpost
  MODPOST = $(objtree)/scripts/mod/modpost
  
  modpost-args =										\
-@@ -127,8 +129,20 @@ modpost-deps += $(ksym-wl)
+@@ -129,8 +131,20 @@ modpost-deps += $(ksym-wl)
  endif
  
  ifeq ($(wildcard vmlinux.o),)

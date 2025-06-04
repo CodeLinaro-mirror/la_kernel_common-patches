@@ -42,7 +42,7 @@ diff --git a/kernel/.gitignore b/kernel/.gitignore
 diff --git a/kernel/module/Kconfig b/kernel/module/Kconfig
 --- a/kernel/module/Kconfig
 +++ b/kernel/module/Kconfig
-@@ -231,6 +231,19 @@ config MODULE_SIG_FORCE
+@@ -286,6 +286,19 @@ config MODULE_SIG_FORCE
  	  Reject unsigned modules or signed modules for which we don't have a
  	  key.  Without this, such modules will simply taint the kernel.
  
@@ -190,7 +190,7 @@ new file mode 100644
 diff --git a/kernel/module/internal.h b/kernel/module/internal.h
 --- a/kernel/module/internal.h
 +++ b/kernel/module/internal.h
-@@ -410,3 +410,17 @@ static inline int same_magic(const char *amagic, const char *bmagic, bool has_cr
+@@ -421,3 +421,17 @@ static inline int same_magic(const char *amagic, const char *bmagic, bool has_cr
  	return strcmp(amagic, bmagic) == 0;
  }
  #endif /* CONFIG_MODVERSIONS */
@@ -279,7 +279,7 @@ diff --git a/kernel/module/main.c b/kernel/module/main.c
  			break;
  
  		default:
-@@ -2380,6 +2414,7 @@ static void module_augment_kernel_taints(struct module *mod, struct load_info *i
+@@ -2456,6 +2490,7 @@ static void module_augment_kernel_taints(struct module *mod, struct load_info *i
  	}
  #ifdef CONFIG_MODULE_SIG
  	mod->sig_ok = info->sig_ok;
@@ -287,7 +287,7 @@ diff --git a/kernel/module/main.c b/kernel/module/main.c
  	if (!mod->sig_ok) {
  		pr_notice_once("%s: module verification failed: signature "
  			       "and/or required key missing - tainting "
-@@ -2387,6 +2422,9 @@ static void module_augment_kernel_taints(struct module *mod, struct load_info *i
+@@ -2463,6 +2498,9 @@ static void module_augment_kernel_taints(struct module *mod, struct load_info *i
  		add_taint_module(mod, TAINT_UNSIGNED_MODULE, LOCKDEP_STILL_OK);
  	}
  #endif

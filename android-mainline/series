@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 9755ffd989aa Linux v6.13-9839-g9755ffd989aa
-# Matches android-mainline fb3da6267476 ("Revert "FROMLIST: kheaders: dereferences the source tree"")
+# Applies onto upstream fd8c09ad0d87 Linux v6.13-9904-gfd8c09ad0d87
+# Matches android-mainline 858a257b8cab ("Merge fd8c09ad0d87 ("Merge tag 'kbuild-v6.14' of git://git.kernel.org/pub/scm/linux/kernel/git/masahiroy/linux-kbuild") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
