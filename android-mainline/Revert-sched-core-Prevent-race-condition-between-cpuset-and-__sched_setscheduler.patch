@@ -484,7 +484,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  	/* XXX used to be waiter->prio, not waiter->task->prio */
  	prio = __rt_effective_prio(pi_task, p->normal_prio);
  
-@@ -8458,7 +8548,9 @@ int in_sched_functions(unsigned long addr)
+@@ -8466,7 +8556,9 @@ int in_sched_functions(unsigned long addr)
   * Every task in system belongs to this group at bootup.
   */
  struct task_group root_task_group;
@@ -494,7 +494,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  /* Cacheline aligned slab cache for task_group */
  static struct kmem_cache *task_group_cache __ro_after_init;
-@@ -8755,6 +8847,8 @@ void __might_resched(const char *file, int line, unsigned int offsets)
+@@ -8763,6 +8855,8 @@ void __might_resched(const char *file, int line, unsigned int offsets)
  	print_preempt_disable_ip(offsets & MIGHT_RESCHED_PREEMPT_MASK,
  				 preempt_disable_ip);
  
@@ -503,7 +503,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  	dump_stack();
  	add_taint(TAINT_WARN, LOCKDEP_STILL_OK);
  }
-@@ -9125,6 +9219,7 @@ static int cpu_cgroup_css_online(struct cgroup_subsys_state *css)
+@@ -9133,6 +9227,7 @@ static int cpu_cgroup_css_online(struct cgroup_subsys_state *css)
  	cpu_util_update_eff(css);
  #endif
  
@@ -511,7 +511,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  	return 0;
  }
  
-@@ -9174,6 +9269,8 @@ static void cpu_cgroup_attach(struct cgroup_taskset *tset)
+@@ -9182,6 +9277,8 @@ static void cpu_cgroup_attach(struct cgroup_taskset *tset)
  	cgroup_taskset_for_each(task, css, tset)
  		sched_move_task(task);
  
@@ -520,7 +520,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  	scx_cgroup_finish_attach();
  }
  
-@@ -9354,6 +9451,27 @@ static int cpu_uclamp_max_show(struct seq_file *sf, void *v)
+@@ -9362,6 +9459,27 @@ static int cpu_uclamp_max_show(struct seq_file *sf, void *v)
  	cpu_uclamp_print(sf, UCLAMP_MAX);
  	return 0;
  }
@@ -548,7 +548,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  #endif /* CONFIG_UCLAMP_TASK_GROUP */
  
  #ifdef CONFIG_GROUP_SCHED_WEIGHT
-@@ -9840,6 +9958,12 @@ static struct cftype cpu_legacy_files[] = {
+@@ -9848,6 +9966,12 @@ static struct cftype cpu_legacy_files[] = {
  		.seq_show = cpu_uclamp_max_show,
  		.write = cpu_uclamp_max_write,
  	},
@@ -561,7 +561,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  #endif
  	{ }	/* Terminate */
  };
-@@ -10057,6 +10181,12 @@ static struct cftype cpu_files[] = {
+@@ -10065,6 +10189,12 @@ static struct cftype cpu_files[] = {
  		.seq_show = cpu_uclamp_max_show,
  		.write = cpu_uclamp_max_write,
  	},

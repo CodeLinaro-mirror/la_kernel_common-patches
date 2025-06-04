@@ -48,7 +48,7 @@ diff --git a/include/linux/page-flags.h b/include/linux/page-flags.h
  	PG_owner_priv_1,	/* Owner use. If pagecache, fs may use */
  	PG_owner_2,		/* Owner use. If pagecache, fs may use */
  	PG_arch_1,
-@@ -184,7 +187,7 @@ enum pageflags {
+@@ -185,7 +188,7 @@ enum pageflags {
  	 */
  
  	/* At least one page in this folio has the hwpoison flag set */
@@ -57,7 +57,7 @@ diff --git a/include/linux/page-flags.h b/include/linux/page-flags.h
  	PG_large_rmappable = PG_workingset, /* anon or file-backed */
  	PG_partially_mapped = PG_reclaim, /* was identified to be partially mapped */
  };
-@@ -508,6 +511,7 @@ static inline int TestClearPage##uname(struct page *page) { return 0; }
+@@ -509,6 +512,7 @@ static inline int TestClearPage##uname(struct page *page) { return 0; }
  
  __PAGEFLAG(Locked, locked, PF_NO_TAIL)
  FOLIO_FLAG(waiters, FOLIO_HEAD_PAGE)

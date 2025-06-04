@@ -33,7 +33,7 @@ diff --git a/drivers/power/supply/power_supply_sysfs.c b/drivers/power/supply/po
 diff --git a/include/linux/power_supply.h b/include/linux/power_supply.h
 --- a/include/linux/power_supply.h
 +++ b/include/linux/power_supply.h
-@@ -50,6 +50,12 @@ enum {
+@@ -52,6 +52,12 @@ enum power_supply_charge_type {
  	POWER_SUPPLY_CHARGE_TYPE_CUSTOM,	/* use CHARGE_CONTROL_* props */
  	POWER_SUPPLY_CHARGE_TYPE_LONGLIFE,	/* slow speed, longer life */
  	POWER_SUPPLY_CHARGE_TYPE_BYPASS,	/* bypassing the charger */
