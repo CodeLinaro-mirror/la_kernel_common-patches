@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 184a0997fb77 Linux v6.13-7420-g184a0997fb77
-# Matches android-mainline e8af480c5ee3 ("Merge 184a0997fb77 ("Merge tag 'media/v6.14-1' of git://git.kernel.org/pub/scm/linux/kernel/git/mchehab/linux-media") into android-mainline")
+# Matches android-mainline e44e57f897a4 ("ANDROID: db845c: disable VIDEO_QCOM_VENUS")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch

@@ -23,11 +23,11 @@ Signed-off-by: Matthias Maennich <maennich@google.com>
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  .bazelignore |    1 +
- BUILD.bazel  | 3057 ++++++++++++++++++++++++++++++++++++++++++++++++++
+ BUILD.bazel  | 3054 ++++++++++++++++++++++++++++++++++++++++++++++++++
  Makefile     |    4 +
  abi.bzl      |  155 +++
  modules.bzl  |  210 ++++
- 5 files changed, 3427 insertions(+)
+ 5 files changed, 3424 insertions(+)
  create mode 100644 .bazelignore
  create mode 100644 BUILD.bazel
  create mode 100644 abi.bzl
@@ -43,7 +43,7 @@ diff --git a/BUILD.bazel b/BUILD.bazel
 new file mode 100644
 --- /dev/null
 +++ b/BUILD.bazel
-@@ -0,0 +1,3057 @@
+@@ -0,0 +1,3054 @@
 +# SPDX-License-Identifier: GPL-2.0
 +# Copyright (C) 2021 The Android Open Source Project
 +
@@ -665,9 +665,6 @@ new file mode 100644
 +    "drivers/leds/rgb/leds-qcom-lpg.ko",
 +    "drivers/mailbox/qcom-apcs-ipc-mailbox.ko",
 +    "drivers/mailbox/qcom-ipcc.ko",
-+    "drivers/media/platform/qcom/venus/venus-core.ko",
-+    "drivers/media/platform/qcom/venus/venus-dec.ko",
-+    "drivers/media/platform/qcom/venus/venus-enc.ko",
 +    "drivers/mfd/qcom-spmi-pmic.ko",
 +    "drivers/mfd/wcd934x.ko",
 +    "drivers/misc/fastrpc.ko",
