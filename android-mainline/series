@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 40648d246fa4 Linux v6.13-7676-g40648d246fa4
-# Matches android-mainline c6558dbc6517 ("ANDROID: Drop CONFIG_UAPI_HEADER_TEST.")
+# Applies onto upstream 41bfad507c04 Linux v6.13-7691-g41bfad507c04
+# Matches android-mainline 6163a20f7100 ("Merge 41bfad507c04 ("Merge tag 'modules-6.14-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/modules/linux") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
