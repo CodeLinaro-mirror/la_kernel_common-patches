@@ -66,7 +66,7 @@ diff --git a/fs/fuse/dev.c b/fs/fuse/dev.c
 diff --git a/fs/fuse/dir.c b/fs/fuse/dir.c
 --- a/fs/fuse/dir.c
 +++ b/fs/fuse/dir.c
-@@ -328,6 +328,45 @@ static struct vfsmount *fuse_dentry_automount(struct path *path)
+@@ -326,6 +326,45 @@ static struct vfsmount *fuse_dentry_automount(struct path *path)
  	return mnt;
  }
  
@@ -112,7 +112,7 @@ diff --git a/fs/fuse/dir.c b/fs/fuse/dir.c
  const struct dentry_operations fuse_dentry_operations = {
  	.d_revalidate	= fuse_dentry_revalidate,
  	.d_delete	= fuse_dentry_delete,
-@@ -336,6 +375,7 @@ const struct dentry_operations fuse_dentry_operations = {
+@@ -334,6 +373,7 @@ const struct dentry_operations fuse_dentry_operations = {
  	.d_release	= fuse_dentry_release,
  #endif
  	.d_automount	= fuse_dentry_automount,
@@ -517,15 +517,15 @@ diff --git a/fs/notify/inotify/inotify_user.c b/fs/notify/inotify/inotify_user.c
 diff --git a/include/linux/dcache.h b/include/linux/dcache.h
 --- a/include/linux/dcache.h
 +++ b/include/linux/dcache.h
-@@ -150,6 +150,7 @@ struct dentry_operations {
- 	struct vfsmount *(*d_automount)(struct path *);
- 	int (*d_manage)(const struct path *, bool);
+@@ -161,6 +161,7 @@ struct dentry_operations {
  	struct dentry *(*d_real)(struct dentry *, enum d_real_type type);
+ 	bool (*d_unalias_trylock)(const struct dentry *);
+ 	void (*d_unalias_unlock)(const struct dentry *);
 +	void (*d_canonical_path)(const struct path *, struct path *);
  } ____cacheline_aligned;
  
  /*
-@@ -267,7 +268,7 @@ extern int path_has_submounts(const struct path *);
+@@ -278,7 +279,7 @@ extern int path_has_submounts(const struct path *);
   * This adds the entry to the hash queues.
   */
  extern void d_rehash(struct dentry *);
