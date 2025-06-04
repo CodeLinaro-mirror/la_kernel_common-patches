@@ -595,7 +595,7 @@ diff --git a/drivers/usb/gadget/composite.c b/drivers/usb/gadget/composite.c
  	cdev->delayed_status = 0;
  }
  
-@@ -1788,6 +1790,8 @@ composite_setup(struct usb_gadget *gadget, const struct usb_ctrlrequest *ctrl)
+@@ -1789,6 +1791,8 @@ composite_setup(struct usb_gadget *gadget, const struct usb_ctrlrequest *ctrl)
  	struct usb_function		*iter;
  	u8				endp;
  
@@ -604,7 +604,7 @@ diff --git a/drivers/usb/gadget/composite.c b/drivers/usb/gadget/composite.c
  	if (w_length > USB_COMP_EP0_BUFSIZ) {
  		if (ctrl->bRequestType & USB_DIR_IN) {
  			/* Cast away the const, we are going to overwrite on purpose. */
-@@ -1922,6 +1926,7 @@ composite_setup(struct usb_gadget *gadget, const struct usb_ctrlrequest *ctrl)
+@@ -1923,6 +1927,7 @@ composite_setup(struct usb_gadget *gadget, const struct usb_ctrlrequest *ctrl)
  		spin_lock(&cdev->lock);
  		value = set_config(cdev, ctrl, w_value);
  		spin_unlock(&cdev->lock);
@@ -612,7 +612,7 @@ diff --git a/drivers/usb/gadget/composite.c b/drivers/usb/gadget/composite.c
  		break;
  	case USB_REQ_GET_CONFIGURATION:
  		if (ctrl->bRequestType != USB_DIR_IN)
-@@ -2311,6 +2316,8 @@ static void __composite_disconnect(struct usb_gadget *gadget)
+@@ -2312,6 +2317,8 @@ static void __composite_disconnect(struct usb_gadget *gadget)
  	struct usb_composite_dev	*cdev = get_gadget_data(gadget);
  	unsigned long			flags;
  
