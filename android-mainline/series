@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 917846e9f005 Linux v6.13-7076-g917846e9f005
-# Matches android-mainline 83b4fc0f4d47 ("Merge 917846e9f005 ("Merge tag 'mailbox-v6.14' of git://git.kernel.org/pub/scm/linux/kernel/git/jassibrar/mailbox") into android-mainline")
+# Matches android-mainline b100dc1133ad ("ANDROID: Set ALL_KMI_SYMBOLS to CONFIG_UNUSED_KSYMS_WHITELIST.")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
