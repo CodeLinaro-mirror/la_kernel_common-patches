@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream fd8c09ad0d87 Linux v6.13-9904-gfd8c09ad0d87
-# Matches android-mainline 858a257b8cab ("Merge fd8c09ad0d87 ("Merge tag 'kbuild-v6.14' of git://git.kernel.org/pub/scm/linux/kernel/git/masahiroy/linux-kbuild") into android-mainline")
+# Matches android-mainline 5dfe58243f37 ("UPSTREAM: x86/ibt: Clean up is_endbr()")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -43,6 +43,8 @@ UPSTREAM-blk-crypto-add-basic-hardware-wrapped-key-support.patch
 UPSTREAM-blk-crypto-show-supported-key-types-in-sysfs.patch
 UPSTREAM-blk-crypto-add-ioctls-to-create-and-prepare-hardware-wrapped-keys.patch
 FROMLIST-fscrypt-add-support-for-hardware-wrapped-keys.patch
+UPSTREAM-Revert-x86-module-prepare-module-loading-for-ROX-allocations-of-text.patch
+UPSTREAM-x86-ibt-Clean-up-is_endbr.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 ANDROID-binder-fold-common-setup-of-node_prio.patch
@@ -190,6 +192,7 @@ ANDROID-kbuild-add-Kconfig-support-for-external-modules.patch
 ANDROID-kbuild-add-support-for-compiling-external-device-trees.patch
 Revert-kbuild-Only-default-to-Werror-if-COMPILE_TEST.patch
 ANDROID-kbuild-Add-support-for-installing-out-of-tree-kernel-headers.patch
+ANDROID-kheader-kheaders-Follow-symlinks-to-source-files.patch
 NOUPSTREAM-ANDROID-README.md.patch
 NOUPSTREAM-ANDROID-TEST_MAPPING.patch
 NOUPSTREAM-ANDROID-OWNERS.patch
