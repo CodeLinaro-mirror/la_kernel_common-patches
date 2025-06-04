@@ -21,19 +21,19 @@ Signed-off-by: Matthias Maennich <maennich@google.com>
 Signed-off-by: Lee Jones <lee.jones@linaro.org>
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
- arch/arm/configs/allmodconfig.fragment   |  11 +
- arch/arm64/configs/allmodconfig.fragment |  10 +
+ arch/arm/configs/allmodconfig.fragment   |  12 +
+ arch/arm64/configs/allmodconfig.fragment |  11 +
  arch/arm64/configs/amlogic_gki.fragment  | 135 ++++
  arch/arm64/configs/crashdump_defconfig   |  79 +++
  arch/arm64/configs/db845c_gki.fragment   | 354 +++++++++++
- arch/arm64/configs/gki_defconfig         | 759 +++++++++++++++++++++++
+ arch/arm64/configs/gki_defconfig         | 760 +++++++++++++++++++++++
  arch/arm64/configs/microdroid_defconfig  | 178 ++++++
  arch/arm64/configs/rockpi4_gki.fragment  |  80 +++
- arch/x86/configs/allmodconfig.fragment   |  11 +
+ arch/x86/configs/allmodconfig.fragment   |  12 +
  arch/x86/configs/crashdump_defconfig     |  83 +++
- arch/x86/configs/gki_defconfig           | 699 +++++++++++++++++++++
+ arch/x86/configs/gki_defconfig           | 700 +++++++++++++++++++++
  arch/x86/configs/microdroid_defconfig    | 246 ++++++++
- 12 files changed, 2645 insertions(+)
+ 12 files changed, 2650 insertions(+)
  create mode 100644 arch/arm/configs/allmodconfig.fragment
  create mode 100644 arch/arm64/configs/allmodconfig.fragment
  create mode 100644 arch/arm64/configs/amlogic_gki.fragment
@@ -51,7 +51,7 @@ diff --git a/arch/arm/configs/allmodconfig.fragment b/arch/arm/configs/allmodcon
 new file mode 100644
 --- /dev/null
 +++ b/arch/arm/configs/allmodconfig.fragment
-@@ -0,0 +1,11 @@
+@@ -0,0 +1,12 @@
 +CONFIG_UNWINDER_FRAME_POINTER=y
 +# CONFIG_AFS_FS is not set
 +# CONFIG_AF_RXRPC is not set
@@ -63,11 +63,12 @@ new file mode 100644
 +# CONFIG_SAMPLES is not set
 +# CONFIG_WERROR is not set
 +# CONFIG_MODULE_COMPRESS is not set
++CONFIG_MODULE_SIG_SHA1=y
 diff --git a/arch/arm64/configs/allmodconfig.fragment b/arch/arm64/configs/allmodconfig.fragment
 new file mode 100644
 --- /dev/null
 +++ b/arch/arm64/configs/allmodconfig.fragment
-@@ -0,0 +1,10 @@
+@@ -0,0 +1,11 @@
 +# CONFIG_AFS_FS is not set
 +# CONFIG_AF_RXRPC is not set
 +# CONFIG_BPFILTER is not set
@@ -78,6 +79,7 @@ new file mode 100644
 +# CONFIG_SAMPLES is not set
 +# CONFIG_WERROR is not set
 +# CONFIG_MODULE_COMPRESS is not set
++CONFIG_MODULE_SIG_SHA1=y
 diff --git a/arch/arm64/configs/amlogic_gki.fragment b/arch/arm64/configs/amlogic_gki.fragment
 new file mode 100644
 --- /dev/null
@@ -665,7 +667,7 @@ diff --git a/arch/arm64/configs/gki_defconfig b/arch/arm64/configs/gki_defconfig
 new file mode 100644
 --- /dev/null
 +++ b/arch/arm64/configs/gki_defconfig
-@@ -0,0 +1,759 @@
+@@ -0,0 +1,760 @@
 +CONFIG_LOCALVERSION="-4k"
 +CONFIG_AUDIT=y
 +CONFIG_TIME_KUNIT_TEST=m
@@ -768,6 +770,7 @@ new file mode 100644
 +CONFIG_MODULE_SCMVERSION=y
 +CONFIG_MODULE_SIG=y
 +CONFIG_MODULE_SIG_PROTECT=y
++CONFIG_MODULE_SIG_SHA1=y
 +CONFIG_MODPROBE_PATH=""
 +CONFIG_BLK_DEV_ZONED=y
 +CONFIG_BLK_CGROUP_IOPRIO=y
@@ -1697,7 +1700,7 @@ diff --git a/arch/x86/configs/allmodconfig.fragment b/arch/x86/configs/allmodcon
 new file mode 100644
 --- /dev/null
 +++ b/arch/x86/configs/allmodconfig.fragment
-@@ -0,0 +1,11 @@
+@@ -0,0 +1,12 @@
 +CONFIG_UNWINDER_FRAME_POINTER=y
 +# CONFIG_AFS_FS is not set
 +# CONFIG_AF_RXRPC is not set
@@ -1709,6 +1712,7 @@ new file mode 100644
 +# CONFIG_SAMPLES is not set
 +# CONFIG_WERROR is not set
 +# CONFIG_MODULE_COMPRESS is not set
++CONFIG_MODULE_SIG_SHA1=y
 diff --git a/arch/x86/configs/crashdump_defconfig b/arch/x86/configs/crashdump_defconfig
 new file mode 100644
 --- /dev/null
@@ -1801,7 +1805,7 @@ diff --git a/arch/x86/configs/gki_defconfig b/arch/x86/configs/gki_defconfig
 new file mode 100644
 --- /dev/null
 +++ b/arch/x86/configs/gki_defconfig
-@@ -0,0 +1,699 @@
+@@ -0,0 +1,700 @@
 +CONFIG_KERNEL_LZ4=y
 +CONFIG_AUDIT=y
 +CONFIG_TIME_KUNIT_TEST=m
@@ -1899,6 +1903,7 @@ new file mode 100644
 +CONFIG_MODULE_SCMVERSION=y
 +CONFIG_MODULE_SIG=y
 +CONFIG_MODULE_SIG_PROTECT=y
++CONFIG_MODULE_SIG_SHA1=y
 +CONFIG_MODPROBE_PATH=""
 +CONFIG_BLK_DEV_ZONED=y
 +CONFIG_BLK_CGROUP_IOPRIO=y
