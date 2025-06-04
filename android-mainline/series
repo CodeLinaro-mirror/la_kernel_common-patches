@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 41bfad507c04 Linux v6.13-7691-g41bfad507c04
-# Matches android-mainline d7dbe262c928 ("ANDROID: GKI: defconfig: manually select SHA1 module signing")
+# Applies onto upstream 88e45067a309 Linux v6.13-7804-g88e45067a309
+# Matches android-mainline 1632ce119e8c ("Merge 88e45067a309 ("Merge tag 'scsi-misc' of git://git.kernel.org/pub/scm/linux/kernel/git/jejb/scsi") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -44,10 +44,6 @@ FROMGIT-kheaders-use-tar-instead-of-cpio-for-copying-files.patch
 FROMLIST-setlocalversion-use-objtree-include-config-auto.conf.patch
 UPSTREAM-arm64-mm-Fix-Boot-panic-on-Ampere-Altra.patch
 FROMLIST-libbpf-Fix-implicit-memfd_create-for-bionic.patch
-UPSTREAM-scsi-ufs-qcom-Fix-crypto-key-eviction.patch
-UPSTREAM-scsi-ufs-crypto-Add-ufs_hba_from_crypto_profile.patch
-UPSTREAM-scsi-ufs-qcom-Convert-to-use-UFSHCD_QUIRK_CUSTOM_CRYPTO_PROFILE.patch
-UPSTREAM-scsi-ufs-crypto-Remove-ufs_hba_variant_ops-program_key.patch
 UPSTREAM-blk-crypto-add-basic-hardware-wrapped-key-support.patch
 UPSTREAM-blk-crypto-show-supported-key-types-in-sysfs.patch
 UPSTREAM-blk-crypto-add-ioctls-to-create-and-prepare-hardware-wrapped-keys.patch
