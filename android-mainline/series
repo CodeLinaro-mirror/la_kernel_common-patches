@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 917846e9f005 Linux v6.13-7076-g917846e9f005
-# Matches android-mainline b100dc1133ad ("ANDROID: Set ALL_KMI_SYMBOLS to CONFIG_UNUSED_KSYMS_WHITELIST.")
+# Applies onto upstream 184a0997fb77 Linux v6.13-7420-g184a0997fb77
+# Matches android-mainline e8af480c5ee3 ("Merge 184a0997fb77 ("Merge tag 'media/v6.14-1' of git://git.kernel.org/pub/scm/linux/kernel/git/mchehab/linux-media") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
