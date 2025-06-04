@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream cc8b10fa7068 Linux v6.13-8526-gcc8b10fa7068
-# Matches android-mainline 24517365540c ("Merge cc8b10fa7068 ("Merge tag 'usb-6.14-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/gregkh/usb") into android-mainline")
+# Applies onto upstream 9f10e7fb6a06 Linux v6.13-9468-g9f10e7fb6a06
+# Matches android-mainline fec378fdefdd ("Merge c2933b2befe2 ("Merge tag 'net-6.14-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/netdev/net") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
