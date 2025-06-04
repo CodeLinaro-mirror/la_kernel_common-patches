@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream fd8c09ad0d87 Linux v6.13-9904-gfd8c09ad0d87
-# Matches android-mainline 5dfe58243f37 ("UPSTREAM: x86/ibt: Clean up is_endbr()")
+# Applies onto upstream cabb4685d57e Linux v6.13-9998-gcabb4685d57e
+# Matches android-mainline b62de60ebd16 ("Merge cabb4685d57e ("Merge tag 'v6.14-rc-smb3-client-fixes-part2' of git://git.samba.org/sfrench/cifs-2.6") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch

@@ -40,7 +40,7 @@ Signed-off-by: Aleksei Vetrov <vvvvvv@google.com>
 diff --git a/scripts/Makefile.extrawarn b/scripts/Makefile.extrawarn
 --- a/scripts/Makefile.extrawarn
 +++ b/scripts/Makefile.extrawarn
-@@ -130,7 +130,6 @@ KBUILD_CFLAGS += $(call cc-disable-warning, pointer-to-enum-cast)
+@@ -133,7 +133,6 @@ KBUILD_CFLAGS += $(call cc-disable-warning, pointer-to-enum-cast)
  KBUILD_CFLAGS += -Wno-tautological-constant-out-of-range-compare
  KBUILD_CFLAGS += $(call cc-disable-warning, unaligned-access)
  KBUILD_CFLAGS += -Wno-enum-compare-conditional
@@ -48,7 +48,7 @@ diff --git a/scripts/Makefile.extrawarn b/scripts/Makefile.extrawarn
  endif
  
  endif
-@@ -154,6 +153,10 @@ KBUILD_CFLAGS += -Wno-missing-field-initializers
+@@ -157,6 +156,10 @@ KBUILD_CFLAGS += -Wno-missing-field-initializers
  KBUILD_CFLAGS += -Wno-type-limits
  KBUILD_CFLAGS += -Wno-shift-negative-value
  
