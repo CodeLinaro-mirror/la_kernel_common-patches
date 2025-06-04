@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 9755ffd989aa Linux v6.13-9839-g9755ffd989aa
-# Matches android-mainline aeb2c9cc1c66 ("Merge 9755ffd989aa ("Merge tag 'block-6.14-20250131' of git://git.kernel.dk/linux") into android-mainline")
+# Matches android-mainline fb3da6267476 ("Revert "FROMLIST: kheaders: dereferences the source tree"")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -30,17 +30,12 @@ FROMLIST-kbuild-install-the-modules.order-for-external-modules.patch
 ANDROID-dma-heap-Let-dma-heap-use-dma_map_attrs-to-map-unmap-iova.patch
 FROMLIST-fs-select-mark-do_select-noinline_for_stack.patch
 UPSTREAM-cpuidle-dt-Push-RCU-idle-into-driver.patch
-FROMLIST-kheaders-dereferences-the-source-tree.patch
 FROMLIST-selftests-timers-Guard-LONG_MAX-LONG_MIN-defines.patch
 FIXME-android_rvh_update_thermal_stats-is-no-longer-used.patch
 TODO-BACKPORT-scsi-ufs-core-Add-fill_crypto_prdt-variant-op.patch
 FROMLIST-sched-fix-include-for-task_cpu_possible.patch
-ANDROID-Allow-MODVERSIONS-Rust-with-no-symbol-export.patch
 FROMLIST-selftests-futex-Order-calls-in-futex_requeue.patch
 FROMLIST-kbuild-Move-Wenum-enum-conversion-to-W-2.patch
-FROMGIT-kheaders-rename-the-cpio_dir-variable-to-tmpdir.patch
-FROMGIT-kheaders-prevent-find-from-seeing-perl-temp-files.patch
-FROMGIT-kheaders-use-tar-instead-of-cpio-for-copying-files.patch
 FROMLIST-setlocalversion-use-objtree-include-config-auto.conf.patch
 UPSTREAM-arm64-mm-Fix-Boot-panic-on-Ampere-Altra.patch
 FROMLIST-libbpf-Fix-implicit-memfd_create-for-bionic.patch
