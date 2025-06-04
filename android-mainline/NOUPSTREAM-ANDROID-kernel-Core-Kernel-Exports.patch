@@ -319,14 +319,14 @@ diff --git a/kernel/sched/cpupri.c b/kernel/sched/cpupri.c
 diff --git a/kernel/sched/cputime.c b/kernel/sched/cputime.c
 --- a/kernel/sched/cputime.c
 +++ b/kernel/sched/cputime.c
-@@ -26,6 +26,7 @@ DEFINE_STATIC_KEY_FALSE(sched_clock_irqtime);
+@@ -24,6 +24,7 @@
   * compromise in place of having locks on each IRQ in account_system_time.
   */
  DEFINE_PER_CPU(struct irqtime, cpu_irqtime);
 +EXPORT_PER_CPU_SYMBOL_GPL(cpu_irqtime);
  
- void enable_sched_clock_irqtime(void)
- {
+ int sched_clock_irqtime;
+ 
 @@ -476,6 +477,7 @@ void thread_group_cputime_adjusted(struct task_struct *p, u64 *ut, u64 *st)
  	*ut = cputime.utime;
  	*st = cputime.stime;
