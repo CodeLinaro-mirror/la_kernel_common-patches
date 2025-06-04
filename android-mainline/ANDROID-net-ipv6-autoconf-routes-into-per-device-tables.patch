@@ -161,7 +161,7 @@ diff --git a/net/ipv6/addrconf.c b/net/ipv6/addrconf.c
  
  	table = fib6_get_table(dev_net(dev), tb_id);
  	if (!table)
-@@ -6965,6 +6987,13 @@ static const struct ctl_table addrconf_sysctl[] = {
+@@ -6962,6 +6984,13 @@ static const struct ctl_table addrconf_sysctl[] = {
  	},
  #endif
  #endif
@@ -178,7 +178,7 @@ diff --git a/net/ipv6/addrconf.c b/net/ipv6/addrconf.c
 diff --git a/net/ipv6/route.c b/net/ipv6/route.c
 --- a/net/ipv6/route.c
 +++ b/net/ipv6/route.c
-@@ -4267,7 +4267,7 @@ static struct fib6_info *rt6_get_route_info(struct net *net,
+@@ -4270,7 +4270,7 @@ static struct fib6_info *rt6_get_route_info(struct net *net,
  					   const struct in6_addr *gwaddr,
  					   struct net_device *dev)
  {
@@ -187,7 +187,7 @@ diff --git a/net/ipv6/route.c b/net/ipv6/route.c
  	int ifindex = dev->ifindex;
  	struct fib6_node *fn;
  	struct fib6_info *rt = NULL;
-@@ -4321,7 +4321,7 @@ static struct fib6_info *rt6_add_route_info(struct net *net,
+@@ -4324,7 +4324,7 @@ static struct fib6_info *rt6_add_route_info(struct net *net,
  		.fc_nlinfo.nl_net = net,
  	};
  
@@ -196,7 +196,7 @@ diff --git a/net/ipv6/route.c b/net/ipv6/route.c
  	cfg.fc_dst = *prefix;
  	cfg.fc_gateway = *gwaddr;
  
-@@ -4339,7 +4339,7 @@ struct fib6_info *rt6_get_dflt_router(struct net *net,
+@@ -4342,7 +4342,7 @@ struct fib6_info *rt6_get_dflt_router(struct net *net,
  				     const struct in6_addr *addr,
  				     struct net_device *dev)
  {
@@ -205,7 +205,7 @@ diff --git a/net/ipv6/route.c b/net/ipv6/route.c
  	struct fib6_info *rt;
  	struct fib6_table *table;
  
-@@ -4375,7 +4375,7 @@ struct fib6_info *rt6_add_dflt_router(struct net *net,
+@@ -4378,7 +4378,7 @@ struct fib6_info *rt6_add_dflt_router(struct net *net,
  				     int lifetime)
  {
  	struct fib6_config cfg = {
@@ -214,7 +214,7 @@ diff --git a/net/ipv6/route.c b/net/ipv6/route.c
  		.fc_metric	= defrtr_usr_metric,
  		.fc_ifindex	= dev->ifindex,
  		.fc_flags	= RTF_GATEWAY | RTF_ADDRCONF | RTF_DEFAULT |
-@@ -4401,47 +4401,24 @@ struct fib6_info *rt6_add_dflt_router(struct net *net,
+@@ -4404,47 +4404,24 @@ struct fib6_info *rt6_add_dflt_router(struct net *net,
  	return rt6_get_dflt_router(net, gwaddr, dev);
  }
  

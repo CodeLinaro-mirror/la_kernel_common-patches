@@ -22,7 +22,7 @@ Signed-off-by: Will McVicker <willmcvicker@google.com>
 diff --git a/net/core/neighbour.c b/net/core/neighbour.c
 --- a/net/core/neighbour.c
 +++ b/net/core/neighbour.c
-@@ -2664,7 +2664,7 @@ static int neigh_dump_table(struct neigh_table *tbl, struct sk_buff *skb,
+@@ -2665,7 +2665,7 @@ static int neigh_dump_table(struct neigh_table *tbl, struct sk_buff *skb,
  {
  	struct net *net = sock_net(skb->sk);
  	struct neighbour *n;
@@ -31,7 +31,7 @@ diff --git a/net/core/neighbour.c b/net/core/neighbour.c
  	int idx, s_idx = idx = cb->args[2];
  	struct neigh_hash_table *nht;
  	unsigned int flags = NLM_F_MULTI;
-@@ -2684,19 +2684,22 @@ static int neigh_dump_table(struct neigh_table *tbl, struct sk_buff *skb,
+@@ -2685,19 +2685,22 @@ static int neigh_dump_table(struct neigh_table *tbl, struct sk_buff *skb,
  			if (neigh_ifindex_filtered(n->dev, filter->dev_idx) ||
  			    neigh_master_filtered(n->dev, filter->master_idx))
  				goto next;
@@ -59,7 +59,7 @@ diff --git a/net/core/neighbour.c b/net/core/neighbour.c
  }
  
  static int pneigh_dump_table(struct neigh_table *tbl, struct sk_buff *skb,
-@@ -2705,7 +2708,7 @@ static int pneigh_dump_table(struct neigh_table *tbl, struct sk_buff *skb,
+@@ -2706,7 +2709,7 @@ static int pneigh_dump_table(struct neigh_table *tbl, struct sk_buff *skb,
  {
  	struct pneigh_entry *n;
  	struct net *net = sock_net(skb->sk);
@@ -68,7 +68,7 @@ diff --git a/net/core/neighbour.c b/net/core/neighbour.c
  	int idx, s_idx = idx = cb->args[4];
  	unsigned int flags = NLM_F_MULTI;
  
-@@ -2723,11 +2726,11 @@ static int pneigh_dump_table(struct neigh_table *tbl, struct sk_buff *skb,
+@@ -2724,11 +2727,11 @@ static int pneigh_dump_table(struct neigh_table *tbl, struct sk_buff *skb,
  			if (neigh_ifindex_filtered(n->dev, filter->dev_idx) ||
  			    neigh_master_filtered(n->dev, filter->master_idx))
  				goto next;
@@ -84,7 +84,7 @@ diff --git a/net/core/neighbour.c b/net/core/neighbour.c
  				goto out;
  			}
  		next:
-@@ -2736,10 +2739,12 @@ static int pneigh_dump_table(struct neigh_table *tbl, struct sk_buff *skb,
+@@ -2737,10 +2740,12 @@ static int pneigh_dump_table(struct neigh_table *tbl, struct sk_buff *skb,
  	}
  
  	read_unlock_bh(&tbl->lock);
@@ -98,7 +98,7 @@ diff --git a/net/core/neighbour.c b/net/core/neighbour.c
  }
  
  static int neigh_valid_dump_req(const struct nlmsghdr *nlh,
-@@ -2849,7 +2854,7 @@ static int neigh_dump_info(struct sk_buff *skb, struct netlink_callback *cb)
+@@ -2850,7 +2855,7 @@ static int neigh_dump_info(struct sk_buff *skb, struct netlink_callback *cb)
  	rcu_read_unlock();
  
  	cb->args[0] = t;
