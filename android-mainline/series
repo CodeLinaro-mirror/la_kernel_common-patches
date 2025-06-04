@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream d3d90cc2891c Linux v6.13-9522-gd3d90cc2891c
-# Matches android-mainline 870ef82cd77f ("ANDROID: incfs: fix new ->d_revalidate() signature")
+# Applies onto upstream a4b5e48ec4c9 Linux v6.13-9723-ga4b5e48ec4c9
+# Matches android-mainline d7b76863e576 ("Merge a4b5e48ec4c9 ("Merge tag 'i2c-for-6.14-rc1-take2' of git://git.kernel.org/pub/scm/linux/kernel/git/wsa/linux") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch

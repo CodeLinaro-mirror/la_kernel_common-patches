@@ -29,7 +29,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 diff --git a/include/net/xfrm.h b/include/net/xfrm.h
 --- a/include/net/xfrm.h
 +++ b/include/net/xfrm.h
-@@ -1764,9 +1764,7 @@ int xfrm_trans_queue(struct sk_buff *skb,
+@@ -1774,9 +1774,7 @@ int xfrm_trans_queue(struct sk_buff *skb,
  int xfrm_output_resume(struct sock *sk, struct sk_buff *skb, int err);
  int xfrm_output(struct sock *sk, struct sk_buff *skb);
  

@@ -83,7 +83,7 @@ diff --git a/drivers/cpufreq/cpufreq.c b/drivers/cpufreq/cpufreq.c
  show_one(cpuinfo_transition_latency, cpuinfo.transition_latency);
  show_one(scaling_min_freq, min);
  show_one(scaling_max_freq, max);
-@@ -1484,6 +1484,8 @@ static int cpufreq_online(unsigned int cpu)
+@@ -1480,6 +1480,8 @@ static int cpufreq_online(unsigned int cpu)
  			goto out_destroy_policy;
  		}
  
@@ -91,7 +91,7 @@ diff --git a/drivers/cpufreq/cpufreq.c b/drivers/cpufreq/cpufreq.c
 +
  		blocking_notifier_call_chain(&cpufreq_policy_notifier_list,
  				CPUFREQ_CREATE_POLICY, policy);
- 	}
+ 	} else {
 diff --git a/drivers/cpufreq/freq_table.c b/drivers/cpufreq/freq_table.c
 --- a/drivers/cpufreq/freq_table.c
 +++ b/drivers/cpufreq/freq_table.c
