@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 184a0997fb77 Linux v6.13-7420-g184a0997fb77
-# Matches android-mainline e44e57f897a4 ("ANDROID: db845c: disable VIDEO_QCOM_VENUS")
+# Applies onto upstream 40648d246fa4 Linux v6.13-7676-g40648d246fa4
+# Matches android-mainline a1d50df3a3b5 ("Merge 40648d246fa4 ("Merge tag 'trace-tools-v6.14' of git://git.kernel.org/pub/scm/linux/kernel/git/trace/linux-trace")")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
