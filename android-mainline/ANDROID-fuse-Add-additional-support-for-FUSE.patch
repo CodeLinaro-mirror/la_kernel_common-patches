@@ -48,7 +48,7 @@ diff --git a/fs/fuse/dev.c b/fs/fuse/dev.c
  #include <linux/pagemap.h>
  #include <linux/file.h>
  #include <linux/slab.h>
-@@ -2062,6 +2063,14 @@ static ssize_t fuse_dev_do_write(struct fuse_dev *fud,
+@@ -2068,6 +2069,14 @@ static ssize_t fuse_dev_do_write(struct fuse_dev *fud,
  		err = fuse_copy_out_args(cs, req->args, nbytes);
  	fuse_copy_finish(cs);
  
@@ -123,7 +123,7 @@ diff --git a/fs/fuse/dir.c b/fs/fuse/dir.c
 diff --git a/fs/fuse/file.c b/fs/fuse/file.c
 --- a/fs/fuse/file.c
 +++ b/fs/fuse/file.c
-@@ -2631,8 +2631,16 @@ static int fuse_file_mmap(struct file *file, struct vm_area_struct *vma)
+@@ -2640,8 +2640,16 @@ static int fuse_file_mmap(struct file *file, struct vm_area_struct *vma)
  	 */
  	if (fuse_file_passthrough(ff))
  		return fuse_passthrough_mmap(file, vma);
@@ -140,7 +140,7 @@ diff --git a/fs/fuse/file.c b/fs/fuse/file.c
  
  	/*
  	 * FOPEN_DIRECT_IO handling is special compared to O_DIRECT,
-@@ -3428,6 +3436,7 @@ void fuse_init_file_inode(struct inode *inode, unsigned int flags)
+@@ -3437,6 +3445,7 @@ void fuse_init_file_inode(struct inode *inode, unsigned int flags)
  	INIT_LIST_HEAD(&fi->queued_writes);
  	fi->writectr = 0;
  	fi->iocachectr = 0;
