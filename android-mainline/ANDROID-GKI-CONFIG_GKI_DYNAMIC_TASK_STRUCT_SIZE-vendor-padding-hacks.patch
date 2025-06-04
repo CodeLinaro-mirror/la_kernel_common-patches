@@ -101,7 +101,7 @@ diff --git a/arch/x86/kernel/fpu/init.c b/arch/x86/kernel/fpu/init.c
 diff --git a/include/linux/sched/task.h b/include/linux/sched/task.h
 --- a/include/linux/sched/task.h
 +++ b/include/linux/sched/task.h
-@@ -56,6 +56,9 @@ extern spinlock_t mmlist_lock;
+@@ -57,6 +57,9 @@ extern spinlock_t mmlist_lock;
  
  extern union thread_union init_thread_union;
  extern struct task_struct init_task;
@@ -111,7 +111,7 @@ diff --git a/include/linux/sched/task.h b/include/linux/sched/task.h
  
  extern int lockdep_tasklist_lock_is_held(void);
  
-@@ -236,4 +239,23 @@ static inline void task_unlock(struct task_struct *p)
+@@ -237,4 +240,23 @@ static inline void task_unlock(struct task_struct *p)
  
  DEFINE_GUARD(task_lock, struct task_struct *, task_lock(_T), task_unlock(_T))
  

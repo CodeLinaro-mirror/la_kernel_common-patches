@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream a64dcfb451e2 Linux v6.14-rc2
-# Matches android-mainline b12dc060b669 ("Merge tag 'v6.14-rc2' into android-mainline")
+# Applies onto upstream 0ad2507d5d93 Linux v6.14-rc3
+# Matches android-mainline 592dff8cc31e ("Merge tag 'v6.14-rc3' into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -205,4 +205,3 @@ TODO-ANDROID-dma-buf-dma-heap-Fix-incorrect-merge-conflict-resolution.patch
 TODO-scsi-ufshch-Wait-for-status-to-be-removed.patch
 TODO-ANDROID-scripts-Makefile.modinst-Fix-merge-resolution-issue.patch
 _____ANNOTATION-remove-ANNOTATIONS-file_____.patch
-FIXME-perf-x86-rapl-Fix-a-potential-merge-error.patch
