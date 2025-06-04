@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 2014c95afece Linux v6.14-rc1
-# Matches android-mainline 6fa7ea50afed ("Merge tag 'v6.14-rc1' into android-mainline")
+# Applies onto upstream a64dcfb451e2 Linux v6.14-rc2
+# Matches android-mainline b12dc060b669 ("Merge tag 'v6.14-rc2' into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -35,7 +35,6 @@ FIXME-android_rvh_update_thermal_stats-is-no-longer-used.patch
 TODO-BACKPORT-scsi-ufs-core-Add-fill_crypto_prdt-variant-op.patch
 FROMLIST-sched-fix-include-for-task_cpu_possible.patch
 FROMLIST-selftests-futex-Order-calls-in-futex_requeue.patch
-FROMLIST-kbuild-Move-Wenum-enum-conversion-to-W-2.patch
 FROMLIST-setlocalversion-use-objtree-include-config-auto.conf.patch
 UPSTREAM-arm64-mm-Fix-Boot-panic-on-Ampere-Altra.patch
 FROMLIST-libbpf-Fix-implicit-memfd_create-for-bionic.patch
