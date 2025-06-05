@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 56e7a8b05151 Linux v6.14-297-g56e7a8b05151
-# Matches android-mainline 86898b81492d ("ANDROID: incfs: prepend incfs_super_ops with "incfs_"")
+# Applies onto upstream fc13a78e1f68 Linux v6.14-366-gfc13a78e1f68
+# Matches android-mainline 72603f76c56b ("Merge fc13a78e1f68 ("Merge tag 'hardening-v6.15-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/kees/linux") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
