@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 38fec10eb60d Linux v6.14
-# Matches android-mainline e39770687017 ("Merge tag 'v6.14' into android-mainline")
+# Matches android-mainline c12adb134b5e ("ANDROID: incfs: fix code behind new ->d_revalidate() signature")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
