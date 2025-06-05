@@ -24,7 +24,7 @@ Signed-off-by: Greg Kroah-Hartman <gregkh@google.com>
 diff --git a/kernel/sched/debug.c b/kernel/sched/debug.c
 --- a/kernel/sched/debug.c
 +++ b/kernel/sched/debug.c
-@@ -1039,6 +1039,7 @@ static void sched_debug_header(struct seq_file *m)
+@@ -1041,6 +1041,7 @@ static void sched_debug_header(struct seq_file *m)
  #define PN(x) \
  	SEQ_printf(m, "  .%-40s: %Ld.%06ld\n", #x, SPLIT_NS(x))
  	PN(sysctl_sched_base_slice);
@@ -36,8 +36,8 @@ diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
 --- a/kernel/sched/fair.c
 +++ b/kernel/sched/fair.c
 @@ -79,6 +79,12 @@ unsigned int sysctl_sched_tunable_scaling = SCHED_TUNABLESCALING_LOG;
- unsigned int sysctl_sched_base_slice			= 750000ULL;
- static unsigned int normalized_sysctl_sched_base_slice	= 750000ULL;
+ unsigned int sysctl_sched_base_slice			= 700000ULL;
+ static unsigned int normalized_sysctl_sched_base_slice	= 700000ULL;
  
 +/*
 + * After fork, child runs first. If set to 0 (default) then
@@ -45,7 +45,7 @@ diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
 + */
 +unsigned int sysctl_sched_child_runs_first __read_mostly;
 +
- const_debug unsigned int sysctl_sched_migration_cost	= 500000UL;
+ __read_mostly unsigned int sysctl_sched_migration_cost	= 500000UL;
  
  static int __init setup_sched_thermal_decay_shift(char *str)
 @@ -134,6 +140,13 @@ static unsigned int sysctl_numa_balancing_promote_rate_limit = 65536;
@@ -65,7 +65,7 @@ diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
 diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
 --- a/kernel/sched/sched.h
 +++ b/kernel/sched/sched.h
-@@ -106,6 +106,8 @@ extern __read_mostly int scheduler_running;
+@@ -100,6 +100,8 @@ extern __read_mostly int scheduler_running;
  extern unsigned long calc_load_update;
  extern atomic_long_t calc_load_tasks;
  

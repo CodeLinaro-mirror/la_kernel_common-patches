@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream fc13a78e1f68 Linux v6.14-366-gfc13a78e1f68
-# Matches android-mainline 5d3ac5d7e112 ("ANDROID: GKI: defconfig: comply with UBSAN_INTEGER_WRAP being turned on")
+# Applies onto upstream 32b22538bea8 Linux v6.14-768-g32b22538bea8
+# Matches android-mainline 0c964b2bcfb1 ("Merge 32b22538bea8 ("Merge tag 'sched-core-2025-03-22' of git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
