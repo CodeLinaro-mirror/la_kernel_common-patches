@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 38fec10eb60d Linux v6.14
-# Matches android-mainline c12adb134b5e ("ANDROID: incfs: fix code behind new ->d_revalidate() signature")
+# Applies onto upstream 56e7a8b05151 Linux v6.14-297-g56e7a8b05151
+# Matches android-mainline a3a14ff34d43 ("Merge 56e7a8b05151 ("Merge tag 'vfs-6.15-rc1.rust' of git://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
