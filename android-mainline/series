@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 0163c8864bee Linux v6.14-2342-g0163c8864bee
-# Matches android-mainline 7d639ff77a27 ("Merge 0163c8864bee ("Merge tag 'mmc-v6.15' of git://git.kernel.org/pub/scm/linux/kernel/git/ulfh/mmc") into android-mainline")
+# Matches android-mainline 0b97ada9df2b ("ANDROID: GKI: defconfig: remove assignment to CONFIG_CRC8 promptless symbol")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
