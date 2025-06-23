@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 59c017ce9ec7 Linux v6.14-1972-g59c017ce9ec7
-# Matches android-mainline c269e0d05ad4 ("Merge 59c017ce9ec7 ("Merge tag 'selinux-pr-20250323' of git://git.kernel.org/pub/scm/linux/kernel/git/pcmoore/selinux") into android-mainline")
+# Matches android-mainline 7a34c69799b8 ("Revert "selinux: add permission checks for loading other kinds of kernel files"")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -23,6 +23,7 @@ Revert-fib-rules-no-longer-hold-RTNL-in-fib_nl_dumprule.patch
 ANDROID-Revert-neighbour-fix-neigh_dump_info-return-value.patch
 Revert-mm-remove-PG_error.patch
 Revert-kbuild-btf-Propagate-CONFIG_WERROR-to-resolve_btfids.patch
+Revert-selinux-add-permission-checks-for-loading-other-kinds-of-kernel-files.patch
 _____ANNOTATION-pending-upstream_____.patch
 ONHOLD-FROMLIST-dma-buf-dma-heap-Keep-track-of-the-heap-device-struct.patch
 ONHOLD-FROMLIST-dma-buf-system_heap-Add-a-system-uncached-heap-re-using-the-system-heap.patch

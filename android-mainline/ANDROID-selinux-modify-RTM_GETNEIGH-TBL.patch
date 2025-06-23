@@ -38,7 +38,7 @@ Change-Id: I8b34841d7afc97ec1db5dc01444fa26eb68a6e4b
 diff --git a/security/selinux/include/classmap.h b/security/selinux/include/classmap.h
 --- a/security/selinux/include/classmap.h
 +++ b/security/selinux/include/classmap.h
-@@ -100,7 +100,8 @@ const struct security_class_mapping secclass_map[] = {
+@@ -98,7 +98,8 @@ const struct security_class_mapping secclass_map[] = {
  	{ "ipc", { COMMON_IPC_PERMS, NULL } },
  	{ "netlink_route_socket",
  	  { COMMON_SOCK_PERMS,
