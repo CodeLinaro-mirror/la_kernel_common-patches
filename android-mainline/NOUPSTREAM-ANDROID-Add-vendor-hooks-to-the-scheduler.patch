@@ -128,7 +128,7 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
 diff --git a/drivers/base/arch_topology.c b/drivers/base/arch_topology.c
 --- a/drivers/base/arch_topology.c
 +++ b/drivers/base/arch_topology.c
-@@ -25,6 +25,9 @@
+@@ -26,6 +26,9 @@
  #define CREATE_TRACE_POINTS
  #include <trace/events/hw_pressure.h>
  
@@ -138,7 +138,7 @@ diff --git a/drivers/base/arch_topology.c b/drivers/base/arch_topology.c
  static DEFINE_PER_CPU(struct scale_freq_data __rcu *, sft_data);
  static struct cpumask scale_freq_counters_mask;
  static bool scale_freq_invariant;
-@@ -162,6 +165,7 @@ void topology_set_cpu_scale(unsigned int cpu, unsigned long capacity)
+@@ -163,6 +166,7 @@ void topology_set_cpu_scale(unsigned int cpu, unsigned long capacity)
  }
  
  DEFINE_PER_CPU(unsigned long, hw_pressure);
@@ -146,7 +146,7 @@ diff --git a/drivers/base/arch_topology.c b/drivers/base/arch_topology.c
  
  /**
   * topology_update_hw_pressure() - Update HW pressure for CPUs
-@@ -270,6 +274,7 @@ static void update_topology_flags_workfn(struct work_struct *work)
+@@ -271,6 +275,7 @@ static void update_topology_flags_workfn(struct work_struct *work)
  {
  	update_topology = 1;
  	rebuild_sched_domains();

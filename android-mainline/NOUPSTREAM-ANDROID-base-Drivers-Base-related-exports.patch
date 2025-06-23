@@ -26,7 +26,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 diff --git a/drivers/base/arch_topology.c b/drivers/base/arch_topology.c
 --- a/drivers/base/arch_topology.c
 +++ b/drivers/base/arch_topology.c
-@@ -260,6 +260,8 @@ static int register_cpu_capacity_sysctl(void)
+@@ -261,6 +261,8 @@ static int register_cpu_capacity_sysctl(void)
  subsys_initcall(register_cpu_capacity_sysctl);
  
  static int update_topology;
@@ -35,7 +35,7 @@ diff --git a/drivers/base/arch_topology.c b/drivers/base/arch_topology.c
  
  int topology_update_cpu_topology(void)
  {
-@@ -274,6 +276,7 @@ static void update_topology_flags_workfn(struct work_struct *work)
+@@ -275,6 +277,7 @@ static void update_topology_flags_workfn(struct work_struct *work)
  {
  	update_topology = 1;
  	rebuild_sched_domains();

@@ -40,7 +40,7 @@ Signed-off-by: André Draszik <draszik@google.com>
 diff --git a/drivers/base/arch_topology.c b/drivers/base/arch_topology.c
 --- a/drivers/base/arch_topology.c
 +++ b/drivers/base/arch_topology.c
-@@ -201,8 +201,10 @@ void topology_update_hw_pressure(const struct cpumask *cpus,
+@@ -202,8 +202,10 @@ void topology_update_hw_pressure(const struct cpumask *cpus,
  
  	trace_hw_pressure_update(cpu, pressure);
  
