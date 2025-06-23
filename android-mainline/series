@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 317a76a99604 Linux v6.14-1347-g317a76a99604
-# Matches android-mainline 1f96bf87cfa1 ("Merge 317a76a99604 ("Merge tag 'timers-vdso-2025-03-23' of git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip") into android-mainline")
+# Matches android-mainline af99cf46e2c7 ("ANDROID: kleaf: select uapi headers for parse_vdso")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch

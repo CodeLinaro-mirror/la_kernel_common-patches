@@ -23,11 +23,11 @@ Signed-off-by: Matthias Maennich <maennich@google.com>
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  .bazelignore |    1 +
- BUILD.bazel  | 3054 ++++++++++++++++++++++++++++++++++++++++++++++++++
+ BUILD.bazel  | 3063 ++++++++++++++++++++++++++++++++++++++++++++++++++
  Makefile     |    4 +
  abi.bzl      |  155 +++
  modules.bzl  |  210 ++++
- 5 files changed, 3424 insertions(+)
+ 5 files changed, 3433 insertions(+)
  create mode 100644 .bazelignore
  create mode 100644 BUILD.bazel
  create mode 100644 abi.bzl
@@ -43,7 +43,7 @@ diff --git a/BUILD.bazel b/BUILD.bazel
 new file mode 100644
 --- /dev/null
 +++ b/BUILD.bazel
-@@ -0,0 +1,3054 @@
+@@ -0,0 +1,3063 @@
 +# SPDX-License-Identifier: GPL-2.0
 +# Copyright (C) 2021 The Android Open Source Project
 +
@@ -1749,11 +1749,20 @@ new file mode 100644
 +    name = "kselftest_vdso",
 +    srcs = ["tools/testing/selftests/vDSO/parse_vdso.c"],
 +    hdrs = [
++        "include/uapi/linux/auxvec.h",
++        "include/uapi/linux/elf.h",
 +        "tools/testing/selftests/vDSO/parse_vdso.h",
 +        "tools/testing/selftests/vDSO/vdso_call.h",
 +        "tools/testing/selftests/vDSO/vdso_config.h",
 +    ],
-+    copts = _KSELFTEST_COPTS,
++    copts = _KSELFTEST_COPTS + [
++        "-I",
++        paths.join(
++            package_relative_label(":x").workspace_root,
++            package_relative_label(":x").package,
++            "include/uapi/",
++        ),
++    ],
 +    visibility = ["//visibility:private"],
 +    deps = [
 +        ":kselftest_headers_lib",
