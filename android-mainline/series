@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 21e0ff5b10ec Linux v6.14-1790-g21e0ff5b10ec
-# Matches android-mainline e074f9febf13 ("Merge 21e0ff5b10ec ("Merge tag 'acpi-6.15-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/rafael/linux-pm") into android-mainline")
+# Matches android-mainline c2471e1135e4 ("UPSTREAM: PCI/MSI: Handle the NOMASK flag correctly for all PCI/MSI backends")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -43,6 +43,7 @@ UPSTREAM-blk-crypto-add-ioctls-to-create-and-prepare-hardware-wrapped-keys.patch
 FROMLIST-fscrypt-add-support-for-hardware-wrapped-keys.patch
 FROMLIST-of-irq-Export-of_irq_count-for-modules.patch
 UPSTREAM-usbnet-fix-NPE-during-rx_complete.patch
+UPSTREAM-PCI-MSI-Handle-the-NOMASK-flag-correctly-for-all-PCI-MSI-backends.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 ANDROID-binder-fold-common-setup-of-node_prio.patch
