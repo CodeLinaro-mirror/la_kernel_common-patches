@@ -32,8 +32,8 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  drivers/cpufreq/Kconfig         |  9 +++++
  drivers/cpufreq/Makefile        |  2 ++
- drivers/cpufreq/dummy-cpufreq.c | 60 +++++++++++++++++++++++++++++++++
- 3 files changed, 71 insertions(+)
+ drivers/cpufreq/dummy-cpufreq.c | 59 +++++++++++++++++++++++++++++++++
+ 3 files changed, 70 insertions(+)
  create mode 100644 drivers/cpufreq/dummy-cpufreq.c
 
 diff --git a/drivers/cpufreq/Kconfig b/drivers/cpufreq/Kconfig
@@ -71,7 +71,7 @@ diff --git a/drivers/cpufreq/dummy-cpufreq.c b/drivers/cpufreq/dummy-cpufreq.c
 new file mode 100644
 --- /dev/null
 +++ b/drivers/cpufreq/dummy-cpufreq.c
-@@ -0,0 +1,60 @@
+@@ -0,0 +1,59 @@
 +// SPDX-License-Identifier: GPL-2.0
 +/*
 + * Copyright (C) 2019 Google, Inc.
@@ -113,7 +113,6 @@ new file mode 100644
 +	.init = dummy_cpufreq_driver_init,
 +	.get = dummy_cpufreq_get,
 +	.verify = dummy_cpufreq_verify,
-+	.attr = cpufreq_generic_attr,
 +};
 +
 +static int __init dummy_cpufreq_init(void)
