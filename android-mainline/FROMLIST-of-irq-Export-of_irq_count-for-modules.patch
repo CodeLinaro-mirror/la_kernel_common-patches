@@ -1,0 +1,28 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Will McVicker <willmcvicker@google.com>
+Date: Wed, 2 Apr 2025 16:33:52 -0700
+Subject: FROMLIST: of/irq: Export of_irq_count for modules
+
+Need to export `of_irq_count` in preparation for modularizing the Exynos
+MCT driver which uses this API for setting up the timer IRQs.
+
+Bug: 268490684
+Link: https://lore.kernel.org/all/20250402233407.2452429-2-willmcvicker@google.com/
+Change-Id: Ife6bd30fd55432ccf1d88b7bb69eefb046fd8a54
+Signed-off-by: Will McVicker <willmcvicker@google.com>
+Acked-by: Rob Herring (Arm) <robh@kernel.org>
+---
+ drivers/of/irq.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/drivers/of/irq.c b/drivers/of/irq.c
+--- a/drivers/of/irq.c
++++ b/drivers/of/irq.c
+@@ -510,6 +510,7 @@ int of_irq_count(struct device_node *dev)
+ 
+ 	return nr;
+ }
++EXPORT_SYMBOL_GPL(of_irq_count);
+ 
+ /**
+  * of_irq_to_resource_table - Fill in resource table with node's IRQ info

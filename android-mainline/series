@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 001a3a0c6a3f Linux v6.14-1102-g001a3a0c6a3f
-# Matches android-mainline 9cf857734495 ("Merge 001a3a0c6a3f ("Merge tag 'x86-platform-2025-03-22' of git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip") into android-mainline")
+# Matches android-mainline 26d47c2874b3 ("UPSTREAM: usbnet:fix NPE during rx_complete")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -41,6 +41,8 @@ UPSTREAM-blk-crypto-add-basic-hardware-wrapped-key-support.patch
 UPSTREAM-blk-crypto-show-supported-key-types-in-sysfs.patch
 UPSTREAM-blk-crypto-add-ioctls-to-create-and-prepare-hardware-wrapped-keys.patch
 FROMLIST-fscrypt-add-support-for-hardware-wrapped-keys.patch
+FROMLIST-of-irq-Export-of_irq_count-for-modules.patch
+UPSTREAM-usbnet-fix-NPE-during-rx_complete.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 ANDROID-binder-fold-common-setup-of-node_prio.patch
