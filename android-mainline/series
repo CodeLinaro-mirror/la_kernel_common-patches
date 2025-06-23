@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 32b22538bea8 Linux v6.14-768-g32b22538bea8
-# Matches android-mainline 0c964b2bcfb1 ("Merge 32b22538bea8 ("Merge tag 'sched-core-2025-03-22' of git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip") into android-mainline")
+# Matches android-mainline 0fa6aceaaf88 ("Revert "UPSTREAM: Revert "x86/module: prepare module loading for ROX allocations of text""")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -41,8 +41,6 @@ UPSTREAM-blk-crypto-add-basic-hardware-wrapped-key-support.patch
 UPSTREAM-blk-crypto-show-supported-key-types-in-sysfs.patch
 UPSTREAM-blk-crypto-add-ioctls-to-create-and-prepare-hardware-wrapped-keys.patch
 FROMLIST-fscrypt-add-support-for-hardware-wrapped-keys.patch
-UPSTREAM-Revert-x86-module-prepare-module-loading-for-ROX-allocations-of-text.patch
-UPSTREAM-x86-ibt-Clean-up-is_endbr.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 ANDROID-binder-fold-common-setup-of-node_prio.patch
