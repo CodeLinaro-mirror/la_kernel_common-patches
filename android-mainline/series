@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 001a3a0c6a3f Linux v6.14-1102-g001a3a0c6a3f
-# Matches android-mainline 26d47c2874b3 ("UPSTREAM: usbnet:fix NPE during rx_complete")
+# Applies onto upstream a50b4fe095fb Linux v6.14-1291-ga50b4fe095fb
+# Matches android-mainline ac087806ef91 ("Merge a50b4fe095fb ("Merge tag 'timers-cleanups-2025-03-23' of git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch

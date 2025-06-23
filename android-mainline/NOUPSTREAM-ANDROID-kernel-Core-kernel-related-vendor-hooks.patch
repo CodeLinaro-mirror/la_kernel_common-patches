@@ -463,7 +463,7 @@ diff --git a/kernel/sys.c b/kernel/sys.c
  #ifndef SET_UNALIGN_CTL
  # define SET_UNALIGN_CTL(a, b)	(-EINVAL)
  #endif
-@@ -2820,6 +2822,7 @@ SYSCALL_DEFINE5(prctl, int, option, unsigned long, arg2, unsigned long, arg3,
+@@ -2825,6 +2827,7 @@ SYSCALL_DEFINE5(prctl, int, option, unsigned long, arg2, unsigned long, arg3,
  		error = -EINVAL;
  		break;
  	}
@@ -482,7 +482,7 @@ diff --git a/kernel/time/sched_clock.c b/kernel/time/sched_clock.c
  
  #include "timekeeping.h"
  
-@@ -293,6 +294,7 @@ int sched_clock_suspend(void)
+@@ -292,6 +293,7 @@ int sched_clock_suspend(void)
  	update_sched_clock();
  	hrtimer_cancel(&sched_clock_timer);
  	rd->read_sched_clock = suspended_sched_clock_read;
@@ -490,7 +490,7 @@ diff --git a/kernel/time/sched_clock.c b/kernel/time/sched_clock.c
  
  	return 0;
  }
-@@ -304,6 +306,7 @@ void sched_clock_resume(void)
+@@ -303,6 +305,7 @@ void sched_clock_resume(void)
  	rd->epoch_cyc = cd.actual_read_sched_clock();
  	hrtimer_start(&sched_clock_timer, cd.wrap_kt, HRTIMER_MODE_REL_HARD);
  	rd->read_sched_clock = cd.actual_read_sched_clock;

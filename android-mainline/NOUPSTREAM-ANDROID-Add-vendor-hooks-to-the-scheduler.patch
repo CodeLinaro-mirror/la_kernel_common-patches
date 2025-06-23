@@ -608,7 +608,7 @@ diff --git a/kernel/sched/Makefile b/kernel/sched/Makefile
 diff --git a/kernel/sched/core.c b/kernel/sched/core.c
 --- a/kernel/sched/core.c
 +++ b/kernel/sched/core.c
-@@ -2135,7 +2135,7 @@ inline bool dequeue_task(struct rq *rq, struct task_struct *p, int flags)
+@@ -2134,7 +2134,7 @@ inline bool dequeue_task(struct rq *rq, struct task_struct *p, int flags)
  	uclamp_rq_dec(rq, p);
  	trace_android_rvh_dequeue_task(rq, p, flags);
  	dequeue_task_result = p->sched_class->dequeue_task(rq, p, flags);
@@ -617,7 +617,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  	return dequeue_task_result;
  }
  
-@@ -3395,6 +3395,7 @@ void set_task_cpu(struct task_struct *p, unsigned int new_cpu)
+@@ -3394,6 +3394,7 @@ void set_task_cpu(struct task_struct *p, unsigned int new_cpu)
  		rseq_migrate(p);
  		sched_mm_cid_migrate_from(p);
  		perf_event_task_migrate(p);
@@ -625,7 +625,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  	}
  
  	__set_task_cpu(p, new_cpu);
-@@ -4378,6 +4379,8 @@ int try_to_wake_up(struct task_struct *p, unsigned int state, int wake_flags)
+@@ -4377,6 +4378,8 @@ int try_to_wake_up(struct task_struct *p, unsigned int state, int wake_flags)
  		 */
  		smp_cond_load_acquire(&p->on_cpu, !VAL);
  
@@ -634,7 +634,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  		cpu = select_task_rq(p, p->wake_cpu, &wake_flags);
  		if (task_cpu(p) != cpu) {
  			if (p->in_iowait) {
-@@ -4396,9 +4399,10 @@ int try_to_wake_up(struct task_struct *p, unsigned int state, int wake_flags)
+@@ -4395,9 +4398,10 @@ int try_to_wake_up(struct task_struct *p, unsigned int state, int wake_flags)
  		ttwu_queue(p, cpu, wake_flags);
  	}
  out:
@@ -647,7 +647,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  	return success;
  }
  
-@@ -4783,6 +4787,8 @@ late_initcall(sched_core_sysctl_init);
+@@ -4782,6 +4786,8 @@ late_initcall(sched_core_sysctl_init);
   */
  int sched_fork(unsigned long clone_flags, struct task_struct *p)
  {
@@ -656,7 +656,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  	__sched_fork(clone_flags, p);
  	/*
  	 * We mark the process as NEW here. This guarantees that
-@@ -4927,6 +4933,8 @@ void wake_up_new_task(struct task_struct *p)
+@@ -4926,6 +4932,8 @@ void wake_up_new_task(struct task_struct *p)
  	struct rq *rq;
  	int wake_flags = WF_FORK;
  
@@ -665,7 +665,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  	raw_spin_lock_irqsave(&p->pi_lock, rf.flags);
  	WRITE_ONCE(p->__state, TASK_RUNNING);
  #ifdef CONFIG_SMP
-@@ -4945,6 +4953,7 @@ void wake_up_new_task(struct task_struct *p)
+@@ -4944,6 +4952,7 @@ void wake_up_new_task(struct task_struct *p)
  	rq = __task_rq_lock(p, &rf);
  	update_rq_clock(rq);
  	post_init_entity_util_avg(p);
@@ -673,7 +673,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  	activate_task(rq, p, ENQUEUE_NOCLOCK | ENQUEUE_INITIAL);
  	trace_sched_wakeup_new(p);
-@@ -5352,6 +5361,8 @@ static struct rq *finish_task_switch(struct task_struct *prev)
+@@ -5351,6 +5360,8 @@ static struct rq *finish_task_switch(struct task_struct *prev)
  		if (prev->sched_class->task_dead)
  			prev->sched_class->task_dead(prev);
  
@@ -682,7 +682,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  		/* Task is done with its stack. */
  		put_task_stack(prev);
  
-@@ -5724,7 +5735,7 @@ void sched_tick(void)
+@@ -5723,7 +5734,7 @@ void sched_tick(void)
  	psi_account_irqtime(rq, donor, NULL);
  
  	update_rq_clock(rq);
@@ -691,7 +691,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  	hw_pressure = arch_scale_hw_pressure(cpu_of(rq));
  	update_hw_load_avg(rq_clock_task(rq), rq, hw_pressure);
  
-@@ -6798,6 +6809,7 @@ static void __sched notrace __schedule(int sched_mode)
+@@ -6797,6 +6808,7 @@ static void __sched notrace __schedule(int sched_mode)
  	clear_preempt_need_resched();
  	rq->last_seen_need_resched_ns = 0;
  
@@ -699,7 +699,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  	if (likely(prev != next)) {
  		rq->nr_switches++;
  		/*
-@@ -8457,6 +8469,7 @@ int sched_cpu_starting(unsigned int cpu)
+@@ -8456,6 +8468,7 @@ int sched_cpu_starting(unsigned int cpu)
  	sched_core_cpu_starting(cpu);
  	sched_rq_cpu_starting(cpu);
  	sched_tick_start(cpu);
@@ -707,7 +707,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  	return 0;
  }
  
-@@ -8531,6 +8544,8 @@ int sched_cpu_dying(unsigned int cpu)
+@@ -8530,6 +8543,8 @@ int sched_cpu_dying(unsigned int cpu)
  	}
  	rq_unlock_irqrestore(rq, &rf);
  
@@ -1167,7 +1167,7 @@ diff --git a/kernel/sched/rt.c b/kernel/sched/rt.c
  int sched_rr_timeslice = RR_TIMESLICE;
  /* More than 4 hours if BW_SHIFT equals 20. */
  static const u64 max_rt_runtime = MAX_BW;
-@@ -897,6 +900,13 @@ static int sched_rt_runtime_exceeded(struct rt_rq *rt_rq)
+@@ -896,6 +899,13 @@ static int sched_rt_runtime_exceeded(struct rt_rq *rt_rq)
  		if (likely(rt_b->rt_runtime)) {
  			rt_rq->rt_throttled = 1;
  			printk_deferred_once("sched: RT throttling activated\n");
@@ -1181,7 +1181,7 @@ diff --git a/kernel/sched/rt.c b/kernel/sched/rt.c
  		} else {
  			/*
  			 * In case we did anyway, make it go away,
-@@ -1587,9 +1597,15 @@ select_task_rq_rt(struct task_struct *p, int cpu, int flags)
+@@ -1586,9 +1596,15 @@ select_task_rq_rt(struct task_struct *p, int cpu, int flags)
  	struct rq *rq;
  	struct rq *this_cpu_rq;
  	bool test;
@@ -1197,7 +1197,7 @@ diff --git a/kernel/sched/rt.c b/kernel/sched/rt.c
  	/* For anything but wake ups, just return the task_cpu */
  	if (!(flags & (WF_TTWU | WF_FORK)))
  		goto out;
-@@ -1695,6 +1711,8 @@ static void check_preempt_equal_prio(struct rq *rq, struct task_struct *p)
+@@ -1694,6 +1710,8 @@ static void check_preempt_equal_prio(struct rq *rq, struct task_struct *p)
  static int balance_rt(struct rq *rq, struct task_struct *p, struct rq_flags *rf)
  {
  	if (!on_rt_rq(&p->rt) && need_pull_rt_task(rq, p)) {
@@ -1206,7 +1206,7 @@ diff --git a/kernel/sched/rt.c b/kernel/sched/rt.c
  		/*
  		 * This is OK, because current is on_cpu, which avoids it being
  		 * picked for load-balance and preemption/IRQs are still
-@@ -1702,7 +1720,9 @@ static int balance_rt(struct rq *rq, struct task_struct *p, struct rq_flags *rf)
+@@ -1701,7 +1719,9 @@ static int balance_rt(struct rq *rq, struct task_struct *p, struct rq_flags *rf)
  		 * not yet started the picking loop.
  		 */
  		rq_unpin_lock(rq, rf);
@@ -1217,7 +1217,7 @@ diff --git a/kernel/sched/rt.c b/kernel/sched/rt.c
  		rq_repin_lock(rq, rf);
  	}
  
-@@ -1840,7 +1860,7 @@ static void put_prev_task_rt(struct rq *rq, struct task_struct *p, struct task_s
+@@ -1839,7 +1859,7 @@ static void put_prev_task_rt(struct rq *rq, struct task_struct *p, struct task_s
   * Return the highest pushable rq's task, which is suitable to be executed
   * on the CPU, NULL otherwise
   */
@@ -1226,7 +1226,7 @@ diff --git a/kernel/sched/rt.c b/kernel/sched/rt.c
  {
  	struct plist_head *head = &rq->rt.pushable_tasks;
  	struct task_struct *p;
-@@ -1855,6 +1875,7 @@ static struct task_struct *pick_highest_pushable_task(struct rq *rq, int cpu)
+@@ -1854,6 +1874,7 @@ static struct task_struct *pick_highest_pushable_task(struct rq *rq, int cpu)
  
  	return NULL;
  }
@@ -1234,7 +1234,7 @@ diff --git a/kernel/sched/rt.c b/kernel/sched/rt.c
  
  static DEFINE_PER_CPU(cpumask_var_t, local_cpu_mask);
  
-@@ -1863,7 +1884,7 @@ static int find_lowest_rq(struct task_struct *task)
+@@ -1862,7 +1883,7 @@ static int find_lowest_rq(struct task_struct *task)
  	struct sched_domain *sd;
  	struct cpumask *lowest_mask = this_cpu_cpumask_var_ptr(local_cpu_mask);
  	int this_cpu = smp_processor_id();
@@ -1243,7 +1243,7 @@ diff --git a/kernel/sched/rt.c b/kernel/sched/rt.c
  	int ret;
  
  	/* Make sure the mask is initialized first */
-@@ -1891,9 +1912,15 @@ static int find_lowest_rq(struct task_struct *task)
+@@ -1890,9 +1911,15 @@ static int find_lowest_rq(struct task_struct *task)
  				  task, lowest_mask);
  	}
  
@@ -1259,7 +1259,7 @@ diff --git a/kernel/sched/rt.c b/kernel/sched/rt.c
  	/*
  	 * At this point we have built a mask of CPUs representing the
  	 * lowest priority tasks in the system.  Now we want to elect
-@@ -2230,6 +2257,9 @@ static int rto_next_cpu(struct root_domain *rd)
+@@ -2229,6 +2256,9 @@ static int rto_next_cpu(struct root_domain *rd)
  		/* When rto_cpu is -1 this acts like cpumask_first() */
  		cpu = cpumask_next(rd->rto_cpu, rd->rto_mask);
  

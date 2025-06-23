@@ -889,16 +889,16 @@ diff --git a/tools/testing/selftests/rtc/rtctest.c b/tools/testing/selftests/rtc
 diff --git a/tools/testing/selftests/timers/posix_timers.c b/tools/testing/selftests/timers/posix_timers.c
 --- a/tools/testing/selftests/timers/posix_timers.c
 +++ b/tools/testing/selftests/timers/posix_timers.c
-@@ -602,7 +602,7 @@ static void check_overrun(int which, const char *name)
+@@ -671,7 +671,7 @@ static void check_timer_create_exact(void)
  int main(int argc, char **argv)
  {
  	ksft_print_header();
--	ksft_set_plan(18);
-+	ksft_set_plan(14);
+-	ksft_set_plan(19);
++	ksft_set_plan(15);
  
  	ksft_print_msg("Testing posix timers. False negative may happen on CPU execution \n");
  	ksft_print_msg("based timers if other threads run on the CPU...\n");
-@@ -624,10 +624,13 @@ int main(int argc, char **argv)
+@@ -695,10 +695,13 @@ int main(int argc, char **argv)
  	check_timer_create(CLOCK_PROCESS_CPUTIME_ID, "CLOCK_PROCESS_CPUTIME_ID");
  	check_timer_distribution();
  
