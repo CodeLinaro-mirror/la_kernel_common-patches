@@ -98,7 +98,7 @@ diff --git a/Documentation/filesystems/fscrypt.rst b/Documentation/filesystems/f
  
  In more detail, the FS_IOC_REMOVE_ENCRYPTION_KEY ioctl (or the
  FS_IOC_REMOVE_ENCRYPTION_KEY_ALL_USERS ioctl) can wipe a master
-@@ -145,6 +152,24 @@ However, these ioctls have some limitations:
+@@ -144,6 +151,24 @@ However, these ioctls have some limitations:
    accelerator hardware (if used by the crypto API to implement any of
    the algorithms), or in other places not explicitly considered here.
  
@@ -123,7 +123,7 @@ diff --git a/Documentation/filesystems/fscrypt.rst b/Documentation/filesystems/f
  Limitations of v1 policies
  ~~~~~~~~~~~~~~~~~~~~~~~~~~
  
-@@ -171,6 +196,10 @@ policies on all new encrypted directories.
+@@ -170,6 +195,10 @@ policies on all new encrypted directories.
  Key hierarchy
  =============
  
@@ -134,7 +134,7 @@ diff --git a/Documentation/filesystems/fscrypt.rst b/Documentation/filesystems/f
  Master Keys
  -----------
  
-@@ -836,7 +865,9 @@ a pointer to struct fscrypt_add_key_arg, defined as follows::
+@@ -832,7 +861,9 @@ a pointer to struct fscrypt_add_key_arg, defined as follows::
              struct fscrypt_key_specifier key_spec;
              __u32 raw_size;
              __u32 key_id;
@@ -145,7 +145,7 @@ diff --git a/Documentation/filesystems/fscrypt.rst b/Documentation/filesystems/f
              __u8 raw[];
      };
  
-@@ -855,7 +886,7 @@ a pointer to struct fscrypt_add_key_arg, defined as follows::
+@@ -851,7 +882,7 @@ a pointer to struct fscrypt_add_key_arg, defined as follows::
  
      struct fscrypt_provisioning_key_payload {
              __u32 type;
@@ -154,7 +154,7 @@ diff --git a/Documentation/filesystems/fscrypt.rst b/Documentation/filesystems/f
              __u8 raw[];
      };
  
-@@ -883,24 +914,32 @@ as follows:
+@@ -879,24 +910,32 @@ as follows:
    Alternatively, if ``key_id`` is nonzero, this field must be 0, since
    in that case the size is implied by the specified Linux keyring key.
  
@@ -201,7 +201,7 @@ diff --git a/Documentation/filesystems/fscrypt.rst b/Documentation/filesystems/f
  
  For v2 policy keys, the kernel keeps track of which user (identified
  by effective user ID) added the key, and only allows the key to be
-@@ -912,8 +951,8 @@ prevent that other user from unexpectedly removing it.  Therefore,
+@@ -908,8 +947,8 @@ prevent that other user from unexpectedly removing it.  Therefore,
  FS_IOC_ADD_ENCRYPTION_KEY may also be used to add a v2 policy key
  *again*, even if it's already added by other user(s).  In this case,
  FS_IOC_ADD_ENCRYPTION_KEY will just install a claim to the key for the
@@ -212,7 +212,7 @@ diff --git a/Documentation/filesystems/fscrypt.rst b/Documentation/filesystems/f
  
  FS_IOC_ADD_ENCRYPTION_KEY returns 0 if either the key or a claim to
  the key was either added or already exists.
-@@ -922,20 +961,23 @@ FS_IOC_ADD_ENCRYPTION_KEY can fail with the following errors:
+@@ -918,20 +957,23 @@ FS_IOC_ADD_ENCRYPTION_KEY can fail with the following errors:
  
  - ``EACCES``: FSCRYPT_KEY_SPEC_TYPE_DESCRIPTOR was specified, but the
    caller does not have the CAP_SYS_ADMIN capability in the initial
@@ -242,7 +242,7 @@ diff --git a/Documentation/filesystems/fscrypt.rst b/Documentation/filesystems/f
  
  Legacy method
  ~~~~~~~~~~~~~
-@@ -998,9 +1040,8 @@ or removed by non-root users.
+@@ -994,9 +1036,8 @@ or removed by non-root users.
  These ioctls don't work on keys that were added via the legacy
  process-subscribed keyrings mechanism.
  
@@ -254,7 +254,7 @@ diff --git a/Documentation/filesystems/fscrypt.rst b/Documentation/filesystems/f
  
  FS_IOC_REMOVE_ENCRYPTION_KEY
  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-@@ -1320,7 +1361,8 @@ inline encryption hardware doesn't have the needed crypto capabilities
+@@ -1316,7 +1357,8 @@ inline encryption hardware doesn't have the needed crypto capabilities
  (e.g. support for the needed encryption algorithm and data unit size)
  and where blk-crypto-fallback is unusable.  (For blk-crypto-fallback
  to be usable, it must be enabled in the kernel configuration with
@@ -264,7 +264,7 @@ diff --git a/Documentation/filesystems/fscrypt.rst b/Documentation/filesystems/f
  
  Currently fscrypt always uses the filesystem block size (which is
  usually 4096 bytes) as the data unit size.  Therefore, it can only use
-@@ -1328,7 +1370,76 @@ inline encryption hardware that supports that data unit size.
+@@ -1324,7 +1366,76 @@ inline encryption hardware that supports that data unit size.
  
  Inline encryption doesn't affect the ciphertext or other aspects of
  the on-disk format, so users may freely switch back and forth between
