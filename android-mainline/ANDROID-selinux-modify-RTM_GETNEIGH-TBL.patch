@@ -38,7 +38,7 @@ Change-Id: I8b34841d7afc97ec1db5dc01444fa26eb68a6e4b
 diff --git a/security/selinux/include/classmap.h b/security/selinux/include/classmap.h
 --- a/security/selinux/include/classmap.h
 +++ b/security/selinux/include/classmap.h
-@@ -98,7 +98,8 @@ const struct security_class_mapping secclass_map[] = {
+@@ -100,7 +100,8 @@ const struct security_class_mapping secclass_map[] = {
  	{ "ipc", { COMMON_IPC_PERMS, NULL } },
  	{ "netlink_route_socket",
  	  { COMMON_SOCK_PERMS,
@@ -68,9 +68,9 @@ diff --git a/security/selinux/include/security.h b/security/selinux/include/secu
 +	return READ_ONCE(selinux_state.android_netlink_getneigh);
 +}
 +
- struct selinux_policy_convert_data;
- 
- struct selinux_load_state {
+ static inline bool selinux_policycap_netif_wildcard(void)
+ {
+ 	return READ_ONCE(
 diff --git a/security/selinux/nlmsgtab.c b/security/selinux/nlmsgtab.c
 --- a/security/selinux/nlmsgtab.c
 +++ b/security/selinux/nlmsgtab.c
@@ -127,7 +127,7 @@ diff --git a/security/selinux/ss/policydb.h b/security/selinux/ss/policydb.h
 diff --git a/security/selinux/ss/services.c b/security/selinux/ss/services.c
 --- a/security/selinux/ss/services.c
 +++ b/security/selinux/ss/services.c
-@@ -2164,6 +2164,8 @@ static void security_load_policycaps(struct selinux_policy *policy)
+@@ -2165,6 +2165,8 @@ static void security_load_policycaps(struct selinux_policy *policy)
  	}
  
  	WRITE_ONCE(selinux_state.android_netlink_route, p->android_netlink_route);

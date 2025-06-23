@@ -31,7 +31,7 @@ Change-Id: I83c9b693009a49aa1c7a18102f1b8cea24cd55ee
 diff --git a/security/selinux/include/classmap.h b/security/selinux/include/classmap.h
 --- a/security/selinux/include/classmap.h
 +++ b/security/selinux/include/classmap.h
-@@ -97,7 +97,8 @@ const struct security_class_mapping secclass_map[] = {
+@@ -99,7 +99,8 @@ const struct security_class_mapping secclass_map[] = {
  	{ "shm", { COMMON_IPC_PERMS, "lock", NULL } },
  	{ "ipc", { COMMON_IPC_PERMS, NULL } },
  	{ "netlink_route_socket",
@@ -61,10 +61,10 @@ diff --git a/security/selinux/include/security.h b/security/selinux/include/secu
 +	return READ_ONCE(selinux_state.android_netlink_route);
 +}
 +
- struct selinux_policy_convert_data;
- 
- struct selinux_load_state {
-@@ -392,5 +398,6 @@ extern void avtab_cache_init(void);
+ static inline bool selinux_policycap_netif_wildcard(void)
+ {
+ 	return READ_ONCE(
+@@ -398,5 +404,6 @@ extern void avtab_cache_init(void);
  extern void ebitmap_cache_init(void);
  extern void hashtab_cache_init(void);
  extern int security_sidtab_hash_stats(char *page);
@@ -145,7 +145,7 @@ diff --git a/security/selinux/ss/policydb.h b/security/selinux/ss/policydb.h
 diff --git a/security/selinux/ss/services.c b/security/selinux/ss/services.c
 --- a/security/selinux/ss/services.c
 +++ b/security/selinux/ss/services.c
-@@ -2162,6 +2162,9 @@ static void security_load_policycaps(struct selinux_policy *policy)
+@@ -2163,6 +2163,9 @@ static void security_load_policycaps(struct selinux_policy *policy)
  			pr_info("SELinux:  unknown policy capability %u\n",
  				i);
  	}
