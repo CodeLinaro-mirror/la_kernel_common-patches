@@ -59,7 +59,7 @@ Signed-off-by: Chinwen Chang <chinwen.chang@mediatek.com>
 diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
 --- a/Documentation/admin-guide/kernel-parameters.txt
 +++ b/Documentation/admin-guide/kernel-parameters.txt
-@@ -1150,6 +1150,10 @@
+@@ -1146,6 +1146,10 @@
  			can be useful when debugging issues that require an SLB
  			miss to occur.
  
@@ -136,7 +136,7 @@ diff --git a/arch/x86/mm/init.c b/arch/x86/mm/init.c
  /*
   * Pages returned are already directly mapped.
   *
-@@ -1002,7 +1008,7 @@ void __init zone_sizes_init(void)
+@@ -1007,7 +1013,7 @@ void __init zone_sizes_init(void)
  	max_zone_pfns[ZONE_DMA]		= min(MAX_DMA_PFN, max_low_pfn);
  #endif
  #ifdef CONFIG_ZONE_DMA32
@@ -145,7 +145,7 @@ diff --git a/arch/x86/mm/init.c b/arch/x86/mm/init.c
  #endif
  	max_zone_pfns[ZONE_NORMAL]	= max_low_pfn;
  #ifdef CONFIG_HIGHMEM
-@@ -1012,6 +1018,18 @@ void __init zone_sizes_init(void)
+@@ -1017,6 +1023,18 @@ void __init zone_sizes_init(void)
  	free_area_init(max_zone_pfns);
  }
  

@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 32b22538bea8 Linux v6.14-768-g32b22538bea8
-# Matches android-mainline 0fa6aceaaf88 ("Revert "UPSTREAM: Revert "x86/module: prepare module loading for ROX allocations of text""")
+# Applies onto upstream 001a3a0c6a3f Linux v6.14-1102-g001a3a0c6a3f
+# Matches android-mainline 9cf857734495 ("Merge 001a3a0c6a3f ("Merge tag 'x86-platform-2025-03-22' of git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
