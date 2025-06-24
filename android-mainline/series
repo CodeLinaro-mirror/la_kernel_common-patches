@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 1e1ba8d23dae Linux v6.14-3576-g1e1ba8d23dae
-# Matches android-mainline 16828c74aef5 ("ANDROID: GKI: Enable CONFIG_IPV6_SUBTREES")
+# Applies onto upstream 2e3fcbcc3b0e Linux v6.14-3921-g2e3fcbcc3b0e
+# Matches android-mainline 278d101d5703 ("Merge 2e3fcbcc3b0e ("Merge tag 'scsi-misc' of git://git.kernel.org/pub/scm/linux/kernel/git/jejb/scsi") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -41,9 +41,6 @@ FROMLIST-sched-fix-include-for-task_cpu_possible.patch
 FROMLIST-selftests-futex-Order-calls-in-futex_requeue.patch
 FROMLIST-setlocalversion-use-objtree-include-config-auto.conf.patch
 FROMLIST-libbpf-Fix-implicit-memfd_create-for-bionic.patch
-UPSTREAM-blk-crypto-add-basic-hardware-wrapped-key-support.patch
-UPSTREAM-blk-crypto-show-supported-key-types-in-sysfs.patch
-UPSTREAM-blk-crypto-add-ioctls-to-create-and-prepare-hardware-wrapped-keys.patch
 FROMLIST-fscrypt-add-support-for-hardware-wrapped-keys.patch
 FROMLIST-of-irq-Export-of_irq_count-for-modules.patch
 UPSTREAM-usbnet-fix-NPE-during-rx_complete.patch

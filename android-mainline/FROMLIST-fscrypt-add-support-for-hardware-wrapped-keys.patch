@@ -46,13 +46,13 @@ Signed-off-by: Eric Biggers <ebiggers@google.com>
 ---
  Documentation/filesystems/fscrypt.rst | 187 ++++++++++++++++++++------
  fs/crypto/fscrypt_private.h           |  75 +++++++++--
- fs/crypto/hkdf.c                      |   4 +-
+ fs/crypto/hkdf.c                      |   8 +-
  fs/crypto/inline_crypt.c              |  44 +++++-
  fs/crypto/keyring.c                   | 138 +++++++++++++------
  fs/crypto/keysetup.c                  |  63 +++++++--
  fs/crypto/keysetup_v1.c               |   4 +-
  include/uapi/linux/fscrypt.h          |   6 +-
- 8 files changed, 413 insertions(+), 108 deletions(-)
+ 8 files changed, 417 insertions(+), 108 deletions(-)
 
 diff --git a/Documentation/filesystems/fscrypt.rst b/Documentation/filesystems/fscrypt.rst
 --- a/Documentation/filesystems/fscrypt.rst
@@ -506,11 +506,14 @@ diff --git a/fs/crypto/fscrypt_private.h b/fs/crypto/fscrypt_private.h
 diff --git a/fs/crypto/hkdf.c b/fs/crypto/hkdf.c
 --- a/fs/crypto/hkdf.c
 +++ b/fs/crypto/hkdf.c
-@@ -4,7 +4,9 @@
-  * Function"), aka RFC 5869.  See also the original paper (Krawczyk 2010):
-  * "Cryptographic Extraction and Key Derivation: The HKDF Scheme".
-  *
+@@ -1,6 +1,12 @@
+ // SPDX-License-Identifier: GPL-2.0
+ /*
 - * This is used to derive keys from the fscrypt master keys.
++ * Implementation of HKDF ("HMAC-based Extract-and-Expand Key Derivation
++ * Function"), aka RFC 5869.  See also the original paper (Krawczyk 2010):
++ * "Cryptographic Extraction and Key Derivation: The HKDF Scheme".
++ *
 + * This is used to derive keys from the fscrypt master keys (or from the
 + * "software secrets" which hardware derives from the fscrypt master keys, in
 + * the case that the fscrypt master keys are hardware-wrapped keys).
