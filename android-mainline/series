@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 2e3fcbcc3b0e Linux v6.14-3921-g2e3fcbcc3b0e
-# Matches android-mainline 278d101d5703 ("Merge 2e3fcbcc3b0e ("Merge tag 'scsi-misc' of git://git.kernel.org/pub/scm/linux/kernel/git/jejb/scsi") into android-mainline")
+# Matches android-mainline 67ecf6fd8bdd ("Revert "loop: take the file system minimum dio alignment into account"")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -27,6 +27,7 @@ Revert-selinux-add-permission-checks-for-loading-other-kinds-of-kernel-files.pat
 Revert-media-v4l2-Remove-vidioc_s_ctrl-callback.patch
 Revert-media-v4l2-Remove-vidioc_g_ctrl-callback.patch
 Revert-media-v4l2-Remove-vidioc_queryctrl-callback.patch
+Revert-loop-take-the-file-system-minimum-dio-alignment-into-account.patch
 _____ANNOTATION-pending-upstream_____.patch
 ONHOLD-FROMLIST-dma-buf-dma-heap-Keep-track-of-the-heap-device-struct.patch
 ONHOLD-FROMLIST-dma-buf-system_heap-Add-a-system-uncached-heap-re-using-the-system-heap.patch
