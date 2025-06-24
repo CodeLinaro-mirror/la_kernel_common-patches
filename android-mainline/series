@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 1e1ba8d23dae Linux v6.14-3576-g1e1ba8d23dae
-# Matches android-mainline 4fa7162ffa4b ("Merge 1e1ba8d23dae ("Merge tag 'timers-clocksource-2025-03-26' of git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip") into android-mainline")
+# Matches android-mainline 16828c74aef5 ("ANDROID: GKI: Enable CONFIG_IPV6_SUBTREES")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch

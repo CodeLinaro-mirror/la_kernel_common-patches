@@ -26,14 +26,14 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  arch/arm64/configs/amlogic_gki.fragment  | 135 ++++
  arch/arm64/configs/crashdump_defconfig   |  79 +++
  arch/arm64/configs/db845c_gki.fragment   | 354 +++++++++++
- arch/arm64/configs/gki_defconfig         | 760 +++++++++++++++++++++++
+ arch/arm64/configs/gki_defconfig         | 761 +++++++++++++++++++++++
  arch/arm64/configs/microdroid_defconfig  | 178 ++++++
  arch/arm64/configs/rockpi4_gki.fragment  |  80 +++
  arch/x86/configs/allmodconfig.fragment   |  12 +
  arch/x86/configs/crashdump_defconfig     |  83 +++
- arch/x86/configs/gki_defconfig           | 699 +++++++++++++++++++++
+ arch/x86/configs/gki_defconfig           | 700 +++++++++++++++++++++
  arch/x86/configs/microdroid_defconfig    | 246 ++++++++
- 12 files changed, 2649 insertions(+)
+ 12 files changed, 2651 insertions(+)
  create mode 100644 arch/arm/configs/allmodconfig.fragment
  create mode 100644 arch/arm64/configs/allmodconfig.fragment
  create mode 100644 arch/arm64/configs/amlogic_gki.fragment
@@ -667,7 +667,7 @@ diff --git a/arch/arm64/configs/gki_defconfig b/arch/arm64/configs/gki_defconfig
 new file mode 100644
 --- /dev/null
 +++ b/arch/arm64/configs/gki_defconfig
-@@ -0,0 +1,760 @@
+@@ -0,0 +1,761 @@
 +CONFIG_LOCALVERSION="-4k"
 +CONFIG_AUDIT=y
 +CONFIG_TIME_KUNIT_TEST=m
@@ -827,6 +827,7 @@ new file mode 100644
 +CONFIG_IPV6_VTI=y
 +CONFIG_IPV6_GRE=y
 +CONFIG_IPV6_MULTIPLE_TABLES=y
++CONFIG_IPV6_SUBTREES=y
 +CONFIG_IPV6_MROUTE=y
 +CONFIG_IPV6_MROUTE_MULTIPLE_TABLES=y
 +CONFIG_NETFILTER=y
@@ -1805,7 +1806,7 @@ diff --git a/arch/x86/configs/gki_defconfig b/arch/x86/configs/gki_defconfig
 new file mode 100644
 --- /dev/null
 +++ b/arch/x86/configs/gki_defconfig
-@@ -0,0 +1,699 @@
+@@ -0,0 +1,700 @@
 +CONFIG_KERNEL_LZ4=y
 +CONFIG_AUDIT=y
 +CONFIG_TIME_KUNIT_TEST=m
@@ -1960,6 +1961,7 @@ new file mode 100644
 +CONFIG_IPV6_VTI=y
 +CONFIG_IPV6_GRE=y
 +CONFIG_IPV6_MULTIPLE_TABLES=y
++CONFIG_IPV6_SUBTREES=y
 +CONFIG_IPV6_MROUTE=y
 +CONFIG_IPV6_MROUTE_MULTIPLE_TABLES=y
 +CONFIG_NETFILTER=y
