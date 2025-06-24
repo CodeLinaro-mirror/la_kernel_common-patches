@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 1e26c5e28ca5 Linux v6.14-2665-g1e26c5e28ca5
-# Matches android-mainline 4adb13dc61c5 ("Revert "media: v4l2: Remove vidioc_queryctrl callback"")
+# Applies onto upstream e50da555ca4d Linux v6.14-3364-ge50da555ca4d
+# Matches android-mainline 53620b0fc22d ("Merge e50da555ca4d ("Merge tag 'sound-6.15-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/tiwai/sound") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
