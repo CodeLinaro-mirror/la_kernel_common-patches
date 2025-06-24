@@ -1,0 +1,66 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Carlos Llamas <cmllamas@google.com>
+Date: Wed, 16 Apr 2025 02:27:04 +0000
+Subject: Revert "media: v4l2: Remove vidioc_queryctrl callback"
+
+This reverts commit 0f6b05e069a7901f30ab0812beb8ee748a93a2a5.
+
+The virtio-media driver still needs this definition. The original patch
+can be reapplied following the kernel upgrade to v6.15-rc1.
+
+Bug: 410881175
+Cc: Alistair Delva <adelva@google.com>
+Change-Id: I11a9c83f5a49cb90ceffa9521709ea5df81a34b8
+Signed-off-by: Carlos Llamas <cmllamas@google.com>
+---
+ drivers/media/v4l2-core/v4l2-dev.c   | 3 ++-
+ drivers/media/v4l2-core/v4l2-ioctl.c | 2 ++
+ include/media/v4l2-ioctl.h           | 4 ++++
+ 3 files changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/media/v4l2-core/v4l2-dev.c b/drivers/media/v4l2-core/v4l2-dev.c
+--- a/drivers/media/v4l2-core/v4l2-dev.c
++++ b/drivers/media/v4l2-core/v4l2-dev.c
+@@ -572,7 +572,8 @@ static void determine_valid_ioctls(struct video_device *vdev)
+ 	   and that can't be tested here. If the bit for these control ioctls
+ 	   is set, then the ioctl is valid. But if it is 0, then it can still
+ 	   be valid if the filehandle passed the control handler. */
+-	if (vdev->ctrl_handler || ops->vidioc_query_ext_ctrl)
++	if (vdev->ctrl_handler || ops->vidioc_queryctrl ||
++	    ops->vidioc_query_ext_ctrl)
+ 		__set_bit(_IOC_NR(VIDIOC_QUERYCTRL), valid_ioctls);
+ 	if (vdev->ctrl_handler || ops->vidioc_query_ext_ctrl)
+ 		__set_bit(_IOC_NR(VIDIOC_QUERY_EXT_CTRL), valid_ioctls);
+diff --git a/drivers/media/v4l2-core/v4l2-ioctl.c b/drivers/media/v4l2-core/v4l2-ioctl.c
+--- a/drivers/media/v4l2-core/v4l2-ioctl.c
++++ b/drivers/media/v4l2-core/v4l2-ioctl.c
+@@ -2296,6 +2296,8 @@ static int v4l_queryctrl(const struct v4l2_ioctl_ops *ops,
+ 		return v4l2_queryctrl(vfh->ctrl_handler, p);
+ 	if (vfd->ctrl_handler)
+ 		return v4l2_queryctrl(vfd->ctrl_handler, p);
++	if (ops->vidioc_queryctrl)
++		return ops->vidioc_queryctrl(file, fh, p);
+ 	if (!ops->vidioc_query_ext_ctrl)
+ 		return -ENOTTY;
+ 
+diff --git a/include/media/v4l2-ioctl.h b/include/media/v4l2-ioctl.h
+--- a/include/media/v4l2-ioctl.h
++++ b/include/media/v4l2-ioctl.h
+@@ -193,6 +193,8 @@ struct v4l2_fh;
+  *	:ref:`VIDIOC_G_OUTPUT <vidioc_g_output>` ioctl
+  * @vidioc_s_output: pointer to the function that implements
+  *	:ref:`VIDIOC_S_OUTPUT <vidioc_g_output>` ioctl
++ * @vidioc_queryctrl: pointer to the function that implements
++ *	:ref:`VIDIOC_QUERYCTRL <vidioc_queryctrl>` ioctl
+  * @vidioc_query_ext_ctrl: pointer to the function that implements
+  *	:ref:`VIDIOC_QUERY_EXT_CTRL <vidioc_queryctrl>` ioctl
+  * @vidioc_g_ctrl: pointer to the function that implements
+@@ -459,6 +461,8 @@ struct v4l2_ioctl_ops {
+ 	int (*vidioc_s_output)(struct file *file, void *fh, unsigned int i);
+ 
+ 		/* Control handling */
++	int (*vidioc_queryctrl)(struct file *file, void *fh,
++				struct v4l2_queryctrl *a);
+ 	int (*vidioc_query_ext_ctrl)(struct file *file, void *fh,
+ 				     struct v4l2_query_ext_ctrl *a);
+ 	int (*vidioc_g_ctrl)(struct file *file, void *fh,
