@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 0163c8864bee Linux v6.14-2342-g0163c8864bee
-# Matches android-mainline 0b97ada9df2b ("ANDROID: GKI: defconfig: remove assignment to CONFIG_CRC8 promptless symbol")
+# Applies onto upstream 2a2274e90a76 Linux v6.14-2380-g2a2274e90a76
+# Matches android-mainline eaf004078cbd ("Merge 2a2274e90a76 ("Merge tag 'pmdomain-v6.15' of git://git.kernel.org/pub/scm/linux/kernel/git/ulfh/linux-pm") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
