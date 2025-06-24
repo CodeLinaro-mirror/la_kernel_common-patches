@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream e50da555ca4d Linux v6.14-3364-ge50da555ca4d
-# Matches android-mainline 53620b0fc22d ("Merge e50da555ca4d ("Merge tag 'sound-6.15-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/tiwai/sound") into android-mainline")
+# Applies onto upstream 1e1ba8d23dae Linux v6.14-3576-g1e1ba8d23dae
+# Matches android-mainline 4fa7162ffa4b ("Merge 1e1ba8d23dae ("Merge tag 'timers-clocksource-2025-03-26' of git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -47,7 +47,6 @@ UPSTREAM-blk-crypto-add-ioctls-to-create-and-prepare-hardware-wrapped-keys.patch
 FROMLIST-fscrypt-add-support-for-hardware-wrapped-keys.patch
 FROMLIST-of-irq-Export-of_irq_count-for-modules.patch
 UPSTREAM-usbnet-fix-NPE-during-rx_complete.patch
-UPSTREAM-PCI-MSI-Handle-the-NOMASK-flag-correctly-for-all-PCI-MSI-backends.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 ANDROID-binder-fold-common-setup-of-node_prio.patch
