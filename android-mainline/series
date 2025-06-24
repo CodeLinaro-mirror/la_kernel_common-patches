@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 2e3fcbcc3b0e Linux v6.14-3921-g2e3fcbcc3b0e
-# Matches android-mainline 67ecf6fd8bdd ("Revert "loop: take the file system minimum dio alignment into account"")
+# Applies onto upstream 336b4dae6dfe Linux v6.14-3978-g336b4dae6dfe
+# Matches android-mainline 611e9d9b254d ("Merge 336b4dae6dfe ("Merge tag 'iommu-updates-v6.15' of git://git.kernel.org/pub/scm/linux/kernel/git/iommu/linux") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
