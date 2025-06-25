@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream b2e7b0ffa561 Linux v6.14-6657-gb2e7b0ffa561
-# Matches android-mainline bc24ba6b96ac ("Merge b2e7b0ffa561 ("Merge tag 'erofs-for-6.15-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/xiang/erofs") into android-mainline")
+# Applies onto upstream 5c2a430e8599 Linux v6.14-7245-g5c2a430e8599
+# Matches android-mainline 570601ef6a81 ("Merge 5c2a430e8599 ("Merge tag 'ext4-for_linus-6.15-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/tytso/ext4") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
