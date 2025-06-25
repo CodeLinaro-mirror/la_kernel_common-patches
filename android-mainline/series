@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 01d5b167dc23 Linux v6.14-10819-g01d5b167dc23
-# Matches android-mainline e72b577f2b78 ("Merge 01d5b167dc23 ("Merge tag 'modules-6.15-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/modules/linux") into android-mainline")
+# Matches android-mainline 986a1e133657 ("ANDROID: gki_defconfig: drop redundant X86_X2APIC")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -51,6 +51,7 @@ FROMLIST-libbpf-Fix-implicit-memfd_create-for-bionic.patch
 FROMLIST-fscrypt-add-support-for-hardware-wrapped-keys.patch
 FROMLIST-of-irq-Export-of_irq_count-for-modules.patch
 UPSTREAM-usbnet-fix-NPE-during-rx_complete.patch
+UPSTREAM-fwctl-cxl-Fix-uuid_t-usage-in-uapi.patch
 TEMP-ANDROID-mld-temporary-workaround-to-fortify-break.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
