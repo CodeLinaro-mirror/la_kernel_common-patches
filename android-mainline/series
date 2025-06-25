@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream f4d2ef48250a Linux v6.14-13524-gf4d2ef48250a
-# Matches android-mainline 7fd9cf87b6ac ("Merge f4d2ef48250a ("Merge tag 'kbuild-v6.15' of git://git.kernel.org/pub/scm/linux/kernel/git/masahiroy/linux-kbuild") into android-mainline")
+# Matches android-mainline 0947a2039520 ("UPSTREAM: Disable SLUB_TINY for build testing")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -33,6 +33,7 @@ Revert-iommu-Get-DT-ACPI-parsing-into-the-proper-probe-path.patch
 Revert-PCI-Allow-PCI-bridges-to-go-to-D3Hot-on-all-non-x86.patch
 Revert-PCI-Rework-optional-resource-handling.patch
 Revert-PCI-Perform-reset_resource-and-build-fail-list-in-sync.patch
+Revert-kbuild-remove-EXTRA_-FLAGS-support.patch
 _____ANNOTATION-pending-upstream_____.patch
 ONHOLD-FROMLIST-dma-buf-dma-heap-Keep-track-of-the-heap-device-struct.patch
 ONHOLD-FROMLIST-dma-buf-system_heap-Add-a-system-uncached-heap-re-using-the-system-heap.patch
@@ -50,6 +51,7 @@ FROMLIST-libbpf-Fix-implicit-memfd_create-for-bionic.patch
 FROMLIST-fscrypt-add-support-for-hardware-wrapped-keys.patch
 FROMLIST-of-irq-Export-of_irq_count-for-modules.patch
 UPSTREAM-fwctl-cxl-Fix-uuid_t-usage-in-uapi.patch
+UPSTREAM-Disable-SLUB_TINY-for-build-testing.patch
 TEMP-ANDROID-mld-temporary-workaround-to-fortify-break.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
