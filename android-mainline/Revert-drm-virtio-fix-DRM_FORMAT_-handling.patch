@@ -47,7 +47,7 @@ diff --git a/drivers/gpu/drm/virtio/virtgpu_display.c b/drivers/gpu/drm/virtio/v
 diff --git a/drivers/gpu/drm/virtio/virtgpu_plane.c b/drivers/gpu/drm/virtio/virtgpu_plane.c
 --- a/drivers/gpu/drm/virtio/virtgpu_plane.c
 +++ b/drivers/gpu/drm/virtio/virtgpu_plane.c
-@@ -32,7 +32,14 @@
+@@ -34,7 +34,14 @@
  #include "virtgpu_drv.h"
  
  static const uint32_t virtio_gpu_formats[] = {
@@ -63,7 +63,7 @@ diff --git a/drivers/gpu/drm/virtio/virtgpu_plane.c b/drivers/gpu/drm/virtio/vir
  };
  
  static const uint32_t virtio_gpu_cursor_formats[] = {
-@@ -44,6 +51,32 @@ uint32_t virtio_gpu_translate_format(uint32_t drm_fourcc)
+@@ -46,6 +53,32 @@ uint32_t virtio_gpu_translate_format(uint32_t drm_fourcc)
  	uint32_t format;
  
  	switch (drm_fourcc) {
@@ -96,7 +96,7 @@ diff --git a/drivers/gpu/drm/virtio/virtgpu_plane.c b/drivers/gpu/drm/virtio/vir
  	case DRM_FORMAT_XRGB8888:
  		format = VIRTIO_GPU_FORMAT_B8G8R8X8_UNORM;
  		break;
-@@ -56,6 +89,19 @@ uint32_t virtio_gpu_translate_format(uint32_t drm_fourcc)
+@@ -58,6 +91,19 @@ uint32_t virtio_gpu_translate_format(uint32_t drm_fourcc)
  	case DRM_FORMAT_BGRA8888:
  		format = VIRTIO_GPU_FORMAT_A8R8G8B8_UNORM;
  		break;

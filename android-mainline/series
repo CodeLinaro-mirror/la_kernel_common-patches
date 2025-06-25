@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream dcf9f31c62b3 Linux v6.14-7351-gdcf9f31c62b3
-# Matches android-mainline 1064be81d694 ("Revert "ANDROID: Add padding to kunit structures exposed on the KMI"")
+# Applies onto upstream 0c86b42439b6 Linux v6.14-9352-g0c86b42439b6
+# Matches android-mainline 3769b69ae8de ("Merge 0c86b42439b6 ("Merge tag 'drm-next-2025-03-28' of https://gitlab.freedesktop.org/drm/kernel") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
