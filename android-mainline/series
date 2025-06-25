@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream dcf9f31c62b3 Linux v6.14-7351-gdcf9f31c62b3
-# Matches android-mainline 93798a23f80d ("Merge dcf9f31c62b3 ("Merge tag 'livepatching-for-6.15' of git://git.kernel.org/pub/scm/linux/kernel/git/livepatching/livepatching") into android-mainline")
+# Matches android-mainline 1064be81d694 ("Revert "ANDROID: Add padding to kunit structures exposed on the KMI"")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -28,6 +28,9 @@ Revert-media-v4l2-Remove-vidioc_s_ctrl-callback.patch
 Revert-media-v4l2-Remove-vidioc_g_ctrl-callback.patch
 Revert-media-v4l2-Remove-vidioc_queryctrl-callback.patch
 Revert-loop-take-the-file-system-minimum-dio-alignment-into-account.patch
+Revert-lsm-fix-a-missing-security_uring_allowed-prototype.patch
+Revert-io_uring-lsm-selinux-add-LSM-hooks-for-io_uring_setup.patch
+Revert-iommu-Get-DT-ACPI-parsing-into-the-proper-probe-path.patch
 _____ANNOTATION-pending-upstream_____.patch
 ONHOLD-FROMLIST-dma-buf-dma-heap-Keep-track-of-the-heap-device-struct.patch
 ONHOLD-FROMLIST-dma-buf-system_heap-Add-a-system-uncached-heap-re-using-the-system-heap.patch
@@ -187,7 +190,6 @@ REVISIT-ANDROID-Revert-Revert-tty-serial-samsung_tty-build-it-for-any-platform.p
 ANDROID-fix-kernelci-build-break-due-to-GCC-plugin-issue.patch
 NOUPSTREAM-ANDROID-Re-enable-menus-hidden-by-disabling-MEDIA_SUPPORT_FILTER.patch
 NOUPSTREAM-ANDROID-init-GKI-add-GKI_HACKS_TO_FIX.patch
-ANDROID-Add-padding-to-kunit-structures-exposed-on-the-KMI.patch
 ANDROID-GKI-CONFIG_GKI_DYNAMIC_TASK_STRUCT_SIZE-vendor-padding-hacks.patch
 ANDROID-kbuild-add-Kconfig-support-for-external-modules.patch
 ANDROID-kbuild-add-support-for-compiling-external-device-trees.patch

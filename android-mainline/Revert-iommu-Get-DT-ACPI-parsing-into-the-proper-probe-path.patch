@@ -1,0 +1,227 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Carlos Llamas <cmllamas@google.com>
+Date: Thu, 17 Apr 2025 17:56:46 +0000
+Subject: Revert "iommu: Get DT/ACPI parsing into the proper probe path"
+
+This reverts commit bcb81ac6ae3c2ef95b44e7b54c3c9522364a245c.
+
+After pulling 'iommu-updates-v6.15' tag, there is a sporadic kernel
+panic during boot while probing of the samsung_iommu driver:
+
+  Unable to handle kernel NULL pointer dereference at virtual address 0000000000000099
+  [...]
+  Call trace:
+   platform_dma_configure+0x44/0x8c (P)
+   __iommu_probe_device+0x114/0x554
+   probe_iommu_group+0x3c/0x68
+   bus_for_each_dev+0x104/0x160
+   iommu_device_register+0xe0/0x268
+   samsung_sysmmu_device_probe+0x4c0/0x66c [samsung_iommu cf09c623f6d530040890d0a27bfefd6bbb9b9f2f]
+   platform_probe+0xa0/0xe0
+   really_probe+0x104/0x354
+   __driver_probe_device+0xa0/0x130
+   driver_probe_device+0x3c/0x220
+   __driver_attach+0x118/0x1f8
+   bus_for_each_dev+0x104/0x160
+   driver_attach+0x24/0x34
+   bus_add_driver+0x148/0x26c
+   driver_register+0x68/0x104
+   __platform_driver_register+0x20/0x30
+   init_module+0x20/0xfe4 [samsung_iommu cf09c623f6d530040890d0a27bfefd6bbb9b9f2f]
+   do_one_initcall+0x114/0x3e8
+   do_init_module+0x58/0x1f0
+   load_module+0x10e8/0x1250
+
+This seems to be related to recent upstream changes from [1] for which
+several similar issues have been reported, particularly against commit
+bcb81ac6ae3c ("iommu: Get DT/ACPI parsing into the proper probe path").
+
+Reverting such commit fixes the panic, so let's temporarily remove it
+while there is a permanent fix from either upstream or the samsung_iommu
+driver.
+
+Bug: 411464795
+Cc: Tudor Ambarus <tudordana@google.com>
+Cc: Will McVicker <willmcvicker@google.com>
+Link: https://lore.kernel.org/all/cover.1740753261.git.robin.murphy@arm.com [1]
+Change-Id: Ie8bb9379eaa7e4f113b7d8d884555bd80286600e
+Signed-off-by: Carlos Llamas <cmllamas@google.com>
+---
+ drivers/acpi/arm64/dma.c        |  5 -----
+ drivers/acpi/scan.c             |  7 +++++++
+ drivers/amba/bus.c              |  3 +--
+ drivers/base/platform.c         |  3 +--
+ drivers/bus/fsl-mc/fsl-mc-bus.c |  3 +--
+ drivers/cdx/cdx.c               |  3 +--
+ drivers/iommu/iommu.c           | 18 +++---------------
+ drivers/iommu/of_iommu.c        |  7 +------
+ drivers/of/device.c             |  7 +------
+ drivers/pci/pci-driver.c        |  3 +--
+ 10 files changed, 17 insertions(+), 42 deletions(-)
+
+diff --git a/drivers/acpi/arm64/dma.c b/drivers/acpi/arm64/dma.c
+--- a/drivers/acpi/arm64/dma.c
++++ b/drivers/acpi/arm64/dma.c
+@@ -26,11 +26,6 @@ void acpi_arch_dma_setup(struct device *dev)
+ 	else
+ 		end = (1ULL << 32) - 1;
+ 
+-	if (dev->dma_range_map) {
+-		dev_dbg(dev, "dma_range_map already set\n");
+-		return;
+-	}
+-
+ 	ret = acpi_dma_get_range(dev, &map);
+ 	if (!ret && map) {
+ 		end = dma_range_map_max(map);
+diff --git a/drivers/acpi/scan.c b/drivers/acpi/scan.c
+--- a/drivers/acpi/scan.c
++++ b/drivers/acpi/scan.c
+@@ -1632,6 +1632,13 @@ static int acpi_iommu_configure_id(struct device *dev, const u32 *id_in)
+ 		err = viot_iommu_configure(dev);
+ 	mutex_unlock(&iommu_probe_device_lock);
+ 
++	/*
++	 * If we have reason to believe the IOMMU driver missed the initial
++	 * iommu_probe_device() call for dev, replay it to get things in order.
++	 */
++	if (!err && dev->bus)
++		err = iommu_probe_device(dev);
++
+ 	return err;
+ }
+ 
+diff --git a/drivers/amba/bus.c b/drivers/amba/bus.c
+--- a/drivers/amba/bus.c
++++ b/drivers/amba/bus.c
+@@ -364,8 +364,7 @@ static int amba_dma_configure(struct device *dev)
+ 		ret = acpi_dma_configure(dev, attr);
+ 	}
+ 
+-	/* @drv may not be valid when we're called from the IOMMU layer */
+-	if (!ret && dev->driver && !drv->driver_managed_dma) {
++	if (!ret && !drv->driver_managed_dma) {
+ 		ret = iommu_device_use_default_domain(dev);
+ 		if (ret)
+ 			arch_teardown_dma_ops(dev);
+diff --git a/drivers/base/platform.c b/drivers/base/platform.c
+--- a/drivers/base/platform.c
++++ b/drivers/base/platform.c
+@@ -1451,8 +1451,7 @@ static int platform_dma_configure(struct device *dev)
+ 		attr = acpi_get_dma_attr(to_acpi_device_node(fwnode));
+ 		ret = acpi_dma_configure(dev, attr);
+ 	}
+-	/* @drv may not be valid when we're called from the IOMMU layer */
+-	if (ret || !dev->driver || drv->driver_managed_dma)
++	if (ret || drv->driver_managed_dma)
+ 		return ret;
+ 
+ 	ret = iommu_device_use_default_domain(dev);
+diff --git a/drivers/bus/fsl-mc/fsl-mc-bus.c b/drivers/bus/fsl-mc/fsl-mc-bus.c
+--- a/drivers/bus/fsl-mc/fsl-mc-bus.c
++++ b/drivers/bus/fsl-mc/fsl-mc-bus.c
+@@ -153,8 +153,7 @@ static int fsl_mc_dma_configure(struct device *dev)
+ 	else
+ 		ret = acpi_dma_configure_id(dev, DEV_DMA_COHERENT, &input_id);
+ 
+-	/* @mc_drv may not be valid when we're called from the IOMMU layer */
+-	if (!ret && dev->driver && !mc_drv->driver_managed_dma) {
++	if (!ret && !mc_drv->driver_managed_dma) {
+ 		ret = iommu_device_use_default_domain(dev);
+ 		if (ret)
+ 			arch_teardown_dma_ops(dev);
+diff --git a/drivers/cdx/cdx.c b/drivers/cdx/cdx.c
+--- a/drivers/cdx/cdx.c
++++ b/drivers/cdx/cdx.c
+@@ -360,8 +360,7 @@ static int cdx_dma_configure(struct device *dev)
+ 		return ret;
+ 	}
+ 
+-	/* @cdx_drv may not be valid when we're called from the IOMMU layer */
+-	if (!ret && dev->driver && !cdx_drv->driver_managed_dma) {
++	if (!ret && !cdx_drv->driver_managed_dma) {
+ 		ret = iommu_device_use_default_domain(dev);
+ 		if (ret)
+ 			arch_teardown_dma_ops(dev);
+diff --git a/drivers/iommu/iommu.c b/drivers/iommu/iommu.c
+--- a/drivers/iommu/iommu.c
++++ b/drivers/iommu/iommu.c
+@@ -417,21 +417,9 @@ static int iommu_init_device(struct device *dev)
+ 	if (!dev_iommu_get(dev))
+ 		return -ENOMEM;
+ 	/*
+-	 * For FDT-based systems and ACPI IORT/VIOT, the common firmware parsing
+-	 * is buried in the bus dma_configure path. Properly unpicking that is
+-	 * still a big job, so for now just invoke the whole thing. The device
+-	 * already having a driver bound means dma_configure has already run and
+-	 * either found no IOMMU to wait for, or we're in its replay call right
+-	 * now, so either way there's no point calling it again.
+-	 */
+-	if (!dev->driver && dev->bus->dma_configure) {
+-		mutex_unlock(&iommu_probe_device_lock);
+-		dev->bus->dma_configure(dev);
+-		mutex_lock(&iommu_probe_device_lock);
+-	}
+-	/*
+-	 * At this point, relevant devices either now have a fwspec which will
+-	 * match ops registered with a non-NULL fwnode, or we can reasonably
++	 * For FDT-based systems and ACPI IORT/VIOT, drivers register IOMMU
++	 * instances with non-NULL fwnodes, and client devices should have been
++	 * identified with a fwspec by this point. Otherwise, we can currently
+ 	 * assume that only one of Intel, AMD, s390, PAMU or legacy SMMUv2 can
+ 	 * be present, and that any of their registered instances has suitable
+ 	 * ops for probing, and thus cheekily co-opt the same mechanism.
+diff --git a/drivers/iommu/of_iommu.c b/drivers/iommu/of_iommu.c
+--- a/drivers/iommu/of_iommu.c
++++ b/drivers/iommu/of_iommu.c
+@@ -155,12 +155,7 @@ int of_iommu_configure(struct device *dev, struct device_node *master_np,
+ 		dev_iommu_free(dev);
+ 	mutex_unlock(&iommu_probe_device_lock);
+ 
+-	/*
+-	 * If we're not on the iommu_probe_device() path (as indicated by the
+-	 * initial dev->iommu) then try to simulate it. This should no longer
+-	 * happen unless of_dma_configure() is being misused outside bus code.
+-	 */
+-	if (!err && dev->bus && !dev_iommu_present)
++	if (!err && dev->bus)
+ 		err = iommu_probe_device(dev);
+ 
+ 	if (err && err != -EPROBE_DEFER)
+diff --git a/drivers/of/device.c b/drivers/of/device.c
+--- a/drivers/of/device.c
++++ b/drivers/of/device.c
+@@ -99,11 +99,6 @@ int of_dma_configure_id(struct device *dev, struct device_node *np,
+ 	bool coherent, set_map = false;
+ 	int ret;
+ 
+-	if (dev->dma_range_map) {
+-		dev_dbg(dev, "dma_range_map already set\n");
+-		goto skip_map;
+-	}
+-
+ 	if (np == dev->of_node)
+ 		bus_np = __of_get_dma_parent(np);
+ 	else
+@@ -124,7 +119,7 @@ int of_dma_configure_id(struct device *dev, struct device_node *np,
+ 		end = dma_range_map_max(map);
+ 		set_map = true;
+ 	}
+-skip_map:
++
+ 	/*
+ 	 * If @dev is expected to be DMA-capable then the bus code that created
+ 	 * it should have initialised its dma_mask pointer by this point. For
+diff --git a/drivers/pci/pci-driver.c b/drivers/pci/pci-driver.c
+--- a/drivers/pci/pci-driver.c
++++ b/drivers/pci/pci-driver.c
+@@ -1651,8 +1651,7 @@ static int pci_dma_configure(struct device *dev)
+ 
+ 	pci_put_host_bridge_device(bridge);
+ 
+-	/* @driver may not be valid when we're called from the IOMMU layer */
+-	if (!ret && dev->driver && !driver->driver_managed_dma) {
++	if (!ret && !driver->driver_managed_dma) {
+ 		ret = iommu_device_use_default_domain(dev);
+ 		if (ret)
+ 			arch_teardown_dma_ops(dev);
