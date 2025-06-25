@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 16cd1c265776 Linux v6.14-13546-g16cd1c265776
-# Matches android-mainline df5fd39a5628 ("Merge 16cd1c265776 ("Merge tag 'timers-cleanups-2025-04-06' of git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip") into android-mainline")
+# Matches android-mainline 4c4f255cafac ("ANDROID: netfilter: rename del_timer() to timer_delete()")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch

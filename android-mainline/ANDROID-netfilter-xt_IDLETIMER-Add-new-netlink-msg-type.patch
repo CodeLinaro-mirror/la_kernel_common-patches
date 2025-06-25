@@ -262,7 +262,7 @@ diff --git a/net/netfilter/xt_IDLETIMER.c b/net/netfilter/xt_IDLETIMER.c
 +				mod_timer_pending(&timer->timer,
 +						  (timer->timer.expires - time_diff));
 +			} else {
-+				del_timer(&timer->timer);
++				timer_delete(&timer->timer);
 +				timer->timer.expires = 0;
 +				timer->active = false;
 +				timer->work_pending = true;
