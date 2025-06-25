@@ -1,0 +1,34 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Carlos Llamas <cmllamas@google.com>
+Date: Sun, 20 Apr 2025 18:25:54 +0000
+Subject: Reapply "kbuild/btf: Propagate CONFIG_WERROR to resolve_btfids"
+
+This reverts commit 74adf8062fba94daefad6f20df0332ec13d01d20.
+
+The --lto=thin tests that trigger the resolve_btfids build errors have
+been disabled so this is no longer needed. Plus it causes merge issues
+and can be reapplied later if it's needed again.
+
+Bug: 407564168
+Change-Id: Ia24bab624cdb907c34fd3cc5dcf24e8fca6bb7fa
+Signed-off-by: Carlos Llamas <cmllamas@google.com>
+---
+ scripts/link-vmlinux.sh | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/scripts/link-vmlinux.sh b/scripts/link-vmlinux.sh
+--- a/scripts/link-vmlinux.sh
++++ b/scripts/link-vmlinux.sh
+@@ -281,7 +281,11 @@ vmlinux_link vmlinux
+ # fill in BTF IDs
+ if is_enabled CONFIG_DEBUG_INFO_BTF; then
+ 	info BTFIDS vmlinux
+-	${RESOLVE_BTFIDS} vmlinux
++	RESOLVE_BTFIDS_ARGS=""
++	if is_enabled CONFIG_WERROR; then
++		RESOLVE_BTFIDS_ARGS=" --fatal_warnings "
++	fi
++	${RESOLVE_BTFIDS} ${RESOLVE_BTFIDS_ARGS} vmlinux
+ fi
+ 
+ mksysmap vmlinux System.map
