@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 01d5b167dc23 Linux v6.14-10819-g01d5b167dc23
-# Matches android-mainline 986a1e133657 ("ANDROID: gki_defconfig: drop redundant X86_X2APIC")
+# Applies onto upstream 08733088b566 Linux v6.14-11270-g08733088b566
+# Matches android-mainline 3fdac9437a53 ("Merge 08733088b566 ("Merge tag 'rust-fixes-6.15-merge' of git://git.kernel.org/pub/scm/linux/kernel/git/ojeda/linux") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
