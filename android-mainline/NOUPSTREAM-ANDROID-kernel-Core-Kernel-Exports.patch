@@ -259,7 +259,7 @@ diff --git a/kernel/pid.c b/kernel/pid.c
 diff --git a/kernel/printk/printk.c b/kernel/printk/printk.c
 --- a/kernel/printk/printk.c
 +++ b/kernel/printk/printk.c
-@@ -4601,6 +4601,7 @@ int _printk_deferred(const char *fmt, ...)
+@@ -4634,6 +4634,7 @@ int _printk_deferred(const char *fmt, ...)
  
  	return r;
  }
@@ -281,7 +281,7 @@ diff --git a/kernel/reboot.c b/kernel/reboot.c
 diff --git a/kernel/sched/core.c b/kernel/sched/core.c
 --- a/kernel/sched/core.c
 +++ b/kernel/sched/core.c
-@@ -2232,6 +2232,7 @@ void wakeup_preempt(struct rq *rq, struct task_struct *p, int flags)
+@@ -2242,6 +2242,7 @@ void wakeup_preempt(struct rq *rq, struct task_struct *p, int flags)
  	if (task_on_rq_queued(donor) && test_tsk_need_resched(rq->curr))
  		rq_clock_skip_update(rq);
  }

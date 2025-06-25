@@ -27,14 +27,14 @@ Signed-off-by: Ashay Jaiswal <quic_ashayj@quicinc.com>
 diff --git a/include/linux/sched.h b/include/linux/sched.h
 --- a/include/linux/sched.h
 +++ b/include/linux/sched.h
-@@ -327,6 +327,7 @@ extern int __must_check io_schedule_prepare(void);
+@@ -339,6 +339,7 @@ extern int __must_check io_schedule_prepare(void);
  extern void io_schedule_finish(int token);
  extern long io_schedule_timeout(long timeout);
  extern void io_schedule(void);
 +extern int select_fallback_rq(int cpu, struct task_struct *p);
  
- /**
-  * struct prev_cputime - snapshot of system and user cputime
+ /* wrapper function to trace from this header file */
+ DECLARE_TRACEPOINT(sched_set_state_tp);
 diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
 --- a/kernel/sched/sched.h
 +++ b/kernel/sched/sched.h

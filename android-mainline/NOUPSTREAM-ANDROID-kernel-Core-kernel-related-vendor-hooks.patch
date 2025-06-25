@@ -427,7 +427,7 @@ diff --git a/kernel/printk/printk.c b/kernel/printk/printk.c
  	return in_task() ? task_pid_nr(current) :
  		0x80000000 + smp_processor_id();
  }
-@@ -2798,6 +2813,12 @@ void resume_console(void)
+@@ -2816,6 +2831,12 @@ void console_resume_all(void)
   */
  static int console_cpu_notify(unsigned int cpu)
  {
