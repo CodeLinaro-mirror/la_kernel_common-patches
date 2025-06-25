@@ -1,0 +1,43 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Carlos Llamas <cmllamas@google.com>
+Date: Sun, 20 Apr 2025 12:30:06 +0000
+Subject: Revert "PCI: Allow PCI bridges to go to D3Hot on all non-x86"
+
+This reverts commit a5fb3ff632876d63ee1fc5ed3af2464240145a00.
+
+The commit causes kernel panics on Pixel 6 devices and can be reapplied
+after the root cause is identified and fixed. See bug for details.
+
+Bug: 411543655
+Change-Id: Ie394185c821c0e29c583b4db8148f66678108031
+Signed-off-by: Carlos Llamas <cmllamas@google.com>
+---
+ drivers/pci/pci.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/pci/pci.c b/drivers/pci/pci.c
+--- a/drivers/pci/pci.c
++++ b/drivers/pci/pci.c
+@@ -3031,7 +3031,7 @@ static const struct dmi_system_id bridge_d3_blacklist[] = {
+  * @bridge: Bridge to check
+  *
+  * This function checks if it is possible to move the bridge to D3.
+- * Currently we only allow D3 for some PCIe ports and for Thunderbolt.
++ * Currently we only allow D3 for recent enough PCIe ports and Thunderbolt.
+  */
+ bool pci_bridge_d3_possible(struct pci_dev *bridge)
+ {
+@@ -3075,10 +3075,10 @@ bool pci_bridge_d3_possible(struct pci_dev *bridge)
+ 			return false;
+ 
+ 		/*
+-		 * Out of caution, we only allow PCIe ports from 2015 or newer
+-		 * into D3 on x86.
++		 * It should be safe to put PCIe ports from 2015 or newer
++		 * to D3.
+ 		 */
+-		if (!IS_ENABLED(CONFIG_X86) || dmi_get_bios_year() >= 2015)
++		if (dmi_get_bios_year() >= 2015)
+ 			return true;
+ 		break;
+ 	}

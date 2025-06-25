@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 7d06015d936c Linux v6.14-9584-g7d06015d936c
-# Matches android-mainline 32fe1d18439d ("Merge 7d06015d936c ("Merge tag 'pci-v6.15-changes' of git://git.kernel.org/pub/scm/linux/kernel/git/pci/pci") into android-mainline")
+# Matches android-mainline 27dbff2f7391 ("Revert "PCI: Perform reset_resource() and build fail list in sync"")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -31,6 +31,9 @@ Revert-loop-take-the-file-system-minimum-dio-alignment-into-account.patch
 Revert-lsm-fix-a-missing-security_uring_allowed-prototype.patch
 Revert-io_uring-lsm-selinux-add-LSM-hooks-for-io_uring_setup.patch
 Revert-iommu-Get-DT-ACPI-parsing-into-the-proper-probe-path.patch
+Revert-PCI-Allow-PCI-bridges-to-go-to-D3Hot-on-all-non-x86.patch
+Revert-PCI-Rework-optional-resource-handling.patch
+Revert-PCI-Perform-reset_resource-and-build-fail-list-in-sync.patch
 _____ANNOTATION-pending-upstream_____.patch
 ONHOLD-FROMLIST-dma-buf-dma-heap-Keep-track-of-the-heap-device-struct.patch
 ONHOLD-FROMLIST-dma-buf-system_heap-Add-a-system-uncached-heap-re-using-the-system-heap.patch
