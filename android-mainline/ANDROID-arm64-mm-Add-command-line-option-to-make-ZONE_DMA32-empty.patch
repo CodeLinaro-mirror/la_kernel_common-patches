@@ -86,7 +86,7 @@ diff --git a/arch/arm64/mm/init.c b/arch/arm64/mm/init.c
  /*
   * To make optimal use of block mappings when laying out the linear
   * mapping, round down the base of physical memory to a size that can
-@@ -144,9 +150,11 @@ static void __init zone_sizes_init(void)
+@@ -142,9 +148,11 @@ static void __init zone_sizes_init(void)
  	max_zone_pfns[ZONE_DMA] = PFN_DOWN(arm64_dma_phys_limit);
  #endif
  #ifdef CONFIG_ZONE_DMA32
@@ -101,7 +101,7 @@ diff --git a/arch/arm64/mm/init.c b/arch/arm64/mm/init.c
  #endif
  	if (!arm64_dma_phys_limit)
  		arm64_dma_phys_limit = PHYS_MASK + 1;
-@@ -155,6 +163,18 @@ static void __init zone_sizes_init(void)
+@@ -153,6 +161,18 @@ static void __init zone_sizes_init(void)
  	free_area_init(max_zone_pfns);
  }
  

@@ -48,7 +48,7 @@ diff --git a/fs/fuse/dev.c b/fs/fuse/dev.c
  #include <linux/pagemap.h>
  #include <linux/file.h>
  #include <linux/slab.h>
-@@ -2068,6 +2069,14 @@ static ssize_t fuse_dev_do_write(struct fuse_dev *fud,
+@@ -2181,6 +2182,14 @@ static ssize_t fuse_dev_do_write(struct fuse_dev *fud,
  		err = fuse_copy_out_args(cs, req->args, nbytes);
  	fuse_copy_finish(cs);
  
@@ -151,7 +151,7 @@ diff --git a/fs/fuse/file.c b/fs/fuse/file.c
 diff --git a/fs/fuse/fuse_i.h b/fs/fuse/fuse_i.h
 --- a/fs/fuse/fuse_i.h
 +++ b/fs/fuse/fuse_i.h
-@@ -136,6 +136,9 @@ struct fuse_inode {
+@@ -156,6 +156,9 @@ struct fuse_inode {
  			/** Number of files/maps using page cache */
  			int iocachectr;
  
@@ -161,7 +161,7 @@ diff --git a/fs/fuse/fuse_i.h b/fs/fuse/fuse_i.h
  			/* Waitq for writepage completion */
  			wait_queue_head_t page_waitq;
  
-@@ -261,7 +264,7 @@ struct fuse_file {
+@@ -281,7 +284,7 @@ struct fuse_file {
  	wait_queue_head_t poll_wait;
  
  	/** Does file hold a fi->iocachectr refcount? */
@@ -170,7 +170,7 @@ diff --git a/fs/fuse/fuse_i.h b/fs/fuse/fuse_i.h
  
  #ifdef CONFIG_FUSE_PASSTHROUGH
  	/** Reference to backing file in passthrough mode */
-@@ -313,8 +316,12 @@ struct fuse_args {
+@@ -333,8 +336,12 @@ struct fuse_args {
  	struct fuse_in_arg in_args[4];
  	struct fuse_arg out_args[2];
  	void (*end)(struct fuse_mount *fm, struct fuse_args *args, int error);
@@ -186,7 +186,7 @@ diff --git a/fs/fuse/fuse_i.h b/fs/fuse/fuse_i.h
 diff --git a/fs/fuse/inode.c b/fs/fuse/inode.c
 --- a/fs/fuse/inode.c
 +++ b/fs/fuse/inode.c
-@@ -187,6 +187,7 @@ static void fuse_evict_inode(struct inode *inode)
+@@ -190,6 +190,7 @@ static void fuse_evict_inode(struct inode *inode)
  	}
  	if (S_ISREG(inode->i_mode) && !fuse_is_bad(inode)) {
  		WARN_ON(fi->iocachectr != 0);
@@ -194,7 +194,7 @@ diff --git a/fs/fuse/inode.c b/fs/fuse/inode.c
  		WARN_ON(!list_empty(&fi->write_files));
  		WARN_ON(!list_empty(&fi->queued_writes));
  	}
-@@ -1368,16 +1369,11 @@ static void process_init_reply(struct fuse_mount *fm, struct fuse_args *args,
+@@ -1411,16 +1412,11 @@ static void process_init_reply(struct fuse_mount *fm, struct fuse_args *args,
  			 * on a stacked fs (e.g. overlayfs) themselves and with
  			 * max_stack_depth == 1, FUSE fs can be stacked as the
  			 * underlying fs of a stacked fs (e.g. overlayfs).
@@ -212,7 +212,7 @@ diff --git a/fs/fuse/inode.c b/fs/fuse/inode.c
  				fc->passthrough = 1;
  				fc->max_stack_depth = arg->max_stack_depth;
  				fm->sb->s_stack_depth = arg->max_stack_depth;
-@@ -2141,6 +2137,34 @@ static void fuse_fs_cleanup(void)
+@@ -2190,6 +2186,34 @@ static void fuse_fs_cleanup(void)
  
  static struct kobject *fuse_kobj;
  
@@ -247,7 +247,7 @@ diff --git a/fs/fuse/inode.c b/fs/fuse/inode.c
  static int fuse_sysfs_init(void)
  {
  	int err;
-@@ -2155,8 +2179,13 @@ static int fuse_sysfs_init(void)
+@@ -2204,8 +2228,13 @@ static int fuse_sysfs_init(void)
  	if (err)
  		goto out_fuse_unregister;
  
@@ -261,7 +261,7 @@ diff --git a/fs/fuse/inode.c b/fs/fuse/inode.c
   out_fuse_unregister:
  	kobject_put(fuse_kobj);
   out_err:
-@@ -2165,6 +2194,7 @@ static int fuse_sysfs_init(void)
+@@ -2214,6 +2243,7 @@ static int fuse_sysfs_init(void)
  
  static void fuse_sysfs_cleanup(void)
  {
@@ -537,7 +537,7 @@ diff --git a/include/linux/dcache.h b/include/linux/dcache.h
 diff --git a/include/uapi/linux/fuse.h b/include/uapi/linux/fuse.h
 --- a/include/uapi/linux/fuse.h
 +++ b/include/uapi/linux/fuse.h
-@@ -649,6 +649,7 @@ enum fuse_opcode {
+@@ -654,6 +654,7 @@ enum fuse_opcode {
  	FUSE_SYNCFS		= 50,
  	FUSE_TMPFILE		= 51,
  	FUSE_STATX		= 52,

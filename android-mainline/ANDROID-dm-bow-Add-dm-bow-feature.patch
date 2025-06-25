@@ -121,7 +121,7 @@ new file mode 100644
 diff --git a/drivers/md/Kconfig b/drivers/md/Kconfig
 --- a/drivers/md/Kconfig
 +++ b/drivers/md/Kconfig
-@@ -656,6 +656,32 @@ config DM_AUDIT
+@@ -657,6 +657,32 @@ config DM_AUDIT
  	  Enables audit logging of several security relevant events in the
  	  particular device-mapper targets, especially the integrity target.
  

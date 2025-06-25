@@ -20,7 +20,7 @@ Signed-off-by: Matthias Maennich <maennich@google.com>
 diff --git a/fs/proc/page.c b/fs/proc/page.c
 --- a/fs/proc/page.c
 +++ b/fs/proc/page.c
-@@ -182,6 +182,7 @@ u64 stable_page_flags(const struct page *page)
+@@ -187,6 +187,7 @@ u64 stable_page_flags(const struct page *page)
  #endif
  
  	u |= kpf_copy_bit(k, KPF_LOCKED,	PG_locked);
@@ -57,7 +57,7 @@ diff --git a/include/linux/page-flags.h b/include/linux/page-flags.h
  	PG_large_rmappable = PG_workingset, /* anon or file-backed */
  	PG_partially_mapped = PG_reclaim, /* was identified to be partially mapped */
  };
-@@ -509,6 +512,7 @@ static inline int TestClearPage##uname(struct page *page) { return 0; }
+@@ -546,6 +549,7 @@ static inline int TestClearPage##uname(struct page *page) { return 0; }
  
  __PAGEFLAG(Locked, locked, PF_NO_TAIL)
  FOLIO_FLAG(waiters, FOLIO_HEAD_PAGE)

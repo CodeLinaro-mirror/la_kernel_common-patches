@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 08733088b566 Linux v6.14-11270-g08733088b566
-# Matches android-mainline 054eca2ceb6a ("Revert "ANDROID: mm: cma: retry allocations in cma_alloc"")
+# Applies onto upstream 758e4c86a159 Linux v6.14-13483-g758e4c86a159
+# Matches android-mainline 8a504fbd272a ("Merge 758e4c86a159 ("Merge tag 'drm-next-2025-04-05' of https://gitlab.freedesktop.org/drm/kernel") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -50,7 +50,6 @@ FROMLIST-setlocalversion-use-objtree-include-config-auto.conf.patch
 FROMLIST-libbpf-Fix-implicit-memfd_create-for-bionic.patch
 FROMLIST-fscrypt-add-support-for-hardware-wrapped-keys.patch
 FROMLIST-of-irq-Export-of_irq_count-for-modules.patch
-UPSTREAM-usbnet-fix-NPE-during-rx_complete.patch
 UPSTREAM-fwctl-cxl-Fix-uuid_t-usage-in-uapi.patch
 TEMP-ANDROID-mld-temporary-workaround-to-fortify-break.patch
 _____ANNOTATION-binder-changes_____.patch

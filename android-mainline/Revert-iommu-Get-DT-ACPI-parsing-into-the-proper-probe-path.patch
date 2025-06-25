@@ -146,7 +146,7 @@ diff --git a/drivers/cdx/cdx.c b/drivers/cdx/cdx.c
 diff --git a/drivers/iommu/iommu.c b/drivers/iommu/iommu.c
 --- a/drivers/iommu/iommu.c
 +++ b/drivers/iommu/iommu.c
-@@ -417,21 +417,9 @@ static int iommu_init_device(struct device *dev)
+@@ -418,21 +418,9 @@ static int iommu_init_device(struct device *dev)
  	if (!dev_iommu_get(dev))
  		return -ENOMEM;
  	/*

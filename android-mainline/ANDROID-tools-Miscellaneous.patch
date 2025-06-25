@@ -870,7 +870,7 @@ diff --git a/tools/testing/selftests/net/psock_tpacket.c b/tools/testing/selftes
 diff --git a/tools/testing/selftests/rtc/rtctest.c b/tools/testing/selftests/rtc/rtctest.c
 --- a/tools/testing/selftests/rtc/rtctest.c
 +++ b/tools/testing/selftests/rtc/rtctest.c
-@@ -146,6 +146,7 @@ TEST_F_TIMEOUT(rtc, date_read_loop, READ_LOOP_DURATION_SEC + 2) {
+@@ -151,6 +151,7 @@ TEST_F_TIMEOUT(rtc, date_read_loop, READ_LOOP_DURATION_SEC + 2) {
  	TH_LOG("Performed %ld RTC time reads.", iter_count);
  }
  
@@ -878,7 +878,7 @@ diff --git a/tools/testing/selftests/rtc/rtctest.c b/tools/testing/selftests/rtc
  TEST_F_TIMEOUT(rtc, uie_read, NUM_UIE + 2) {
  	int i, rc, irq = 0;
  	unsigned long data;
-@@ -473,6 +474,7 @@ TEST_F_TIMEOUT(rtc, alarm_wkalm_set_minute, 65) {
+@@ -482,6 +483,7 @@ TEST_F_TIMEOUT(rtc, alarm_wkalm_set_minute, 65) {
  	new = timegm((struct tm *)&tm);
  	ASSERT_EQ(new, secs);
  }

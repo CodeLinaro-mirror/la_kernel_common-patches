@@ -21,7 +21,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 diff --git a/drivers/tty/serial/Kconfig b/drivers/tty/serial/Kconfig
 --- a/drivers/tty/serial/Kconfig
 +++ b/drivers/tty/serial/Kconfig
-@@ -238,7 +238,6 @@ config SERIAL_CLPS711X_CONSOLE
+@@ -219,7 +219,6 @@ config SERIAL_CLPS711X_CONSOLE
  
  config SERIAL_SAMSUNG
  	tristate "Samsung SoC serial support"
