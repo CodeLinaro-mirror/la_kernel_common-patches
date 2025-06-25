@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 758e4c86a159 Linux v6.14-13483-g758e4c86a159
-# Matches android-mainline ad93804b49e7 ("Reapply "kbuild/btf: Propagate CONFIG_WERROR to resolve_btfids"")
+# Applies onto upstream f4d2ef48250a Linux v6.14-13524-gf4d2ef48250a
+# Matches android-mainline 7fd9cf87b6ac ("Merge f4d2ef48250a ("Merge tag 'kbuild-v6.15' of git://git.kernel.org/pub/scm/linux/kernel/git/masahiroy/linux-kbuild") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -22,7 +22,6 @@ ANDROID-Revert-HID-do-not-assume-HAT-Switch-logical-max-8.patch
 Revert-fib-rules-no-longer-hold-RTNL-in-fib_nl_dumprule.patch
 ANDROID-Revert-neighbour-fix-neigh_dump_info-return-value.patch
 Revert-mm-remove-PG_error.patch
-Revert-kbuild-btf-Propagate-CONFIG_WERROR-to-resolve_btfids.patch
 Revert-selinux-add-permission-checks-for-loading-other-kinds-of-kernel-files.patch
 Revert-media-v4l2-Remove-vidioc_s_ctrl-callback.patch
 Revert-media-v4l2-Remove-vidioc_g_ctrl-callback.patch
@@ -34,7 +33,6 @@ Revert-iommu-Get-DT-ACPI-parsing-into-the-proper-probe-path.patch
 Revert-PCI-Allow-PCI-bridges-to-go-to-D3Hot-on-all-non-x86.patch
 Revert-PCI-Rework-optional-resource-handling.patch
 Revert-PCI-Perform-reset_resource-and-build-fail-list-in-sync.patch
-Reapply-kbuild-btf-Propagate-CONFIG_WERROR-to-resolve_btfids.patch
 _____ANNOTATION-pending-upstream_____.patch
 ONHOLD-FROMLIST-dma-buf-dma-heap-Keep-track-of-the-heap-device-struct.patch
 ONHOLD-FROMLIST-dma-buf-system_heap-Add-a-system-uncached-heap-re-using-the-system-heap.patch
