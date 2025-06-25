@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 16cd1c265776 Linux v6.14-13546-g16cd1c265776
-# Matches android-mainline 4c4f255cafac ("ANDROID: netfilter: rename del_timer() to timer_delete()")
+# Applies onto upstream 0af2f6be1b42 Linux v6.15-rc1
+# Matches android-mainline 8a484e7b75d9 ("Merge v6.15-rc1 into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -51,7 +51,6 @@ FROMLIST-libbpf-Fix-implicit-memfd_create-for-bionic.patch
 FROMLIST-fscrypt-add-support-for-hardware-wrapped-keys.patch
 FROMLIST-of-irq-Export-of_irq_count-for-modules.patch
 UPSTREAM-fwctl-cxl-Fix-uuid_t-usage-in-uapi.patch
-UPSTREAM-Disable-SLUB_TINY-for-build-testing.patch
 TEMP-ANDROID-mld-temporary-workaround-to-fortify-break.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
