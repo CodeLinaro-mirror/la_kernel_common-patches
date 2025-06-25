@@ -532,7 +532,7 @@ diff --git a/kernel/softirq.c b/kernel/softirq.c
  
  #ifdef CONFIG_RT_SOFTIRQ_AWARE_SCHED
  /*
-@@ -759,6 +762,7 @@ void raise_softirq(unsigned int nr)
+@@ -777,6 +780,7 @@ void raise_softirq(unsigned int nr)
  	raise_softirq_irqoff(nr);
  	local_irq_restore(flags);
  }

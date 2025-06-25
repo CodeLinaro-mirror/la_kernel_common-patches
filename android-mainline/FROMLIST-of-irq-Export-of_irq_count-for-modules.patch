@@ -18,7 +18,7 @@ Acked-by: Rob Herring (Arm) <robh@kernel.org>
 diff --git a/drivers/of/irq.c b/drivers/of/irq.c
 --- a/drivers/of/irq.c
 +++ b/drivers/of/irq.c
-@@ -510,6 +510,7 @@ int of_irq_count(struct device_node *dev)
+@@ -519,6 +519,7 @@ int of_irq_count(struct device_node *dev)
  
  	return nr;
  }

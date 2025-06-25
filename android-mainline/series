@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 7d06015d936c Linux v6.14-9584-g7d06015d936c
-# Matches android-mainline 27dbff2f7391 ("Revert "PCI: Perform reset_resource() and build fail list in sync"")
+# Applies onto upstream 01d5b167dc23 Linux v6.14-10819-g01d5b167dc23
+# Matches android-mainline e72b577f2b78 ("Merge 01d5b167dc23 ("Merge tag 'modules-6.15-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/modules/linux") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch

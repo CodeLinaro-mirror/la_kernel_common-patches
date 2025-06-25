@@ -80,7 +80,7 @@ diff --git a/io_uring/io_uring.c b/io_uring/io_uring.c
 diff --git a/security/security.c b/security/security.c
 --- a/security/security.c
 +++ b/security/security.c
-@@ -5998,18 +5998,6 @@ int security_uring_cmd(struct io_uring_cmd *ioucmd)
+@@ -6001,18 +6001,6 @@ int security_uring_cmd(struct io_uring_cmd *ioucmd)
  {
  	return call_int_hook(uring_cmd, ioucmd);
  }
