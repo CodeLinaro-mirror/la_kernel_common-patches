@@ -139,7 +139,7 @@ new file mode 100644
 diff --git a/mm/util.c b/mm/util.c
 --- a/mm/util.c
 +++ b/mm/util.c
-@@ -32,6 +32,10 @@
+@@ -33,6 +33,10 @@
  #include "internal.h"
  #include "swap.h"
  
@@ -150,7 +150,7 @@ diff --git a/mm/util.c b/mm/util.c
  /**
   * kfree_const - conditionally free memory
   * @x: pointer to the memory
-@@ -582,6 +586,7 @@ unsigned long vm_mmap_pgoff(struct file *file, unsigned long addr,
+@@ -583,6 +587,7 @@ unsigned long vm_mmap_pgoff(struct file *file, unsigned long addr,
  		if (populate)
  			mm_populate(ret, populate);
  	}
