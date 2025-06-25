@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 08733088b566 Linux v6.14-11270-g08733088b566
-# Matches android-mainline 3fdac9437a53 ("Merge 08733088b566 ("Merge tag 'rust-fixes-6.15-merge' of git://git.kernel.org/pub/scm/linux/kernel/git/ojeda/linux") into android-mainline")
+# Matches android-mainline 054eca2ceb6a ("Revert "ANDROID: mm: cma: retry allocations in cma_alloc"")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -91,7 +91,6 @@ ANDROID-cpufreq-track-per-task-time-in-state.patch
 ANDROID-cpufreq-create-dummy-cpufreq-driver.patch
 _____ANNOTATION-mm-memory-management-changes_____.patch
 NOUPSTREAM-ANDROID-GKI-Don-t-compact-data-structures-when-CONFIG_ZSMALLOC-n.patch
-ANDROID-mm-cma-retry-allocations-in-cma_alloc.patch
 ANDROID-mm-lru_cache_disable-skips-lru-cache-drainnig.patch
 ANDROID-arm64-mm-Add-command-line-option-to-make-ZONE_DMA32-empty.patch
 _____ANNOTATION-security-changes_____.patch
