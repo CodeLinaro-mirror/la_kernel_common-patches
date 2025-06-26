@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 9c32cda43eb7 Linux v6.15-rc3
-# Matches android-mainline 41cffbaf9db7 ("Merge v6.15-rc3 into android-mainline")
+# Matches android-mainline b100c090ca79 ("Revert "eventpoll: Set epoll timeout if it's in the future"")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -30,6 +30,7 @@ Revert-PCI-Allow-PCI-bridges-to-go-to-D3Hot-on-all-non-x86.patch
 Revert-PCI-Rework-optional-resource-handling.patch
 Revert-PCI-Perform-reset_resource-and-build-fail-list-in-sync.patch
 Revert-kbuild-remove-EXTRA_-FLAGS-support.patch
+Revert-eventpoll-Set-epoll-timeout-if-it-s-in-the-future.patch
 _____ANNOTATION-pending-upstream_____.patch
 ONHOLD-FROMLIST-dma-buf-dma-heap-Keep-track-of-the-heap-device-struct.patch
 ONHOLD-FROMLIST-dma-buf-system_heap-Add-a-system-uncached-heap-re-using-the-system-heap.patch
@@ -46,6 +47,7 @@ FROMLIST-setlocalversion-use-objtree-include-config-auto.conf.patch
 FROMLIST-libbpf-Fix-implicit-memfd_create-for-bionic.patch
 FROMLIST-fscrypt-add-support-for-hardware-wrapped-keys.patch
 FROMLIST-of-irq-Export-of_irq_count-for-modules.patch
+UPSTREAM-XFS-fix-zoned-gc-threshold-math-for-32-bit-arches.patch
 TEMP-ANDROID-mld-temporary-workaround-to-fortify-break.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
@@ -206,5 +208,5 @@ TODO-usb-gadget-f_fs-Move-MAX_ALT_SETTINGS-to-correct-place.patch
 TODO-ANDROID-dma-buf-dma-heap-Fix-incorrect-merge-conflict-resolution.patch
 TODO-scsi-ufshch-Wait-for-status-to-be-removed.patch
 TODO-ANDROID-scripts-Makefile.modinst-Fix-merge-resolution-issue.patch
-_____ANNOTATION-remove-ANNOTATIONS-file_____.patch
 TODO-Revert-this-in-android-mainline.patch
+_____ANNOTATION-remove-ANNOTATIONS-file_____.patch
