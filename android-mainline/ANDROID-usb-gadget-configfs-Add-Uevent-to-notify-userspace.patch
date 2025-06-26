@@ -612,7 +612,7 @@ diff --git a/drivers/usb/gadget/composite.c b/drivers/usb/gadget/composite.c
  		break;
  	case USB_REQ_GET_CONFIGURATION:
  		if (ctrl->bRequestType != USB_DIR_IN)
-@@ -2310,6 +2315,8 @@ static void __composite_disconnect(struct usb_gadget *gadget)
+@@ -2312,6 +2317,8 @@ static void __composite_disconnect(struct usb_gadget *gadget)
  	struct usb_composite_dev	*cdev = get_gadget_data(gadget);
  	unsigned long			flags;
  

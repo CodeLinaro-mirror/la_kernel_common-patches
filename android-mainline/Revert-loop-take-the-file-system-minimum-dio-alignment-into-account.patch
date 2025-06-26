@@ -101,8 +101,8 @@ diff --git a/drivers/block/loop.c b/drivers/block/loop.c
 -	lo->lo_min_dio_size = loop_query_min_dio_size(lo);
  }
  
- static int loop_check_backing_file(struct file *file)
-@@ -923,11 +914,12 @@ loop_set_status_from_info(struct loop_device *lo,
+ /*
+@@ -908,11 +899,12 @@ loop_set_status_from_info(struct loop_device *lo,
  	return 0;
  }
  
@@ -119,7 +119,7 @@ diff --git a/drivers/block/loop.c b/drivers/block/loop.c
  	return SECTOR_SIZE;
  }
  
-@@ -945,7 +937,7 @@ static void loop_update_limits(struct loop_device *lo, struct queue_limits *lim,
+@@ -930,7 +922,7 @@ static void loop_update_limits(struct loop_device *lo, struct queue_limits *lim,
  		backing_bdev = inode->i_sb->s_bdev;
  
  	if (!bsize)

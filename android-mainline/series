@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 82f2b0b97b36 Linux v6.15-rc6
-# Matches android-mainline 2afb3c2e0705 ("ANDROID: GKI: Add reservation and use macros for non-LTS backports")
+# Applies onto upstream 9c69f8884904 Linux v6.15-rc5-136-g9c69f8884904
+# Matches android-mainline 3e7d3b38335e ("Merge 9c69f8884904 ("Merge tag 'bcachefs-2025-05-08' of git://evilpiepirate.org/bcachefs") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -30,7 +30,6 @@ Revert-PCI-Rework-optional-resource-handling.patch
 Revert-PCI-Perform-reset_resource-and-build-fail-list-in-sync.patch
 Revert-kbuild-remove-EXTRA_-FLAGS-support.patch
 Revert-eventpoll-Set-epoll-timeout-if-it-s-in-the-future.patch
-Revert-loop-Add-sanity-check-for-read-write_iter.patch
 _____ANNOTATION-pending-upstream_____.patch
 ONHOLD-FROMLIST-dma-buf-dma-heap-Keep-track-of-the-heap-device-struct.patch
 ONHOLD-FROMLIST-dma-buf-system_heap-Add-a-system-uncached-heap-re-using-the-system-heap.patch
@@ -210,3 +209,4 @@ TODO-scsi-ufshch-Wait-for-status-to-be-removed.patch
 TODO-ANDROID-scripts-Makefile.modinst-Fix-merge-resolution-issue.patch
 TODO-Revert-this-in-android-mainline.patch
 _____ANNOTATION-remove-ANNOTATIONS-file_____.patch
+FIXME-Crazy-diff.patch
