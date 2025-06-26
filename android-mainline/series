@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream b4432656b36e Linux v6.15-rc4
-# Matches android-mainline 2d6755fcd4ba ("Merge tag 'v6.15-rc4' into android-mainline")
+# Matches android-mainline e20c2e5ba70a ("Reapply "ANDROID: mm: cma: introduce __cma_alloc API"")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -88,6 +88,7 @@ _____ANNOTATION-mm-memory-management-changes_____.patch
 NOUPSTREAM-ANDROID-GKI-Don-t-compact-data-structures-when-CONFIG_ZSMALLOC-n.patch
 ANDROID-mm-lru_cache_disable-skips-lru-cache-drainnig.patch
 ANDROID-arm64-mm-Add-command-line-option-to-make-ZONE_DMA32-empty.patch
+ANDROID-mm-cma-retry-allocations-in-cma_alloc.patch
 _____ANNOTATION-security-changes_____.patch
 ANDROID-selinux-modify-RTM_GETLINK-permission.patch
 ANDROID-selinux-modify-RTM_GETNEIGH-TBL.patch
