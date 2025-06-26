@@ -30,11 +30,11 @@ Change-Id: I77038cc251c819c3ed22a9cb8843b185416b6727
 (cherry picked from commit d2eb8b0028ecf947ba2fe64bb7a46b6284e0fa99)
 Signed-off-by: Jaskaran Singh <quic_jasksing@quicinc.com>
 ---
- drivers/android/Kconfig        |  34 ++++++++
- include/linux/android_kabi.h   | 154 +++++++++++++++++++++++++++++++++
- include/linux/android_vendor.h |  15 ++++
+ drivers/android/Kconfig        |  34 +++++++
+ include/linux/android_kabi.h   | 168 +++++++++++++++++++++++++++++++++
+ include/linux/android_vendor.h |  15 +++
  init/init_task.c               |   2 +
- 4 files changed, 205 insertions(+)
+ 4 files changed, 219 insertions(+)
  create mode 100644 include/linux/android_kabi.h
 
 diff --git a/drivers/android/Kconfig b/drivers/android/Kconfig
@@ -84,7 +84,7 @@ diff --git a/include/linux/android_kabi.h b/include/linux/android_kabi.h
 new file mode 100644
 --- /dev/null
 +++ b/include/linux/android_kabi.h
-@@ -0,0 +1,154 @@
+@@ -0,0 +1,168 @@
 +/* SPDX-License-Identifier: GPL-2.0-only */
 +/*
 + * android_kabi.h - Android kernel abi abstraction header
@@ -166,12 +166,18 @@ new file mode 100644
 +
 +/*
 + * ANDROID_KABI_RESERVE
-+ *   Reserve some "padding" in a structure for potential future use.
++ *   Reserve some "padding" in a structure for use by LTS backports.
 + *   This normally placed at the end of a structure.
 + *   number: the "number" of the padding variable in the structure.  Start with
 + *   1 and go up.
++ *
++ *
++ * ANDROID_BACKPORT_RESERVE
++ *   Similar to ANDROID_KABI_RESERVE, but this is for planned feature backports
++ *   (not for LTS).
 + */
-+#define ANDROID_KABI_RESERVE(number)	u64 __kabi_reserved##number
++#define ANDROID_KABI_RESERVE(number)		u64 __kabi_reserved##number
++#define ANDROID_BACKPORT_RESERVE(number)	u64 __kabi_reserved_backport##number
 +
 +/*
 + * Macros to use _after_ the ABI is frozen
@@ -237,6 +243,14 @@ new file mode 100644
 +#define ANDROID_KABI_USE2(number, _new1, _new2) \
 +	_ANDROID_KABI_REPLACE(ANDROID_KABI_RESERVE(number), struct{ _new1; _new2; })
 +
++/*
++ * ANDROID_BACKPORT_USE(number, _new)
++ *   Use a previous padding entry that was defined with ANDROID_BACKPORT_RESERVE
++ *   number: the previous "number" of the padding variable
++ *   _new: the variable to use now instead of the padding variable
++ */
++#define ANDROID_BACKPORT_USE(number, _new) \
++	_ANDROID_KABI_REPLACE(ANDROID_BACKPORT_RESERVE(number), _new)
 +
 +#endif /* _ANDROID_KABI_H */
 diff --git a/include/linux/android_vendor.h b/include/linux/android_vendor.h
