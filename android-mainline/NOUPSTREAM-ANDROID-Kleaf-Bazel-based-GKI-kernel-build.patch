@@ -23,11 +23,11 @@ Signed-off-by: Matthias Maennich <maennich@google.com>
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  .bazelignore |    1 +
- BUILD.bazel  | 3063 ++++++++++++++++++++++++++++++++++++++++++++++++++
+ BUILD.bazel  | 3081 ++++++++++++++++++++++++++++++++++++++++++++++++++
  Makefile     |    4 +
  abi.bzl      |  155 +++
- modules.bzl  |  210 ++++
- 5 files changed, 3433 insertions(+)
+ modules.bzl  |  211 ++++
+ 5 files changed, 3452 insertions(+)
  create mode 100644 .bazelignore
  create mode 100644 BUILD.bazel
  create mode 100644 abi.bzl
@@ -43,7 +43,7 @@ diff --git a/BUILD.bazel b/BUILD.bazel
 new file mode 100644
 --- /dev/null
 +++ b/BUILD.bazel
-@@ -0,0 +1,3063 @@
+@@ -0,0 +1,3081 @@
 +# SPDX-License-Identifier: GPL-2.0
 +# Copyright (C) 2021 The Android Open Source Project
 +
@@ -111,6 +111,12 @@ new file mode 100644
 +_GKI_X86_64_BOOT_IMAGE_SIZES = {
 +    "": "67108864",
 +}
++
++# Extra generated headers below $OUT_DIR for external modules.
++_GENERATED_HEADERS_FOR_MODULE = [
++    "security/selinux/flask.h",
++    "security/selinux/av_permissions.h",
++]
 +
 +checkpatch(
 +    name = "checkpatch",
@@ -252,6 +258,7 @@ new file mode 100644
 +        ":test_mappings_zip",
 +        ":tests_zip_arm64",
 +    ],
++    generated_headers_for_module = _GENERATED_HEADERS_FOR_MODULE,
 +    gki_boot_img_sizes = _GKI_AARCH64_BOOT_IMAGE_SIZES,
 +    gki_system_dlkm_modules = ":gki_system_dlkm_modules_arm64",
 +    kcflags = COMMON_KCFLAGS,
@@ -286,6 +293,7 @@ new file mode 100644
 +        ":test_mappings_zip",
 +        ":tests_zip_arm64",
 +    ],
++    generated_headers_for_module = _GENERATED_HEADERS_FOR_MODULE,
 +    gki_boot_img_sizes = _GKI_AARCH64_BOOT_IMAGE_SIZES,
 +    gki_system_dlkm_modules = ":gki_system_dlkm_modules_arm64",
 +    kcflags = COMMON_KCFLAGS,
@@ -326,6 +334,7 @@ new file mode 100644
 +        ":test_mappings_zip",
 +        ":tests_zip_x86_64",
 +    ],
++    generated_headers_for_module = _GENERATED_HEADERS_FOR_MODULE,
 +    gki_boot_img_sizes = _GKI_X86_64_BOOT_IMAGE_SIZES,
 +    gki_system_dlkm_modules = ":gki_system_dlkm_modules_x86_64",
 +    kcflags = COMMON_KCFLAGS,
@@ -933,6 +942,7 @@ new file mode 100644
 +        ":kernel_aarch64",
 +        ":kernel_aarch64_modules",
 +        ":kernel_aarch64_additional_artifacts",
++        ":tests_zip_arm64",
 +    ],
 +    strip_prefix = strip_prefix.files_only(),
 +    visibility = ["//visibility:private"],
@@ -1547,10 +1557,14 @@ new file mode 100644
 +ddk_headers(
 +    name = "all_headers_allowlist_aarch64",
 +    hdrs = [
++        "drivers/extcon/extcon.h",
++        "drivers/pci/controller/dwc/pcie-designware.h",
++        "drivers/pci/pci.h",
 +        "drivers/thermal/thermal_core.h",
 +        "drivers/thermal/thermal_debugfs.h",
 +        "drivers/thermal/thermal_netlink.h",
 +        "drivers/thermal/thermal_thresholds.h",
++        "drivers/usb/dwc3/core.h",
 +        "sound/usb/card.h",
 +        "sound/usb/usbaudio.h",
 +        ":all_headers_allowlist_aarch64_globs",
@@ -1563,7 +1577,11 @@ new file mode 100644
 +    linux_includes = [
 +        "arch/arm64/include",
 +        "arch/arm64/include/uapi",
++        "drivers/extcon",
++        "drivers/pci",
++        "drivers/pci/controller/dwc",
 +        "drivers/thermal",
++        "drivers/usb",
 +        "sound/usb",
 +        "include",
 +        "include/uapi",
@@ -3285,7 +3303,7 @@ diff --git a/modules.bzl b/modules.bzl
 new file mode 100644
 --- /dev/null
 +++ b/modules.bzl
-@@ -0,0 +1,210 @@
+@@ -0,0 +1,211 @@
 +# SPDX-License-Identifier: GPL-2.0
 +# Copyright (C) 2022 The Android Open Source Project
 +
@@ -3341,6 +3359,7 @@ new file mode 100644
 +    "drivers/virtio/virtio_pci_modern_dev.ko",
 +    "fs/netfs/netfs.ko",
 +    "kernel/kheaders.ko",
++    "lib/crc-ccitt.ko",
 +    "lib/crypto/libarc4.ko",
 +    "mm/zsmalloc.ko",
 +    "net/6lowpan/6lowpan.ko",

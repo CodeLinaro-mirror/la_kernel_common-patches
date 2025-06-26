@@ -2,14 +2,13 @@
 # android-mainline patches
 #
 # Applies onto upstream 8ffd015db85f Linux v6.15-rc2
-# Matches android-mainline 74e8eef4e2d2 ("Merge v6.15-rc2 into android-mainline")
+# Matches android-mainline 4179d8208853 ("ANDROID: Add pcie-designware.h and pci.h to aarch64 allowlist")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch
 Revert-of-unittest-Disable-new-dtc-node_name_vs_property_name-and-interrupt_map-warnings.patch
 Revert-staging-remove-ashmem.patch
-Revert-ALSA-hda-cirrus_scodec-Add-KUnit-test.patch
 Revert-mei-rework-Kconfig-dependencies.patch
 ANDROID-Revert-perf-core-Use-static_call-to-optimize-perf_guest_info_callbacks.patch
 ANDROID-Revert-cpuidle-dt-Push-RCU-idle-into-driver.patch
@@ -23,9 +22,6 @@ Revert-fib-rules-no-longer-hold-RTNL-in-fib_nl_dumprule.patch
 ANDROID-Revert-neighbour-fix-neigh_dump_info-return-value.patch
 Revert-mm-remove-PG_error.patch
 Revert-selinux-add-permission-checks-for-loading-other-kinds-of-kernel-files.patch
-Revert-media-v4l2-Remove-vidioc_s_ctrl-callback.patch
-Revert-media-v4l2-Remove-vidioc_g_ctrl-callback.patch
-Revert-media-v4l2-Remove-vidioc_queryctrl-callback.patch
 Revert-loop-take-the-file-system-minimum-dio-alignment-into-account.patch
 Revert-lsm-fix-a-missing-security_uring_allowed-prototype.patch
 Revert-io_uring-lsm-selinux-add-LSM-hooks-for-io_uring_setup.patch
@@ -113,6 +109,7 @@ ANDROID-GKI-clk-Don-t-disable-unused-clocks-with-sync-state-support.patch
 NOUPSTREAM-ANDROID-clk-Enable-writable-debugfs-files.patch
 ANDROID-staging-add-debug-kinfo-driver.patch
 ANDROID-media-increase-video-max-frame-number.patch
+ANDROID-media-v4l2-core-extend-v4l2-subdev-num.patch
 SUBMIT-ANDROID-Make-vsock-virtio-packet-buff-size-configurable.patch
 ANDROID-GKI-Disable-KUnit-built-in-testing.patch
 ANDROID-gpiolib-of-add-a-quirk-for-legacy-names-in-max77759_charger.patch
