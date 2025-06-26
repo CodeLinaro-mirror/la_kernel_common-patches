@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream bec6f00f120e Linux v6.15-rc5-275-gbec6f00f120e
-# Matches android-mainline a970b85593b6 ("Merge bec6f00f120e ("Merge tag 'usb-6.15-rc6' of git://git.kernel.org/pub/scm/linux/kernel/git/gregkh/usb") into android-mainline")
+# Matches android-mainline c979a6995725 ("Revert "loop: Add sanity check for read/write_iter"")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -30,6 +30,7 @@ Revert-PCI-Rework-optional-resource-handling.patch
 Revert-PCI-Perform-reset_resource-and-build-fail-list-in-sync.patch
 Revert-kbuild-remove-EXTRA_-FLAGS-support.patch
 Revert-eventpoll-Set-epoll-timeout-if-it-s-in-the-future.patch
+Revert-loop-Add-sanity-check-for-read-write_iter.patch
 _____ANNOTATION-pending-upstream_____.patch
 ONHOLD-FROMLIST-dma-buf-dma-heap-Keep-track-of-the-heap-device-struct.patch
 ONHOLD-FROMLIST-dma-buf-system_heap-Add-a-system-uncached-heap-re-using-the-system-heap.patch

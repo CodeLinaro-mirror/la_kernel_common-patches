@@ -23,11 +23,11 @@ Signed-off-by: Matthias Maennich <maennich@google.com>
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  .bazelignore |    1 +
- BUILD.bazel  | 3081 ++++++++++++++++++++++++++++++++++++++++++++++++++
+ BUILD.bazel  | 3079 ++++++++++++++++++++++++++++++++++++++++++++++++++
  Makefile     |    4 +
  abi.bzl      |  155 +++
  modules.bzl  |  211 ++++
- 5 files changed, 3452 insertions(+)
+ 5 files changed, 3450 insertions(+)
  create mode 100644 .bazelignore
  create mode 100644 BUILD.bazel
  create mode 100644 abi.bzl
@@ -43,7 +43,7 @@ diff --git a/BUILD.bazel b/BUILD.bazel
 new file mode 100644
 --- /dev/null
 +++ b/BUILD.bazel
-@@ -0,0 +1,3081 @@
+@@ -0,0 +1,3079 @@
 +# SPDX-License-Identifier: GPL-2.0
 +# Copyright (C) 2021 The Android Open Source Project
 +
@@ -853,7 +853,6 @@ new file mode 100644
 +    arch = "arm64",
 +    # Enable mixed build.
 +    base_kernel = ":kernel_aarch64",
-+    build_config = "build.config.db845c",
 +    defconfig = "arch/arm64/configs/gki_defconfig",
 +    make_goals = [
 +        "modules",
@@ -888,7 +887,6 @@ new file mode 100644
 +    arch = "arm64",
 +    # Enable mixed build.
 +    base_kernel = ":kernel_aarch64",
-+    build_config = "build.config.db845c",
 +    defconfig = "arch/arm64/configs/gki_defconfig",
 +    make_goals = [
 +        "modules",
