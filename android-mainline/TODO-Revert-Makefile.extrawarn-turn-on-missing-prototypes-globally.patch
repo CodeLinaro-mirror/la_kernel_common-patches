@@ -30,7 +30,7 @@ diff --git a/scripts/Makefile.extrawarn b/scripts/Makefile.extrawarn
  
  ifneq ($(CONFIG_FRAME_WARN),0)
  KBUILD_CFLAGS += -Wframe-larger-than=$(CONFIG_FRAME_WARN)
-@@ -97,7 +95,9 @@ KBUILD_CFLAGS += -Wunused
+@@ -109,7 +107,9 @@ KBUILD_CFLAGS += -Wunused
  #
  ifneq ($(findstring 1, $(KBUILD_EXTRA_WARN)),)
  

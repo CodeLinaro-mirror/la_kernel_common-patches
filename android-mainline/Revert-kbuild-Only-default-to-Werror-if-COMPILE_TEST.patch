@@ -13,7 +13,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 diff --git a/init/Kconfig b/init/Kconfig
 --- a/init/Kconfig
 +++ b/init/Kconfig
-@@ -200,7 +200,7 @@ config COMPILE_TEST
+@@ -195,7 +195,7 @@ config COMPILE_TEST
  
  config WERROR
  	bool "Compile the kernel with warnings as errors"
