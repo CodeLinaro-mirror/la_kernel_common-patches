@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 9c32cda43eb7 Linux v6.15-rc3
-# Matches android-mainline b100c090ca79 ("Revert "eventpoll: Set epoll timeout if it's in the future"")
+# Applies onto upstream b4432656b36e Linux v6.15-rc4
+# Matches android-mainline 2d6755fcd4ba ("Merge tag 'v6.15-rc4' into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -47,7 +47,6 @@ FROMLIST-setlocalversion-use-objtree-include-config-auto.conf.patch
 FROMLIST-libbpf-Fix-implicit-memfd_create-for-bionic.patch
 FROMLIST-fscrypt-add-support-for-hardware-wrapped-keys.patch
 FROMLIST-of-irq-Export-of_irq_count-for-modules.patch
-UPSTREAM-XFS-fix-zoned-gc-threshold-math-for-32-bit-arches.patch
 TEMP-ANDROID-mld-temporary-workaround-to-fortify-break.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch

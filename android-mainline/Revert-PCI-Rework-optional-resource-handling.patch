@@ -18,7 +18,7 @@ Signed-off-by: Carlos Llamas <cmllamas@google.com>
 diff --git a/drivers/pci/setup-bus.c b/drivers/pci/setup-bus.c
 --- a/drivers/pci/setup-bus.c
 +++ b/drivers/pci/setup-bus.c
-@@ -276,14 +276,13 @@ static void reassign_resources_sorted(struct list_head *realloc_head,
+@@ -279,14 +279,13 @@ static void reassign_resources_sorted(struct list_head *realloc_head,
  		add_size = add_res->add_size;
  		align = add_res->min_align;
  		if (!res->parent) {
@@ -35,7 +35,7 @@ diff --git a/drivers/pci/setup-bus.c b/drivers/pci/setup-bus.c
  			res->flags |= add_res->flags &
  				 (IORESOURCE_STARTALIGN|IORESOURCE_SIZEALIGN);
  			if (pci_reassign_resource(dev, idx, add_size, align))
-@@ -303,38 +302,38 @@ static void reassign_resources_sorted(struct list_head *realloc_head,
+@@ -306,38 +305,38 @@ static void reassign_resources_sorted(struct list_head *realloc_head,
   * @head:	Head of the list tracking requests for resources
   * @fail_head:	Head of the list tracking requests that could not be
   *		allocated
@@ -85,7 +85,7 @@ diff --git a/drivers/pci/setup-bus.c b/drivers/pci/setup-bus.c
  			}
  		}
  	}
-@@ -380,20 +379,6 @@ static bool pci_need_to_release(unsigned long mask, struct resource *res)
+@@ -383,20 +382,6 @@ static bool pci_need_to_release(unsigned long mask, struct resource *res)
  	return false;	/* Should not get here */
  }
  
@@ -106,7 +106,7 @@ diff --git a/drivers/pci/setup-bus.c b/drivers/pci/setup-bus.c
  static void __assign_resources_sorted(struct list_head *head,
  				      struct list_head *realloc_head,
  				      struct list_head *fail_head)
-@@ -403,11 +388,9 @@ static void __assign_resources_sorted(struct list_head *head,
+@@ -406,11 +391,9 @@ static void __assign_resources_sorted(struct list_head *head,
  	 * adjacent, so later reassign can not reallocate them one by one in
  	 * parent resource window.
  	 *
@@ -121,7 +121,7 @@ diff --git a/drivers/pci/setup-bus.c b/drivers/pci/setup-bus.c
  	 *
  	 * Separate three resource type checking if we need to release
  	 * assigned resource after requested + add_size try.
-@@ -438,13 +421,13 @@ static void __assign_resources_sorted(struct list_head *head,
+@@ -441,13 +424,13 @@ static void __assign_resources_sorted(struct list_head *head,
  
  	/* Check if optional add_size is there */
  	if (list_empty(realloc_head))
@@ -137,7 +137,7 @@ diff --git a/drivers/pci/setup-bus.c b/drivers/pci/setup-bus.c
  		}
  	}
  
-@@ -488,10 +471,10 @@ static void __assign_resources_sorted(struct list_head *head,
+@@ -491,10 +474,10 @@ static void __assign_resources_sorted(struct list_head *head,
  
  	}
  
@@ -151,7 +151,7 @@ diff --git a/drivers/pci/setup-bus.c b/drivers/pci/setup-bus.c
  	if (list_empty(&local_fail_head)) {
  		/* Remove head list from realloc_head list */
  		list_for_each_entry(dev_res, head, list)
-@@ -500,22 +483,6 @@ static void __assign_resources_sorted(struct list_head *head,
+@@ -503,22 +486,6 @@ static void __assign_resources_sorted(struct list_head *head,
  		goto out;
  	}
  
@@ -174,7 +174,7 @@ diff --git a/drivers/pci/setup-bus.c b/drivers/pci/setup-bus.c
  	/* Check failed type */
  	fail_type = pci_fail_res_type_mask(&local_fail_head);
  	/* Remove not need to be released assigned res from head list etc */
-@@ -551,8 +518,9 @@ static void __assign_resources_sorted(struct list_head *head,
+@@ -555,8 +522,9 @@ static void __assign_resources_sorted(struct list_head *head,
  		restore_dev_resource(save_res);
  	free_list(&save_head);
  
@@ -185,7 +185,7 @@ diff --git a/drivers/pci/setup-bus.c b/drivers/pci/setup-bus.c
  
  	/* Try to satisfy any additional optional resource requests */
  	if (!list_empty(realloc_head))
-@@ -567,7 +535,11 @@ static void __assign_resources_sorted(struct list_head *head,
+@@ -571,7 +539,11 @@ static void __assign_resources_sorted(struct list_head *head,
  		if (res->parent)
  			continue;
  
@@ -198,7 +198,7 @@ diff --git a/drivers/pci/setup-bus.c b/drivers/pci/setup-bus.c
  			add_to_list(fail_head, dev, res,
  				    0 /* don't care */,
  				    0 /* don't care */);
-@@ -1194,9 +1166,10 @@ static int pbus_size_mem(struct pci_bus *bus, unsigned long mask,
+@@ -1198,9 +1170,10 @@ static int pbus_size_mem(struct pci_bus *bus, unsigned long mask,
  			r_size = resource_size(r);
  
  			/* Put SRIOV requested res to the optional list */

@@ -23,7 +23,7 @@ diff --git a/scripts/Makefile.extrawarn b/scripts/Makefile.extrawarn
 +++ b/scripts/Makefile.extrawarn
 @@ -17,8 +17,6 @@ KBUILD_CFLAGS += -Wno-format-security
  KBUILD_CFLAGS += -Wno-trigraphs
- KBUILD_CFLAGS += $(call cc-disable-warning,frame-address,)
+ KBUILD_CFLAGS += $(call cc-disable-warning, frame-address)
  KBUILD_CFLAGS += $(call cc-disable-warning, address-of-packed-member)
 -KBUILD_CFLAGS += -Wmissing-declarations
 -KBUILD_CFLAGS += -Wmissing-prototypes
