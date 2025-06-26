@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 627277ba7c23 Linux v6.15-rc6-25-g627277ba7c23
-# Matches android-mainline 23ced622035e ("Reapply "eventpoll: Set epoll timeout if it's in the future"")
+# Applies onto upstream e238e49b18ee Linux v6.15-rc6-30-ge238e49b18ee
+# Matches android-mainline c89dda4aabc9 ("Merge e238e49b18ee ("Merge tag 'vfs-6.15-rc7.fixes' of git://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
