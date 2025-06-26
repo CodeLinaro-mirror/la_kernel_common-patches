@@ -157,7 +157,7 @@ diff --git a/drivers/base/arch_topology.c b/drivers/base/arch_topology.c
 diff --git a/drivers/cpufreq/cpufreq.c b/drivers/cpufreq/cpufreq.c
 --- a/drivers/cpufreq/cpufreq.c
 +++ b/drivers/cpufreq/cpufreq.c
-@@ -729,6 +729,14 @@ static ssize_t show_##file_name				\
+@@ -742,6 +742,14 @@ static ssize_t show_##file_name				\
  	return sysfs_emit(buf, "%u\n", policy->object);	\
  }
  

@@ -28,9 +28,9 @@ Signed-off-by: Eric Biggers <ebiggers@google.com>
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  drivers/android/vendor_hooks.c |  3 ++
- drivers/ufs/core/ufshcd.c      | 23 +++++++++++++-
+ drivers/ufs/core/ufshcd.c      | 22 ++++++++++++-
  include/trace/hooks/ufshcd.h   | 56 ++++++++++++++++++++++++++++++++++
- 3 files changed, 81 insertions(+), 1 deletion(-)
+ 3 files changed, 80 insertions(+), 1 deletion(-)
  create mode 100644 include/trace/hooks/ufshcd.h
 
 diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
@@ -107,23 +107,15 @@ diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
  	err = ufshcd_map_sg(hba, lrbp);
  	if (err) {
  		ufshcd_release(hba);
-@@ -5587,6 +5603,7 @@ void ufshcd_compl_one_cqe(struct ufs_hba *hba, int task_tag,
+@@ -5571,6 +5587,7 @@ void ufshcd_compl_one_cqe(struct ufs_hba *hba, int task_tag,
+ 	lrbp->compl_time_stamp = ktime_get();
  	lrbp->compl_time_stamp_local_clock = local_clock();
  	cmd = lrbp->cmd;
++	trace_android_vh_ufs_compl_command(hba, lrbp);
  	if (cmd) {
-+		trace_android_vh_ufs_compl_command(hba, lrbp);
  		if (unlikely(ufshcd_should_inform_monitor(hba, lrbp)))
  			ufshcd_update_monitor(hba, lrbp);
- 		ufshcd_add_command_trace(hba, task_tag, UFS_CMD_COMP);
-@@ -5595,6 +5612,7 @@ void ufshcd_compl_one_cqe(struct ufs_hba *hba, int task_tag,
- 		/* Do not touch lrbp after scsi done */
- 		scsi_done(cmd);
- 	} else if (hba->dev_cmd.complete) {
-+		trace_android_vh_ufs_compl_command(hba, lrbp);
- 		if (cqe) {
- 			ocs = le32_to_cpu(cqe->status) & MASK_OCS;
- 			lrbp->utr_descriptor_ptr->header.ocs = ocs;
-@@ -6853,6 +6871,8 @@ static irqreturn_t ufshcd_check_errors(struct ufs_hba *hba, u32 intr_status)
+@@ -6877,6 +6894,8 @@ static irqreturn_t ufshcd_check_errors(struct ufs_hba *hba, u32 intr_status)
  		queue_eh_work = true;
  	}
  
@@ -132,7 +124,7 @@ diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
  	if (queue_eh_work) {
  		/*
  		 * update the transfer error masks to sticky bits, let's do this
-@@ -10676,7 +10696,8 @@ int ufshcd_init(struct ufs_hba *hba, void __iomem *mmio_base, unsigned int irq)
+@@ -10720,7 +10739,8 @@ int ufshcd_init(struct ufs_hba *hba, void __iomem *mmio_base, unsigned int irq)
  		goto out_disable;
  
  	async_schedule(ufshcd_async_scan, hba);

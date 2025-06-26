@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 8ffd015db85f Linux v6.15-rc2
-# Matches android-mainline 4179d8208853 ("ANDROID: Add pcie-designware.h and pci.h to aarch64 allowlist")
+# Applies onto upstream 9c32cda43eb7 Linux v6.15-rc3
+# Matches android-mainline 41cffbaf9db7 ("Merge v6.15-rc3 into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -46,7 +46,6 @@ FROMLIST-setlocalversion-use-objtree-include-config-auto.conf.patch
 FROMLIST-libbpf-Fix-implicit-memfd_create-for-bionic.patch
 FROMLIST-fscrypt-add-support-for-hardware-wrapped-keys.patch
 FROMLIST-of-irq-Export-of_irq_count-for-modules.patch
-UPSTREAM-fwctl-cxl-Fix-uuid_t-usage-in-uapi.patch
 TEMP-ANDROID-mld-temporary-workaround-to-fortify-break.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
@@ -208,3 +207,4 @@ TODO-ANDROID-dma-buf-dma-heap-Fix-incorrect-merge-conflict-resolution.patch
 TODO-scsi-ufshch-Wait-for-status-to-be-removed.patch
 TODO-ANDROID-scripts-Makefile.modinst-Fix-merge-resolution-issue.patch
 _____ANNOTATION-remove-ANNOTATIONS-file_____.patch
+TODO-Revert-this-in-android-mainline.patch

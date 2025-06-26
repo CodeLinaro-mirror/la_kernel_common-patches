@@ -30,7 +30,7 @@ Signed-off-by: Carlos Llamas <cmllamas@google.com>
 diff --git a/drivers/net/wireless/intel/iwlwifi/mld/d3.c b/drivers/net/wireless/intel/iwlwifi/mld/d3.c
 --- a/drivers/net/wireless/intel/iwlwifi/mld/d3.c
 +++ b/drivers/net/wireless/intel/iwlwifi/mld/d3.c
-@@ -1754,6 +1754,11 @@ iwl_mld_send_proto_offload(struct iwl_mld *mld,
+@@ -1757,6 +1757,11 @@ iwl_mld_send_proto_offload(struct iwl_mld *mld,
  
  		addrconf_addr_solict_mult(&wowlan_data->target_ipv6_addrs[i],
  					  &solicited_addr);

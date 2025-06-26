@@ -525,7 +525,7 @@ diff --git a/include/linux/dcache.h b/include/linux/dcache.h
  } ____cacheline_aligned;
  
  /*
-@@ -278,7 +279,7 @@ extern int path_has_submounts(const struct path *);
+@@ -272,7 +273,7 @@ extern int path_has_submounts(const struct path *);
   * This adds the entry to the hash queues.
   */
  extern void d_rehash(struct dentry *);
