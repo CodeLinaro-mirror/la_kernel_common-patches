@@ -479,7 +479,7 @@ diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
  {
  	clear_buddies(cfs_rq, se);
  
-@@ -9220,7 +9236,8 @@ static bool yield_to_task_fair(struct rq *rq, struct task_struct *p)
+@@ -9222,7 +9238,8 @@ static bool yield_to_task_fair(struct rq *rq, struct task_struct *p)
   *      rewrite all of this once again.]
   */
  

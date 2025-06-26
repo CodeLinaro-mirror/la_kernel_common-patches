@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 92a09c47464d Linux v6.15-rc5
-# Matches android-mainline f83df66933c5 ("Merge tag 'v6.15-rc5' into android-mainline")
+# Matches android-mainline f4fe09c3ea58 ("ANDROID: Add vendor hooks to signal.")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -47,6 +47,7 @@ FROMLIST-setlocalversion-use-objtree-include-config-auto.conf.patch
 FROMLIST-libbpf-Fix-implicit-memfd_create-for-bionic.patch
 FROMLIST-fscrypt-add-support-for-hardware-wrapped-keys.patch
 FROMLIST-of-irq-Export-of_irq_count-for-modules.patch
+FROMGIT-dm-fix-copying-after-src-array-boundaries.patch
 TEMP-ANDROID-mld-temporary-workaround-to-fortify-break.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
