@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 627277ba7c23 Linux v6.15-rc6-25-g627277ba7c23
-# Matches android-mainline 2b7c863203cf ("Merge 627277ba7c23 ("Merge tag 'arm64_cbpf_mitigation_2025_05_08' of git://git.kernel.org/pub/scm/linux/kernel/git/arm64/linux") into android-mainline")
+# Matches android-mainline 23ced622035e ("Reapply "eventpoll: Set epoll timeout if it's in the future"")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -29,7 +29,6 @@ Revert-PCI-Allow-PCI-bridges-to-go-to-D3Hot-on-all-non-x86.patch
 Revert-PCI-Rework-optional-resource-handling.patch
 Revert-PCI-Perform-reset_resource-and-build-fail-list-in-sync.patch
 Revert-kbuild-remove-EXTRA_-FLAGS-support.patch
-Revert-eventpoll-Set-epoll-timeout-if-it-s-in-the-future.patch
 Revert-loop-Add-sanity-check-for-read-write_iter.patch
 _____ANNOTATION-pending-upstream_____.patch
 ONHOLD-FROMLIST-dma-buf-dma-heap-Keep-track-of-the-heap-device-struct.patch
