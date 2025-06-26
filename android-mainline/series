@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream d76bb1ebb558 Linux v6.15-rc5-43-gd76bb1ebb558
-# Matches android-mainline f2a9bbcafcad ("Reapply "iommu: Get DT/ACPI parsing into the proper probe path"")
+# Applies onto upstream 82f2b0b97b36 Linux v6.15-rc6
+# Matches android-mainline 079dd21adc54 ("Merge tag 'v6.15-rc6' into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
