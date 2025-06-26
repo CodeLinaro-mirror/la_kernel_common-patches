@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream b4432656b36e Linux v6.15-rc4
-# Matches android-mainline e20c2e5ba70a ("Reapply "ANDROID: mm: cma: introduce __cma_alloc API"")
+# Applies onto upstream 92a09c47464d Linux v6.15-rc5
+# Matches android-mainline f83df66933c5 ("Merge tag 'v6.15-rc5' into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch

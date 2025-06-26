@@ -21,7 +21,7 @@ Change-Id: I4400f42ffa9a176beef328f3a109f97a45643b15
 diff --git a/scripts/Makefile.extrawarn b/scripts/Makefile.extrawarn
 --- a/scripts/Makefile.extrawarn
 +++ b/scripts/Makefile.extrawarn
-@@ -17,8 +17,6 @@ KBUILD_CFLAGS += -Wno-format-security
+@@ -18,8 +18,6 @@ KBUILD_CFLAGS += -Wno-format-security
  KBUILD_CFLAGS += -Wno-trigraphs
  KBUILD_CFLAGS += $(call cc-disable-warning, frame-address)
  KBUILD_CFLAGS += $(call cc-disable-warning, address-of-packed-member)
@@ -30,7 +30,7 @@ diff --git a/scripts/Makefile.extrawarn b/scripts/Makefile.extrawarn
  
  ifneq ($(CONFIG_FRAME_WARN),0)
  KBUILD_CFLAGS += -Wframe-larger-than=$(CONFIG_FRAME_WARN)
-@@ -90,7 +88,9 @@ KBUILD_CFLAGS += -Wunused
+@@ -97,7 +95,9 @@ KBUILD_CFLAGS += -Wunused
  #
  ifneq ($(findstring 1, $(KBUILD_EXTRA_WARN)),)
  
