@@ -23,11 +23,11 @@ Signed-off-by: Matthias Maennich <maennich@google.com>
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  .bazelignore |    1 +
- BUILD.bazel  | 3079 ++++++++++++++++++++++++++++++++++++++++++++++++++
+ BUILD.bazel  | 3098 ++++++++++++++++++++++++++++++++++++++++++++++++++
  Makefile     |    4 +
  abi.bzl      |  155 +++
  modules.bzl  |  211 ++++
- 5 files changed, 3450 insertions(+)
+ 5 files changed, 3469 insertions(+)
  create mode 100644 .bazelignore
  create mode 100644 BUILD.bazel
  create mode 100644 abi.bzl
@@ -43,7 +43,7 @@ diff --git a/BUILD.bazel b/BUILD.bazel
 new file mode 100644
 --- /dev/null
 +++ b/BUILD.bazel
-@@ -0,0 +1,3079 @@
+@@ -0,0 +1,3098 @@
 +# SPDX-License-Identifier: GPL-2.0
 +# Copyright (C) 2021 The Android Open Source Project
 +
@@ -1567,6 +1567,7 @@ new file mode 100644
 +        "sound/usb/usbaudio.h",
 +        ":all_headers_allowlist_aarch64_globs",
 +        ":all_headers_allowlist_common_globs",
++        ":all_headers_allowlist_exynos",
 +        ":xhci_headers",
 +    ],
 +    # The list of include directories where source files can #include headers
@@ -1673,6 +1674,24 @@ new file mode 100644
 +    # Unsafe include directories are appended to ccflags-y.
 +    includes = [
 +        ".",
++    ],
++    visibility = ["//visibility:private"],
++)
++
++ddk_headers(
++    name = "all_headers_allowlist_exynos",
++    hdrs = [
++        "drivers/android/binder_alloc.h",
++        "drivers/android/binder_internal.h",
++        "drivers/android/binder_trace.h",
++        "drivers/android/dbitmap.h",
++        "kernel/sched/cpudeadline.h",
++        "kernel/sched/cpupri.h",
++        "kernel/sched/ext.h",
++        "kernel/sched/features.h",
++        "kernel/sched/sched.h",
++        "kernel/sched/stats.h",
++        "kernel/workqueue_internal.h",
 +    ],
 +    visibility = ["//visibility:private"],
 +)

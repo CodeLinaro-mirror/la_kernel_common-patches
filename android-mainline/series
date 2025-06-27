@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream a5806cd506af Linux v6.15-rc7
-# Matches android-mainline 64f98507f5d3 ("Merge tag 'v6.15-rc7' into android-mainline")
+# Matches android-mainline 085d10c030cc ("ANDROID: GKI: x86: Add GPIO_SWNODE_UNDEFINED to hidden gpio")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -54,6 +54,7 @@ ANDROID-binder-pass-desired-priority-by-reference.patch
 ANDROID-binder-switch-task-argument-for-binder_thread.patch
 ANDROID-binder-fix-race-in-priority-restore.patch
 ANDROID-binder-fix-pending-prio-state-for-early-exit.patch
+ANDROID-binder-Export-binder_transaction_received-trace-point.patch
 _____ANNOTATION-kbuild-changes_____.patch
 ANDROID-GKI-scripts-Makefile-update-the-lz4-command.patch
 ANDROID-Clang-LTO-Only-set-fvisibility-hidden-for-x86.patch
@@ -175,7 +176,6 @@ NOUPSTREAM-ANDROID-cpuidle-governor-export-cpuidle-governor-functions.patch
 NOUPSTREAM-ANDROID-pcie-dwc-driver-export-dw_handle_msi_irq.patch
 NOUPSTREAM-ANDROID-block-export-symbols-needed-for-modules-to-use-inline-crypto.patch
 ANDROID-GKI-export-thermal_cdev_update.patch
-ANDROID-binder-Export-binder_transaction_received-trace-point.patch
 ANDROID-cpufreq-Export-cpu_frequency_limits-tracepoint.patch
 _____ANNOTATION-Android-kconfigs-and-build-scripts_____.patch
 ANDROID-GKI-Android-KABI-and-Android-Vendor.patch

@@ -102,7 +102,7 @@ diff --git a/drivers/android/binder.c b/drivers/android/binder.c
 +		desired.sched_policy = SCHED_NORMAL;
  	}
  
- 	if (node_prio.prio < t->priority.prio ||
+ 	if (node_prio.prio < desired.prio ||
 @@ -811,10 +811,10 @@ static void binder_transaction_priority(struct task_struct *task,
  		 * SCHED_FIFO, prefer SCHED_FIFO, since it can
  		 * run unbounded, unlike SCHED_RR.
