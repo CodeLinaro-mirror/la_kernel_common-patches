@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream d608703fcdd9 Linux v6.15-rc7-14-gd608703fcdd9
-# Matches android-mainline d2ac2d135f84 ("Reapply "loop: Add sanity check for read/write_iter"")
+# Applies onto upstream 0ff41df1cb26 Linux v6.15
+# Matches android-mainline d620932ebc9b ("Merge tag 'v6.15' into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
