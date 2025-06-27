@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream a5806cd506af Linux v6.15-rc7
-# Matches android-mainline 085d10c030cc ("ANDROID: GKI: x86: Add GPIO_SWNODE_UNDEFINED to hidden gpio")
+# Applies onto upstream d608703fcdd9 Linux v6.15-rc7-14-gd608703fcdd9
+# Matches android-mainline 40dff942705f ("Merge d608703fcdd9 ("Merge tag 'clk-fixes-for-linus' of git://git.kernel.org/pub/scm/linux/kernel/git/clk/linux") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
