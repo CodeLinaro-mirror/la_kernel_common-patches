@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream a9e6060bb2a6 Linux v6.15-2904-ga9e6060bb2a6
-# Matches android-mainline c023e0d58366 ("ANDROID: db845c: add mux-core.ko module")
+# Applies onto upstream aacc73ceeb8b Linux v6.15-3037-gaacc73ceeb8b
+# Matches android-mainline 1baf4cd961a2 ("Merge aacc73ceeb8b ("Merge tag 'gpio-updates-for-v6.16-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/brgl/linux") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
