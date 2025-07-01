@@ -23,11 +23,11 @@ Signed-off-by: Matthias Maennich <maennich@google.com>
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  .bazelignore |    1 +
- BUILD.bazel  | 3095 ++++++++++++++++++++++++++++++++++++++++++++++++++
+ BUILD.bazel  | 3098 ++++++++++++++++++++++++++++++++++++++++++++++++++
  Makefile     |    4 +
  abi.bzl      |  155 +++
  modules.bzl  |  212 ++++
- 5 files changed, 3467 insertions(+)
+ 5 files changed, 3470 insertions(+)
  create mode 100644 .bazelignore
  create mode 100644 BUILD.bazel
  create mode 100644 abi.bzl
@@ -43,7 +43,7 @@ diff --git a/BUILD.bazel b/BUILD.bazel
 new file mode 100644
 --- /dev/null
 +++ b/BUILD.bazel
-@@ -0,0 +1,3095 @@
+@@ -0,0 +1,3098 @@
 +# SPDX-License-Identifier: GPL-2.0
 +# Copyright (C) 2021 The Android Open Source Project
 +
@@ -216,6 +216,9 @@ new file mode 100644
 +            # cscope files
 +            "cscope.*",
 +            "ncscope.*",
++
++            # ABI and symbol list files
++            "gki/**",
 +        ],
 +    ),
 +    visibility = ["//visibility:public"],

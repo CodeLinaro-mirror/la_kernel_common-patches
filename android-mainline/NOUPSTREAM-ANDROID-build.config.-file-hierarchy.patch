@@ -16,14 +16,14 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  build.config.aarch64     |  7 +++++++
  build.config.arm         |  7 +++++++
  build.config.common      | 10 ++++++++++
- build.config.constants   |  9 +++++++++
+ build.config.constants   |  6 ++++++
  build.config.db845c      |  3 +++
  build.config.gki         |  5 +++++
  build.config.gki.aarch64 | 15 +++++++++++++++
  build.config.gki.x86_64  | 15 +++++++++++++++
  build.config.rockpi4     |  3 +++
  build.config.x86_64      |  7 +++++++
- 10 files changed, 81 insertions(+)
+ 10 files changed, 78 insertions(+)
  create mode 100644 build.config.aarch64
  create mode 100644 build.config.arm
  create mode 100644 build.config.common
@@ -78,16 +78,13 @@ diff --git a/build.config.constants b/build.config.constants
 new file mode 100644
 --- /dev/null
 +++ b/build.config.constants
-@@ -0,0 +1,9 @@
+@@ -0,0 +1,6 @@
 +BRANCH=android-mainline
 +CLANG_VERSION=r536225
 +RUSTC_VERSION=1.82.0
 +AARCH64_NDK_TRIPLE=aarch64-linux-android31
 +X86_64_NDK_TRIPLE=x86_64-linux-android31
 +ARM_NDK_TRIPLE=arm-linux-androideabi31
-+KLEAF_INTERNAL_KBUILD_MIXED_TREE_IS_OBJTREE=1
-+KLEAF_INTERNAL_EXT_MODULE_SEPARATE_BUILD_DIR=1
-+KLEAF_INTERNAL_COPY_RULE_HACK=1
 diff --git a/build.config.db845c b/build.config.db845c
 new file mode 100644
 --- /dev/null

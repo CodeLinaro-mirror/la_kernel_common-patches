@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 14f19dc6440f Linux v6.15-899-g14f19dc6440f
-# Matches android-mainline 44fc666de470 ("Merge 14f19dc6440f ("Merge tag 'fscrypt-for-linus' of git://git.kernel.org/pub/scm/fs/fscrypt/linux") into android-mainline")
+# Matches android-mainline deff9e1fbbe0 ("ANDROID: Prune default dependencies for kernel_build")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
