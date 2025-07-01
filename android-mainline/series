@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream f83fcb87f824 Linux v6.15-897-gf83fcb87f824
-# Matches android-mainline 494c3ce368b1 ("Merge f83fcb87f824 ("Merge tag 'xfs-merge-6.16' of git://git.kernel.org/pub/scm/fs/xfs/xfs-linux") into android-mainline")
+# Matches android-mainline f230e0ca639b ("UPSTREAM: dm: pass through operations on wrapped inline crypto keys")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -45,6 +45,8 @@ FROMLIST-setlocalversion-use-objtree-include-config-auto.conf.patch
 FROMLIST-libbpf-Fix-implicit-memfd_create-for-bionic.patch
 FROMLIST-fscrypt-add-support-for-hardware-wrapped-keys.patch
 FROMLIST-of-irq-Export-of_irq_count-for-modules.patch
+UPSTREAM-blk-crypto-export-wrapped-key-functions.patch
+UPSTREAM-dm-pass-through-operations-on-wrapped-inline-crypto-keys.patch
 TEMP-ANDROID-mld-temporary-workaround-to-fortify-break.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
@@ -123,7 +125,6 @@ _____ANNOTATION-device-mapper-changes_____.patch
 ANDROID-dm-bow-Add-dm-bow-feature.patch
 ANDROID-dm-add-dm-default-key-target-for-metadata-encryption.patch
 ANDROID-dm-dm-user-New-target-that-proxies-BIOs-to-userspace.patch
-ANDROID-dm-add-support-for-passing-through-derive_sw_secret.patch
 _____ANNOTATION-filesystem-changes_____.patch
 ANDROID-fuse-Add-additional-support-for-FUSE.patch
 ANDROID-overlayfs-override_creds-off-option-bypass-creator_cred.patch
