@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream f83fcb87f824 Linux v6.15-897-gf83fcb87f824
-# Matches android-mainline f230e0ca639b ("UPSTREAM: dm: pass through operations on wrapped inline crypto keys")
+# Applies onto upstream 14f19dc6440f Linux v6.15-899-g14f19dc6440f
+# Matches android-mainline 44fc666de470 ("Merge 14f19dc6440f ("Merge tag 'fscrypt-for-linus' of git://git.kernel.org/pub/scm/fs/fscrypt/linux") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -43,7 +43,6 @@ FROMLIST-sched-fix-include-for-task_cpu_possible.patch
 FROMLIST-selftests-futex-Order-calls-in-futex_requeue.patch
 FROMLIST-setlocalversion-use-objtree-include-config-auto.conf.patch
 FROMLIST-libbpf-Fix-implicit-memfd_create-for-bionic.patch
-FROMLIST-fscrypt-add-support-for-hardware-wrapped-keys.patch
 FROMLIST-of-irq-Export-of_irq_count-for-modules.patch
 UPSTREAM-blk-crypto-export-wrapped-key-functions.patch
 UPSTREAM-dm-pass-through-operations-on-wrapped-inline-crypto-keys.patch
