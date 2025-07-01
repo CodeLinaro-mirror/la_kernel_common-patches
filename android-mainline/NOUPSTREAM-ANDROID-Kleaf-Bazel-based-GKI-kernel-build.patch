@@ -23,11 +23,11 @@ Signed-off-by: Matthias Maennich <maennich@google.com>
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  .bazelignore |    1 +
- BUILD.bazel  | 3098 ++++++++++++++++++++++++++++++++++++++++++++++++++
+ BUILD.bazel  | 3099 ++++++++++++++++++++++++++++++++++++++++++++++++++
  Makefile     |    4 +
  abi.bzl      |  155 +++
  modules.bzl  |  212 ++++
- 5 files changed, 3470 insertions(+)
+ 5 files changed, 3471 insertions(+)
  create mode 100644 .bazelignore
  create mode 100644 BUILD.bazel
  create mode 100644 abi.bzl
@@ -43,7 +43,7 @@ diff --git a/BUILD.bazel b/BUILD.bazel
 new file mode 100644
 --- /dev/null
 +++ b/BUILD.bazel
-@@ -0,0 +1,3098 @@
+@@ -0,0 +1,3099 @@
 +# SPDX-License-Identifier: GPL-2.0
 +# Copyright (C) 2021 The Android Open Source Project
 +
@@ -679,6 +679,7 @@ new file mode 100644
 +    "drivers/misc/fastrpc.ko",
 +    "drivers/mmc/host/cqhci.ko",
 +    "drivers/mmc/host/sdhci-msm.ko",
++    "drivers/mux/mux-core.ko",
 +    "drivers/net/can/spi/mcp251xfd/mcp251xfd.ko",
 +    "drivers/net/wireless/ath/ath.ko",
 +    "drivers/net/wireless/ath/ath10k/ath10k_core.ko",
