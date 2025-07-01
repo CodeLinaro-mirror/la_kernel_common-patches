@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream eaed94d1f68c Linux v6.15-1535-geaed94d1f68c
-# Matches android-mainline 28174b15b2df ("Merge eaed94d1f68c ("Merge tag 'sched-core-2025-05-25' of git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip") into android-mainline")
+# Applies onto upstream 2bd1bea5fa6a Linux v6.15-2112-g2bd1bea5fa6a
+# Matches android-mainline b2426b5bc9b0 ("Merge 2bd1bea5fa6a ("Merge tag 'irq-cleanups-2025-05-25' of git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch

@@ -123,7 +123,7 @@ diff --git a/arch/arm64/mm/init.c b/arch/arm64/mm/init.c
 diff --git a/arch/x86/mm/init.c b/arch/x86/mm/init.c
 --- a/arch/x86/mm/init.c
 +++ b/arch/x86/mm/init.c
-@@ -113,6 +113,12 @@ static unsigned long min_pfn_mapped;
+@@ -114,6 +114,12 @@ static unsigned long min_pfn_mapped;
  
  static bool __initdata can_use_brk_pgt = true;
  
@@ -136,7 +136,7 @@ diff --git a/arch/x86/mm/init.c b/arch/x86/mm/init.c
  /*
   * Pages returned are already directly mapped.
   *
-@@ -1007,7 +1013,7 @@ void __init zone_sizes_init(void)
+@@ -1006,7 +1012,7 @@ void __init zone_sizes_init(void)
  	max_zone_pfns[ZONE_DMA]		= min(MAX_DMA_PFN, max_low_pfn);
  #endif
  #ifdef CONFIG_ZONE_DMA32
@@ -145,7 +145,7 @@ diff --git a/arch/x86/mm/init.c b/arch/x86/mm/init.c
  #endif
  	max_zone_pfns[ZONE_NORMAL]	= max_low_pfn;
  #ifdef CONFIG_HIGHMEM
-@@ -1017,6 +1023,18 @@ void __init zone_sizes_init(void)
+@@ -1016,6 +1022,18 @@ void __init zone_sizes_init(void)
  	free_area_init(max_zone_pfns);
  }
  
