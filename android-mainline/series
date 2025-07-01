@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 95bf3760eb9c Linux v6.15-2271-g95bf3760eb9c
-# Matches android-mainline ddca7b04ea68 ("Merge 95bf3760eb9c ("Merge tag 'lkmm.2025.05.25a' of git://git.kernel.org/pub/scm/linux/kernel/git/paulmck/linux-rcu") into android-mainline")
+# Matches android-mainline 532bb17ab5df ("Reapply "Makefile.extrawarn: turn on missing-prototypes globally"")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -16,7 +16,6 @@ Revert-sched-debug-Remove-the-proc-sys-kernel-sched_child_runs_first-sysctl.patc
 Revert-exit-Remove-profile_task_exit-profile_munmap.patch
 Revert-PM-sleep-stats-Use-locking-in-dpm_save_failed_dev.patch
 Revert-PM-sleep-stats-Define-suspend_stats-next-to-the-code-using-it.patch
-TODO-Revert-Makefile.extrawarn-turn-on-missing-prototypes-globally.patch
 ANDROID-Revert-HID-do-not-assume-HAT-Switch-logical-max-8.patch
 Revert-fib-rules-no-longer-hold-RTNL-in-fib_nl_dumprule.patch
 ANDROID-Revert-neighbour-fix-neigh_dump_info-return-value.patch

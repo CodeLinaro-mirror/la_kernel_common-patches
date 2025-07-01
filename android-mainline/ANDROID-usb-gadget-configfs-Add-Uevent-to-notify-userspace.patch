@@ -323,7 +323,7 @@ new file mode 100644
 +}
 +EXPORT_SYMBOL_GPL(android_device_destroy);
 +
-+void __android_set_connected(struct android_uevent_opts *opts,
++static void __android_set_connected(struct android_uevent_opts *opts,
 +		bool connected)
 +{
 +	unsigned long flags;
@@ -337,7 +337,7 @@ new file mode 100644
 +	spin_unlock_irqrestore(&opts_lock, flags);
 +}
 +
-+void __android_set_configured(struct android_uevent_opts *opts,
++static void __android_set_configured(struct android_uevent_opts *opts,
 +		bool configured)
 +{
 +	unsigned long flags;
