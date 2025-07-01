@@ -125,7 +125,7 @@ diff --git a/include/linux/interrupt.h b/include/linux/interrupt.h
 diff --git a/init/Kconfig b/init/Kconfig
 --- a/init/Kconfig
 +++ b/init/Kconfig
-@@ -1364,6 +1364,16 @@ config SCHED_AUTOGROUP
+@@ -1375,6 +1375,16 @@ config SCHED_AUTOGROUP
  	  desktop applications.  Task group autogeneration is currently based
  	  upon task session.
  
@@ -145,7 +145,7 @@ diff --git a/init/Kconfig b/init/Kconfig
 diff --git a/kernel/sched/core.c b/kernel/sched/core.c
 --- a/kernel/sched/core.c
 +++ b/kernel/sched/core.c
-@@ -3777,6 +3777,9 @@ ttwu_do_activate(struct rq *rq, struct task_struct *p, int wake_flags,
+@@ -3786,6 +3786,9 @@ ttwu_do_activate(struct rq *rq, struct task_struct *p, int wake_flags,
  {
  	int en_flags = ENQUEUE_WAKEUP | ENQUEUE_NOCLOCK;
  
@@ -158,7 +158,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
 diff --git a/kernel/sched/rt.c b/kernel/sched/rt.c
 --- a/kernel/sched/rt.c
 +++ b/kernel/sched/rt.c
-@@ -1461,6 +1461,27 @@ static void dequeue_rt_entity(struct sched_rt_entity *rt_se, unsigned int flags)
+@@ -1472,6 +1472,27 @@ static void dequeue_rt_entity(struct sched_rt_entity *rt_se, unsigned int flags)
  	enqueue_top_rt_rq(&rq->rt);
  }
  
@@ -186,7 +186,7 @@ diff --git a/kernel/sched/rt.c b/kernel/sched/rt.c
  /*
   * Adding/removing a task to/from a priority array:
   */
-@@ -1468,6 +1489,7 @@ static void
+@@ -1479,6 +1500,7 @@ static void
  enqueue_task_rt(struct rq *rq, struct task_struct *p, int flags)
  {
  	struct sched_rt_entity *rt_se = &p->rt;
@@ -194,7 +194,7 @@ diff --git a/kernel/sched/rt.c b/kernel/sched/rt.c
  
  	if (flags & ENQUEUE_WAKEUP)
  		rt_se->timeout = 0;
-@@ -1477,7 +1499,8 @@ enqueue_task_rt(struct rq *rq, struct task_struct *p, int flags)
+@@ -1488,7 +1510,8 @@ enqueue_task_rt(struct rq *rq, struct task_struct *p, int flags)
  
  	enqueue_rt_entity(rt_se, flags);
  
@@ -204,7 +204,7 @@ diff --git a/kernel/sched/rt.c b/kernel/sched/rt.c
  		enqueue_pushable_task(rq, p);
  }
  
-@@ -1530,12 +1553,41 @@ static void yield_task_rt(struct rq *rq)
+@@ -1541,12 +1564,41 @@ static void yield_task_rt(struct rq *rq)
  #ifdef CONFIG_SMP
  static int find_lowest_rq(struct task_struct *task);
  
@@ -246,7 +246,7 @@ diff --git a/kernel/sched/rt.c b/kernel/sched/rt.c
  
  	/* For anything but wake ups, just return the task_cpu */
  	if (!(flags & (WF_TTWU | WF_FORK)))
-@@ -1546,6 +1598,8 @@ select_task_rq_rt(struct task_struct *p, int cpu, int flags)
+@@ -1557,6 +1609,8 @@ select_task_rq_rt(struct task_struct *p, int cpu, int flags)
  	rcu_read_lock();
  	curr = READ_ONCE(rq->curr); /* unlocked access */
  	donor = READ_ONCE(rq->donor);
@@ -255,7 +255,7 @@ diff --git a/kernel/sched/rt.c b/kernel/sched/rt.c
  
  	/*
  	 * If the current task on @p's runqueue is an RT task, then
-@@ -1569,22 +1623,33 @@ select_task_rq_rt(struct task_struct *p, int cpu, int flags)
+@@ -1580,22 +1634,33 @@ select_task_rq_rt(struct task_struct *p, int cpu, int flags)
  	 * This test is optimistic, if we get it wrong the load-balancer
  	 * will have to sort it out.
  	 *
@@ -294,7 +294,7 @@ diff --git a/kernel/sched/rt.c b/kernel/sched/rt.c
  			goto out_unlock;
  
  		/*
-@@ -1808,14 +1873,17 @@ static int find_lowest_rq(struct task_struct *task)
+@@ -1819,14 +1884,17 @@ static int find_lowest_rq(struct task_struct *task)
  		return -1; /* No other targets possible */
  
  	/*
@@ -319,7 +319,7 @@ diff --git a/kernel/sched/rt.c b/kernel/sched/rt.c
 diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
 --- a/kernel/sched/sched.h
 +++ b/kernel/sched/sched.h
-@@ -2361,6 +2361,8 @@ extern const u32		sched_prio_to_wmult[40];
+@@ -2387,6 +2387,8 @@ extern const u32		sched_prio_to_wmult[40];
  #define ENQUEUE_DELAYED		0x200
  #define ENQUEUE_RQ_SELECTED	0x400
  

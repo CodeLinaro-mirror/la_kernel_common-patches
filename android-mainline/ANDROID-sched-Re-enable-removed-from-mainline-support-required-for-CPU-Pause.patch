@@ -27,7 +27,7 @@ Signed-off-by: Ashay Jaiswal <quic_ashayj@quicinc.com>
 diff --git a/include/linux/sched.h b/include/linux/sched.h
 --- a/include/linux/sched.h
 +++ b/include/linux/sched.h
-@@ -339,6 +339,7 @@ extern int __must_check io_schedule_prepare(void);
+@@ -338,6 +338,7 @@ extern int __must_check io_schedule_prepare(void);
  extern void io_schedule_finish(int token);
  extern long io_schedule_timeout(long timeout);
  extern void io_schedule(void);
@@ -38,7 +38,7 @@ diff --git a/include/linux/sched.h b/include/linux/sched.h
 diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
 --- a/kernel/sched/sched.h
 +++ b/kernel/sched/sched.h
-@@ -1717,6 +1717,11 @@ struct rq_flags {
+@@ -1736,6 +1736,11 @@ struct rq_flags {
  	unsigned int clock_update_flags;
  };
  

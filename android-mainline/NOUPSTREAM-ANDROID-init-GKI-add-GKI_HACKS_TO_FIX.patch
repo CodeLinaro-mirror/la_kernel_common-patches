@@ -41,7 +41,7 @@ diff --git a/arch/arm64/Kconfig b/arch/arm64/Kconfig
 diff --git a/init/Kconfig b/init/Kconfig
 --- a/init/Kconfig
 +++ b/init/Kconfig
-@@ -2121,3 +2121,5 @@ config ARCH_HAS_SYNC_CORE_BEFORE_USERMODE
+@@ -2132,3 +2132,5 @@ config ARCH_HAS_SYNC_CORE_BEFORE_USERMODE
  # <asm/syscall_wrapper.h>.
  config ARCH_HAS_SYSCALL_WRAPPER
  	def_bool n

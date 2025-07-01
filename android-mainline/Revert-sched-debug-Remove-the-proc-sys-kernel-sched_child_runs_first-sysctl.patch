@@ -24,7 +24,7 @@ Signed-off-by: Greg Kroah-Hartman <gregkh@google.com>
 diff --git a/kernel/sched/debug.c b/kernel/sched/debug.c
 --- a/kernel/sched/debug.c
 +++ b/kernel/sched/debug.c
-@@ -1041,6 +1041,7 @@ static void sched_debug_header(struct seq_file *m)
+@@ -1045,6 +1045,7 @@ static void sched_debug_header(struct seq_file *m)
  #define PN(x) \
  	SEQ_printf(m, "  .%-40s: %Ld.%06ld\n", #x, SPLIT_NS(x))
  	PN(sysctl_sched_base_slice);

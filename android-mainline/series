@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 3ba121c9f36f Linux v6.15-1508-g3ba121c9f36f
-# Matches android-mainline 8ecace13c2c6 ("ANDROID: gki_defconfig: enable CRYPTO_NULL")
+# Applies onto upstream eaed94d1f68c Linux v6.15-1535-geaed94d1f68c
+# Matches android-mainline 28174b15b2df ("Merge eaed94d1f68c ("Merge tag 'sched-core-2025-05-25' of git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
