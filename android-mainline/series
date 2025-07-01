@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 3e406741b198 Linux v6.15-156-g3e406741b198
-# Matches android-mainline d32fa701bd5c ("Revert "ANDROID: GKI: Don't compact data structures when CONFIG_ZSMALLOC=n"")
+# Applies onto upstream f83fcb87f824 Linux v6.15-897-gf83fcb87f824
+# Matches android-mainline 494c3ce368b1 ("Merge f83fcb87f824 ("Merge tag 'xfs-merge-6.16' of git://git.kernel.org/pub/scm/fs/xfs/xfs-linux") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
