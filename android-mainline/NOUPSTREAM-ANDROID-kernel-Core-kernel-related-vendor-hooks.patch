@@ -599,7 +599,7 @@ diff --git a/kernel/time/timer.c b/kernel/time/timer.c
  
  __visible u64 jiffies_64 __cacheline_aligned_in_smp = INITIAL_JIFFIES;
  
-@@ -575,6 +577,7 @@ static inline unsigned calc_index(unsigned long expires, unsigned lvl,
+@@ -533,6 +535,7 @@ static inline unsigned calc_index(unsigned long expires, unsigned lvl,
  	 *
  	 * Round up with level granularity to prevent this.
  	 */

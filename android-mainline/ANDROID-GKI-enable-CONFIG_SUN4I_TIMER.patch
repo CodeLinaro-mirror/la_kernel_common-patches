@@ -27,7 +27,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 diff --git a/drivers/clocksource/Kconfig b/drivers/clocksource/Kconfig
 --- a/drivers/clocksource/Kconfig
 +++ b/drivers/clocksource/Kconfig
-@@ -145,7 +145,7 @@ config REALTEK_OTTO_TIMER
+@@ -153,7 +153,7 @@ config REALTEK_OTTO_TIMER
  	  such as RTL9301, RTL9302 or RTL9303.
  
  config SUN4I_TIMER
