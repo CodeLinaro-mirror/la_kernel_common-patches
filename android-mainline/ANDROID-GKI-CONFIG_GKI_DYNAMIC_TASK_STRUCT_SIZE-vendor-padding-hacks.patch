@@ -86,7 +86,7 @@ Signed-off-by: Nathan Chancellor <nathan@kernel.org>
 diff --git a/arch/x86/kernel/fpu/init.c b/arch/x86/kernel/fpu/init.c
 --- a/arch/x86/kernel/fpu/init.c
 +++ b/arch/x86/kernel/fpu/init.c
-@@ -173,6 +173,10 @@ static void __init fpu__init_task_struct_size(void)
+@@ -176,6 +176,10 @@ static void __init fpu__init_task_struct_size(void)
  	CHECK_MEMBER_AT_END_OF(struct thread_struct, fpu);
  	CHECK_MEMBER_AT_END_OF(struct task_struct, thread);
  

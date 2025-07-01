@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 14f19dc6440f Linux v6.15-899-g14f19dc6440f
-# Matches android-mainline deff9e1fbbe0 ("ANDROID: Prune default dependencies for kernel_build")
+# Applies onto upstream 3ba121c9f36f Linux v6.15-1508-g3ba121c9f36f
+# Matches android-mainline a8d509a9eac2 ("Merge 3ba121c9f36f ("Merge tag 'objtool-core-2025-05-25' of git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
