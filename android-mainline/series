@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 3e443d167327 Linux v6.15-2359-g3e443d167327
-# Matches android-mainline a5f9b0171db0 ("Merge 3e443d167327 ("Merge tag 'docs-6.16' of git://git.lwn.net/linux") into android-mainline")
+# Applies onto upstream 015a99fa7665 Linux v6.15-2443-g015a99fa7665
+# Matches android-mainline 4b9d9207f500 ("Merge  015a99fa7665 ("Merge tag 'nolibc-20250526-for-6.16-1' of git://git.kernel.org/pub/scm/linux/kernel/git/nolibc/linux-nolibc") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
