@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream dc762851444b Linux v6.15-19-gdc762851444b
-# Matches android-mainline 1fcf907c7b3c ("Merge dc762851444b ("Merge tag 'vfs-6.16-rc1.writepage' of git://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs") into android-mainline")
+# Applies onto upstream 3e406741b198 Linux v6.15-156-g3e406741b198
+# Matches android-mainline 9bc9ba0dfd40 ("Merge 3e406741b198 ("Merge tag 'vfs-6.16-rc1.selftests' of git://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch

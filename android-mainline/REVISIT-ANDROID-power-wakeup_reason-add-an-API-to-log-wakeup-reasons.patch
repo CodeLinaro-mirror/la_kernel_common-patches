@@ -334,15 +334,15 @@ diff --git a/kernel/power/Makefile b/kernel/power/Makefile
 diff --git a/kernel/power/suspend.c b/kernel/power/suspend.c
 --- a/kernel/power/suspend.c
 +++ b/kernel/power/suspend.c
-@@ -30,6 +30,7 @@
- #include <trace/events/power.h>
+@@ -31,6 +31,7 @@
  #include <linux/compiler.h>
  #include <linux/moduleparam.h>
+ #include <linux/fs.h>
 +#include <linux/wakeup_reason.h>
  
  #include "power.h"
  
-@@ -150,6 +151,8 @@ static void s2idle_loop(void)
+@@ -151,6 +152,8 @@ static void s2idle_loop(void)
  			break;
  		}
  
@@ -351,7 +351,7 @@ diff --git a/kernel/power/suspend.c b/kernel/power/suspend.c
  		if (s2idle_ops && s2idle_ops->check)
  			s2idle_ops->check();
  
-@@ -380,6 +383,7 @@ static int suspend_prepare(suspend_state_t state)
+@@ -383,6 +386,7 @@ static int suspend_prepare(suspend_state_t state)
  	if (!error)
  		return 0;
  
@@ -359,7 +359,7 @@ diff --git a/kernel/power/suspend.c b/kernel/power/suspend.c
  	dpm_save_failed_step(SUSPEND_FREEZE);
  	pm_notifier_call_chain(PM_POST_SUSPEND);
   Restore:
-@@ -408,7 +412,7 @@ void __weak arch_suspend_enable_irqs(void)
+@@ -411,7 +415,7 @@ void __weak arch_suspend_enable_irqs(void)
   */
  static int suspend_enter(suspend_state_t state, bool *wakeup)
  {
@@ -368,7 +368,7 @@ diff --git a/kernel/power/suspend.c b/kernel/power/suspend.c
  
  	error = platform_suspend_prepare(state);
  	if (error)
-@@ -416,7 +420,11 @@ static int suspend_enter(suspend_state_t state, bool *wakeup)
+@@ -419,7 +423,11 @@ static int suspend_enter(suspend_state_t state, bool *wakeup)
  
  	error = dpm_suspend_late(PMSG_SUSPEND);
  	if (error) {
@@ -380,7 +380,7 @@ diff --git a/kernel/power/suspend.c b/kernel/power/suspend.c
  		goto Platform_finish;
  	}
  	error = platform_suspend_prepare_late(state);
-@@ -425,7 +433,11 @@ static int suspend_enter(suspend_state_t state, bool *wakeup)
+@@ -428,7 +436,11 @@ static int suspend_enter(suspend_state_t state, bool *wakeup)
  
  	error = dpm_suspend_noirq(PMSG_SUSPEND);
  	if (error) {
@@ -392,7 +392,7 @@ diff --git a/kernel/power/suspend.c b/kernel/power/suspend.c
  		goto Platform_early_resume;
  	}
  	error = platform_suspend_prepare_noirq(state);
-@@ -441,8 +453,10 @@ static int suspend_enter(suspend_state_t state, bool *wakeup)
+@@ -444,8 +456,10 @@ static int suspend_enter(suspend_state_t state, bool *wakeup)
  	}
  
  	error = pm_sleep_disable_secondary_cpus();
@@ -404,7 +404,7 @@ diff --git a/kernel/power/suspend.c b/kernel/power/suspend.c
  
  	arch_suspend_disable_irqs();
  	BUG_ON(!irqs_disabled());
-@@ -513,6 +527,8 @@ int suspend_devices_and_enter(suspend_state_t state)
+@@ -516,6 +530,8 @@ int suspend_devices_and_enter(suspend_state_t state)
  	error = dpm_suspend_start(PMSG_SUSPEND);
  	if (error) {
  		pr_err("Some devices failed to suspend, or early wake event detected\n");

@@ -212,7 +212,7 @@ diff --git a/kernel/power/main.c b/kernel/power/main.c
 diff --git a/kernel/power/power.h b/kernel/power/power.h
 --- a/kernel/power/power.h
 +++ b/kernel/power/power.h
-@@ -346,5 +346,3 @@ static inline void pm_sleep_enable_secondary_cpus(void)
+@@ -350,5 +350,3 @@ static inline void pm_sleep_enable_secondary_cpus(void)
  	suspend_enable_secondary_cpus();
  	cpuidle_resume();
  }
@@ -221,7 +221,7 @@ diff --git a/kernel/power/power.h b/kernel/power/power.h
 diff --git a/kernel/power/suspend.c b/kernel/power/suspend.c
 --- a/kernel/power/suspend.c
 +++ b/kernel/power/suspend.c
-@@ -629,7 +629,12 @@ int pm_suspend(suspend_state_t state)
+@@ -636,7 +636,12 @@ int pm_suspend(suspend_state_t state)
  
  	pr_info("suspend entry (%s)\n", mem_sleep_labels[state]);
  	error = enter_state(state);
