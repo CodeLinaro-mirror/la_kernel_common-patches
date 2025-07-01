@@ -26,7 +26,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  arch/arm64/configs/amlogic_gki.fragment  | 135 ++++
  arch/arm64/configs/crashdump_defconfig   |  79 +++
  arch/arm64/configs/db845c_gki.fragment   | 354 +++++++++++
- arch/arm64/configs/gki_defconfig         | 760 +++++++++++++++++++++++
+ arch/arm64/configs/gki_defconfig         | 759 +++++++++++++++++++++++
  arch/arm64/configs/microdroid_defconfig  | 178 ++++++
  arch/arm64/configs/rockpi4_gki.fragment  |  80 +++
  arch/x86/configs/allmodconfig.fragment   |  12 +
@@ -34,7 +34,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  arch/x86/configs/gki_defconfig           | 701 +++++++++++++++++++++
  arch/x86/configs/microdroid_defconfig    | 246 ++++++++
  build.config.db845c                      |   3 -
- 13 files changed, 2651 insertions(+), 3 deletions(-)
+ 13 files changed, 2650 insertions(+), 3 deletions(-)
  create mode 100644 arch/arm/configs/allmodconfig.fragment
  create mode 100644 arch/arm64/configs/allmodconfig.fragment
  create mode 100644 arch/arm64/configs/amlogic_gki.fragment
@@ -669,7 +669,7 @@ diff --git a/arch/arm64/configs/gki_defconfig b/arch/arm64/configs/gki_defconfig
 new file mode 100644
 --- /dev/null
 +++ b/arch/arm64/configs/gki_defconfig
-@@ -0,0 +1,760 @@
+@@ -0,0 +1,759 @@
 +CONFIG_LOCALVERSION="-4k"
 +CONFIG_AUDIT=y
 +CONFIG_TIME_KUNIT_TEST=m
@@ -967,12 +967,9 @@ new file mode 100644
 +CONFIG_NFC=m
 +CONFIG_NETDEV_ADDR_LIST_TEST=m
 +CONFIG_PCI=y
-+CONFIG_PCIEPORTBUS=y
-+CONFIG_HOTPLUG_PCI_PCIE=y
 +CONFIG_PCIEAER=y
 +CONFIG_PCI_IOV=y
 +# CONFIG_VGA_ARB is not set
-+CONFIG_HOTPLUG_PCI=y
 +CONFIG_PCI_HOST_GENERIC=y
 +CONFIG_PCIE_KIRIN=y
 +CONFIG_PCIE_DW_PLAT_EP=y
@@ -1153,6 +1150,7 @@ new file mode 100644
 +CONFIG_DRM=y
 +# CONFIG_DRM_DEBUG_MODESET_LOCK is not set
 +CONFIG_BACKLIGHT_CLASS_DEVICE=y
++CONFIG_DRM_ACCEL=y
 +CONFIG_SOUND=y
 +CONFIG_SND=y
 +CONFIG_SND_HRTIMER=y
@@ -1275,6 +1273,7 @@ new file mode 100644
 +CONFIG_PWM=y
 +CONFIG_POWERCAP=y
 +CONFIG_IDLE_INJECT=y
++CONFIG_USB4=m
 +CONFIG_ANDROID_BINDER_IPC=y
 +CONFIG_ANDROID_BINDERFS=y
 +CONFIG_ANDROID_VENDOR_HOOKS=y
@@ -1864,6 +1863,7 @@ new file mode 100644
 +CONFIG_PROFILING=y
 +CONFIG_RUST=y
 +CONFIG_SMP=y
++CONFIG_X86_INTEL_LPSS=y
 +CONFIG_HYPERVISOR_GUEST=y
 +CONFIG_PARAVIRT=y
 +CONFIG_PARAVIRT_TIME_ACCOUNTING=y
@@ -2100,12 +2100,9 @@ new file mode 100644
 +CONFIG_NFC=m
 +CONFIG_NETDEV_ADDR_LIST_TEST=m
 +CONFIG_PCI=y
-+CONFIG_PCIEPORTBUS=y
-+CONFIG_HOTPLUG_PCI_PCIE=y
 +CONFIG_PCIEAER=y
 +CONFIG_PCI_MSI=y
 +CONFIG_PCI_IOV=y
-+CONFIG_HOTPLUG_PCI=y
 +CONFIG_PCIE_DW_PLAT_EP=y
 +CONFIG_PCI_ENDPOINT=y
 +CONFIG_FW_LOADER_USER_HELPER=y
@@ -2257,6 +2254,7 @@ new file mode 100644
 +CONFIG_DRM=y
 +# CONFIG_DRM_DEBUG_MODESET_LOCK is not set
 +CONFIG_BACKLIGHT_CLASS_DEVICE=y
++CONFIG_DRM_ACCEL=y
 +CONFIG_SOUND=y
 +CONFIG_SND=y
 +CONFIG_SND_HRTIMER=y
@@ -2360,6 +2358,7 @@ new file mode 100644
 +CONFIG_IIO_FORMAT_KUNIT_TEST=m
 +CONFIG_POWERCAP=y
 +CONFIG_IDLE_INJECT=y
++CONFIG_USB4=m
 +CONFIG_ANDROID_BINDER_IPC=y
 +CONFIG_ANDROID_BINDERFS=y
 +CONFIG_ANDROID_VENDOR_HOOKS=y
