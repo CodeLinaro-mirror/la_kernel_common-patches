@@ -55,21 +55,22 @@ Signed-off-by: Hridya Valsaraju <hridya@google.com>
 Signed-off-by: Palmer Dabbelt <palmerdabbelt@google.com>
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
- drivers/dma-buf/heaps/system_heap.c | 111 ++++++++++++++++++++++++----
- 1 file changed, 95 insertions(+), 16 deletions(-)
+ drivers/dma-buf/heaps/system_heap.c | 112 ++++++++++++++++++++++++----
+ 1 file changed, 96 insertions(+), 16 deletions(-)
 
 diff --git a/drivers/dma-buf/heaps/system_heap.c b/drivers/dma-buf/heaps/system_heap.c
 --- a/drivers/dma-buf/heaps/system_heap.c
 +++ b/drivers/dma-buf/heaps/system_heap.c
-@@ -22,6 +22,7 @@
+@@ -21,6 +21,8 @@
+ #include <linux/slab.h>
  #include <linux/vmalloc.h>
  
- static struct dma_heap *sys_heap;
 +static struct dma_heap *sys_uncached_heap;
- 
++
  struct system_heap_buffer {
  	struct dma_heap *heap;
-@@ -31,6 +32,8 @@ struct system_heap_buffer {
+ 	struct list_head attachments;
+@@ -29,6 +31,8 @@ struct system_heap_buffer {
  	struct sg_table sg_table;
  	int vmap_cnt;
  	void *vaddr;
@@ -78,7 +79,7 @@ diff --git a/drivers/dma-buf/heaps/system_heap.c b/drivers/dma-buf/heaps/system_
  };
  
  struct dma_heap_attachment {
-@@ -38,6 +41,8 @@ struct dma_heap_attachment {
+@@ -36,6 +40,8 @@ struct dma_heap_attachment {
  	struct sg_table *table;
  	struct list_head list;
  	bool mapped;
@@ -87,7 +88,7 @@ diff --git a/drivers/dma-buf/heaps/system_heap.c b/drivers/dma-buf/heaps/system_
  };
  
  #define LOW_ORDER_GFP (GFP_HIGHUSER | __GFP_ZERO)
-@@ -100,7 +105,7 @@ static int system_heap_attach(struct dma_buf *dmabuf,
+@@ -98,7 +104,7 @@ static int system_heap_attach(struct dma_buf *dmabuf,
  	a->dev = attachment->dev;
  	INIT_LIST_HEAD(&a->list);
  	a->mapped = false;
@@ -96,7 +97,7 @@ diff --git a/drivers/dma-buf/heaps/system_heap.c b/drivers/dma-buf/heaps/system_
  	attachment->priv = a;
  
  	mutex_lock(&buffer->lock);
-@@ -130,9 +135,13 @@ static struct sg_table *system_heap_map_dma_buf(struct dma_buf_attachment *attac
+@@ -128,9 +134,13 @@ static struct sg_table *system_heap_map_dma_buf(struct dma_buf_attachment *attac
  {
  	struct dma_heap_attachment *a = attachment->priv;
  	struct sg_table *table = a->table;
@@ -111,7 +112,7 @@ diff --git a/drivers/dma-buf/heaps/system_heap.c b/drivers/dma-buf/heaps/system_
  	if (ret)
  		return ERR_PTR(ret);
  
-@@ -145,9 +154,12 @@ static void system_heap_unmap_dma_buf(struct dma_buf_attachment *attachment,
+@@ -143,9 +153,12 @@ static void system_heap_unmap_dma_buf(struct dma_buf_attachment *attachment,
  				      enum dma_data_direction direction)
  {
  	struct dma_heap_attachment *a = attachment->priv;
@@ -125,7 +126,7 @@ diff --git a/drivers/dma-buf/heaps/system_heap.c b/drivers/dma-buf/heaps/system_
  }
  
  static int system_heap_dma_buf_begin_cpu_access(struct dma_buf *dmabuf,
-@@ -161,10 +173,12 @@ static int system_heap_dma_buf_begin_cpu_access(struct dma_buf *dmabuf,
+@@ -159,10 +172,12 @@ static int system_heap_dma_buf_begin_cpu_access(struct dma_buf *dmabuf,
  	if (buffer->vmap_cnt)
  		invalidate_kernel_vmap_range(buffer->vaddr, buffer->len);
  
@@ -142,7 +143,7 @@ diff --git a/drivers/dma-buf/heaps/system_heap.c b/drivers/dma-buf/heaps/system_
  	}
  	mutex_unlock(&buffer->lock);
  
-@@ -182,10 +196,12 @@ static int system_heap_dma_buf_end_cpu_access(struct dma_buf *dmabuf,
+@@ -180,10 +195,12 @@ static int system_heap_dma_buf_end_cpu_access(struct dma_buf *dmabuf,
  	if (buffer->vmap_cnt)
  		flush_kernel_vmap_range(buffer->vaddr, buffer->len);
  
@@ -159,7 +160,7 @@ diff --git a/drivers/dma-buf/heaps/system_heap.c b/drivers/dma-buf/heaps/system_
  	}
  	mutex_unlock(&buffer->lock);
  
-@@ -200,6 +216,9 @@ static int system_heap_mmap(struct dma_buf *dmabuf, struct vm_area_struct *vma)
+@@ -198,6 +215,9 @@ static int system_heap_mmap(struct dma_buf *dmabuf, struct vm_area_struct *vma)
  	struct sg_page_iter piter;
  	int ret;
  
@@ -169,7 +170,7 @@ diff --git a/drivers/dma-buf/heaps/system_heap.c b/drivers/dma-buf/heaps/system_
  	for_each_sgtable_page(table, &piter, vma->vm_pgoff) {
  		struct page *page = sg_page_iter_page(&piter);
  
-@@ -221,17 +240,21 @@ static void *system_heap_do_vmap(struct system_heap_buffer *buffer)
+@@ -219,17 +239,21 @@ static void *system_heap_do_vmap(struct system_heap_buffer *buffer)
  	struct page **pages = vmalloc(sizeof(struct page *) * npages);
  	struct page **tmp = pages;
  	struct sg_page_iter piter;
@@ -192,7 +193,7 @@ diff --git a/drivers/dma-buf/heaps/system_heap.c b/drivers/dma-buf/heaps/system_
  	vfree(pages);
  
  	if (!vaddr)
-@@ -331,10 +354,11 @@ static struct page *alloc_largest_available(unsigned long size,
+@@ -329,10 +353,11 @@ static struct page *alloc_largest_available(unsigned long size,
  	return NULL;
  }
  
@@ -208,7 +209,7 @@ diff --git a/drivers/dma-buf/heaps/system_heap.c b/drivers/dma-buf/heaps/system_
  {
  	struct system_heap_buffer *buffer;
  	DEFINE_DMA_BUF_EXPORT_INFO(exp_info);
-@@ -355,6 +379,7 @@ static struct dma_buf *system_heap_allocate(struct dma_heap *heap,
+@@ -353,6 +378,7 @@ static struct dma_buf *system_heap_allocate(struct dma_heap *heap,
  	mutex_init(&buffer->lock);
  	buffer->heap = heap;
  	buffer->len = len;
@@ -216,7 +217,7 @@ diff --git a/drivers/dma-buf/heaps/system_heap.c b/drivers/dma-buf/heaps/system_
  
  	INIT_LIST_HEAD(&pages);
  	i = 0;
-@@ -400,6 +425,18 @@ static struct dma_buf *system_heap_allocate(struct dma_heap *heap,
+@@ -398,6 +424,18 @@ static struct dma_buf *system_heap_allocate(struct dma_heap *heap,
  		ret = PTR_ERR(dmabuf);
  		goto free_pages;
  	}
@@ -235,7 +236,7 @@ diff --git a/drivers/dma-buf/heaps/system_heap.c b/drivers/dma-buf/heaps/system_
  	return dmabuf;
  
  free_pages:
-@@ -417,10 +454,40 @@ static struct dma_buf *system_heap_allocate(struct dma_heap *heap,
+@@ -415,10 +453,40 @@ static struct dma_buf *system_heap_allocate(struct dma_heap *heap,
  	return ERR_PTR(ret);
  }
  
@@ -276,7 +277,7 @@ diff --git a/drivers/dma-buf/heaps/system_heap.c b/drivers/dma-buf/heaps/system_
  static int __init system_heap_create(void)
  {
  	struct dma_heap_export_info exp_info;
-@@ -433,6 +500,18 @@ static int __init system_heap_create(void)
+@@ -432,6 +500,18 @@ static int __init system_heap_create(void)
  	if (IS_ERR(sys_heap))
  		return PTR_ERR(sys_heap);
  

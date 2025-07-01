@@ -39,8 +39,8 @@ diff --git a/drivers/dma-buf/heaps/system_heap.c b/drivers/dma-buf/heaps/system_
 +#include <linux/swiotlb.h>
  #include <linux/vmalloc.h>
  
- static struct dma_heap *sys_heap;
-@@ -59,6 +62,28 @@ static gfp_t order_flags[] = {HIGH_ORDER_GFP, HIGH_ORDER_GFP, LOW_ORDER_GFP};
+ static struct dma_heap *sys_uncached_heap;
+@@ -58,6 +61,28 @@ static gfp_t order_flags[] = {HIGH_ORDER_GFP, HIGH_ORDER_GFP, LOW_ORDER_GFP};
  static const unsigned int orders[] = {8, 4, 0};
  #define NUM_ORDERS ARRAY_SIZE(orders)
  
@@ -69,7 +69,7 @@ diff --git a/drivers/dma-buf/heaps/system_heap.c b/drivers/dma-buf/heaps/system_
  static struct sg_table *dup_sg_table(struct sg_table *table)
  {
  	struct sg_table *new_table;
-@@ -145,6 +170,13 @@ static struct sg_table *system_heap_map_dma_buf(struct dma_buf_attachment *attac
+@@ -144,6 +169,13 @@ static struct sg_table *system_heap_map_dma_buf(struct dma_buf_attachment *attac
  	if (ret)
  		return ERR_PTR(ret);
  
