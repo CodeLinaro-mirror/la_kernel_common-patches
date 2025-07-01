@@ -77,12 +77,11 @@ Signed-off-by: Nathan Chancellor <nathan@kernel.org>
 ---
  arch/x86/kernel/fpu/init.c |  4 ++++
  include/linux/sched/task.h | 22 ++++++++++++++++++++++
- init/Kconfig.gki           | 20 --------------------
  init/init_task.c           |  5 +++++
  init/main.c                | 28 ++++++++++++++++++++++++++++
  kernel/fork.c              |  2 +-
  kernel/sched/sched.h       |  1 +
- 7 files changed, 61 insertions(+), 21 deletions(-)
+ 6 files changed, 61 insertions(+), 1 deletion(-)
 
 diff --git a/arch/x86/kernel/fpu/init.c b/arch/x86/kernel/fpu/init.c
 --- a/arch/x86/kernel/fpu/init.c
@@ -135,61 +134,6 @@ diff --git a/include/linux/sched/task.h b/include/linux/sched/task.h
 +#endif /* CONFIG_GKI_DYNAMIC_TASK_STRUCT_SIZE */
 +
  #endif /* _LINUX_SCHED_TASK_H */
-diff --git a/init/Kconfig.gki b/init/Kconfig.gki
---- a/init/Kconfig.gki
-+++ b/init/Kconfig.gki
-@@ -1,12 +1,10 @@
- config GKI_HIDDEN_DRM_CONFIGS
- 	bool "Hidden DRM configs needed for GKI"
--	select AUXILIARY_BUS if (X86)
- 	select DRM_KMS_HELPER if (HAS_IOMEM && DRM)
- 	select DRM_GEM_SHMEM_HELPER if (DRM)
- 	select DRM_MIPI_DSI
- 	select DRM_PRIVACY_SCREEN if (X86)
- 	select DRM_TTM if (HAS_IOMEM && DRM)
--	select HMM_MIRROR if (X86 && DRM)
- 	select VIDEOMODE_HELPERS
- 	select WANT_DEV_COREDUMP
- 	select INTERVAL_TREE
-@@ -88,8 +86,6 @@ config GKI_HIDDEN_GPIO_CONFIGS
- 	bool "Hidden GPIO configs needed for GKI"
- 	select PINCTRL_SINGLE if (PINCTRL && OF && HAS_IOMEM)
- 	select GPIO_PL061 if (HAS_IOMEM && ARM_AMBA && GPIOLIB)
--	select GPIO_SWNODE_UNDEFINED if (X86)
--	select GPIOLIB_IRQCHIP if (GPIOLIB && X86)
- 	help
- 	  Dummy config option used to enable hidden GPIO configs.
- 	  These are normally selected implicitly when a module
-@@ -259,21 +255,6 @@ config GKI_HIDDEN_DMA_CONFIGS
- 	  Dummy config option used to enable the hidden DMA configs,
- 	  required by various SoC platforms.
- 
--config GKI_DYNAMIC_TASK_STRUCT_SIZE
--	bool "Dynamic task_struct size needed for GKI"
--	select ARCH_WANTS_DYNAMIC_TASK_STRUCT
--	help
--	  Avoid static allocation of memory for vendor data in task_struct.
--
--config GKI_TASK_STRUCT_VENDOR_SIZE_MAX
--	int "Max vendor data size in bytes"
--	default 512
--	depends on GKI_DYNAMIC_TASK_STRUCT_SIZE
--	help
--	  Allows vendor to choose the maximum size which can be added to
--	  task_struct dynamically when the GKI_DYNAMIC_TASK_STRUCT_SIZE
--	  option is enabled.
--
- # Atrocities needed for
- # a) building GKI modules in separate tree, or
- # b) building drivers that are not modularizable
-@@ -307,7 +288,6 @@ config GKI_HACKS_TO_FIX
- 	select GKI_HIDDEN_MM_CONFIGS
- 	select GKI_HIDDEN_ETHERNET_CONFIGS
- 	select GKI_HIDDEN_DMA_CONFIGS
--	select GKI_DYNAMIC_TASK_STRUCT_SIZE
- 
- 	help
- 	  Dummy config option used to enable core functionality used by
 diff --git a/init/init_task.c b/init/init_task.c
 --- a/init/init_task.c
 +++ b/init/init_task.c

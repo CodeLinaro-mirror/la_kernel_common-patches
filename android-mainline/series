@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 6d5b940e1e14 Linux v6.15-8-g6d5b940e1e14
-# Matches android-mainline 6c9d641b21af ("ANDROID: GKI: Enable Compute Acceleration Framework")
+# Applies onto upstream dc762851444b Linux v6.15-19-gdc762851444b
+# Matches android-mainline 1fcf907c7b3c ("Merge dc762851444b ("Merge tag 'vfs-6.16-rc1.writepage' of git://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
