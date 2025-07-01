@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream b08494a8f741 Linux v6.15-5616-gb08494a8f741
-# Matches android-mainline c9c3eb03f5d2 ("Merge b08494a8f741 ("Merge tag 'drm-next-2025-05-28' of https://gitlab.freedesktop.org/drm/kernel") into android-mainline")
+# Matches android-mainline b840707bb916 ("ANDROID: dma-buf: heaps: system: Remove global variable")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch

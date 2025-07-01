@@ -23,11 +23,11 @@ Signed-off-by: Matthias Maennich <maennich@google.com>
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  .bazelignore |    1 +
- BUILD.bazel  | 3099 ++++++++++++++++++++++++++++++++++++++++++++++++++
+ BUILD.bazel  | 3100 ++++++++++++++++++++++++++++++++++++++++++++++++++
  Makefile     |    4 +
  abi.bzl      |  155 +++
  modules.bzl  |  212 ++++
- 5 files changed, 3471 insertions(+)
+ 5 files changed, 3472 insertions(+)
  create mode 100644 .bazelignore
  create mode 100644 BUILD.bazel
  create mode 100644 abi.bzl
@@ -43,7 +43,7 @@ diff --git a/BUILD.bazel b/BUILD.bazel
 new file mode 100644
 --- /dev/null
 +++ b/BUILD.bazel
-@@ -0,0 +1,3099 @@
+@@ -0,0 +1,3100 @@
 +# SPDX-License-Identifier: GPL-2.0
 +# Copyright (C) 2021 The Android Open Source Project
 +
@@ -963,6 +963,7 @@ new file mode 100644
 +    "drivers/gpu/drm/bridge/synopsys/dw-hdmi.ko",
 +    "drivers/gpu/drm/bridge/synopsys/dw-mipi-dsi.ko",
 +    "drivers/gpu/drm/display/drm_display_helper.ko",
++    "drivers/gpu/drm/display/drm_dp_aux_bus.ko",
 +    "drivers/gpu/drm/drm_dma_helper.ko",
 +    "drivers/gpu/drm/rockchip/rockchipdrm.ko",
 +    "drivers/i2c/busses/i2c-rk3x.ko",

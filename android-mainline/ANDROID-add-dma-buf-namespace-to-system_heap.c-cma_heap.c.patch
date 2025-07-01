@@ -29,7 +29,7 @@ diff --git a/drivers/dma-buf/heaps/cma_heap.c b/drivers/dma-buf/heaps/cma_heap.c
 diff --git a/drivers/dma-buf/heaps/system_heap.c b/drivers/dma-buf/heaps/system_heap.c
 --- a/drivers/dma-buf/heaps/system_heap.c
 +++ b/drivers/dma-buf/heaps/system_heap.c
-@@ -547,3 +547,4 @@ static int __init system_heap_create(void)
+@@ -546,3 +546,4 @@ static int __init system_heap_create(void)
  	return 0;
  }
  module_init(system_heap_create);
