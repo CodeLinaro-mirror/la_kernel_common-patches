@@ -761,7 +761,7 @@ diff --git a/kernel/sched/cputime.c b/kernel/sched/cputime.c
 diff --git a/kernel/sched/ext.c b/kernel/sched/ext.c
 --- a/kernel/sched/ext.c
 +++ b/kernel/sched/ext.c
-@@ -1040,6 +1040,7 @@ static struct kobject *scx_root_kobj;
+@@ -1141,6 +1141,7 @@ static struct kset *scx_kset;
  
  #define CREATE_TRACE_POINTS
  #include <trace/events/sched_ext.h>
