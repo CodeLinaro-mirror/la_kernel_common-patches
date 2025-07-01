@@ -30,11 +30,11 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  arch/arm64/configs/microdroid_defconfig  | 178 ++++++
  arch/arm64/configs/rockpi4_gki.fragment  |  80 +++
  arch/x86/configs/allmodconfig.fragment   |  12 +
- arch/x86/configs/crashdump_defconfig     |  83 +++
- arch/x86/configs/gki_defconfig           | 701 +++++++++++++++++++++
+ arch/x86/configs/crashdump_defconfig     |  82 +++
+ arch/x86/configs/gki_defconfig           | 700 +++++++++++++++++++++
  arch/x86/configs/microdroid_defconfig    | 246 ++++++++
  build.config.db845c                      |   3 -
- 13 files changed, 2650 insertions(+), 3 deletions(-)
+ 13 files changed, 2648 insertions(+), 3 deletions(-)
  create mode 100644 arch/arm/configs/allmodconfig.fragment
  create mode 100644 arch/arm64/configs/allmodconfig.fragment
  create mode 100644 arch/arm64/configs/amlogic_gki.fragment
@@ -1718,7 +1718,7 @@ diff --git a/arch/x86/configs/crashdump_defconfig b/arch/x86/configs/crashdump_d
 new file mode 100644
 --- /dev/null
 +++ b/arch/x86/configs/crashdump_defconfig
-@@ -0,0 +1,83 @@
+@@ -0,0 +1,82 @@
 +# CONFIG_WERROR is not set
 +# CONFIG_LOCALVERSION_AUTO is not set
 +CONFIG_KERNEL_LZ4=y
@@ -1744,7 +1744,6 @@ new file mode 100644
 +# CONFIG_X86_MCE is not set
 +# CONFIG_PERF_EVENTS_AMD_UNCORE is not set
 +# CONFIG_X86_IOPL_IOPERM is not set
-+# CONFIG_X86_5LEVEL is not set
 +# CONFIG_MTRR_SANITIZER is not set
 +# CONFIG_X86_INTEL_MEMORY_PROTECTION_KEYS is not set
 +CONFIG_PHYSICAL_START=0x100000
@@ -1806,7 +1805,7 @@ diff --git a/arch/x86/configs/gki_defconfig b/arch/x86/configs/gki_defconfig
 new file mode 100644
 --- /dev/null
 +++ b/arch/x86/configs/gki_defconfig
-@@ -0,0 +1,701 @@
+@@ -0,0 +1,700 @@
 +CONFIG_KERNEL_LZ4=y
 +CONFIG_AUDIT=y
 +CONFIG_TIME_KUNIT_TEST=m
@@ -1869,7 +1868,6 @@ new file mode 100644
 +CONFIG_PARAVIRT_TIME_ACCOUNTING=y
 +CONFIG_NR_CPUS=32
 +# CONFIG_X86_MCE is not set
-+# CONFIG_X86_5LEVEL is not set
 +# CONFIG_MTRR_SANITIZER is not set
 +CONFIG_X86_USER_SHADOW_STACK=y
 +CONFIG_EFI=y

@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 2bd1bea5fa6a Linux v6.15-2112-g2bd1bea5fa6a
-# Matches android-mainline b2426b5bc9b0 ("Merge 2bd1bea5fa6a ("Merge tag 'irq-cleanups-2025-05-25' of git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip") into android-mainline")
+# Matches android-mainline b41b3dd3dd13 ("ANDROID: gki_defconfig: drop !CONFIG_X86_5LEVEL")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
