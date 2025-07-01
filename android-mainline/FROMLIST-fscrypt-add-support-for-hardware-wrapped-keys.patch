@@ -46,13 +46,13 @@ Signed-off-by: Eric Biggers <ebiggers@google.com>
 ---
  Documentation/filesystems/fscrypt.rst | 187 ++++++++++++++++++++------
  fs/crypto/fscrypt_private.h           |  75 +++++++++--
- fs/crypto/hkdf.c                      |   8 +-
+ fs/crypto/hkdf.c                      |   4 +-
  fs/crypto/inline_crypt.c              |  44 +++++-
- fs/crypto/keyring.c                   | 138 +++++++++++++------
+ fs/crypto/keyring.c                   | 132 ++++++++++++------
  fs/crypto/keysetup.c                  |  63 +++++++--
  fs/crypto/keysetup_v1.c               |   4 +-
  include/uapi/linux/fscrypt.h          |   6 +-
- 8 files changed, 417 insertions(+), 108 deletions(-)
+ 8 files changed, 410 insertions(+), 105 deletions(-)
 
 diff --git a/Documentation/filesystems/fscrypt.rst b/Documentation/filesystems/fscrypt.rst
 --- a/Documentation/filesystems/fscrypt.rst
@@ -506,14 +506,10 @@ diff --git a/fs/crypto/fscrypt_private.h b/fs/crypto/fscrypt_private.h
 diff --git a/fs/crypto/hkdf.c b/fs/crypto/hkdf.c
 --- a/fs/crypto/hkdf.c
 +++ b/fs/crypto/hkdf.c
-@@ -1,6 +1,12 @@
+@@ -1,6 +1,8 @@
  // SPDX-License-Identifier: GPL-2.0
  /*
 - * This is used to derive keys from the fscrypt master keys.
-+ * Implementation of HKDF ("HMAC-based Extract-and-Expand Key Derivation
-+ * Function"), aka RFC 5869.  See also the original paper (Krawczyk 2010):
-+ * "Cryptographic Extraction and Key Derivation: The HKDF Scheme".
-+ *
 + * This is used to derive keys from the fscrypt master keys (or from the
 + * "software secrets" which hardware derives from the fscrypt master keys, in
 + * the case that the fscrypt master keys are hardware-wrapped keys).
@@ -625,13 +621,7 @@ diff --git a/fs/crypto/keyring.c b/fs/crypto/keyring.c
  }
  
  static void fscrypt_user_key_describe(const struct key *key, struct seq_file *m)
-@@ -553,25 +553,50 @@ static int do_add_master_key(struct super_block *sb,
- 
- static int add_master_key(struct super_block *sb,
- 			  struct fscrypt_master_key_secret *secret,
--			  struct fscrypt_key_specifier *key_spec)
-+			  struct fscrypt_key_specifier *key_spec, u32 flags)
- {
+@@ -558,20 +558,45 @@ static int add_master_key(struct super_block *sb,
  	int err;
  
  	if (key_spec->type == FSCRYPT_KEY_SPEC_TYPE_IDENTIFIER) {
@@ -778,7 +768,7 @@ diff --git a/fs/crypto/keyring.c b/fs/crypto/keyring.c
  	err = 0;
  	goto out_put;
  
-@@ -734,23 +780,32 @@ int fscrypt_ioctl_add_key(struct file *filp, void __user *_uarg)
+@@ -734,19 +780,28 @@ int fscrypt_ioctl_add_key(struct file *filp, void __user *_uarg)
  		return -EACCES;
  
  	memset(&secret, 0, sizeof(secret));
@@ -810,11 +800,6 @@ diff --git a/fs/crypto/keyring.c b/fs/crypto/keyring.c
 +		if (copy_from_user(secret.bytes, uarg->raw, secret.size))
  			goto out_wipe_secret;
  	}
- 
--	err = add_master_key(sb, &secret, &arg.key_spec);
-+	err = add_master_key(sb, &secret, &arg.key_spec, arg.flags);
- 	if (err)
- 		goto out_wipe_secret;
  
 @@ -770,13 +825,13 @@ EXPORT_SYMBOL_GPL(fscrypt_ioctl_add_key);
  static void
@@ -848,15 +833,6 @@ diff --git a/fs/crypto/keyring.c b/fs/crypto/keyring.c
  				  NULL, 0, key_identifier,
  				  FSCRYPT_KEY_IDENTIFIER_SIZE);
  out:
-@@ -817,7 +873,7 @@ int fscrypt_add_test_dummy_key(struct super_block *sb,
- 	int err;
- 
- 	fscrypt_get_test_dummy_secret(&secret);
--	err = add_master_key(sb, &secret, key_spec);
-+	err = add_master_key(sb, &secret, key_spec, 0);
- 	wipe_master_key_secret(&secret);
- 	return err;
- }
 diff --git a/fs/crypto/keysetup.c b/fs/crypto/keysetup.c
 --- a/fs/crypto/keysetup.c
 +++ b/fs/crypto/keysetup.c

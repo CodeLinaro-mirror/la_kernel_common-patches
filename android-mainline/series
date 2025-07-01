@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 0ff41df1cb26 Linux v6.15
-# Matches android-mainline d620932ebc9b ("Merge tag 'v6.15' into android-mainline")
+# Matches android-mainline 877375b0c389 ("ANDROID: Delete kernel_aarch64_download_or_build.")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -206,5 +206,5 @@ TODO-usb-gadget-f_fs-Move-MAX_ALT_SETTINGS-to-correct-place.patch
 TODO-ANDROID-dma-buf-dma-heap-Fix-incorrect-merge-conflict-resolution.patch
 TODO-scsi-ufshch-Wait-for-status-to-be-removed.patch
 TODO-ANDROID-scripts-Makefile.modinst-Fix-merge-resolution-issue.patch
-TODO-Revert-this-in-android-mainline.patch
+TODO-Re-remove-CONFIG_SND_HDA_SCODEC_CS35L56_KUNIT_TEST-from-android-mainline.patch
 _____ANNOTATION-remove-ANNOTATIONS-file_____.patch

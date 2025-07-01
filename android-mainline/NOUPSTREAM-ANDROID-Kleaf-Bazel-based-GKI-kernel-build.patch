@@ -23,11 +23,11 @@ Signed-off-by: Matthias Maennich <maennich@google.com>
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  .bazelignore |    1 +
- BUILD.bazel  | 3098 ++++++++++++++++++++++++++++++++++++++++++++++++++
+ BUILD.bazel  | 3095 ++++++++++++++++++++++++++++++++++++++++++++++++++
  Makefile     |    4 +
  abi.bzl      |  155 +++
  modules.bzl  |  211 ++++
- 5 files changed, 3469 insertions(+)
+ 5 files changed, 3466 insertions(+)
  create mode 100644 .bazelignore
  create mode 100644 BUILD.bazel
  create mode 100644 abi.bzl
@@ -43,7 +43,7 @@ diff --git a/BUILD.bazel b/BUILD.bazel
 new file mode 100644
 --- /dev/null
 +++ b/BUILD.bazel
-@@ -0,0 +1,3098 @@
+@@ -0,0 +1,3095 @@
 +# SPDX-License-Identifier: GPL-2.0
 +# Copyright (C) 2021 The Android Open Source Project
 +
@@ -58,7 +58,6 @@ new file mode 100644
 +load(
 +    "//build/kernel/kleaf:common_kernels.bzl",
 +    "common_kernel",
-+    "define_prebuilts",
 +)
 +load("//build/kernel/kleaf:constants.bzl", "COMMON_KCFLAGS", "DEFAULT_GKI_OUTS", "X86_64_OUTS")
 +load("//build/kernel/kleaf:fail.bzl", "fail_rule")
@@ -442,8 +441,6 @@ new file mode 100644
 +    srcs = [":kernel_kythe_files"],
 +    visibility = ["//visibility:public"],
 +)
-+
-+define_prebuilts(visibility = ["//visibility:public"])
 +
 +# Microdroid is not a real device. The kernel image is built with special
 +#  configs to reduce the size. Hence, not using mixed build.
