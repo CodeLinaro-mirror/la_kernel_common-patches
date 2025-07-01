@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 3e406741b198 Linux v6.15-156-g3e406741b198
-# Matches android-mainline 9bc9ba0dfd40 ("Merge 3e406741b198 ("Merge tag 'vfs-6.16-rc1.selftests' of git://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs") into android-mainline")
+# Matches android-mainline d32fa701bd5c ("Revert "ANDROID: GKI: Don't compact data structures when CONFIG_ZSMALLOC=n"")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -84,7 +84,6 @@ _____ANNOTATION-cpufreq-changes_____.patch
 ANDROID-cpufreq-track-per-task-time-in-state.patch
 ANDROID-cpufreq-create-dummy-cpufreq-driver.patch
 _____ANNOTATION-mm-memory-management-changes_____.patch
-NOUPSTREAM-ANDROID-GKI-Don-t-compact-data-structures-when-CONFIG_ZSMALLOC-n.patch
 ANDROID-mm-lru_cache_disable-skips-lru-cache-drainnig.patch
 ANDROID-arm64-mm-Add-command-line-option-to-make-ZONE_DMA32-empty.patch
 ANDROID-mm-cma-retry-allocations-in-cma_alloc.patch
