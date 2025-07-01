@@ -204,7 +204,7 @@ diff --git a/include/linux/dma-direct.h b/include/linux/dma-direct.h
 diff --git a/kernel/dma/direct.c b/kernel/dma/direct.c
 --- a/kernel/dma/direct.c
 +++ b/kernel/dma/direct.c
-@@ -61,7 +61,8 @@ static gfp_t dma_direct_optimal_gfp_mask(struct device *dev, u64 *phys_limit)
+@@ -62,7 +62,8 @@ static gfp_t dma_direct_optimal_gfp_mask(struct device *dev, u64 *phys_limit)
  	*phys_limit = dma_to_phys(dev, dma_limit);
  	if (*phys_limit <= zone_dma_limit)
  		return GFP_DMA;
@@ -214,7 +214,7 @@ diff --git a/kernel/dma/direct.c b/kernel/dma/direct.c
  		return GFP_DMA32;
  	return 0;
  }
-@@ -145,7 +146,8 @@ static struct page *__dma_direct_alloc_pages(struct device *dev, size_t size,
+@@ -146,7 +147,8 @@ static struct page *__dma_direct_alloc_pages(struct device *dev, size_t size,
  
  		if (IS_ENABLED(CONFIG_ZONE_DMA32) &&
  		    phys_limit < DMA_BIT_MASK(64) &&

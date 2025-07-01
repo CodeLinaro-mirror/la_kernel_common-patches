@@ -83,7 +83,7 @@ diff --git a/drivers/cpuidle/cpuidle-psci.c b/drivers/cpuidle/cpuidle-psci.c
  #include <trace/events/power.h>
  
  #include "cpuidle-psci.h"
-@@ -66,6 +67,8 @@ static __cpuidle int __psci_enter_domain_idle_state(struct cpuidle_device *dev,
+@@ -78,6 +79,8 @@ static __cpuidle int __psci_enter_domain_idle_state(struct cpuidle_device *dev,
  		return -1;
  
  	/* Do runtime PM to manage a hierarchical CPU toplogy. */
@@ -92,7 +92,7 @@ diff --git a/drivers/cpuidle/cpuidle-psci.c b/drivers/cpuidle/cpuidle-psci.c
  	if (s2idle)
  		dev_pm_genpd_suspend(pd_dev);
  	else
-@@ -84,6 +87,8 @@ static __cpuidle int __psci_enter_domain_idle_state(struct cpuidle_device *dev,
+@@ -96,6 +99,8 @@ static __cpuidle int __psci_enter_domain_idle_state(struct cpuidle_device *dev,
  	else
  		pm_runtime_get_sync(pd_dev);
  
@@ -100,7 +100,7 @@ diff --git a/drivers/cpuidle/cpuidle-psci.c b/drivers/cpuidle/cpuidle-psci.c
 +
  	cpu_pm_exit();
  
- 	/* Clear the domain state to start fresh when back from idle. */
+ 	/* Correct domain-idlestate statistics if we failed to enter. */
 diff --git a/drivers/cpuidle/cpuidle.c b/drivers/cpuidle/cpuidle.c
 --- a/drivers/cpuidle/cpuidle.c
 +++ b/drivers/cpuidle/cpuidle.c

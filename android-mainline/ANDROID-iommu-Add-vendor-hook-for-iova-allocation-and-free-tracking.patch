@@ -33,7 +33,7 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
 diff --git a/drivers/iommu/dma-iommu.c b/drivers/iommu/dma-iommu.c
 --- a/drivers/iommu/dma-iommu.c
 +++ b/drivers/iommu/dma-iommu.c
-@@ -32,6 +32,7 @@
+@@ -33,6 +33,7 @@
  #include <linux/swiotlb.h>
  #include <linux/vmalloc.h>
  #include <trace/events/swiotlb.h>
@@ -41,7 +41,7 @@ diff --git a/drivers/iommu/dma-iommu.c b/drivers/iommu/dma-iommu.c
  
  #include "dma-iommu.h"
  #include "iommu-pages.h"
-@@ -779,6 +780,7 @@ static dma_addr_t iommu_dma_alloc_iova(struct iommu_domain *domain,
+@@ -780,6 +781,7 @@ static dma_addr_t iommu_dma_alloc_iova(struct iommu_domain *domain,
  
  	iova = alloc_iova_fast(iovad, iova_len, dma_limit >> shift, true);
  done:
@@ -49,7 +49,7 @@ diff --git a/drivers/iommu/dma-iommu.c b/drivers/iommu/dma-iommu.c
  	return (dma_addr_t)iova << shift;
  }
  
-@@ -797,6 +799,8 @@ static void iommu_dma_free_iova(struct iommu_domain *domain, dma_addr_t iova,
+@@ -798,6 +800,8 @@ static void iommu_dma_free_iova(struct iommu_domain *domain, dma_addr_t iova,
  	else
  		free_iova_fast(iovad, iova_pfn(iovad, iova),
  				size >> iova_shift(iovad));

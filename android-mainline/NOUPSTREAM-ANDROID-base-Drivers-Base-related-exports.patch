@@ -26,8 +26,8 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 diff --git a/drivers/base/arch_topology.c b/drivers/base/arch_topology.c
 --- a/drivers/base/arch_topology.c
 +++ b/drivers/base/arch_topology.c
-@@ -261,6 +261,8 @@ static int register_cpu_capacity_sysctl(void)
- subsys_initcall(register_cpu_capacity_sysctl);
+@@ -209,6 +209,8 @@ static void update_topology_flags_workfn(struct work_struct *work);
+ static DECLARE_WORK(update_topology_flags_work, update_topology_flags_workfn);
  
  static int update_topology;
 +bool topology_update_done;
@@ -35,7 +35,7 @@ diff --git a/drivers/base/arch_topology.c b/drivers/base/arch_topology.c
  
  int topology_update_cpu_topology(void)
  {
-@@ -275,6 +277,7 @@ static void update_topology_flags_workfn(struct work_struct *work)
+@@ -223,6 +225,7 @@ static void update_topology_flags_workfn(struct work_struct *work)
  {
  	update_topology = 1;
  	rebuild_sched_domains();
@@ -46,7 +46,7 @@ diff --git a/drivers/base/arch_topology.c b/drivers/base/arch_topology.c
 diff --git a/include/linux/arch_topology.h b/include/linux/arch_topology.h
 --- a/include/linux/arch_topology.h
 +++ b/include/linux/arch_topology.h
-@@ -98,5 +98,6 @@ void reset_cpu_topology(void);
+@@ -90,5 +90,6 @@ void reset_cpu_topology(void);
  int parse_acpi_topology(void);
  void freq_inv_set_max_ratio(int cpu, u64 max_rate);
  #endif

@@ -17,11 +17,11 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 diff --git a/drivers/cpufreq/cpufreq.c b/drivers/cpufreq/cpufreq.c
 --- a/drivers/cpufreq/cpufreq.c
 +++ b/drivers/cpufreq/cpufreq.c
-@@ -2805,6 +2805,7 @@ static int cpufreq_set_policy(struct cpufreq_policy *policy,
+@@ -2736,6 +2736,7 @@ static int cpufreq_set_policy(struct cpufreq_policy *policy,
  
  	return ret;
  }
 +EXPORT_TRACEPOINT_SYMBOL_GPL(cpu_frequency_limits);
  
- /**
-  * cpufreq_update_policy - Re-evaluate an existing cpufreq policy.
+ static void cpufreq_policy_refresh(struct cpufreq_policy *policy)
+ {
