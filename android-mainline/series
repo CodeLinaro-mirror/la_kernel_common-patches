@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream bbff27b54e42 Linux v6.15-5758-gbbff27b54e42
-# Matches android-mainline 6e0a01be88bb ("UPSTREAM: PM: sleep: Add locking to dpm_async_resume_children()")
+# Applies onto upstream 47cf96fbe393 Linux v6.15-5854-g47cf96fbe393
+# Matches android-mainline 68e8e28a4c82 ("Merge 47cf96fbe393 ("Merge tag 'arm64-upstream' of git://git.kernel.org/pub/scm/linux/kernel/git/arm64/linux") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
