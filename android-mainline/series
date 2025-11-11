@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream bf373e4c786b Linux v6.15-8153-gbf373e4c786b
-# Matches android-mainline 06dd8ae40a3b ("ANDROID: GKI: x86: Enable BIOS signature checker as x86 hidden")
+# Applies onto upstream 9d230d500b0e Linux v6.15-8175-g9d230d500b0e
+# Matches android-mainline 70c3ddbdcc11 ("Merge 9d230d500b0e ("Merge tag 'driver-core-6.16-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/driver-core/driver-core") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
