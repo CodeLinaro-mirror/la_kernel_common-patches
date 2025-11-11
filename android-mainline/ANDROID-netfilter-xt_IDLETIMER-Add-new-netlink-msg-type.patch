@@ -32,8 +32,8 @@ Signed-off-by: Matthias Maennich <maennich@google.com>
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  include/uapi/linux/netfilter/xt_IDLETIMER.h |   2 +-
- net/netfilter/xt_IDLETIMER.c                | 299 ++++++++++++++++++--
- 2 files changed, 277 insertions(+), 24 deletions(-)
+ net/netfilter/xt_IDLETIMER.c                | 297 ++++++++++++++++++--
+ 2 files changed, 276 insertions(+), 23 deletions(-)
 
 diff --git a/include/uapi/linux/netfilter/xt_IDLETIMER.h b/include/uapi/linux/netfilter/xt_IDLETIMER.h
 --- a/include/uapi/linux/netfilter/xt_IDLETIMER.h
@@ -314,7 +314,7 @@ diff --git a/net/netfilter/xt_IDLETIMER.c b/net/netfilter/xt_IDLETIMER.c
  
 +	timer_setup(&info->timer->timer, idletimer_tg_expired, 0);
  	mod_timer(&info->timer->timer,
- 		  msecs_to_jiffies(info->timeout * 1000) + jiffies);
+ 		  secs_to_jiffies(info->timeout) + jiffies);
  
 @@ -184,7 +366,7 @@ static int idletimer_tg_create_v1(struct idletimer_tg_info_v1 *info)
  {
@@ -361,15 +361,6 @@ diff --git a/net/netfilter/xt_IDLETIMER.c b/net/netfilter/xt_IDLETIMER.c
  
  	INIT_WORK(&info->timer->work, idletimer_tg_work);
  
-@@ -229,7 +427,7 @@ static int idletimer_tg_create_v1(struct idletimer_tg_info_v1 *info)
- 	} else {
- 		timer_setup(&info->timer->timer, idletimer_tg_expired, 0);
- 		mod_timer(&info->timer->timer,
--				msecs_to_jiffies(info->timeout * 1000) + jiffies);
-+			  msecs_to_jiffies(info->timeout * 1000) + jiffies);
- 	}
- 
- 	return 0;
 @@ -242,6 +440,41 @@ static int idletimer_tg_create_v1(struct idletimer_tg_info_v1 *info)
  	return ret;
  }
@@ -422,7 +413,7 @@ diff --git a/net/netfilter/xt_IDLETIMER.c b/net/netfilter/xt_IDLETIMER.c
  		 info->label, info->timeout);
  
 -	mod_timer(&info->timer->timer,
--		  msecs_to_jiffies(info->timeout * 1000) + jiffies);
+-		  secs_to_jiffies(info->timeout) + jiffies);
 +	info->timer->active = true;
 +
 +	if (time_before(info->timer->timer.expires, now)) {
@@ -449,7 +440,7 @@ diff --git a/net/netfilter/xt_IDLETIMER.c b/net/netfilter/xt_IDLETIMER.c
  		alarm_start_relative(&info->timer->alarm, tout);
  	} else {
 -		mod_timer(&info->timer->timer,
--				msecs_to_jiffies(info->timeout * 1000) + jiffies);
+-				secs_to_jiffies(info->timeout) + jiffies);
 +		info->timer->active = true;
 +
 +		if (time_before(info->timer->timer.expires, now)) {
@@ -468,7 +459,7 @@ diff --git a/net/netfilter/xt_IDLETIMER.c b/net/netfilter/xt_IDLETIMER.c
  	if (info->timer) {
  		info->timer->refcnt++;
 -		mod_timer(&info->timer->timer,
--			  msecs_to_jiffies(info->timeout * 1000) + jiffies);
+-			  secs_to_jiffies(info->timeout) + jiffies);
 -
 +		reset_timer(info->timer, info->timeout, NULL);
  		pr_debug("increased refcnt of timer %s to %u\n",
@@ -501,7 +492,7 @@ diff --git a/net/netfilter/xt_IDLETIMER.c b/net/netfilter/xt_IDLETIMER.c
  			}
  		} else {
 -				mod_timer(&info->timer->timer,
--					msecs_to_jiffies(info->timeout * 1000) + jiffies);
+-					secs_to_jiffies(info->timeout) + jiffies);
 +			reset_timer(info->timer, info->timeout, NULL);
  		}
  		pr_debug("increased refcnt of timer %s to %u\n",

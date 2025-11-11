@@ -134,7 +134,7 @@ diff --git a/mm/cma.c b/mm/cma.c
 diff --git a/mm/page_alloc.c b/mm/page_alloc.c
 --- a/mm/page_alloc.c
 +++ b/mm/page_alloc.c
-@@ -6532,6 +6532,7 @@ static int __alloc_contig_migrate_range(struct compact_control *cc,
+@@ -6528,6 +6528,7 @@ static int __alloc_contig_migrate_range(struct compact_control *cc,
  	unsigned int nr_reclaimed;
  	unsigned long pfn = start;
  	unsigned int tries = 0;
@@ -142,7 +142,7 @@ diff --git a/mm/page_alloc.c b/mm/page_alloc.c
  	int ret = 0;
  	struct migration_target_control mtc = {
  		.nid = zone_to_nid(cc->zone),
-@@ -6543,6 +6544,9 @@ static int __alloc_contig_migrate_range(struct compact_control *cc,
+@@ -6539,6 +6540,9 @@ static int __alloc_contig_migrate_range(struct compact_control *cc,
  	unsigned long total_migrated = 0;
  	unsigned long total_reclaimed = 0;
  
@@ -152,7 +152,7 @@ diff --git a/mm/page_alloc.c b/mm/page_alloc.c
  	lru_cache_disable();
  
  	while (pfn < end || !list_empty(&cc->migratepages)) {
-@@ -6558,7 +6562,7 @@ static int __alloc_contig_migrate_range(struct compact_control *cc,
+@@ -6554,7 +6558,7 @@ static int __alloc_contig_migrate_range(struct compact_control *cc,
  				break;
  			pfn = cc->migrate_pfn;
  			tries = 0;
@@ -161,7 +161,7 @@ diff --git a/mm/page_alloc.c b/mm/page_alloc.c
  			ret = -EBUSY;
  			break;
  		}
-@@ -6698,7 +6702,11 @@ int alloc_contig_range_noprof(unsigned long start, unsigned long end,
+@@ -6694,7 +6698,11 @@ int alloc_contig_range_noprof(unsigned long start, unsigned long end,
  		.nr_migratepages = 0,
  		.order = -1,
  		.zone = page_zone(pfn_to_page(start)),
@@ -174,7 +174,7 @@ diff --git a/mm/page_alloc.c b/mm/page_alloc.c
  		.ignore_skip_hint = true,
  		.no_set_skip_hint = true,
  		.alloc_contig = true,
-@@ -6747,7 +6755,7 @@ int alloc_contig_range_noprof(unsigned long start, unsigned long end,
+@@ -6743,7 +6751,7 @@ int alloc_contig_range_noprof(unsigned long start, unsigned long end,
  	 * -EBUSY is not accidentally used or returned to caller.
  	 */
  	ret = __alloc_contig_migrate_range(&cc, start, end, migratetype);

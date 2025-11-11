@@ -83,7 +83,7 @@ diff --git a/security/selinux/nlmsgtab.c b/security/selinux/nlmsgtab.c
  	{ RTM_NEWLINK, NETLINK_ROUTE_SOCKET__NLMSG_WRITE },
  	{ RTM_DELLINK, NETLINK_ROUTE_SOCKET__NLMSG_WRITE },
  	{ RTM_GETLINK, NETLINK_ROUTE_SOCKET__NLMSG_READ },
-@@ -232,3 +232,25 @@ int selinux_nlmsg_lookup(u16 sclass, u16 nlmsg_type, u32 *perm)
+@@ -231,3 +231,25 @@ int selinux_nlmsg_lookup(u16 sclass, u16 nlmsg_type, u32 *perm)
  	/* No messaging from userspace, or class unknown/unhandled */
  	return -ENOENT;
  }

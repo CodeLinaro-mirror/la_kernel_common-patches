@@ -74,7 +74,7 @@ diff --git a/security/selinux/include/security.h b/security/selinux/include/secu
 diff --git a/security/selinux/nlmsgtab.c b/security/selinux/nlmsgtab.c
 --- a/security/selinux/nlmsgtab.c
 +++ b/security/selinux/nlmsgtab.c
-@@ -248,9 +248,16 @@ static void nlmsg_set_perm_for_type(u16 type, u32 perm)
+@@ -247,9 +247,16 @@ static void nlmsg_set_perm_for_type(u16 type, u32 perm)
  /**
   * Use nlmsg_readpriv as the permission for RTM_GETLINK messages if the
   * netlink_route_getlink policy capability is set.

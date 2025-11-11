@@ -29,7 +29,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 diff --git a/include/net/xfrm.h b/include/net/xfrm.h
 --- a/include/net/xfrm.h
 +++ b/include/net/xfrm.h
-@@ -1790,9 +1790,7 @@ static inline int xfrm6_tunnel_check_size(struct sk_buff *skb)
+@@ -1801,9 +1801,7 @@ static inline int xfrm6_tunnel_check_size(struct sk_buff *skb)
  }
  #endif
  

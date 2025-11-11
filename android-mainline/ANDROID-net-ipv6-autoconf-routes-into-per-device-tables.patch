@@ -178,7 +178,7 @@ diff --git a/net/ipv6/addrconf.c b/net/ipv6/addrconf.c
 diff --git a/net/ipv6/route.c b/net/ipv6/route.c
 --- a/net/ipv6/route.c
 +++ b/net/ipv6/route.c
-@@ -4305,7 +4305,7 @@ static struct fib6_info *rt6_get_route_info(struct net *net,
+@@ -4302,7 +4302,7 @@ static struct fib6_info *rt6_get_route_info(struct net *net,
  					   const struct in6_addr *gwaddr,
  					   struct net_device *dev)
  {
@@ -187,7 +187,7 @@ diff --git a/net/ipv6/route.c b/net/ipv6/route.c
  	int ifindex = dev->ifindex;
  	struct fib6_node *fn;
  	struct fib6_info *rt = NULL;
-@@ -4359,7 +4359,7 @@ static struct fib6_info *rt6_add_route_info(struct net *net,
+@@ -4356,7 +4356,7 @@ static struct fib6_info *rt6_add_route_info(struct net *net,
  		.fc_nlinfo.nl_net = net,
  	};
  
@@ -196,7 +196,7 @@ diff --git a/net/ipv6/route.c b/net/ipv6/route.c
  	cfg.fc_dst = *prefix;
  	cfg.fc_gateway = *gwaddr;
  
-@@ -4377,7 +4377,7 @@ struct fib6_info *rt6_get_dflt_router(struct net *net,
+@@ -4374,7 +4374,7 @@ struct fib6_info *rt6_get_dflt_router(struct net *net,
  				     const struct in6_addr *addr,
  				     struct net_device *dev)
  {
@@ -205,7 +205,7 @@ diff --git a/net/ipv6/route.c b/net/ipv6/route.c
  	struct fib6_info *rt;
  	struct fib6_table *table;
  
-@@ -4413,7 +4413,7 @@ struct fib6_info *rt6_add_dflt_router(struct net *net,
+@@ -4410,7 +4410,7 @@ struct fib6_info *rt6_add_dflt_router(struct net *net,
  				     int lifetime)
  {
  	struct fib6_config cfg = {
@@ -214,7 +214,7 @@ diff --git a/net/ipv6/route.c b/net/ipv6/route.c
  		.fc_metric	= defrtr_usr_metric,
  		.fc_ifindex	= dev->ifindex,
  		.fc_flags	= RTF_GATEWAY | RTF_ADDRCONF | RTF_DEFAULT |
-@@ -4439,47 +4439,24 @@ struct fib6_info *rt6_add_dflt_router(struct net *net,
+@@ -4436,47 +4436,24 @@ struct fib6_info *rt6_add_dflt_router(struct net *net,
  	return rt6_get_dflt_router(net, gwaddr, dev);
  }
  
@@ -271,4 +271,4 @@ diff --git a/net/ipv6/route.c b/net/ipv6/route.c
 +	fib6_clean_all(net, rt6_addrconf_purge, NULL);
  }
  
- static void rtmsg_to_fib6_config(struct net *net,
+ static int fib6_config_validate(struct fib6_config *cfg,

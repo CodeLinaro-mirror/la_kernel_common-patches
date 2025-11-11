@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 47cf96fbe393 Linux v6.15-5854-g47cf96fbe393
-# Matches android-mainline dc6f35af38f6 ("UPSTREAM: arm64: Disable LLD linker ASSERT()s for the time being")
+# Applies onto upstream 1b98f357dadd Linux v6.15-7613-g1b98f357dadd
+# Matches android-mainline da0d6fef4be1 ("Merge 1b98f357dadd ("Merge tag 'net-next-6.16' of git://git.kernel.org/pub/scm/linux/kernel/git/netdev/net-next") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
