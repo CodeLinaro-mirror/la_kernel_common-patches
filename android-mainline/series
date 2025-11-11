@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 1b98f357dadd Linux v6.15-7613-g1b98f357dadd
-# Matches android-mainline da0d6fef4be1 ("Merge 1b98f357dadd ("Merge tag 'net-next-6.16' of git://git.kernel.org/pub/scm/linux/kernel/git/netdev/net-next") into android-mainline")
+# Matches android-mainline 9464026f6aec ("ANDROID: netfilter: xt_IDLETIMER: convert timeouts to secs_to_jiffies()")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
