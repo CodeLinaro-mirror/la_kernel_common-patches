@@ -1,0 +1,53 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Ard Biesheuvel <ardb@kernel.org>
+Date: Thu, 29 May 2025 09:35:08 +0200
+Subject: UPSTREAM: arm64: Disable LLD linker ASSERT()s for the time being
+
+It turns out [1] that the way LLD handles ASSERT()s in the linker script
+can result in spurious failures, so disable them for the newly
+introduced BSS symbol export checks. Since we're not aware of any issues
+with the existing assertions in vmlinux.lds.S, leave those alone for now
+so that they can continue to provide useful coverage.
+
+A linker fix [2] is due to land in version 21 of LLD.
+
+Link: https://lore.kernel.org/r/202505261019.OUlitN6m-lkp@intel.com [1]
+Link: https://github.com/llvm/llvm-project/commit/5859863bab7f [2]
+Link: https://github.com/ClangBuiltLinux/linux/issues/2094
+Signed-off-by: Ard Biesheuvel <ardb@kernel.org>
+Tested-by: Arnd Bergmann <arnd@arndb.de>
+Reviewed-by: Nathan Chancellor <nathan@kernel.org>
+Reported-by: kernel test robot <lkp@intel.com>
+Closes: https://lore.kernel.org/oe-kbuild-all/202505261019.OUlitN6m-lkp@intel.com/
+Link: https://lore.kernel.org/r/20250529073507.2984959-2-ardb+git@google.com
+Signed-off-by: Will Deacon <will@kernel.org>
+
+Fixes: 90530521079e ("arm64/boot: Disallow BSS exports to startup code")
+(cherry picked from commit e21560b7d33c4f692cc9cd5b75ff09024f5a69d2)
+Change-Id: I38e0d3918eada6f758f5088b5aa8b8907b8d2683
+Signed-off-by: Carlos Llamas <cmllamas@google.com>
+---
+ arch/arm64/kernel/image-vars.h | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/arch/arm64/kernel/image-vars.h b/arch/arm64/kernel/image-vars.h
+--- a/arch/arm64/kernel/image-vars.h
++++ b/arch/arm64/kernel/image-vars.h
+@@ -10,6 +10,10 @@
+ #error This file should only be included in vmlinux.lds.S
+ #endif
+ 
++#if defined(CONFIG_LD_IS_LLD) && CONFIG_LLD_VERSION < 210000
++#define ASSERT(...)
++#endif
++
+ #define PI_EXPORT_SYM(sym)		\
+ 	__PI_EXPORT_SYM(sym, __pi_ ## sym, Cannot export BSS symbol sym to startup code)
+ #define __PI_EXPORT_SYM(sym, pisym, msg)\
+@@ -138,4 +142,6 @@ KVM_NVHE_ALIAS(kvm_protected_mode_initialized);
+ _kernel_codesize = ABSOLUTE(__inittext_end - _text);
+ #endif
+ 
++#undef ASSERT
++
+ #endif /* __ARM64_KERNEL_IMAGE_VARS_H */

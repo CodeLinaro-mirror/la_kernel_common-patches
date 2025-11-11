@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 47cf96fbe393 Linux v6.15-5854-g47cf96fbe393
-# Matches android-mainline 68e8e28a4c82 ("Merge 47cf96fbe393 ("Merge tag 'arm64-upstream' of git://git.kernel.org/pub/scm/linux/kernel/git/arm64/linux") into android-mainline")
+# Matches android-mainline dc6f35af38f6 ("UPSTREAM: arm64: Disable LLD linker ASSERT()s for the time being")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -49,6 +49,7 @@ TEMP-ANDROID-mld-temporary-workaround-to-fortify-break.patch
 UPSTREAM-PM-sleep-Fix-list-splicing-in-device-suspend-error-paths.patch
 UPSTREAM-PM-sleep-Fix-power.is_suspended-cleanup-for-direct-complete-devices.patch
 UPSTREAM-PM-sleep-Add-locking-to-dpm_async_resume_children.patch
+UPSTREAM-arm64-Disable-LLD-linker-ASSERT-s-for-the-time-being.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 ANDROID-binder-fold-common-setup-of-node_prio.patch
