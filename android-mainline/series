@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream bbff27b54e42 Linux v6.15-5758-gbbff27b54e42
-# Matches android-mainline a6402970f9fe ("ANDROID: Update clang to r547379.")
+# Matches android-mainline 6e0a01be88bb ("UPSTREAM: PM: sleep: Add locking to dpm_async_resume_children()")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -46,6 +46,9 @@ FROMLIST-of-irq-Export-of_irq_count-for-modules.patch
 UPSTREAM-blk-crypto-export-wrapped-key-functions.patch
 UPSTREAM-dm-pass-through-operations-on-wrapped-inline-crypto-keys.patch
 TEMP-ANDROID-mld-temporary-workaround-to-fortify-break.patch
+UPSTREAM-PM-sleep-Fix-list-splicing-in-device-suspend-error-paths.patch
+UPSTREAM-PM-sleep-Fix-power.is_suspended-cleanup-for-direct-complete-devices.patch
+UPSTREAM-PM-sleep-Add-locking-to-dpm_async_resume_children.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 ANDROID-binder-fold-common-setup-of-node_prio.patch
