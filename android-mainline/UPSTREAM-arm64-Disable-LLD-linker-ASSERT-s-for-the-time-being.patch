@@ -44,7 +44,7 @@ diff --git a/arch/arm64/kernel/image-vars.h b/arch/arm64/kernel/image-vars.h
  #define PI_EXPORT_SYM(sym)		\
  	__PI_EXPORT_SYM(sym, __pi_ ## sym, Cannot export BSS symbol sym to startup code)
  #define __PI_EXPORT_SYM(sym, pisym, msg)\
-@@ -138,4 +142,6 @@ KVM_NVHE_ALIAS(kvm_protected_mode_initialized);
+@@ -140,4 +144,6 @@ KVM_NVHE_ALIAS(kvm_protected_mode_initialized);
  _kernel_codesize = ABSOLUTE(__inittext_end - _text);
  #endif
  
