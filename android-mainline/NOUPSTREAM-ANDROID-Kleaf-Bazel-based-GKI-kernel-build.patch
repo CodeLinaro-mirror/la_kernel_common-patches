@@ -23,11 +23,11 @@ Signed-off-by: Matthias Maennich <maennich@google.com>
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  .bazelignore |    1 +
- BUILD.bazel  | 3100 ++++++++++++++++++++++++++++++++++++++++++++++++++
+ BUILD.bazel  | 3104 ++++++++++++++++++++++++++++++++++++++++++++++++++
  Makefile     |    4 +
  abi.bzl      |  155 +++
  modules.bzl  |  212 ++++
- 5 files changed, 3472 insertions(+)
+ 5 files changed, 3476 insertions(+)
  create mode 100644 .bazelignore
  create mode 100644 BUILD.bazel
  create mode 100644 abi.bzl
@@ -43,7 +43,7 @@ diff --git a/BUILD.bazel b/BUILD.bazel
 new file mode 100644
 --- /dev/null
 +++ b/BUILD.bazel
-@@ -0,0 +1,3100 @@
+@@ -0,0 +1,3104 @@
 +# SPDX-License-Identifier: GPL-2.0
 +# Copyright (C) 2021 The Android Open Source Project
 +
@@ -1564,6 +1564,9 @@ new file mode 100644
 +        "drivers/thermal/thermal_debugfs.h",
 +        "drivers/thermal/thermal_netlink.h",
 +        "drivers/thermal/thermal_thresholds.h",
++        "drivers/ufs/core/ufshcd-crypto.h",
++        "drivers/ufs/core/ufshcd-priv.h",
++        "drivers/ufs/host/ufshcd-pltfrm.h",
 +        "drivers/usb/dwc3/core.h",
 +        "sound/usb/card.h",
 +        "sound/usb/usbaudio.h",
@@ -1582,6 +1585,7 @@ new file mode 100644
 +        "drivers/pci",
 +        "drivers/pci/controller/dwc",
 +        "drivers/thermal",
++        "drivers/ufs",
 +        "drivers/usb",
 +        "sound/usb",
 +        "include",
