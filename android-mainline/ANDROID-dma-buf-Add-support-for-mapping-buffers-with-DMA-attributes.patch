@@ -28,7 +28,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 diff --git a/include/linux/dma-buf.h b/include/linux/dma-buf.h
 --- a/include/linux/dma-buf.h
 +++ b/include/linux/dma-buf.h
-@@ -546,6 +546,8 @@ struct dma_buf_attach_ops {
+@@ -544,6 +544,8 @@ struct dma_buf_attach_ops {
   * @importer_ops: importer operations for this attachment, if provided
   * dma_buf_map/unmap_attachment() must be called with the dma_resv lock held.
   * @importer_priv: importer specific attachment data.
@@ -37,7 +37,7 @@ diff --git a/include/linux/dma-buf.h b/include/linux/dma-buf.h
   *
   * This structure holds the attachment information between the dma_buf buffer
   * and its user device(s). The list contains one attachment struct per device
-@@ -564,6 +566,7 @@ struct dma_buf_attachment {
+@@ -562,6 +564,7 @@ struct dma_buf_attachment {
  	const struct dma_buf_attach_ops *importer_ops;
  	void *importer_priv;
  	void *priv;

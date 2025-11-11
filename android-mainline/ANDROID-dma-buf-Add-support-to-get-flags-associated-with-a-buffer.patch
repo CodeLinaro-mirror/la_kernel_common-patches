@@ -24,7 +24,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 diff --git a/drivers/dma-buf/dma-buf.c b/drivers/dma-buf/dma-buf.c
 --- a/drivers/dma-buf/dma-buf.c
 +++ b/drivers/dma-buf/dma-buf.c
-@@ -1593,6 +1593,20 @@ void dma_buf_vunmap_unlocked(struct dma_buf *dmabuf, struct iosys_map *map)
+@@ -1651,6 +1651,20 @@ void dma_buf_vunmap_unlocked(struct dma_buf *dmabuf, struct iosys_map *map)
  }
  EXPORT_SYMBOL_NS_GPL(dma_buf_vunmap_unlocked, "DMA_BUF");
  
@@ -69,9 +69,11 @@ diff --git a/include/linux/dma-buf.h b/include/linux/dma-buf.h
  };
  
  /**
-@@ -675,4 +689,5 @@ int dma_buf_vmap(struct dma_buf *dmabuf, struct iosys_map *map);
+@@ -673,6 +687,7 @@ int dma_buf_vmap(struct dma_buf *dmabuf, struct iosys_map *map);
  void dma_buf_vunmap(struct dma_buf *dmabuf, struct iosys_map *map);
  int dma_buf_vmap_unlocked(struct dma_buf *dmabuf, struct iosys_map *map);
  void dma_buf_vunmap_unlocked(struct dma_buf *dmabuf, struct iosys_map *map);
 +int dma_buf_get_flags(struct dma_buf *dmabuf, unsigned long *flags);
+ struct dma_buf *dma_buf_iter_begin(void);
+ struct dma_buf *dma_buf_iter_next(struct dma_buf *dmbuf);
  #endif /* __DMA_BUF_H__ */

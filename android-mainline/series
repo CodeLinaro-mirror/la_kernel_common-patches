@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 1b98f357dadd Linux v6.15-7613-g1b98f357dadd
-# Matches android-mainline 9464026f6aec ("ANDROID: netfilter: xt_IDLETIMER: convert timeouts to secs_to_jiffies()")
+# Applies onto upstream 90b83efa6701 Linux v6.15-7774-g90b83efa6701
+# Matches android-mainline 3dc1e2e28f14 ("Merge 90b83efa6701 ("Merge tag 'bpf-next-6.16' of git://git.kernel.org/pub/scm/linux/kernel/git/bpf/bpf-next") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -41,7 +41,6 @@ TODO-BACKPORT-scsi-ufs-core-Add-fill_crypto_prdt-variant-op.patch
 FROMLIST-sched-fix-include-for-task_cpu_possible.patch
 FROMLIST-selftests-futex-Order-calls-in-futex_requeue.patch
 FROMLIST-setlocalversion-use-objtree-include-config-auto.conf.patch
-FROMLIST-libbpf-Fix-implicit-memfd_create-for-bionic.patch
 FROMLIST-of-irq-Export-of_irq_count-for-modules.patch
 UPSTREAM-blk-crypto-export-wrapped-key-functions.patch
 UPSTREAM-dm-pass-through-operations-on-wrapped-inline-crypto-keys.patch
