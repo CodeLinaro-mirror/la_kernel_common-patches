@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream e9e668cd2756 Linux v6.15-12301-ge9e668cd2756
-# Matches android-mainline e1fe5aad139b ("Merge e9e668cd2756 ("Merge tag 'arm64-fixes' of git://git.kernel.org/pub/scm/linux/kernel/git/arm64/linux") into android-mainline")
+# Applies onto upstream a100922a3855 Linux v6.15-12783-ga100922a3855
+# Matches android-mainline abe16b703057 ("Merge a100922a3855 ("Merge tag 'staging-6.16-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/gregkh/staging") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -43,9 +43,6 @@ FROMLIST-sched-fix-include-for-task_cpu_possible.patch
 FROMLIST-selftests-futex-Order-calls-in-futex_requeue.patch
 FROMLIST-setlocalversion-use-objtree-include-config-auto.conf.patch
 FROMLIST-of-irq-Export-of_irq_count-for-modules.patch
-UPSTREAM-PM-sleep-Fix-list-splicing-in-device-suspend-error-paths.patch
-UPSTREAM-PM-sleep-Fix-power.is_suspended-cleanup-for-direct-complete-devices.patch
-UPSTREAM-PM-sleep-Add-locking-to-dpm_async_resume_children.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 ANDROID-binder-fold-common-setup-of-node_prio.patch
