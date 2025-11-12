@@ -152,7 +152,7 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
 diff --git a/drivers/iommu/dma-iommu.c b/drivers/iommu/dma-iommu.c
 --- a/drivers/iommu/dma-iommu.c
 +++ b/drivers/iommu/dma-iommu.c
-@@ -2102,6 +2102,8 @@ void iommu_setup_dma_ops(struct device *dev)
+@@ -2105,6 +2105,8 @@ void iommu_setup_dma_ops(struct device *dev)
  	if (dev->dma_iommu && iommu_dma_init_domain(domain, dev))
  		goto out_err;
  
