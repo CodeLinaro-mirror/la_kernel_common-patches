@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 3c727285f1c9 Linux v6.15-11751-g3c727285f1c9
-# Matches android-mainline 8dfbb5018d9e ("Merge 3c727285f1c9 ("Merge tag 'for-6.16/dm-changes' of git://git.kernel.org/pub/scm/linux/kernel/git/device-mapper/linux-dm") into android-mainline")
+# Matches android-mainline 80977293cf68 ("ANDROID: dm: update ->prepare_ioctl callback")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
