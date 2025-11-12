@@ -159,10 +159,19 @@ function rebase_no_fail
     local base_commit=${1}
     local interactive=${2}
     local aosp_commit=${3}
+    local aosp_commit_msg=""
+    local auto_patch_msg=""
+
+    if [ "${aosp_commit}" != "" ]; then
+        aosp_commit_msg="between us and android-mainline [${aosp_commit}]"
+        auto_patch_msg="(or 'p' to auto-patch)"
+    else
+        aosp_commit_msg="\e[01;31m[no auto-patch available]\e[0m"
+    fi
 
     git rebase ${interactive} ${base_commit} && true
     while [[ -f ${DOTGIT}/REBASE_HEAD ]]; do
-        print_blue "\nHere is the relevant diff between us and android-mainline ${aosp_commit}:\n"
+        print_blue "\nHere is the relevant diff ${aosp_commit_msg}:\n"
         local files=($(git --no-pager diff --name-only --diff-filter=U))
         for f in ${files[*]}; do
             print_blue "${f}:\n"
@@ -170,8 +179,22 @@ function rebase_no_fail
         done
 
         print_red "\nRebase needs attention\n"
-        print_blue "Either use another shell or Ctrl+z this one to fix, then \`fg\` and hit return"
-        read
+        print_blue "Either use another shell or Ctrl+z this one to fix, then \`fg\` and hit return ${auto_patch_msg}"
+        read CHOICE
+
+	if [ "${CHOICE}" == "p" ]; then
+	    patchfile=$(mktemp)
+            for f in ${files[*]}; do
+	        git diff -R ${aosp_commit} -- ${f} > ${patchfile}
+	        git apply < ${patchfile}
+	        git add ${f}
+            done
+	    rm ${patchfile}
+
+            print_blue "\nCheck the result and hit return once everything is checked in"
+            read
+        fi
+
         if git rebase --show-current-patch 2>&1 | grep -qi "No rebase in progress"; then
             print_blue "Rebase no longer in progress - assuming the issue was rectified"
         else
