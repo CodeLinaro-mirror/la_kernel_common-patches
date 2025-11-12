@@ -51,7 +51,7 @@ diff --git a/Documentation/dev-tools/checkpatch.rst b/Documentation/dev-tools/ch
 diff --git a/Documentation/kbuild/makefiles.rst b/Documentation/kbuild/makefiles.rst
 --- a/Documentation/kbuild/makefiles.rst
 +++ b/Documentation/kbuild/makefiles.rst
-@@ -318,6 +318,9 @@ ccflags-y, asflags-y and ldflags-y
+@@ -322,6 +322,9 @@ ccflags-y, asflags-y and ldflags-y
    These three flags apply only to the kbuild makefile in which they
    are assigned. They are used for all the normal cc, as and ld
    invocations happening during a recursive build.
@@ -86,8 +86,8 @@ diff --git a/scripts/Makefile.lib b/scripts/Makefile.lib
 +cppflags-y += $(EXTRA_CPPFLAGS)
 +ldflags-y  += $(EXTRA_LDFLAGS)
  
- # flags that take effect in current and sub directories
- KBUILD_AFLAGS += $(subdir-asflags-y)
+ # Finds the multi-part object the current object will be linked into.
+ # If the object belongs to two or more multi-part objects, list them all.
 diff --git a/scripts/checkpatch.pl b/scripts/checkpatch.pl
 --- a/scripts/checkpatch.pl
 +++ b/scripts/checkpatch.pl

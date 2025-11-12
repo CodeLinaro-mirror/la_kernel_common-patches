@@ -108,7 +108,7 @@ diff --git a/kernel/module/Kconfig b/kernel/module/Kconfig
 diff --git a/kernel/module/main.c b/kernel/module/main.c
 --- a/kernel/module/main.c
 +++ b/kernel/module/main.c
-@@ -554,6 +554,7 @@ static const struct module_attribute modinfo_##field = {              \
+@@ -578,6 +578,7 @@ static const struct module_attribute modinfo_##field = {              \
  
  MODINFO_ATTR(version);
  MODINFO_ATTR(srcversion);
@@ -116,7 +116,7 @@ diff --git a/kernel/module/main.c b/kernel/module/main.c
  
  static struct {
  	char name[MODULE_NAME_LEN + 1];
-@@ -1004,6 +1005,7 @@ const struct module_attribute *const modinfo_attrs[] = {
+@@ -1028,6 +1029,7 @@ const struct module_attribute *const modinfo_attrs[] = {
  	&module_uevent,
  	&modinfo_version,
  	&modinfo_srcversion,
@@ -164,7 +164,7 @@ diff --git a/scripts/Makefile.modpost b/scripts/Makefile.modpost
 diff --git a/scripts/mod/modpost.c b/scripts/mod/modpost.c
 --- a/scripts/mod/modpost.c
 +++ b/scripts/mod/modpost.c
-@@ -39,6 +39,8 @@ static bool basic_modversions;
+@@ -41,6 +41,8 @@ static bool basic_modversions;
  static bool extended_modversions;
  /* If we are modposting external module set to 1 */
  static bool external_module;
@@ -173,7 +173,7 @@ diff --git a/scripts/mod/modpost.c b/scripts/mod/modpost.c
  /* Only warn about unresolved symbols */
  static bool warn_unresolved;
  
-@@ -1799,6 +1801,9 @@ static void add_header(struct buffer *b, struct module *mod)
+@@ -1845,6 +1847,9 @@ static void add_header(struct buffer *b, struct module *mod)
  	if (!external_module)
  		buf_printf(b, "\nMODULE_INFO(intree, \"Y\");\n");
  
@@ -183,7 +183,7 @@ diff --git a/scripts/mod/modpost.c b/scripts/mod/modpost.c
  	if (strstarts(mod->name, "drivers/staging"))
  		buf_printf(b, "\nMODULE_INFO(staging, \"Y\");\n");
  
-@@ -2207,7 +2212,7 @@ int main(int argc, char **argv)
+@@ -2253,7 +2258,7 @@ int main(int argc, char **argv)
  	LIST_HEAD(dump_lists);
  	struct dump_list *dl, *dl2;
  
@@ -192,7 +192,7 @@ diff --git a/scripts/mod/modpost.c b/scripts/mod/modpost.c
  		switch (opt) {
  		case 'e':
  			external_module = true;
-@@ -2262,6 +2267,9 @@ int main(int argc, char **argv)
+@@ -2308,6 +2313,9 @@ int main(int argc, char **argv)
  		case 'x':
  			extended_modversions = true;
  			break;
