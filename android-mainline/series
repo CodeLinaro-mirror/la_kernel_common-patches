@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream b78f1293f906 Linux v6.15-8338-gb78f1293f906
-# Matches android-mainline c96325618362 ("ANDROID: vendor_hooks: update DECLARE_HOOK macro")
+# Applies onto upstream dd91b5e1d644 Linux v6.15-9036-gdd91b5e1d644
+# Matches android-mainline 149f5cd3925d ("Merge dd91b5e1d644 ("Merge tag 'for-linus' of git://git.kernel.org/pub/scm/linux/kernel/git/rdma/rdma") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
