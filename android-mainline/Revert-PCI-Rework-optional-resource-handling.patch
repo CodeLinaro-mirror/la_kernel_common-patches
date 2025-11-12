@@ -198,7 +198,7 @@ diff --git a/drivers/pci/setup-bus.c b/drivers/pci/setup-bus.c
  			add_to_list(fail_head, dev, res,
  				    0 /* don't care */,
  				    0 /* don't care */);
-@@ -1198,9 +1170,10 @@ static int pbus_size_mem(struct pci_bus *bus, unsigned long mask,
+@@ -1197,9 +1169,10 @@ static int pbus_size_mem(struct pci_bus *bus, unsigned long mask,
  			r_size = resource_size(r);
  
  			/* Put SRIOV requested res to the optional list */
