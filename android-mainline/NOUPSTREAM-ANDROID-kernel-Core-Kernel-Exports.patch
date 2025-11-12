@@ -99,7 +99,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  kernel/sched/debug.c        |  4 +++-
  kernel/sched/fair.c         | 25 +++++++++++++++++++++----
  kernel/sched/pelt.c         |  1 +
- kernel/sched/sched.h        |  8 ++++++--
+ kernel/sched/sched.h        |  3 +++
  kernel/sched/syscalls.c     |  2 ++
  kernel/sched/topology.c     |  3 +++
  kernel/softirq.c            |  4 ++++
@@ -108,7 +108,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  kernel/time/tick-sched.c    |  2 ++
  kernel/time/time.c          |  1 +
  kernel/trace/power-traces.c |  4 +++-
- 28 files changed, 91 insertions(+), 26 deletions(-)
+ 28 files changed, 88 insertions(+), 24 deletions(-)
 
 diff --git a/include/linux/sched.h b/include/linux/sched.h
 --- a/include/linux/sched.h
@@ -301,7 +301,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  static __always_inline
  int __task_state_match(struct task_struct *p, unsigned int state)
-@@ -6178,6 +6179,23 @@ __pick_next_task(struct rq *rq, struct task_struct *prev, struct rq_flags *rf)
+@@ -6179,6 +6180,23 @@ __pick_next_task(struct rq *rq, struct task_struct *prev, struct rq_flags *rf)
  	BUG(); /* The idle class should always have a runnable task. */
  }
  
@@ -325,7 +325,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  #ifdef CONFIG_SCHED_CORE
  static inline bool is_task_rq_idle(struct task_struct *t)
  {
-@@ -6197,22 +6215,6 @@ static inline bool cookie_match(struct task_struct *a, struct task_struct *b)
+@@ -6198,22 +6216,6 @@ static inline bool cookie_match(struct task_struct *a, struct task_struct *b)
  	return a->core_cookie == b->core_cookie;
  }
  
@@ -503,26 +503,7 @@ diff --git a/kernel/sched/pelt.c b/kernel/sched/pelt.c
 diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
 --- a/kernel/sched/sched.h
 +++ b/kernel/sched/sched.h
-@@ -1962,8 +1962,6 @@ enum numa_faults_stats {
- 
- extern void sched_setnuma(struct task_struct *p, int node);
- extern int migrate_task_to(struct task_struct *p, int cpu);
--extern int migrate_swap(struct task_struct *p, struct task_struct *t,
--			int cpu, int scpu);
- extern void init_numa_balancing(unsigned long clone_flags, struct task_struct *p);
- 
- #else /* !CONFIG_NUMA_BALANCING: */
-@@ -1977,6 +1975,9 @@ init_numa_balancing(unsigned long clone_flags, struct task_struct *p)
- 
- #ifdef CONFIG_SMP
- 
-+extern int migrate_swap(struct task_struct *p, struct task_struct *t,
-+			int cpu, int scpu);
-+
- static inline void
- queue_balance_callback(struct rq *rq,
- 		       struct balance_callback *head,
-@@ -2249,6 +2250,8 @@ static __always_inline bool static_branch_##name(struct static_key *key) \
+@@ -2249,6 +2249,8 @@ static __always_inline bool static_branch_##name(struct static_key *key) \
  #undef SCHED_FEAT
  
  extern struct static_key sched_feat_keys[__SCHED_FEAT_NR];
@@ -531,7 +512,7 @@ diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
  #define sched_feat(x) (static_branch_##x(&sched_feat_keys[__SCHED_FEAT_##x]))
  
  #else /* !CONFIG_JUMP_LABEL: */
-@@ -2650,6 +2653,7 @@ static inline struct task_struct *get_push_task(struct rq *rq)
+@@ -2650,6 +2652,7 @@ static inline struct task_struct *get_push_task(struct rq *rq)
  
  extern int push_cpu_stop(void *arg);
  

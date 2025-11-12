@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream efe19d34f636 Linux v6.15-11288-gefe19d34f636
-# Matches android-mainline 3f73e80ce0c2 ("Merge efe19d34f636 ("Merge tag 'ata-6.16-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/libata/linux") into android-mainline")
+# Matches android-mainline 221ab1461ad8 ("Revert "ANDROID: sched: Export few scheduler symbols for vendor modules"")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
