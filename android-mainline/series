@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 8477ab143069 Linux v6.15-9113-g8477ab143069
-# Matches android-mainline 52ca838222a5 ("FROMLIST: iommu: arm: fix building smmuv3 as loadable module")
+# Applies onto upstream 500af1defbcb Linux v6.15-9351-g500af1defbcb
+# Matches android-mainline ca293f705abf ("Merge 500af1defbcb ("Merge tag 'soc-arm-6.16' of git://git.kernel.org/pub/scm/linux/kernel/git/soc/soc") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -50,7 +50,6 @@ UPSTREAM-PM-sleep-Fix-list-splicing-in-device-suspend-error-paths.patch
 UPSTREAM-PM-sleep-Fix-power.is_suspended-cleanup-for-direct-complete-devices.patch
 UPSTREAM-PM-sleep-Add-locking-to-dpm_async_resume_children.patch
 UPSTREAM-arm64-Disable-LLD-linker-ASSERT-s-for-the-time-being.patch
-FROMLIST-iommu-arm-fix-building-smmuv3-as-loadable-module.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 ANDROID-binder-fold-common-setup-of-node_prio.patch

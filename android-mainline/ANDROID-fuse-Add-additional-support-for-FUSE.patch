@@ -66,7 +66,7 @@ diff --git a/fs/fuse/dev.c b/fs/fuse/dev.c
 diff --git a/fs/fuse/dir.c b/fs/fuse/dir.c
 --- a/fs/fuse/dir.c
 +++ b/fs/fuse/dir.c
-@@ -326,6 +326,45 @@ static struct vfsmount *fuse_dentry_automount(struct path *path)
+@@ -323,6 +323,45 @@ static struct vfsmount *fuse_dentry_automount(struct path *path)
  	return mnt;
  }
  
@@ -112,7 +112,7 @@ diff --git a/fs/fuse/dir.c b/fs/fuse/dir.c
  const struct dentry_operations fuse_dentry_operations = {
  	.d_revalidate	= fuse_dentry_revalidate,
  	.d_delete	= fuse_dentry_delete,
-@@ -334,6 +373,7 @@ const struct dentry_operations fuse_dentry_operations = {
+@@ -331,6 +370,7 @@ const struct dentry_operations fuse_dentry_operations = {
  	.d_release	= fuse_dentry_release,
  #endif
  	.d_automount	= fuse_dentry_automount,
