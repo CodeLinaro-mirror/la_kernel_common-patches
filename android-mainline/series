@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream aef7457540e0 Linux v6.15-12296-gaef7457540e0
-# Matches android-mainline eb039862846b ("ANDROID: db845c: update renamed PHY_SNPS_EUSB2")
+# Applies onto upstream e9e668cd2756 Linux v6.15-12301-ge9e668cd2756
+# Matches android-mainline e1fe5aad139b ("Merge e9e668cd2756 ("Merge tag 'arm64-fixes' of git://git.kernel.org/pub/scm/linux/kernel/git/arm64/linux") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -46,7 +46,6 @@ FROMLIST-of-irq-Export-of_irq_count-for-modules.patch
 UPSTREAM-PM-sleep-Fix-list-splicing-in-device-suspend-error-paths.patch
 UPSTREAM-PM-sleep-Fix-power.is_suspended-cleanup-for-direct-complete-devices.patch
 UPSTREAM-PM-sleep-Add-locking-to-dpm_async_resume_children.patch
-UPSTREAM-arm64-Disable-LLD-linker-ASSERT-s-for-the-time-being.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 ANDROID-binder-fold-common-setup-of-node_prio.patch
