@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 8477ab143069 Linux v6.15-9113-g8477ab143069
-# Matches android-mainline 65d24b21be88 ("Merge 8477ab143069 ("Merge tag 'iommu-updates-v6.16' of git://git.kernel.org/pub/scm/linux/kernel/git/iommu/linux") into android-mainline")
+# Matches android-mainline 52ca838222a5 ("FROMLIST: iommu: arm: fix building smmuv3 as loadable module")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -28,6 +28,7 @@ Revert-PCI-Allow-PCI-bridges-to-go-to-D3Hot-on-all-non-x86.patch
 Revert-PCI-Rework-optional-resource-handling.patch
 Revert-PCI-Perform-reset_resource-and-build-fail-list-in-sync.patch
 Revert-kbuild-remove-EXTRA_-FLAGS-support.patch
+Revert-iommu-Hide-ops.domain_alloc-behind-CONFIG_FSL_PAMU.patch
 _____ANNOTATION-pending-upstream_____.patch
 ONHOLD-FROMLIST-dma-buf-dma-heap-Keep-track-of-the-heap-device-struct.patch
 ONHOLD-FROMLIST-dma-buf-system_heap-Add-a-system-uncached-heap-re-using-the-system-heap.patch
@@ -49,6 +50,7 @@ UPSTREAM-PM-sleep-Fix-list-splicing-in-device-suspend-error-paths.patch
 UPSTREAM-PM-sleep-Fix-power.is_suspended-cleanup-for-direct-complete-devices.patch
 UPSTREAM-PM-sleep-Add-locking-to-dpm_async_resume_children.patch
 UPSTREAM-arm64-Disable-LLD-linker-ASSERT-s-for-the-time-being.patch
+FROMLIST-iommu-arm-fix-building-smmuv3-as-loadable-module.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 ANDROID-binder-fold-common-setup-of-node_prio.patch
