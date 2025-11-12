@@ -152,7 +152,7 @@ diff --git a/init/init_task.c b/init/init_task.c
 diff --git a/init/main.c b/init/main.c
 --- a/init/main.c
 +++ b/init/main.c
-@@ -892,6 +892,31 @@ static void __init early_numa_node_init(void)
+@@ -893,6 +893,31 @@ static void __init early_numa_node_init(void)
  #endif
  }
  
@@ -184,7 +184,7 @@ diff --git a/init/main.c b/init/main.c
  asmlinkage __visible __init __no_sanitize_address __noreturn __no_stack_protector
  void start_kernel(void)
  {
-@@ -915,6 +940,9 @@ void start_kernel(void)
+@@ -916,6 +941,9 @@ void start_kernel(void)
  	boot_cpu_init();
  	page_address_init();
  	pr_notice("%s", linux_banner);
@@ -197,7 +197,7 @@ diff --git a/init/main.c b/init/main.c
 diff --git a/kernel/fork.c b/kernel/fork.c
 --- a/kernel/fork.c
 +++ b/kernel/fork.c
-@@ -1226,7 +1226,7 @@ static struct task_struct *dup_task_struct(struct task_struct *orig, int node)
+@@ -966,7 +966,7 @@ static struct task_struct *dup_task_struct(struct task_struct *orig, int node)
  #endif
  	android_init_vendor_data(tsk, 1);
  	android_init_oem_data(tsk, 1);

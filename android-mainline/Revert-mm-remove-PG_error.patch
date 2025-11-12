@@ -20,7 +20,7 @@ Signed-off-by: Matthias Maennich <maennich@google.com>
 diff --git a/fs/proc/page.c b/fs/proc/page.c
 --- a/fs/proc/page.c
 +++ b/fs/proc/page.c
-@@ -187,6 +187,7 @@ u64 stable_page_flags(const struct page *page)
+@@ -207,6 +207,7 @@ u64 stable_page_flags(const struct page *page)
  #endif
  
  	u |= kpf_copy_bit(k, KPF_LOCKED,	PG_locked);

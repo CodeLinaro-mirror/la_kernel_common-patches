@@ -413,7 +413,7 @@ diff --git a/kernel/fork.c b/kernel/fork.c
  #include <linux/tick.h>
  
  #include <asm/pgalloc.h>
-@@ -563,6 +564,7 @@ void free_task(struct task_struct *tsk)
+@@ -487,6 +488,7 @@ void free_task(struct task_struct *tsk)
  #ifdef CONFIG_SECCOMP
  	WARN_ON_ONCE(tsk->seccomp.filter);
  #endif
@@ -421,7 +421,7 @@ diff --git a/kernel/fork.c b/kernel/fork.c
  	release_user_cpus_ptr(tsk);
  	scs_release(tsk);
  
-@@ -2273,6 +2275,8 @@ __latent_entropy struct task_struct *copy_process(
+@@ -2013,6 +2015,8 @@ __latent_entropy struct task_struct *copy_process(
  	if (args->io_thread)
  		p->flags |= PF_IO_WORKER;
  
@@ -430,7 +430,7 @@ diff --git a/kernel/fork.c b/kernel/fork.c
  	if (args->name)
  		strscpy_pad(p->comm, args->name, sizeof(p->comm));
  
-@@ -2862,6 +2866,8 @@ pid_t kernel_clone(struct kernel_clone_args *args)
+@@ -2602,6 +2606,8 @@ pid_t kernel_clone(struct kernel_clone_args *args)
  	if (IS_ERR(p))
  		return PTR_ERR(p);
  

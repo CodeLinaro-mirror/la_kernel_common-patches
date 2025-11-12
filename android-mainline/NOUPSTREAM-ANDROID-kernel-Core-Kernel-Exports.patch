@@ -184,7 +184,7 @@ diff --git a/kernel/events/core.c b/kernel/events/core.c
 diff --git a/kernel/fork.c b/kernel/fork.c
 --- a/kernel/fork.c
 +++ b/kernel/fork.c
-@@ -132,6 +132,8 @@
+@@ -135,6 +135,8 @@
   */
  #define MAX_THREADS FUTEX_TID_MASK
  
@@ -193,7 +193,7 @@ diff --git a/kernel/fork.c b/kernel/fork.c
  /*
   * Protected counters by write_lock_irq(&tasklist_lock)
   */
-@@ -152,6 +154,7 @@ static const char * const resident_page_types[] = {
+@@ -155,6 +157,7 @@ static const char * const resident_page_types[] = {
  DEFINE_PER_CPU(unsigned long, process_counts) = 0;
  
  __cacheline_aligned DEFINE_RWLOCK(tasklist_lock);  /* outer */
@@ -452,7 +452,7 @@ diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
  /*
   * The initial- and re-scaling of tunables is configurable
   *
-@@ -5130,7 +5146,7 @@ static inline int task_fits_cpu(struct task_struct *p, int cpu)
+@@ -5139,7 +5155,7 @@ static inline int task_fits_cpu(struct task_struct *p, int cpu)
  	return (util_fits_cpu(util, uclamp_min, uclamp_max, cpu) > 0);
  }
  
@@ -461,7 +461,7 @@ diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
  {
  	int cpu = cpu_of(rq);
  	bool need_update = true;
-@@ -5157,6 +5173,7 @@ static inline void update_misfit_status(struct task_struct *p, struct rq *rq)
+@@ -5166,6 +5182,7 @@ static inline void update_misfit_status(struct task_struct *p, struct rq *rq)
  	 */
  	rq->misfit_task_load = max_t(unsigned long, task_h_load(p), 1);
  }
@@ -469,7 +469,7 @@ diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
  
  #else /* CONFIG_SMP */
  
-@@ -5549,8 +5566,7 @@ dequeue_entity(struct cfs_rq *cfs_rq, struct sched_entity *se, int flags)
+@@ -5558,8 +5575,7 @@ dequeue_entity(struct cfs_rq *cfs_rq, struct sched_entity *se, int flags)
  	return true;
  }
  
@@ -479,7 +479,7 @@ diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
  {
  	clear_buddies(cfs_rq, se);
  
-@@ -9226,7 +9242,8 @@ static bool yield_to_task_fair(struct rq *rq, struct task_struct *p)
+@@ -9235,7 +9251,8 @@ static bool yield_to_task_fair(struct rq *rq, struct task_struct *p)
   *      rewrite all of this once again.]
   */
  

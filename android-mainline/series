@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream b42966552bb8 Linux v6.15-10414-gb42966552bb8
-# Matches android-mainline 9d187d1e7c0b ("Merge b42966552bb8 ("Merge tag 'fbdev-for-6.16-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/deller/linux-fbdev") into android-mainline")
+# Applies onto upstream 00c010e130e5 Linux v6.15-10701-g00c010e130e5
+# Matches android-mainline d8d8fffcfb1e ("Merge 00c010e130e5 ("Merge tag 'mm-stable-2025-05-31-14-50' of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch

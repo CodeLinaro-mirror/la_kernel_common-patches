@@ -28,8 +28,8 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  include/trace/hooks/syscall_check.h | 22 ++++++++++++++++++++++
  include/trace/hooks/vmscan.h        | 18 ++++++++++++++++++
  mm/util.c                           |  5 +++++
- mm/vmscan.c                         | 12 ++++++++++--
- 6 files changed, 87 insertions(+), 2 deletions(-)
+ mm/vmscan.c                         |  8 +++++++-
+ 6 files changed, 84 insertions(+), 1 deletion(-)
  create mode 100644 include/trace/hooks/mm.h
  create mode 100644 include/trace/hooks/syscall_check.h
  create mode 100644 include/trace/hooks/vmscan.h
@@ -171,7 +171,7 @@ diff --git a/mm/vmscan.c b/mm/vmscan.c
  struct scan_control {
  	/* How many pages shrink_list() should reclaim */
  	unsigned long nr_to_reclaim;
-@@ -2487,6 +2490,7 @@ static void get_scan_count(struct lruvec *lruvec, struct scan_control *sc,
+@@ -2493,6 +2496,7 @@ static void get_scan_count(struct lruvec *lruvec, struct scan_control *sc,
  	u64 denominator = 0;	/* gcc */
  	enum scan_balance scan_balance;
  	enum lru_list lru;
@@ -179,7 +179,7 @@ diff --git a/mm/vmscan.c b/mm/vmscan.c
  
  	/* If we have no swap space, do not bother scanning anon folios. */
  	if (!sc->may_swap || !can_reclaim_anon_pages(memcg, pgdat->node_id, sc)) {
-@@ -2524,11 +2528,15 @@ static void get_scan_count(struct lruvec *lruvec, struct scan_control *sc,
+@@ -2537,12 +2541,14 @@ static void get_scan_count(struct lruvec *lruvec, struct scan_control *sc,
  		goto out;
  	}
  
@@ -187,10 +187,8 @@ diff --git a/mm/vmscan.c b/mm/vmscan.c
 +
  	/*
  	 * If there is enough inactive page cache, we do not reclaim
--	 * anything from the anonymous working right now.
-+	 * anything from the anonymous working right now. But when balancing
-+	 * anon and page cache files for reclaim, allow swapping of anon pages
-+	 * even if there are a number of inactive file cache pages.
+ 	 * anything from the anonymous working right now to make sure
+          * a streaming file access pattern doesn't cause swapping.
  	 */
 -	if (sc->cache_trim_mode) {
 +	if (!balance_anon_file_reclaim && sc->cache_trim_mode) {
