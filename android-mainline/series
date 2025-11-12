@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream a100922a3855 Linux v6.15-12783-ga100922a3855
-# Matches android-mainline abe16b703057 ("Merge a100922a3855 ("Merge tag 'staging-6.16-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/gregkh/staging") into android-mainline")
+# Applies onto upstream c26f4fbd5837 Linux v6.15-13188-gc26f4fbd5837
+# Matches android-mainline 17a8d933b45a ("Merge c26f4fbd5837 ("Merge tag 'char-misc-6.16-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/gregkh/char-misc") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -45,12 +45,7 @@ FROMLIST-setlocalversion-use-objtree-include-config-auto.conf.patch
 FROMLIST-of-irq-Export-of_irq_count-for-modules.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
-ANDROID-binder-fold-common-setup-of-node_prio.patch
-ANDROID-binder-pass-desired-priority-by-reference.patch
-ANDROID-binder-switch-task-argument-for-binder_thread.patch
 ANDROID-binder-fix-race-in-priority-restore.patch
-ANDROID-binder-fix-pending-prio-state-for-early-exit.patch
-ANDROID-binder-Export-binder_transaction_received-trace-point.patch
 _____ANNOTATION-kbuild-changes_____.patch
 ANDROID-GKI-scripts-Makefile-update-the-lz4-command.patch
 ANDROID-Clang-LTO-Only-set-fvisibility-hidden-for-x86.patch
