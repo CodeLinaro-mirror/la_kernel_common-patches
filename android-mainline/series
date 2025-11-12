@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 3c727285f1c9 Linux v6.15-11751-g3c727285f1c9
-# Matches android-mainline 80977293cf68 ("ANDROID: dm: update ->prepare_ioctl callback")
+# Applies onto upstream 1af80d00e1e0 Linux v6.15-11802-g1af80d00e1e0
+# Matches android-mainline 598b2d041f00 ("Merge 1af80d00e1e0 ("Merge tag 'slab-for-6.16' of git://git.kernel.org/pub/scm/linux/kernel/git/vbabka/slab") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
