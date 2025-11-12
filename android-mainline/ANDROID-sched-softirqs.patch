@@ -125,7 +125,7 @@ diff --git a/include/linux/interrupt.h b/include/linux/interrupt.h
 diff --git a/init/Kconfig b/init/Kconfig
 --- a/init/Kconfig
 +++ b/init/Kconfig
-@@ -1390,6 +1390,16 @@ config SCHED_AUTOGROUP
+@@ -1393,6 +1393,16 @@ config SCHED_AUTOGROUP
  	  desktop applications.  Task group autogeneration is currently based
  	  upon task session.
  
