@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream bb1556ec9464 Linux v6.15-10815-gbb1556ec9464
-# Matches android-mainline cfc04f8c15e9 ("Merge bb1556ec9464 ("Merge tag 'linux-watchdog-6.16-rc1' of git://www.linux-watchdog.org/linux-watchdog") into android-mainline")
+# Matches android-mainline 4e08d00c4247 ("Revert "ANDROID: mld: temporary workaround to fortify break"")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -45,7 +45,6 @@ FROMLIST-setlocalversion-use-objtree-include-config-auto.conf.patch
 FROMLIST-of-irq-Export-of_irq_count-for-modules.patch
 UPSTREAM-blk-crypto-export-wrapped-key-functions.patch
 UPSTREAM-dm-pass-through-operations-on-wrapped-inline-crypto-keys.patch
-TEMP-ANDROID-mld-temporary-workaround-to-fortify-break.patch
 UPSTREAM-PM-sleep-Fix-list-splicing-in-device-suspend-error-paths.patch
 UPSTREAM-PM-sleep-Fix-power.is_suspended-cleanup-for-direct-complete-devices.patch
 UPSTREAM-PM-sleep-Add-locking-to-dpm_async_resume_children.patch
