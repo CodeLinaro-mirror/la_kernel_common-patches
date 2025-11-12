@@ -125,7 +125,7 @@ diff --git a/include/linux/interrupt.h b/include/linux/interrupt.h
 diff --git a/init/Kconfig b/init/Kconfig
 --- a/init/Kconfig
 +++ b/init/Kconfig
-@@ -1376,6 +1376,16 @@ config SCHED_AUTOGROUP
+@@ -1390,6 +1390,16 @@ config SCHED_AUTOGROUP
  	  desktop applications.  Task group autogeneration is currently based
  	  upon task session.
  
@@ -145,7 +145,7 @@ diff --git a/init/Kconfig b/init/Kconfig
 diff --git a/kernel/sched/core.c b/kernel/sched/core.c
 --- a/kernel/sched/core.c
 +++ b/kernel/sched/core.c
-@@ -3786,6 +3786,9 @@ ttwu_do_activate(struct rq *rq, struct task_struct *p, int wake_flags,
+@@ -3790,6 +3790,9 @@ ttwu_do_activate(struct rq *rq, struct task_struct *p, int wake_flags,
  {
  	int en_flags = ENQUEUE_WAKEUP | ENQUEUE_NOCLOCK;
  

@@ -190,7 +190,7 @@ new file mode 100644
 diff --git a/kernel/module/internal.h b/kernel/module/internal.h
 --- a/kernel/module/internal.h
 +++ b/kernel/module/internal.h
-@@ -410,3 +410,17 @@ static inline int same_magic(const char *amagic, const char *bmagic, bool has_cr
+@@ -413,3 +413,17 @@ static inline int same_magic(const char *amagic, const char *bmagic, bool has_cr
  	return strcmp(amagic, bmagic) == 0;
  }
  #endif /* CONFIG_MODVERSIONS */
@@ -279,7 +279,7 @@ diff --git a/kernel/module/main.c b/kernel/module/main.c
  			break;
  
  		default:
-@@ -2436,6 +2470,7 @@ static void module_augment_kernel_taints(struct module *mod, struct load_info *i
+@@ -2435,6 +2469,7 @@ static void module_augment_kernel_taints(struct module *mod, struct load_info *i
  	}
  #ifdef CONFIG_MODULE_SIG
  	mod->sig_ok = info->sig_ok;
@@ -287,7 +287,7 @@ diff --git a/kernel/module/main.c b/kernel/module/main.c
  	if (!mod->sig_ok) {
  		pr_notice_once("%s: module verification failed: signature "
  			       "and/or required key missing - tainting "
-@@ -2443,6 +2478,9 @@ static void module_augment_kernel_taints(struct module *mod, struct load_info *i
+@@ -2442,6 +2477,9 @@ static void module_augment_kernel_taints(struct module *mod, struct load_info *i
  		add_taint_module(mod, TAINT_UNSIGNED_MODULE, LOCKDEP_STILL_OK);
  	}
  #endif

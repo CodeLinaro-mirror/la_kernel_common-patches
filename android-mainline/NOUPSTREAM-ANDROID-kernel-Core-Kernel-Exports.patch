@@ -301,7 +301,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  static __always_inline
  int __task_state_match(struct task_struct *p, unsigned int state)
-@@ -6174,6 +6175,23 @@ __pick_next_task(struct rq *rq, struct task_struct *prev, struct rq_flags *rf)
+@@ -6178,6 +6179,23 @@ __pick_next_task(struct rq *rq, struct task_struct *prev, struct rq_flags *rf)
  	BUG(); /* The idle class should always have a runnable task. */
  }
  
@@ -325,7 +325,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  #ifdef CONFIG_SCHED_CORE
  static inline bool is_task_rq_idle(struct task_struct *t)
  {
-@@ -6193,22 +6211,6 @@ static inline bool cookie_match(struct task_struct *a, struct task_struct *b)
+@@ -6197,22 +6215,6 @@ static inline bool cookie_match(struct task_struct *a, struct task_struct *b)
  	return a->core_cookie == b->core_cookie;
  }
  
@@ -452,7 +452,7 @@ diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
  /*
   * The initial- and re-scaling of tunables is configurable
   *
-@@ -5139,7 +5155,7 @@ static inline int task_fits_cpu(struct task_struct *p, int cpu)
+@@ -5140,7 +5156,7 @@ static inline int task_fits_cpu(struct task_struct *p, int cpu)
  	return (util_fits_cpu(util, uclamp_min, uclamp_max, cpu) > 0);
  }
  
@@ -461,7 +461,7 @@ diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
  {
  	int cpu = cpu_of(rq);
  	bool need_update = true;
-@@ -5166,6 +5182,7 @@ static inline void update_misfit_status(struct task_struct *p, struct rq *rq)
+@@ -5167,6 +5183,7 @@ static inline void update_misfit_status(struct task_struct *p, struct rq *rq)
  	 */
  	rq->misfit_task_load = max_t(unsigned long, task_h_load(p), 1);
  }
@@ -469,7 +469,7 @@ diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
  
  #else /* CONFIG_SMP */
  
-@@ -5558,8 +5575,7 @@ dequeue_entity(struct cfs_rq *cfs_rq, struct sched_entity *se, int flags)
+@@ -5559,8 +5576,7 @@ dequeue_entity(struct cfs_rq *cfs_rq, struct sched_entity *se, int flags)
  	return true;
  }
  
@@ -479,7 +479,7 @@ diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
  {
  	clear_buddies(cfs_rq, se);
  
-@@ -9235,7 +9251,8 @@ static bool yield_to_task_fair(struct rq *rq, struct task_struct *p)
+@@ -9236,7 +9252,8 @@ static bool yield_to_task_fair(struct rq *rq, struct task_struct *p)
   *      rewrite all of this once again.]
   */
  
