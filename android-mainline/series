@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream d0b3b7b22dfa Linux v6.16-rc4
-# Matches android-mainline 24889c8c87b4 ("Merge tag 'v6.16-rc4' into android-mainline")
+# Matches android-mainline a0ee3c488665 ("ANDROID: config enable intel_idle")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -24,11 +24,9 @@ Revert-selinux-add-permission-checks-for-loading-other-kinds-of-kernel-files.pat
 Revert-loop-take-the-file-system-minimum-dio-alignment-into-account.patch
 Revert-lsm-fix-a-missing-security_uring_allowed-prototype.patch
 Revert-io_uring-lsm-selinux-add-LSM-hooks-for-io_uring_setup.patch
-Revert-PCI-Allow-PCI-bridges-to-go-to-D3Hot-on-all-non-x86.patch
 Revert-PCI-Rework-optional-resource-handling.patch
 Revert-PCI-Perform-reset_resource-and-build-fail-list-in-sync.patch
 Revert-kbuild-remove-EXTRA_-FLAGS-support.patch
-Revert-iommu-Hide-ops.domain_alloc-behind-CONFIG_FSL_PAMU.patch
 Revert-tracing-PM-Remove-unused-clock-events.patch
 _____ANNOTATION-pending-upstream_____.patch
 ONHOLD-FROMLIST-dma-buf-dma-heap-Keep-track-of-the-heap-device-struct.patch
@@ -44,6 +42,7 @@ FROMLIST-sched-fix-include-for-task_cpu_possible.patch
 FROMLIST-selftests-futex-Order-calls-in-futex_requeue.patch
 FROMLIST-setlocalversion-use-objtree-include-config-auto.conf.patch
 FROMLIST-of-irq-Export-of_irq_count-for-modules.patch
+FROMGIT-gpiolib-devres-release-GPIOs-in-devm_gpiod_put_array.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 ANDROID-binder-fix-race-in-priority-restore.patch
@@ -80,6 +79,8 @@ _____ANNOTATION-mm-memory-management-changes_____.patch
 ANDROID-mm-lru_cache_disable-skips-lru-cache-drainnig.patch
 ANDROID-arm64-mm-Add-command-line-option-to-make-ZONE_DMA32-empty.patch
 ANDROID-mm-cma-retry-allocations-in-cma_alloc.patch
+ANDROID-mm-memfd-ashmem-shim-Introduce-shim-layer.patch
+ANDROID-mm-shmem-Use-memfd-ashmem-shim-ioctl-handler.patch
 _____ANNOTATION-security-changes_____.patch
 ANDROID-selinux-modify-RTM_GETLINK-permission.patch
 ANDROID-selinux-modify-RTM_GETNEIGH-TBL.patch

@@ -23,11 +23,11 @@ Signed-off-by: Matthias Maennich <maennich@google.com>
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  .bazelignore |    1 +
- BUILD.bazel  | 3106 ++++++++++++++++++++++++++++++++++++++++++++++++++
+ BUILD.bazel  | 3220 ++++++++++++++++++++++++++++++++++++++++++++++++++
  Makefile     |    4 +
  abi.bzl      |  155 +++
  modules.bzl  |  212 ++++
- 5 files changed, 3478 insertions(+)
+ 5 files changed, 3592 insertions(+)
  create mode 100644 .bazelignore
  create mode 100644 BUILD.bazel
  create mode 100644 abi.bzl
@@ -43,7 +43,7 @@ diff --git a/BUILD.bazel b/BUILD.bazel
 new file mode 100644
 --- /dev/null
 +++ b/BUILD.bazel
-@@ -0,0 +1,3106 @@
+@@ -0,0 +1,3220 @@
 +# SPDX-License-Identifier: GPL-2.0
 +# Copyright (C) 2021 The Android Open Source Project
 +
@@ -2779,9 +2779,23 @@ new file mode 100644
 +)
 +
 +pkg_files(
++    name = "vts_kselftest_config_x86_64",
++    srcs = ["tools/testing/selftests/android/vts_config_x86_64.xml"],
++    renames = {"tools/testing/selftests/android/vts_config_x86_64.xml": _KSELFTEST_DIR + "/vts_kselftests.config"},
++    visibility = ["//visibility:private"],
++)
++
++pkg_files(
 +    name = "kselftest_config_arm64",
 +    srcs = ["tools/testing/selftests/android/config_arm64.xml"],
 +    renames = {"tools/testing/selftests/android/config_arm64.xml": _KSELFTEST_DIR + "/selftests.config"},
++    visibility = ["//visibility:private"],
++)
++
++pkg_files(
++    name = "vts_kselftest_config_arm64",
++    srcs = ["tools/testing/selftests/android/vts_config_arm64.xml"],
++    renames = {"tools/testing/selftests/android/vts_config_arm64.xml": _KSELFTEST_DIR + "/vts_kselftests.config"},
 +    visibility = ["//visibility:private"],
 +)
 +
@@ -2856,6 +2870,14 @@ new file mode 100644
 +)
 +
 +pkg_filegroup(
++    name = "vts_kselftest_tests_x86_64",
++    srcs = [
++        ":kselftest_binderfs_binderfs_test_x86_64",
++    ],
++    visibility = ["//visibility:private"],
++)
++
++pkg_filegroup(
 +    name = "kselftest_tests_x86",
 +    srcs = [
 +        ":kselftest_binderfs_binderfs_test_x86",
@@ -2925,6 +2947,14 @@ new file mode 100644
 +)
 +
 +pkg_filegroup(
++    name = "vts_kselftest_tests_x86",
++    srcs = [
++        ":kselftest_binderfs_binderfs_test_x86",
++    ],
++    visibility = ["//visibility:private"],
++)
++
++pkg_filegroup(
 +    name = "kselftest_tests_arm",
 +    srcs = [
 +        ":kselftest_binderfs_binderfs_test_arm",
@@ -2982,6 +3012,14 @@ new file mode 100644
 +        ":kselftest_vdso_vdso_test_clock_getres_arm",
 +        ":kselftest_vdso_vdso_test_getcpu_arm",
 +        ":kselftest_vdso_vdso_test_gettimeofday_arm",
++    ],
++    visibility = ["//visibility:private"],
++)
++
++pkg_filegroup(
++    name = "vts_kselftest_tests_arm",
++    srcs = [
++        ":kselftest_binderfs_binderfs_test_arm",
 +    ],
 +    visibility = ["//visibility:private"],
 +)
@@ -3051,11 +3089,29 @@ new file mode 100644
 +)
 +
 +pkg_filegroup(
++    name = "vts_kselftest_tests_arm64",
++    srcs = [
++        ":kselftest_binderfs_binderfs_test_arm64",
++    ],
++    visibility = ["//visibility:private"],
++)
++
++pkg_filegroup(
 +    name = "kselftest_tests_x86_64_pkg_filegroup",
 +    srcs = [
 +        ":kselftest_config_x86_64",
 +        ":kselftest_tests_x86",
 +        ":kselftest_tests_x86_64",
++    ],
++    visibility = ["//visibility:private"],
++)
++
++pkg_filegroup(
++    name = "vts_kselftest_tests_x86_64_pkg_filegroup",
++    srcs = [
++        ":vts_kselftest_config_x86_64",
++        ":vts_kselftest_tests_x86",
++        ":vts_kselftest_tests_x86_64",
 +    ],
 +    visibility = ["//visibility:private"],
 +)
@@ -3070,6 +3126,16 @@ new file mode 100644
 +    visibility = ["//visibility:private"],
 +)
 +
++pkg_filegroup(
++    name = "vts_kselftest_tests_arm64_pkg_filegroup",
++    srcs = [
++        ":vts_kselftest_config_arm64",
++        ":vts_kselftest_tests_arm",
++        ":vts_kselftest_tests_arm64",
++    ],
++    visibility = ["//visibility:private"],
++)
++
 +pkg_install(
 +    name = "kselftest_tests_x86_64_install",
 +    srcs = [":kselftest_tests_x86_64_pkg_filegroup"],
@@ -3077,8 +3143,20 @@ new file mode 100644
 +)
 +
 +pkg_install(
++    name = "vts_kselftest_tests_x86_64_install",
++    srcs = [":vts_kselftest_tests_x86_64_pkg_filegroup"],
++    visibility = ["//visibility:private"],
++)
++
++pkg_install(
 +    name = "kselftest_tests_arm64_install",
 +    srcs = [":kselftest_tests_arm64_pkg_filegroup"],
++    visibility = ["//visibility:private"],
++)
++
++pkg_install(
++    name = "vts_kselftest_tests_arm64_install",
++    srcs = [":vts_kselftest_tests_arm64_pkg_filegroup"],
 +    visibility = ["//visibility:private"],
 +)
 +
@@ -3093,6 +3171,15 @@ new file mode 100644
 +)
 +
 +pkg_zip(
++    name = "vts_tests_zip_x86_64",
++    srcs = [
++        ":vts_kselftest_tests_x86_64_pkg_filegroup",
++    ],
++    out = "x86_64/vts_tests.zip",
++    visibility = ["//visibility:private"],
++)
++
++pkg_zip(
 +    name = "tests_zip_arm64",
 +    srcs = [
 +        ":kselftest_tests_arm64_pkg_filegroup",
@@ -3102,6 +3189,15 @@ new file mode 100644
 +    visibility = ["//visibility:public"],
 +)
 +
++pkg_zip(
++    name = "vts_tests_zip_arm64",
++    srcs = [
++        ":vts_kselftest_tests_arm64_pkg_filegroup",
++    ],
++    out = "arm64/vts_tests.zip",
++    visibility = ["//visibility:private"],
++)
++
 +pkg_files(
 +    name = "tests_zip_x86_64_files",
 +    srcs = [":tests_zip_x86_64"],
@@ -3109,9 +3205,18 @@ new file mode 100644
 +    visibility = ["//visibility:private"],
 +)
 +
++pkg_files(
++    name = "vts_tests_zip_x86_64_files",
++    srcs = [":vts_tests_zip_x86_64"],
++    strip_prefix = strip_prefix.files_only(),
++    visibility = ["//visibility:private"],
++)
++
 +pkg_install(
 +    name = "tests_zip_x86_64_dist",
-+    srcs = [":tests_zip_x86_64_files"],
++    srcs = [
++        ":vts_tests_zip_x86_64_files",
++    ],
 +    destdir = "out/tests_x86_64/dist",
 +)
 +
@@ -3122,9 +3227,18 @@ new file mode 100644
 +    visibility = ["//visibility:private"],
 +)
 +
++pkg_files(
++    name = "vts_tests_zip_arm64_files",
++    srcs = [":vts_tests_zip_arm64"],
++    strip_prefix = strip_prefix.files_only(),
++    visibility = ["//visibility:private"],
++)
++
 +pkg_install(
 +    name = "tests_zip_arm64_dist",
-+    srcs = [":tests_zip_arm64_files"],
++    srcs = [
++        ":vts_tests_zip_arm64_files",
++    ],
 +    destdir = "out/tests_arm64/dist",
 +)
 +

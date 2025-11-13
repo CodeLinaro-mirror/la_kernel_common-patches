@@ -1,0 +1,49 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Andr=C3=A9=20Draszik?= <andre.draszik@linaro.org>
+Date: Tue, 15 Jul 2025 17:00:20 +0100
+Subject: FROMGIT: gpiolib: devres: release GPIOs in devm_gpiod_put_array()
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+devm_gpiod_put_array() is meant to undo the effects of
+devm_gpiod_get_array() - in particular, it should release the GPIOs
+contained in the array acquired with the latter. It is meant to be the
+resource-managed version of gpiod_put_array(), and it should behave
+similar to the non-array version devm_gpiod_put().
+
+Since commit d1d52c6622a6 ("gpiolib: devres: Finish the conversion to
+use devm_add_action()") it doesn't do that anymore, it just removes the
+devres action and frees associated memory, but it doesn't actually
+release the GPIOs.
+
+Fix by switching from devm_remove_action() to devm_release_action(),
+which will in addition invoke the action to release the GPIOs.
+
+Fixes: d1d52c6622a6 ("gpiolib: devres: Finish the conversion to use devm_add_action()")
+Signed-off-by: André Draszik <andre.draszik@linaro.org>
+Link: https://lore.kernel.org/r/20250715-gpiolib-devres-put-array-fix-v1-1-970d82a8c887@linaro.org
+Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@linaro.org>
+Test: TH
+Bug: 427582856
+Bug: 428651697
+(cherry picked from commit ff20798820e08af0fe757c756914b4aa51993ccb
+ https://git.kernel.org/pub/scm/linux/kernel/git/brgl/linux.git gpio/for-current)
+Change-Id: I26faaa448cdccb9d89d0bce3cfc13b4684ccec6f
+Signed-off-by: André Draszik <draszik@google.com>
+---
+ drivers/gpio/gpiolib-devres.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/gpio/gpiolib-devres.c b/drivers/gpio/gpiolib-devres.c
+--- a/drivers/gpio/gpiolib-devres.c
++++ b/drivers/gpio/gpiolib-devres.c
+@@ -319,7 +319,7 @@ EXPORT_SYMBOL_GPL(devm_gpiod_unhinge);
+  */
+ void devm_gpiod_put_array(struct device *dev, struct gpio_descs *descs)
+ {
+-	devm_remove_action(dev, devm_gpiod_release_array, descs);
++	devm_release_action(dev, devm_gpiod_release_array, descs);
+ }
+ EXPORT_SYMBOL_GPL(devm_gpiod_put_array);
+ 

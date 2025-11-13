@@ -20,6 +20,10 @@ Change-Id: Ic155709fbf07ec0575fa2fa954ee199e63051a97
  .../testing/selftests/android/config_x86.xml  |  88 +++++
  .../selftests/android/config_x86_64.xml       |  89 +++++
  .../selftests/android/include/bionic-compat.h |  14 +
+ .../selftests/android/vts_config_arm.xml      |  30 ++
+ .../selftests/android/vts_config_arm64.xml    |  30 ++
+ .../selftests/android/vts_config_x86.xml      |  30 ++
+ .../selftests/android/vts_config_x86_64.xml   |  30 ++
  .../filesystems/binderfs/binderfs_test.c      |  10 +
  .../selftests/futex/functional/futex_wait.c   |   6 +
  .../futex/functional/futex_wait_timeout.c     |  11 +-
@@ -28,7 +32,7 @@ Change-Id: Ic155709fbf07ec0575fa2fa954ee199e63051a97
  tools/testing/selftests/rtc/rtctest.c         |   2 +
  tools/testing/selftests/timers/posix_timers.c |   5 +-
  tools/testing/selftests/x86/TEST_MAPPING      |   5 +-
- 22 files changed, 1158 insertions(+), 15 deletions(-)
+ 26 files changed, 1278 insertions(+), 15 deletions(-)
  delete mode 100644 tools/testing/android/OWNERS
  create mode 100644 tools/testing/kunit/android/README
  create mode 100644 tools/testing/kunit/android/patch1.txt
@@ -43,6 +47,10 @@ Change-Id: Ic155709fbf07ec0575fa2fa954ee199e63051a97
  create mode 100644 tools/testing/selftests/android/config_x86.xml
  create mode 100644 tools/testing/selftests/android/config_x86_64.xml
  create mode 100644 tools/testing/selftests/android/include/bionic-compat.h
+ create mode 100644 tools/testing/selftests/android/vts_config_arm.xml
+ create mode 100644 tools/testing/selftests/android/vts_config_arm64.xml
+ create mode 100644 tools/testing/selftests/android/vts_config_x86.xml
+ create mode 100644 tools/testing/selftests/android/vts_config_x86_64.xml
 
 diff --git a/tools/testing/android/OWNERS b/tools/testing/android/OWNERS
 deleted file mode 100644
@@ -1222,6 +1230,146 @@ new file mode 100644
 +}
 +
 +#endif /* __BIONIC_COMPAT_H */
+diff --git a/tools/testing/selftests/android/vts_config_arm.xml b/tools/testing/selftests/android/vts_config_arm.xml
+new file mode 100644
+--- /dev/null
++++ b/tools/testing/selftests/android/vts_config_arm.xml
+@@ -0,0 +1,30 @@
++<?xml version="1.0" encoding="utf-8"?>
++<!-- Copyright (C) 2025 The Android Open Source Project
++SPDX-License-Identifier: GPL-2.0 OR Apache-2.0
++-->
++<!DOCTYPE configuration [
++<!ENTITY ktest_dir "/data/selftests/arm">
++]>
++<configuration description="kselftest">
++    <option name="test-suite-tag" value="kernel-test" />
++    <target_preparer class="com.android.tradefed.targetprep.RootTargetPreparer" />
++    <target_preparer class="com.android.tradefed.targetprep.StopServicesSetup" />
++
++    <object type="module_controller" class="com.android.tradefed.testtype.suite.module.KernelTestModuleController" >
++        <option name="arch" value="arm"/>
++    </object>
++
++    <target_preparer class="com.android.tradefed.targetprep.PushFilePreparer">
++        <option name="cleanup" value="true" />
++        <option name="push-file" key="selftests" value="/data/selftests" />
++        <option name="skip-abi-filtering" value="true" />
++        <option name="post-push" value='chmod -R 755 /data/selftests; find /data/selftests -type f | xargs grep -l -e "bin/sh" -e "bin/bash" | xargs sed -i -e "s?/bin/echo?echo?" -i -e "s?#!/bin/sh?#!/system/bin/sh?" -i -e "s?#!/bin/bash?#!/system/bin/sh?" || echo "There were no files to process"' />
++    </target_preparer>
++
++    <test class="com.android.tradefed.testtype.binary.KernelTargetTest" >
++        <option name="exit-code-skip" value="4" />
++        <option name="skip-binary-check" value="true" />
++        <option name="ktap-result-parser-resolution" value="INDIVIDUAL_LEAVES" />
++        <option name="test-command-line" key="kselftest_binderfs_binderfs_test" value="cd &ktest_dir;; ./kselftest_binderfs_binderfs_test" />
++    </test>
++</configuration>
+diff --git a/tools/testing/selftests/android/vts_config_arm64.xml b/tools/testing/selftests/android/vts_config_arm64.xml
+new file mode 100644
+--- /dev/null
++++ b/tools/testing/selftests/android/vts_config_arm64.xml
+@@ -0,0 +1,30 @@
++<?xml version="1.0" encoding="utf-8"?>
++<!-- Copyright (C) 2025 The Android Open Source Project
++SPDX-License-Identifier: GPL-2.0 OR Apache-2.0
++-->
++<!DOCTYPE configuration [
++<!ENTITY ktest_dir "/data/selftests/arm64">
++]>
++<configuration description="kselftest">
++    <option name="test-suite-tag" value="kernel-test" />
++    <target_preparer class="com.android.tradefed.targetprep.RootTargetPreparer" />
++    <target_preparer class="com.android.tradefed.targetprep.StopServicesSetup" />
++
++    <object type="module_controller" class="com.android.tradefed.testtype.suite.module.KernelTestModuleController" >
++        <option name="arch" value="arm64"/>
++    </object>
++
++    <target_preparer class="com.android.tradefed.targetprep.PushFilePreparer">
++        <option name="cleanup" value="true" />
++        <option name="push-file" key="selftests" value="/data/selftests" />
++        <option name="skip-abi-filtering" value="true" />
++        <option name="post-push" value='chmod -R 755 /data/selftests; find /data/selftests -type f | xargs grep -l -e "bin/sh" -e "bin/bash" | xargs sed -i -e "s?/bin/echo?echo?" -i -e "s?#!/bin/sh?#!/system/bin/sh?" -i -e "s?#!/bin/bash?#!/system/bin/sh?" || echo "There were no files to process"' />
++    </target_preparer>
++
++    <test class="com.android.tradefed.testtype.binary.KernelTargetTest" >
++        <option name="exit-code-skip" value="4" />
++        <option name="skip-binary-check" value="true" />
++        <option name="ktap-result-parser-resolution" value="INDIVIDUAL_LEAVES" />
++        <option name="test-command-line" key="kselftest_binderfs_binderfs_test" value="cd &ktest_dir;; ./kselftest_binderfs_binderfs_test" />
++    </test>
++</configuration>
+diff --git a/tools/testing/selftests/android/vts_config_x86.xml b/tools/testing/selftests/android/vts_config_x86.xml
+new file mode 100644
+--- /dev/null
++++ b/tools/testing/selftests/android/vts_config_x86.xml
+@@ -0,0 +1,30 @@
++<?xml version="1.0" encoding="utf-8"?>
++<!-- Copyright (C) 2023 The Android Open Source Project
++SPDX-License-Identifier: GPL-2.0 OR Apache-2.0
++-->
++<!DOCTYPE configuration [
++<!ENTITY ktest_dir "/data/selftests/x86">
++]>
++<configuration description="kselftest">
++    <option name="test-suite-tag" value="kernel-test" />
++    <target_preparer class="com.android.tradefed.targetprep.RootTargetPreparer" />
++    <target_preparer class="com.android.tradefed.targetprep.StopServicesSetup" />
++
++    <object type="module_controller" class="com.android.tradefed.testtype.suite.module.KernelTestModuleController" >
++        <option name="arch" value="x86"/>
++    </object>
++
++    <target_preparer class="com.android.tradefed.targetprep.PushFilePreparer">
++        <option name="cleanup" value="true" />
++        <option name="push-file" key="selftests" value="/data/selftests" />
++        <option name="skip-abi-filtering" value="true" />
++        <option name="post-push" value='chmod -R 755 /data/selftests; find /data/selftests -type f | xargs grep -l -e "bin/sh" -e "bin/bash" | xargs sed -i -e "s?/bin/echo?echo?" -i -e "s?#!/bin/sh?#!/system/bin/sh?" -i -e "s?#!/bin/bash?#!/system/bin/sh?" || echo "There were no files to process"' />
++    </target_preparer>
++
++    <test class="com.android.tradefed.testtype.binary.KernelTargetTest" >
++        <option name="exit-code-skip" value="4" />
++        <option name="skip-binary-check" value="true" />
++        <option name="ktap-result-parser-resolution" value="INDIVIDUAL_LEAVES" />
++        <option name="test-command-line" key="kselftest_binderfs_binderfs_test" value="cd &ktest_dir;; ./kselftest_binderfs_binderfs_test" />
++    </test>
++</configuration>
+diff --git a/tools/testing/selftests/android/vts_config_x86_64.xml b/tools/testing/selftests/android/vts_config_x86_64.xml
+new file mode 100644
+--- /dev/null
++++ b/tools/testing/selftests/android/vts_config_x86_64.xml
+@@ -0,0 +1,30 @@
++<?xml version="1.0" encoding="utf-8"?>
++<!-- Copyright (C) 2025 The Android Open Source Project
++SPDX-License-Identifier: GPL-2.0 OR Apache-2.0
++-->
++<!DOCTYPE configuration [
++<!ENTITY ktest_dir "/data/selftests/x86_64">
++]>
++<configuration description="kselftest">
++    <option name="test-suite-tag" value="kernel-test" />
++    <target_preparer class="com.android.tradefed.targetprep.RootTargetPreparer" />
++    <target_preparer class="com.android.tradefed.targetprep.StopServicesSetup" />
++
++    <object type="module_controller" class="com.android.tradefed.testtype.suite.module.KernelTestModuleController" >
++        <option name="arch" value="x86_64"/>
++    </object>
++
++    <target_preparer class="com.android.tradefed.targetprep.PushFilePreparer">
++        <option name="cleanup" value="true" />
++        <option name="push-file" key="selftests" value="/data/selftests" />
++        <option name="skip-abi-filtering" value="true" />
++        <option name="post-push" value='chmod -R 755 /data/selftests; find /data/selftests -type f | xargs grep -l -e "bin/sh" -e "bin/bash" | xargs sed -i -e "s?/bin/echo?echo?" -i -e "s?#!/bin/sh?#!/system/bin/sh?" -i -e "s?#!/bin/bash?#!/system/bin/sh?" || echo "There were no files to process"' />
++    </target_preparer>
++
++    <test class="com.android.tradefed.testtype.binary.KernelTargetTest" >
++        <option name="exit-code-skip" value="4" />
++        <option name="skip-binary-check" value="true" />
++        <option name="ktap-result-parser-resolution" value="INDIVIDUAL_LEAVES" />
++        <option name="test-command-line" key="kselftest_binderfs_binderfs_test" value="cd &ktest_dir;; ./kselftest_binderfs_binderfs_test" />
++    </test>
++</configuration>
 diff --git a/tools/testing/selftests/filesystems/binderfs/binderfs_test.c b/tools/testing/selftests/filesystems/binderfs/binderfs_test.c
 --- a/tools/testing/selftests/filesystems/binderfs/binderfs_test.c
 +++ b/tools/testing/selftests/filesystems/binderfs/binderfs_test.c
