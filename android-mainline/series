@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 538c429a4b43 Linux v6.15-13748-g538c429a4b43
-# Matches android-mainline 43636f281517 ("Merge 538c429a4b43 ("Merge tag 'trace-v6.16-3' of git://git.kernel.org/pub/scm/linux/kernel/git/trace/linux-trace") into android-mainline")
+# Matches android-mainline 678ae6180c7c ("Revert "tracing: PM: Remove unused clock events"")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -29,6 +29,7 @@ Revert-PCI-Rework-optional-resource-handling.patch
 Revert-PCI-Perform-reset_resource-and-build-fail-list-in-sync.patch
 Revert-kbuild-remove-EXTRA_-FLAGS-support.patch
 Revert-iommu-Hide-ops.domain_alloc-behind-CONFIG_FSL_PAMU.patch
+Revert-tracing-PM-Remove-unused-clock-events.patch
 _____ANNOTATION-pending-upstream_____.patch
 ONHOLD-FROMLIST-dma-buf-dma-heap-Keep-track-of-the-heap-device-struct.patch
 ONHOLD-FROMLIST-dma-buf-system_heap-Add-a-system-uncached-heap-re-using-the-system-heap.patch
