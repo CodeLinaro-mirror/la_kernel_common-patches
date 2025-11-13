@@ -301,7 +301,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  static __always_inline
  int __task_state_match(struct task_struct *p, unsigned int state)
-@@ -6184,6 +6185,23 @@ __pick_next_task(struct rq *rq, struct task_struct *prev, struct rq_flags *rf)
+@@ -6180,6 +6181,23 @@ __pick_next_task(struct rq *rq, struct task_struct *prev, struct rq_flags *rf)
  	BUG(); /* The idle class should always have a runnable task. */
  }
  
@@ -325,7 +325,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  #ifdef CONFIG_SCHED_CORE
  static inline bool is_task_rq_idle(struct task_struct *t)
  {
-@@ -6203,22 +6221,6 @@ static inline bool cookie_match(struct task_struct *a, struct task_struct *b)
+@@ -6199,22 +6217,6 @@ static inline bool cookie_match(struct task_struct *a, struct task_struct *b)
  	return a->core_cookie == b->core_cookie;
  }
  
