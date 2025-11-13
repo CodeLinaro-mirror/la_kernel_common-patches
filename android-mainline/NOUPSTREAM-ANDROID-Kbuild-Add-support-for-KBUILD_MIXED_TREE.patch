@@ -85,7 +85,7 @@ diff --git a/Makefile b/Makefile
  
  # The actual objects are generated when descending,
  # make sure no implicit rule kicks in
-@@ -1957,7 +1975,7 @@ KBUILD_MODULES :=
+@@ -1954,7 +1972,7 @@ KBUILD_MODULES :=
  endif # CONFIG_MODULES
  
  PHONY += modpost
@@ -94,7 +94,7 @@ diff --git a/Makefile b/Makefile
  	 $(if $(KBUILD_MODULES), modules_check)
  	$(Q)$(MAKE) -f $(srctree)/scripts/Makefile.modpost
  
-@@ -2009,7 +2027,7 @@ prepare: outputmakefile
+@@ -2006,7 +2024,7 @@ prepare: outputmakefile
  # Error messages still appears in the original language
  PHONY += $(build-dir)
  $(build-dir): prepare
@@ -103,7 +103,7 @@ diff --git a/Makefile b/Makefile
  
  clean-dirs := $(addprefix _clean_, $(clean-dirs))
  PHONY += $(clean-dirs) clean
-@@ -2073,7 +2091,7 @@ quiet_cmd_gen_compile_commands = GEN     $@
+@@ -2070,7 +2088,7 @@ quiet_cmd_gen_compile_commands = GEN     $@
        cmd_gen_compile_commands = $(PYTHON3) $< -a $(AR) -o $@ $(filter-out $<, $(real-prereqs))
  
  compile_commands.json: $(srctree)/scripts/clang-tools/gen_compile_commands.py \
