@@ -53,7 +53,7 @@ diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
 diff --git a/kernel/stop_machine.c b/kernel/stop_machine.c
 --- a/kernel/stop_machine.c
 +++ b/kernel/stop_machine.c
-@@ -152,6 +152,7 @@ int stop_one_cpu(unsigned int cpu, cpu_stop_fn_t fn, void *arg)
+@@ -150,6 +150,7 @@ int stop_one_cpu(unsigned int cpu, cpu_stop_fn_t fn, void *arg)
  	wait_for_completion(&done.completion);
  	return done.ret;
  }

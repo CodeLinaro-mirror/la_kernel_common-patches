@@ -96,7 +96,7 @@ diff --git a/include/linux/suspend.h b/include/linux/suspend.h
  /**
   * struct platform_suspend_ops - Callbacks for managing platform dependent
   *	system sleep states.
-@@ -576,19 +632,4 @@ static inline void queue_up_suspend_work(void) {}
+@@ -581,19 +637,4 @@ static inline void queue_up_suspend_work(void) {}
  
  #endif /* !CONFIG_PM_AUTOSLEEP */
  
@@ -212,7 +212,7 @@ diff --git a/kernel/power/main.c b/kernel/power/main.c
 diff --git a/kernel/power/power.h b/kernel/power/power.h
 --- a/kernel/power/power.h
 +++ b/kernel/power/power.h
-@@ -354,5 +354,3 @@ static inline void pm_sleep_enable_secondary_cpus(void)
+@@ -349,5 +349,3 @@ static inline void pm_sleep_enable_secondary_cpus(void)
  	suspend_enable_secondary_cpus();
  	cpuidle_resume();
  }
@@ -221,7 +221,7 @@ diff --git a/kernel/power/power.h b/kernel/power/power.h
 diff --git a/kernel/power/suspend.c b/kernel/power/suspend.c
 --- a/kernel/power/suspend.c
 +++ b/kernel/power/suspend.c
-@@ -636,7 +636,12 @@ int pm_suspend(suspend_state_t state)
+@@ -635,7 +635,12 @@ int pm_suspend(suspend_state_t state)
  
  	pr_info("suspend entry (%s)\n", mem_sleep_labels[state]);
  	error = enter_state(state);

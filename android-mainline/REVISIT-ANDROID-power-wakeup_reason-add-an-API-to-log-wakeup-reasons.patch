@@ -81,7 +81,7 @@ diff --git a/drivers/base/power/main.c b/drivers/base/power/main.c
  
  #include "../base.h"
  #include "power.h"
-@@ -1373,6 +1374,8 @@ static int device_suspend_noirq(struct device *dev, pm_message_t state, bool asy
+@@ -1374,6 +1375,8 @@ static int device_suspend_noirq(struct device *dev, pm_message_t state, bool asy
  	error = dpm_run_callback(callback, dev, state, info);
  	if (error) {
  		async_error = error;
@@ -90,7 +90,7 @@ diff --git a/drivers/base/power/main.c b/drivers/base/power/main.c
  		dpm_save_failed_dev(dev_name(dev));
  		pm_dev_err(dev, state, async ? " async noirq" : " noirq", error);
  		goto Complete;
-@@ -1581,6 +1584,8 @@ static int device_suspend_late(struct device *dev, pm_message_t state, bool asyn
+@@ -1582,6 +1585,8 @@ static int device_suspend_late(struct device *dev, pm_message_t state, bool asyn
  	error = dpm_run_callback(callback, dev, state, info);
  	if (error) {
  		async_error = error;
@@ -99,7 +99,7 @@ diff --git a/drivers/base/power/main.c b/drivers/base/power/main.c
  		dpm_save_failed_dev(dev_name(dev));
  		pm_dev_err(dev, state, async ? " async late" : " late", error);
  		goto Complete;
-@@ -1870,6 +1875,9 @@ static int device_suspend(struct device *dev, pm_message_t state, bool async)
+@@ -1871,6 +1876,9 @@ static int device_suspend(struct device *dev, pm_message_t state, bool async)
  
  		dpm_propagate_wakeup_to_parent(dev);
  		dpm_clear_superiors_direct_complete(dev);
@@ -109,7 +109,7 @@ diff --git a/drivers/base/power/main.c b/drivers/base/power/main.c
  	}
  
  	device_unlock(dev);
-@@ -2149,6 +2157,9 @@ int dpm_prepare(pm_message_t state)
+@@ -2150,6 +2158,9 @@ int dpm_prepare(pm_message_t state)
  		} else {
  			dev_info(dev, "not prepared for power transition: code %d\n",
  				 error);
@@ -237,7 +237,7 @@ diff --git a/drivers/base/syscore.c b/drivers/base/syscore.c
 diff --git a/include/linux/suspend.h b/include/linux/suspend.h
 --- a/include/linux/suspend.h
 +++ b/include/linux/suspend.h
-@@ -527,6 +527,7 @@ extern bool pm_get_wakeup_count(unsigned int *count, bool block);
+@@ -529,6 +529,7 @@ extern bool pm_get_wakeup_count(unsigned int *count, bool block);
  extern bool pm_save_wakeup_count(unsigned int count);
  extern void pm_wakep_autosleep_enabled(bool set);
  extern void pm_print_active_wakeup_sources(void);

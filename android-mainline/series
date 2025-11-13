@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream d0b3b7b22dfa Linux v6.16-rc4
-# Matches android-mainline a0ee3c488665 ("ANDROID: config enable intel_idle")
+# Applies onto upstream d7b8f8e20813 Linux v6.16-rc5
+# Matches android-mainline 80b1e24e2d41 ("Merge tag 'v6.16-rc5' into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
