@@ -470,6 +470,7 @@ new file mode 100644
 +
 +diff --git a/drivers/misc/.kunitconfig b/drivers/misc/.kunitconfig
 +new file mode 100644
++index 000000000000..beaba9037670
 +--- /dev/null
 ++++ b/drivers/misc/.kunitconfig
 +@@ -0,0 +1,4 @@
@@ -478,6 +479,7 @@ new file mode 100644
 ++CONFIG_MISC_EXAMPLE_TEST=y
 ++
 +diff --git a/drivers/misc/Kconfig b/drivers/misc/Kconfig
++index d118aeeb1049..4af45d56cb04 100644
 +--- a/drivers/misc/Kconfig
 ++++ b/drivers/misc/Kconfig
 +@@ -5,6 +5,14 @@
@@ -496,6 +498,7 @@ new file mode 100644
 + 	tristate
 + 	depends on INPUT
 +diff --git a/drivers/misc/Makefile b/drivers/misc/Makefile
++index 35c790e23072..c0bdb54f3af8 100644
 +--- a/drivers/misc/Makefile
 ++++ b/drivers/misc/Makefile
 +@@ -3,6 +3,8 @@
@@ -509,6 +512,7 @@ new file mode 100644
 + obj-$(CONFIG_AD525X_DPOT)	+= ad525x_dpot.o
 +diff --git a/drivers/misc/example.c b/drivers/misc/example.c
 +new file mode 100644
++index 000000000000..75a1d8984f7c
 +--- /dev/null
 ++++ b/drivers/misc/example.c
 +@@ -0,0 +1,13 @@
@@ -527,6 +531,7 @@ new file mode 100644
 ++EXPORT_SYMBOL_GPL(misc_example_add);
 +diff --git a/drivers/misc/example.h b/drivers/misc/example.h
 +new file mode 100644
++index 000000000000..698a31ac54cd
 +--- /dev/null
 ++++ b/drivers/misc/example.h
 +@@ -0,0 +1,5 @@
@@ -537,6 +542,7 @@ new file mode 100644
 ++int misc_example_add(int left, int right);
 +diff --git a/drivers/misc/example_test.c b/drivers/misc/example_test.c
 +new file mode 100644
++index 000000000000..77ffcb863ccc
 +--- /dev/null
 ++++ b/drivers/misc/example_test.c
 +@@ -0,0 +1,37 @@
@@ -578,6 +584,7 @@ new file mode 100644
 ++MODULE_DESCRIPTION("KUnit test for misc_example_add");
 ++MODULE_LICENSE("GPL");
 +diff --git a/tools/testing/kunit/configs/all_tests.config b/tools/testing/kunit/configs/all_tests.config
++index 422e186cf3cf..08b31354ce97 100644
 +--- a/tools/testing/kunit/configs/all_tests.config
 ++++ b/tools/testing/kunit/configs/all_tests.config
 +@@ -29,6 +29,8 @@ CONFIG_MCTP_FLOWS=y
@@ -613,6 +620,7 @@ new file mode 100644
 + 5 files changed, 7 insertions(+)
 +
 +diff --git a/arch/arm64/configs/gki_defconfig b/arch/arm64/configs/gki_defconfig
++index 01b5114a322d..b25e053e6797 100644
 +--- a/arch/arm64/configs/gki_defconfig
 ++++ b/arch/arm64/configs/gki_defconfig
 +@@ -323,6 +323,8 @@ CONFIG_VIRTIO_BLK=m
@@ -625,6 +633,7 @@ new file mode 100644
 + CONFIG_UID_SYS_STATS=y
 + CONFIG_OPEN_DICE=m
 +diff --git a/arch/x86/configs/gki_defconfig b/arch/x86/configs/gki_defconfig
++index fc8e18d6861b..447429e8f3c1 100644
 +--- a/arch/x86/configs/gki_defconfig
 ++++ b/arch/x86/configs/gki_defconfig
 +@@ -312,6 +312,8 @@ CONFIG_VIRTIO_BLK=m
@@ -637,6 +646,7 @@ new file mode 100644
 + CONFIG_UID_SYS_STATS=y
 + CONFIG_VCPU_STALL_DETECTOR=m
 +diff --git a/modules.bzl b/modules.bzl
++index 3085b9833bce..fc2b76932063 100644
 +--- a/modules.bzl
 ++++ b/modules.bzl
 +@@ -155,6 +155,7 @@ _KUNIT_COMMON_MODULES_LIST = [
@@ -648,6 +658,7 @@ new file mode 100644
 +     "fs/ext4/ext4-inode-test.ko",
 +     "fs/fat/fat_test.ko",
 +diff --git a/tools/testing/kunit/android/tradefed_configs/config_arm64.xml b/tools/testing/kunit/android/tradefed_configs/config_arm64.xml
++index 7906f8caef1d..43cb7bca296d 100644
 +--- a/tools/testing/kunit/android/tradefed_configs/config_arm64.xml
 ++++ b/tools/testing/kunit/android/tradefed_configs/config_arm64.xml
 +@@ -29,6 +29,7 @@
@@ -659,6 +670,7 @@ new file mode 100644
 +         <option name='binary' key='fs/ext4/ext4-inode-test' value='/data/kunit/arm64/ext4-inode-test.ko' />
 +         <option name='binary' key='fs/fat/fat_test' value='/data/kunit/arm64/fat_test.ko' />
 +diff --git a/tools/testing/kunit/android/tradefed_configs/config_x86_64.xml b/tools/testing/kunit/android/tradefed_configs/config_x86_64.xml
++index b7fc9a93170a..1a4d54d20192 100644
 +--- a/tools/testing/kunit/android/tradefed_configs/config_x86_64.xml
 ++++ b/tools/testing/kunit/android/tradefed_configs/config_x86_64.xml
 +@@ -29,6 +29,7 @@
