@@ -357,9 +357,9 @@ diff --git a/kernel/power/suspend.c b/kernel/power/suspend.c
  
 +	log_suspend_abort_reason("One or more tasks refusing to freeze");
  	dpm_save_failed_step(SUSPEND_FREEZE);
+ 	filesystems_thaw();
  	pm_notifier_call_chain(PM_POST_SUSPEND);
-  Restore:
-@@ -411,7 +415,7 @@ void __weak arch_suspend_enable_irqs(void)
+@@ -412,7 +416,7 @@ void __weak arch_suspend_enable_irqs(void)
   */
  static int suspend_enter(suspend_state_t state, bool *wakeup)
  {
@@ -368,7 +368,7 @@ diff --git a/kernel/power/suspend.c b/kernel/power/suspend.c
  
  	error = platform_suspend_prepare(state);
  	if (error)
-@@ -419,7 +423,11 @@ static int suspend_enter(suspend_state_t state, bool *wakeup)
+@@ -420,7 +424,11 @@ static int suspend_enter(suspend_state_t state, bool *wakeup)
  
  	error = dpm_suspend_late(PMSG_SUSPEND);
  	if (error) {
@@ -380,7 +380,7 @@ diff --git a/kernel/power/suspend.c b/kernel/power/suspend.c
  		goto Platform_finish;
  	}
  	error = platform_suspend_prepare_late(state);
-@@ -428,7 +436,11 @@ static int suspend_enter(suspend_state_t state, bool *wakeup)
+@@ -429,7 +437,11 @@ static int suspend_enter(suspend_state_t state, bool *wakeup)
  
  	error = dpm_suspend_noirq(PMSG_SUSPEND);
  	if (error) {
@@ -392,7 +392,7 @@ diff --git a/kernel/power/suspend.c b/kernel/power/suspend.c
  		goto Platform_early_resume;
  	}
  	error = platform_suspend_prepare_noirq(state);
-@@ -444,8 +456,10 @@ static int suspend_enter(suspend_state_t state, bool *wakeup)
+@@ -445,8 +457,10 @@ static int suspend_enter(suspend_state_t state, bool *wakeup)
  	}
  
  	error = pm_sleep_disable_secondary_cpus();
@@ -404,7 +404,7 @@ diff --git a/kernel/power/suspend.c b/kernel/power/suspend.c
  
  	arch_suspend_disable_irqs();
  	BUG_ON(!irqs_disabled());
-@@ -516,6 +530,8 @@ int suspend_devices_and_enter(suspend_state_t state)
+@@ -517,6 +531,8 @@ int suspend_devices_and_enter(suspend_state_t state)
  	error = dpm_suspend_start(PMSG_SUSPEND);
  	if (error) {
  		pr_err("Some devices failed to suspend, or early wake event detected\n");
