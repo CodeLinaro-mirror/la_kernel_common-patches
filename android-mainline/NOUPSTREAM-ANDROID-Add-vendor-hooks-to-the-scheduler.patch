@@ -84,13 +84,14 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  drivers/base/arch_topology.c       |   5 +
  drivers/cpufreq/cpufreq.c          |   8 +
  include/linux/sched.h              |   3 +
- include/trace/hooks/sched.h        | 338 +++++++++++++++++++++++++++++
+ include/trace/hooks/sched.h        | 343 +++++++++++++++++++++++++++++
  include/trace/hooks/vendor_hooks.h |   9 +
  init/init_task.c                   |   2 +
  kernel/fork.c                      |   7 +
  kernel/sched/Makefile              |   1 +
  kernel/sched/core.c                |  23 +-
  kernel/sched/cputime.c             |  12 +-
+ kernel/sched/deadline.c            |   1 +
  kernel/sched/ext.c                 |   1 +
  kernel/sched/fair.c                |  96 +++++++-
  kernel/sched/pelt.c                |  24 ++
@@ -99,10 +100,10 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  kernel/sched/sched.h               |   4 +
  kernel/sched/syscalls.c            |   8 +
  kernel/sched/topology.c            |   7 +-
- kernel/sched/vendor_hooks.c        |  91 ++++++++
+ kernel/sched/vendor_hooks.c        |  92 ++++++++
  kernel/sched/wait.c                |   6 +-
  net/core/sock.c                    |  13 +-
- 22 files changed, 687 insertions(+), 17 deletions(-)
+ 23 files changed, 694 insertions(+), 17 deletions(-)
  create mode 100644 include/trace/hooks/sched.h
  create mode 100644 kernel/sched/vendor_hooks.c
 
@@ -196,7 +197,7 @@ diff --git a/include/trace/hooks/sched.h b/include/trace/hooks/sched.h
 new file mode 100644
 --- /dev/null
 +++ b/include/trace/hooks/sched.h
-@@ -0,0 +1,338 @@
+@@ -0,0 +1,343 @@
 +/* SPDX-License-Identifier: GPL-2.0 */
 +#undef TRACE_SYSTEM
 +#define TRACE_SYSTEM sched
@@ -530,6 +531,11 @@ new file mode 100644
 +DECLARE_RESTRICTED_HOOK(android_rvh_update_rt_rq_load_avg_internal,
 +	TP_PROTO(u64 now, struct rq *rq, int running, int *ret),
 +	TP_ARGS(now, rq, running, ret), 1);
++
++struct sched_dl_entity;
++DECLARE_HOOK(android_vh_dump_dl_server,
++	TP_PROTO(struct sched_dl_entity *dl_se, struct task_struct *p),
++	TP_ARGS(dl_se, p));
 +/* macro versions of hooks are no longer required */
 +
 +#endif /* _TRACE_HOOK_SCHED_H */
@@ -758,6 +764,17 @@ diff --git a/kernel/sched/cputime.c b/kernel/sched/cputime.c
  }
  
  static u64 irqtime_tick_accounted(u64 maxtime)
+diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
+--- a/kernel/sched/deadline.c
++++ b/kernel/sched/deadline.c
+@@ -2442,6 +2442,7 @@ static struct task_struct *__pick_task_dl(struct rq *rq)
+ 			goto again;
+ 		}
+ 		rq->dl_server = dl_se;
++		trace_android_vh_dump_dl_server(dl_se, p);
+ 	} else {
+ 		p = dl_task_of(dl_se);
+ 	}
 diff --git a/kernel/sched/ext.c b/kernel/sched/ext.c
 --- a/kernel/sched/ext.c
 +++ b/kernel/sched/ext.c
@@ -1393,7 +1410,7 @@ diff --git a/kernel/sched/vendor_hooks.c b/kernel/sched/vendor_hooks.c
 new file mode 100644
 --- /dev/null
 +++ b/kernel/sched/vendor_hooks.c
-@@ -0,0 +1,91 @@
+@@ -0,0 +1,92 @@
 +// SPDX-License-Identifier: GPL-2.0-only
 +/* vendor_hook.c
 + *
@@ -1485,6 +1502,7 @@ new file mode 100644
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_update_load_avg_se);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_update_load_avg_cfs_rq);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_update_rt_rq_load_avg_internal);
++EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_dump_dl_server);
 diff --git a/kernel/sched/wait.c b/kernel/sched/wait.c
 --- a/kernel/sched/wait.c
 +++ b/kernel/sched/wait.c
