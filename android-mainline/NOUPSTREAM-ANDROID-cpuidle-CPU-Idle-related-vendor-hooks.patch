@@ -83,7 +83,7 @@ diff --git a/drivers/cpuidle/cpuidle-psci.c b/drivers/cpuidle/cpuidle-psci.c
  #include <trace/events/power.h>
  
  #include "cpuidle-psci.h"
-@@ -78,6 +79,8 @@ static __cpuidle int __psci_enter_domain_idle_state(struct cpuidle_device *dev,
+@@ -77,6 +78,8 @@ static __cpuidle int __psci_enter_domain_idle_state(struct cpuidle_device *dev,
  		return -1;
  
  	/* Do runtime PM to manage a hierarchical CPU toplogy. */
@@ -92,7 +92,7 @@ diff --git a/drivers/cpuidle/cpuidle-psci.c b/drivers/cpuidle/cpuidle-psci.c
  	if (s2idle)
  		dev_pm_genpd_suspend(pd_dev);
  	else
-@@ -96,6 +99,8 @@ static __cpuidle int __psci_enter_domain_idle_state(struct cpuidle_device *dev,
+@@ -95,6 +98,8 @@ static __cpuidle int __psci_enter_domain_idle_state(struct cpuidle_device *dev,
  	else
  		pm_runtime_get_sync(pd_dev);
  

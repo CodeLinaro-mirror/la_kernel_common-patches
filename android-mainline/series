@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 6832a9317eee Linux v6.16-rc6-121-g6832a9317eee
-# Matches android-mainline 9a668afbb73e ("Merge 6832a9317eee ("Merge tag 'net-6.16-rc7' of git://git.kernel.org/pub/scm/linux/kernel/git/netdev/net") into android-mainline")
+# Applies onto upstream 4871b7cb27f4 Linux gpio-fixes-for-v6.16-rc7-250-g4871b7cb27f4
+# Matches android-mainline 7a8e91fb19ff ("Merge 4871b7cb27f4 ("Merge tag 'v6.16-rc6-smb3-client-fixes' of git://git.samba.org/sfrench/cifs-2.6") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -42,8 +42,6 @@ FROMLIST-sched-fix-include-for-task_cpu_possible.patch
 FROMLIST-selftests-futex-Order-calls-in-futex_requeue.patch
 FROMLIST-setlocalversion-use-objtree-include-config-auto.conf.patch
 FROMLIST-of-irq-Export-of_irq_count-for-modules.patch
-FROMGIT-gpiolib-devres-release-GPIOs-in-devm_gpiod_put_array.patch
-FROMGIT-soundwire-Revert-soundwire-qcom-Add-set_channel_map-api-support.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 ANDROID-binder-fix-race-in-priority-restore.patch
