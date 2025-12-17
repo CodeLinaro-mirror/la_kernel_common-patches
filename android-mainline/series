@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream cec40a7c80e8 Linux v6.16-624-gcec40a7c80e8
-# Matches android-mainline 5a4a178d0c67 ("ANDROID: incfs: drop private 'struct file_attr'")
+# Applies onto upstream 57fcb7d930d8 Linux v6.16-634-g57fcb7d930d8
+# Matches android-mainline dc881d4bdd56 ("Merge 57fcb7d930d8 ("Merge tag 'vfs-6.17-rc1.fileattr' of git://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch

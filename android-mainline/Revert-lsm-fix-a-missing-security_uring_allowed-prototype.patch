@@ -23,7 +23,7 @@ Signed-off-by: Tudor Ambarus <tudordana@google.com>
 diff --git a/include/linux/security.h b/include/linux/security.h
 --- a/include/linux/security.h
 +++ b/include/linux/security.h
-@@ -2376,7 +2376,7 @@ static inline int security_uring_cmd(struct io_uring_cmd *ioucmd)
+@@ -2392,7 +2392,7 @@ static inline int security_uring_cmd(struct io_uring_cmd *ioucmd)
  {
  	return 0;
  }
