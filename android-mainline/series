@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 347e9f5043c8 Linux v6.16-rc6
-# Matches android-mainline aa2534ef091e ("Merge tag 'v6.16-rc6' into android-mainline")
+# Matches android-mainline 45f110d6040c ("ANDROID: GKI: defconfig: Enable USB xHCI sideband configuration")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -43,6 +43,8 @@ FROMLIST-selftests-futex-Order-calls-in-futex_requeue.patch
 FROMLIST-setlocalversion-use-objtree-include-config-auto.conf.patch
 FROMLIST-of-irq-Export-of_irq_count-for-modules.patch
 FROMGIT-gpiolib-devres-release-GPIOs-in-devm_gpiod_put_array.patch
+FROMGIT-soundwire-Revert-soundwire-qcom-Add-set_channel_map-api-support.patch
+UPSTREAM-PM-sleep-Update-power.completion-for-all-devices-on-errors.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 ANDROID-binder-fix-race-in-priority-restore.patch
