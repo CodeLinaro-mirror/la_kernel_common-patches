@@ -69,7 +69,7 @@ diff --git a/drivers/cpufreq/cpufreq.c b/drivers/cpufreq/cpufreq.c
  
  static LIST_HEAD(cpufreq_policy_list);
  
-@@ -710,12 +711,11 @@ static ssize_t show_cpuinfo_max_freq(struct cpufreq_policy *policy, char *buf)
+@@ -712,12 +713,11 @@ static ssize_t show_cpuinfo_max_freq(struct cpufreq_policy *policy, char *buf)
  {
  	unsigned int max_freq = policy->cpuinfo.max_freq;
  

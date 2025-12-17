@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream ae388edd4a8f Linux v6.16-1056-gae388edd4a8f
-# Matches android-mainline c47064085b01 ("Revert "ANDROID: perf: Export clock_set_rate tracepoint"")
+# Applies onto upstream 53edfecef66b Linux v6.16-1145-g53edfecef66b
+# Matches android-mainline 5cf7312fcb3c ("Merge 53edfecef66b ("Merge tag 'pm-6.17-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/rafael/linux-pm") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch

@@ -119,7 +119,7 @@ diff --git a/include/linux/suspend.h b/include/linux/suspend.h
 diff --git a/kernel/power/main.c b/kernel/power/main.c
 --- a/kernel/power/main.c
 +++ b/kernel/power/main.c
-@@ -95,6 +95,19 @@ int unregister_pm_notifier(struct notifier_block *nb)
+@@ -96,6 +96,19 @@ int unregister_pm_notifier(struct notifier_block *nb)
  }
  EXPORT_SYMBOL_GPL(unregister_pm_notifier);
  
@@ -139,7 +139,7 @@ diff --git a/kernel/power/main.c b/kernel/power/main.c
  int pm_notifier_call_chain_robust(unsigned long val_up, unsigned long val_down)
  {
  	int ret;
-@@ -306,69 +319,6 @@ static ssize_t pm_test_store(struct kobject *kobj, struct kobj_attribute *attr,
+@@ -315,69 +328,6 @@ static ssize_t pm_test_store(struct kobject *kobj, struct kobj_attribute *attr,
  power_attr(pm_test);
  #endif /* CONFIG_PM_SLEEP_DEBUG */
  
