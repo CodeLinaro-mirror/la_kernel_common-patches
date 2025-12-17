@@ -268,8 +268,8 @@ EOT
             --stdout > patches/${patch_file}
 
         # Remove 'index' changes - they are not required and clog up the diff
-        sed -i '/index [0-9a-f]\{12,\}\.\.[0-9a-f]\{12,\} [0-9]\{6\}/d' patches/$patch_file
-        sed -i '/index [0-9a-f]\{12,\}\.\.[0-9a-f]\{12,\}$/d' patches/$patch_file
+        sed -i '/^index [0-9a-f]\{12,\}\.\.[0-9a-f]\{12,\} [0-9]\{6\}/d' patches/$patch_file
+        sed -i '/^index [0-9a-f]\{12,\}\.\.[0-9a-f]\{12,\}$/d' patches/$patch_file
 
         print_blue "Adding ${patch_file}"
         echo ${patch_file} >> patches/series
