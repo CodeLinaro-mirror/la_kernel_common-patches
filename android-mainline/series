@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 57fcb7d930d8 Linux v6.16-634-g57fcb7d930d8
-# Matches android-mainline dc881d4bdd56 ("Merge 57fcb7d930d8 ("Merge tag 'vfs-6.17-rc1.fileattr' of git://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs") into android-mainline")
+# Applies onto upstream d900c4ce638d Linux v6.16-883-gd900c4ce638d
+# Matches android-mainline 79e3d2510758 ("Merge d900c4ce638d ("Merge tag 'execve-v6.17' of git://git.kernel.org/pub/scm/linux/kernel/git/kees/linux") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -44,7 +44,6 @@ FROMLIST-sched-fix-include-for-task_cpu_possible.patch
 FROMLIST-selftests-futex-Order-calls-in-futex_requeue.patch
 FROMLIST-setlocalversion-use-objtree-include-config-auto.conf.patch
 FROMLIST-of-irq-Export-of_irq_count-for-modules.patch
-UPSTREAM-block-change-blk_get_meta_cap-stub-return-ENOIOCTLCMD.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 ANDROID-binder-fix-race-in-priority-restore.patch

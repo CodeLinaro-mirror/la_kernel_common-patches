@@ -123,7 +123,7 @@ diff --git a/fs/fuse/dir.c b/fs/fuse/dir.c
 diff --git a/fs/fuse/file.c b/fs/fuse/file.c
 --- a/fs/fuse/file.c
 +++ b/fs/fuse/file.c
-@@ -2369,8 +2369,16 @@ static int fuse_file_mmap(struct file *file, struct vm_area_struct *vma)
+@@ -2323,8 +2323,16 @@ static int fuse_file_mmap(struct file *file, struct vm_area_struct *vma)
  	 */
  	if (fuse_file_passthrough(ff))
  		return fuse_passthrough_mmap(file, vma);
@@ -140,7 +140,7 @@ diff --git a/fs/fuse/file.c b/fs/fuse/file.c
  
  	/*
  	 * FOPEN_DIRECT_IO handling is special compared to O_DIRECT,
-@@ -3169,6 +3177,7 @@ void fuse_init_file_inode(struct inode *inode, unsigned int flags)
+@@ -3124,6 +3132,7 @@ void fuse_init_file_inode(struct inode *inode, unsigned int flags)
  	INIT_LIST_HEAD(&fi->queued_writes);
  	fi->writectr = 0;
  	fi->iocachectr = 0;
