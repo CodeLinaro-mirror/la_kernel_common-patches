@@ -190,9 +190,6 @@ function rebase_no_fail
 	        git add ${f}
             done
 	    rm ${patchfile}
-
-            print_blue "\nCheck the result and hit return once everything is checked in"
-            read
         fi
 
         if git rebase --show-current-patch 2>&1 | grep -qi "No rebase in progress"; then
