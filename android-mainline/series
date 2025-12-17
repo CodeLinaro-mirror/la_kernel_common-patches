@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 7879d7aff0ff Linux v6.16-467-g7879d7aff0ff
-# Matches android-mainline dff8cabc7410 ("Revert "eventpoll: Fix semi-unbounded recursion"")
+# Applies onto upstream add07519ea6b Linux v6.16-616-gadd07519ea6b
+# Matches android-mainline 238088bde256 ("Merge add07519ea6b ("Merge tag 'vfs-6.17-rc1.rust' of git://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
