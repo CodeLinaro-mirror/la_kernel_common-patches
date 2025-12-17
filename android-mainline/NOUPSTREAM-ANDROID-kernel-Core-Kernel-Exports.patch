@@ -107,8 +107,8 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  kernel/stop_machine.c       |  1 +
  kernel/time/tick-sched.c    |  2 ++
  kernel/time/time.c          |  1 +
- kernel/trace/power-traces.c |  4 +++-
- 28 files changed, 88 insertions(+), 24 deletions(-)
+ kernel/trace/power-traces.c |  3 ++-
+ 28 files changed, 87 insertions(+), 24 deletions(-)
 
 diff --git a/include/linux/sched.h b/include/linux/sched.h
 --- a/include/linux/sched.h
@@ -635,11 +635,10 @@ diff --git a/kernel/time/time.c b/kernel/time/time.c
 diff --git a/kernel/trace/power-traces.c b/kernel/trace/power-traces.c
 --- a/kernel/trace/power-traces.c
 +++ b/kernel/trace/power-traces.c
-@@ -18,4 +18,6 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(suspend_resume);
+@@ -18,4 +18,5 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(suspend_resume);
  EXPORT_TRACEPOINT_SYMBOL_GPL(cpu_idle);
  EXPORT_TRACEPOINT_SYMBOL_GPL(cpu_frequency);
  EXPORT_TRACEPOINT_SYMBOL_GPL(powernv_throttle);
 -
 +EXPORT_TRACEPOINT_SYMBOL_GPL(device_pm_callback_start);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(device_pm_callback_end);
-+EXPORT_TRACEPOINT_SYMBOL_GPL(clock_set_rate);
