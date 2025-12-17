@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 7879d7aff0ff Linux v6.16-467-g7879d7aff0ff
-# Matches android-mainline d7f0763a80c6 ("Merge 7879d7aff0ff ("Merge tag 'vfs-6.17-rc1.misc' of git://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs") into android-mainline")
+# Matches android-mainline dff8cabc7410 ("Revert "eventpoll: Fix semi-unbounded recursion"")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -28,6 +28,8 @@ Revert-PCI-Rework-optional-resource-handling.patch
 Revert-PCI-Perform-reset_resource-and-build-fail-list-in-sync.patch
 Revert-kbuild-remove-EXTRA_-FLAGS-support.patch
 Revert-tracing-PM-Remove-unused-clock-events.patch
+Revert-eventpoll-fix-sphinx-documentation-build-warning.patch
+Revert-eventpoll-Fix-semi-unbounded-recursion.patch
 _____ANNOTATION-pending-upstream_____.patch
 ONHOLD-FROMLIST-dma-buf-dma-heap-Keep-track-of-the-heap-device-struct.patch
 ONHOLD-FROMLIST-dma-buf-system_heap-Add-a-system-uncached-heap-re-using-the-system-heap.patch
