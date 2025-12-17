@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 86aa72182095 Linux v6.16-2094-g86aa72182095
-# Matches android-mainline 645ddf69dc8f ("ANDROID: GKI: x86: Enable IRQ remapping support")
+# Applies onto upstream 0d5ec7919f37 Linux v6.16-2392-g0d5ec7919f37
+# Matches android-mainline 2fe4cd43477a ("Merge 0d5ec7919f37 ("Merge tag 'char-misc-6.17-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/gregkh/char-misc") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch

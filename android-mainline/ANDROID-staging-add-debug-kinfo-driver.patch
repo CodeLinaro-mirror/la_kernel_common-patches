@@ -33,9 +33,9 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 diff --git a/drivers/android/Kconfig b/drivers/android/Kconfig
 --- a/drivers/android/Kconfig
 +++ b/drivers/android/Kconfig
-@@ -47,4 +47,16 @@ config ANDROID_BINDER_IPC_SELFTEST
- 	  exhaustively with combinations of various buffer sizes and
- 	  alignments.
+@@ -48,4 +48,16 @@ config ANDROID_BINDER_ALLOC_KUNIT_TEST
+ 	  test-specific freelist, which allows this KUnit module to be loaded
+ 	  for testing without interfering with a running system.
  
 +config ANDROID_DEBUG_KINFO
 +	bool "Android Debug Kernel Information Support"
@@ -56,7 +56,7 @@ diff --git a/drivers/android/Makefile b/drivers/android/Makefile
 @@ -4,3 +4,4 @@ ccflags-y += -I$(src)			# needed for trace events
  obj-$(CONFIG_ANDROID_BINDERFS)		+= binderfs.o
  obj-$(CONFIG_ANDROID_BINDER_IPC)	+= binder.o binder_alloc.o
- obj-$(CONFIG_ANDROID_BINDER_IPC_SELFTEST) += binder_alloc_selftest.o
+ obj-$(CONFIG_ANDROID_BINDER_ALLOC_KUNIT_TEST)	+= tests/
 +obj-$(CONFIG_ANDROID_DEBUG_KINFO)	+= debug_kinfo.o
 diff --git a/drivers/android/debug_kinfo.c b/drivers/android/debug_kinfo.c
 new file mode 100644

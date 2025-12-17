@@ -40,7 +40,7 @@ Signed-off-by: Jaskaran Singh <quic_jasksing@quicinc.com>
 diff --git a/drivers/android/Kconfig b/drivers/android/Kconfig
 --- a/drivers/android/Kconfig
 +++ b/drivers/android/Kconfig
-@@ -67,5 +67,39 @@ config ANDROID_DEBUG_KINFO
+@@ -68,5 +68,39 @@ config ANDROID_DEBUG_KINFO
  	   - UTS_RELEASE
  	   - BUILD_INFO(ro.build.fingerprint)
  
