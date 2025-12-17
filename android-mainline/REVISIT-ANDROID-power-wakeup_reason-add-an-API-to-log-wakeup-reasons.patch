@@ -1,6 +1,6 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
-From: zhuguangqing <zhuguangqing@xiaomi.com>
-Date: Fri, 23 Aug 2019 09:04:06 +0800
+From: Lee Jones <joneslee@google.com>
+Date: Wed, 17 Dec 2025 15:19:37 +0000
 Subject: REVISIT: ANDROID: power: wakeup_reason: add an API to log wakeup
  reasons
 
@@ -298,12 +298,12 @@ diff --git a/kernel/irq/chip.c b/kernel/irq/chip.c
  
  #include <trace/events/irq.h>
  
-@@ -472,8 +473,22 @@ static bool irq_can_handle_pm(struct irq_desc *desc)
+@@ -483,8 +484,22 @@ static bool irq_can_handle_pm(struct irq_desc *desc)
  	 * If the interrupt is not in progress and is not an armed
  	 * wakeup interrupt, proceed.
  	 */
--	if (!irqd_has_set(&desc->irq_data, mask))
-+	if (!irqd_has_set(&desc->irq_data, mask)) {
+-	if (!irqd_has_set(irqd, IRQD_IRQ_INPROGRESS | IRQD_WAKEUP_ARMED))
++	if (!irqd_has_set(irqd, IRQD_IRQ_INPROGRESS | IRQD_WAKEUP_ARMED)) {
 +#ifdef CONFIG_PM_SLEEP
 +		if (unlikely(desc->no_suspend_depth &&
 +			     irqd_is_wakeup_set(&desc->irq_data))) {
