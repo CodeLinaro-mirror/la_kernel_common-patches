@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 89be9a83ccf1 Linux v6.16-rc7
-# Matches android-mainline 7fb41e78b0b2 ("Revert "ANDROID: adjust version numbers to allow CFI with KASAN/GCOV"")
+# Applies onto upstream 25fae0b93d1d Linux v6.16-rc7-34-g25fae0b93d1d
+# Matches android-mainline 00599aee7ad0 ("Merge 25fae0b93d1d ("Merge tag 'drm-fixes-2025-07-24' of https://gitlab.freedesktop.org/drm/kernel") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
