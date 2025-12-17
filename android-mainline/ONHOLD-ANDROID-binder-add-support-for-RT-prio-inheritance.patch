@@ -403,7 +403,7 @@ diff --git a/drivers/android/binder.c b/drivers/android/binder.c
  	kfree(thread);
  }
  
-@@ -6016,7 +6208,14 @@ static int binder_open(struct inode *nodp, struct file *filp)
+@@ -6008,7 +6200,14 @@ static int binder_open(struct inode *nodp, struct file *filp)
  	proc->cred = get_cred(filp->f_cred);
  	INIT_LIST_HEAD(&proc->todo);
  	init_waitqueue_head(&proc->freeze_wait);
@@ -419,7 +419,7 @@ diff --git a/drivers/android/binder.c b/drivers/android/binder.c
  	/* binderfs stashes devices in i_private */
  	if (is_binderfs_device(nodp)) {
  		binder_dev = nodp->i_private;
-@@ -6344,13 +6543,14 @@ static void print_binder_transaction_ilocked(struct seq_file *m,
+@@ -6336,13 +6535,14 @@ static void print_binder_transaction_ilocked(struct seq_file *m,
  	spin_lock(&t->lock);
  	to_proc = t->to_proc;
  	seq_printf(m,
@@ -436,7 +436,7 @@ diff --git a/drivers/android/binder.c b/drivers/android/binder.c
  		   ktime_ms_delta(current_time, t->start_time));
  	spin_unlock(&t->lock);
  
-@@ -6487,7 +6687,8 @@ static void print_binder_node_nilocked(struct seq_file *m,
+@@ -6479,7 +6679,8 @@ static void print_binder_node_nilocked(struct seq_file *m,
  	else
  		seq_printf(m, "  node %d: u%016llx c%016llx", node->debug_id,
  			   (u64)node->ptr, (u64)node->cookie);
@@ -446,7 +446,7 @@ diff --git a/drivers/android/binder.c b/drivers/android/binder.c
  		   node->has_strong_ref, node->has_weak_ref,
  		   node->local_strong_refs, node->local_weak_refs,
  		   node->internal_strong_refs, count, node->tmp_refs);
-@@ -7111,5 +7312,6 @@ device_initcall(binder_init);
+@@ -7103,5 +7304,6 @@ device_initcall(binder_init);
  
  #define CREATE_TRACE_POINTS
  #include "binder_trace.h"
@@ -456,7 +456,7 @@ diff --git a/drivers/android/binder.c b/drivers/android/binder.c
 diff --git a/drivers/android/binder_internal.h b/drivers/android/binder_internal.h
 --- a/drivers/android/binder_internal.h
 +++ b/drivers/android/binder_internal.h
-@@ -218,10 +218,13 @@ struct binder_error {
+@@ -216,10 +216,13 @@ struct binder_error {
   *                        and by @lock)
   * @has_async_transaction: async transaction to node in progress
   *                        (protected by @lock)
@@ -470,7 +470,7 @@ diff --git a/drivers/android/binder_internal.h b/drivers/android/binder_internal
   * @txn_security_ctx:     require sender's security context
   *                        (invariant after initialized)
   * @async_todo:           list of async work items
-@@ -259,6 +262,8 @@ struct binder_node {
+@@ -257,6 +260,8 @@ struct binder_node {
  		/*
  		 * invariant after initialization
  		 */
@@ -479,7 +479,7 @@ diff --git a/drivers/android/binder_internal.h b/drivers/android/binder_internal
  		u8 accept_fds:1;
  		u8 txn_security_ctx:1;
  		u8 min_priority;
-@@ -338,6 +343,22 @@ struct binder_ref {
+@@ -336,6 +341,22 @@ struct binder_ref {
  	struct binder_ref_freeze *freeze;
  };
  
@@ -502,7 +502,7 @@ diff --git a/drivers/android/binder_internal.h b/drivers/android/binder_internal
  /**
   * struct binder_proc - binder process bookkeeping
   * @proc_node:            element for binder_procs list
-@@ -443,7 +464,7 @@ struct binder_proc {
+@@ -441,7 +462,7 @@ struct binder_proc {
  	int requested_threads;
  	int requested_threads_started;
  	int tmp_ref;
@@ -511,7 +511,7 @@ diff --git a/drivers/android/binder_internal.h b/drivers/android/binder_internal
  	struct dentry *debugfs_entry;
  	struct binder_alloc alloc;
  	struct binder_context *context;
-@@ -488,6 +509,7 @@ struct binder_proc {
+@@ -486,6 +507,7 @@ struct binder_proc {
   * @is_dead:              thread is dead and awaiting free
   *                        when outstanding transactions are cleaned up
   *                        (protected by @proc->inner_lock)
@@ -519,7 +519,7 @@ diff --git a/drivers/android/binder_internal.h b/drivers/android/binder_internal
   *
   * Bookkeeping structure for binder threads.
   */
-@@ -508,6 +530,7 @@ struct binder_thread {
+@@ -506,6 +528,7 @@ struct binder_thread {
  	struct binder_stats stats;
  	atomic_t tmp_ref;
  	bool is_dead;
@@ -527,7 +527,7 @@ diff --git a/drivers/android/binder_internal.h b/drivers/android/binder_internal
  };
  
  /**
-@@ -545,8 +568,9 @@ struct binder_transaction {
+@@ -543,8 +566,9 @@ struct binder_transaction {
  	struct binder_buffer *buffer;
  	unsigned int    code;
  	unsigned int    flags;

@@ -12,7 +12,7 @@ Change-Id: Iac609b8ac9b0b069834e88453cead74fac90a346
 diff --git a/drivers/usb/gadget/function/f_fs.c b/drivers/usb/gadget/function/f_fs.c
 --- a/drivers/usb/gadget/function/f_fs.c
 +++ b/drivers/usb/gadget/function/f_fs.c
-@@ -3737,13 +3737,13 @@ static int ffs_func_set_alt(struct usb_function *f,
+@@ -3736,13 +3736,13 @@ static int ffs_func_set_alt(struct usb_function *f,
  	struct ffs_data *ffs = func->ffs;
  	int ret = 0, intf;
  

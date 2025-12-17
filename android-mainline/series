@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 11fe69fbd56f Linux v6.16-342-g11fe69fbd56f
-# Matches android-mainline 4905be8d1cf0 ("ANDROID: incfs: use new set_default_d_op() helper")
+# Applies onto upstream 794cbac9c053 Linux v6.16-441-g794cbac9c053
+# Matches android-mainline aa5e6ae38cc3 ("Merge 794cbac9c053 ("Merge tag 'pull-mount' of git://git.kernel.org/pub/scm/linux/kernel/git/viro/vfs") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch

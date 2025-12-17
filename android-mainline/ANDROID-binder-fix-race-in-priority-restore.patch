@@ -28,7 +28,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 diff --git a/drivers/android/binder_internal.h b/drivers/android/binder_internal.h
 --- a/drivers/android/binder_internal.h
 +++ b/drivers/android/binder_internal.h
-@@ -359,6 +359,12 @@ struct binder_priority {
+@@ -357,6 +357,12 @@ struct binder_priority {
  	int prio;
  };
  
@@ -41,7 +41,7 @@ diff --git a/drivers/android/binder_internal.h b/drivers/android/binder_internal
  /**
   * struct binder_proc - binder process bookkeeping
   * @proc_node:            element for binder_procs list
-@@ -510,6 +516,12 @@ struct binder_proc {
+@@ -508,6 +514,12 @@ struct binder_proc {
   *                        when outstanding transactions are cleaned up
   *                        (protected by @proc->inner_lock)
   * @task:                 struct task_struct for this thread
@@ -54,7 +54,7 @@ diff --git a/drivers/android/binder_internal.h b/drivers/android/binder_internal
   *
   * Bookkeeping structure for binder threads.
   */
-@@ -531,6 +543,9 @@ struct binder_thread {
+@@ -529,6 +541,9 @@ struct binder_thread {
  	atomic_t tmp_ref;
  	bool is_dead;
  	struct task_struct *task;
@@ -64,7 +64,7 @@ diff --git a/drivers/android/binder_internal.h b/drivers/android/binder_internal
  };
  
  /**
-@@ -571,6 +586,7 @@ struct binder_transaction {
+@@ -569,6 +584,7 @@ struct binder_transaction {
  	struct binder_priority priority;
  	struct binder_priority saved_priority;
  	bool set_priority_called;

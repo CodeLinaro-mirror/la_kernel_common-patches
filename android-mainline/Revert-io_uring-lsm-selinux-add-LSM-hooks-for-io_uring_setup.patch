@@ -36,7 +36,7 @@ diff --git a/include/linux/lsm_hook_defs.h b/include/linux/lsm_hook_defs.h
 diff --git a/include/linux/security.h b/include/linux/security.h
 --- a/include/linux/security.h
 +++ b/include/linux/security.h
-@@ -2361,7 +2361,6 @@ static inline int security_perf_event_write(struct perf_event *event)
+@@ -2362,7 +2362,6 @@ static inline int security_perf_event_write(struct perf_event *event)
  extern int security_uring_override_creds(const struct cred *new);
  extern int security_uring_sqpoll(void);
  extern int security_uring_cmd(struct io_uring_cmd *ioucmd);
@@ -44,7 +44,7 @@ diff --git a/include/linux/security.h b/include/linux/security.h
  #else
  static inline int security_uring_override_creds(const struct cred *new)
  {
-@@ -2375,10 +2374,6 @@ static inline int security_uring_cmd(struct io_uring_cmd *ioucmd)
+@@ -2376,10 +2375,6 @@ static inline int security_uring_cmd(struct io_uring_cmd *ioucmd)
  {
  	return 0;
  }
