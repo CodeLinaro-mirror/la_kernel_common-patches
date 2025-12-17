@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 4871b7cb27f4 Linux gpio-fixes-for-v6.16-rc7-250-g4871b7cb27f4
-# Matches android-mainline 7a8e91fb19ff ("Merge 4871b7cb27f4 ("Merge tag 'v6.16-rc6-smb3-client-fixes' of git://git.samba.org/sfrench/cifs-2.6") into android-mainline")
+# Applies onto upstream f4a40a4282f4 Linux gpio-fixes-for-v6.16-rc7-278-gf4a40a4282f4
+# Matches android-mainline 388c3d641686 ("Merge f4a40a4282f4 ("Merge tag 'efi-fixes-for-v6.16-2' of git://git.kernel.org/pub/scm/linux/kernel/git/efi/efi") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
