@@ -23,7 +23,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  fs/incfs/Kconfig                         |   15 +
  fs/incfs/Makefile                        |   13 +
  fs/incfs/data_mgmt.c                     | 1889 ++++++++++++++++++++
- fs/incfs/data_mgmt.h                     |  551 ++++++
+ fs/incfs/data_mgmt.h                     |  539 ++++++
  fs/incfs/format.c                        |  752 ++++++++
  fs/incfs/format.h                        |  408 +++++
  fs/incfs/integrity.c                     |  235 +++
@@ -39,7 +39,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  fs/incfs/vfs.c                           | 2007 ++++++++++++++++++++++
  fs/incfs/vfs.h                           |   33 +
  include/uapi/linux/incrementalfs.h       |  590 +++++++
- 24 files changed, 9295 insertions(+)
+ 24 files changed, 9283 insertions(+)
  create mode 100644 Documentation/ABI/testing/sysfs-fs-incfs
  create mode 100644 Documentation/filesystems/incfs.rst
  create mode 100644 fs/incfs/Kconfig
@@ -2202,7 +2202,7 @@ diff --git a/fs/incfs/data_mgmt.h b/fs/incfs/data_mgmt.h
 new file mode 100644
 --- /dev/null
 +++ b/fs/incfs/data_mgmt.h
-@@ -0,0 +1,551 @@
+@@ -0,0 +1,539 @@
 +/* SPDX-License-Identifier: GPL-2.0 */
 +/*
 + * Copyright 2019 Google LLC
@@ -2482,18 +2482,6 @@ new file mode 100644
 +	/* Protected by mount_info.pending_reads_mutex */
 +	struct list_head reads_list_head;
 +};
-+
-+/*
-+ * Extra info associated with a file. Just a few bytes set by a user.
-+ */
-+struct file_attr {
-+	loff_t fa_value_offset;
-+
-+	size_t fa_value_size;
-+
-+	u32 fa_crc;
-+};
-+
 +
 +struct data_file {
 +	struct backing_file_context *df_backing_file_context;
