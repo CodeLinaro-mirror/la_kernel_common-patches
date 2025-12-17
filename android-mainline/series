@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 89be9a83ccf1 Linux v6.16-rc7
-# Matches android-mainline 2bb6f28975fb ("Merge tag 'v6.16-rc7' into android-mainline")
+# Matches android-mainline 7fb41e78b0b2 ("Revert "ANDROID: adjust version numbers to allow CFI with KASAN/GCOV"")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -173,8 +173,6 @@ ANDROID-GKI-enable-CONFIG_SUN4I_TIMER.patch
 ANDROID-GKI-Unhide-VIRTIO_DMA_SHARED_BUFFER.patch
 ANDROID-arm64-vdso32-support-user-supplied-flags.patch
 ANDROID-Force-FRAME_WARN-to-2048-for-32-bit-allmod-allyes-builds.patch
-ANDROID-adjust-version-numbers-for-RUST-KASAN.patch
-ANDROID-adjust-version-numbers-to-allow-CFI-with-KASAN-GCOV.patch
 REVISIT-ANDROID-Revert-Revert-tty-serial-samsung_tty-build-it-for-any-platform.patch
 ANDROID-fix-kernelci-build-break-due-to-GCC-plugin-issue.patch
 NOUPSTREAM-ANDROID-Re-enable-menus-hidden-by-disabling-MEDIA_SUPPORT_FILTER.patch
