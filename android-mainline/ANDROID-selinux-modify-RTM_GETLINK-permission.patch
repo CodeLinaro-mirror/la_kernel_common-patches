@@ -44,7 +44,7 @@ diff --git a/security/selinux/include/classmap.h b/security/selinux/include/clas
 diff --git a/security/selinux/include/security.h b/security/selinux/include/security.h
 --- a/security/selinux/include/security.h
 +++ b/security/selinux/include/security.h
-@@ -96,6 +96,7 @@ struct selinux_state {
+@@ -97,6 +97,7 @@ struct selinux_state {
  #endif
  	bool initialized;
  	bool policycap[__POLICYDB_CAP_MAX];
@@ -52,7 +52,7 @@ diff --git a/security/selinux/include/security.h b/security/selinux/include/secu
  
  	struct page *status_page;
  	struct mutex status_lock;
-@@ -202,6 +203,11 @@ static inline bool selinux_policycap_netlink_xperm(void)
+@@ -203,6 +204,11 @@ static inline bool selinux_policycap_netlink_xperm(void)
  		selinux_state.policycap[POLICYDB_CAP_NETLINK_XPERM]);
  }
  
@@ -64,7 +64,7 @@ diff --git a/security/selinux/include/security.h b/security/selinux/include/secu
  static inline bool selinux_policycap_netif_wildcard(void)
  {
  	return READ_ONCE(
-@@ -398,5 +404,6 @@ extern void avtab_cache_init(void);
+@@ -400,5 +406,6 @@ extern void avtab_cache_init(void);
  extern void ebitmap_cache_init(void);
  extern void hashtab_cache_init(void);
  extern int security_sidtab_hash_stats(char *page);
@@ -112,7 +112,7 @@ diff --git a/security/selinux/nlmsgtab.c b/security/selinux/nlmsgtab.c
 diff --git a/security/selinux/ss/policydb.c b/security/selinux/ss/policydb.c
 --- a/security/selinux/ss/policydb.c
 +++ b/security/selinux/ss/policydb.c
-@@ -2526,6 +2526,10 @@ int policydb_read(struct policydb *p, struct policy_file *fp)
+@@ -2533,6 +2533,10 @@ int policydb_read(struct policydb *p, struct policy_file *fp)
  	p->reject_unknown = !!(le32_to_cpu(buf[1]) & REJECT_UNKNOWN);
  	p->allow_unknown = !!(le32_to_cpu(buf[1]) & ALLOW_UNKNOWN);
  
@@ -134,7 +134,7 @@ diff --git a/security/selinux/ss/policydb.h b/security/selinux/ss/policydb.h
  
  	/* symbol tables */
  	struct symtab symtab[SYM_NUM];
-@@ -336,6 +337,7 @@ extern struct role_trans_datum *
+@@ -338,6 +339,7 @@ extern struct role_trans_datum *
  policydb_roletr_search(struct policydb *p, struct role_trans_key *key);
  
  #define POLICYDB_CONFIG_MLS 1
@@ -145,7 +145,7 @@ diff --git a/security/selinux/ss/policydb.h b/security/selinux/ss/policydb.h
 diff --git a/security/selinux/ss/services.c b/security/selinux/ss/services.c
 --- a/security/selinux/ss/services.c
 +++ b/security/selinux/ss/services.c
-@@ -2169,6 +2169,9 @@ static void security_load_policycaps(struct selinux_policy *policy)
+@@ -2189,6 +2189,9 @@ static void security_load_policycaps(struct selinux_policy *policy)
  			pr_info("SELinux:  unknown policy capability %u\n",
  				i);
  	}

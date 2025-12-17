@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 13150742b09e Linux v6.16-1001-g13150742b09e
-# Matches android-mainline 2ff0f57655c0 ("ANDROID: GKI: remove CONFIG_CRYPTO_SHA512_SSSE3 from gki_defconfig")
+# Applies onto upstream ae388edd4a8f Linux v6.16-1056-gae388edd4a8f
+# Matches android-mainline c36f0371ff3d ("Merge ae388edd4a8f ("Merge tag 'landlock-6.17-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/mic/linux") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
