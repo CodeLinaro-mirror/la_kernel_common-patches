@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 93942645c44f Linux v6.16-3990-g93942645c44f
-# Matches android-mainline 9e4ddd1ac084 ("Merge 93942645c44f ("Merge tag 'lkmm.2025.07.23a' of git://git.kernel.org/pub/scm/linux/kernel/git/paulmck/linux-rcu") into android-mainline")
+# Applies onto upstream 14bed9bc81ba Linux v6.16-4055-g14bed9bc81ba
+# Matches android-mainline 874acf57ab8f ("Merge 14bed9bc81ba ("Merge tag 'x86_sev_for_v6.17_rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
