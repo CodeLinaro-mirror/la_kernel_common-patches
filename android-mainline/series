@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream a578dd095dfe Linux v6.16-933-ga578dd095dfe
-# Matches android-mainline fba8f2fe42b4 ("ANDROID: gki: update to new crc-ccitt path")
+# Applies onto upstream 13150742b09e Linux v6.16-1001-g13150742b09e
+# Matches android-mainline b499590e7b46 ("Merge 13150742b09e ("Merge tag 'libcrypto-updates-for-linus' of git://git.kernel.org/pub/scm/linux/kernel/git/ebiggers/linux") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
