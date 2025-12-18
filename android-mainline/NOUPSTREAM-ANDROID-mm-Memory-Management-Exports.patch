@@ -23,12 +23,11 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  include/linux/cma.h | 2 ++
  include/linux/oom.h | 2 ++
- mm/cma.c            | 8 +++++++-
  mm/memory.c         | 1 +
  mm/mmap.c           | 2 ++
  mm/oom_kill.c       | 3 ++-
  mm/percpu.c         | 1 +
- 7 files changed, 17 insertions(+), 2 deletions(-)
+ 6 files changed, 10 insertions(+), 1 deletion(-)
 
 diff --git a/include/linux/cma.h b/include/linux/cma.h
 --- a/include/linux/cma.h
@@ -54,70 +53,10 @@ diff --git a/include/linux/oom.h b/include/linux/oom.h
  extern struct task_struct *find_lock_task_mm(struct task_struct *p);
  
  #endif /* _INCLUDE_LINUX_OOM_H */
-diff --git a/mm/cma.c b/mm/cma.c
---- a/mm/cma.c
-+++ b/mm/cma.c
-@@ -20,6 +20,7 @@
- #include <linux/err.h>
- #include <linux/list.h>
- #include <linux/mm.h>
-+#include <linux/module.h>
- #include <linux/sizes.h>
- #include <linux/slab.h>
- #include <linux/log2.h>
-@@ -58,6 +59,7 @@ const char *cma_get_name(const struct cma *cma)
- {
- 	return cma->name;
- }
-+EXPORT_SYMBOL_GPL(cma_get_name);
- 
- static unsigned long cma_bitmap_aligned_mask(const struct cma *cma,
- 					     unsigned int align_order)
-@@ -871,7 +873,7 @@ static int cma_range_alloc(struct cma *cma, struct cma_memrange *cmr,
- 	return ret;
- }
- 
--static struct page *__cma_alloc(struct cma *cma, unsigned long count,
-+struct page *__cma_alloc(struct cma *cma, unsigned long count,
- 		       unsigned int align, gfp_t gfp)
- {
- 	struct page *page = NULL;
-@@ -932,6 +934,7 @@ static struct page *__cma_alloc(struct cma *cma, unsigned long count,
- 
- 	return page;
- }
-+EXPORT_SYMBOL_GPL(__cma_alloc);
- 
- /**
-  * cma_alloc() - allocate pages from contiguous area
-@@ -948,6 +951,7 @@ struct page *cma_alloc(struct cma *cma, unsigned long count,
- {
- 	return __cma_alloc(cma, count, align, GFP_KERNEL | (no_warn ? __GFP_NOWARN : 0));
- }
-+EXPORT_SYMBOL_GPL(cma_alloc);
- 
- struct folio *cma_alloc_folio(struct cma *cma, int order, gfp_t gfp)
- {
-@@ -1035,6 +1039,7 @@ bool cma_release(struct cma *cma, const struct page *pages,
- 
- 	return true;
- }
-+EXPORT_SYMBOL_GPL(cma_release);
- 
- bool cma_free_folio(struct cma *cma, const struct folio *folio)
- {
-@@ -1057,6 +1062,7 @@ int cma_for_each_area(int (*it)(struct cma *cma, void *data), void *data)
- 
- 	return 0;
- }
-+EXPORT_SYMBOL_GPL(cma_for_each_area);
- 
- bool cma_intersects(struct cma *cma, unsigned long start, unsigned long end)
- {
 diff --git a/mm/memory.c b/mm/memory.c
 --- a/mm/memory.c
 +++ b/mm/memory.c
-@@ -181,6 +181,7 @@ void mm_trace_rss_stat(struct mm_struct *mm, int member)
+@@ -180,6 +180,7 @@ void mm_trace_rss_stat(struct mm_struct *mm, int member)
  {
  	trace_rss_stat(mm, member);
  }
@@ -128,7 +67,7 @@ diff --git a/mm/memory.c b/mm/memory.c
 diff --git a/mm/mmap.c b/mm/mmap.c
 --- a/mm/mmap.c
 +++ b/mm/mmap.c
-@@ -675,6 +675,7 @@ unsigned long vm_unmapped_area(struct vm_unmapped_area_info *info)
+@@ -672,6 +672,7 @@ unsigned long vm_unmapped_area(struct vm_unmapped_area_info *info)
  	trace_vm_unmapped_area(addr, info);
  	return addr;
  }
@@ -136,7 +75,7 @@ diff --git a/mm/mmap.c b/mm/mmap.c
  
  /* Get an address range which is currently unmapped.
   * For shmat() with addr=0.
-@@ -865,6 +866,7 @@ __get_unmapped_area(struct file *file, unsigned long addr, unsigned long len,
+@@ -862,6 +863,7 @@ __get_unmapped_area(struct file *file, unsigned long addr, unsigned long len,
  	error = security_mmap_addr(addr);
  	return error ? error : addr;
  }

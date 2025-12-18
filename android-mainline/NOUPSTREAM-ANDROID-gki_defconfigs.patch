@@ -24,17 +24,17 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  arch/arm/configs/allmodconfig.fragment   |  12 +
  arch/arm64/configs/allmodconfig.fragment |  11 +
  arch/arm64/configs/amlogic_gki.fragment  | 135 ++++
- arch/arm64/configs/crashdump_defconfig   |  79 +++
+ arch/arm64/configs/crashdump_defconfig   |  78 +++
  arch/arm64/configs/db845c_gki.fragment   | 354 +++++++++++
- arch/arm64/configs/gki_defconfig         | 767 +++++++++++++++++++++++
+ arch/arm64/configs/gki_defconfig         | 772 +++++++++++++++++++++++
  arch/arm64/configs/microdroid_defconfig  | 178 ++++++
  arch/arm64/configs/rockpi4_gki.fragment  |  80 +++
  arch/x86/configs/allmodconfig.fragment   |  12 +
- arch/x86/configs/crashdump_defconfig     |  82 +++
- arch/x86/configs/gki_defconfig           | 710 +++++++++++++++++++++
- arch/x86/configs/microdroid_defconfig    | 245 ++++++++
+ arch/x86/configs/crashdump_defconfig     |  81 +++
+ arch/x86/configs/gki_defconfig           | 714 +++++++++++++++++++++
+ arch/x86/configs/microdroid_defconfig    | 245 +++++++
  build.config.db845c                      |   3 -
- 13 files changed, 2665 insertions(+), 3 deletions(-)
+ 13 files changed, 2672 insertions(+), 3 deletions(-)
  create mode 100644 arch/arm/configs/allmodconfig.fragment
  create mode 100644 arch/arm64/configs/allmodconfig.fragment
  create mode 100644 arch/arm64/configs/amlogic_gki.fragment
@@ -226,7 +226,7 @@ diff --git a/arch/arm64/configs/crashdump_defconfig b/arch/arm64/configs/crashdu
 new file mode 100644
 --- /dev/null
 +++ b/arch/arm64/configs/crashdump_defconfig
-@@ -0,0 +1,79 @@
+@@ -0,0 +1,78 @@
 +# CONFIG_WERROR is not set
 +# CONFIG_LOCALVERSION_AUTO is not set
 +# CONFIG_CROSS_MEMORY_ATTACH is not set
@@ -253,10 +253,8 @@ new file mode 100644
 +# CONFIG_ARM64_TAGGED_ADDR_ABI is not set
 +# CONFIG_ARM64_SVE is not set
 +# CONFIG_EFI is not set
-+CONFIG_JUMP_LABEL=y
 +# CONFIG_SECCOMP is not set
 +# CONFIG_STACKPROTECTOR is not set
-+# CONFIG_VMAP_STACK is not set
 +# CONFIG_MQ_IOSCHED_DEADLINE is not set
 +# CONFIG_MQ_IOSCHED_KYBER is not set
 +# CONFIG_CORE_DUMP_DEFAULT_ELF_HEADERS is not set
@@ -304,6 +302,7 @@ new file mode 100644
 +CONFIG_TMPFS_XATTR=y
 +# CONFIG_MISC_FILESYSTEMS is not set
 +CONFIG_XZ_DEC=y
++CONFIG_DMA_RESTRICTED_POOL=y
 +# CONFIG_SYMBOLIC_ERRNAME is not set
 +# CONFIG_RUNTIME_TESTING_MENU is not set
 diff --git a/arch/arm64/configs/db845c_gki.fragment b/arch/arm64/configs/db845c_gki.fragment
@@ -669,7 +668,7 @@ diff --git a/arch/arm64/configs/gki_defconfig b/arch/arm64/configs/gki_defconfig
 new file mode 100644
 --- /dev/null
 +++ b/arch/arm64/configs/gki_defconfig
-@@ -0,0 +1,767 @@
+@@ -0,0 +1,772 @@
 +CONFIG_LOCALVERSION="-4k"
 +CONFIG_AUDIT=y
 +CONFIG_TIME_KUNIT_TEST=m
@@ -735,6 +734,7 @@ new file mode 100644
 +CONFIG_CP15_BARRIER_EMULATION=y
 +CONFIG_SETEND_EMULATION=y
 +# CONFIG_ARM64_BTI_KERNEL is not set
++CONFIG_ARM64_PSEUDO_NMI=y
 +CONFIG_RANDOMIZE_BASE=y
 +# CONFIG_RANDOMIZE_MODULE_REGION_FULL is not set
 +CONFIG_UNWIND_PATCH_PAC_INTO_SCS=y
@@ -846,6 +846,7 @@ new file mode 100644
 +CONFIG_NF_CONNTRACK_SANE=y
 +CONFIG_NF_CONNTRACK_TFTP=y
 +CONFIG_NF_CT_NETLINK=y
++CONFIG_NETFILTER_XTABLES_COMPAT=y
 +CONFIG_NETFILTER_XTABLES_LEGACY=y
 +CONFIG_NETFILTER_XT_TARGET_CLASSIFY=y
 +CONFIG_NETFILTER_XT_TARGET_CONNMARK=y
@@ -989,7 +990,10 @@ new file mode 100644
 +CONFIG_GNSS=m
 +CONFIG_ZRAM=m
 +CONFIG_ZRAM_BACKEND_LZ4=y
++CONFIG_ZRAM_BACKEND_ZSTD=y
 +CONFIG_ZRAM_BACKEND_LZO=y
++CONFIG_ZRAM_WRITEBACK=y
++CONFIG_ZRAM_MULTI_COMP=y
 +CONFIG_BLK_DEV_LOOP=y
 +CONFIG_BLK_DEV_LOOP_MIN_COUNT=16
 +CONFIG_BLK_DEV_RAM=y
@@ -1726,7 +1730,7 @@ diff --git a/arch/x86/configs/crashdump_defconfig b/arch/x86/configs/crashdump_d
 new file mode 100644
 --- /dev/null
 +++ b/arch/x86/configs/crashdump_defconfig
-@@ -0,0 +1,82 @@
+@@ -0,0 +1,81 @@
 +# CONFIG_WERROR is not set
 +# CONFIG_LOCALVERSION_AUTO is not set
 +CONFIG_KERNEL_LZ4=y
@@ -1771,7 +1775,6 @@ new file mode 100644
 +# CONFIG_SWAP is not set
 +# CONFIG_SLAB_MERGE_DEFAULT is not set
 +# CONFIG_COMPAT_BRK is not set
-+# CONFIG_SPARSEMEM_VMEMMAP is not set
 +# CONFIG_COMPACTION is not set
 +CONFIG_PCI=y
 +CONFIG_PCI_ENDPOINT=y
@@ -1813,7 +1816,7 @@ diff --git a/arch/x86/configs/gki_defconfig b/arch/x86/configs/gki_defconfig
 new file mode 100644
 --- /dev/null
 +++ b/arch/x86/configs/gki_defconfig
-@@ -0,0 +1,710 @@
+@@ -0,0 +1,714 @@
 +CONFIG_KERNEL_LZ4=y
 +CONFIG_AUDIT=y
 +CONFIG_TIME_KUNIT_TEST=m
@@ -1987,6 +1990,7 @@ new file mode 100644
 +CONFIG_NF_CONNTRACK_SANE=y
 +CONFIG_NF_CONNTRACK_TFTP=y
 +CONFIG_NF_CT_NETLINK=y
++CONFIG_NETFILTER_XTABLES_COMPAT=y
 +CONFIG_NETFILTER_XTABLES_LEGACY=y
 +CONFIG_NETFILTER_XT_TARGET_CLASSIFY=y
 +CONFIG_NETFILTER_XT_TARGET_CONNMARK=y
@@ -2123,7 +2127,10 @@ new file mode 100644
 +CONFIG_OF=y
 +CONFIG_ZRAM=m
 +CONFIG_ZRAM_BACKEND_LZ4=y
++CONFIG_ZRAM_BACKEND_ZSTD=y
 +CONFIG_ZRAM_BACKEND_LZO=y
++CONFIG_ZRAM_WRITEBACK=y
++CONFIG_ZRAM_MULTI_COMP=y
 +CONFIG_BLK_DEV_LOOP=y
 +CONFIG_BLK_DEV_LOOP_MIN_COUNT=16
 +CONFIG_BLK_DEV_RAM=y

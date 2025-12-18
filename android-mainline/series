@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream cbbf0a759ff9 Linux v6.16-9928-gcbbf0a759ff9
-# Matches android-mainline 26cb5b2cd23b ("ANDROID: GKI: Enable 32-bit userspace x_tables support")
+# Applies onto upstream beace86e61e4 Linux v6.16-10300-gbeace86e61e4
+# Matches android-mainline b3dc42319522 ("Merge beace86e61e4 ("Merge tag 'mm-stable-2025-07-30-15-25' of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -197,14 +197,3 @@ TODO-scsi-ufshch-Wait-for-status-to-be-removed.patch
 TODO-ANDROID-scripts-Makefile.modinst-Fix-merge-resolution-issue.patch
 TODO-Re-remove-CONFIG_SND_HDA_SCODEC_CS35L56_KUNIT_TEST-from-android-mainline.patch
 _____ANNOTATION-remove-ANNOTATIONS-file_____.patch
-ANDROID-Enable-CONFIG_ARM64_PSEUDO_NMI.patch
-ANDROID-GKI-defconfig-Enable-a-few-zram-configs.patch
-ANDROID-fix-crashdump_defconfig-menuconfig.patch
-ANDROID-crashdump_defconfig-CONFIG_DMA_RESTRICTED_POOL-y.patch
-ANDROID-GKI-Enable-32-bit-userspace-x_tables-support.patch
-ANDROID-Clarify-cherry-pick-policy.patch
-ANDROID-kleaf-add-modules_superset-to-modules.bzl.patch
-ANDROID-kleaf-add-gki_-_protected_module_names-targets.patch
-ANDROID-Add-capabilities-test-for-all-architectures.patch
-ANDROID-Add-futex-tests-for-all-architectures.patch
-ANDROID-Add-kcmp-tests-for-all-architectures.patch

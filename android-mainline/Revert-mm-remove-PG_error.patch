@@ -20,7 +20,7 @@ Signed-off-by: Matthias Maennich <maennich@google.com>
 diff --git a/fs/proc/page.c b/fs/proc/page.c
 --- a/fs/proc/page.c
 +++ b/fs/proc/page.c
-@@ -207,6 +207,7 @@ u64 stable_page_flags(const struct page *page)
+@@ -217,6 +217,7 @@ u64 stable_page_flags(const struct page *page)
  #endif
  
  	u |= kpf_copy_bit(k, KPF_LOCKED,	PG_locked);
@@ -48,7 +48,7 @@ diff --git a/include/linux/page-flags.h b/include/linux/page-flags.h
  	PG_owner_priv_1,	/* Owner use. If pagecache, fs may use */
  	PG_owner_2,		/* Owner use. If pagecache, fs may use */
  	PG_arch_1,
-@@ -185,7 +188,7 @@ enum pageflags {
+@@ -189,7 +192,7 @@ enum pageflags {
  	 */
  
  	/* At least one page in this folio has the hwpoison flag set */
@@ -57,7 +57,7 @@ diff --git a/include/linux/page-flags.h b/include/linux/page-flags.h
  	PG_large_rmappable = PG_workingset, /* anon or file-backed */
  	PG_partially_mapped = PG_reclaim, /* was identified to be partially mapped */
  };
-@@ -546,6 +549,7 @@ static inline int TestClearPage##uname(struct page *page) { return 0; }
+@@ -550,6 +553,7 @@ static inline int TestClearPage##uname(struct page *page) { return 0; }
  
  __PAGEFLAG(Locked, locked, PF_NO_TAIL)
  FOLIO_FLAG(waiters, FOLIO_HEAD_PAGE)

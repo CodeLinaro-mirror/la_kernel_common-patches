@@ -63,14 +63,22 @@ Bug: 308881290
 Change-Id: I1c623f17fb49c26005aaffc17330cf820ce6585c
 Signed-off-by: Richard Chang <richardycc@google.com>
 ---
- mm/cma.c        | 33 +++++++++++++++++++++++++++++++--
+ mm/cma.c        | 41 ++++++++++++++++++++++++++++++++++++++---
  mm/page_alloc.c | 14 +++++++++++---
- 2 files changed, 42 insertions(+), 5 deletions(-)
+ 2 files changed, 49 insertions(+), 6 deletions(-)
 
 diff --git a/mm/cma.c b/mm/cma.c
 --- a/mm/cma.c
 +++ b/mm/cma.c
-@@ -27,6 +27,8 @@
+@@ -20,6 +20,7 @@
+ #include <linux/err.h>
+ #include <linux/list.h>
+ #include <linux/mm.h>
++#include <linux/module.h>
+ #include <linux/sizes.h>
+ #include <linux/slab.h>
+ #include <linux/string_choices.h>
+@@ -28,6 +29,8 @@
  #include <linux/highmem.h>
  #include <linux/io.h>
  #include <linux/kmemleak.h>
@@ -79,7 +87,15 @@ diff --git a/mm/cma.c b/mm/cma.c
  #include <trace/events/cma.h>
  
  #include "internal.h"
-@@ -785,6 +787,8 @@ static int cma_range_alloc(struct cma *cma, struct cma_memrange *cmr,
+@@ -51,6 +54,7 @@ const char *cma_get_name(const struct cma *cma)
+ {
+ 	return cma->name;
+ }
++EXPORT_SYMBOL_GPL(cma_get_name);
+ 
+ static unsigned long cma_bitmap_aligned_mask(const struct cma *cma,
+ 					     unsigned int align_order)
+@@ -786,6 +790,8 @@ static int cma_range_alloc(struct cma *cma, struct cma_memrange *cmr,
  	unsigned long bitmap_maxno, bitmap_no, bitmap_count;
  	int ret = -EBUSY;
  	struct page *page = NULL;
@@ -88,7 +104,7 @@ diff --git a/mm/cma.c b/mm/cma.c
  
  	mask = cma_bitmap_aligned_mask(cma, align);
  	offset = cma_bitmap_aligned_offset(cma, cmr, align);
-@@ -808,8 +812,29 @@ static int cma_range_alloc(struct cma *cma, struct cma_memrange *cmr,
+@@ -809,8 +815,29 @@ static int cma_range_alloc(struct cma *cma, struct cma_memrange *cmr,
  				bitmap_maxno, start, bitmap_count, mask,
  				offset);
  		if (bitmap_no >= bitmap_maxno) {
@@ -120,7 +136,16 @@ diff --git a/mm/cma.c b/mm/cma.c
  		}
  		bitmap_set(cmr->bitmap, bitmap_no, bitmap_count);
  		cma->available_count -= count;
-@@ -854,6 +879,10 @@ static struct page *__cma_alloc(struct cma *cma, unsigned long count,
+@@ -847,7 +874,7 @@ static int cma_range_alloc(struct cma *cma, struct cma_memrange *cmr,
+ 	return ret;
+ }
+ 
+-static struct page *__cma_alloc(struct cma *cma, unsigned long count,
++struct page *__cma_alloc(struct cma *cma, unsigned long count,
+ 		       unsigned int align, gfp_t gfp)
+ {
+ 	struct page *page = NULL;
+@@ -855,6 +882,10 @@ static struct page *__cma_alloc(struct cma *cma, unsigned long count,
  	unsigned long i;
  	const char *name = cma ? cma->name : NULL;
  
@@ -128,13 +153,45 @@ diff --git a/mm/cma.c b/mm/cma.c
 +		(gfp & ~(GFP_KERNEL|__GFP_NOWARN|__GFP_NORETRY)) != 0))
 +		return page;
 +
- 	trace_cma_alloc_start(name, count, align);
- 
  	if (!cma || !cma->count)
+ 		return page;
+ 
+@@ -904,6 +935,7 @@ static struct page *__cma_alloc(struct cma *cma, unsigned long count,
+ 
+ 	return page;
+ }
++EXPORT_SYMBOL_GPL(__cma_alloc);
+ 
+ /**
+  * cma_alloc() - allocate pages from contiguous area
+@@ -920,6 +952,7 @@ struct page *cma_alloc(struct cma *cma, unsigned long count,
+ {
+ 	return __cma_alloc(cma, count, align, GFP_KERNEL | (no_warn ? __GFP_NOWARN : 0));
+ }
++EXPORT_SYMBOL_GPL(cma_alloc);
+ 
+ struct folio *cma_alloc_folio(struct cma *cma, int order, gfp_t gfp)
+ {
+@@ -1007,6 +1040,7 @@ bool cma_release(struct cma *cma, const struct page *pages,
+ 
+ 	return true;
+ }
++EXPORT_SYMBOL_GPL(cma_release);
+ 
+ bool cma_free_folio(struct cma *cma, const struct folio *folio)
+ {
+@@ -1029,6 +1063,7 @@ int cma_for_each_area(int (*it)(struct cma *cma, void *data), void *data)
+ 
+ 	return 0;
+ }
++EXPORT_SYMBOL_GPL(cma_for_each_area);
+ 
+ bool cma_intersects(struct cma *cma, unsigned long start, unsigned long end)
+ {
 diff --git a/mm/page_alloc.c b/mm/page_alloc.c
 --- a/mm/page_alloc.c
 +++ b/mm/page_alloc.c
-@@ -6517,6 +6517,7 @@ static int __alloc_contig_migrate_range(struct compact_control *cc,
+@@ -6702,6 +6702,7 @@ static int __alloc_contig_migrate_range(struct compact_control *cc,
  	unsigned int nr_reclaimed;
  	unsigned long pfn = start;
  	unsigned int tries = 0;
@@ -142,9 +199,9 @@ diff --git a/mm/page_alloc.c b/mm/page_alloc.c
  	int ret = 0;
  	struct migration_target_control mtc = {
  		.nid = zone_to_nid(cc->zone),
-@@ -6528,6 +6529,9 @@ static int __alloc_contig_migrate_range(struct compact_control *cc,
- 	unsigned long total_migrated = 0;
- 	unsigned long total_reclaimed = 0;
+@@ -6709,6 +6710,9 @@ static int __alloc_contig_migrate_range(struct compact_control *cc,
+ 		.reason = MR_CONTIG_RANGE,
+ 	};
  
 +	if (cc->gfp_mask & __GFP_NORETRY)
 +		max_tries = 1;
@@ -152,7 +209,7 @@ diff --git a/mm/page_alloc.c b/mm/page_alloc.c
  	lru_cache_disable();
  
  	while (pfn < end || !list_empty(&cc->migratepages)) {
-@@ -6543,7 +6547,7 @@ static int __alloc_contig_migrate_range(struct compact_control *cc,
+@@ -6724,7 +6728,7 @@ static int __alloc_contig_migrate_range(struct compact_control *cc,
  				break;
  			pfn = cc->migrate_pfn;
  			tries = 0;
@@ -161,7 +218,7 @@ diff --git a/mm/page_alloc.c b/mm/page_alloc.c
  			ret = -EBUSY;
  			break;
  		}
-@@ -6683,7 +6687,11 @@ int alloc_contig_range_noprof(unsigned long start, unsigned long end,
+@@ -6844,7 +6848,11 @@ int alloc_contig_range_noprof(unsigned long start, unsigned long end,
  		.nr_migratepages = 0,
  		.order = -1,
  		.zone = page_zone(pfn_to_page(start)),
@@ -174,10 +231,10 @@ diff --git a/mm/page_alloc.c b/mm/page_alloc.c
  		.ignore_skip_hint = true,
  		.no_set_skip_hint = true,
  		.alloc_contig = true,
-@@ -6732,7 +6740,7 @@ int alloc_contig_range_noprof(unsigned long start, unsigned long end,
+@@ -6896,7 +6904,7 @@ int alloc_contig_range_noprof(unsigned long start, unsigned long end,
  	 * -EBUSY is not accidentally used or returned to caller.
  	 */
- 	ret = __alloc_contig_migrate_range(&cc, start, end, migratetype);
+ 	ret = __alloc_contig_migrate_range(&cc, start, end);
 -	if (ret && ret != -EBUSY)
 +	if (ret && (ret != -EBUSY || (gfp_mask & __GFP_NORETRY)))
  		goto done;
