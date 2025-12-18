@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream b80a75cf6999 Linux v6.16-10437-gb80a75cf6999
-# Matches android-mainline dd680f28e200 ("Merge b80a75cf6999 ("Merge tag 'hid-for-linus-2025073101' of git://git.kernel.org/pub/scm/linux/kernel/git/hid/hid") into android-mainline")
+# Matches android-mainline 49a559b9a689 ("ANDROID: gki: use Rust version 1.87.0")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -43,6 +43,7 @@ FROMLIST-setlocalversion-use-objtree-include-config-auto.conf.patch
 FROMLIST-of-irq-Export-of_irq_count-for-modules.patch
 FROMGIT-soc-qcom-mdt_loader-Deal-with-zero-e_shentsize.patch
 FROMLIST-drm-xe-replace-basename-with-portable-strrchr.patch
+FROMLIST-mm-mremap-fix-regression-in-vrm-new_addr-check.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 ANDROID-binder-fix-race-in-priority-restore.patch
@@ -197,4 +198,3 @@ TODO-scsi-ufshch-Wait-for-status-to-be-removed.patch
 TODO-ANDROID-scripts-Makefile.modinst-Fix-merge-resolution-issue.patch
 TODO-Re-remove-CONFIG_SND_HDA_SCODEC_CS35L56_KUNIT_TEST-from-android-mainline.patch
 _____ANNOTATION-remove-ANNOTATIONS-file_____.patch
-FROMLIST-mm-mremap-fix-regression-in-vrm-new_addr-check.patch
