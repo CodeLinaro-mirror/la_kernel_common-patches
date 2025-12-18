@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 4ff261e725d7 Linux v6.16-6790-g4ff261e725d7
-# Matches android-mainline 4b795e92bf65 ("Merge 4ff261e725d7 ("Merge tag 'trace-rv-6.17' of git://git.kernel.org/pub/scm/linux/kernel/git/trace/linux-trace") into android-mainline")
+# Matches android-mainline 3e977a9bed4b ("Revert "ANDROID: sched: Re-apply patch to export a few scheduler symbols for vendor modules"")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -196,5 +196,4 @@ TODO-ANDROID-dma-buf-dma-heap-Fix-incorrect-merge-conflict-resolution.patch
 TODO-scsi-ufshch-Wait-for-status-to-be-removed.patch
 TODO-ANDROID-scripts-Makefile.modinst-Fix-merge-resolution-issue.patch
 TODO-Re-remove-CONFIG_SND_HDA_SCODEC_CS35L56_KUNIT_TEST-from-android-mainline.patch
-ANDROID-sched-Re-apply-patch-to-export-a-few-scheduler-symbols-for-vendor-modules.patch
 _____ANNOTATION-remove-ANNOTATIONS-file_____.patch
