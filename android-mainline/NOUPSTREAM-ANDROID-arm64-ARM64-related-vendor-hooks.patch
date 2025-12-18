@@ -46,7 +46,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 diff --git a/arch/arm64/include/asm/processor.h b/arch/arm64/include/asm/processor.h
 --- a/arch/arm64/include/asm/processor.h
 +++ b/arch/arm64/include/asm/processor.h
-@@ -31,6 +31,7 @@
+@@ -33,6 +33,7 @@
  #include <linux/stddef.h>
  #include <linux/string.h>
  #include <linux/thread_info.h>
@@ -54,7 +54,7 @@ diff --git a/arch/arm64/include/asm/processor.h b/arch/arm64/include/asm/process
  
  #include <vdso/processor.h>
  
-@@ -192,6 +193,7 @@ struct thread_struct {
+@@ -194,6 +195,7 @@ struct thread_struct {
  	u64			gcs_base;
  	u64			gcs_size;
  #endif
@@ -74,7 +74,7 @@ diff --git a/arch/arm64/kernel/process.c b/arch/arm64/kernel/process.c
  
  #include <asm/alternative.h>
  #include <asm/arch_timer.h>
-@@ -719,6 +721,12 @@ struct task_struct *__switch_to(struct task_struct *prev,
+@@ -718,6 +720,12 @@ struct task_struct *__switch_to(struct task_struct *prev,
  	permission_overlay_switch(next);
  	gcs_thread_switch(next);
  
@@ -87,7 +87,7 @@ diff --git a/arch/arm64/kernel/process.c b/arch/arm64/kernel/process.c
  	/*
  	 * Complete any pending TLB or cache maintenance on this CPU in case the
  	 * thread migrates to a different CPU. This full barrier is also
-@@ -738,6 +746,8 @@ struct task_struct *__switch_to(struct task_struct *prev,
+@@ -737,6 +745,8 @@ struct task_struct *__switch_to(struct task_struct *prev,
  	if (prev->thread.sctlr_user != next->thread.sctlr_user)
  		update_sctlr_el1(next->thread.sctlr_user);
  
