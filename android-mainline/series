@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 260f6f4fda93 Linux v6.16-8685-g260f6f4fda93
-# Matches android-mainline 639ccc627ff1 ("ANDROID: db845c: add QCOM_UBWC_CONFIG module")
+# Applies onto upstream f1aa129d80fd Linux v6.16-9067-gf1aa129d80fd
+# Matches android-mainline aeab437fe6fe ("Merge f1aa129d80fd ("Merge tag 'mips_6.17' of git://git.kernel.org/pub/scm/linux/kernel/git/mips/linux") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
