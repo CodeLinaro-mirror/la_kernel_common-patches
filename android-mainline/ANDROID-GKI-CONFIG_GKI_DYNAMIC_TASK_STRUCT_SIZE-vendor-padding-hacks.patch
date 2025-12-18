@@ -80,8 +80,7 @@ Signed-off-by: Nathan Chancellor <nathan@kernel.org>
  init/init_task.c           |  5 +++++
  init/main.c                | 28 ++++++++++++++++++++++++++++
  kernel/fork.c              |  2 +-
- kernel/sched/sched.h       |  1 +
- 6 files changed, 61 insertions(+), 1 deletion(-)
+ 5 files changed, 60 insertions(+), 1 deletion(-)
 
 diff --git a/arch/x86/kernel/fpu/init.c b/arch/x86/kernel/fpu/init.c
 --- a/arch/x86/kernel/fpu/init.c
@@ -110,7 +109,7 @@ diff --git a/include/linux/sched/task.h b/include/linux/sched/task.h
  
  extern int lockdep_tasklist_lock_is_held(void);
  
-@@ -237,4 +240,23 @@ static inline void task_unlock(struct task_struct *p)
+@@ -226,4 +229,23 @@ static inline void task_unlock(struct task_struct *p)
  
  DEFINE_GUARD(task_lock, struct task_struct *, task_lock(_T), task_unlock(_T))
  
@@ -206,12 +205,3 @@ diff --git a/kernel/fork.c b/kernel/fork.c
  	trace_android_vh_dup_task_struct(tsk, orig);
  	return tsk;
  
-diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
---- a/kernel/sched/sched.h
-+++ b/kernel/sched/sched.h
-@@ -4004,4 +4004,5 @@ void sched_enq_and_set_task(struct sched_enq_and_set_ctx *ctx);
- 
- #include "ext.h"
- 
-+
- #endif /* _KERNEL_SCHED_SCHED_H */

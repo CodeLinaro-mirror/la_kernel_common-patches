@@ -33,7 +33,7 @@ Signed-off-by: Rick Yiu <rickyiu@google.com>
 diff --git a/kernel/sched/syscalls.c b/kernel/sched/syscalls.c
 --- a/kernel/sched/syscalls.c
 +++ b/kernel/sched/syscalls.c
-@@ -504,6 +504,12 @@ static int user_check_sched_setscheduler(struct task_struct *p,
+@@ -501,6 +501,12 @@ static int user_check_sched_setscheduler(struct task_struct *p,
  	if (p->sched_reset_on_fork && !reset_on_fork)
  		goto req_priv;
  

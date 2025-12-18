@@ -52,14 +52,13 @@ Bug: 168521633
 Bug: 332627282
 Change-Id: Ia5b5ce37a41ebf83e6295c5ae39f1bd321bf6036
 ---
- arch/s390/include/asm/hardirq.h |  6 +++
- include/linux/interrupt.h       | 21 ++++++++
- init/Kconfig                    | 10 ++++
- kernel/sched/core.c             |  3 ++
- kernel/sched/rt.c               | 88 +++++++++++++++++++++++++++++----
- kernel/sched/sched.h            |  2 +
- kernel/softirq.c                | 42 +++++++++++++++-
- 7 files changed, 160 insertions(+), 12 deletions(-)
+ arch/s390/include/asm/hardirq.h |   6 ++
+ include/linux/interrupt.h       |  21 ++++++
+ init/Kconfig                    |  10 +++
+ kernel/sched/rt.c               | 123 ++++++++++++++++++++++++++++----
+ kernel/sched/sched.h            |   2 +
+ kernel/softirq.c                |  42 ++++++++++-
+ 6 files changed, 189 insertions(+), 15 deletions(-)
 
 diff --git a/arch/s390/include/asm/hardirq.h b/arch/s390/include/asm/hardirq.h
 --- a/arch/s390/include/asm/hardirq.h
@@ -125,7 +124,7 @@ diff --git a/include/linux/interrupt.h b/include/linux/interrupt.h
 diff --git a/init/Kconfig b/init/Kconfig
 --- a/init/Kconfig
 +++ b/init/Kconfig
-@@ -1393,6 +1393,16 @@ config SCHED_AUTOGROUP
+@@ -1408,6 +1408,16 @@ config SCHED_AUTOGROUP
  	  desktop applications.  Task group autogeneration is currently based
  	  upon task session.
  
@@ -142,23 +141,33 @@ diff --git a/init/Kconfig b/init/Kconfig
  config RELAY
  	bool "Kernel->user space relay support (formerly relayfs)"
  	select IRQ_WORK
-diff --git a/kernel/sched/core.c b/kernel/sched/core.c
---- a/kernel/sched/core.c
-+++ b/kernel/sched/core.c
-@@ -3787,6 +3787,9 @@ ttwu_do_activate(struct rq *rq, struct task_struct *p, int wake_flags,
- {
- 	int en_flags = ENQUEUE_WAKEUP | ENQUEUE_NOCLOCK;
- 
-+	if (wake_flags & WF_SYNC)
-+		en_flags |= ENQUEUE_WAKEUP_SYNC;
-+
- 	lockdep_assert_rq_held(rq);
- 
- 	if (p->sched_contributes_to_load)
 diff --git a/kernel/sched/rt.c b/kernel/sched/rt.c
 --- a/kernel/sched/rt.c
 +++ b/kernel/sched/rt.c
-@@ -1472,6 +1472,27 @@ static void dequeue_rt_entity(struct sched_rt_entity *rt_se, unsigned int flags)
+@@ -4,6 +4,8 @@
+  * policies)
+  */
+ 
++#include <trace/hooks/sched.h>
++#undef TRACE_INCLUDE_PATH
+ #include "sched.h"
+ #include "pelt.h"
+ 
+@@ -885,6 +887,13 @@ static int sched_rt_runtime_exceeded(struct rt_rq *rt_rq)
+ 		if (likely(rt_b->rt_runtime)) {
+ 			rt_rq->rt_throttled = 1;
+ 			printk_deferred_once("sched: RT throttling activated\n");
++
++			trace_android_vh_dump_throttled_rt_tasks(
++				raw_smp_processor_id(),
++				rq_clock(rq_of_rt_rq(rt_rq)),
++				sched_rt_period(rt_rq),
++				runtime,
++				hrtimer_get_expires_ns(&rt_b->rt_period_timer));
+ 		} else {
+ 			/*
+ 			 * In case we did anyway, make it go away,
+@@ -1424,6 +1433,27 @@ static void dequeue_rt_entity(struct sched_rt_entity *rt_se, unsigned int flags)
  	enqueue_top_rt_rq(&rq->rt);
  }
  
@@ -186,7 +195,7 @@ diff --git a/kernel/sched/rt.c b/kernel/sched/rt.c
  /*
   * Adding/removing a task to/from a priority array:
   */
-@@ -1479,6 +1500,7 @@ static void
+@@ -1431,6 +1461,7 @@ static void
  enqueue_task_rt(struct rq *rq, struct task_struct *p, int flags)
  {
  	struct sched_rt_entity *rt_se = &p->rt;
@@ -194,9 +203,9 @@ diff --git a/kernel/sched/rt.c b/kernel/sched/rt.c
  
  	if (flags & ENQUEUE_WAKEUP)
  		rt_se->timeout = 0;
-@@ -1488,7 +1510,8 @@ enqueue_task_rt(struct rq *rq, struct task_struct *p, int flags)
- 
- 	enqueue_rt_entity(rt_se, flags);
+@@ -1443,7 +1474,8 @@ enqueue_task_rt(struct rq *rq, struct task_struct *p, int flags)
+ 	if (task_is_blocked(p))
+ 		return;
  
 -	if (!task_current(rq, p) && p->nr_cpus_allowed > 1)
 +	if (!task_current(rq, p) && p->nr_cpus_allowed > 1 &&
@@ -204,8 +213,8 @@ diff --git a/kernel/sched/rt.c b/kernel/sched/rt.c
  		enqueue_pushable_task(rq, p);
  }
  
-@@ -1541,12 +1564,41 @@ static void yield_task_rt(struct rq *rq)
- #ifdef CONFIG_SMP
+@@ -1495,12 +1527,47 @@ static void yield_task_rt(struct rq *rq)
+ 
  static int find_lowest_rq(struct task_struct *task);
  
 +#ifdef CONFIG_RT_SOFTIRQ_AWARE_SCHED
@@ -241,12 +250,18 @@ diff --git a/kernel/sched/rt.c b/kernel/sched/rt.c
  	struct rq *rq;
 +	struct rq *this_cpu_rq;
  	bool test;
++	int target_cpu = -1;
 +	bool sync = !!(flags & WF_SYNC);
 +	int this_cpu;
++
++	trace_android_rvh_select_task_rq_rt(p, cpu, flags & 0xF,
++					flags, &target_cpu);
++	if (target_cpu >= 0)
++		return target_cpu;
  
  	/* For anything but wake ups, just return the task_cpu */
  	if (!(flags & (WF_TTWU | WF_FORK)))
-@@ -1557,6 +1609,8 @@ select_task_rq_rt(struct task_struct *p, int cpu, int flags)
+@@ -1511,6 +1578,8 @@ select_task_rq_rt(struct task_struct *p, int cpu, int flags)
  	rcu_read_lock();
  	curr = READ_ONCE(rq->curr); /* unlocked access */
  	donor = READ_ONCE(rq->donor);
@@ -255,7 +270,7 @@ diff --git a/kernel/sched/rt.c b/kernel/sched/rt.c
  
  	/*
  	 * If the current task on @p's runqueue is an RT task, then
-@@ -1580,22 +1634,33 @@ select_task_rq_rt(struct task_struct *p, int cpu, int flags)
+@@ -1534,22 +1603,33 @@ select_task_rq_rt(struct task_struct *p, int cpu, int flags)
  	 * This test is optimistic, if we get it wrong the load-balancer
  	 * will have to sort it out.
  	 *
@@ -294,7 +309,53 @@ diff --git a/kernel/sched/rt.c b/kernel/sched/rt.c
  			goto out_unlock;
  
  		/*
-@@ -1819,14 +1884,17 @@ static int find_lowest_rq(struct task_struct *task)
+@@ -1594,6 +1674,8 @@ static void check_preempt_equal_prio(struct rq *rq, struct task_struct *p)
+ static int balance_rt(struct rq *rq, struct task_struct *p, struct rq_flags *rf)
+ {
+ 	if (!on_rt_rq(&p->rt) && need_pull_rt_task(rq, p)) {
++		int done = 0;
++
+ 		/*
+ 		 * This is OK, because current is on_cpu, which avoids it being
+ 		 * picked for load-balance and preemption/IRQs are still
+@@ -1601,7 +1683,9 @@ static int balance_rt(struct rq *rq, struct task_struct *p, struct rq_flags *rf)
+ 		 * not yet started the picking loop.
+ 		 */
+ 		rq_unpin_lock(rq, rf);
+-		pull_rt_task(rq);
++		trace_android_rvh_sched_balance_rt(rq, p, &done);
++		if (!done)
++			pull_rt_task(rq);
+ 		rq_repin_lock(rq, rf);
+ 	}
+ 
+@@ -1736,7 +1820,7 @@ static void put_prev_task_rt(struct rq *rq, struct task_struct *p, struct task_s
+  * Return the highest pushable rq's task, which is suitable to be executed
+  * on the CPU, NULL otherwise
+  */
+-static struct task_struct *pick_highest_pushable_task(struct rq *rq, int cpu)
++struct task_struct *pick_highest_pushable_task(struct rq *rq, int cpu)
+ {
+ 	struct plist_head *head = &rq->rt.pushable_tasks;
+ 	struct task_struct *p;
+@@ -1751,6 +1835,7 @@ static struct task_struct *pick_highest_pushable_task(struct rq *rq, int cpu)
+ 
+ 	return NULL;
+ }
++EXPORT_SYMBOL_GPL(pick_highest_pushable_task);
+ 
+ static DEFINE_PER_CPU(cpumask_var_t, local_cpu_mask);
+ 
+@@ -1759,7 +1844,7 @@ static int find_lowest_rq(struct task_struct *task)
+ 	struct sched_domain *sd;
+ 	struct cpumask *lowest_mask = this_cpu_cpumask_var_ptr(local_cpu_mask);
+ 	int this_cpu = smp_processor_id();
+-	int cpu      = task_cpu(task);
++	int cpu      = -1;
+ 	int ret;
+ 
+ 	/* Make sure the mask is initialized first */
+@@ -1770,23 +1855,32 @@ static int find_lowest_rq(struct task_struct *task)
  		return -1; /* No other targets possible */
  
  	/*
@@ -316,10 +377,35 @@ diff --git a/kernel/sched/rt.c b/kernel/sched/rt.c
  	} else {
  
  		ret = cpupri_find(&task_rq(task)->rd->cpupri,
+ 				  task, lowest_mask);
+ 	}
+ 
++	trace_android_rvh_find_lowest_rq(task, lowest_mask, ret, &cpu);
++	if (cpu >= 0)
++		return cpu;
++
+ 	if (!ret)
+ 		return -1; /* No targets found */
+ 
++	cpu = task_cpu(task);
++
+ 	/*
+ 	 * At this point we have built a mask of CPUs representing the
+ 	 * lowest priority tasks in the system.  Now we want to elect
+@@ -2121,6 +2215,9 @@ static int rto_next_cpu(struct root_domain *rd)
+ 		/* When rto_cpu is -1 this acts like cpumask_first() */
+ 		cpu = cpumask_next(rd->rto_cpu, rd->rto_mask);
+ 
++		/* this will be any CPU in the rd->rto_mask, and can be a halted cpu update it */
++		trace_android_rvh_rto_next_cpu(rd->rto_cpu, rd->rto_mask, &cpu);
++
+ 		rd->rto_cpu = cpu;
+ 
+ 		if (cpu < nr_cpu_ids)
 diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
 --- a/kernel/sched/sched.h
 +++ b/kernel/sched/sched.h
-@@ -2387,6 +2387,8 @@ extern const u32		sched_prio_to_wmult[40];
+@@ -2369,6 +2369,8 @@ extern const u32		sched_prio_to_wmult[40];
  #define ENQUEUE_DELAYED		0x200
  #define ENQUEUE_RQ_SELECTED	0x400
  
