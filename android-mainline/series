@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 260f6f4fda93 Linux v6.16-8685-g260f6f4fda93
-# Matches android-mainline 40226d7997b8 ("Merge 260f6f4fda93 ("Merge tag 'drm-next-2025-07-30' of https://gitlab.freedesktop.org/drm/kernel") into android-mainline")
+# Matches android-mainline 639ccc627ff1 ("ANDROID: db845c: add QCOM_UBWC_CONFIG module")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -42,6 +42,7 @@ FROMLIST-selftests-futex-Order-calls-in-futex_requeue.patch
 FROMLIST-setlocalversion-use-objtree-include-config-auto.conf.patch
 FROMLIST-of-irq-Export-of_irq_count-for-modules.patch
 FROMGIT-soc-qcom-mdt_loader-Deal-with-zero-e_shentsize.patch
+FROMLIST-drm-xe-replace-basename-with-portable-strrchr.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 ANDROID-binder-fix-race-in-priority-restore.patch

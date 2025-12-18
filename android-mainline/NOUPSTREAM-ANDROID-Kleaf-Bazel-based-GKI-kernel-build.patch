@@ -23,11 +23,11 @@ Signed-off-by: Matthias Maennich <maennich@google.com>
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  .bazelignore |    1 +
- BUILD.bazel  | 3220 ++++++++++++++++++++++++++++++++++++++++++++++++++
+ BUILD.bazel  | 3222 ++++++++++++++++++++++++++++++++++++++++++++++++++
  Makefile     |    4 +
  abi.bzl      |  155 +++
  modules.bzl  |  232 ++++
- 5 files changed, 3612 insertions(+)
+ 5 files changed, 3614 insertions(+)
  create mode 100644 .bazelignore
  create mode 100644 BUILD.bazel
  create mode 100644 abi.bzl
@@ -43,7 +43,7 @@ diff --git a/BUILD.bazel b/BUILD.bazel
 new file mode 100644
 --- /dev/null
 +++ b/BUILD.bazel
-@@ -0,0 +1,3220 @@
+@@ -0,0 +1,3222 @@
 +# SPDX-License-Identifier: GPL-2.0
 +# Copyright (C) 2021 The Android Open Source Project
 +
@@ -645,6 +645,7 @@ new file mode 100644
 +    "drivers/gpu/drm/display/drm_display_helper.ko",
 +    "drivers/gpu/drm/display/drm_dp_aux_bus.ko",
 +    "drivers/gpu/drm/drm_exec.ko",
++    "drivers/gpu/drm/drm_gpuvm.ko",
 +    "drivers/gpu/drm/msm/msm.ko",
 +    "drivers/gpu/drm/panel/panel-visionox-vtdr6130.ko",
 +    "drivers/gpu/drm/scheduler/gpu-sched.ko",
@@ -763,6 +764,7 @@ new file mode 100644
 +    "drivers/soc/qcom/smsm.ko",
 +    "drivers/soc/qcom/socinfo.ko",
 +    "drivers/soc/qcom/spm.ko",
++    "drivers/soc/qcom/ubwc_config.ko",
 +    "drivers/soundwire/soundwire-bus.ko",
 +    "drivers/soundwire/soundwire-qcom.ko",
 +    "drivers/spi/spi-geni-qcom.ko",
