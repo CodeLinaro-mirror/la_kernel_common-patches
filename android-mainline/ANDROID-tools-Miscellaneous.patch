@@ -10,8 +10,8 @@ Change-Id: Ic155709fbf07ec0575fa2fa954ee199e63051a97
  tools/testing/kunit/android/README            | 371 ++++++++++++++++++
  tools/testing/kunit/android/patch1.txt        | 154 ++++++++
  tools/testing/kunit/android/patch2.txt        |  80 ++++
- .../android/tradefed_configs/config_arm64.xml |  46 +++
- .../tradefed_configs/config_x86_64.xml        |  43 ++
+ .../android/tradefed_configs/config_arm64.xml |  47 +++
+ .../tradefed_configs/config_x86_64.xml        |  44 +++
  .../kunit/configs/android/kunit_clk_defconfig |   3 +
  .../kunit/configs/android/kunit_defconfig     |  37 ++
  tools/testing/selftests/android/README        |  24 ++
@@ -32,7 +32,7 @@ Change-Id: Ic155709fbf07ec0575fa2fa954ee199e63051a97
  tools/testing/selftests/rtc/rtctest.c         |   2 +
  tools/testing/selftests/timers/posix_timers.c |   5 +-
  tools/testing/selftests/x86/TEST_MAPPING      |   5 +-
- 26 files changed, 1278 insertions(+), 15 deletions(-)
+ 26 files changed, 1280 insertions(+), 15 deletions(-)
  delete mode 100644 tools/testing/android/OWNERS
  create mode 100644 tools/testing/kunit/android/README
  create mode 100644 tools/testing/kunit/android/patch1.txt
@@ -685,7 +685,7 @@ diff --git a/tools/testing/kunit/android/tradefed_configs/config_arm64.xml b/too
 new file mode 100644
 --- /dev/null
 +++ b/tools/testing/kunit/android/tradefed_configs/config_arm64.xml
-@@ -0,0 +1,46 @@
+@@ -0,0 +1,47 @@
 +<configuration description="kunit">
 +    <object type="module_controller" class="com.android.tradefed.testtype.suite.module.KernelTestModuleController">
 +        <option name="arch" value="arm64" />
@@ -713,6 +713,7 @@ new file mode 100644
 +    <test class="com.android.tradefed.testtype.binary.KUnitModuleTest" >
 +        <option name="skip-binary-check" value="true" />
 +        <option name="ktap-result-parser-resolution" value="INDIVIDUAL_LEAVES" />
++        <option name='binary' key='drivers/android/tests/binder_alloc_kunit' value='/data/kunit/arm64/binder_alloc_kunit.ko' />
 +        <option name='binary' key='drivers/base/regmap/regmap-kunit' value='/data/kunit/arm64/regmap-kunit.ko' />
 +        <option name='binary' key='drivers/hid/hid-uclogic-test' value='/data/kunit/arm64/hid-uclogic-test.ko' />
 +        <!-- <option name='binary' key='drivers/iio/test/iio-test-format' value='/data/kunit/arm64/iio-test-format.ko' /> -->
@@ -736,7 +737,7 @@ diff --git a/tools/testing/kunit/android/tradefed_configs/config_x86_64.xml b/to
 new file mode 100644
 --- /dev/null
 +++ b/tools/testing/kunit/android/tradefed_configs/config_x86_64.xml
-@@ -0,0 +1,43 @@
+@@ -0,0 +1,44 @@
 +<configuration description="kunit">
 +    <object type="module_controller" class="com.android.tradefed.testtype.suite.module.KernelTestModuleController">
 +        <option name="arch" value="x86_64" />
@@ -764,6 +765,7 @@ new file mode 100644
 +    <test class="com.android.tradefed.testtype.binary.KUnitModuleTest" >
 +        <option name="skip-binary-check" value="true" />
 +        <option name="ktap-result-parser-resolution" value="INDIVIDUAL_LEAVES" />
++        <option name='binary' key='drivers/android/tests/binder_alloc_kunit' value='/data/kunit/x86_64/binder_alloc_kunit.ko' />
 +        <option name='binary' key='drivers/base/regmap/regmap-kunit' value='/data/kunit/x86_64/regmap-kunit.ko' />
 +        <option name='binary' key='drivers/hid/hid-uclogic-test' value='/data/kunit/x86_64/hid-uclogic-test.ko' />
 +        <!-- <option name='binary' key='drivers/iio/test/iio-test-format' value='/data/kunit/x86_64/iio-test-format.ko' /> -->

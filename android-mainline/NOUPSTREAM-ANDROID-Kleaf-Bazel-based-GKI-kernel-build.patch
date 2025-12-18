@@ -26,8 +26,8 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  BUILD.bazel  | 3220 ++++++++++++++++++++++++++++++++++++++++++++++++++
  Makefile     |    4 +
  abi.bzl      |  155 +++
- modules.bzl  |  231 ++++
- 5 files changed, 3611 insertions(+)
+ modules.bzl  |  232 ++++
+ 5 files changed, 3612 insertions(+)
  create mode 100644 .bazelignore
  create mode 100644 BUILD.bazel
  create mode 100644 abi.bzl
@@ -3442,7 +3442,7 @@ diff --git a/modules.bzl b/modules.bzl
 new file mode 100644
 --- /dev/null
 +++ b/modules.bzl
-@@ -0,0 +1,231 @@
+@@ -0,0 +1,232 @@
 +# SPDX-License-Identifier: GPL-2.0
 +# Copyright (C) 2022 The Android Open Source Project
 +
@@ -3609,6 +3609,7 @@ new file mode 100644
 +# Modules defined by tools/testing/kunit/configs/android/kunit_defconfig
 +_KUNIT_COMMON_MODULES_LIST = [
 +    # keep sorted
++    "drivers/android/tests/binder_alloc_kunit.ko",
 +    "drivers/base/regmap/regmap-kunit.ko",
 +    "drivers/base/regmap/regmap-ram.ko",
 +    "drivers/base/regmap/regmap-raw-ram.ko",

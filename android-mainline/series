@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 4b290aae788e Linux v6.16-4405-g4b290aae788e
-# Matches android-mainline 357eaf60b4cc ("Merge 4b290aae788e ("Merge tag 'sysctl-6.17-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/sysctl/sysctl") into android-mainline")
+# Matches android-mainline bab9503cd866 ("ANDROID: GKI: Enable binder_alloc kunit tests")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -18,7 +18,6 @@ Revert-PM-sleep-stats-Use-locking-in-dpm_save_failed_dev.patch
 Revert-PM-sleep-stats-Define-suspend_stats-next-to-the-code-using-it.patch
 ANDROID-Revert-HID-do-not-assume-HAT-Switch-logical-max-8.patch
 Revert-fib-rules-no-longer-hold-RTNL-in-fib_nl_dumprule.patch
-ANDROID-Revert-neighbour-fix-neigh_dump_info-return-value.patch
 Revert-mm-remove-PG_error.patch
 Revert-loop-take-the-file-system-minimum-dio-alignment-into-account.patch
 Revert-lsm-fix-a-missing-security_uring_allowed-prototype.patch
@@ -196,4 +195,5 @@ TODO-ANDROID-dma-buf-dma-heap-Fix-incorrect-merge-conflict-resolution.patch
 TODO-scsi-ufshch-Wait-for-status-to-be-removed.patch
 TODO-ANDROID-scripts-Makefile.modinst-Fix-merge-resolution-issue.patch
 TODO-Re-remove-CONFIG_SND_HDA_SCODEC_CS35L56_KUNIT_TEST-from-android-mainline.patch
+ANDROID-sched-Re-apply-patch-to-export-a-few-scheduler-symbols-for-vendor-modules.patch
 _____ANNOTATION-remove-ANNOTATIONS-file_____.patch
