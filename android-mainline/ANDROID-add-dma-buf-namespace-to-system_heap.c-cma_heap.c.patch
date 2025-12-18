@@ -14,23 +14,14 @@ Signed-off-by: Greg Kroah-Hartman <gregkh@google.com>
 Change-Id: Ib69062d41c426844f82667a51d75f0c35bad2bdf
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
- drivers/dma-buf/heaps/cma_heap.c    | 1 +
- drivers/dma-buf/heaps/system_heap.c | 1 +
- 2 files changed, 2 insertions(+)
+ drivers/dma-buf/heaps/cma_heap.c | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/drivers/dma-buf/heaps/cma_heap.c b/drivers/dma-buf/heaps/cma_heap.c
 --- a/drivers/dma-buf/heaps/cma_heap.c
 +++ b/drivers/dma-buf/heaps/cma_heap.c
-@@ -405,3 +405,4 @@ static int __init add_default_cma_heap(void)
+@@ -427,3 +427,4 @@ static int __init add_default_cma_heap(void)
  }
  module_init(add_default_cma_heap);
  MODULE_DESCRIPTION("DMA-BUF CMA Heap");
-+MODULE_IMPORT_NS("DMA_BUF");
-diff --git a/drivers/dma-buf/heaps/system_heap.c b/drivers/dma-buf/heaps/system_heap.c
---- a/drivers/dma-buf/heaps/system_heap.c
-+++ b/drivers/dma-buf/heaps/system_heap.c
-@@ -546,3 +546,4 @@ static int __init system_heap_create(void)
- 	return 0;
- }
- module_init(system_heap_create);
 +MODULE_IMPORT_NS("DMA_BUF");

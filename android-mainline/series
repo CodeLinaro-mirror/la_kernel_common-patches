@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 63eb28bb1402 Linux v6.16-7175-g63eb28bb1402
-# Matches android-mainline 37a69c075090 ("ANDROID: sched: Export set_task_cpu inside of ifdef")
+# Applies onto upstream 260f6f4fda93 Linux v6.16-8685-g260f6f4fda93
+# Matches android-mainline 40226d7997b8 ("Merge 260f6f4fda93 ("Merge tag 'drm-next-2025-07-30' of https://gitlab.freedesktop.org/drm/kernel") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -87,7 +87,6 @@ _____ANNOTATION-dma-buf-changes_____.patch
 ANDROID-dma-buf-Add-support-for-partial-cache-maintenance.patch
 ANDROID-dma-buf-Add-support-for-mapping-buffers-with-DMA-attributes.patch
 ANDROID-dma-buf-Add-support-to-get-flags-associated-with-a-buffer.patch
-ANDROID-dma-buf-system_heap-Reject-uncached-SWIOTLB-buffers.patch
 ANDROID-dma-heap-Add-proper-kref-handling-on-dma-buf-heaps.patch
 ANDROID-dma-heap-Refactor-code-to-allow-for-future-in-kernel-users.patch
 ANDROID-dma-heap-Rework-allocation-calls-to-return-struct-dma_buf-instead-of-fd.patch

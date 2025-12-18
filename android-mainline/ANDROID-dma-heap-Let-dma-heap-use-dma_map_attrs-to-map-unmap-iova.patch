@@ -19,14 +19,13 @@ Signed-off-by: Guangming Cao <Guangming.Cao@mediatek.com>
 (cherry picked from commit 9d3a91652bb1a762312051fdbb403cd5dec58e05)
 Change-Id: Idbd96c8486ad752d88d93b204daaefc605261845
 ---
- drivers/dma-buf/heaps/cma_heap.c    | 6 ++++--
- drivers/dma-buf/heaps/system_heap.c | 8 ++++----
- 2 files changed, 8 insertions(+), 6 deletions(-)
+ drivers/dma-buf/heaps/cma_heap.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/dma-buf/heaps/cma_heap.c b/drivers/dma-buf/heaps/cma_heap.c
 --- a/drivers/dma-buf/heaps/cma_heap.c
 +++ b/drivers/dma-buf/heaps/cma_heap.c
-@@ -99,9 +99,10 @@ static struct sg_table *cma_heap_map_dma_buf(struct dma_buf_attachment *attachme
+@@ -103,9 +103,10 @@ static struct sg_table *cma_heap_map_dma_buf(struct dma_buf_attachment *attachme
  {
  	struct dma_heap_attachment *a = attachment->priv;
  	struct sg_table *table = &a->table;
@@ -38,7 +37,7 @@ diff --git a/drivers/dma-buf/heaps/cma_heap.c b/drivers/dma-buf/heaps/cma_heap.c
  	if (ret)
  		return ERR_PTR(-ENOMEM);
  	a->mapped = true;
-@@ -113,9 +114,10 @@ static void cma_heap_unmap_dma_buf(struct dma_buf_attachment *attachment,
+@@ -117,9 +118,10 @@ static void cma_heap_unmap_dma_buf(struct dma_buf_attachment *attachment,
  				   enum dma_data_direction direction)
  {
  	struct dma_heap_attachment *a = attachment->priv;
@@ -50,33 +49,3 @@ diff --git a/drivers/dma-buf/heaps/cma_heap.c b/drivers/dma-buf/heaps/cma_heap.c
  }
  
  static int cma_heap_dma_buf_begin_cpu_access(struct dma_buf *dmabuf,
-diff --git a/drivers/dma-buf/heaps/system_heap.c b/drivers/dma-buf/heaps/system_heap.c
---- a/drivers/dma-buf/heaps/system_heap.c
-+++ b/drivers/dma-buf/heaps/system_heap.c
-@@ -132,11 +132,11 @@ static struct sg_table *system_heap_map_dma_buf(struct dma_buf_attachment *attac
- {
- 	struct dma_heap_attachment *a = attachment->priv;
- 	struct sg_table *table = a->table;
--	int attr = 0;
-+	int attr = attachment->dma_map_attrs;
- 	int ret;
- 
- 	if (a->uncached)
--		attr = DMA_ATTR_SKIP_CPU_SYNC;
-+		attr |= DMA_ATTR_SKIP_CPU_SYNC;
- 
- 	ret = dma_map_sgtable(attachment->dev, table, direction, attr);
- 	if (ret)
-@@ -151,10 +151,10 @@ static void system_heap_unmap_dma_buf(struct dma_buf_attachment *attachment,
- 				      enum dma_data_direction direction)
- {
- 	struct dma_heap_attachment *a = attachment->priv;
--	int attr = 0;
-+	int attr = attachment->dma_map_attrs;
- 
- 	if (a->uncached)
--		attr = DMA_ATTR_SKIP_CPU_SYNC;
-+		attr |= DMA_ATTR_SKIP_CPU_SYNC;
- 	a->mapped = false;
- 	dma_unmap_sgtable(attachment->dev, table, direction, attr);
- }

@@ -55,13 +55,32 @@ Signed-off-by: Hridya Valsaraju <hridya@google.com>
 Signed-off-by: Palmer Dabbelt <palmerdabbelt@google.com>
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
- drivers/dma-buf/heaps/system_heap.c | 111 ++++++++++++++++++++++++----
- 1 file changed, 95 insertions(+), 16 deletions(-)
+ drivers/dma-buf/heaps/system_heap.c | 147 ++++++++++++++++++++++++----
+ 1 file changed, 130 insertions(+), 17 deletions(-)
 
 diff --git a/drivers/dma-buf/heaps/system_heap.c b/drivers/dma-buf/heaps/system_heap.c
 --- a/drivers/dma-buf/heaps/system_heap.c
 +++ b/drivers/dma-buf/heaps/system_heap.c
-@@ -29,6 +29,8 @@ struct system_heap_buffer {
+@@ -11,14 +11,17 @@
+  */
+ 
+ #include <linux/dma-buf.h>
++#include <linux/dma-direct.h>
+ #include <linux/dma-mapping.h>
+ #include <linux/dma-heap.h>
+ #include <linux/err.h>
+ #include <linux/highmem.h>
++#include <linux/iommu.h>
+ #include <linux/mm.h>
+ #include <linux/module.h>
++#include <linux/printk.h>
+ #include <linux/scatterlist.h>
+-#include <linux/slab.h>
++#include <linux/swiotlb.h>
+ #include <linux/vmalloc.h>
+ 
+ struct system_heap_buffer {
+@@ -29,6 +32,8 @@ struct system_heap_buffer {
  	struct sg_table sg_table;
  	int vmap_cnt;
  	void *vaddr;
@@ -70,8 +89,8 @@ diff --git a/drivers/dma-buf/heaps/system_heap.c b/drivers/dma-buf/heaps/system_
  };
  
  struct dma_heap_attachment {
-@@ -36,6 +38,8 @@ struct dma_heap_attachment {
- 	struct sg_table *table;
+@@ -36,6 +41,8 @@ struct dma_heap_attachment {
+ 	struct sg_table table;
  	struct list_head list;
  	bool mapped;
 +
@@ -79,7 +98,36 @@ diff --git a/drivers/dma-buf/heaps/system_heap.c b/drivers/dma-buf/heaps/system_
  };
  
  #define LOW_ORDER_GFP (GFP_HIGHUSER | __GFP_ZERO)
-@@ -98,7 +102,7 @@ static int system_heap_attach(struct dma_buf *dmabuf,
+@@ -52,6 +59,28 @@ static gfp_t order_flags[] = {HIGH_ORDER_GFP, HIGH_ORDER_GFP, LOW_ORDER_GFP};
+ static const unsigned int orders[] = {8, 4, 0};
+ #define NUM_ORDERS ARRAY_SIZE(orders)
+ 
++static bool needs_swiotlb_bounce(struct device *dev, struct sg_table *table)
++{
++	struct iommu_domain *domain = iommu_get_domain_for_dev(dev);
++	struct scatterlist *sg;
++	int i;
++
++	for_each_sgtable_dma_sg(table, sg, i) {
++		// SG_DMA_SWIOTLB is set only for dma-iommu, not for dma-direct
++		if (domain && IS_ENABLED(CONFIG_NEED_SG_DMA_FLAGS)) {
++			if (sg_dma_is_swiotlb(table->sgl))
++				return true;
++		} else {
++			phys_addr_t paddr = domain ?
++					    iommu_iova_to_phys(domain, sg_dma_address(sg)) :
++					    dma_to_phys(dev, sg_dma_address(sg));
++			if (swiotlb_find_pool(dev, paddr))
++				return true;
++		}
++	}
++	return false;
++}
++
+ static int dup_sg_table(struct sg_table *from, struct sg_table *to)
+ {
+ 	struct scatterlist *sg, *new_sg;
+@@ -90,7 +119,7 @@ static int system_heap_attach(struct dma_buf *dmabuf,
  	a->dev = attachment->dev;
  	INIT_LIST_HEAD(&a->list);
  	a->mapped = false;
@@ -88,70 +136,80 @@ diff --git a/drivers/dma-buf/heaps/system_heap.c b/drivers/dma-buf/heaps/system_
  	attachment->priv = a;
  
  	mutex_lock(&buffer->lock);
-@@ -128,9 +132,13 @@ static struct sg_table *system_heap_map_dma_buf(struct dma_buf_attachment *attac
+@@ -119,12 +148,23 @@ static struct sg_table *system_heap_map_dma_buf(struct dma_buf_attachment *attac
  {
  	struct dma_heap_attachment *a = attachment->priv;
- 	struct sg_table *table = a->table;
-+	int attr = 0;
+ 	struct sg_table *table = &a->table;
++	int attr = attachment->dma_map_attrs;
  	int ret;
  
 -	ret = dma_map_sgtable(attachment->dev, table, direction, 0);
 +	if (a->uncached)
-+		attr = DMA_ATTR_SKIP_CPU_SYNC;
++		attr |= DMA_ATTR_SKIP_CPU_SYNC;
 +
 +	ret = dma_map_sgtable(attachment->dev, table, direction, attr);
  	if (ret)
  		return ERR_PTR(ret);
  
-@@ -143,9 +151,12 @@ static void system_heap_unmap_dma_buf(struct dma_buf_attachment *attachment,
++	if (a->uncached && needs_swiotlb_bounce(attachment->dev, table)) {
++		pr_err("Cannot map uncached system heap buffer for %s, as it requires SWIOTLB",
++			dev_name(attachment->dev));
++		dma_unmap_sgtable(attachment->dev, table, direction, attr);
++		return ERR_PTR(-EINVAL);
++	}
++
+ 	a->mapped = true;
+ 	return table;
+ }
+@@ -134,9 +174,12 @@ static void system_heap_unmap_dma_buf(struct dma_buf_attachment *attachment,
  				      enum dma_data_direction direction)
  {
  	struct dma_heap_attachment *a = attachment->priv;
-+	int attr = 0;
++	int attr = attachment->dma_map_attrs;
  
 +	if (a->uncached)
-+		attr = DMA_ATTR_SKIP_CPU_SYNC;
++		attr |= DMA_ATTR_SKIP_CPU_SYNC;
  	a->mapped = false;
 -	dma_unmap_sgtable(attachment->dev, table, direction, 0);
 +	dma_unmap_sgtable(attachment->dev, table, direction, attr);
  }
  
  static int system_heap_dma_buf_begin_cpu_access(struct dma_buf *dmabuf,
-@@ -159,10 +170,12 @@ static int system_heap_dma_buf_begin_cpu_access(struct dma_buf *dmabuf,
+@@ -150,10 +193,12 @@ static int system_heap_dma_buf_begin_cpu_access(struct dma_buf *dmabuf,
  	if (buffer->vmap_cnt)
  		invalidate_kernel_vmap_range(buffer->vaddr, buffer->len);
  
 -	list_for_each_entry(a, &buffer->attachments, list) {
 -		if (!a->mapped)
 -			continue;
--		dma_sync_sgtable_for_cpu(a->dev, a->table, direction);
+-		dma_sync_sgtable_for_cpu(a->dev, &a->table, direction);
 +	if (!buffer->uncached) {
 +		list_for_each_entry(a, &buffer->attachments, list) {
 +			if (!a->mapped)
 +				continue;
-+			dma_sync_sgtable_for_cpu(a->dev, a->table, direction);
++			dma_sync_sgtable_for_cpu(a->dev, &a->table, direction);
 +		}
  	}
  	mutex_unlock(&buffer->lock);
  
-@@ -180,10 +193,12 @@ static int system_heap_dma_buf_end_cpu_access(struct dma_buf *dmabuf,
+@@ -171,10 +216,12 @@ static int system_heap_dma_buf_end_cpu_access(struct dma_buf *dmabuf,
  	if (buffer->vmap_cnt)
  		flush_kernel_vmap_range(buffer->vaddr, buffer->len);
  
 -	list_for_each_entry(a, &buffer->attachments, list) {
 -		if (!a->mapped)
 -			continue;
--		dma_sync_sgtable_for_device(a->dev, a->table, direction);
+-		dma_sync_sgtable_for_device(a->dev, &a->table, direction);
 +	if (!buffer->uncached) {
 +		list_for_each_entry(a, &buffer->attachments, list) {
 +			if (!a->mapped)
 +				continue;
-+			dma_sync_sgtable_for_device(a->dev, a->table, direction);
++			dma_sync_sgtable_for_device(a->dev, &a->table, direction);
 +		}
  	}
  	mutex_unlock(&buffer->lock);
  
-@@ -198,6 +213,9 @@ static int system_heap_mmap(struct dma_buf *dmabuf, struct vm_area_struct *vma)
+@@ -189,6 +236,9 @@ static int system_heap_mmap(struct dma_buf *dmabuf, struct vm_area_struct *vma)
  	struct sg_page_iter piter;
  	int ret;
  
@@ -161,7 +219,7 @@ diff --git a/drivers/dma-buf/heaps/system_heap.c b/drivers/dma-buf/heaps/system_
  	for_each_sgtable_page(table, &piter, vma->vm_pgoff) {
  		struct page *page = sg_page_iter_page(&piter);
  
-@@ -219,17 +237,21 @@ static void *system_heap_do_vmap(struct system_heap_buffer *buffer)
+@@ -210,17 +260,21 @@ static void *system_heap_do_vmap(struct system_heap_buffer *buffer)
  	struct page **pages = vmalloc(sizeof(struct page *) * npages);
  	struct page **tmp = pages;
  	struct sg_page_iter piter;
@@ -184,7 +242,7 @@ diff --git a/drivers/dma-buf/heaps/system_heap.c b/drivers/dma-buf/heaps/system_
  	vfree(pages);
  
  	if (!vaddr)
-@@ -329,10 +351,11 @@ static struct page *alloc_largest_available(unsigned long size,
+@@ -320,10 +374,11 @@ static struct page *alloc_largest_available(unsigned long size,
  	return NULL;
  }
  
@@ -200,7 +258,7 @@ diff --git a/drivers/dma-buf/heaps/system_heap.c b/drivers/dma-buf/heaps/system_
  {
  	struct system_heap_buffer *buffer;
  	DEFINE_DMA_BUF_EXPORT_INFO(exp_info);
-@@ -353,6 +376,7 @@ static struct dma_buf *system_heap_allocate(struct dma_heap *heap,
+@@ -344,6 +399,7 @@ static struct dma_buf *system_heap_allocate(struct dma_heap *heap,
  	mutex_init(&buffer->lock);
  	buffer->heap = heap;
  	buffer->len = len;
@@ -208,7 +266,7 @@ diff --git a/drivers/dma-buf/heaps/system_heap.c b/drivers/dma-buf/heaps/system_
  
  	INIT_LIST_HEAD(&pages);
  	i = 0;
-@@ -398,6 +422,18 @@ static struct dma_buf *system_heap_allocate(struct dma_heap *heap,
+@@ -389,6 +445,18 @@ static struct dma_buf *system_heap_allocate(struct dma_heap *heap,
  		ret = PTR_ERR(dmabuf);
  		goto free_pages;
  	}
@@ -227,7 +285,7 @@ diff --git a/drivers/dma-buf/heaps/system_heap.c b/drivers/dma-buf/heaps/system_
  	return dmabuf;
  
  free_pages:
-@@ -415,13 +451,44 @@ static struct dma_buf *system_heap_allocate(struct dma_heap *heap,
+@@ -406,13 +474,44 @@ static struct dma_buf *system_heap_allocate(struct dma_heap *heap,
  	return ERR_PTR(ret);
  }
  
@@ -272,7 +330,7 @@ diff --git a/drivers/dma-buf/heaps/system_heap.c b/drivers/dma-buf/heaps/system_
  	struct dma_heap *sys_heap;
  
  	exp_info.name = "system";
-@@ -432,6 +499,18 @@ static int __init system_heap_create(void)
+@@ -423,6 +522,20 @@ static int __init system_heap_create(void)
  	if (IS_ERR(sys_heap))
  		return PTR_ERR(sys_heap);
  
@@ -291,3 +349,5 @@ diff --git a/drivers/dma-buf/heaps/system_heap.c b/drivers/dma-buf/heaps/system_
  	return 0;
  }
  module_init(system_heap_create);
++MODULE_LICENSE("GPL v2");
++MODULE_IMPORT_NS("DMA_BUF");

@@ -96,7 +96,7 @@ diff --git a/include/linux/suspend.h b/include/linux/suspend.h
  /**
   * struct platform_suspend_ops - Callbacks for managing platform dependent
   *	system sleep states.
-@@ -581,19 +637,4 @@ static inline void queue_up_suspend_work(void) {}
+@@ -583,19 +639,4 @@ static inline void queue_up_suspend_work(void) {}
  
  #endif /* !CONFIG_PM_AUTOSLEEP */
  
