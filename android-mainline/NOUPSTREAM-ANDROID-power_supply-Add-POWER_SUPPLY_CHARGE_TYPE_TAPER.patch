@@ -16,8 +16,7 @@ Change-Id: I49d3033eec671156ffd113d8d0e3972d2cdad982
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  drivers/power/supply/power_supply_sysfs.c | 1 +
- include/linux/power_supply.h              | 6 ++++++
- 2 files changed, 7 insertions(+)
+ 1 file changed, 1 insertion(+)
 
 diff --git a/drivers/power/supply/power_supply_sysfs.c b/drivers/power/supply/power_supply_sysfs.c
 --- a/drivers/power/supply/power_supply_sysfs.c
@@ -30,19 +29,3 @@ diff --git a/drivers/power/supply/power_supply_sysfs.c b/drivers/power/supply/po
  };
  
  static const char * const POWER_SUPPLY_HEALTH_TEXT[] = {
-diff --git a/include/linux/power_supply.h b/include/linux/power_supply.h
---- a/include/linux/power_supply.h
-+++ b/include/linux/power_supply.h
-@@ -52,6 +52,12 @@ enum power_supply_charge_type {
- 	POWER_SUPPLY_CHARGE_TYPE_CUSTOM,	/* use CHARGE_CONTROL_* props */
- 	POWER_SUPPLY_CHARGE_TYPE_LONGLIFE,	/* slow speed, longer life */
- 	POWER_SUPPLY_CHARGE_TYPE_BYPASS,	/* bypassing the charger */
-+
-+	/*
-+	 * force to 50 to minimize the chances of userspace binary
-+	 * incompatibility on newer upstream kernels
-+	 */
-+	POWER_SUPPLY_CHARGE_TYPE_TAPER_EXT = 50,	/* charging in CV phase */
- };
- 
- enum {

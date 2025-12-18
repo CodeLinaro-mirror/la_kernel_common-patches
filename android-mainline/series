@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream b80a75cf6999 Linux v6.16-10437-gb80a75cf6999
-# Matches android-mainline 49a559b9a689 ("ANDROID: gki: use Rust version 1.87.0")
+# Applies onto upstream 07b43820437b Linux v6.16-10472-g07b43820437b
+# Matches android-mainline 64e2ee084b16 ("Merge 07b43820437b ("Merge tag 'for-v6.17' of git://git.kernel.org/pub/scm/linux/kernel/git/sre/linux-power-supply") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch

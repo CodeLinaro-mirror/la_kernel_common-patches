@@ -29,13 +29,13 @@ Change-Id: I6d9c52edb4472e73fc2d3c8eb32a41bec8bbde2a
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  drivers/power/supply/power_supply_core.c | 78 ++++++++++++++++++++++++
- include/linux/power_supply.h             | 10 +++
- 2 files changed, 88 insertions(+)
+ include/linux/power_supply.h             | 19 ++++++
+ 2 files changed, 97 insertions(+)
 
 diff --git a/drivers/power/supply/power_supply_core.c b/drivers/power/supply/power_supply_core.c
 --- a/drivers/power/supply/power_supply_core.c
 +++ b/drivers/power/supply/power_supply_core.c
-@@ -38,6 +38,13 @@ static const struct device_type power_supply_dev_type = {
+@@ -37,6 +37,13 @@ static const struct device_type power_supply_dev_type = {
  	.groups = power_supply_attr_groups,
  };
  
@@ -49,9 +49,9 @@ diff --git a/drivers/power/supply/power_supply_core.c b/drivers/power/supply/pow
  #define POWER_SUPPLY_DEFERRED_REGISTER_TIME	msecs_to_jiffies(10)
  
  static bool __power_supply_is_supplied_by(struct power_supply *supplier,
-@@ -540,6 +547,77 @@ struct power_supply *power_supply_get_by_phandle(struct device_node *np,
+@@ -538,6 +545,77 @@ struct power_supply *power_supply_get_by_reference(struct fwnode_handle *fwnode,
  }
- EXPORT_SYMBOL_GPL(power_supply_get_by_phandle);
+ EXPORT_SYMBOL_GPL(power_supply_get_by_reference);
  
 +static int power_supply_match_device_node_array(struct device *dev,
 +						void *data)
@@ -130,26 +130,36 @@ diff --git a/drivers/power/supply/power_supply_core.c b/drivers/power/supply/pow
 diff --git a/include/linux/power_supply.h b/include/linux/power_supply.h
 --- a/include/linux/power_supply.h
 +++ b/include/linux/power_supply.h
-@@ -811,12 +811,22 @@ static inline struct power_supply *power_supply_get_by_name(const char *name)
- #ifdef CONFIG_OF
- extern struct power_supply *power_supply_get_by_phandle(struct device_node *np,
- 							const char *property);
+@@ -52,6 +52,12 @@ enum power_supply_charge_type {
+ 	POWER_SUPPLY_CHARGE_TYPE_CUSTOM,	/* use CHARGE_CONTROL_* props */
+ 	POWER_SUPPLY_CHARGE_TYPE_LONGLIFE,	/* slow speed, longer life */
+ 	POWER_SUPPLY_CHARGE_TYPE_BYPASS,	/* bypassing the charger */
++
++	/*
++	 * force to 50 to minimize the chances of userspace binary
++	 * incompatibility on newer upstream kernels
++	 */
++	POWER_SUPPLY_CHARGE_TYPE_TAPER_EXT = 50,	/* charging in CV phase */
+ };
+ 
+ enum {
+@@ -807,6 +813,19 @@ static inline void power_supply_put(struct power_supply *psy) {}
+ static inline struct power_supply *power_supply_get_by_name(const char *name)
+ { return NULL; }
+ #endif
++#ifdef CONFIG_OF
 +extern int power_supply_get_by_phandle_array(struct device_node *np,
 +					     const char *property,
 +					     struct power_supply **psy,
 +					     ssize_t size);
- extern struct power_supply *devm_power_supply_get_by_phandle(
- 				    struct device *dev, const char *property);
- #else /* !CONFIG_OF */
- static inline struct power_supply *
- power_supply_get_by_phandle(struct device_node *np, const char *property)
- { return NULL; }
++#else /* !CONFIG_OF */
 +static inline int
 +power_supply_get_by_phandle_array(struct device_node *np,
 +				  const char *property,
 +				  struct power_supply **psy,
 +				  int size)
 +{ return 0; }
- static inline struct power_supply *
- devm_power_supply_get_by_phandle(struct device *dev, const char *property)
- { return NULL; }
++#endif /* CONFIG_OF */
+ extern struct power_supply *power_supply_get_by_reference(struct fwnode_handle *fwnode,
+ 							  const char *property);
+ extern struct power_supply *devm_power_supply_get_by_reference(
