@@ -173,6 +173,11 @@ function rebase_no_fail
     while [[ -f ${DOTGIT}/REBASE_HEAD ]]; do
         local CHOICE=""
 
+        if [ -f ${DOTGIT}/rebase-merge/amend ]; then
+            print_blue "Rebase has stopped for a manual edit - hit return once complete"
+            read
+        fi
+
         if ! git diff --exit-code --quiet; then
             print_blue "\nHere is the relevant diff ${aosp_commit_msg}:\n"
             local files=($(git --no-pager diff --name-only --diff-filter=U))
