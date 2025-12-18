@@ -124,7 +124,7 @@ diff --git a/include/linux/interrupt.h b/include/linux/interrupt.h
 diff --git a/init/Kconfig b/init/Kconfig
 --- a/init/Kconfig
 +++ b/init/Kconfig
-@@ -1409,6 +1409,16 @@ config SCHED_AUTOGROUP
+@@ -1414,6 +1414,16 @@ config SCHED_AUTOGROUP
  	  desktop applications.  Task group autogeneration is currently based
  	  upon task session.
  
@@ -405,7 +405,7 @@ diff --git a/kernel/sched/rt.c b/kernel/sched/rt.c
 diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
 --- a/kernel/sched/sched.h
 +++ b/kernel/sched/sched.h
-@@ -2367,6 +2367,8 @@ extern const u32		sched_prio_to_wmult[40];
+@@ -2364,6 +2364,8 @@ extern const u32		sched_prio_to_wmult[40];
  #define ENQUEUE_DELAYED		0x200
  #define ENQUEUE_RQ_SELECTED	0x400
  

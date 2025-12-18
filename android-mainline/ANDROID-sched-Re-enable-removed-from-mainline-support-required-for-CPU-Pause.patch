@@ -38,7 +38,7 @@ diff --git a/include/linux/sched.h b/include/linux/sched.h
 diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
 --- a/kernel/sched/sched.h
 +++ b/kernel/sched/sched.h
-@@ -1726,6 +1726,9 @@ struct rq_flags {
+@@ -1723,6 +1723,9 @@ struct rq_flags {
  	unsigned int clock_update_flags;
  };
  

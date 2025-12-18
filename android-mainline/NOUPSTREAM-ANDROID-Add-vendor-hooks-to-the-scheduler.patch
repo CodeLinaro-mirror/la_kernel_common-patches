@@ -626,7 +626,7 @@ diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
 diff --git a/kernel/sched/ext.c b/kernel/sched/ext.c
 --- a/kernel/sched/ext.c
 +++ b/kernel/sched/ext.c
-@@ -1141,6 +1141,7 @@ static struct kset *scx_kset;
+@@ -1168,6 +1168,7 @@ static struct kset *scx_kset;
  
  #define CREATE_TRACE_POINTS
  #include <trace/events/sched_ext.h>
@@ -1093,7 +1093,7 @@ diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
  
  #include <trace/events/power.h>
  #include <trace/events/sched.h>
-@@ -502,6 +503,8 @@ struct task_group {
+@@ -499,6 +500,8 @@ struct task_group {
  	struct uclamp_se	uclamp[UCLAMP_CNT];
  	/* Latency-sensitive flag used for a task group */
  	unsigned int		latency_sensitive;
@@ -1102,7 +1102,7 @@ diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
  #endif
  
  };
-@@ -1044,6 +1047,7 @@ static inline void set_rd_overloaded(struct root_domain *rd, int status)
+@@ -1041,6 +1044,7 @@ static inline void set_rd_overloaded(struct root_domain *rd, int status)
  #ifdef HAVE_RT_PUSH_IPI
  extern void rto_push_irq_work_func(struct irq_work *work);
  #endif
@@ -1110,7 +1110,7 @@ diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
  
  #ifdef CONFIG_UCLAMP_TASK
  /*
-@@ -2227,6 +2231,8 @@ static __always_inline bool static_branch_##name(struct static_key *key) \
+@@ -2224,6 +2228,8 @@ static __always_inline bool static_branch_##name(struct static_key *key) \
  #undef SCHED_FEAT
  
  extern struct static_key sched_feat_keys[__SCHED_FEAT_NR];
@@ -1119,7 +1119,7 @@ diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
  #define sched_feat(x) (static_branch_##x(&sched_feat_keys[__SCHED_FEAT_##x]))
  
  #else /* !CONFIG_JUMP_LABEL: */
-@@ -2622,6 +2628,7 @@ static inline struct task_struct *get_push_task(struct rq *rq)
+@@ -2619,6 +2625,7 @@ static inline struct task_struct *get_push_task(struct rq *rq)
  
  extern int push_cpu_stop(void *arg);
  
@@ -1127,7 +1127,7 @@ diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
  #ifdef CONFIG_CPU_IDLE
  
  static inline void idle_set_state(struct rq *rq,
-@@ -3888,4 +3895,5 @@ void sched_enq_and_set_task(struct sched_enq_and_set_ctx *ctx);
+@@ -3885,4 +3892,5 @@ void sched_enq_and_set_task(struct sched_enq_and_set_ctx *ctx);
  
  #include "ext.h"
  

@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream beace86e61e4 Linux v6.16-10300-gbeace86e61e4
-# Matches android-mainline f7fbeae763bc ("ANDROID: incfs: use memzero_page()")
+# Applies onto upstream b80a75cf6999 Linux v6.16-10437-gb80a75cf6999
+# Matches android-mainline dd680f28e200 ("Merge b80a75cf6999 ("Merge tag 'hid-for-linus-2025073101' of git://git.kernel.org/pub/scm/linux/kernel/git/hid/hid") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
