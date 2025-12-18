@@ -37,7 +37,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 diff --git a/drivers/clk/clk.c b/drivers/clk/clk.c
 --- a/drivers/clk/clk.c
 +++ b/drivers/clk/clk.c
-@@ -1459,6 +1459,10 @@ static void __init clk_unprepare_unused_subtree(struct clk_core *core)
+@@ -1471,6 +1471,10 @@ static void __init clk_unprepare_unused_subtree(struct clk_core *core)
  	hlist_for_each_entry(child, &core->children, child_node)
  		clk_unprepare_unused_subtree(child);
  
@@ -48,7 +48,7 @@ diff --git a/drivers/clk/clk.c b/drivers/clk/clk.c
  	if (core->prepare_count)
  		return;
  
-@@ -1485,6 +1489,10 @@ static void __init clk_disable_unused_subtree(struct clk_core *core)
+@@ -1497,6 +1501,10 @@ static void __init clk_disable_unused_subtree(struct clk_core *core)
  	hlist_for_each_entry(child, &core->children, child_node)
  		clk_disable_unused_subtree(child);
  
