@@ -73,7 +73,7 @@ diff --git a/Documentation/ABI/stable/sysfs-module b/Documentation/ABI/stable/sy
 diff --git a/include/linux/module.h b/include/linux/module.h
 --- a/include/linux/module.h
 +++ b/include/linux/module.h
-@@ -429,6 +429,7 @@ struct module {
+@@ -430,6 +430,7 @@ struct module {
  	struct module_attribute *modinfo_attrs;
  	const char *version;
  	const char *srcversion;

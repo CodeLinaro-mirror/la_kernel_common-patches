@@ -366,7 +366,7 @@ diff --git a/kernel/bpf/syscall.c b/kernel/bpf/syscall.c
  #define IS_FD_ARRAY(map) ((map)->map_type == BPF_MAP_TYPE_PERF_EVENT_ARRAY || \
  			  (map)->map_type == BPF_MAP_TYPE_CGROUP_ARRAY || \
  			  (map)->map_type == BPF_MAP_TYPE_ARRAY_OF_MAPS)
-@@ -5809,6 +5811,8 @@ static int __sys_bpf(enum bpf_cmd cmd, bpfptr_t uattr, unsigned int size)
+@@ -5995,6 +5997,8 @@ static int __sys_bpf(enum bpf_cmd cmd, bpfptr_t uattr, unsigned int size)
  	if (copy_from_bpfptr(&attr, uattr, size) != 0)
  		return -EFAULT;
  
@@ -388,7 +388,7 @@ diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
  
  #define CGROUP_FILE_NAME_MAX		(MAX_CGROUP_TYPE_NAMELEN +	\
  					 MAX_CFTYPE_NAME + 2)
-@@ -2663,6 +2666,7 @@ static int cgroup_migrate_execute(struct cgroup_mgctx *mgctx)
+@@ -2668,6 +2671,7 @@ static int cgroup_migrate_execute(struct cgroup_mgctx *mgctx)
  		do_each_subsys_mask(ss, ssid, mgctx->ss_mask) {
  			if (ss->attach) {
  				tset->ssid = ssid;
