@@ -181,7 +181,7 @@ diff --git a/include/linux/sched.h b/include/linux/sched.h
  #include <asm/kmap_size.h>
  
  /* task_struct member predeclarations (sorted alphabetically): */
-@@ -1620,6 +1621,8 @@ struct task_struct {
+@@ -1622,6 +1623,8 @@ struct task_struct {
  	struct callback_head		mce_kill_me;
  	int				mce_count;
  #endif

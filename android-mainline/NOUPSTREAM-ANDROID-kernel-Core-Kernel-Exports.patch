@@ -114,7 +114,7 @@ diff --git a/include/linux/sched.h b/include/linux/sched.h
  extern int select_fallback_rq(int cpu, struct task_struct *p);
 +extern struct task_struct *pick_task(struct rq *rq);
  
- /* wrapper function to trace from this header file */
+ /* wrapper functions to trace from this header file */
  DECLARE_TRACEPOINT(sched_set_state_tp);
 diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
 --- a/kernel/cgroup/cgroup.c
