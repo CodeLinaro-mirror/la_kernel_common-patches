@@ -1352,7 +1352,7 @@ diff --git a/net/core/sock.c b/net/core/sock.c
  
  #include <net/tcp.h>
  #include <net/busy_poll.h>
-@@ -3579,9 +3580,19 @@ void sock_def_readable(struct sock *sk)
+@@ -3560,9 +3561,19 @@ void sock_def_readable(struct sock *sk)
  
  	rcu_read_lock();
  	wq = rcu_dereference(sk->sk_wq);
