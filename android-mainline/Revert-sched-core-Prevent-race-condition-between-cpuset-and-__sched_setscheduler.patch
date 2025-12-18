@@ -411,8 +411,8 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  		if (READ_ONCE(p->on_rq) && ttwu_runnable(p, wake_flags))
  			break;
  
-+	if (READ_ONCE(p->__state) & TASK_UNINTERRUPTIBLE)
-+		trace_sched_blocked_reason(p);
++		if (READ_ONCE(p->__state) & TASK_UNINTERRUPTIBLE)
++			trace_sched_blocked_reason(p);
 +
  		/*
  		 * Ensure we load p->on_cpu _after_ p->on_rq, otherwise it would be
