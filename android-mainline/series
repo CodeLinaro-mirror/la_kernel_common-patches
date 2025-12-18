@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 7d767a9528f6 Linux v6.16-6809-g7d767a9528f6
-# Matches android-mainline a2bd81eede2f ("Revert "ANDROID: ipi: Add function to return nr_ipi and ipi_desc"")
+# Applies onto upstream 63eb28bb1402 Linux v6.16-7175-g63eb28bb1402
+# Matches android-mainline ad6c10498879 ("Merge 63eb28bb1402 ("Merge tag 'for-linus' of git://git.kernel.org/pub/scm/virt/kvm/kvm") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch

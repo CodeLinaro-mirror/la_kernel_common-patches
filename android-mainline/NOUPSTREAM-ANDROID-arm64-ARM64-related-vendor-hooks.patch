@@ -108,7 +108,7 @@ diff --git a/arch/arm64/kernel/smp.c b/arch/arm64/kernel/smp.c
  
  /*
   * as from 2.5, kernels no longer have an init_tasks structure
-@@ -974,6 +976,7 @@ static void do_handle_IPI(int ipinr)
+@@ -977,6 +979,7 @@ static void do_handle_IPI(int ipinr)
  			ipi_cpu_crash_stop(cpu, get_irq_regs());
  			unreachable();
  		} else {
