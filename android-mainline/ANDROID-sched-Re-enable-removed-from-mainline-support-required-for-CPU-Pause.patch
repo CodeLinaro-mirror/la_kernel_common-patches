@@ -27,7 +27,7 @@ Signed-off-by: Ashay Jaiswal <quic_ashayj@quicinc.com>
 diff --git a/include/linux/sched.h b/include/linux/sched.h
 --- a/include/linux/sched.h
 +++ b/include/linux/sched.h
-@@ -339,6 +339,7 @@ extern int __must_check io_schedule_prepare(void);
+@@ -340,6 +340,7 @@ extern int __must_check io_schedule_prepare(void);
  extern void io_schedule_finish(int token);
  extern long io_schedule_timeout(long timeout);
  extern void io_schedule(void);

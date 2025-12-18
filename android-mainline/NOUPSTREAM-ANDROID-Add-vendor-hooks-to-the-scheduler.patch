@@ -83,7 +83,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  drivers/android/vendor_hooks.c     |   3 +
  drivers/base/arch_topology.c       |   5 +
  drivers/cpufreq/cpufreq.c          |   8 +
- include/linux/sched.h              |   3 +
+ include/linux/sched.h              |   4 +
  include/trace/hooks/sched.h        | 343 +++++++++++++++++++++++++++++
  include/trace/hooks/vendor_hooks.h |   9 +
  init/init_task.c                   |   2 +
@@ -100,7 +100,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  kernel/sched/vendor_hooks.c        |  92 ++++++++
  kernel/sched/wait.c                |   6 +-
  net/core/sock.c                    |  13 +-
- 20 files changed, 660 insertions(+), 12 deletions(-)
+ 20 files changed, 661 insertions(+), 12 deletions(-)
  create mode 100644 include/trace/hooks/sched.h
  create mode 100644 kernel/sched/vendor_hooks.c
 
@@ -173,15 +173,23 @@ diff --git a/drivers/cpufreq/cpufreq.c b/drivers/cpufreq/cpufreq.c
 diff --git a/include/linux/sched.h b/include/linux/sched.h
 --- a/include/linux/sched.h
 +++ b/include/linux/sched.h
-@@ -47,6 +47,7 @@
- #include <linux/rv.h>
+@@ -48,6 +48,7 @@
  #include <linux/uidgid_types.h>
  #include <linux/tracepoint-defs.h>
+ #include <linux/unwind_deferred_types.h>
 +#include <linux/android_vendor.h>
  #include <asm/kmap_size.h>
  
  /* task_struct member predeclarations (sorted alphabetically): */
-@@ -1622,6 +1623,8 @@ struct task_struct {
+@@ -341,6 +342,7 @@ extern void io_schedule_finish(int token);
+ extern long io_schedule_timeout(long timeout);
+ extern void io_schedule(void);
+ extern int select_fallback_rq(int cpu, struct task_struct *p);
++extern struct task_struct *pick_task(struct rq *rq);
+ 
+ /* wrapper functions to trace from this header file */
+ DECLARE_TRACEPOINT(sched_set_state_tp);
+@@ -1623,6 +1625,8 @@ struct task_struct {
  	struct callback_head		mce_kill_me;
  	int				mce_count;
  #endif
@@ -576,7 +584,7 @@ diff --git a/init/init_task.c b/init/init_task.c
 diff --git a/kernel/fork.c b/kernel/fork.c
 --- a/kernel/fork.c
 +++ b/kernel/fork.c
-@@ -123,6 +123,8 @@
+@@ -124,6 +124,8 @@
  
  #include <kunit/visibility.h>
  
@@ -585,7 +593,7 @@ diff --git a/kernel/fork.c b/kernel/fork.c
  /*
   * Minimum number of threads to boot the kernel
   */
-@@ -492,6 +494,7 @@ void free_task(struct task_struct *tsk)
+@@ -493,6 +495,7 @@ void free_task(struct task_struct *tsk)
  	release_user_cpus_ptr(tsk);
  	scs_release(tsk);
  
@@ -593,7 +601,7 @@ diff --git a/kernel/fork.c b/kernel/fork.c
  #ifndef CONFIG_THREAD_INFO_IN_TASK
  	/*
  	 * The task is finally done with both the stack and thread_info,
-@@ -958,6 +961,10 @@ static struct task_struct *dup_task_struct(struct task_struct *orig, int node)
+@@ -960,6 +963,10 @@ static struct task_struct *dup_task_struct(struct task_struct *orig, int node)
  	tsk->mm_cid_active = 0;
  	tsk->migrate_from_cpu = -1;
  #endif

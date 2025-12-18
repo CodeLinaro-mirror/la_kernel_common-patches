@@ -196,7 +196,7 @@ diff --git a/init/main.c b/init/main.c
 diff --git a/kernel/fork.c b/kernel/fork.c
 --- a/kernel/fork.c
 +++ b/kernel/fork.c
-@@ -966,7 +966,7 @@ static struct task_struct *dup_task_struct(struct task_struct *orig, int node)
+@@ -968,7 +968,7 @@ static struct task_struct *dup_task_struct(struct task_struct *orig, int node)
  #endif
  	android_init_vendor_data(tsk, 1);
  	android_init_oem_data(tsk, 1);

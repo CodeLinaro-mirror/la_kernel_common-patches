@@ -391,7 +391,7 @@ new file mode 100644
 diff --git a/include/linux/sched.h b/include/linux/sched.h
 --- a/include/linux/sched.h
 +++ b/include/linux/sched.h
-@@ -1109,6 +1109,10 @@ struct task_struct {
+@@ -1110,6 +1110,10 @@ struct task_struct {
  	u64				stimescaled;
  #endif
  	u64				gtime;
@@ -411,9 +411,9 @@ diff --git a/kernel/fork.c b/kernel/fork.c
  #include <linux/pidfs.h>
 +#include <linux/cpufreq_times.h>
  #include <linux/tick.h>
+ #include <linux/unwind_deferred.h>
  
- #include <asm/pgalloc.h>
-@@ -487,6 +488,7 @@ void free_task(struct task_struct *tsk)
+@@ -488,6 +489,7 @@ void free_task(struct task_struct *tsk)
  #ifdef CONFIG_SECCOMP
  	WARN_ON_ONCE(tsk->seccomp.filter);
  #endif
@@ -421,7 +421,7 @@ diff --git a/kernel/fork.c b/kernel/fork.c
  	release_user_cpus_ptr(tsk);
  	scs_release(tsk);
  
-@@ -2014,6 +2016,8 @@ __latent_entropy struct task_struct *copy_process(
+@@ -2016,6 +2018,8 @@ __latent_entropy struct task_struct *copy_process(
  	if (args->io_thread)
  		p->flags |= PF_IO_WORKER;
  
@@ -430,7 +430,7 @@ diff --git a/kernel/fork.c b/kernel/fork.c
  	if (args->name)
  		strscpy_pad(p->comm, args->name, sizeof(p->comm));
  
-@@ -2602,6 +2606,8 @@ pid_t kernel_clone(struct kernel_clone_args *args)
+@@ -2606,6 +2610,8 @@ pid_t kernel_clone(struct kernel_clone_args *args)
  	if (IS_ERR(p))
  		return PTR_ERR(p);
  
