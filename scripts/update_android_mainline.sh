@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright 2021 Google LLC
 
-#set -x # Uncomment to enable debugging
+# set -x # Uncomment to enable debugging
 set -e
 
 trap "tput smam; exit 1" SIGINT SIGTERM
@@ -171,16 +171,20 @@ function rebase_no_fail
 
     git rebase ${interactive} ${base_commit} && true
     while [[ -f ${DOTGIT}/REBASE_HEAD ]]; do
-        print_blue "\nHere is the relevant diff ${aosp_commit_msg}:\n"
-        local files=($(git --no-pager diff --name-only --diff-filter=U))
-        for f in ${files[*]}; do
-            print_blue "${f}:\n"
-            git --no-pager diff ${aosp_commit} -- ${f}
-        done
+        local CHOICE=""
 
-        print_red "\nRebase needs attention\n"
-        print_blue "Either use another shell or Ctrl+z this one to fix, then \`fg\` and hit return ${auto_patch_msg}"
-        read CHOICE
+        if ! git diff --exit-code --quiet; then
+            print_blue "\nHere is the relevant diff ${aosp_commit_msg}:\n"
+            local files=($(git --no-pager diff --name-only --diff-filter=U))
+            for f in ${files[*]}; do
+                print_blue "${f}:\n"
+                git --no-pager diff ${aosp_commit} -- ${f}
+            done
+
+            print_red "\nRebase needs attention\n"
+            print_blue "Either use another shell or Ctrl+z this one to fix, then \`fg\` and hit return ${auto_patch_msg}"
+            read CHOICE
+        fi
 
 	if [ "${CHOICE}" == "p" ]; then
 	    patchfile=$(mktemp)
@@ -195,7 +199,7 @@ function rebase_no_fail
         if git rebase --show-current-patch 2>&1 | grep -qi "No rebase in progress"; then
             print_blue "Rebase no longer in progress - assuming the issue was rectified"
         else
-            git rebase --continue && true
+            GIT_EDITOR=true git rebase --continue && true
         fi
     done
     echo
