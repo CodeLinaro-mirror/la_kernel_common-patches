@@ -73,7 +73,7 @@ diff --git a/Documentation/ABI/stable/sysfs-module b/Documentation/ABI/stable/sy
 diff --git a/include/linux/module.h b/include/linux/module.h
 --- a/include/linux/module.h
 +++ b/include/linux/module.h
-@@ -430,6 +430,7 @@ struct module {
+@@ -429,6 +429,7 @@ struct module {
  	struct module_attribute *modinfo_attrs;
  	const char *version;
  	const char *srcversion;
@@ -108,7 +108,7 @@ diff --git a/kernel/module/Kconfig b/kernel/module/Kconfig
 diff --git a/kernel/module/main.c b/kernel/module/main.c
 --- a/kernel/module/main.c
 +++ b/kernel/module/main.c
-@@ -578,6 +578,7 @@ static const struct module_attribute modinfo_##field = {              \
+@@ -606,6 +606,7 @@ static const struct module_attribute modinfo_##field = {              \
  
  MODINFO_ATTR(version);
  MODINFO_ATTR(srcversion);
@@ -116,7 +116,7 @@ diff --git a/kernel/module/main.c b/kernel/module/main.c
  
  static struct {
  	char name[MODULE_NAME_LEN + 1];
-@@ -1028,6 +1029,7 @@ const struct module_attribute *const modinfo_attrs[] = {
+@@ -1056,6 +1057,7 @@ const struct module_attribute *const modinfo_attrs[] = {
  	&module_uevent,
  	&modinfo_version,
  	&modinfo_srcversion,

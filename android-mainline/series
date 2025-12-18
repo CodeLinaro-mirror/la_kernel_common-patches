@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 6fb44438a5e1 Linux v6.16-4336-g6fb44438a5e1
-# Matches android-mainline a912e137e72f ("Merge 6fb44438a5e1 ("Merge tag 'arm64-upstream' of git://git.kernel.org/pub/scm/linux/kernel/git/arm64/linux") into android-mainline")
+# Applies onto upstream 4b290aae788e Linux v6.16-4405-g4b290aae788e
+# Matches android-mainline 357eaf60b4cc ("Merge 4b290aae788e ("Merge tag 'sysctl-6.17-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/sysctl/sysctl") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
