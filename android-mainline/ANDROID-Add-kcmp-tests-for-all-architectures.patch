@@ -1,0 +1,94 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Wake Liu <wakel@google.com>
+Date: Tue, 19 Aug 2025 21:52:04 +0800
+Subject: ANDROID: Add kcmp tests for all architectures
+
+Add the kcmp kselftest to all architectures and to the VTS
+test configuration
+
+Bug: 416599813
+Signed-off-by: Wake Liu <wakel@google.com>
+Change-Id: I52498b66aee85527209366381b0783d9dad6f801
+---
+ BUILD.bazel                                           | 4 ++++
+ tools/testing/selftests/android/vts_config_arm.xml    | 1 +
+ tools/testing/selftests/android/vts_config_arm64.xml  | 1 +
+ tools/testing/selftests/android/vts_config_x86.xml    | 1 +
+ tools/testing/selftests/android/vts_config_x86_64.xml | 1 +
+ 5 files changed, 8 insertions(+)
+
+diff --git a/BUILD.bazel b/BUILD.bazel
+--- a/BUILD.bazel
++++ b/BUILD.bazel
+@@ -2844,6 +2844,7 @@ pkg_filegroup(
+         ":kselftest_futex_futex_wait_uninitialized_heap_x86_64",
+         ":kselftest_futex_futex_wait_wouldblock_x86_64",
+         ":kselftest_futex_futex_wait_x86_64",
++        ":kselftest_kcmp_kcmp_test_x86_64",
+     ],
+     visibility = ["//visibility:private"],
+ )
+@@ -2932,6 +2933,7 @@ pkg_filegroup(
+         ":kselftest_futex_futex_wait_uninitialized_heap_x86",
+         ":kselftest_futex_futex_wait_wouldblock_x86",
+         ":kselftest_futex_futex_wait_x86",
++        ":kselftest_kcmp_kcmp_test_x86",
+     ],
+     visibility = ["//visibility:private"],
+ )
+@@ -3013,6 +3015,7 @@ pkg_filegroup(
+         ":kselftest_futex_futex_wait_timeout_arm",
+         ":kselftest_futex_futex_wait_uninitialized_heap_arm",
+         ":kselftest_futex_futex_wait_wouldblock_arm",
++        ":kselftest_kcmp_kcmp_test_arm",
+     ],
+     visibility = ["//visibility:private"],
+ )
+@@ -3096,6 +3099,7 @@ pkg_filegroup(
+         ":kselftest_futex_futex_wait_timeout_arm64",
+         ":kselftest_futex_futex_wait_uninitialized_heap_arm64",
+         ":kselftest_futex_futex_wait_wouldblock_arm64",
++        ":kselftest_kcmp_kcmp_test_arm64",
+     ],
+     visibility = ["//visibility:private"],
+ )
+diff --git a/tools/testing/selftests/android/vts_config_arm.xml b/tools/testing/selftests/android/vts_config_arm.xml
+--- a/tools/testing/selftests/android/vts_config_arm.xml
++++ b/tools/testing/selftests/android/vts_config_arm.xml
+@@ -37,5 +37,6 @@ SPDX-License-Identifier: GPL-2.0 OR Apache-2.0
+         <option name="test-command-line" key="kselftest_futex_futex_wait_uninitialized_heap" value="cd &ktest_dir;; ./futex_wait_uninitialized_heap" />
+         <option name="test-command-line" key="kselftest_futex_futex_wait_wouldblock" value="cd &ktest_dir;; ./futex_wait_wouldblock" />
+         <option name="test-command-line" key="kselftest_futex_futex_wait" value="cd &ktest_dir;; ./futex_wait" />
++        <option name="test-command-line" key="kselftest_kcmp_kcmp_test" value="cd &ktest_dir;; ./kselftest_kcmp_kcmp_test" />
+     </test>
+ </configuration>
+diff --git a/tools/testing/selftests/android/vts_config_arm64.xml b/tools/testing/selftests/android/vts_config_arm64.xml
+--- a/tools/testing/selftests/android/vts_config_arm64.xml
++++ b/tools/testing/selftests/android/vts_config_arm64.xml
+@@ -37,5 +37,6 @@ SPDX-License-Identifier: GPL-2.0 OR Apache-2.0
+         <option name="test-command-line" key="kselftest_futex_futex_wait_uninitialized_heap" value="cd &ktest_dir;; ./futex_wait_uninitialized_heap" />
+         <option name="test-command-line" key="kselftest_futex_futex_wait_wouldblock" value="cd &ktest_dir;; ./futex_wait_wouldblock" />
+         <option name="test-command-line" key="kselftest_futex_futex_wait" value="cd &ktest_dir;; ./futex_wait" />
++        <option name="test-command-line" key="kselftest_kcmp_kcmp_test" value="cd &ktest_dir;; ./kselftest_kcmp_kcmp_test" />
+     </test>
+ </configuration>
+diff --git a/tools/testing/selftests/android/vts_config_x86.xml b/tools/testing/selftests/android/vts_config_x86.xml
+--- a/tools/testing/selftests/android/vts_config_x86.xml
++++ b/tools/testing/selftests/android/vts_config_x86.xml
+@@ -37,5 +37,6 @@ SPDX-License-Identifier: GPL-2.0 OR Apache-2.0
+         <option name="test-command-line" key="kselftest_futex_futex_wait_uninitialized_heap" value="cd &ktest_dir;; ./futex_wait_uninitialized_heap" />
+         <option name="test-command-line" key="kselftest_futex_futex_wait_wouldblock" value="cd &ktest_dir;; ./futex_wait_wouldblock" />
+         <option name="test-command-line" key="kselftest_futex_futex_wait" value="cd &ktest_dir;; ./futex_wait" />
++        <option name="test-command-line" key="kselftest_kcmp_kcmp_test" value="cd &ktest_dir;; ./kselftest_kcmp_kcmp_test" />
+     </test>
+ </configuration>
+diff --git a/tools/testing/selftests/android/vts_config_x86_64.xml b/tools/testing/selftests/android/vts_config_x86_64.xml
+--- a/tools/testing/selftests/android/vts_config_x86_64.xml
++++ b/tools/testing/selftests/android/vts_config_x86_64.xml
+@@ -37,5 +37,6 @@ SPDX-License-Identifier: GPL-2.0 OR Apache-2.0
+         <option name="test-command-line" key="kselftest_futex_futex_wait_uninitialized_heap" value="cd &ktest_dir;; ./futex_wait_uninitialized_heap" />
+         <option name="test-command-line" key="kselftest_futex_futex_wait_wouldblock" value="cd &ktest_dir;; ./futex_wait_wouldblock" />
+         <option name="test-command-line" key="kselftest_futex_futex_wait" value="cd &ktest_dir;; ./futex_wait" />
++        <option name="test-command-line" key="kselftest_kcmp_kcmp_test" value="cd &ktest_dir;; ./kselftest_kcmp_kcmp_test" />
+     </test>
+ </configuration>

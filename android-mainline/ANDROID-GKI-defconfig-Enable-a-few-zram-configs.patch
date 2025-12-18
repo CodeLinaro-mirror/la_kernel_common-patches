@@ -1,0 +1,47 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: David Stevens <stevensd@google.com>
+Date: Wed, 6 Aug 2025 12:17:19 +0900
+Subject: ANDROID: GKI: defconfig: Enable a few zram configs
+
+Enable CONFIG_ZRAM_WRITEBACK, CONFIG_ZRAM_MULTI_COMP (i.e.
+recompression), and CONFIG_ZRAM_BACKEND_ZSTD. Enabling these allows the
+new mmd system component to manage writeback and recompression when
+configured to do so, without the need of providing zram as a vendor
+module.
+
+Bug: 404275001
+Change-Id: I6ae1fa9768408b1b9782747c98ba02b9c0f7db3e
+Signed-off-by: David Stevens <stevensd@google.com>
+---
+ arch/arm64/configs/gki_defconfig | 3 +++
+ arch/x86/configs/gki_defconfig   | 3 +++
+ 2 files changed, 6 insertions(+)
+
+diff --git a/arch/arm64/configs/gki_defconfig b/arch/arm64/configs/gki_defconfig
+--- a/arch/arm64/configs/gki_defconfig
++++ b/arch/arm64/configs/gki_defconfig
+@@ -318,7 +318,10 @@ CONFIG_ARM_SCPI_PROTOCOL=y
+ CONFIG_GNSS=m
+ CONFIG_ZRAM=m
+ CONFIG_ZRAM_BACKEND_LZ4=y
++CONFIG_ZRAM_BACKEND_ZSTD=y
+ CONFIG_ZRAM_BACKEND_LZO=y
++CONFIG_ZRAM_WRITEBACK=y
++CONFIG_ZRAM_MULTI_COMP=y
+ CONFIG_BLK_DEV_LOOP=y
+ CONFIG_BLK_DEV_LOOP_MIN_COUNT=16
+ CONFIG_BLK_DEV_RAM=y
+diff --git a/arch/x86/configs/gki_defconfig b/arch/x86/configs/gki_defconfig
+--- a/arch/x86/configs/gki_defconfig
++++ b/arch/x86/configs/gki_defconfig
+@@ -307,7 +307,10 @@ CONFIG_GNSS=m
+ CONFIG_OF=y
+ CONFIG_ZRAM=m
+ CONFIG_ZRAM_BACKEND_LZ4=y
++CONFIG_ZRAM_BACKEND_ZSTD=y
+ CONFIG_ZRAM_BACKEND_LZO=y
++CONFIG_ZRAM_WRITEBACK=y
++CONFIG_ZRAM_MULTI_COMP=y
+ CONFIG_BLK_DEV_LOOP=y
+ CONFIG_BLK_DEV_LOOP_MIN_COUNT=16
+ CONFIG_BLK_DEV_RAM=y

@@ -1,0 +1,49 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Frederick Mayle <fmayle@google.com>
+Date: Tue, 26 Aug 2025 14:47:02 -0700
+Subject: ANDROID: fix crashdump_defconfig menuconfig
+
+aarch64 was hitting the following error, CONFIG_VMAP_STACK appears to be
+forced on for arm64 now:
+
+    ERROR: CONFIG_VMAP_STACK: actual 'y', expected '' from common/arch/arm64/configs/crashdump_defconfig
+
+Similarly, x86_64 seems to require CONFIG_SPARSEMEM_VMEMMAP, probably
+because of `ARCH_SELECT_MEMORY_MODEL=y` (on by default):
+
+    ERROR: CONFIG_SPARSEMEM_VMEMMAP: actual 'y', expected '' from common/arch/x86/configs/crashdump_defconfig
+
+Bug: 436349788
+Test: build
+Change-Id: I7c0617990c5e398d4568b724fdee5b460ca92228
+Signed-off-by: Frederick Mayle <fmayle@google.com>
+---
+ arch/arm64/configs/crashdump_defconfig | 2 --
+ arch/x86/configs/crashdump_defconfig   | 1 -
+ 2 files changed, 3 deletions(-)
+
+diff --git a/arch/arm64/configs/crashdump_defconfig b/arch/arm64/configs/crashdump_defconfig
+--- a/arch/arm64/configs/crashdump_defconfig
++++ b/arch/arm64/configs/crashdump_defconfig
+@@ -24,10 +24,8 @@ CONFIG_NR_CPUS=2
+ # CONFIG_ARM64_TAGGED_ADDR_ABI is not set
+ # CONFIG_ARM64_SVE is not set
+ # CONFIG_EFI is not set
+-CONFIG_JUMP_LABEL=y
+ # CONFIG_SECCOMP is not set
+ # CONFIG_STACKPROTECTOR is not set
+-# CONFIG_VMAP_STACK is not set
+ # CONFIG_MQ_IOSCHED_DEADLINE is not set
+ # CONFIG_MQ_IOSCHED_KYBER is not set
+ # CONFIG_CORE_DUMP_DEFAULT_ELF_HEADERS is not set
+diff --git a/arch/x86/configs/crashdump_defconfig b/arch/x86/configs/crashdump_defconfig
+--- a/arch/x86/configs/crashdump_defconfig
++++ b/arch/x86/configs/crashdump_defconfig
+@@ -42,7 +42,6 @@ CONFIG_JUMP_LABEL=y
+ # CONFIG_SWAP is not set
+ # CONFIG_SLAB_MERGE_DEFAULT is not set
+ # CONFIG_COMPAT_BRK is not set
+-# CONFIG_SPARSEMEM_VMEMMAP is not set
+ # CONFIG_COMPACTION is not set
+ CONFIG_PCI=y
+ CONFIG_PCI_ENDPOINT=y

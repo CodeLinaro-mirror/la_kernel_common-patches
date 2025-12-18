@@ -1,0 +1,45 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: "Isaac J. Manjarres" <isaacmanjarres@google.com>
+Date: Tue, 26 Aug 2025 14:43:31 -0700
+Subject: ANDROID: GKI: Enable 32-bit userspace x_tables support
+
+Upstream commit bde7170a04d6 ("netfilter: xtables: disable 32bit compat
+interface by default") silently disabled
+CONFIG_NETFILTER_XTABLES_COMPAT, dropping support for x_tables from
+32-bit operating systems.
+
+The GKI kernel is used by devices that still run a 32-bit OS, so enable
+that config again.
+
+Bug: 437140699
+Change-Id: Ifa4db2af156284c87e7b38106cfad6c898285145
+[isaacmanjarres: resolved merge conflicts when porting forward
+from android15-6.6.]
+Signed-off-by: Isaac J. Manjarres <isaacmanjarres@google.com>
+---
+ arch/arm64/configs/gki_defconfig | 1 +
+ arch/x86/configs/gki_defconfig   | 1 +
+ 2 files changed, 2 insertions(+)
+
+diff --git a/arch/arm64/configs/gki_defconfig b/arch/arm64/configs/gki_defconfig
+--- a/arch/arm64/configs/gki_defconfig
++++ b/arch/arm64/configs/gki_defconfig
+@@ -175,6 +175,7 @@ CONFIG_NF_CONNTRACK_PPTP=y
+ CONFIG_NF_CONNTRACK_SANE=y
+ CONFIG_NF_CONNTRACK_TFTP=y
+ CONFIG_NF_CT_NETLINK=y
++CONFIG_NETFILTER_XTABLES_COMPAT=y
+ CONFIG_NETFILTER_XTABLES_LEGACY=y
+ CONFIG_NETFILTER_XT_TARGET_CLASSIFY=y
+ CONFIG_NETFILTER_XT_TARGET_CONNMARK=y
+diff --git a/arch/x86/configs/gki_defconfig b/arch/x86/configs/gki_defconfig
+--- a/arch/x86/configs/gki_defconfig
++++ b/arch/x86/configs/gki_defconfig
+@@ -171,6 +171,7 @@ CONFIG_NF_CONNTRACK_PPTP=y
+ CONFIG_NF_CONNTRACK_SANE=y
+ CONFIG_NF_CONNTRACK_TFTP=y
+ CONFIG_NF_CT_NETLINK=y
++CONFIG_NETFILTER_XTABLES_COMPAT=y
+ CONFIG_NETFILTER_XTABLES_LEGACY=y
+ CONFIG_NETFILTER_XT_TARGET_CLASSIFY=y
+ CONFIG_NETFILTER_XT_TARGET_CONNMARK=y

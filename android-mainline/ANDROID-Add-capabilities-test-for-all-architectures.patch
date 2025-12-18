@@ -1,0 +1,102 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Wake Liu <wakel@google.com>
+Date: Tue, 19 Aug 2025 17:23:36 +0800
+Subject: ANDROID: Add capabilities test for all architectures
+
+Add the capabilities kselftest to all architectures and to the VTS
+test configuration.
+
+Bug: 416599813
+Signed-off-by: Wake Liu <wakel@google.com>
+Change-Id: I0b307774da7aac479eda909f8f8cd626ea8c6a3b
+---
+ BUILD.bazel                                           | 8 ++++++++
+ tools/testing/selftests/android/vts_config_arm.xml    | 2 ++
+ tools/testing/selftests/android/vts_config_arm64.xml  | 2 ++
+ tools/testing/selftests/android/vts_config_x86.xml    | 2 ++
+ tools/testing/selftests/android/vts_config_x86_64.xml | 2 ++
+ 5 files changed, 16 insertions(+)
+
+diff --git a/BUILD.bazel b/BUILD.bazel
+--- a/BUILD.bazel
++++ b/BUILD.bazel
+@@ -2833,6 +2833,8 @@ pkg_filegroup(
+     name = "vts_kselftest_tests_x86_64",
+     srcs = [
+         ":kselftest_binderfs_binderfs_test_x86_64",
++        ":kselftest_capabilities_test_execve_x86_64",
++        ":kselftest_capabilities_validate_cap_x86_64",
+     ],
+     visibility = ["//visibility:private"],
+ )
+@@ -2910,6 +2912,8 @@ pkg_filegroup(
+     name = "vts_kselftest_tests_x86",
+     srcs = [
+         ":kselftest_binderfs_binderfs_test_x86",
++        ":kselftest_capabilities_test_execve_x86",
++        ":kselftest_capabilities_validate_cap_x86",
+     ],
+     visibility = ["//visibility:private"],
+ )
+@@ -2980,6 +2984,8 @@ pkg_filegroup(
+     name = "vts_kselftest_tests_arm",
+     srcs = [
+         ":kselftest_binderfs_binderfs_test_arm",
++        ":kselftest_capabilities_test_execve_arm",
++        ":kselftest_capabilities_validate_cap_arm",
+     ],
+     visibility = ["//visibility:private"],
+ )
+@@ -3052,6 +3058,8 @@ pkg_filegroup(
+     name = "vts_kselftest_tests_arm64",
+     srcs = [
+         ":kselftest_binderfs_binderfs_test_arm64",
++        ":kselftest_capabilities_test_execve_arm64",
++        ":kselftest_capabilities_validate_cap_arm64",
+     ],
+     visibility = ["//visibility:private"],
+ )
+diff --git a/tools/testing/selftests/android/vts_config_arm.xml b/tools/testing/selftests/android/vts_config_arm.xml
+--- a/tools/testing/selftests/android/vts_config_arm.xml
++++ b/tools/testing/selftests/android/vts_config_arm.xml
+@@ -26,5 +26,7 @@ SPDX-License-Identifier: GPL-2.0 OR Apache-2.0
+         <option name="skip-binary-check" value="true" />
+         <option name="ktap-result-parser-resolution" value="INDIVIDUAL_LEAVES" />
+         <option name="test-command-line" key="kselftest_binderfs_binderfs_test" value="cd &ktest_dir;; ./kselftest_binderfs_binderfs_test" />
++        <option name="test-command-line" key="kselftest_capabilities_test_execve" value="cd &ktest_dir;; ./kselftest_capabilities_test_execve" />
++        <option name="test-command-line" key="kselftest_capabilities_validate_cap" value="cd &ktest_dir;; ./validate_cap 1 1 0 0" />
+     </test>
+ </configuration>
+diff --git a/tools/testing/selftests/android/vts_config_arm64.xml b/tools/testing/selftests/android/vts_config_arm64.xml
+--- a/tools/testing/selftests/android/vts_config_arm64.xml
++++ b/tools/testing/selftests/android/vts_config_arm64.xml
+@@ -26,5 +26,7 @@ SPDX-License-Identifier: GPL-2.0 OR Apache-2.0
+         <option name="skip-binary-check" value="true" />
+         <option name="ktap-result-parser-resolution" value="INDIVIDUAL_LEAVES" />
+         <option name="test-command-line" key="kselftest_binderfs_binderfs_test" value="cd &ktest_dir;; ./kselftest_binderfs_binderfs_test" />
++        <option name="test-command-line" key="kselftest_capabilities_test_execve" value="cd &ktest_dir;; ./kselftest_capabilities_test_execve" />
++        <option name="test-command-line" key="kselftest_capabilities_validate_cap" value="cd &ktest_dir;; ./validate_cap 1 1 0 0" />
+     </test>
+ </configuration>
+diff --git a/tools/testing/selftests/android/vts_config_x86.xml b/tools/testing/selftests/android/vts_config_x86.xml
+--- a/tools/testing/selftests/android/vts_config_x86.xml
++++ b/tools/testing/selftests/android/vts_config_x86.xml
+@@ -26,5 +26,7 @@ SPDX-License-Identifier: GPL-2.0 OR Apache-2.0
+         <option name="skip-binary-check" value="true" />
+         <option name="ktap-result-parser-resolution" value="INDIVIDUAL_LEAVES" />
+         <option name="test-command-line" key="kselftest_binderfs_binderfs_test" value="cd &ktest_dir;; ./kselftest_binderfs_binderfs_test" />
++        <option name="test-command-line" key="kselftest_capabilities_test_execve" value="cd &ktest_dir;; ./kselftest_capabilities_test_execve" />
++        <option name="test-command-line" key="kselftest_capabilities_validate_cap" value="cd &ktest_dir;; ./validate_cap 1 1 0 0" />
+     </test>
+ </configuration>
+diff --git a/tools/testing/selftests/android/vts_config_x86_64.xml b/tools/testing/selftests/android/vts_config_x86_64.xml
+--- a/tools/testing/selftests/android/vts_config_x86_64.xml
++++ b/tools/testing/selftests/android/vts_config_x86_64.xml
+@@ -26,5 +26,7 @@ SPDX-License-Identifier: GPL-2.0 OR Apache-2.0
+         <option name="skip-binary-check" value="true" />
+         <option name="ktap-result-parser-resolution" value="INDIVIDUAL_LEAVES" />
+         <option name="test-command-line" key="kselftest_binderfs_binderfs_test" value="cd &ktest_dir;; ./kselftest_binderfs_binderfs_test" />
++        <option name="test-command-line" key="kselftest_capabilities_test_execve" value="cd &ktest_dir;; ./kselftest_capabilities_test_execve" />
++        <option name="test-command-line" key="kselftest_capabilities_validate_cap" value="cd &ktest_dir;; ./validate_cap 1 1 0 0" />
+     </test>
+ </configuration>
