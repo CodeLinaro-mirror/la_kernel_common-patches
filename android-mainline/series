@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 4ff261e725d7 Linux v6.16-6790-g4ff261e725d7
-# Matches android-mainline 3e977a9bed4b ("Revert "ANDROID: sched: Re-apply patch to export a few scheduler symbols for vendor modules"")
+# Applies onto upstream 2be6a7503d32 Linux v6.16-6802-g2be6a7503d32
+# Matches android-mainline 380603d5f29a ("Merge 2be6a7503d32 ("Merge tag 'trace-unused-v6.17' of git://git.kernel.org/pub/scm/linux/kernel/git/trace/linux-trace") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch

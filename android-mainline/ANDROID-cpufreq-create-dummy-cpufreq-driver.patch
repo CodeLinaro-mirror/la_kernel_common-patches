@@ -66,7 +66,7 @@ diff --git a/drivers/cpufreq/Makefile b/drivers/cpufreq/Makefile
 +
  # Traces
  CFLAGS_amd-pstate-trace.o               := -I$(src)
- amd_pstate-y				:= amd-pstate.o amd-pstate-trace.o
+ CFLAGS_powernv-cpufreq.o                := -I$(src)
 diff --git a/drivers/cpufreq/dummy-cpufreq.c b/drivers/cpufreq/dummy-cpufreq.c
 new file mode 100644
 --- /dev/null
