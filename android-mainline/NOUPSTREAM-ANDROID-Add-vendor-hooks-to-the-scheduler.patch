@@ -1110,7 +1110,7 @@ diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
  
  #ifdef CONFIG_UCLAMP_TASK
  /*
-@@ -2229,6 +2233,8 @@ static __always_inline bool static_branch_##name(struct static_key *key) \
+@@ -2227,6 +2231,8 @@ static __always_inline bool static_branch_##name(struct static_key *key) \
  #undef SCHED_FEAT
  
  extern struct static_key sched_feat_keys[__SCHED_FEAT_NR];
@@ -1119,7 +1119,7 @@ diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
  #define sched_feat(x) (static_branch_##x(&sched_feat_keys[__SCHED_FEAT_##x]))
  
  #else /* !CONFIG_JUMP_LABEL: */
-@@ -2624,6 +2630,7 @@ static inline struct task_struct *get_push_task(struct rq *rq)
+@@ -2622,6 +2628,7 @@ static inline struct task_struct *get_push_task(struct rq *rq)
  
  extern int push_cpu_stop(void *arg);
  
@@ -1127,7 +1127,7 @@ diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
  #ifdef CONFIG_CPU_IDLE
  
  static inline void idle_set_state(struct rq *rq,
-@@ -3890,4 +3897,5 @@ void sched_enq_and_set_task(struct sched_enq_and_set_ctx *ctx);
+@@ -3888,4 +3895,5 @@ void sched_enq_and_set_task(struct sched_enq_and_set_ctx *ctx);
  
  #include "ext.h"
  

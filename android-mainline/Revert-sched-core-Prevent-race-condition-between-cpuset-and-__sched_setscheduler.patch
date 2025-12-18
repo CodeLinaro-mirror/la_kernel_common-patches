@@ -334,7 +334,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  	if (dest_cpu >= nr_cpu_ids) {
  		ret = -EINVAL;
  		goto out;
-@@ -3367,11 +3427,13 @@ void set_task_cpu(struct task_struct *p, unsigned int new_cpu)
+@@ -3367,10 +3427,12 @@ void set_task_cpu(struct task_struct *p, unsigned int new_cpu)
  		rseq_migrate(p);
  		sched_mm_cid_migrate_from(p);
  		perf_event_task_migrate(p);
@@ -343,11 +343,10 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  	__set_task_cpu(p, new_cpu);
  }
- #endif /* CONFIG_SMP */
 +EXPORT_SYMBOL_GPL(set_task_cpu);
+ #endif /* CONFIG_SMP */
  
  #ifdef CONFIG_NUMA_BALANCING
- static void __migrate_swap_task(struct task_struct *p, int cpu)
 @@ -3524,12 +3586,16 @@ EXPORT_SYMBOL_GPL(kick_process);
   * select_task_rq() below may allow selection of !active CPUs in order
   * to satisfy the above rules.
