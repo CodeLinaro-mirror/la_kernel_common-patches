@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 0bd0a41a5120 Linux v6.16-10828-g0bd0a41a5120
-# Matches android-mainline 8fceedc18613 ("Revert "PCI: dwc: Switch to msi_create_parent_irq_domain()"")
+# Applies onto upstream 352af6a011d5 Linux v6.16-11322-g352af6a011d5
+# Matches android-mainline 526a01f5e6e5 ("Merge 352af6a011d5 ("Merge tag 'rust-6.17' of git://git.kernel.org/pub/scm/linux/kernel/git/ojeda/linux") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch

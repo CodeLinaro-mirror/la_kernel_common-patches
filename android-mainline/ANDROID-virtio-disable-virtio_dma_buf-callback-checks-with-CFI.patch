@@ -37,7 +37,7 @@ diff --git a/drivers/virtio/virtio_dma_buf.c b/drivers/virtio/virtio_dma_buf.c
  	return dma_buf_export(exp_info);
  }
  EXPORT_SYMBOL(virtio_dma_buf_export);
-@@ -60,6 +63,9 @@ EXPORT_SYMBOL(virtio_dma_buf_attach);
+@@ -62,6 +65,9 @@ EXPORT_SYMBOL(virtio_dma_buf_attach);
   */
  bool is_virtio_dma_buf(struct dma_buf *dma_buf)
  {
