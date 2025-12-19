@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 2b38afce25c4 Linux gpio-updates-for-v6.17-rc1-part2-331-g2b38afce25c4
-# Matches android-mainline 66dc2acdf3f6 ("Merge 2b38afce25c4 ("Merge tag 'turbostat-2025.09.09' of git://git.kernel.org/pub/scm/linux/kernel/git/lenb/linux") into android-mainline")
+# Applies onto upstream 8f5ae30d69d7 Linux v6.17-rc1
+# Matches android-mainline 5da33478e5b1 ("Merge tag 'v6.17-rc1' into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
