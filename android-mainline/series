@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 0227b49b5027 Linux gpio-updates-for-v6.17-rc1-part2-230-g0227b49b5027
-# Matches android-mainline cda71f9de474 ("Merge 0227b49b5027 ("Merge tag 'gpio-updates-for-v6.17-rc1-part2' of git://git.kernel.org/pub/scm/linux/kernel/git/brgl/linux") into android-mainline")
+# Matches android-mainline 57f73eb95d1d ("ANDROID: Fix error message for debug builds")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
