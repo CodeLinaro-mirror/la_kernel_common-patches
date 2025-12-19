@@ -74,7 +74,7 @@ diff --git a/include/linux/profile.h b/include/linux/profile.h
 diff --git a/kernel/exit.c b/kernel/exit.c
 --- a/kernel/exit.c
 +++ b/kernel/exit.c
-@@ -902,6 +902,7 @@ void __noreturn do_exit(long code)
+@@ -897,6 +897,7 @@ void __noreturn do_exit(long code)
  	WARN_ON(irqs_disabled());
  	WARN_ON(tsk->plug);
  
