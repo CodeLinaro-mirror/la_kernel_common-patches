@@ -31,7 +31,7 @@ diff --git a/drivers/block/loop.c b/drivers/block/loop.c
  	struct block_device *lo_device;
  
  	gfp_t		old_gfp_mask;
-@@ -168,14 +167,29 @@ static loff_t get_loop_size(struct loop_device *lo, struct file *file)
+@@ -172,14 +171,29 @@ static loff_t lo_calculate_size(struct loop_device *lo, struct file *file)
   * of backing device, and the logical block size of loop is bigger than that of
   * the backing device.
   */
@@ -65,7 +65,7 @@ diff --git a/drivers/block/loop.c b/drivers/block/loop.c
  	return true;
  }
  
-@@ -443,28 +457,6 @@ static void loop_reread_partitions(struct loop_device *lo)
+@@ -447,28 +461,6 @@ static void loop_reread_partitions(struct loop_device *lo)
  			__func__, lo->lo_number, lo->lo_file_name, rc);
  }
  
@@ -94,7 +94,7 @@ diff --git a/drivers/block/loop.c b/drivers/block/loop.c
  static inline int is_loop_device(struct file *file)
  {
  	struct inode *i = file->f_mapping->host;
-@@ -505,7 +497,6 @@ static void loop_assign_backing_file(struct loop_device *lo, struct file *file)
+@@ -509,7 +501,6 @@ static void loop_assign_backing_file(struct loop_device *lo, struct file *file)
  			lo->old_gfp_mask & ~(__GFP_IO | __GFP_FS));
  	if (lo->lo_backing_file->f_flags & O_DIRECT)
  		lo->lo_flags |= LO_FLAGS_DIRECT_IO;
@@ -102,7 +102,7 @@ diff --git a/drivers/block/loop.c b/drivers/block/loop.c
  }
  
  static int loop_check_backing_file(struct file *file)
-@@ -926,11 +917,12 @@ loop_set_status_from_info(struct loop_device *lo,
+@@ -930,11 +921,12 @@ loop_set_status_from_info(struct loop_device *lo,
  	return 0;
  }
  
@@ -119,7 +119,7 @@ diff --git a/drivers/block/loop.c b/drivers/block/loop.c
  	return SECTOR_SIZE;
  }
  
-@@ -948,7 +940,7 @@ static void loop_update_limits(struct loop_device *lo, struct queue_limits *lim,
+@@ -952,7 +944,7 @@ static void loop_update_limits(struct loop_device *lo, struct queue_limits *lim,
  		backing_bdev = inode->i_sb->s_bdev;
  
  	if (!bsize)

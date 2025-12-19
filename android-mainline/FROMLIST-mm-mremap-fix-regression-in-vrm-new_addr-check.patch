@@ -33,7 +33,7 @@ Signed-off-by: Carlos Llamas <cmllamas@google.com>
 diff --git a/mm/mremap.c b/mm/mremap.c
 --- a/mm/mremap.c
 +++ b/mm/mremap.c
-@@ -1767,15 +1767,18 @@ static unsigned long check_mremap_params(struct vma_remap_struct *vrm)
+@@ -1774,15 +1774,18 @@ static unsigned long check_mremap_params(struct vma_remap_struct *vrm)
  	if (!vrm->new_len)
  		return -EINVAL;
  
