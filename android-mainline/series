@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 1b237f190eb3 Linux v6.17-rc3
-# Matches android-mainline 20e8211d8f5a ("Merge tag 'v6.17-rc3' into android-mainline")
+# Matches android-mainline 8430fa391088 ("Revert "FROMLIST: drm/xe: replace basename() with portable strrchr()"")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -43,7 +43,6 @@ FROMLIST-selftests-futex-Order-calls-in-futex_requeue.patch
 FROMLIST-setlocalversion-use-objtree-include-config-auto.conf.patch
 FROMLIST-of-irq-Export-of_irq_count-for-modules.patch
 FROMGIT-soc-qcom-mdt_loader-Deal-with-zero-e_shentsize.patch
-FROMLIST-drm-xe-replace-basename-with-portable-strrchr.patch
 FROMLIST-mm-mremap-fix-regression-in-vrm-new_addr-check.patch
 FROMGIT-arm64-uapi-Provide-correct-__BITS_PER_LONG-for-the-compat-vDSO.patch
 _____ANNOTATION-binder-changes_____.patch
