@@ -16,15 +16,15 @@ Signed-off-by: Matthias Maennich <maennich@google.com>
 Signed-off-by: Lee Jones <lee.jones@linaro.org>
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
- README.md | 162 ++++++++++++++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 162 insertions(+)
+ README.md | 183 ++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 183 insertions(+)
  create mode 100644 README.md
 
 diff --git a/README.md b/README.md
 new file mode 100644
 --- /dev/null
 +++ b/README.md
-@@ -0,0 +1,162 @@
+@@ -0,0 +1,183 @@
 +# How do I submit patches to Android Common Kernels
 +
 +1. BEST: Make all of your changes to upstream Linux. If appropriate, backport to the stable releases.
@@ -187,3 +187,24 @@ new file mode 100644
 +    - tag the patch subject with `ANDROID:`
 +    - add a `Bug:` tag with the Android bug (required for android-specific features)
 +
++## Requirements for revert patches:
++
++- Add a reason for the revert
++- Do not delete or modify the revert information that is generated when using
++`git revert`
++- If modifications have been made after creating the revert, include a list of
++these in the commit message
++- Example:
++```
++        Revert "ANDROID: fix android-specific bug in foobar.c"
++
++        This reverts commit a57a7913f53e34c8a8d905444b126b3316146e69.
++
++        Reason for revert: Breaks a lot of internal tests
++
++        Additional modifications: Resolved merge conflicts
++
++        Bug: 135791357
++        Change-Id: I4caaaa566ea080fa148c5e768bb1a0b6f7201c01
++        Signed-off-by: Joe Smith <joe.smith@foo.org>
++```
