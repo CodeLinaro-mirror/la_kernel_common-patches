@@ -134,6 +134,7 @@ function preamble()
 	if ! git diff ${last_commit} --exit-code > /dev/null; then
             print_blue "Tree is out of sync with 'common-patches' - rebuilding\n"
 	    rebuild_tree
+            echo
 	fi
     fi
 
@@ -148,7 +149,7 @@ function preamble()
         exit 0
     fi
 
-    print_blue "Patches to process from ${target}:"
+    print_blue "Patches to process from ${target}:\n"
     tput rmam    # Don't wrap
     git --no-pager log --first-parent --format="%C(auto)  %h %s" ${last_commit}..${target} --reverse
     tput smam    # Reset wrapping
@@ -175,7 +176,7 @@ function rebase_no_fail
         local CHOICE=""
 
         if [ -f ${DOTGIT}/rebase-merge/amend ]; then
-            print_blue "Rebase has stopped for a manual edit - hit return once complete"
+            print_blue "\nRebase has stopped for a manual edit - hit return once complete"
             read
         fi
 
@@ -373,7 +374,7 @@ function process_normal_commit()
 {
     local commit=${1}
 
-    print_blue "Applying: "
+    print_blue "Applying:\n"
 
     while ! git cherry-pick ${commit} --exit-code; do
         print_red "Failed to check-pick commit: $(git log --oneline -n1 ${commit})\n"
