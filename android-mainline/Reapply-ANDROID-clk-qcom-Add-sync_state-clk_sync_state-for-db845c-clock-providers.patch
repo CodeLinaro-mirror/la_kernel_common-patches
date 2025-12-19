@@ -1,8 +1,8 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Amit Pundir <amit.pundir@linaro.org>
 Date: Tue, 2 Sep 2025 21:08:58 +0530
-Subject: ANDROID: clk: qcom: Add sync_state = clk_sync_state for db845c clock
- providers
+Subject: Reapply "ANDROID: clk: qcom: Add sync_state = clk_sync_state for
+ db845c clock providers"
 
 This reverts commit a705aafa1058ef63c9e136643982939f05d0696a.
 
@@ -72,6 +72,7 @@ https://lore.kernel.org/all/20250701114733.636510-1-ulf.hansson@linaro.org/
 Bug: 146449535
 Change-Id: I11a270ef2486148b359b7d5ddaf582c1aab701b7
 Signed-off-by: Amit Pundir <amit.pundir@linaro.org>
+Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  drivers/clk/qcom/dispcc-sdm845.c  | 2 ++
  drivers/clk/qcom/gcc-msm8998.c    | 1 +

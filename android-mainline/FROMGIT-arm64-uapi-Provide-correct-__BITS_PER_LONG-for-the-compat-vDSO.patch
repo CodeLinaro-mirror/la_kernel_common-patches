@@ -1,0 +1,49 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Thomas=20Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>
+Date: Thu, 21 Aug 2025 09:56:44 +0200
+Subject: FROMGIT: arm64: uapi: Provide correct __BITS_PER_LONG for the compat
+ vDSO
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+The generic vDSO library uses the UAPI headers. On arm64 __BITS_PER_LONG is
+always '64' even when used from the compat vDSO. In that case __GENMASK()
+does an illegal bitshift, invoking undefined behaviour.
+
+Change __BITS_PER_LONG to also work when used from the comapt vDSO.
+To not confuse real userspace, only do this when building the kernel.
+
+Reported-by: John Stultz <jstultz@google.com>
+Closes: https://lore.kernel.org/lkml/CANDhNCqvKOc9JgphQwr0eDyJiyG4oLFS9R8rSFvU0fpurrJFDg@mail.gmail.com/
+Fixes: cd3557a7618b ("vdso/gettimeofday: Add support for auxiliary clocks")
+Signed-off-by: Thomas Weißschuh <thomas.weissschuh@linutronix.de>
+Acked-by: Arnd Bergmann <arnd@arndb.de>
+Tested-by: John Stultz <jstultz@google.com>
+Link: https://lore.kernel.org/r/20250821-vdso-arm64-compat-bitsperlong-v1-1-700bcabe7732@linutronix.de
+Signed-off-by: Catalin Marinas <catalin.marinas@arm.com>
+(cherry picked from commit 9a6d3ff10f7f538835cae4799562004ee46922c5
+ git://git.kernel.org/pub/scm/linux/kernel/git/arm64/linux.git for-next/fixes)
+Signed-off-by: John Stultz <jstultz@google.com>
+Bug: 438685242
+Change-Id: Iee0b65e31f7407478c98ab466f0efa9e80b5d6dd
+---
+ arch/arm64/include/uapi/asm/bitsperlong.h | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/arch/arm64/include/uapi/asm/bitsperlong.h b/arch/arm64/include/uapi/asm/bitsperlong.h
+--- a/arch/arm64/include/uapi/asm/bitsperlong.h
++++ b/arch/arm64/include/uapi/asm/bitsperlong.h
+@@ -17,7 +17,12 @@
+ #ifndef __ASM_BITSPERLONG_H
+ #define __ASM_BITSPERLONG_H
+ 
++#if defined(__KERNEL__) && !defined(__aarch64__)
++/* Used by the compat vDSO */
++#define __BITS_PER_LONG 32
++#else
+ #define __BITS_PER_LONG 64
++#endif
+ 
+ #include <asm-generic/bitsperlong.h>
+ 
