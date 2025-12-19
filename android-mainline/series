@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream b320789d6883 Linux v6.17-rc4
-# Matches android-mainline 2880a9a7cffd ("Merge tag 'v6.17-rc4' into android-mainline")
+# Matches android-mainline e3b7ab988788 ("ANDROID: GKI: Enable CONFIG_MIN_HEAP")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
