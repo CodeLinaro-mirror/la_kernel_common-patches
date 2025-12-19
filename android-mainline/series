@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 46a51f4f5eda Linux v6.17-rc6-3-g46a51f4f5eda
-# Matches android-mainline 08dffd9fb553 ("ANDROID: GKI: x86: Enable PCI hotplug using ACPI")
+# Applies onto upstream 5aca7966d2a7 Linux v6.17-rc6-7-g5aca7966d2a7
+# Matches android-mainline 065d50f64ff8 ("Merge 5aca7966d2a7 ("Merge tag 'perf-tools-fixes-for-v6.17-2025-09-16' of git://git.kernel.org/pub/scm/linux/kernel/git/perf/perf-tools") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
