@@ -18,7 +18,6 @@ Change-Id: Ibcc6e6fe0ad6c7850d48f7c0a283c7f9b06e4456
 (cherry picked from commit 31d5735baf0b20dd6a90bd8fcd1fa73a6531a62b)
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
- kernel/.gitignore                  |   2 +
  kernel/module/Kconfig              |  13 +++
  kernel/module/Makefile             |  36 +++++++++
  kernel/module/gki_module.c         |  70 ++++++++++++++++
@@ -26,19 +25,10 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  kernel/module/main.c               |  44 ++++++++++-
  kernel/module/signing.c            |  25 ++++--
  scripts/gen_gki_modules_headers.sh | 123 +++++++++++++++++++++++++++++
- 8 files changed, 319 insertions(+), 8 deletions(-)
+ 7 files changed, 317 insertions(+), 8 deletions(-)
  create mode 100644 kernel/module/gki_module.c
  create mode 100755 scripts/gen_gki_modules_headers.sh
 
-diff --git a/kernel/.gitignore b/kernel/.gitignore
---- a/kernel/.gitignore
-+++ b/kernel/.gitignore
-@@ -1,3 +1,5 @@
- # SPDX-License-Identifier: GPL-2.0-only
- /config_data
- /kheaders.md5
-+/gki_module_exported.h
-+/gki_module_protected.h
 diff --git a/kernel/module/Kconfig b/kernel/module/Kconfig
 --- a/kernel/module/Kconfig
 +++ b/kernel/module/Kconfig

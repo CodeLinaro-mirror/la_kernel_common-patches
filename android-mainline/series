@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream adf12a394c8e Linux v6.16-11751-gadf12a394c8e
-# Matches android-mainline 1c896e44735d ("Merge adf12a394c8e ("Merge tag 'perf-fixes-27504' of git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip.git") into android-mainline")
+# Matches android-mainline 54568b8fa00c ("Revert "ANDROID: kheader: kheaders: Follow symlinks to source files"")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -185,7 +185,6 @@ ANDROID-kbuild-add-Kconfig-support-for-external-modules.patch
 ANDROID-kbuild-add-support-for-compiling-external-device-trees.patch
 Revert-kbuild-Only-default-to-Werror-if-COMPILE_TEST.patch
 ANDROID-kbuild-Add-support-for-installing-out-of-tree-kernel-headers.patch
-ANDROID-kheader-kheaders-Follow-symlinks-to-source-files.patch
 NOUPSTREAM-ANDROID-README.md.patch
 NOUPSTREAM-ANDROID-TEST_MAPPING.patch
 NOUPSTREAM-ANDROID-OWNERS.patch
