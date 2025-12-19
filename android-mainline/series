@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream c8ed9b5c02a5 Linux v6.17-rc4-231-gc8ed9b5c02a5
-# Matches android-mainline 43282753173a ("Merge c8ed9b5c02a5 ("Merge tag 'drm-fixes-2025-09-05' of https://gitlab.freedesktop.org/drm/kernel") into android-mainline")
+# Applies onto upstream 76eeb9b8de98 Linux v6.17-rc5
+# Matches android-mainline 2de5b8d62cdc ("Merge tag 'v6.17-rc5' into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -43,7 +43,6 @@ FROMLIST-selftests-futex-Order-calls-in-futex_requeue.patch
 FROMLIST-setlocalversion-use-objtree-include-config-auto.conf.patch
 FROMLIST-of-irq-Export-of_irq_count-for-modules.patch
 FROMLIST-mm-mremap-fix-regression-in-vrm-new_addr-check.patch
-FROMGIT-arm64-uapi-Provide-correct-__BITS_PER_LONG-for-the-compat-vDSO.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 ANDROID-binder-fix-race-in-priority-restore.patch
