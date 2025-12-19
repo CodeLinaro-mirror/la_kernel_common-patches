@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 806381e1a24c Linux v6.16-11454-g806381e1a24c
-# Matches android-mainline b035930efbcc ("Reapply "ANDROID: clk: qcom: Add sync_state = clk_sync_state for db845c clock providers"")
+# Applies onto upstream d2eedaa3909b Linux v6.16-11489-gd2eedaa3909b
+# Matches android-mainline 0f13e77f822b ("Merge d2eedaa3909b ("Merge tag 'rtc-6.17' of git://git.kernel.org/pub/scm/linux/kernel/git/abelloni/linux") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
