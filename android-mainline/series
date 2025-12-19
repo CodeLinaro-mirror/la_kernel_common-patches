@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 76eeb9b8de98 Linux v6.17-rc5
-# Matches android-mainline 216bd0b48c59 ("Merge tag 'v6.17-rc5' into android-mainline")
+# Applies onto upstream f777d1112ee5 Linux v6.17-rc5-16-gf777d1112ee5
+# Matches android-mainline 03fa050dd650 ("Merge f777d1112ee5 ("Merge tag 'vfs-6.17-rc6.fixes' of git://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
