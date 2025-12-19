@@ -30,7 +30,7 @@ Signed-off-by: Ramji Jiyani <ramjiyani@google.com>
 diff --git a/include/linux/netdevice.h b/include/linux/netdevice.h
 --- a/include/linux/netdevice.h
 +++ b/include/linux/netdevice.h
-@@ -2217,9 +2217,9 @@ struct net_device {
+@@ -2219,9 +2219,9 @@ struct net_device {
  	atomic_t		carrier_up_count;
  	atomic_t		carrier_down_count;
  
@@ -42,7 +42,7 @@ diff --git a/include/linux/netdevice.h b/include/linux/netdevice.h
  	const struct ethtool_ops *ethtool_ops;
  #ifdef CONFIG_NET_L3_MASTER_DEV
  	const struct l3mdev_ops	*l3mdev_ops;
-@@ -2296,9 +2296,8 @@ struct net_device {
+@@ -2298,9 +2298,8 @@ struct net_device {
  #if IS_ENABLED(CONFIG_AX25)
  	struct ax25_dev	__rcu	*ax25_ptr;
  #endif
