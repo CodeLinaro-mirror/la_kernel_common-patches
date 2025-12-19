@@ -34,14 +34,14 @@ Signed-off-by: Richard Chang <richardycc@google.com>
  drivers/block/zram/Makefile                   |   1 +
  drivers/block/zram/zram_drv.c                 |  29 +--
  drivers/block/zram/zram_drv.h                 |  28 +++
- drivers/block/zram/zram_ioctl.c               | 200 ++++++++++++++++++
+ drivers/block/zram/zram_ioctl.c               | 199 ++++++++++++++++++
  drivers/block/zram/zram_ioctl.h               |  18 ++
  include/uapi/linux/zram_ioctl.h               |  24 +++
  kernel/fork.c                                 |   1 +
  kernel/pid.c                                  |   1 +
  mm/pagewalk.c                                 |   1 +
  mm/pgtable-generic.c                          |   1 +
- 12 files changed, 296 insertions(+), 18 deletions(-)
+ 12 files changed, 295 insertions(+), 18 deletions(-)
  create mode 100644 drivers/block/zram/zram_ioctl.c
  create mode 100644 drivers/block/zram/zram_ioctl.h
  create mode 100644 include/uapi/linux/zram_ioctl.h
@@ -218,7 +218,7 @@ diff --git a/drivers/block/zram/zram_ioctl.c b/drivers/block/zram/zram_ioctl.c
 new file mode 100644
 --- /dev/null
 +++ b/drivers/block/zram/zram_ioctl.c
-@@ -0,0 +1,200 @@
+@@ -0,0 +1,199 @@
 +// SPDX-License-Identifier: GPL-2.0-or-later
 +
 +#define KMSG_COMPONENT "zram_ioctl"
@@ -330,10 +330,9 @@ new file mode 100644
 +	if (IS_ERR(task))
 +		return PTR_ERR(task);
 +
-+	/* Require PTRACE_MODE_READ to avoid leaking ASLR metadata. */
-+	mm = mm_access(task, PTRACE_MODE_READ_FSCREDS);
-+	if (IS_ERR_OR_NULL(mm)) {
-+		ret = IS_ERR(mm) ? PTR_ERR(mm) : -ESRCH;
++	mm = get_task_mm(task);
++	if (!mm) {
++		ret = -ESRCH;
 +		goto release_task;
 +	}
 +
