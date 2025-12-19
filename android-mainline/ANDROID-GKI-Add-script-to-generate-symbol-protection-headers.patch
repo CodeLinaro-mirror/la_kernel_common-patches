@@ -245,7 +245,7 @@ diff --git a/kernel/module/main.c b/kernel/module/main.c
  	err = ref_module(mod, fsa.owner);
  	if (err) {
  		fsa.sym = ERR_PTR(err);
-@@ -1493,6 +1513,14 @@ static int verify_exported_symbols(struct module *mod)
+@@ -1484,6 +1504,14 @@ static int verify_exported_symbols(struct module *mod)
  				.name	= kernel_symbol_name(s),
  				.gplok	= true,
  			};
@@ -260,7 +260,7 @@ diff --git a/kernel/module/main.c b/kernel/module/main.c
  			if (find_symbol(&fsa)) {
  				pr_err("%s: exports duplicate symbol %s"
  				       " (owned by %s)\n",
-@@ -1573,9 +1601,15 @@ static int simplify_symbols(struct module *mod, const struct load_info *info)
+@@ -1564,9 +1592,15 @@ static int simplify_symbols(struct module *mod, const struct load_info *info)
  			     ignore_undef_symbol(info->hdr->e_machine, name)))
  				break;
  
@@ -279,7 +279,7 @@ diff --git a/kernel/module/main.c b/kernel/module/main.c
  			break;
  
  		default:
-@@ -2554,6 +2588,7 @@ static void module_augment_kernel_taints(struct module *mod, struct load_info *i
+@@ -2545,6 +2579,7 @@ static void module_augment_kernel_taints(struct module *mod, struct load_info *i
  	}
  #ifdef CONFIG_MODULE_SIG
  	mod->sig_ok = info->sig_ok;
@@ -287,7 +287,7 @@ diff --git a/kernel/module/main.c b/kernel/module/main.c
  	if (!mod->sig_ok) {
  		pr_notice_once("%s: module verification failed: signature "
  			       "and/or required key missing - tainting "
-@@ -2561,6 +2596,9 @@ static void module_augment_kernel_taints(struct module *mod, struct load_info *i
+@@ -2552,6 +2587,9 @@ static void module_augment_kernel_taints(struct module *mod, struct load_info *i
  		add_taint_module(mod, TAINT_UNSIGNED_MODULE, LOCKDEP_STILL_OK);
  	}
  #endif

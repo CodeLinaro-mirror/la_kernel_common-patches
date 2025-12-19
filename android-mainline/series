@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream d2eedaa3909b Linux v6.16-11489-gd2eedaa3909b
-# Matches android-mainline 43d7fb899004 ("ANDROID: GKI: rtc: rename lib_test to test_rtc_lib")
+# Applies onto upstream adf12a394c8e Linux v6.16-11751-gadf12a394c8e
+# Matches android-mainline 1c896e44735d ("Merge adf12a394c8e ("Merge tag 'perf-fixes-27504' of git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip.git") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
