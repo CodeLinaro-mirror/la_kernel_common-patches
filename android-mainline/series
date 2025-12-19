@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream bf40f4b87761 Linux v6.17-rc7-59-gbf40f4b87761
-# Matches android-mainline 4191645fc555 ("ANDROID: zram: ioctl: remove PTRACE permission check")
+# Applies onto upstream 93a274456158 Linux v6.17-rc7-68-g93a274456158
+# Matches android-mainline e5bc50faac15 ("Merge 93a274456158 ("Merge tag 'for_linus' of git://git.kernel.org/pub/scm/linux/kernel/git/mst/vhost") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
