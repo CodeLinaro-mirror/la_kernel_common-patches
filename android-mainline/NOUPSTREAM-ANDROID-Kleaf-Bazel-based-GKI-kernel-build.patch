@@ -23,11 +23,11 @@ Signed-off-by: Matthias Maennich <maennich@google.com>
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  .bazelignore |    1 +
- BUILD.bazel  | 3308 ++++++++++++++++++++++++++++++++++++++++++++++++++
+ BUILD.bazel  | 3360 ++++++++++++++++++++++++++++++++++++++++++++++++++
  Makefile     |    4 +
  abi.bzl      |  155 +++
- modules.bzl  |  326 +++++
- 5 files changed, 3794 insertions(+)
+ modules.bzl  |  330 +++++
+ 5 files changed, 3850 insertions(+)
  create mode 100644 .bazelignore
  create mode 100644 BUILD.bazel
  create mode 100644 abi.bzl
@@ -43,7 +43,7 @@ diff --git a/BUILD.bazel b/BUILD.bazel
 new file mode 100644
 --- /dev/null
 +++ b/BUILD.bazel
-@@ -0,0 +1,3308 @@
+@@ -0,0 +1,3360 @@
 +# SPDX-License-Identifier: GPL-2.0
 +# Copyright (C) 2021 The Android Open Source Project
 +
@@ -51,6 +51,7 @@ new file mode 100644
 +load("@bazel_skylib//rules:common_settings.bzl", "string_flag")
 +load("@bazel_skylib//rules:write_file.bzl", "write_file")
 +load("@rules_cc//cc:defs.bzl", "cc_library")
++load("@rules_devicetree//devicetree:devicetree_library.bzl", "devicetree_library")
 +load("@rules_pkg//pkg:install.bzl", "pkg_install")
 +load("@rules_pkg//pkg:mappings.bzl", "pkg_filegroup", "pkg_files", "strip_prefix")
 +load("@rules_pkg//pkg:pkg.bzl", "pkg_zip")
@@ -612,25 +613,32 @@ new file mode 100644
 +    "drivers/base/regmap/regmap-sdw.ko",
 +    "drivers/base/regmap/regmap-slimbus.ko",
 +    "drivers/bus/mhi/host/mhi.ko",
++    "drivers/clk/qcom/camcc-sc7280.ko",
 +    "drivers/clk/qcom/camcc-sm8550.ko",
 +    "drivers/clk/qcom/clk-qcom.ko",
 +    "drivers/clk/qcom/clk-rpmh.ko",
 +    "drivers/clk/qcom/clk-spmi-pmic-div.ko",
++    "drivers/clk/qcom/dispcc-sc7280.ko",
 +    "drivers/clk/qcom/dispcc-sdm845.ko",
 +    "drivers/clk/qcom/dispcc-sm8250.ko",
 +    "drivers/clk/qcom/dispcc-sm8550.ko",
++    "drivers/clk/qcom/gcc-sc7280.ko",
 +    "drivers/clk/qcom/gcc-sdm845.ko",
 +    "drivers/clk/qcom/gcc-sm8250.ko",
 +    "drivers/clk/qcom/gcc-sm8450.ko",
 +    "drivers/clk/qcom/gcc-sm8550.ko",
 +    "drivers/clk/qcom/gcc-sm8650.ko",
++    "drivers/clk/qcom/gpucc-sc7280.ko",
 +    "drivers/clk/qcom/gpucc-sdm845.ko",
 +    "drivers/clk/qcom/gpucc-sm8250.ko",
 +    "drivers/clk/qcom/gpucc-sm8550.ko",
 +    "drivers/clk/qcom/gpucc-sm8650.ko",
 +    "drivers/clk/qcom/lpass-gfm-sm8250.ko",
++    "drivers/clk/qcom/lpassaudiocc-sc7280.ko",
++    "drivers/clk/qcom/lpasscorecc-sc7280.ko",
 +    "drivers/clk/qcom/tcsrcc-sm8550.ko",
 +    "drivers/clk/qcom/tcsrcc-sm8650.ko",
++    "drivers/clk/qcom/videocc-sc7280.ko",
 +    "drivers/clk/qcom/videocc-sdm845.ko",
 +    "drivers/clk/qcom/videocc-sm8250.ko",
 +    "drivers/clk/qcom/videocc-sm8550.ko",
@@ -652,6 +660,7 @@ new file mode 100644
 +    "drivers/gpu/drm/drm_exec.ko",
 +    "drivers/gpu/drm/drm_gpuvm.ko",
 +    "drivers/gpu/drm/msm/msm.ko",
++    "drivers/gpu/drm/panel/panel-novatek-nt36672e.ko",
 +    "drivers/gpu/drm/panel/panel-visionox-vtdr6130.ko",
 +    "drivers/gpu/drm/scheduler/gpu-sched.ko",
 +    "drivers/hwspinlock/qcom_hwspinlock.ko",
@@ -670,6 +679,7 @@ new file mode 100644
 +    "drivers/interconnect/qcom/icc-bcm-voter.ko",
 +    "drivers/interconnect/qcom/icc-osm-l3.ko",
 +    "drivers/interconnect/qcom/icc-rpmh.ko",
++    "drivers/interconnect/qcom/qnoc-sc7280.ko",
 +    "drivers/interconnect/qcom/qnoc-sdm845.ko",
 +    "drivers/interconnect/qcom/qnoc-sm8250.ko",
 +    "drivers/interconnect/qcom/qnoc-sm8450.ko",
@@ -699,6 +709,7 @@ new file mode 100644
 +    "drivers/pci/pwrctrl/pci-pwrctrl-core.ko",
 +    "drivers/pci/pwrctrl/pci-pwrctrl-pwrseq.ko",
 +    "drivers/phy/phy-snps-eusb2.ko",
++    "drivers/phy/qualcomm/phy-qcom-edp.ko",
 +    "drivers/phy/qualcomm/phy-qcom-eusb2-repeater.ko",
 +    "drivers/phy/qualcomm/phy-qcom-qmp-combo.ko",
 +    "drivers/phy/qualcomm/phy-qcom-qmp-pcie.ko",
@@ -711,6 +722,8 @@ new file mode 100644
 +    "drivers/phy/qualcomm/phy-qcom-usb-hs.ko",
 +    "drivers/pinctrl/qcom/pinctrl-lpass-lpi.ko",
 +    "drivers/pinctrl/qcom/pinctrl-msm.ko",
++    "drivers/pinctrl/qcom/pinctrl-sc7280.ko",
++    "drivers/pinctrl/qcom/pinctrl-sc7280-lpass-lpi.ko",
 +    "drivers/pinctrl/qcom/pinctrl-sdm845.ko",
 +    "drivers/pinctrl/qcom/pinctrl-sm8250.ko",
 +    "drivers/pinctrl/qcom/pinctrl-sm8250-lpass-lpi.ko",
@@ -806,9 +819,13 @@ new file mode 100644
 +    "sound/soc/codecs/snd-soc-lpass-tx-macro.ko",
 +    "sound/soc/codecs/snd-soc-lpass-va-macro.ko",
 +    "sound/soc/codecs/snd-soc-lpass-wsa-macro.ko",
++    "sound/soc/codecs/snd-soc-max98357a.ko",
 +    "sound/soc/codecs/snd-soc-max98927.ko",
 +    "sound/soc/codecs/snd-soc-rl6231.ko",
 +    "sound/soc/codecs/snd-soc-rt5663.ko",
++    "sound/soc/codecs/snd-soc-rt5682.ko",
++    "sound/soc/codecs/snd-soc-rt5682-i2c.ko",
++    "sound/soc/codecs/snd-soc-rt5682s.ko",
 +    "sound/soc/codecs/snd-soc-wcd-classh.ko",
 +    "sound/soc/codecs/snd-soc-wcd-mbhc.ko",
 +    "sound/soc/codecs/snd-soc-wcd9335.ko",
@@ -833,8 +850,14 @@ new file mode 100644
 +    "sound/soc/qcom/qdsp6/q6routing.ko",
 +    "sound/soc/qcom/qdsp6/snd-q6apm.ko",
 +    "sound/soc/qcom/qdsp6/snd-q6dsp-common.ko",
++    "sound/soc/qcom/snd-soc-lpass-cdc-dma.ko",
++    "sound/soc/qcom/snd-soc-lpass-cpu.ko",
++    "sound/soc/qcom/snd-soc-lpass-hdmi.ko",
++    "sound/soc/qcom/snd-soc-lpass-platform.ko",
++    "sound/soc/qcom/snd-soc-lpass-sc7280.ko",
 +    "sound/soc/qcom/snd-soc-qcom-common.ko",
 +    "sound/soc/qcom/snd-soc-qcom-sdw.ko",
++    "sound/soc/qcom/snd-soc-sc7280.ko",
 +    "sound/soc/qcom/snd-soc-sc8280xp.ko",
 +    "sound/soc/qcom/snd-soc-sdm845.ko",
 +    "sound/soc/qcom/snd-soc-sm8250.ko",
@@ -849,6 +872,7 @@ new file mode 100644
 +    name = "db845c_no_kgdb",
 +    srcs = [":kernel_aarch64_sources"],
 +    outs = [
++        "arch/arm64/boot/dts/qcom/qcs6490-rb3gen2.dtb",
 +        "arch/arm64/boot/dts/qcom/qrb5165-rb5.dtb",
 +        "arch/arm64/boot/dts/qcom/sdm845-db845c.dtb",
 +        "arch/arm64/boot/dts/qcom/sm8450-hdk.dtb",
@@ -865,6 +889,7 @@ new file mode 100644
 +    make_goals = [
 +        "modules",
 +        "qcom/qrb5165-rb5.dtb",
++        "qcom/qcs6490-rb3gen2.dtb",
 +        "qcom/sdm845-db845c.dtb",
 +        "qcom/sm8450-hdk.dtb",
 +        "qcom/sm8450-qrd.dtb",
@@ -883,6 +908,7 @@ new file mode 100644
 +    name = "db845c_with_kgdb",
 +    srcs = [":kernel_aarch64_sources"],
 +    outs = [
++        "arch/arm64/boot/dts/qcom/qcs6490-rb3gen2.dtb",
 +        "arch/arm64/boot/dts/qcom/qrb5165-rb5.dtb",
 +        "arch/arm64/boot/dts/qcom/sdm845-db845c.dtb",
 +        "arch/arm64/boot/dts/qcom/sm8450-hdk.dtb",
@@ -899,6 +925,7 @@ new file mode 100644
 +    make_goals = [
 +        "modules",
 +        "qcom/qrb5165-rb5.dtb",
++        "qcom/qcs6490-rb3gen2.dtb",
 +        "qcom/sdm845-db845c.dtb",
 +        "qcom/sm8450-hdk.dtb",
 +        "qcom/sm8450-qrd.dtb",
@@ -1731,6 +1758,31 @@ new file mode 100644
 +        "kernel/workqueue_internal.h",
 +    ],
 +    visibility = ["//visibility:private"],
++)
++
++devicetree_library(
++    name = "dt-bindings",
++    hdrs = glob([
++        "scripts/dtc/include-prefixes/dt-bindings/**/*.h",
++    ]),
++    includes = ["scripts/dtc/include-prefixes"],
++    visibility = ["//visibility:private"],
++)
++
++devicetree_library(
++    name = "dtc_includes_aarch64",
++    hdrs = glob([
++        "scripts/dtc/include-prefixes/arm64/**/*.h",
++    ]),
++    includes = ["scripts/dtc/include-prefixes"],
++    visibility = ["//visibility:public"],
++    deps = [":dt-bindings"],
++)
++
++alias(
++    name = "dtc_includes_x86_64",
++    actual = ":dt-bindings",
++    visibility = ["//visibility:public"],
 +)
 +
 +_KSELFTEST_DIR = "testcases/selftests"
@@ -3530,7 +3582,7 @@ diff --git a/modules.bzl b/modules.bzl
 new file mode 100644
 --- /dev/null
 +++ b/modules.bzl
-@@ -0,0 +1,326 @@
+@@ -0,0 +1,330 @@
 +# SPDX-License-Identifier: GPL-2.0
 +# Copyright (C) 2022 The Android Open Source Project
 +
@@ -3705,8 +3757,9 @@ new file mode 100644
 +        list comprehension); instead, use the |map_each| argument.
 +    """
 +
-+    # TODO: b/419603781 - Turn this into a select() expression.
-+    return _get_gki_modules_list_minus_select(arch, map_each)
++    return select({
++        "//conditions:default": _get_gki_modules_list_minus_select(arch, map_each),
++    })
 +
 +# buildifier: disable=unnamed-macro
 +def get_gki_modules_superset(arch = None, map_each = None):
@@ -3807,8 +3860,9 @@ new file mode 100644
 +        list comprehension); instead, use the |map_each| argument.
 +    """
 +
-+    # TODO: b/419603781 - Turn this into a select() expression.
-+    return _get_kunit_modules_list_minus_select(arch, map_each)
++    return select({
++        "//conditions:default": _get_kunit_modules_list_minus_select(arch, map_each),
++    })
 +
 +# buildifier: disable=unnamed-macro
 +def get_kunit_modules_superset(arch = None, map_each = None):
@@ -3831,7 +3885,9 @@ new file mode 100644
 +
 +# buildifier: disable=unused-variable
 +def get_gki_unprotected_modules_list(arch = None):
-+    return _COMMON_UNPROTECTED_MODULES_LIST
++    return select({
++        "//conditions:default": _COMMON_UNPROTECTED_MODULES_LIST,
++    })
 +
 +# buildifier: disable=unnamed-macro
 +def get_gki_kunit_modules(arch, page_size = None):

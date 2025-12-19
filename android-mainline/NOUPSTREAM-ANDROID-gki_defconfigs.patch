@@ -25,7 +25,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  arch/arm64/configs/allmodconfig.fragment |  12 +
  arch/arm64/configs/amlogic_gki.fragment  | 135 ++++
  arch/arm64/configs/crashdump_defconfig   |  78 +++
- arch/arm64/configs/db845c_gki.fragment   | 354 +++++++++++
+ arch/arm64/configs/db845c_gki.fragment   | 367 +++++++++++
  arch/arm64/configs/gki_defconfig         | 775 +++++++++++++++++++++++
  arch/arm64/configs/microdroid_defconfig  | 178 ++++++
  arch/arm64/configs/rockpi4_gki.fragment  |  80 +++
@@ -34,7 +34,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  arch/x86/configs/gki_defconfig           | 718 +++++++++++++++++++++
  arch/x86/configs/microdroid_defconfig    | 245 +++++++
  build.config.db845c                      |   3 -
- 13 files changed, 2682 insertions(+), 3 deletions(-)
+ 13 files changed, 2695 insertions(+), 3 deletions(-)
  create mode 100644 arch/arm/configs/allmodconfig.fragment
  create mode 100644 arch/arm64/configs/allmodconfig.fragment
  create mode 100644 arch/arm64/configs/amlogic_gki.fragment
@@ -311,7 +311,7 @@ diff --git a/arch/arm64/configs/db845c_gki.fragment b/arch/arm64/configs/db845c_
 new file mode 100644
 --- /dev/null
 +++ b/arch/arm64/configs/db845c_gki.fragment
-@@ -0,0 +1,354 @@
+@@ -0,0 +1,367 @@
 +# CONFIG_MODULE_SIG_ALL is not set
 +CONFIG_QRTR=m
 +CONFIG_QRTR_TUN=m
@@ -666,6 +666,19 @@ new file mode 100644
 +# Depends on CONFIG_POWER_SEQUENCING in gki_defconfig
 +CONFIG_POWER_SEQUENCING_QCOM_WCN=m
 +CONFIG_USB_XHCI_PCI_RENESAS=m
++# XXX RB3Gen2 bits start here
++CONFIG_DRM_PANEL_NOVATEK_NT36672E=m
++CONFIG_INTERCONNECT_QCOM_SC7280=m
++CONFIG_PHY_QCOM_EDP=m
++CONFIG_PINCTRL_SC7280=m
++CONFIG_PINCTRL_SC7280_LPASS_LPI=m
++CONFIG_SC_CAMCC_7280=m
++CONFIG_SC_DISPCC_7280=m
++CONFIG_SC_GCC_7280=m
++CONFIG_SC_GPUCC_7280=m
++CONFIG_SC_LPASS_CORECC_7280=m
++CONFIG_SC_VIDEOCC_7280=m
++CONFIG_SND_SOC_SC7280=m
 diff --git a/arch/arm64/configs/gki_defconfig b/arch/arm64/configs/gki_defconfig
 new file mode 100644
 --- /dev/null
