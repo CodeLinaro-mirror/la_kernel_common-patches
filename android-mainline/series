@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 07e27ad16399 Linux v6.17-rc7
-# Matches android-mainline 7a7c5f9c0476 ("ANDROID: db845c: Enable RB3Gen2 drivers and DTB")
+# Applies onto upstream bf40f4b87761 Linux v6.17-rc7-59-gbf40f4b87761
+# Matches android-mainline 0a171a180a34 ("Merge bf40f4b87761 ("Merge tag 'probes-fixes-v6.17-rc7' of git://git.kernel.org/pub/scm/linux/kernel/git/trace/linux-trace") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
