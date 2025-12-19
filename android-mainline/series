@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 0227b49b5027 Linux gpio-updates-for-v6.17-rc1-part2-230-g0227b49b5027
-# Matches android-mainline 57f73eb95d1d ("ANDROID: Fix error message for debug builds")
+# Applies onto upstream 561c80369df0 Linux gpio-updates-for-v6.17-rc1-part2-299-g561c80369df0
+# Matches android-mainline 6a59f0b4d9fa ("Merge 561c80369df0 ("Merge tag 'tty-6.16-rc1-2' of git://git.kernel.org/pub/scm/linux/kernel/git/gregkh/tty") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
