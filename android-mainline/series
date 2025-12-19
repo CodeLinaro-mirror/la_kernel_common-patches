@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream f777d1112ee5 Linux v6.17-rc5-16-gf777d1112ee5
-# Matches android-mainline 285cdd30ced9 ("ANDROID: GKI: enable CONFIG_MSEAL_SYSTEM_MAPPINGS")
+# Applies onto upstream 9dd1835ecda5 Linux v6.17-rc5-18-g9dd1835ecda5
+# Matches android-mainline c2e3960d4728 ("Merge 9dd1835ecda5 ("Merge tag 'dma-mapping-6.17-2025-09-09' of git://git.kernel.org/pub/scm/linux/kernel/git/mszyprowski/linux") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
