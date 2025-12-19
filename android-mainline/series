@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 46a51f4f5eda Linux v6.17-rc6-3-g46a51f4f5eda
-# Matches android-mainline e9553ebfd90c ("Merge 46a51f4f5eda ("Merge tag 'for-v6.17-rc' of git://git.kernel.org/pub/scm/linux/kernel/git/sre/linux-power-supply") into android-mainline")
+# Matches android-mainline 08dffd9fb553 ("ANDROID: GKI: x86: Enable PCI hotplug using ACPI")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -42,6 +42,7 @@ FROMLIST-sched-fix-include-for-task_cpu_possible.patch
 FROMLIST-selftests-futex-Order-calls-in-futex_requeue.patch
 FROMLIST-setlocalversion-use-objtree-include-config-auto.conf.patch
 FROMLIST-of-irq-Export-of_irq_count-for-modules.patch
+FROMLIST-Fix-an-integer-overflow-issue-in-the-NSEC_PER_SEC-constant.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 ANDROID-binder-fix-race-in-priority-restore.patch
@@ -169,6 +170,7 @@ NOUPSTREAM-ANDROID-block-export-symbols-needed-for-modules-to-use-inline-crypto.
 ANDROID-GKI-export-thermal_cdev_update.patch
 ANDROID-cpufreq-Export-cpu_frequency_limits-tracepoint.patch
 _____ANNOTATION-Android-kconfigs-and-build-scripts_____.patch
+ANDROID-Add-document-for-kernel-AutoFDO-profile.patch
 ANDROID-GKI-Android-KABI-and-Android-Vendor.patch
 ANDROID-GKI-enable-CONFIG_SUN4I_TIMER.patch
 ANDROID-GKI-Unhide-VIRTIO_DMA_SHARED_BUFFER.patch

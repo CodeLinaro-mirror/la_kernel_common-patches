@@ -31,10 +31,10 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  arch/arm64/configs/rockpi4_gki.fragment  |  80 +++
  arch/x86/configs/allmodconfig.fragment   |  12 +
  arch/x86/configs/crashdump_defconfig     |  81 +++
- arch/x86/configs/gki_defconfig           | 717 +++++++++++++++++++++
+ arch/x86/configs/gki_defconfig           | 718 +++++++++++++++++++++
  arch/x86/configs/microdroid_defconfig    | 245 +++++++
  build.config.db845c                      |   3 -
- 13 files changed, 2678 insertions(+), 3 deletions(-)
+ 13 files changed, 2679 insertions(+), 3 deletions(-)
  create mode 100644 arch/arm/configs/allmodconfig.fragment
  create mode 100644 arch/arm64/configs/allmodconfig.fragment
  create mode 100644 arch/arm64/configs/amlogic_gki.fragment
@@ -1819,7 +1819,7 @@ diff --git a/arch/x86/configs/gki_defconfig b/arch/x86/configs/gki_defconfig
 new file mode 100644
 --- /dev/null
 +++ b/arch/x86/configs/gki_defconfig
-@@ -0,0 +1,717 @@
+@@ -0,0 +1,718 @@
 +CONFIG_KERNEL_LZ4=y
 +CONFIG_AUDIT=y
 +CONFIG_TIME_KUNIT_TEST=m
@@ -2121,6 +2121,7 @@ new file mode 100644
 +CONFIG_PCIEAER=y
 +CONFIG_PCI_MSI=y
 +CONFIG_PCI_IOV=y
++CONFIG_HOTPLUG_PCI_ACPI=y
 +CONFIG_PCIE_DW_PLAT_EP=y
 +CONFIG_PCI_ENDPOINT=y
 +CONFIG_FW_LOADER_USER_HELPER=y
