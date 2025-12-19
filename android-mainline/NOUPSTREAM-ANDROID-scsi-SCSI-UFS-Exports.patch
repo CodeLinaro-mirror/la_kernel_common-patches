@@ -28,7 +28,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
 --- a/drivers/ufs/core/ufshcd.c
 +++ b/drivers/ufs/core/ufshcd.c
-@@ -3381,7 +3381,7 @@ static inline void ufshcd_init_query(struct ufs_hba *hba,
+@@ -3388,7 +3388,7 @@ static inline void ufshcd_init_query(struct ufs_hba *hba,
  	(*request)->upiu_req.selector = selector;
  }
  
@@ -37,7 +37,7 @@ diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
  	enum query_opcode opcode, enum flag_idn idn, u8 index, bool *flag_res)
  {
  	int ret;
-@@ -3404,6 +3404,7 @@ static int ufshcd_query_flag_retry(struct ufs_hba *hba,
+@@ -3411,6 +3411,7 @@ static int ufshcd_query_flag_retry(struct ufs_hba *hba,
  	WARN_ONCE(ret > 0, "Incorrect return value %d > 0\n", ret);
  	return ret;
  }
@@ -45,7 +45,7 @@ diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
  
  /**
   * ufshcd_query_flag() - API function for sending flag query requests
-@@ -3472,6 +3473,7 @@ int ufshcd_query_flag(struct ufs_hba *hba, enum query_opcode opcode,
+@@ -3479,6 +3480,7 @@ int ufshcd_query_flag(struct ufs_hba *hba, enum query_opcode opcode,
  	WARN_ONCE(err > 0, "Incorrect return value %d > 0\n", err);
  	return err;
  }
@@ -53,7 +53,7 @@ diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
  
  /**
   * ufshcd_query_attr - API function for sending attribute requests
-@@ -3534,6 +3536,7 @@ int ufshcd_query_attr(struct ufs_hba *hba, enum query_opcode opcode,
+@@ -3541,6 +3543,7 @@ int ufshcd_query_attr(struct ufs_hba *hba, enum query_opcode opcode,
  	WARN_ONCE(err > 0, "Incorrect return value %d > 0\n", err);
  	return err;
  }
@@ -61,7 +61,7 @@ diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
  
  /**
   * ufshcd_query_attr_retry() - API function for sending query
-@@ -3572,6 +3575,7 @@ int ufshcd_query_attr_retry(struct ufs_hba *hba,
+@@ -3579,6 +3582,7 @@ int ufshcd_query_attr_retry(struct ufs_hba *hba,
  	WARN_ONCE(ret > 0, "Incorrect return value %d > 0\n", ret);
  	return ret;
  }
@@ -69,7 +69,7 @@ diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
  
  /*
   * Return: 0 if successful; < 0 upon failure.
-@@ -3671,6 +3675,7 @@ int ufshcd_query_descriptor_retry(struct ufs_hba *hba,
+@@ -3678,6 +3682,7 @@ int ufshcd_query_descriptor_retry(struct ufs_hba *hba,
  	WARN_ONCE(err > 0, "Incorrect return value %d > 0\n", err);
  	return err;
  }
@@ -77,7 +77,7 @@ diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
  
  /**
   * ufshcd_read_desc_param - read the specified descriptor parameter
-@@ -3751,6 +3756,7 @@ int ufshcd_read_desc_param(struct ufs_hba *hba,
+@@ -3758,6 +3763,7 @@ int ufshcd_read_desc_param(struct ufs_hba *hba,
  	WARN_ONCE(ret > 0, "Incorrect return value %d > 0\n", ret);
  	return ret;
  }
@@ -85,7 +85,7 @@ diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
  
  /**
   * struct uc_string_id - unicode string
-@@ -6022,7 +6028,7 @@ static inline int ufshcd_get_bkops_status(struct ufs_hba *hba, u32 *status)
+@@ -6015,7 +6021,7 @@ static inline int ufshcd_get_bkops_status(struct ufs_hba *hba, u32 *status)
   * to know whether auto bkops is enabled or disabled after this function
   * returns control to it.
   */
@@ -94,7 +94,7 @@ diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
  {
  	enum bkops_status status = hba->urgent_bkops_lvl;
  	u32 curr_status = 0;
-@@ -6047,6 +6053,7 @@ static int ufshcd_bkops_ctrl(struct ufs_hba *hba)
+@@ -6040,6 +6046,7 @@ static int ufshcd_bkops_ctrl(struct ufs_hba *hba)
  out:
  	return err;
  }

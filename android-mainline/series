@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream a530a36bb548 Linux v6.16-11845-ga530a36bb548
-# Matches android-mainline b05785fab7d5 ("FROMGIT: arm64: uapi: Provide correct __BITS_PER_LONG for the compat vDSO")
+# Applies onto upstream ffe8ac927d93 Linux v6.16-12006-gffe8ac927d93
+# Matches android-mainline ae4740521c11 ("Merge ffe8ac927d93 ("Merge tag 'drm-next-2025-08-08' of https://gitlab.freedesktop.org/drm/kernel") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
