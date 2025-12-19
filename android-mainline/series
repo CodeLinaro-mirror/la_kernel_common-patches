@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 93a274456158 Linux v6.17-rc7-68-g93a274456158
-# Matches android-mainline e5bc50faac15 ("Merge 93a274456158 ("Merge tag 'for_linus' of git://git.kernel.org/pub/scm/linux/kernel/git/mst/vhost") into android-mainline")
+# Matches android-mainline d3fec4d67490 ("Reapply "xfrm: Duplicate SPI Handling"")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -26,7 +26,6 @@ Revert-PCI-Perform-reset_resource-and-build-fail-list-in-sync.patch
 Revert-kbuild-remove-EXTRA_-FLAGS-support.patch
 Revert-eventpoll-fix-sphinx-documentation-build-warning.patch
 Revert-eventpoll-Fix-semi-unbounded-recursion.patch
-Revert-xfrm-Duplicate-SPI-Handling.patch
 Revert-PCI-dwc-Switch-to-msi_create_parent_irq_domain.patch
 _____ANNOTATION-pending-upstream_____.patch
 ONHOLD-FROMLIST-dma-buf-dma-heap-Keep-track-of-the-heap-device-struct.patch
@@ -83,6 +82,8 @@ ANDROID-arm64-mm-Add-command-line-option-to-make-ZONE_DMA32-empty.patch
 ANDROID-mm-cma-retry-allocations-in-cma_alloc.patch
 ANDROID-mm-memfd-ashmem-shim-Introduce-shim-layer.patch
 ANDROID-mm-shmem-Use-memfd-ashmem-shim-ioctl-handler.patch
+ANDROID-mm-add-get_page_owner_handle-function.patch
+ANDROID-mm-Add-slab-object-iteration-helper.patch
 _____ANNOTATION-security-changes_____.patch
 ANDROID-selinux-modify-RTM_GETLINK-permission.patch
 ANDROID-selinux-modify-RTM_GETNEIGH-TBL.patch

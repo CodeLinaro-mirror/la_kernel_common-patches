@@ -21,9 +21,8 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  build.config.gki         | 11 +++++++++++
  build.config.gki.aarch64 | 20 ++++++++++++++++++++
  build.config.gki.x86_64  | 20 ++++++++++++++++++++
- build.config.rockpi4     |  3 +++
  build.config.x86_64      | 10 ++++++++++
- 10 files changed, 103 insertions(+)
+ 9 files changed, 100 insertions(+)
  create mode 100644 build.config.aarch64
  create mode 100644 build.config.arm
  create mode 100644 build.config.common
@@ -32,7 +31,6 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  create mode 100644 build.config.gki
  create mode 100644 build.config.gki.aarch64
  create mode 100644 build.config.gki.x86_64
- create mode 100644 build.config.rockpi4
  create mode 100644 build.config.x86_64
 
 diff --git a/build.config.aarch64 b/build.config.aarch64
@@ -165,14 +163,6 @@ new file mode 100644
 +    - If you do not have any build configs, delete kernel_build.build_config entirely.
 +' >&2
 +exit 1
-diff --git a/build.config.rockpi4 b/build.config.rockpi4
-new file mode 100644
---- /dev/null
-+++ b/build.config.rockpi4
-@@ -0,0 +1,3 @@
-+. ${ROOT_DIR}/${KERNEL_DIR}/build.config.constants
-+
-+DTC_INCLUDE=${ROOT_DIR}/${KERNEL_DIR}/arch/arm64/boot/dts/rockchip
 diff --git a/build.config.x86_64 b/build.config.x86_64
 new file mode 100644
 --- /dev/null
