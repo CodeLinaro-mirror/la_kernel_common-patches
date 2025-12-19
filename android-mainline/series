@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 0bd0a41a5120 Linux v6.16-10828-g0bd0a41a5120
-# Matches android-mainline a325591615f7 ("Merge 0bd0a41a5120 ("Merge tag 'pci-v6.17-changes' of git://git.kernel.org/pub/scm/linux/kernel/git/pci/pci") into android-mainline")
+# Matches android-mainline 8fceedc18613 ("Revert "PCI: dwc: Switch to msi_create_parent_irq_domain()"")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -27,6 +27,7 @@ Revert-kbuild-remove-EXTRA_-FLAGS-support.patch
 Revert-eventpoll-fix-sphinx-documentation-build-warning.patch
 Revert-eventpoll-Fix-semi-unbounded-recursion.patch
 Revert-xfrm-Duplicate-SPI-Handling.patch
+Revert-PCI-dwc-Switch-to-msi_create_parent_irq_domain.patch
 _____ANNOTATION-pending-upstream_____.patch
 ONHOLD-FROMLIST-dma-buf-dma-heap-Keep-track-of-the-heap-device-struct.patch
 ONHOLD-FROMLIST-dma-buf-system_heap-Add-a-system-uncached-heap-re-using-the-system-heap.patch

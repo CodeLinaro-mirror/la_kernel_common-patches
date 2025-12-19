@@ -1,0 +1,147 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Carlos Llamas <cmllamas@google.com>
+Date: Tue, 2 Sep 2025 17:00:47 +0000
+Subject: Revert "PCI: dwc: Switch to msi_create_parent_irq_domain()"
+
+This reverts commit 8e717112caf35998b198d3762b381de70711bdec.
+
+This breaks Pixel's drivers that are still using pp->msi_domain, so go
+back to the legacy implementation while these drivers are updated to use
+the new MSI setup. This patch can be reapplied then.
+
+Bug: 442591113
+Change-Id: I7d1075323f64d1a2abeafcecf01335969ad37fab
+Signed-off-by: Carlos Llamas <cmllamas@google.com>
+---
+ drivers/pci/controller/dwc/Kconfig            |  1 -
+ .../pci/controller/dwc/pcie-designware-host.c | 69 ++++++++++++-------
+ drivers/pci/controller/dwc/pcie-designware.h  |  1 +
+ 3 files changed, 46 insertions(+), 25 deletions(-)
+
+diff --git a/drivers/pci/controller/dwc/Kconfig b/drivers/pci/controller/dwc/Kconfig
+--- a/drivers/pci/controller/dwc/Kconfig
++++ b/drivers/pci/controller/dwc/Kconfig
+@@ -19,7 +19,6 @@ config PCIE_DW_DEBUGFS
+ config PCIE_DW_HOST
+ 	bool
+ 	select PCIE_DW
+-	select IRQ_MSI_LIB
+ 
+ config PCIE_DW_EP
+ 	bool
+diff --git a/drivers/pci/controller/dwc/pcie-designware-host.c b/drivers/pci/controller/dwc/pcie-designware-host.c
+--- a/drivers/pci/controller/dwc/pcie-designware-host.c
++++ b/drivers/pci/controller/dwc/pcie-designware-host.c
+@@ -10,7 +10,6 @@
+ 
+ #include <linux/iopoll.h>
+ #include <linux/irqchip/chained_irq.h>
+-#include <linux/irqchip/irq-msi-lib.h>
+ #include <linux/irqdomain.h>
+ #include <linux/msi.h>
+ #include <linux/of_address.h>
+@@ -24,21 +23,35 @@
+ static struct pci_ops dw_pcie_ops;
+ static struct pci_ops dw_child_pcie_ops;
+ 
+-#define DW_PCIE_MSI_FLAGS_REQUIRED (MSI_FLAG_USE_DEF_DOM_OPS		| \
+-				    MSI_FLAG_USE_DEF_CHIP_OPS		| \
+-				    MSI_FLAG_NO_AFFINITY		| \
+-				    MSI_FLAG_PCI_MSI_MASK_PARENT)
+-#define DW_PCIE_MSI_FLAGS_SUPPORTED (MSI_FLAG_MULTI_PCI_MSI		| \
+-				     MSI_FLAG_PCI_MSIX			| \
+-				     MSI_GENERIC_FLAGS_MASK)
+-
+-static const struct msi_parent_ops dw_pcie_msi_parent_ops = {
+-	.required_flags		= DW_PCIE_MSI_FLAGS_REQUIRED,
+-	.supported_flags	= DW_PCIE_MSI_FLAGS_SUPPORTED,
+-	.bus_select_token	= DOMAIN_BUS_PCI_MSI,
+-	.chip_flags		= MSI_CHIP_FLAG_SET_ACK,
+-	.prefix			= "DW-",
+-	.init_dev_msi_info	= msi_lib_init_dev_msi_info,
++static void dw_msi_ack_irq(struct irq_data *d)
++{
++	irq_chip_ack_parent(d);
++}
++
++static void dw_msi_mask_irq(struct irq_data *d)
++{
++	pci_msi_mask_irq(d);
++	irq_chip_mask_parent(d);
++}
++
++static void dw_msi_unmask_irq(struct irq_data *d)
++{
++	pci_msi_unmask_irq(d);
++	irq_chip_unmask_parent(d);
++}
++
++static struct irq_chip dw_pcie_msi_irq_chip = {
++	.name = "PCI-MSI",
++	.irq_ack = dw_msi_ack_irq,
++	.irq_mask = dw_msi_mask_irq,
++	.irq_unmask = dw_msi_unmask_irq,
++};
++
++static struct msi_domain_info dw_pcie_msi_domain_info = {
++	.flags	= MSI_FLAG_USE_DEF_DOM_OPS | MSI_FLAG_USE_DEF_CHIP_OPS |
++		  MSI_FLAG_NO_AFFINITY | MSI_FLAG_PCI_MSIX |
++		  MSI_FLAG_MULTI_PCI_MSI,
++	.chip	= &dw_pcie_msi_irq_chip,
+ };
+ 
+ /* MSI int handler */
+@@ -214,19 +227,26 @@ static const struct irq_domain_ops dw_pcie_msi_domain_ops = {
+ int dw_pcie_allocate_domains(struct dw_pcie_rp *pp)
+ {
+ 	struct dw_pcie *pci = to_dw_pcie_from_pp(pp);
+-	struct irq_domain_info info = {
+-		.fwnode		= dev_fwnode(pci->dev),
+-		.ops		= &dw_pcie_msi_domain_ops,
+-		.size		= pp->num_vectors,
+-		.host_data	= pp,
+-	};
+-
+-	pp->irq_domain = msi_create_parent_irq_domain(&info, &dw_pcie_msi_parent_ops);
++	struct fwnode_handle *fwnode = dev_fwnode(pci->dev);
++
++	pp->irq_domain = irq_domain_create_linear(fwnode, pp->num_vectors,
++					       &dw_pcie_msi_domain_ops, pp);
+ 	if (!pp->irq_domain) {
+ 		dev_err(pci->dev, "Failed to create IRQ domain\n");
+ 		return -ENOMEM;
+ 	}
+ 
++	irq_domain_update_bus_token(pp->irq_domain, DOMAIN_BUS_NEXUS);
++
++	pp->msi_domain = pci_msi_create_irq_domain(fwnode,
++						   &dw_pcie_msi_domain_info,
++						   pp->irq_domain);
++	if (!pp->msi_domain) {
++		dev_err(pci->dev, "Failed to create MSI domain\n");
++		irq_domain_remove(pp->irq_domain);
++		return -ENOMEM;
++	}
++
+ 	return 0;
+ }
+ 
+@@ -240,6 +260,7 @@ void dw_pcie_free_msi(struct dw_pcie_rp *pp)
+ 							 NULL, NULL);
+ 	}
+ 
++	irq_domain_remove(pp->msi_domain);
+ 	irq_domain_remove(pp->irq_domain);
+ }
+ EXPORT_SYMBOL_GPL(dw_pcie_free_msi);
+diff --git a/drivers/pci/controller/dwc/pcie-designware.h b/drivers/pci/controller/dwc/pcie-designware.h
+--- a/drivers/pci/controller/dwc/pcie-designware.h
++++ b/drivers/pci/controller/dwc/pcie-designware.h
+@@ -413,6 +413,7 @@ struct dw_pcie_rp {
+ 	const struct dw_pcie_host_ops *ops;
+ 	int			msi_irq[MAX_MSI_CTRLS];
+ 	struct irq_domain	*irq_domain;
++	struct irq_domain	*msi_domain;
+ 	dma_addr_t		msi_data;
+ 	struct irq_chip		*msi_irq_chip;
+ 	u32			num_vectors;
