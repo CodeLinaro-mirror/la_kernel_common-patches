@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream c93913c70809 Linux v6.16-12181-gc93913c70809
-# Matches android-mainline 9e62d3f45f12 ("Merge c93913c70809 ("Merge tag 'sound-fix-6.17-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/tiwai/sound") into android-mainline")
+# Applies onto upstream 0227b49b5027 Linux gpio-updates-for-v6.17-rc1-part2-230-g0227b49b5027
+# Matches android-mainline cda71f9de474 ("Merge 0227b49b5027 ("Merge tag 'gpio-updates-for-v6.17-rc1-part2' of git://git.kernel.org/pub/scm/linux/kernel/git/brgl/linux") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
