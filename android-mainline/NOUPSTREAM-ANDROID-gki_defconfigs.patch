@@ -26,15 +26,15 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  arch/arm64/configs/amlogic_gki.fragment  | 135 ++++
  arch/arm64/configs/crashdump_defconfig   |  78 +++
  arch/arm64/configs/db845c_gki.fragment   | 354 +++++++++++
- arch/arm64/configs/gki_defconfig         | 772 +++++++++++++++++++++++
+ arch/arm64/configs/gki_defconfig         | 773 +++++++++++++++++++++++
  arch/arm64/configs/microdroid_defconfig  | 178 ++++++
  arch/arm64/configs/rockpi4_gki.fragment  |  80 +++
  arch/x86/configs/allmodconfig.fragment   |  12 +
  arch/x86/configs/crashdump_defconfig     |  81 +++
- arch/x86/configs/gki_defconfig           | 714 +++++++++++++++++++++
+ arch/x86/configs/gki_defconfig           | 715 +++++++++++++++++++++
  arch/x86/configs/microdroid_defconfig    | 245 +++++++
  build.config.db845c                      |   3 -
- 13 files changed, 2672 insertions(+), 3 deletions(-)
+ 13 files changed, 2674 insertions(+), 3 deletions(-)
  create mode 100644 arch/arm/configs/allmodconfig.fragment
  create mode 100644 arch/arm64/configs/allmodconfig.fragment
  create mode 100644 arch/arm64/configs/amlogic_gki.fragment
@@ -668,7 +668,7 @@ diff --git a/arch/arm64/configs/gki_defconfig b/arch/arm64/configs/gki_defconfig
 new file mode 100644
 --- /dev/null
 +++ b/arch/arm64/configs/gki_defconfig
-@@ -0,0 +1,772 @@
+@@ -0,0 +1,773 @@
 +CONFIG_LOCALVERSION="-4k"
 +CONFIG_AUDIT=y
 +CONFIG_TIME_KUNIT_TEST=m
@@ -1373,6 +1373,7 @@ new file mode 100644
 +CONFIG_NLS_MAC_TURKISH=y
 +CONFIG_NLS_UTF8=y
 +CONFIG_UNICODE=y
++CONFIG_MSEAL_SYSTEM_MAPPINGS=y
 +CONFIG_SECURITY=y
 +CONFIG_SECURITYFS=y
 +CONFIG_STATIC_USERMODEHELPER=y
@@ -1816,7 +1817,7 @@ diff --git a/arch/x86/configs/gki_defconfig b/arch/x86/configs/gki_defconfig
 new file mode 100644
 --- /dev/null
 +++ b/arch/x86/configs/gki_defconfig
-@@ -0,0 +1,714 @@
+@@ -0,0 +1,715 @@
 +CONFIG_KERNEL_LZ4=y
 +CONFIG_AUDIT=y
 +CONFIG_TIME_KUNIT_TEST=m
@@ -2469,6 +2470,7 @@ new file mode 100644
 +CONFIG_NLS_MAC_TURKISH=y
 +CONFIG_NLS_UTF8=y
 +CONFIG_UNICODE=y
++CONFIG_MSEAL_SYSTEM_MAPPINGS=y
 +CONFIG_SECURITY=y
 +CONFIG_STATIC_USERMODEHELPER=y
 +CONFIG_STATIC_USERMODEHELPER_PATH=""
