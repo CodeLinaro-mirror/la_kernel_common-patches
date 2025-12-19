@@ -11,6 +11,7 @@ REFRESH=""
 ONLYREFRESH=""
 REBUILD=""
 ONLYREBUILD=""
+AUTOPATCH=""
 
 function usage()
 {
@@ -188,7 +189,12 @@ function rebase_no_fail
 
             print_red "\nRebase needs attention\n"
             print_blue "Either use another shell or Ctrl+z this one to fix, then \`fg\` and hit return ${auto_patch_msg}"
-            read CHOICE
+            if [ ! -z {$AUTOPATCH} ]; then
+                print_blue "\nAutopatching\n"
+                CHOICE="p"
+            else
+                read CHOICE
+            fi
         fi
 
 	if [ "${CHOICE}" == "p" ]; then
@@ -465,6 +471,9 @@ function start()
 
 while [ $# -gt 0 ]; do
     case "$1" in
+    --auto-patch)
+        AUTOPATCH=true
+        ;;
     --local)
         LOCAL=true
         ;;
