@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 806381e1a24c Linux v6.16-11454-g806381e1a24c
-# Matches android-mainline 42d3f1efd81d ("Merge 806381e1a24c ("Merge tag 'powerpc-6.17-2' of git://git.kernel.org/pub/scm/linux/kernel/git/powerpc/linux") into android-mainline")
+# Matches android-mainline b035930efbcc ("Reapply "ANDROID: clk: qcom: Add sync_state = clk_sync_state for db845c clock providers"")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -100,6 +100,7 @@ Revert-clk-Emit-a-stern-warning-with-writable-debugfs-enabled.patch
 ANDROID-clk-add-pre-and-post-change-rate-callbacks.patch
 ANDROID-GKI-clk-Add-support-for-clock-providers-with-sync-state.patch
 ANDROID-GKI-clk-Don-t-disable-unused-clocks-with-sync-state-support.patch
+ANDROID-clk-qcom-Add-sync_state-clk_sync_state-for-db845c-clock-providers.patch
 NOUPSTREAM-ANDROID-clk-Enable-writable-debugfs-files.patch
 ANDROID-staging-add-debug-kinfo-driver.patch
 ANDROID-media-increase-video-max-frame-number.patch
