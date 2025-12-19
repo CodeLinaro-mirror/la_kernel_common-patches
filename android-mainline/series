@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 22f20375f5b7 Linux v6.17-rc5-210-g22f20375f5b7
-# Matches android-mainline d70806737d9d ("Merge 22f20375f5b7 ("Merge tag 'pci-v6.17-fixes-3' of git://git.kernel.org/pub/scm/linux/kernel/git/pci/pci") into android-mainline")
+# Applies onto upstream f83a4f2a4d8c Linux v6.17-rc5-226-gf83a4f2a4d8c
+# Matches android-mainline a09d75f51f1c ("Merge f83a4f2a4d8c ("Merge tag 'erofs-for-6.17-rc6-fixes' of git://git.kernel.org/pub/scm/linux/kernel/git/xiang/erofs") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
