@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream b320789d6883 Linux v6.17-rc4
-# Matches android-mainline e3b7ab988788 ("ANDROID: GKI: Enable CONFIG_MIN_HEAP")
+# Applies onto upstream d69eb204c255 Linux v6.17-rc4-201-gd69eb204c255
+# Matches android-mainline 022da04b0dee ("Merge d69eb204c255 ("Merge tag 'net-6.17-rc5' of git://git.kernel.org/pub/scm/linux/kernel/git/netdev/net") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -42,7 +42,6 @@ FROMLIST-sched-fix-include-for-task_cpu_possible.patch
 FROMLIST-selftests-futex-Order-calls-in-futex_requeue.patch
 FROMLIST-setlocalversion-use-objtree-include-config-auto.conf.patch
 FROMLIST-of-irq-Export-of_irq_count-for-modules.patch
-FROMGIT-soc-qcom-mdt_loader-Deal-with-zero-e_shentsize.patch
 FROMLIST-mm-mremap-fix-regression-in-vrm-new_addr-check.patch
 FROMGIT-arm64-uapi-Provide-correct-__BITS_PER_LONG-for-the-compat-vDSO.patch
 _____ANNOTATION-binder-changes_____.patch

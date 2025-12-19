@@ -1218,7 +1218,7 @@ diff --git a/kernel/sched/topology.c b/kernel/sched/topology.c
  		goto free;
  
  	for_each_cpu(i, cpu_map) {
-@@ -2581,6 +2586,7 @@ build_sched_domains(const struct cpumask *cpu_map, struct sched_domain_attr *att
+@@ -2583,6 +2588,7 @@ build_sched_domains(const struct cpumask *cpu_map, struct sched_domain_attr *att
  
  	if (rq && sched_debug_verbose)
  		pr_info("root domain span: %*pbl\n", cpumask_pr_args(cpu_map));
@@ -1360,7 +1360,7 @@ diff --git a/net/core/sock.c b/net/core/sock.c
  
  #include <net/tcp.h>
  #include <net/busy_poll.h>
-@@ -3560,9 +3561,19 @@ void sock_def_readable(struct sock *sk)
+@@ -3538,9 +3539,19 @@ void sock_def_readable(struct sock *sk)
  
  	rcu_read_lock();
  	wq = rcu_dereference(sk->sk_wq);
