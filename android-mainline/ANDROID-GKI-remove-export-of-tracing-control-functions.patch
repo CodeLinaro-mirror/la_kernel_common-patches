@@ -20,7 +20,7 @@ Change-Id: I50f69cd9930ddc6b876c5c1dd86f51cfb2ee1bac
 diff --git a/kernel/trace/trace.c b/kernel/trace/trace.c
 --- a/kernel/trace/trace.c
 +++ b/kernel/trace/trace.c
-@@ -1106,7 +1106,6 @@ void tracing_on(void)
+@@ -1110,7 +1110,6 @@ void tracing_on(void)
  {
  	tracer_tracing_on(&global_trace);
  }
@@ -28,7 +28,7 @@ diff --git a/kernel/trace/trace.c b/kernel/trace/trace.c
  
  
  static __always_inline void
-@@ -1690,7 +1689,6 @@ int tracing_is_on(void)
+@@ -1694,7 +1693,6 @@ int tracing_is_on(void)
  {
  	return tracer_tracing_is_on(&global_trace);
  }
