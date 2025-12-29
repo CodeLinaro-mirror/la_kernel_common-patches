@@ -49,7 +49,7 @@ Signed-off-by: Richard Chang <richardycc@google.com>
 diff --git a/Documentation/userspace-api/ioctl/ioctl-number.rst b/Documentation/userspace-api/ioctl/ioctl-number.rst
 --- a/Documentation/userspace-api/ioctl/ioctl-number.rst
 +++ b/Documentation/userspace-api/ioctl/ioctl-number.rst
-@@ -383,6 +383,7 @@ Code  Seq#    Include File                                             Comments
+@@ -385,6 +385,7 @@ Code  Seq#    Include File                                             Comments
  0xB8  01-02  uapi/misc/mrvl_cn10k_dpi.h                                Marvell CN10K DPI driver
  0xB8  all    uapi/linux/mshv.h                                         Microsoft Hyper-V /dev/mshv driver
                                                                         <mailto:linux-hyperv@vger.kernel.org>

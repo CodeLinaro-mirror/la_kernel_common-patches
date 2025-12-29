@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream a5ba183bdeee Linux v6.17-549-ga5ba183bdeee
-# Matches android-mainline 35ec97b1af6e ("ANDROID: treewide: rename CONFIG_CFI_CLANG to CONFIG_CFI")
+# Applies onto upstream f3827213abae Linux v6.17-905-gf3827213abae
+# Matches android-mainline 97f4189719dc ("Merge f3827213abae ("Merge tag 'for-6.18-tag' of git://git.kernel.org/pub/scm/linux/kernel/git/kdave/linux") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
