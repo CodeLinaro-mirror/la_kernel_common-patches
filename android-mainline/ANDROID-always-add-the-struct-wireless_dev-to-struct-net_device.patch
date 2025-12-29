@@ -30,7 +30,7 @@ Signed-off-by: Ramji Jiyani <ramjiyani@google.com>
 diff --git a/include/linux/netdevice.h b/include/linux/netdevice.h
 --- a/include/linux/netdevice.h
 +++ b/include/linux/netdevice.h
-@@ -2219,9 +2219,9 @@ struct net_device {
+@@ -2220,9 +2220,9 @@ struct net_device {
  	atomic_t		carrier_up_count;
  	atomic_t		carrier_down_count;
  
@@ -42,7 +42,7 @@ diff --git a/include/linux/netdevice.h b/include/linux/netdevice.h
  	const struct ethtool_ops *ethtool_ops;
  #ifdef CONFIG_NET_L3_MASTER_DEV
  	const struct l3mdev_ops	*l3mdev_ops;
-@@ -2298,9 +2298,8 @@ struct net_device {
+@@ -2299,9 +2299,8 @@ struct net_device {
  #if IS_ENABLED(CONFIG_AX25)
  	struct ax25_dev	__rcu	*ax25_ptr;
  #endif
@@ -56,7 +56,7 @@ diff --git a/include/linux/netdevice.h b/include/linux/netdevice.h
 diff --git a/include/net/cfg80211.h b/include/net/cfg80211.h
 --- a/include/net/cfg80211.h
 +++ b/include/net/cfg80211.h
-@@ -9349,9 +9349,7 @@ int cfg80211_register_netdevice(struct net_device *dev);
+@@ -9488,9 +9488,7 @@ int cfg80211_register_netdevice(struct net_device *dev);
   */
  static inline void cfg80211_unregister_netdevice(struct net_device *dev)
  {
@@ -69,7 +69,7 @@ diff --git a/include/net/cfg80211.h b/include/net/cfg80211.h
 diff --git a/net/batman-adv/hard-interface.c b/net/batman-adv/hard-interface.c
 --- a/net/batman-adv/hard-interface.c
 +++ b/net/batman-adv/hard-interface.c
-@@ -309,11 +309,9 @@ static bool batadv_is_cfg80211_netdev(struct net_device *net_device)
+@@ -310,11 +310,9 @@ static bool batadv_is_cfg80211_netdev(struct net_device *net_device)
  	if (!net_device)
  		return false;
  

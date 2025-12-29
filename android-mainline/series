@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream f79e772258df Linux v6.17-6871-gf79e772258df
-# Matches android-mainline 4a101dfc91d7 ("Revert "ANDROID: Don't include bits/wordsize.h from psock_tpacket"")
+# Applies onto upstream 07fdad3a9375 Linux v6.17-8606-g07fdad3a9375
+# Matches android-mainline dde66ab7d080 ("Merge 07fdad3a9375 ("Merge tag 'net-next-6.18' of git://git.kernel.org/pub/scm/linux/kernel/git/netdev/net-next") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -40,7 +40,6 @@ TODO-BACKPORT-scsi-ufs-core-Add-fill_crypto_prdt-variant-op.patch
 FROMLIST-sched-fix-include-for-task_cpu_possible.patch
 FROMLIST-setlocalversion-use-objtree-include-config-auto.conf.patch
 FROMLIST-Fix-an-integer-overflow-issue-in-the-NSEC_PER_SEC-constant.patch
-FROMLIST-selftests-net-Ensure-assert-triggers-in-psock_tpacket.c.patch
 FROMLIST-selftests-net-psock_tpacket-Fix-null-argument-warning-in-walk_tx.patch
 FROMLIST-selftests-futex-skip-tests-if-shmget-unsupported.patch
 FROMLIST-kunit-prevent-log-overwrite-in-param_tests.patch

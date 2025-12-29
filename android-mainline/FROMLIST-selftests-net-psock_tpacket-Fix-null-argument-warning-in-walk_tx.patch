@@ -25,7 +25,7 @@ Test: bazel build //common:kernel_aarch64_dist
 diff --git a/tools/testing/selftests/net/psock_tpacket.c b/tools/testing/selftests/net/psock_tpacket.c
 --- a/tools/testing/selftests/net/psock_tpacket.c
 +++ b/tools/testing/selftests/net/psock_tpacket.c
-@@ -471,7 +471,7 @@ static void walk_tx(int sock, struct ring *ring)
+@@ -470,7 +470,7 @@ static void walk_tx(int sock, struct ring *ring)
  
  	bug_on(total_packets != 0);
  
