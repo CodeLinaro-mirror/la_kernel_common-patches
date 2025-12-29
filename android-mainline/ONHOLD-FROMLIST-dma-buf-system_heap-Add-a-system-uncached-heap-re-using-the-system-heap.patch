@@ -55,9 +55,20 @@ Signed-off-by: Hridya Valsaraju <hridya@google.com>
 Signed-off-by: Palmer Dabbelt <palmerdabbelt@google.com>
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
- drivers/dma-buf/heaps/system_heap.c | 147 ++++++++++++++++++++++++----
- 1 file changed, 130 insertions(+), 17 deletions(-)
+ drivers/dma-buf/heaps/cma_heap.c    |   3 +
+ drivers/dma-buf/heaps/system_heap.c | 148 ++++++++++++++++++++++++----
+ 2 files changed, 134 insertions(+), 17 deletions(-)
 
+diff --git a/drivers/dma-buf/heaps/cma_heap.c b/drivers/dma-buf/heaps/cma_heap.c
+--- a/drivers/dma-buf/heaps/cma_heap.c
++++ b/drivers/dma-buf/heaps/cma_heap.c
+@@ -425,3 +425,6 @@ static int __init add_default_cma_heap(void)
+ }
+ module_init(add_default_cma_heap);
+ MODULE_DESCRIPTION("DMA-BUF CMA Heap");
++MODULE_LICENSE("GPL v2");
++MODULE_IMPORT_NS("DMA_BUF");
++MODULE_IMPORT_NS("DMA_BUF_HEAP");
 diff --git a/drivers/dma-buf/heaps/system_heap.c b/drivers/dma-buf/heaps/system_heap.c
 --- a/drivers/dma-buf/heaps/system_heap.c
 +++ b/drivers/dma-buf/heaps/system_heap.c
@@ -330,7 +341,7 @@ diff --git a/drivers/dma-buf/heaps/system_heap.c b/drivers/dma-buf/heaps/system_
  	struct dma_heap *sys_heap;
  
  	exp_info.name = "system";
-@@ -423,6 +522,20 @@ static int __init system_heap_create(void)
+@@ -423,6 +522,21 @@ static int __init system_heap_create(void)
  	if (IS_ERR(sys_heap))
  		return PTR_ERR(sys_heap);
  
@@ -351,3 +362,4 @@ diff --git a/drivers/dma-buf/heaps/system_heap.c b/drivers/dma-buf/heaps/system_
  module_init(system_heap_create);
 +MODULE_LICENSE("GPL v2");
 +MODULE_IMPORT_NS("DMA_BUF");
++MODULE_IMPORT_NS("DMA_BUF_HEAP");

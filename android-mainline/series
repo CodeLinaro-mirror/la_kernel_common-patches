@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 38057e323657 Linux v6.17-4091-g38057e323657
-# Matches android-mainline 3fe5a19997e4 ("Merge 38057e323657 ("Merge tag 'soc-drivers-6.18' of git://git.kernel.org/pub/scm/linux/kernel/git/soc/soc") into android-mainline")
+# Matches android-mainline 17661704177d ("ANDROID: pahole -J -j1 for reproducible BTF, again")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -90,8 +90,8 @@ ANDROID-dma-buf-Add-support-to-get-flags-associated-with-a-buffer.patch
 ANDROID-dma-heap-Add-proper-kref-handling-on-dma-buf-heaps.patch
 ANDROID-dma-heap-Refactor-code-to-allow-for-future-in-kernel-users.patch
 ANDROID-dma-heap-Rework-allocation-calls-to-return-struct-dma_buf-instead-of-fd.patch
-ANDROID-add-dma-buf-namespace-to-system_heap.c-cma_heap.c.patch
 ANDROID-virtio-disable-virtio_dma_buf-callback-checks-with-CFI.patch
+ANDROID-dma-buf-heaps-Allow-cma-heaps-to-be-configured-as-a-module.patch
 _____ANNOTATION-driver-framework-and-misc-driver-changes_____.patch
 Revert-clk-Emit-a-stern-warning-with-writable-debugfs-enabled.patch
 ANDROID-clk-add-pre-and-post-change-rate-callbacks.patch
@@ -188,6 +188,7 @@ ANDROID-kbuild-add-support-for-compiling-external-device-trees.patch
 Revert-kbuild-Only-default-to-Werror-if-COMPILE_TEST.patch
 ANDROID-kbuild-Add-support-for-installing-out-of-tree-kernel-headers.patch
 Reapply-ANDROID-kheader-kheaders-Follow-symlinks-to-source-files.patch
+ANDROID-pahole-J-j1-for-reproducible-BTF-again.patch
 NOUPSTREAM-ANDROID-README.md.patch
 NOUPSTREAM-ANDROID-TEST_MAPPING.patch
 NOUPSTREAM-ANDROID-OWNERS.patch
