@@ -439,7 +439,7 @@ diff --git a/kernel/softirq.c b/kernel/softirq.c
  const char * const softirq_to_name[NR_SOFTIRQS] = {
  	"HI", "TIMER", "NET_TX", "NET_RX", "BLOCK", "IRQ_POLL",
  	"TASKLET", "SCHED", "HRTIMER", "RCU"
-@@ -533,6 +548,21 @@ static inline bool lockdep_softirq_start(void) { return false; }
+@@ -576,6 +591,21 @@ static inline bool lockdep_softirq_start(void) { return false; }
  static inline void lockdep_softirq_end(bool in_hardirq) { }
  #endif
  
@@ -461,7 +461,7 @@ diff --git a/kernel/softirq.c b/kernel/softirq.c
  static void handle_softirqs(bool ksirqd)
  {
  	unsigned long end = jiffies + MAX_SOFTIRQ_TIME;
-@@ -540,6 +570,7 @@ static void handle_softirqs(bool ksirqd)
+@@ -583,6 +613,7 @@ static void handle_softirqs(bool ksirqd)
  	int max_restart = MAX_SOFTIRQ_RESTART;
  	struct softirq_action *h;
  	bool in_hardirq;
@@ -469,7 +469,7 @@ diff --git a/kernel/softirq.c b/kernel/softirq.c
  	__u32 pending;
  	int softirq_bit;
  
-@@ -551,14 +582,17 @@ static void handle_softirqs(bool ksirqd)
+@@ -594,14 +625,17 @@ static void handle_softirqs(bool ksirqd)
  	current->flags &= ~PF_MEMALLOC;
  
  	pending = local_softirq_pending();
@@ -488,7 +488,7 @@ diff --git a/kernel/softirq.c b/kernel/softirq.c
  
  	local_irq_enable();
  
-@@ -588,19 +622,23 @@ static void handle_softirqs(bool ksirqd)
+@@ -631,19 +665,23 @@ static void handle_softirqs(bool ksirqd)
  		pending >>= softirq_bit;
  	}
  
