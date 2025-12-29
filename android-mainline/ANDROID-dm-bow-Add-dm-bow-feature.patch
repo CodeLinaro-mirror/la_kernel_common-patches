@@ -121,7 +121,7 @@ new file mode 100644
 diff --git a/drivers/md/Kconfig b/drivers/md/Kconfig
 --- a/drivers/md/Kconfig
 +++ b/drivers/md/Kconfig
-@@ -657,6 +657,32 @@ config DM_AUDIT
+@@ -686,6 +686,32 @@ config DM_AUDIT
  	  Enables audit logging of several security relevant events in the
  	  particular device-mapper targets, especially the integrity target.
  
@@ -157,7 +157,7 @@ diff --git a/drivers/md/Kconfig b/drivers/md/Kconfig
 diff --git a/drivers/md/Makefile b/drivers/md/Makefile
 --- a/drivers/md/Makefile
 +++ b/drivers/md/Makefile
-@@ -81,6 +81,9 @@ obj-$(CONFIG_DM_INTEGRITY)	+= dm-integrity.o
+@@ -83,6 +83,9 @@ obj-$(CONFIG_DM_INTEGRITY)	+= dm-integrity.o
  obj-$(CONFIG_DM_ZONED)		+= dm-zoned.o
  obj-$(CONFIG_DM_WRITECACHE)	+= dm-writecache.o
  obj-$(CONFIG_SECURITY_LOADPIN_VERITY)	+= dm-verity-loadpin.o

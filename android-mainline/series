@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 38057e323657 Linux v6.17-4091-g38057e323657
-# Matches android-mainline 17661704177d ("ANDROID: pahole -J -j1 for reproducible BTF, again")
+# Applies onto upstream e1b1d03ceec3 Linux v6.17-4450-ge1b1d03ceec3
+# Matches android-mainline 96f88b08c100 ("Merge e1b1d03ceec3 ("Merge tag 'for-6.18/block-20250929' of git://git.kernel.org/pub/scm/linux/kernel/git/axboe/linux") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch

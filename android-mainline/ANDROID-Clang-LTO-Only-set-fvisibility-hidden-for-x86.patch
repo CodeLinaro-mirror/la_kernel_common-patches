@@ -20,7 +20,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 diff --git a/Makefile b/Makefile
 --- a/Makefile
 +++ b/Makefile
-@@ -1008,7 +1008,13 @@ CC_FLAGS_LTO	:= -flto=thin -fsplit-lto-unit
+@@ -1005,7 +1005,13 @@ CC_FLAGS_LTO	:= -flto=thin -fsplit-lto-unit
  else
  CC_FLAGS_LTO	:= -flto
  endif

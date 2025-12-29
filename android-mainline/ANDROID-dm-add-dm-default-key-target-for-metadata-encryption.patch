@@ -74,7 +74,7 @@ diff --git a/block/bio.c b/block/bio.c
 diff --git a/block/blk-crypto-fallback.c b/block/blk-crypto-fallback.c
 --- a/block/blk-crypto-fallback.c
 +++ b/block/blk-crypto-fallback.c
-@@ -182,6 +182,8 @@ static struct bio *blk_crypto_fallback_clone_bio(struct bio *bio_src)
+@@ -181,6 +181,8 @@ static struct bio *blk_crypto_fallback_clone_bio(struct bio *bio_src)
  
  	bio_clone_blkg_association(bio, bio_src);
  
@@ -86,7 +86,7 @@ diff --git a/block/blk-crypto-fallback.c b/block/blk-crypto-fallback.c
 diff --git a/drivers/md/Kconfig b/drivers/md/Kconfig
 --- a/drivers/md/Kconfig
 +++ b/drivers/md/Kconfig
-@@ -284,6 +284,27 @@ config DM_CRYPT
+@@ -312,6 +312,27 @@ config DM_CRYPT
  
  	  If unsure, say N.
  
@@ -117,7 +117,7 @@ diff --git a/drivers/md/Kconfig b/drivers/md/Kconfig
 diff --git a/drivers/md/Makefile b/drivers/md/Makefile
 --- a/drivers/md/Makefile
 +++ b/drivers/md/Makefile
-@@ -53,6 +53,7 @@ obj-$(CONFIG_DM_UNSTRIPED)	+= dm-unstripe.o
+@@ -55,6 +55,7 @@ obj-$(CONFIG_DM_UNSTRIPED)	+= dm-unstripe.o
  obj-$(CONFIG_DM_BUFIO)		+= dm-bufio.o
  obj-$(CONFIG_DM_BIO_PRISON)	+= dm-bio-prison.o
  obj-$(CONFIG_DM_CRYPT)		+= dm-crypt.o
@@ -719,7 +719,7 @@ diff --git a/include/linux/blk-crypto.h b/include/linux/blk-crypto.h
 diff --git a/include/linux/blk_types.h b/include/linux/blk_types.h
 --- a/include/linux/blk_types.h
 +++ b/include/linux/blk_types.h
-@@ -250,6 +250,9 @@ struct bio {
+@@ -247,6 +247,9 @@ struct bio {
  
  #ifdef CONFIG_BLK_INLINE_ENCRYPTION
  	struct bio_crypt_ctx	*bi_crypt_context;
