@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream a5ba183bdeee Linux v6.17-549-ga5ba183bdeee
-# Matches android-mainline bb2525ae7396 ("Merge a5ba183bdeee ("Merge tag 'hardening-v6.18-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/kees/linux") into android-mainline")
+# Matches android-mainline 35ec97b1af6e ("ANDROID: treewide: rename CONFIG_CFI_CLANG to CONFIG_CFI")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
