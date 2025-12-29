@@ -1467,15 +1467,15 @@ diff --git a/tools/testing/selftests/filesystems/binderfs/binderfs_test.c b/tool
 diff --git a/tools/testing/selftests/futex/functional/futex_wait_wouldblock.c b/tools/testing/selftests/futex/functional/futex_wait_wouldblock.c
 --- a/tools/testing/selftests/futex/functional/futex_wait_wouldblock.c
 +++ b/tools/testing/selftests/futex/functional/futex_wait_wouldblock.c
-@@ -98,7 +98,7 @@ int main(int argc, char *argv[])
- 	info("Calling futex_waitv on f1: %u @ %p with val=%u\n", f1, &f1, f1+1);
+@@ -70,7 +70,7 @@ TEST(futex_waitv_wouldblock)
+ 	ksft_print_dbg_msg("Calling futex_waitv on f1: %u @ %p with val=%u\n", f1, &f1, f1+1);
  	res = futex_waitv(&waitv, 1, 0, &to, CLOCK_MONOTONIC);
  	if (!res || errno != EWOULDBLOCK) {
 -		ksft_test_result_fail("futex_waitv returned: %d %s\n",
 +		ksft_test_result_pass("futex_waitv returned: %d %s\n",
  				      res ? errno : res,
  				      res ? strerror(errno) : "");
- 		ret = RET_FAIL;
+ 	} else {
 diff --git a/tools/testing/selftests/net/psock_tpacket.c b/tools/testing/selftests/net/psock_tpacket.c
 --- a/tools/testing/selftests/net/psock_tpacket.c
 +++ b/tools/testing/selftests/net/psock_tpacket.c

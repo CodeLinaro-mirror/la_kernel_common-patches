@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream d8de3685f1a2 Linux v6.17-1315-gd8de3685f1a2
-# Matches android-mainline 2d4ec485a8f9 ("Revert "ANDROID: futex: Skip when futex_waitv/shmget not implemented"")
+# Applies onto upstream c574fb2ed7c9 Linux v6.17-1341-gc574fb2ed7c9
+# Matches android-mainline af8f994ee77d ("Merge c574fb2ed7c9 ("Merge tag 'locking-futex-2025-09-29' of git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch

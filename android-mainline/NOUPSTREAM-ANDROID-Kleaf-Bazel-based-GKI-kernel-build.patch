@@ -25,12 +25,14 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  BUILD.bazel               | 3246 +++++++++++++++++++++++++++++++++++++
  Makefile                  |    4 +
  bazel/abi.bzl             |  156 ++
+ bazel/constants.scl       |    6 +
  bazel/modules.bzl         |   16 +
  bazel/modules_private.bzl |  332 ++++
  modules.bzl               |   34 +
- 6 files changed, 3788 insertions(+)
+ 7 files changed, 3794 insertions(+)
  create mode 100644 BUILD.bazel
  create mode 100644 bazel/abi.bzl
+ create mode 100644 bazel/constants.scl
  create mode 100644 bazel/modules.bzl
  create mode 100644 bazel/modules_private.bzl
  create mode 100644 modules.bzl
@@ -3461,6 +3463,17 @@ new file mode 100644
 +        visibility = visibility,
 +        out = out,
 +    )
+diff --git a/bazel/constants.scl b/bazel/constants.scl
+new file mode 100644
+--- /dev/null
++++ b/bazel/constants.scl
+@@ -0,0 +1,6 @@
++BRANCH="android-mainline"
++CLANG_VERSION="r547379"
++RUSTC_VERSION="1.88.0"
++AARCH64_NDK_TRIPLE="aarch64-linux-android31"
++X86_64_NDK_TRIPLE="x86_64-linux-android31"
++ARM_NDK_TRIPLE="arm-linux-androideabi31"
 diff --git a/bazel/modules.bzl b/bazel/modules.bzl
 new file mode 100644
 --- /dev/null
