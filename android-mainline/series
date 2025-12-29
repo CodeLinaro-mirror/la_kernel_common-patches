@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 18b19abc3709 Linux v6.17-179-g18b19abc3709
-# Matches android-mainline d16af04857ca ("Merge 18b19abc3709 ("Merge tag 'namespace-6.18-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs") into android-mainline")
+# Applies onto upstream 263e777ee3e0 Linux v6.17-185-g263e777ee3e0
+# Matches android-mainline 5f8371b258ca ("Merge 263e777ee3e0 ("Merge tag 'vfs-6.18-rc1.writeback' of git://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
