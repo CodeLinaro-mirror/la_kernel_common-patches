@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 8804d970fab4 Linux v6.17-9023-g8804d970fab4
-# Matches android-mainline 1efb47c839a2 ("Revert "selftests/mm/uffd: refactor non-composite global vars into struct"")
+# Applies onto upstream e406d57be7bd Linux v6.17-9099-ge406d57be7bd
+# Matches android-mainline 65b5566c0da4 ("Merge e406d57be7bd ("Merge tag 'mm-nonmm-stable-2025-10-02-15-29' of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch

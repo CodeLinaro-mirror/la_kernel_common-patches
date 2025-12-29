@@ -430,7 +430,7 @@ diff --git a/kernel/fork.c b/kernel/fork.c
  	if (args->name)
  		strscpy_pad(p->comm, args->name, sizeof(p->comm));
  
-@@ -2616,6 +2620,8 @@ pid_t kernel_clone(struct kernel_clone_args *args)
+@@ -2612,6 +2616,8 @@ pid_t kernel_clone(struct kernel_clone_args *args)
  	if (IS_ERR(p))
  		return PTR_ERR(p);
  
