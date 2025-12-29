@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream e5f0a698b34e Linux v6.17
-# Matches android-mainline fd19bf440c84 ("ANDROID: kleaf: move Bazel files to bazel/ folder.")
+# Applies onto upstream 18b19abc3709 Linux v6.17-179-g18b19abc3709
+# Matches android-mainline d16af04857ca ("Merge 18b19abc3709 ("Merge tag 'namespace-6.18-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch

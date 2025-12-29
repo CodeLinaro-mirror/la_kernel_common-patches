@@ -438,7 +438,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  	return success;
  }
  
-@@ -4492,6 +4574,8 @@ static void __sched_fork(unsigned long clone_flags, struct task_struct *p)
+@@ -4492,6 +4574,8 @@ static void __sched_fork(u64 clone_flags, struct task_struct *p)
  	p->se.cfs_rq			= NULL;
  #endif
  
@@ -449,14 +449,14 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  	memset(&p->stats, 0, sizeof(p->stats));
 @@ -4709,6 +4793,8 @@ late_initcall(sched_core_sysctl_init);
   */
- int sched_fork(unsigned long clone_flags, struct task_struct *p)
+ int sched_fork(u64 clone_flags, struct task_struct *p)
  {
 +	trace_android_rvh_sched_fork(p);
 +
  	__sched_fork(clone_flags, p);
  	/*
  	 * We mark the process as NEW here. This guarantees that
-@@ -4721,6 +4807,7 @@ int sched_fork(unsigned long clone_flags, struct task_struct *p)
+@@ -4721,6 +4807,7 @@ int sched_fork(u64 clone_flags, struct task_struct *p)
  	 * Make sure we do not leak PI boosting priority to the child.
  	 */
  	p->prio = current->normal_prio;
@@ -464,7 +464,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  	uclamp_fork(p);
  
-@@ -4763,6 +4850,7 @@ int sched_fork(unsigned long clone_flags, struct task_struct *p)
+@@ -4763,6 +4850,7 @@ int sched_fork(u64 clone_flags, struct task_struct *p)
  	}
  
  	init_entity_runnable_average(&p->se);

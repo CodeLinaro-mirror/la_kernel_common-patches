@@ -27,7 +27,7 @@ diff --git a/fs/eventpoll.c b/fs/eventpoll.c
  
  	/*
  	 * usage count, used together with epitem->dying to
-@@ -2141,24 +2140,23 @@ static int ep_poll(struct eventpoll *ep, struct epoll_event __user *events,
+@@ -2054,24 +2053,23 @@ static int ep_poll(struct eventpoll *ep, struct epoll_event __user *events,
  }
  
  /**
@@ -59,7 +59,7 @@ diff --git a/fs/eventpoll.c b/fs/eventpoll.c
  	mutex_lock_nested(&ep->mtx, depth + 1);
  	ep->gen = loop_check_gen;
  	for (rbp = rb_first_cached(&ep->rbr); rbp; rbp = rb_next(rbp)) {
-@@ -2166,11 +2164,13 @@ static int ep_loop_check_proc(struct eventpoll *ep, int depth)
+@@ -2079,11 +2077,13 @@ static int ep_loop_check_proc(struct eventpoll *ep, int depth)
  		if (unlikely(is_file_epoll(epi->ffd.file))) {
  			struct eventpoll *ep_tovisit;
  			ep_tovisit = epi->ffd.file->private_data;
@@ -76,7 +76,7 @@ diff --git a/fs/eventpoll.c b/fs/eventpoll.c
  				break;
  		} else {
  			/*
-@@ -2184,27 +2184,9 @@ static int ep_loop_check_proc(struct eventpoll *ep, int depth)
+@@ -2097,27 +2097,9 @@ static int ep_loop_check_proc(struct eventpoll *ep, int depth)
  			list_file(epi->ffd.file);
  		}
  	}
@@ -105,7 +105,7 @@ diff --git a/fs/eventpoll.c b/fs/eventpoll.c
  }
  
  /**
-@@ -2220,22 +2202,8 @@ static int ep_get_upwards_depth_proc(struct eventpoll *ep, int depth)
+@@ -2133,22 +2115,8 @@ static int ep_get_upwards_depth_proc(struct eventpoll *ep, int depth)
   */
  static int ep_loop_check(struct eventpoll *ep, struct eventpoll *to)
  {

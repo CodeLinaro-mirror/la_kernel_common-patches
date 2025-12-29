@@ -21,7 +21,7 @@ Signed-off-by: Carlos Llamas <cmllamas@google.com>
 diff --git a/fs/eventpoll.c b/fs/eventpoll.c
 --- a/fs/eventpoll.c
 +++ b/fs/eventpoll.c
-@@ -2190,7 +2190,9 @@ static int ep_loop_check_proc(struct eventpoll *ep, int depth)
+@@ -2103,7 +2103,9 @@ static int ep_loop_check_proc(struct eventpoll *ep, int depth)
  	return result;
  }
  
