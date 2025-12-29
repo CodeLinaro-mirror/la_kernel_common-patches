@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 8804d970fab4 Linux v6.17-9023-g8804d970fab4
-# Matches android-mainline a79cfe419072 ("Merge 8804d970fab4 ("Merge tag 'mm-stable-2025-10-01-19-00' of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm") into android-mainline")
+# Matches android-mainline 1efb47c839a2 ("Revert "selftests/mm/uffd: refactor non-composite global vars into struct"")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -27,6 +27,7 @@ Revert-kbuild-remove-EXTRA_-FLAGS-support.patch
 Revert-eventpoll-fix-sphinx-documentation-build-warning.patch
 Revert-eventpoll-Fix-semi-unbounded-recursion.patch
 Revert-PCI-dwc-Switch-to-msi_create_parent_irq_domain.patch
+Revert-selftests-mm-uffd-refactor-non-composite-global-vars-into-struct.patch
 _____ANNOTATION-pending-upstream_____.patch
 ONHOLD-FROMLIST-dma-buf-dma-heap-Keep-track-of-the-heap-device-struct.patch
 ONHOLD-FROMLIST-dma-buf-system_heap-Add-a-system-uncached-heap-re-using-the-system-heap.patch
