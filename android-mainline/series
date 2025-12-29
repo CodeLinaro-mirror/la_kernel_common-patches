@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 05a54fa77328 Linux v6.17-4944-g05a54fa77328
-# Matches android-mainline eb5e5c1f626e ("ANDROID: gki_defconfig: Enable Tegra SoCs")
+# Applies onto upstream f79e772258df Linux v6.17-6871-gf79e772258df
+# Matches android-mainline 210053eb2c9f ("Merge f79e772258df ("Merge tag 'media/v6.18-1' of git://git.kernel.org/pub/scm/linux/kernel/git/mchehab/linux-media") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
