@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 449c2b302c8e Linux v6.17-193-g449c2b302c8e
-# Matches android-mainline 9bc5257fd690 ("Merge 449c2b302c8e ("Merge tag 'vfs-6.18-rc1.async' of git://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs") into android-mainline")
+# Matches android-mainline f231e1f4f940 ("ANDROID: incfs: unify {old|new}_mnt_idmap in renamedata")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch

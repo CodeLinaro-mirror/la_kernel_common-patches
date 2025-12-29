@@ -36,10 +36,10 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  fs/incfs/sysfs.h                         |   22 +
  fs/incfs/verity.c                        |  821 +++++++++
  fs/incfs/verity.h                        |   49 +
- fs/incfs/vfs.c                           | 2007 ++++++++++++++++++++++
+ fs/incfs/vfs.c                           | 2006 ++++++++++++++++++++++
  fs/incfs/vfs.h                           |   33 +
  include/uapi/linux/incrementalfs.h       |  590 +++++++
- 24 files changed, 9284 insertions(+)
+ 24 files changed, 9283 insertions(+)
  create mode 100644 Documentation/ABI/testing/sysfs-fs-incfs
  create mode 100644 Documentation/filesystems/incfs.rst
  create mode 100644 fs/incfs/Kconfig
@@ -6840,7 +6840,7 @@ diff --git a/fs/incfs/vfs.c b/fs/incfs/vfs.c
 new file mode 100644
 --- /dev/null
 +++ b/fs/incfs/vfs.c
-@@ -0,0 +1,2007 @@
+@@ -0,0 +1,2006 @@
 +// SPDX-License-Identifier: GPL-2.0
 +/*
 + * Copyright 2018 Google LLC
@@ -8262,8 +8262,7 @@ new file mode 100644
 +	rd.new_parent	= backing_new_dir_dentry;
 +	rd.new_dentry	= backing_new_dentry;
 +	rd.flags	= flags;
-+	rd.old_mnt_idmap = &nop_mnt_idmap;
-+	rd.new_mnt_idmap = &nop_mnt_idmap;
++	rd.mnt_idmap	= &nop_mnt_idmap;
 +	rd.delegated_inode = NULL;
 +
 +	error = vfs_rename(&rd);
