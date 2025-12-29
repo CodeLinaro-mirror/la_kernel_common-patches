@@ -126,7 +126,7 @@ diff --git a/security/selinux/avc.c b/security/selinux/avc.c
  struct avc_entry {
  	u32			ssid;
  	u32			tsid;
-@@ -436,6 +439,7 @@ static void avc_node_free(struct rcu_head *rhead)
+@@ -435,6 +438,7 @@ static void avc_node_free(struct rcu_head *rhead)
  
  static void avc_node_delete(struct avc_node *node)
  {
@@ -134,7 +134,7 @@ diff --git a/security/selinux/avc.c b/security/selinux/avc.c
  	hlist_del_rcu(&node->list);
  	call_rcu(&node->rhead, avc_node_free);
  	atomic_dec(&selinux_avc.avc_cache.active_nodes);
-@@ -451,6 +455,7 @@ static void avc_node_kill(struct avc_node *node)
+@@ -450,6 +454,7 @@ static void avc_node_kill(struct avc_node *node)
  
  static void avc_node_replace(struct avc_node *new, struct avc_node *old)
  {
@@ -142,7 +142,7 @@ diff --git a/security/selinux/avc.c b/security/selinux/avc.c
  	hlist_replace_rcu(&old->list, &new->list);
  	call_rcu(&old->rhead, avc_node_free);
  	atomic_dec(&selinux_avc.avc_cache.active_nodes);
-@@ -557,8 +562,10 @@ static struct avc_node *avc_lookup(u32 ssid, u32 tsid, u16 tclass)
+@@ -556,8 +561,10 @@ static struct avc_node *avc_lookup(u32 ssid, u32 tsid, u16 tclass)
  	avc_cache_stats_incr(lookups);
  	node = avc_search_node(ssid, tsid, tclass);
  
@@ -154,7 +154,7 @@ diff --git a/security/selinux/avc.c b/security/selinux/avc.c
  
  	avc_cache_stats_incr(misses);
  	return NULL;
-@@ -638,6 +645,7 @@ static void avc_insert(u32 ssid, u32 tsid, u16 tclass,
+@@ -637,6 +644,7 @@ static void avc_insert(u32 ssid, u32 tsid, u16 tclass,
  		}
  	}
  	hlist_add_head_rcu(&node->list, head);

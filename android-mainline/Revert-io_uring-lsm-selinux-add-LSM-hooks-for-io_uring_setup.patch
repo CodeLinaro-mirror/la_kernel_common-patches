@@ -102,7 +102,7 @@ diff --git a/security/security.c b/security/security.c
 diff --git a/security/selinux/hooks.c b/security/selinux/hooks.c
 --- a/security/selinux/hooks.c
 +++ b/security/selinux/hooks.c
-@@ -7283,19 +7283,6 @@ static int selinux_uring_cmd(struct io_uring_cmd *ioucmd)
+@@ -7287,19 +7287,6 @@ static int selinux_uring_cmd(struct io_uring_cmd *ioucmd)
  	return avc_has_perm(current_sid(), isec->sid,
  			    SECCLASS_IO_URING, IO_URING__CMD, &ad);
  }
@@ -122,7 +122,7 @@ diff --git a/security/selinux/hooks.c b/security/selinux/hooks.c
  #endif /* CONFIG_IO_URING */
  
  static const struct lsm_id selinux_lsmid = {
-@@ -7551,7 +7538,6 @@ static struct security_hook_list selinux_hooks[] __ro_after_init = {
+@@ -7555,7 +7542,6 @@ static struct security_hook_list selinux_hooks[] __ro_after_init = {
  	LSM_HOOK_INIT(uring_override_creds, selinux_uring_override_creds),
  	LSM_HOOK_INIT(uring_sqpoll, selinux_uring_sqpoll),
  	LSM_HOOK_INIT(uring_cmd, selinux_uring_cmd),
