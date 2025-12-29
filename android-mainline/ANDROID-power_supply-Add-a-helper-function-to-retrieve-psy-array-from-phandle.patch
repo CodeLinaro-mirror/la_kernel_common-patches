@@ -143,7 +143,7 @@ diff --git a/include/linux/power_supply.h b/include/linux/power_supply.h
  };
  
  enum {
-@@ -809,6 +815,10 @@ static inline struct power_supply *power_supply_get_by_name(const char *name)
+@@ -811,6 +817,10 @@ static inline struct power_supply *power_supply_get_by_name(const char *name)
  #endif
  extern struct power_supply *power_supply_get_by_reference(struct fwnode_handle *fwnode,
  							  const char *property);
