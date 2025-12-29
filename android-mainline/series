@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream e1b1d03ceec3 Linux v6.17-4450-ge1b1d03ceec3
-# Matches android-mainline 96f88b08c100 ("Merge e1b1d03ceec3 ("Merge tag 'for-6.18/block-20250929' of git://git.kernel.org/pub/scm/linux/kernel/git/axboe/linux") into android-mainline")
+# Matches android-mainline 749c4bff73d5 ("UPSTREAM: f2fs: don't call iput() from f2fs_drop_inode()")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -43,6 +43,8 @@ FROMLIST-Fix-an-integer-overflow-issue-in-the-NSEC_PER_SEC-constant.patch
 FROMLIST-selftests-net-Ensure-assert-triggers-in-psock_tpacket.c.patch
 FROMLIST-selftests-net-psock_tpacket-Fix-null-argument-warning-in-walk_tx.patch
 FROMLIST-selftests-futex-skip-tests-if-shmget-unsupported.patch
+FROMLIST-kunit-prevent-log-overwrite-in-param_tests.patch
+UPSTREAM-f2fs-don-t-call-iput-from-f2fs_drop_inode.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 ANDROID-binder-fix-race-in-priority-restore.patch
