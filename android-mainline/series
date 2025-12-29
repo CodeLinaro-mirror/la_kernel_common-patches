@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 1896ce8eb6c6 Linux v6.17-514-g1896ce8eb6c6
-# Matches android-mainline 4183ad8e17b5 ("Merge 1896ce8eb6c6 ("Merge tag 'fsverity-for-linus' of git://git.kernel.org/pub/scm/fs/fsverity/linux") into android-mainline")
+# Matches android-mainline 1d1d1e6f9558 ("ANDROID: sched: Export migrate_swap function")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
