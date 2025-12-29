@@ -28,7 +28,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 diff --git a/drivers/dma-buf/dma-heap.c b/drivers/dma-buf/dma-heap.c
 --- a/drivers/dma-buf/dma-heap.c
 +++ b/drivers/dma-buf/dma-heap.c
-@@ -30,6 +30,7 @@
+@@ -31,6 +31,7 @@
   * @heap_devt:		heap device node
   * @list:		list head connecting to list of heaps
   * @heap_cdev:		heap char device
@@ -36,7 +36,7 @@ diff --git a/drivers/dma-buf/dma-heap.c b/drivers/dma-buf/dma-heap.c
   *
   * Represents a heap of memory from which buffers can be made.
   */
-@@ -40,6 +41,7 @@ struct dma_heap {
+@@ -41,6 +42,7 @@ struct dma_heap {
  	dev_t heap_devt;
  	struct list_head list;
  	struct cdev heap_cdev;
@@ -44,9 +44,9 @@ diff --git a/drivers/dma-buf/dma-heap.c b/drivers/dma-buf/dma-heap.c
  };
  
  static LIST_HEAD(heap_list);
-@@ -203,6 +205,18 @@ void *dma_heap_get_drvdata(struct dma_heap *heap)
- 	return heap->priv;
+@@ -205,6 +207,18 @@ void *dma_heap_get_drvdata(struct dma_heap *heap)
  }
+ EXPORT_SYMBOL_NS_GPL(dma_heap_get_drvdata, "DMA_BUF_HEAP");
  
 +/**
 + * dma_heap_get_dev() - get device struct for the heap
@@ -63,7 +63,7 @@ diff --git a/drivers/dma-buf/dma-heap.c b/drivers/dma-buf/dma-heap.c
  /**
   * dma_heap_get_name - get heap name
   * @heap: DMA-Heap to retrieve the name of
-@@ -222,7 +236,6 @@ const char *dma_heap_get_name(struct dma_heap *heap)
+@@ -225,7 +239,6 @@ EXPORT_SYMBOL_NS_GPL(dma_heap_get_name, "DMA_BUF_HEAP");
  struct dma_heap *dma_heap_add(const struct dma_heap_export_info *exp_info)
  {
  	struct dma_heap *heap, *h, *err_ret;
@@ -71,7 +71,7 @@ diff --git a/drivers/dma-buf/dma-heap.c b/drivers/dma-buf/dma-heap.c
  	unsigned int minor;
  	int ret;
  
-@@ -264,17 +277,20 @@ struct dma_heap *dma_heap_add(const struct dma_heap_export_info *exp_info)
+@@ -267,17 +280,20 @@ struct dma_heap *dma_heap_add(const struct dma_heap_export_info *exp_info)
  		goto err1;
  	}
  
@@ -99,7 +99,7 @@ diff --git a/drivers/dma-buf/dma-heap.c b/drivers/dma-buf/dma-heap.c
  	mutex_lock(&heap_list_lock);
  	/* check the name is unique */
  	list_for_each_entry(h, &heap_list, list) {
-@@ -283,6 +299,7 @@ struct dma_heap *dma_heap_add(const struct dma_heap_export_info *exp_info)
+@@ -286,6 +302,7 @@ struct dma_heap *dma_heap_add(const struct dma_heap_export_info *exp_info)
  			pr_err("dma_heap: Already registered heap named %s\n",
  			       exp_info->name);
  			err_ret = ERR_PTR(-EINVAL);

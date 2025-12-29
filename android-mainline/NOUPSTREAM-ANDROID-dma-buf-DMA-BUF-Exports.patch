@@ -52,7 +52,7 @@ diff --git a/drivers/dma-buf/dma-buf.c b/drivers/dma-buf/dma-buf.c
 diff --git a/drivers/dma-buf/dma-heap.c b/drivers/dma-buf/dma-heap.c
 --- a/drivers/dma-buf/dma-heap.c
 +++ b/drivers/dma-buf/dma-heap.c
-@@ -51,7 +51,7 @@ static dev_t dma_heap_devt;
+@@ -52,7 +52,7 @@ static dev_t dma_heap_devt;
  static struct class *dma_heap_class;
  static DEFINE_XARRAY_ALLOC(dma_heap_minors);
  
@@ -61,7 +61,7 @@ diff --git a/drivers/dma-buf/dma-heap.c b/drivers/dma-buf/dma-heap.c
  {
  	struct dma_heap *h;
  
-@@ -66,11 +66,14 @@ static struct dma_heap *dma_heap_find(const char *name)
+@@ -67,11 +67,14 @@ static struct dma_heap *dma_heap_find(const char *name)
  	mutex_unlock(&heap_list_lock);
  	return NULL;
  }
@@ -76,7 +76,7 @@ diff --git a/drivers/dma-buf/dma-heap.c b/drivers/dma-buf/dma-heap.c
  
  struct dma_buf *dma_heap_buffer_alloc(struct dma_heap *heap, size_t len,
  				      u32 fd_flags,
-@@ -91,10 +94,11 @@ struct dma_buf *dma_heap_buffer_alloc(struct dma_heap *heap, size_t len,
+@@ -92,10 +95,11 @@ struct dma_buf *dma_heap_buffer_alloc(struct dma_heap *heap, size_t len,
  
  	return heap->ops->allocate(heap, len, fd_flags, heap_flags);
  }
@@ -90,7 +90,7 @@ diff --git a/drivers/dma-buf/dma-heap.c b/drivers/dma-buf/dma-heap.c
  {
  	struct dma_buf *dmabuf;
  	int fd;
-@@ -112,6 +116,7 @@ int dma_heap_bufferfd_alloc(struct dma_heap *heap, size_t len,
+@@ -113,6 +117,7 @@ int dma_heap_bufferfd_alloc(struct dma_heap *heap, size_t len,
  	return fd;
  
  }
@@ -98,7 +98,7 @@ diff --git a/drivers/dma-buf/dma-heap.c b/drivers/dma-buf/dma-heap.c
  
  static int dma_heap_open(struct inode *inode, struct file *file)
  {
-@@ -260,6 +265,7 @@ void dma_heap_put(struct dma_heap *h)
+@@ -262,6 +267,7 @@ void dma_heap_put(struct dma_heap *h)
  	kref_put(&h->refcount, dma_heap_release);
  	mutex_unlock(&heap_list_lock);
  }
@@ -106,7 +106,7 @@ diff --git a/drivers/dma-buf/dma-heap.c b/drivers/dma-buf/dma-heap.c
  
  /**
   * dma_heap_get_dev() - get device struct for the heap
-@@ -272,6 +278,7 @@ struct device *dma_heap_get_dev(struct dma_heap *heap)
+@@ -274,6 +280,7 @@ struct device *dma_heap_get_dev(struct dma_heap *heap)
  {
  	return heap->heap_dev;
  }

@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream f8912147dba3 Linux v6.17-3924-gf8912147dba3
-# Matches android-mainline 78e9b0f05656 ("Revert "ANDROID: Export dma_heap_add to modularize heaps"")
+# Applies onto upstream 38057e323657 Linux v6.17-4091-g38057e323657
+# Matches android-mainline 3fe5a19997e4 ("Merge 38057e323657 ("Merge tag 'soc-drivers-6.18' of git://git.kernel.org/pub/scm/linux/kernel/git/soc/soc") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch

@@ -35,7 +35,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 diff --git a/drivers/dma-buf/dma-heap.c b/drivers/dma-buf/dma-heap.c
 --- a/drivers/dma-buf/dma-heap.c
 +++ b/drivers/dma-buf/dma-heap.c
-@@ -41,6 +41,7 @@ struct dma_heap {
+@@ -42,6 +42,7 @@ struct dma_heap {
  	dev_t heap_devt;
  	struct list_head list;
  	struct cdev heap_cdev;
@@ -43,9 +43,9 @@ diff --git a/drivers/dma-buf/dma-heap.c b/drivers/dma-buf/dma-heap.c
  	struct device *heap_dev;
  };
  
-@@ -205,6 +206,32 @@ void *dma_heap_get_drvdata(struct dma_heap *heap)
- 	return heap->priv;
+@@ -207,6 +208,32 @@ void *dma_heap_get_drvdata(struct dma_heap *heap)
  }
+ EXPORT_SYMBOL_NS_GPL(dma_heap_get_drvdata, "DMA_BUF_HEAP");
  
 +static void dma_heap_release(struct kref *ref)
 +{
@@ -76,7 +76,7 @@ diff --git a/drivers/dma-buf/dma-heap.c b/drivers/dma-buf/dma-heap.c
  /**
   * dma_heap_get_dev() - get device struct for the heap
   * @heap: DMA-Heap to retrieve device struct from
-@@ -253,6 +280,7 @@ struct dma_heap *dma_heap_add(const struct dma_heap_export_info *exp_info)
+@@ -256,6 +283,7 @@ struct dma_heap *dma_heap_add(const struct dma_heap_export_info *exp_info)
  	if (!heap)
  		return ERR_PTR(-ENOMEM);
  
