@@ -634,14 +634,14 @@ diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
 diff --git a/kernel/sched/ext.c b/kernel/sched/ext.c
 --- a/kernel/sched/ext.c
 +++ b/kernel/sched/ext.c
-@@ -1168,6 +1168,7 @@ static struct kset *scx_kset;
+@@ -134,6 +134,7 @@ static struct kset *scx_kset;
  
  #define CREATE_TRACE_POINTS
  #include <trace/events/sched_ext.h>
 +#undef CREATE_TRACE_POINTS
  
  static void process_ddsp_deferred_locals(struct rq *rq);
- static void scx_bpf_kick_cpu(s32 cpu, u64 flags);
+ static void scx_kick_cpu(struct scx_sched *sch, s32 cpu, u64 flags);
 diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
 --- a/kernel/sched/fair.c
 +++ b/kernel/sched/fair.c

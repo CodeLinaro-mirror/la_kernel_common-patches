@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 76f01a4f22c4 Linux v6.17-931-g76f01a4f22c4
-# Matches android-mainline 5c5809e6a666 ("Revert "ANDROID: Make vsock virtio packet buff size configurable"")
+# Applies onto upstream a23cd25baed2 Linux v6.17-961-ga23cd25baed2
+# Matches android-mainline 57bae874eb31 ("Merge a23cd25baed2 ("Merge tag 'sched_ext-for-6.18' of git://git.kernel.org/pub/scm/linux/kernel/git/tj/sched_ext") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
