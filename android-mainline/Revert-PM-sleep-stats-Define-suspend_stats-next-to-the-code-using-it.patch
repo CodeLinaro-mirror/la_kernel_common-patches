@@ -22,7 +22,7 @@ Change-Id: Icc259a3e8ea2857024b1ad3b477fb105e1752091
 diff --git a/drivers/base/power/main.c b/drivers/base/power/main.c
 --- a/drivers/base/power/main.c
 +++ b/drivers/base/power/main.c
-@@ -60,6 +60,7 @@ static LIST_HEAD(dpm_suspended_list);
+@@ -56,6 +56,7 @@ static LIST_HEAD(dpm_suspended_list);
  static LIST_HEAD(dpm_late_early_list);
  static LIST_HEAD(dpm_noirq_list);
  
@@ -96,7 +96,7 @@ diff --git a/include/linux/suspend.h b/include/linux/suspend.h
  /**
   * struct platform_suspend_ops - Callbacks for managing platform dependent
   *	system sleep states.
-@@ -583,19 +639,4 @@ static inline void queue_up_suspend_work(void) {}
+@@ -589,19 +645,4 @@ static inline void queue_up_suspend_work(void) {}
  
  #endif /* !CONFIG_PM_AUTOSLEEP */
  
@@ -221,7 +221,7 @@ diff --git a/kernel/power/power.h b/kernel/power/power.h
 diff --git a/kernel/power/suspend.c b/kernel/power/suspend.c
 --- a/kernel/power/suspend.c
 +++ b/kernel/power/suspend.c
-@@ -632,7 +632,12 @@ int pm_suspend(suspend_state_t state)
+@@ -633,7 +633,12 @@ int pm_suspend(suspend_state_t state)
  
  	pr_info("suspend entry (%s)\n", mem_sleep_labels[state]);
  	error = enter_state(state);
