@@ -230,7 +230,7 @@ new file mode 100644
 diff --git a/MAINTAINERS b/MAINTAINERS
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
-@@ -11995,6 +11995,13 @@ S:	Maintained
+@@ -11996,6 +11996,13 @@ S:	Maintained
  F:	Documentation/hwmon/ina233.rst
  F:	drivers/hwmon/pmbus/ina233.c
  
@@ -247,7 +247,7 @@ diff --git a/MAINTAINERS b/MAINTAINERS
 diff --git a/fs/Kconfig b/fs/Kconfig
 --- a/fs/Kconfig
 +++ b/fs/Kconfig
-@@ -131,6 +131,7 @@ source "fs/quota/Kconfig"
+@@ -130,6 +130,7 @@ source "fs/quota/Kconfig"
  source "fs/autofs/Kconfig"
  source "fs/fuse/Kconfig"
  source "fs/overlayfs/Kconfig"

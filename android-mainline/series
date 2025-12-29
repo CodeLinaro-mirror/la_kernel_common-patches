@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 449c2b302c8e Linux v6.17-193-g449c2b302c8e
-# Matches android-mainline f231e1f4f940 ("ANDROID: incfs: unify {old|new}_mnt_idmap in renamedata")
+# Applies onto upstream 1896ce8eb6c6 Linux v6.17-514-g1896ce8eb6c6
+# Matches android-mainline 4183ad8e17b5 ("Merge 1896ce8eb6c6 ("Merge tag 'fsverity-for-linus' of git://git.kernel.org/pub/scm/fs/fsverity/linux") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
