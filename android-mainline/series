@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 4b81e2eb9e4d Linux v6.17-1431-g4b81e2eb9e4d
-# Matches android-mainline 4ca47c006171 ("ANDROID: drop kselftest_vdso_vdso_test_clock_getres")
+# Applies onto upstream ad6657804c10 Linux v6.17-2078-gad6657804c10
+# Matches android-mainline 6d6dc31c240b ("Merge ad6657804c10 ("Merge tag 'regulator-v6.18' of git://git.kernel.org/pub/scm/linux/kernel/git/broonie/regulator") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
