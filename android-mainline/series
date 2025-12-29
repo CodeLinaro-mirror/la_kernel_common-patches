@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream e1b1d03ceec3 Linux v6.17-4450-ge1b1d03ceec3
-# Matches android-mainline 749c4bff73d5 ("UPSTREAM: f2fs: don't call iput() from f2fs_drop_inode()")
+# Applies onto upstream 05a54fa77328 Linux v6.17-4944-g05a54fa77328
+# Matches android-mainline dcda4aa87acf ("Merge 05a54fa77328 ("Merge tag 'sound-6.18-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/tiwai/sound") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
