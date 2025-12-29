@@ -26,16 +26,15 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  arch/arm64/configs/amlogic_gki.fragment  | 135 ++++
  arch/arm64/configs/crashdump_defconfig   |  78 +++
  arch/arm64/configs/db845c_gki.fragment   | 367 +++++++++++
- arch/arm64/configs/gki_defconfig         | 776 +++++++++++++++++++++++
- arch/arm64/configs/microdroid_defconfig  | 177 ++++++
- arch/arm64/configs/raviole_gki.fragment  |  32 +
+ arch/arm64/configs/gki_defconfig         | 786 +++++++++++++++++++++++
+ arch/arm64/configs/microdroid_defconfig  | 177 +++++
  arch/arm64/configs/rockpi4_gki.fragment  |  80 +++
  arch/x86/configs/allmodconfig.fragment   |  13 +
  arch/x86/configs/crashdump_defconfig     |  81 +++
  arch/x86/configs/gki_defconfig           | 722 +++++++++++++++++++++
  arch/x86/configs/microdroid_defconfig    | 245 +++++++
  build.config.db845c                      |   3 -
- 14 files changed, 2731 insertions(+), 3 deletions(-)
+ 13 files changed, 2709 insertions(+), 3 deletions(-)
  create mode 100644 arch/arm/configs/allmodconfig.fragment
  create mode 100644 arch/arm64/configs/allmodconfig.fragment
  create mode 100644 arch/arm64/configs/amlogic_gki.fragment
@@ -43,7 +42,6 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  create mode 100644 arch/arm64/configs/db845c_gki.fragment
  create mode 100644 arch/arm64/configs/gki_defconfig
  create mode 100644 arch/arm64/configs/microdroid_defconfig
- create mode 100644 arch/arm64/configs/raviole_gki.fragment
  create mode 100644 arch/arm64/configs/rockpi4_gki.fragment
  create mode 100644 arch/x86/configs/allmodconfig.fragment
  create mode 100644 arch/x86/configs/crashdump_defconfig
@@ -685,7 +683,7 @@ diff --git a/arch/arm64/configs/gki_defconfig b/arch/arm64/configs/gki_defconfig
 new file mode 100644
 --- /dev/null
 +++ b/arch/arm64/configs/gki_defconfig
-@@ -0,0 +1,776 @@
+@@ -0,0 +1,786 @@
 +CONFIG_LOCALVERSION="-4k"
 +CONFIG_AUDIT=y
 +CONFIG_TIME_KUNIT_TEST=m
@@ -741,6 +739,7 @@ new file mode 100644
 +CONFIG_ARCH_SUNXI=y
 +CONFIG_ARCH_HISI=y
 +CONFIG_ARCH_QCOM=y
++CONFIG_ARCH_TEGRA=y
 +CONFIG_ARM64_VA_BITS_39=y
 +CONFIG_NR_CPUS=32
 +CONFIG_PARAVIRT_TIME_ACCOUNTING=y
@@ -750,6 +749,7 @@ new file mode 100644
 +CONFIG_SWP_EMULATION=y
 +CONFIG_CP15_BARRIER_EMULATION=y
 +CONFIG_SETEND_EMULATION=y
++CONFIG_ARM64_PMEM=y
 +# CONFIG_ARM64_BTI_KERNEL is not set
 +CONFIG_ARM64_PSEUDO_NMI=y
 +CONFIG_RANDOMIZE_BASE=y
@@ -776,6 +776,7 @@ new file mode 100644
 +CONFIG_CPU_FREQ_GOV_CONSERVATIVE=y
 +CONFIG_ARM_SCPI_CPUFREQ=y
 +CONFIG_ARM_SCMI_CPUFREQ=y
++# CONFIG_ARM_TEGRA194_CPUFREQ is not set
 +CONFIG_VIRTUALIZATION=y
 +CONFIG_KVM=y
 +CONFIG_KPROBES=y
@@ -1004,6 +1005,7 @@ new file mode 100644
 +CONFIG_ARM_SCMI_PROTOCOL=y
 +CONFIG_ARM_SCPI_PROTOCOL=y
 +# CONFIG_EFI_ARMSTUB_DTB_LOADER is not set
++CONFIG_TEGRA_BPMP=y
 +CONFIG_GNSS=m
 +CONFIG_ZRAM=m
 +CONFIG_ZRAM_BACKEND_LZ4=y
@@ -1098,11 +1100,13 @@ new file mode 100644
 +CONFIG_SERIAL_8250_NR_UARTS=32
 +CONFIG_SERIAL_8250_RUNTIME_UARTS=0
 +CONFIG_SERIAL_8250_DW=y
++# CONFIG_SERIAL_8250_TEGRA is not set
 +CONFIG_SERIAL_OF_PLATFORM=y
 +CONFIG_SERIAL_AMBA_PL011=y
 +CONFIG_SERIAL_AMBA_PL011_CONSOLE=y
 +CONFIG_SERIAL_SAMSUNG=y
 +CONFIG_SERIAL_SAMSUNG_CONSOLE=y
++CONFIG_SERIAL_TEGRA_TCU=y
 +CONFIG_SERIAL_QCOM_GENI=y
 +CONFIG_SERIAL_QCOM_GENI_CONSOLE=y
 +CONFIG_SERIAL_SPRD=y
@@ -1118,6 +1122,7 @@ new file mode 100644
 +# CONFIG_DEVMEM is not set
 +# CONFIG_DEVPORT is not set
 +# CONFIG_I2C_HELPER_AUTO is not set
++# CONFIG_I2C_TEGRA_BPMP is not set
 +CONFIG_I3C=y
 +CONFIG_SPI=y
 +CONFIG_SPI_MEM=y
@@ -1137,6 +1142,8 @@ new file mode 100644
 +# CONFIG_PINCTRL_SUN55I_A523 is not set
 +# CONFIG_PINCTRL_SUN55I_A523_R is not set
 +CONFIG_GPIO_GENERIC_PLATFORM=y
++# CONFIG_GPIO_TEGRA is not set
++# CONFIG_GPIO_TEGRA186 is not set
 +CONFIG_POWER_RESET_HISI=y
 +CONFIG_POWER_RESET_SYSCON=y
 +CONFIG_POWER_SEQUENCING=m
@@ -1283,12 +1290,13 @@ new file mode 100644
 +CONFIG_CLK_GATE_KUNIT_TEST=m
 +CONFIG_HWSPINLOCK=y
 +# CONFIG_SUN50I_ERRATUM_UNKNOWN1 is not set
-+CONFIG_MAILBOX=y
++CONFIG_TEGRA_HSP_MBOX=y
 +CONFIG_IOMMU_IO_PGTABLE_ARMV7S=y
 +CONFIG_REMOTEPROC=y
 +CONFIG_REMOTEPROC_CDEV=y
 +CONFIG_RPMSG_CHAR=y
 +CONFIG_QCOM_GENI_SE=y
++CONFIG_ARCH_TEGRA_234_SOC=y
 +# CONFIG_ARM_SCMI_POWER_DOMAIN is not set
 +# CONFIG_ARM_SCPI_POWER_DOMAIN is not set
 +CONFIG_DEVFREQ_GOV_PERFORMANCE=y
@@ -1296,6 +1304,7 @@ new file mode 100644
 +CONFIG_DEVFREQ_GOV_USERSPACE=y
 +CONFIG_DEVFREQ_GOV_PASSIVE=y
 +CONFIG_PM_DEVFREQ_EVENT=y
++CONFIG_MEMORY=y
 +CONFIG_IIO=y
 +CONFIG_IIO_BUFFER=y
 +CONFIG_IIO_TRIGGER=y
@@ -1310,7 +1319,6 @@ new file mode 100644
 +CONFIG_ANDROID_VENDOR_HOOKS=y
 +CONFIG_ANDROID_DEBUG_KINFO=y
 +CONFIG_LIBNVDIMM=y
-+CONFIG_INTERCONNECT=y
 +CONFIG_EXT4_FS=y
 +CONFIG_EXT4_FS_POSIX_ACL=y
 +CONFIG_EXT4_FS_SECURITY=y
@@ -1644,43 +1652,6 @@ new file mode 100644
 +CONFIG_HIST_TRIGGERS=y
 +CONFIG_PID_IN_CONTEXTIDR=y
 +# CONFIG_RUNTIME_TESTING_MENU is not set
-diff --git a/arch/arm64/configs/raviole_gki.fragment b/arch/arm64/configs/raviole_gki.fragment
-new file mode 100644
---- /dev/null
-+++ b/arch/arm64/configs/raviole_gki.fragment
-@@ -0,0 +1,32 @@
-+# Not in gki_defconfig
-+CONFIG_ARCH_EXYNOS=y
-+CONFIG_FB=y
-+
-+# SOC_SAMSUNG configs
-+CONFIG_EXYNOS_CHIPID=m
-+CONFIG_EXYNOS_USI=m
-+
-+# CONFIG_EXYNOS_CLKOUT is not set
-+
-+# Pixel 6 modules
-+CONFIG_ARM_DSU_PMU=m
-+CONFIG_EEPROM_AT24=m
-+CONFIG_I2C_EXYNOS5=m
-+CONFIG_PHY_EXYNOS5_USBDRD=m
-+CONFIG_PHY_SAMSUNG_UFS=m
-+CONFIG_S3C2410_WATCHDOG=m
-+CONFIG_SCSI_UFS_EXYNOS=m
-+CONFIG_USB_DWC3_EXYNOS=m
-+CONFIG_EXYNOS_ACPM_PROTOCOL=m
-+CONFIG_RTC_DRV_S5M=m
-+CONFIG_MFD_MAX77759=m
-+CONFIG_MFD_SEC_ACPM=m
-+CONFIG_EXYNOS_MBOX=m
-+CONFIG_COMMON_CLK_S2MPS11=m
-+
-+# display
-+CONFIG_FB_SIMPLE=m
-+
-+# USB
-+# TCPCi
-+CONFIG_TYPEC_TCPCI_MAXIM=m
 diff --git a/arch/arm64/configs/rockpi4_gki.fragment b/arch/arm64/configs/rockpi4_gki.fragment
 new file mode 100644
 --- /dev/null

@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 05a54fa77328 Linux v6.17-4944-g05a54fa77328
-# Matches android-mainline dcda4aa87acf ("Merge 05a54fa77328 ("Merge tag 'sound-6.18-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/tiwai/sound") into android-mainline")
+# Matches android-mainline eb5e5c1f626e ("ANDROID: gki_defconfig: Enable Tegra SoCs")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -181,6 +181,7 @@ ANDROID-arm64-vdso32-support-user-supplied-flags.patch
 ANDROID-Force-FRAME_WARN-to-2048-for-32-bit-allmod-allyes-builds.patch
 ANDROID-locking-lockdep-Enforce-PROVE_RAW_LOCK_NESTING-only-if-PREEMPT_RT.patch
 REVISIT-ANDROID-Revert-Revert-tty-serial-samsung_tty-build-it-for-any-platform.patch
+ANDROID-Enable-Tegra-SoCs.patch
 ANDROID-fix-kernelci-build-break-due-to-GCC-plugin-issue.patch
 NOUPSTREAM-ANDROID-Re-enable-menus-hidden-by-disabling-MEDIA_SUPPORT_FILTER.patch
 NOUPSTREAM-ANDROID-init-GKI-add-GKI_HACKS_TO_FIX.patch
@@ -204,4 +205,5 @@ TODO-ANDROID-dma-buf-dma-heap-Fix-incorrect-merge-conflict-resolution.patch
 TODO-scsi-ufshch-Wait-for-status-to-be-removed.patch
 TODO-ANDROID-scripts-Makefile.modinst-Fix-merge-resolution-issue.patch
 TODO-Re-remove-CONFIG_SND_HDA_SCODEC_CS35L56_KUNIT_TEST-from-android-mainline.patch
+TODO-REVERT-ANDROID-scripts-get_emails.sh-wrapper-around-get_maintainers.patch
 _____ANNOTATION-remove-ANNOTATIONS-file_____.patch

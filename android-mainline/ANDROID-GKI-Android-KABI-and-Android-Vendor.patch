@@ -30,11 +30,11 @@ Change-Id: I77038cc251c819c3ed22a9cb8843b185416b6727
 (cherry picked from commit d2eb8b0028ecf947ba2fe64bb7a46b6284e0fa99)
 Signed-off-by: Jaskaran Singh <quic_jasksing@quicinc.com>
 ---
- drivers/android/Kconfig        |  36 +++++++
- include/linux/android_kabi.h   | 184 +++++++++++++++++++++++++++++++++
+ drivers/android/Kconfig        |  36 ++++++
+ include/linux/android_kabi.h   | 209 +++++++++++++++++++++++++++++++++
  include/linux/android_vendor.h |  15 +++
  init/init_task.c               |   2 +
- 4 files changed, 237 insertions(+)
+ 4 files changed, 262 insertions(+)
  create mode 100644 include/linux/android_kabi.h
 
 diff --git a/drivers/android/Kconfig b/drivers/android/Kconfig
@@ -86,7 +86,7 @@ diff --git a/include/linux/android_kabi.h b/include/linux/android_kabi.h
 new file mode 100644
 --- /dev/null
 +++ b/include/linux/android_kabi.h
-@@ -0,0 +1,184 @@
+@@ -0,0 +1,209 @@
 +/* SPDX-License-Identifier: GPL-2.0-only */
 +/*
 + * android_kabi.h - Android kernel abi abstraction header
@@ -133,11 +133,18 @@ new file mode 100644
 + * Worker macros, don't use these, use the ones without a leading '_'
 + */
 +
-+#define _ANDROID_KABI_RULE(hint, target, value)				 \
++#if defined(BUILD_VDSO) || defined(__DISABLE_EXPORTS)
++#define __ANDROID_KABI_RULE(hint, target, value)
++#else
++#define __ANDROID_KABI_RULE(hint, target, value)			 \
 +	static const char CONCATENATE(__gendwarfksyms_rule_,		 \
 +				      __COUNTER__)[] __used __aligned(1) \
 +		__section(".discard.gendwarfksyms.kabi_rules") =	 \
-+			"1\0" #hint "\0" #target "\0" #value
++			"1\0" #hint "\0" target "\0" value
++#endif
++
++#define _ANDROID_KABI_RULE(hint, target, value) \
++	__ANDROID_KABI_RULE(hint, #target, #value)
 +
 +#define _ANDROID_KABI_NORMAL_SIZE_ALIGN(_orig, _new)			\
 +	union {								\
@@ -212,6 +219,22 @@ new file mode 100644
 +	_ANDROID_KABI_RULE(enumerator_value, fqn field, value)
 +
 +/*
++ * ANDROID_KABI_BYTE_SIZE(fqn, value)
++ *   Set the byte_size attribute for the struct/union/enum fqn to
++ *   value bytes.
++ */
++#define ANDROID_KABI_BYTE_SIZE(fqn, value) \
++	_ANDROID_KABI_RULE(byte_size, fqn, value)
++
++/*
++ * ANDROID_KABI_TYPE_STRING(type, str)
++ *   For the given type, override the type string used in symtypes
++ *   output and version calculation with str.
++ */
++#define ANDROID_KABI_TYPE_STRING(type, str) \
++	__ANDROID_KABI_RULE(type_string, type, str)
++
++/*
 + * ANDROID_KABI_IGNORE
 + *   Add a new field that's ignored in versioning.
 + */
@@ -263,6 +286,8 @@ new file mode 100644
 +#define ANDROID_KABI_DECLONLY(fqn)
 +#define ANDROID_KABI_ENUMERATOR_IGNORE(fqn, field)
 +#define ANDROID_KABI_ENUMERATOR_VALUE(fqn, field, value)
++#define ANDROID_KABI_BYTE_SIZE(fqn, value)
++#define ANDROID_KABI_TYPE_STRING(type, str)
 +#define ANDROID_KABI_IGNORE(n, _new) _new
 +#define ANDROID_KABI_REPLACE(_oldtype, _oldname, _new) _new
 +#define ANDROID_KABI_USE(number, _new) _new
