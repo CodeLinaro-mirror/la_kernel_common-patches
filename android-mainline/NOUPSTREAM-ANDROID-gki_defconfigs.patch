@@ -28,13 +28,14 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  arch/arm64/configs/db845c_gki.fragment   | 367 +++++++++++
  arch/arm64/configs/gki_defconfig         | 775 +++++++++++++++++++++++
  arch/arm64/configs/microdroid_defconfig  | 177 ++++++
+ arch/arm64/configs/raviole_gki.fragment  |  32 +
  arch/arm64/configs/rockpi4_gki.fragment  |  80 +++
  arch/x86/configs/allmodconfig.fragment   |  13 +
  arch/x86/configs/crashdump_defconfig     |  81 +++
  arch/x86/configs/gki_defconfig           | 720 +++++++++++++++++++++
  arch/x86/configs/microdroid_defconfig    | 245 +++++++
  build.config.db845c                      |   3 -
- 13 files changed, 2696 insertions(+), 3 deletions(-)
+ 14 files changed, 2728 insertions(+), 3 deletions(-)
  create mode 100644 arch/arm/configs/allmodconfig.fragment
  create mode 100644 arch/arm64/configs/allmodconfig.fragment
  create mode 100644 arch/arm64/configs/amlogic_gki.fragment
@@ -42,6 +43,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  create mode 100644 arch/arm64/configs/db845c_gki.fragment
  create mode 100644 arch/arm64/configs/gki_defconfig
  create mode 100644 arch/arm64/configs/microdroid_defconfig
+ create mode 100644 arch/arm64/configs/raviole_gki.fragment
  create mode 100644 arch/arm64/configs/rockpi4_gki.fragment
  create mode 100644 arch/x86/configs/allmodconfig.fragment
  create mode 100644 arch/x86/configs/crashdump_defconfig
@@ -1641,6 +1643,43 @@ new file mode 100644
 +CONFIG_HIST_TRIGGERS=y
 +CONFIG_PID_IN_CONTEXTIDR=y
 +# CONFIG_RUNTIME_TESTING_MENU is not set
+diff --git a/arch/arm64/configs/raviole_gki.fragment b/arch/arm64/configs/raviole_gki.fragment
+new file mode 100644
+--- /dev/null
++++ b/arch/arm64/configs/raviole_gki.fragment
+@@ -0,0 +1,32 @@
++# Not in gki_defconfig
++CONFIG_ARCH_EXYNOS=y
++CONFIG_FB=y
++
++# SOC_SAMSUNG configs
++CONFIG_EXYNOS_CHIPID=m
++CONFIG_EXYNOS_USI=m
++
++# CONFIG_EXYNOS_CLKOUT is not set
++
++# Pixel 6 modules
++CONFIG_ARM_DSU_PMU=m
++CONFIG_EEPROM_AT24=m
++CONFIG_I2C_EXYNOS5=m
++CONFIG_PHY_EXYNOS5_USBDRD=m
++CONFIG_PHY_SAMSUNG_UFS=m
++CONFIG_S3C2410_WATCHDOG=m
++CONFIG_SCSI_UFS_EXYNOS=m
++CONFIG_USB_DWC3_EXYNOS=m
++CONFIG_EXYNOS_ACPM_PROTOCOL=m
++CONFIG_RTC_DRV_S5M=m
++CONFIG_MFD_MAX77759=m
++CONFIG_MFD_SEC_ACPM=m
++CONFIG_EXYNOS_MBOX=m
++CONFIG_COMMON_CLK_S2MPS11=m
++
++# display
++CONFIG_FB_SIMPLE=m
++
++# USB
++# TCPCi
++CONFIG_TYPEC_TCPCI_MAXIM=m
 diff --git a/arch/arm64/configs/rockpi4_gki.fragment b/arch/arm64/configs/rockpi4_gki.fragment
 new file mode 100644
 --- /dev/null
