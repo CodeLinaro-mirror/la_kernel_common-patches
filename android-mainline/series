@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream f79e772258df Linux v6.17-6871-gf79e772258df
-# Matches android-mainline 210053eb2c9f ("Merge f79e772258df ("Merge tag 'media/v6.18-1' of git://git.kernel.org/pub/scm/linux/kernel/git/mchehab/linux-media") into android-mainline")
+# Matches android-mainline 4a101dfc91d7 ("Revert "ANDROID: Don't include bits/wordsize.h from psock_tpacket"")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch

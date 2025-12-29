@@ -27,11 +27,10 @@ Change-Id: Ic155709fbf07ec0575fa2fa954ee199e63051a97
  .../filesystems/binderfs/binderfs_test.c      |  10 +
  tools/testing/selftests/futex/TEST_MAPPING    |  59 +--
  .../futex/functional/futex_wait_wouldblock.c  |   2 +-
- tools/testing/selftests/net/psock_tpacket.c   |   2 +
  tools/testing/selftests/rtc/rtctest.c         |   2 +
  tools/testing/selftests/timers/posix_timers.c |   5 +-
  tools/testing/selftests/x86/TEST_MAPPING      |   5 +-
- 25 files changed, 1227 insertions(+), 67 deletions(-)
+ 24 files changed, 1225 insertions(+), 67 deletions(-)
  delete mode 100644 tools/testing/android/OWNERS
  create mode 100644 tools/testing/kunit/android/README
  create mode 100644 tools/testing/kunit/android/patch1.txt
@@ -1474,19 +1473,6 @@ diff --git a/tools/testing/selftests/futex/functional/futex_wait_wouldblock.c b/
  				      res ? errno : res,
  				      res ? strerror(errno) : "");
  	} else {
-diff --git a/tools/testing/selftests/net/psock_tpacket.c b/tools/testing/selftests/net/psock_tpacket.c
---- a/tools/testing/selftests/net/psock_tpacket.c
-+++ b/tools/testing/selftests/net/psock_tpacket.c
-@@ -34,7 +34,9 @@
- #include <ctype.h>
- #include <fcntl.h>
- #include <unistd.h>
-+#ifndef __ANDROID__
- #include <bits/wordsize.h>
-+#endif
- #include <net/ethernet.h>
- #include <netinet/ip.h>
- #include <arpa/inet.h>
 diff --git a/tools/testing/selftests/rtc/rtctest.c b/tools/testing/selftests/rtc/rtctest.c
 --- a/tools/testing/selftests/rtc/rtctest.c
 +++ b/tools/testing/selftests/rtc/rtctest.c
