@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 76f01a4f22c4 Linux v6.17-931-g76f01a4f22c4
-# Matches android-mainline c0ed02ba1421 ("Merge 76f01a4f22c4 ("Merge tag 'lsm-pr-20250926' of git://git.kernel.org/pub/scm/linux/kernel/git/pcmoore/lsm") into android-mainline")
+# Matches android-mainline 5c5809e6a666 ("Revert "ANDROID: Make vsock virtio packet buff size configurable"")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -103,7 +103,7 @@ NOUPSTREAM-ANDROID-clk-Enable-writable-debugfs-files.patch
 ANDROID-staging-add-debug-kinfo-driver.patch
 ANDROID-media-increase-video-max-frame-number.patch
 ANDROID-media-v4l2-core-extend-v4l2-subdev-num.patch
-SUBMIT-ANDROID-Make-vsock-virtio-packet-buff-size-configurable.patch
+ANDROID-vsock-virtio-Limit-size-of-TX-buffers.patch
 ANDROID-GKI-Disable-KUnit-built-in-testing.patch
 ANDROID-gpiolib-of-add-a-quirk-for-legacy-names-in-max77759_charger.patch
 ANDROID-usb-gadget-configfs-Add-Uevent-to-notify-userspace.patch
