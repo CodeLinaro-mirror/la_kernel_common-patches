@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 524c4a5daf92 Linux v6.17-2483-g524c4a5daf92
-# Matches android-mainline 6442b9cc8f99 ("ANDROID: Add TEST_MAPPING for drm drivers")
+# Applies onto upstream 5fb024931949 Linux v6.17-2565-g5fb024931949
+# Matches android-mainline ac826678be48 ("Merge 5fb024931949 ("Merge tag 'pinctrl-v6.18-1' of git://git.kernel.org/pub/scm/linux/kernel/git/linusw/linux-pinctrl") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
