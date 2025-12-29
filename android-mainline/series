@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 6c7340a7a8d2 Linux v6.17-1028-g6c7340a7a8d2
-# Matches android-mainline b51a6d1d48cc ("Merge 6c7340a7a8d2 ("Merge tag 'sched-core-2025-09-26' of git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip") into android-mainline")
+# Matches android-mainline 7b26645c1db0 ("ANDROID: GKI: defconfig: SCHED_MC is now default")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
