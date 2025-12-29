@@ -22,14 +22,14 @@ Change-Id: I2f06b2b79dbcbf197cb23d68b3c2f6786191e19d
 Signed-off-by: Matthias Maennich <maennich@google.com>
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
- BUILD.bazel               | 3359 +++++++++++++++++++++++++++++++++++++
+ BUILD.bazel               | 3343 +++++++++++++++++++++++++++++++++++++
  Makefile                  |    4 +
  bazel/abi.bzl             |  156 ++
  bazel/constants.scl       |    6 +
  bazel/modules.bzl         |   16 +
  bazel/modules_private.bzl |  332 ++++
  modules.bzl               |   34 +
- 7 files changed, 3907 insertions(+)
+ 7 files changed, 3891 insertions(+)
  create mode 100644 BUILD.bazel
  create mode 100644 bazel/abi.bzl
  create mode 100644 bazel/constants.scl
@@ -41,7 +41,7 @@ diff --git a/BUILD.bazel b/BUILD.bazel
 new file mode 100644
 --- /dev/null
 +++ b/BUILD.bazel
-@@ -0,0 +1,3359 @@
+@@ -0,0 +1,3343 @@
 +# SPDX-License-Identifier: GPL-2.0
 +# Copyright (C) 2021 The Android Open Source Project
 +
@@ -1903,18 +1903,6 @@ new file mode 100644
 +)
 +
 +cc_binary_with_abi(
-+    name = "kselftest_vdso_vdso_test_clock_getres",
-+    srcs = ["tools/testing/selftests/vDSO/vdso_test_clock_getres.c"],
-+    copts = _KSELFTEST_COPTS,
-+    path_prefix = _KSELFTEST_DIR,
-+    target_compatible_with = ["@platforms//os:android"],
-+    visibility = ["//visibility:private"],
-+    deps = [
-+        ":kselftest_vdso",
-+    ],
-+)
-+
-+cc_binary_with_abi(
 +    name = "kselftest_vdso_vdso_test_getcpu",
 +    srcs = ["tools/testing/selftests/vDSO/vdso_test_getcpu.c"],
 +    copts = _KSELFTEST_COPTS,
@@ -2935,7 +2923,6 @@ new file mode 100644
 +        ":kselftest_timers_threadtest_x86_64",
 +        ":kselftest_timers_valid_adjtimex_x86_64",
 +        ":kselftest_vdso_vdso_test_abi_x86_64",
-+        ":kselftest_vdso_vdso_test_clock_getres_x86_64",
 +        ":kselftest_vdso_vdso_test_getcpu_x86_64",
 +        ":kselftest_vdso_vdso_test_gettimeofday_x86_64",
 +        ":kselftest_x86_check_initial_reg_state_x86_64",
@@ -3024,7 +3011,6 @@ new file mode 100644
 +        ":kselftest_timers_threadtest_x86",
 +        ":kselftest_timers_valid_adjtimex_x86",
 +        ":kselftest_vdso_vdso_test_abi_x86",
-+        ":kselftest_vdso_vdso_test_clock_getres_x86",
 +        ":kselftest_vdso_vdso_test_getcpu_x86",
 +        ":kselftest_vdso_vdso_test_gettimeofday_x86",
 +        ":kselftest_x86_check_initial_reg_state_x86",
@@ -3112,7 +3098,6 @@ new file mode 100644
 +        ":kselftest_timers_threadtest_arm",
 +        ":kselftest_timers_valid_adjtimex_arm",
 +        ":kselftest_vdso_vdso_test_abi_arm",
-+        ":kselftest_vdso_vdso_test_clock_getres_arm",
 +        ":kselftest_vdso_vdso_test_getcpu_arm",
 +        ":kselftest_vdso_vdso_test_gettimeofday_arm",
 +    ],
@@ -3196,7 +3181,6 @@ new file mode 100644
 +        ":kselftest_timers_threadtest_arm64",
 +        ":kselftest_timers_valid_adjtimex_arm64",
 +        ":kselftest_vdso_vdso_test_abi_arm64",
-+        ":kselftest_vdso_vdso_test_clock_getres_arm64",
 +        ":kselftest_vdso_vdso_test_getcpu_arm64",
 +        ":kselftest_vdso_vdso_test_gettimeofday_arm64",
 +    ],
