@@ -22,15 +22,19 @@ Change-Id: I2f06b2b79dbcbf197cb23d68b3c2f6786191e19d
 Signed-off-by: Matthias Maennich <maennich@google.com>
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
- .bazelignore |    1 +
- BUILD.bazel  | 3246 ++++++++++++++++++++++++++++++++++++++++++++++++++
- Makefile     |    4 +
- abi.bzl      |  155 +++
- modules.bzl  |  330 +++++
- 5 files changed, 3736 insertions(+)
+ .bazelignore              |    1 +
+ BUILD.bazel               | 3246 +++++++++++++++++++++++++++++++++++++
+ Makefile                  |    4 +
+ bazel/abi.bzl             |  156 ++
+ bazel/modules.bzl         |   16 +
+ bazel/modules_private.bzl |  332 ++++
+ modules.bzl               |   34 +
+ 7 files changed, 3789 insertions(+)
  create mode 100644 .bazelignore
  create mode 100644 BUILD.bazel
- create mode 100644 abi.bzl
+ create mode 100644 bazel/abi.bzl
+ create mode 100644 bazel/modules.bzl
+ create mode 100644 bazel/modules_private.bzl
  create mode 100644 modules.bzl
 
 diff --git a/.bazelignore b/.bazelignore
@@ -77,9 +81,9 @@ new file mode 100644
 +    "merged_kernel_uapi_headers",
 +    "modinfo_summary_report",
 +)
-+load(":abi.bzl", "cc_binary_with_abi")
++load(":bazel/abi.bzl", "cc_binary_with_abi")
 +load(
-+    ":modules.bzl",
++    ":bazel/modules_private.bzl",
 +    "get_gki_kunit_modules",
 +    "get_gki_modules_list",
 +    "get_gki_modules_superset",
@@ -3304,11 +3308,11 @@ diff --git a/Makefile b/Makefile
  
  ifeq ("$(origin W)", "command line")
    KBUILD_EXTRA_WARN := $(W)
-diff --git a/abi.bzl b/abi.bzl
+diff --git a/bazel/abi.bzl b/bazel/abi.bzl
 new file mode 100644
 --- /dev/null
-+++ b/abi.bzl
-@@ -0,0 +1,155 @@
++++ b/bazel/abi.bzl
+@@ -0,0 +1,156 @@
 +# SPDX-License-Identifier: GPL-2.0 OR Apache-2.0
 +# Copyright (C) 2023 The Android Open Source Project
 +
@@ -3318,6 +3322,7 @@ new file mode 100644
 +
 +load("@bazel_skylib//lib:paths.bzl", "paths")
 +load("@bazel_skylib//rules:native_binary.bzl", "native_binary")
++load("@rules_cc//cc:cc_binary.bzl", "cc_binary")
 +load(
 +    "@rules_pkg//pkg:mappings.bzl",
 +    "pkg_files",
@@ -3398,7 +3403,7 @@ new file mode 100644
 +            The output filename. Default is `name`.
 +        **kwargs: the rest args that cc_binary uses.
 +    """
-+    native.cc_binary(
++    cc_binary(
 +        name = name,
 +        visibility = visibility,
 +        **kwargs
@@ -3464,11 +3469,32 @@ new file mode 100644
 +        visibility = visibility,
 +        out = out,
 +    )
-diff --git a/modules.bzl b/modules.bzl
+diff --git a/bazel/modules.bzl b/bazel/modules.bzl
 new file mode 100644
 --- /dev/null
-+++ b/modules.bzl
-@@ -0,0 +1,330 @@
++++ b/bazel/modules.bzl
+@@ -0,0 +1,16 @@
++# SPDX-License-Identifier: GPL-2.0 OR Apache-2.0
++# Copyright (C) 2025 The Android Open Source Project
++
++"""Re-exports of symbols for external usage regarding to lists of modules.
++"""
++
++load(
++    ":bazel/modules_private.bzl",
++    _get_gki_modules_list = "get_gki_modules_list",
++    _get_kunit_modules_list = "get_kunit_modules_list",
++)
++
++visibility("public")
++
++get_gki_modules_list = _get_gki_modules_list
++get_kunit_modules_list = _get_kunit_modules_list
+diff --git a/bazel/modules_private.bzl b/bazel/modules_private.bzl
+new file mode 100644
+--- /dev/null
++++ b/bazel/modules_private.bzl
+@@ -0,0 +1,332 @@
 +# SPDX-License-Identifier: GPL-2.0
 +# Copyright (C) 2022 The Android Open Source Project
 +
@@ -3476,6 +3502,8 @@ new file mode 100644
 +This module contains a full list of kernel modules
 + compiled by GKI.
 +"""
++
++visibility("private")
 +
 +_COMMON_GKI_MODULES_LIST = [
 +    # keep sorted
@@ -3799,3 +3827,42 @@ new file mode 100644
 +        arch,
 +        page_size,
 +    ))
+diff --git a/modules.bzl b/modules.bzl
+new file mode 100644
+--- /dev/null
++++ b/modules.bzl
+@@ -0,0 +1,34 @@
++# SPDX-License-Identifier: GPL-2.0 OR Apache-2.0
++# Copyright (C) 2025 The Android Open Source Project
++
++"""Re-exports of symbols for external usage regarding to lists of modules.
++
++DO NOT ADD MORE SYMBOLS. Additional symbols for external usage should be added
++to bazel/modules.bzl, NOT modules.bzl (this file) or bazel/modules_private.bzl.
++"""
++
++load(
++    ":bazel/modules.bzl",
++    _get_gki_modules_list = "get_gki_modules_list",
++    _get_kunit_modules_list = "get_kunit_modules_list",
++)
++
++visibility("public")
++
++def get_gki_modules_list(*args, **kwargs):
++    # buildifier: disable=print
++    print("""
++WARNING: {this_modules_bzl} is deprecated. Load get_gki_modules_list() from {new_modules_bzl} instead.""".format(
++        this_modules_bzl = str(Label(":modules.bzl")),
++        new_modules_bzl = str(Label(":bazel/modules.bzl")),
++    ))
++    return _get_gki_modules_list(*args, **kwargs)
++
++def get_kunit_modules_list(*args, **kwargs):
++    # buildifier: disable=print
++    print("""
++WARNING: {this_modules_bzl} is deprecated. Load get_kunit_modules_list() from {new_modules_bzl} instead.""".format(
++        this_modules_bzl = str(Label(":modules.bzl")),
++        new_modules_bzl = str(Label(":bazel/modules.bzl")),
++    ))
++    return _get_kunit_modules_list(*args, **kwargs)
