@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 07fdad3a9375 Linux v6.17-8606-g07fdad3a9375
-# Matches android-mainline 638e338222d3 ("ANDROID: rockpi4: add new module DWMAC_SUN55I")
+# Applies onto upstream 8804d970fab4 Linux v6.17-9023-g8804d970fab4
+# Matches android-mainline a79cfe419072 ("Merge 8804d970fab4 ("Merge tag 'mm-stable-2025-10-01-19-00' of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch

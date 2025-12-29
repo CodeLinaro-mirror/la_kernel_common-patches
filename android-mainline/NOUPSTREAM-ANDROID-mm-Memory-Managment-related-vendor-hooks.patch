@@ -171,7 +171,7 @@ diff --git a/mm/vmscan.c b/mm/vmscan.c
  struct scan_control {
  	/* How many pages shrink_list() should reclaim */
  	unsigned long nr_to_reclaim;
-@@ -2562,6 +2565,7 @@ static void get_scan_count(struct lruvec *lruvec, struct scan_control *sc,
+@@ -2563,6 +2566,7 @@ static void get_scan_count(struct lruvec *lruvec, struct scan_control *sc,
  	u64 denominator = 0;	/* gcc */
  	enum scan_balance scan_balance;
  	enum lru_list lru;
@@ -179,7 +179,7 @@ diff --git a/mm/vmscan.c b/mm/vmscan.c
  
  	/* If we have no swap space, do not bother scanning anon folios. */
  	if (!sc->may_swap || !can_reclaim_anon_pages(memcg, pgdat->node_id, sc)) {
-@@ -2606,12 +2610,14 @@ static void get_scan_count(struct lruvec *lruvec, struct scan_control *sc,
+@@ -2607,12 +2611,14 @@ static void get_scan_count(struct lruvec *lruvec, struct scan_control *sc,
  		goto out;
  	}
  

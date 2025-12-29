@@ -31,7 +31,7 @@ diff --git a/mm/slab.h b/mm/slab.h
  
  /*
   * Internal slab definitions
-@@ -469,6 +470,22 @@ struct slabinfo {
+@@ -479,6 +480,22 @@ struct slabinfo {
  
  void get_slabinfo(struct kmem_cache *s, struct slabinfo *sinfo);
  
@@ -54,7 +54,7 @@ diff --git a/mm/slab.h b/mm/slab.h
  #ifdef CONFIG_SLUB_DEBUG
  #ifdef CONFIG_SLUB_DEBUG_ON
  DECLARE_STATIC_KEY_TRUE(slub_debug_enabled);
-@@ -477,6 +494,12 @@ DECLARE_STATIC_KEY_FALSE(slub_debug_enabled);
+@@ -487,6 +504,12 @@ DECLARE_STATIC_KEY_FALSE(slub_debug_enabled);
  #endif
  extern void print_tracking(struct kmem_cache *s, void *object);
  long validate_slab_cache(struct kmem_cache *s);
@@ -78,7 +78,7 @@ diff --git a/mm/slub.c b/mm/slub.c
  #include <linux/debugobjects.h>
  #include <linux/kallsyms.h>
  #include <linux/kfence.h>
-@@ -331,22 +330,6 @@ static inline bool kmem_cache_has_cpu_partial(struct kmem_cache *s)
+@@ -332,22 +331,6 @@ static inline bool kmem_cache_has_cpu_partial(struct kmem_cache *s)
  #define __CMPXCHG_DOUBLE	__SLAB_FLAG_UNUSED
  #endif
  
@@ -101,7 +101,7 @@ diff --git a/mm/slub.c b/mm/slub.c
  #ifdef SLAB_SUPPORTS_SYSFS
  static int sysfs_slab_add(struct kmem_cache *);
  static int sysfs_slab_alias(struct kmem_cache *, const char *);
-@@ -951,8 +934,8 @@ static void print_section(char *level, char *text, u8 *addr,
+@@ -1024,8 +1007,8 @@ static void print_section(char *level, char *text, u8 *addr,
  	metadata_access_disable();
  }
  
@@ -112,7 +112,7 @@ diff --git a/mm/slub.c b/mm/slub.c
  {
  	struct track *p;
  
-@@ -960,6 +943,52 @@ static struct track *get_track(struct kmem_cache *s, void *object,
+@@ -1033,6 +1016,52 @@ static struct track *get_track(struct kmem_cache *s, void *object,
  
  	return kasan_reset_tag(p + alloc);
  }

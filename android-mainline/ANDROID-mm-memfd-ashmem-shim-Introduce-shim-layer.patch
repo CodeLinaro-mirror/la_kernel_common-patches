@@ -41,7 +41,7 @@ Signed-off-by: Isaac J. Manjarres <isaacmanjarres@google.com>
 diff --git a/mm/Kconfig b/mm/Kconfig
 --- a/mm/Kconfig
 +++ b/mm/Kconfig
-@@ -1245,6 +1245,17 @@ config KMAP_LOCAL_NON_LINEAR_PTE_ARRAY
+@@ -1233,6 +1233,17 @@ config KMAP_LOCAL_NON_LINEAR_PTE_ARRAY
  config MEMFD_CREATE
  	bool "Enable memfd_create() system call" if EXPERT
  
@@ -62,7 +62,7 @@ diff --git a/mm/Kconfig b/mm/Kconfig
 diff --git a/mm/Makefile b/mm/Makefile
 --- a/mm/Makefile
 +++ b/mm/Makefile
-@@ -138,6 +138,7 @@ obj-$(CONFIG_PERCPU_STATS) += percpu-stats.o
+@@ -137,6 +137,7 @@ obj-$(CONFIG_PERCPU_STATS) += percpu-stats.o
  obj-$(CONFIG_ZONE_DEVICE) += memremap.o
  obj-$(CONFIG_HMM_MIRROR) += hmm.o
  obj-$(CONFIG_MEMFD_CREATE) += memfd.o

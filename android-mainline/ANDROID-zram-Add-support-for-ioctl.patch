@@ -170,7 +170,7 @@ diff --git a/drivers/block/zram/zram_drv.c b/drivers/block/zram/zram_drv.c
  {
  	u32 index = lo;
  
-@@ -2601,6 +2593,7 @@ static const struct block_device_operations zram_devops = {
+@@ -2594,6 +2586,7 @@ static const struct block_device_operations zram_devops = {
  	.open = zram_open,
  	.submit_bio = zram_submit_bio,
  	.swap_slot_free_notify = zram_slot_free_notify,
@@ -487,7 +487,7 @@ new file mode 100644
 diff --git a/kernel/fork.c b/kernel/fork.c
 --- a/kernel/fork.c
 +++ b/kernel/fork.c
-@@ -1367,6 +1367,7 @@ struct mm_struct *mm_access(struct task_struct *task, unsigned int mode)
+@@ -1370,6 +1370,7 @@ struct mm_struct *mm_access(struct task_struct *task, unsigned int mode)
  
  	return mm;
  }

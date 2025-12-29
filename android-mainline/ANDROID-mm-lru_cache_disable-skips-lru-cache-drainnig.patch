@@ -25,7 +25,7 @@ Signed-off-by: Richard Chang <richardycc@google.com>
 diff --git a/mm/swap.c b/mm/swap.c
 --- a/mm/swap.c
 +++ b/mm/swap.c
-@@ -897,6 +897,7 @@ void lru_add_drain_all(void)
+@@ -900,6 +900,7 @@ void lru_add_drain_all(void)
  #endif /* CONFIG_SMP */
  
  atomic_t lru_disable_count = ATOMIC_INIT(0);
@@ -33,7 +33,7 @@ diff --git a/mm/swap.c b/mm/swap.c
  
  /*
   * lru_cache_disable() needs to be called before we start compiling
-@@ -908,7 +909,12 @@ atomic_t lru_disable_count = ATOMIC_INIT(0);
+@@ -911,7 +912,12 @@ atomic_t lru_disable_count = ATOMIC_INIT(0);
   */
  void lru_cache_disable(void)
  {
@@ -47,7 +47,7 @@ diff --git a/mm/swap.c b/mm/swap.c
  	/*
  	 * Readers of lru_disable_count are protected by either disabling
  	 * preemption or rcu_read_lock:
-@@ -928,7 +934,9 @@ void lru_cache_disable(void)
+@@ -931,7 +937,9 @@ void lru_cache_disable(void)
  #else
  	lru_add_and_bh_lrus_drain();
  #endif
