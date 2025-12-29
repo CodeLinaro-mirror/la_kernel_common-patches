@@ -405,7 +405,7 @@ diff --git a/kernel/sched/rt.c b/kernel/sched/rt.c
 diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
 --- a/kernel/sched/sched.h
 +++ b/kernel/sched/sched.h
-@@ -2389,6 +2389,8 @@ extern const u32		sched_prio_to_wmult[40];
+@@ -2392,6 +2392,8 @@ extern const u32		sched_prio_to_wmult[40];
  #define ENQUEUE_DELAYED		0x200
  #define ENQUEUE_RQ_SELECTED	0x400
  
