@@ -473,7 +473,7 @@ new file mode 100644
 diff --git a/kernel/fork.c b/kernel/fork.c
 --- a/kernel/fork.c
 +++ b/kernel/fork.c
-@@ -1366,6 +1366,7 @@ struct mm_struct *mm_access(struct task_struct *task, unsigned int mode)
+@@ -1367,6 +1367,7 @@ struct mm_struct *mm_access(struct task_struct *task, unsigned int mode)
  
  	return mm;
  }
