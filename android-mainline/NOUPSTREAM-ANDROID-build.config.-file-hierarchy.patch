@@ -16,17 +16,17 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  build.config.aarch64     | 10 ++++++++++
  build.config.arm         | 10 ++++++++++
  build.config.common      | 10 ++++++++++
- build.config.constants   |  6 ++++++
+ build.config.constants   |  1 +
  build.config.db845c      |  3 +++
  build.config.gki         | 11 +++++++++++
  build.config.gki.aarch64 | 20 ++++++++++++++++++++
  build.config.gki.x86_64  | 20 ++++++++++++++++++++
  build.config.x86_64      | 10 ++++++++++
- 9 files changed, 100 insertions(+)
+ 9 files changed, 95 insertions(+)
  create mode 100644 build.config.aarch64
  create mode 100644 build.config.arm
  create mode 100644 build.config.common
- create mode 100644 build.config.constants
+ create mode 120000 build.config.constants
  create mode 100644 build.config.db845c
  create mode 100644 build.config.gki
  create mode 100644 build.config.gki.aarch64
@@ -79,16 +79,12 @@ new file mode 100644
 +' >&2
 +exit 1
 diff --git a/build.config.constants b/build.config.constants
-new file mode 100644
+new file mode 120000
 --- /dev/null
 +++ b/build.config.constants
-@@ -0,0 +1,6 @@
-+BRANCH=android-mainline
-+CLANG_VERSION=r547379
-+RUSTC_VERSION=1.88.0
-+AARCH64_NDK_TRIPLE=aarch64-linux-android31
-+X86_64_NDK_TRIPLE=x86_64-linux-android31
-+ARM_NDK_TRIPLE=arm-linux-androideabi31
+@@ -0,0 +1 @@
++bazel/constants.scl
+\ No newline at end of file
 diff --git a/build.config.db845c b/build.config.db845c
 new file mode 100644
 --- /dev/null

@@ -29,9 +29,9 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  mm/page_ext.c       | 2 ++
  mm/percpu.c         | 2 ++
  mm/slub.c           | 2 ++
- mm/swapfile.c       | 1 +
+ mm/swapfile.c       | 2 ++
  mm/vmalloc.c        | 1 +
- 10 files changed, 17 insertions(+), 1 deletion(-)
+ 10 files changed, 18 insertions(+), 1 deletion(-)
 
 diff --git a/include/linux/cma.h b/include/linux/cma.h
 --- a/include/linux/cma.h
@@ -155,7 +155,15 @@ diff --git a/mm/slub.c b/mm/slub.c
 diff --git a/mm/swapfile.c b/mm/swapfile.c
 --- a/mm/swapfile.c
 +++ b/mm/swapfile.c
-@@ -3533,6 +3533,7 @@ void si_swapinfo(struct sysinfo *val)
+@@ -1461,6 +1461,7 @@ struct swap_info_struct *get_swap_device(swp_entry_t entry)
+ 	percpu_ref_put(&si->users);
+ 	return NULL;
+ }
++EXPORT_SYMBOL_GPL(get_swap_device);
+ 
+ static void swap_entries_put_cache(struct swap_info_struct *si,
+ 				   swp_entry_t entry, int nr)
+@@ -3533,6 +3534,7 @@ void si_swapinfo(struct sysinfo *val)
  	val->totalswap = total_swap_pages + nr_to_be_unused;
  	spin_unlock(&swap_lock);
  }

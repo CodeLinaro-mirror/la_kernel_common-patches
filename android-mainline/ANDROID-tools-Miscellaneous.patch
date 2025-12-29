@@ -25,14 +25,12 @@ Change-Id: Ic155709fbf07ec0575fa2fa954ee199e63051a97
  .../selftests/android/vts_config_x86.xml      |  42 ++
  .../selftests/android/vts_config_x86_64.xml   |  42 ++
  .../filesystems/binderfs/binderfs_test.c      |  10 +
- .../selftests/futex/functional/futex_wait.c   |   6 +
- .../futex/functional/futex_wait_timeout.c     |  11 +-
- .../futex/functional/futex_wait_wouldblock.c  |  13 +-
+ .../futex/functional/futex_wait_wouldblock.c  |   2 +-
  tools/testing/selftests/net/psock_tpacket.c   |   2 +
  tools/testing/selftests/rtc/rtctest.c         |   2 +
  tools/testing/selftests/timers/posix_timers.c |   5 +-
  tools/testing/selftests/x86/TEST_MAPPING      |   5 +-
- 26 files changed, 1328 insertions(+), 15 deletions(-)
+ 24 files changed, 1306 insertions(+), 9 deletions(-)
  delete mode 100644 tools/testing/android/OWNERS
  create mode 100644 tools/testing/kunit/android/README
  create mode 100644 tools/testing/kunit/android/patch1.txt
@@ -1466,73 +1464,18 @@ diff --git a/tools/testing/selftests/filesystems/binderfs/binderfs_test.c b/tool
  	int ret;
  	int syncfds[2];
  	pid_t pid;
-diff --git a/tools/testing/selftests/futex/functional/futex_wait.c b/tools/testing/selftests/futex/functional/futex_wait.c
---- a/tools/testing/selftests/futex/functional/futex_wait.c
-+++ b/tools/testing/selftests/futex/functional/futex_wait.c
-@@ -96,6 +96,11 @@ int main(int argc, char *argv[])
- 	/* Testing an anon page shared memory */
- 	shm_id = shmget(IPC_PRIVATE, 4096, IPC_CREAT | 0666);
- 	if (shm_id < 0) {
-+		if (errno == ENOSYS) {
-+			ksft_test_result_skip("shmget returned: %d %s\n",
-+					      errno, strerror(errno));
-+			goto skip_anon_page_shared_memory_test;
-+		}
- 		perror("shmget");
- 		exit(1);
- 	}
-@@ -121,6 +126,7 @@ int main(int argc, char *argv[])
- 		ksft_test_result_pass("futex_wake shared (page anon) succeeds\n");
- 	}
- 
-+skip_anon_page_shared_memory_test:
- 
- 	/* Testing a file backed shared memory */
- 	fd = open(SHM_PATH, O_RDWR | O_CREAT, S_IRUSR | S_IWUSR);
-diff --git a/tools/testing/selftests/futex/functional/futex_wait_timeout.c b/tools/testing/selftests/futex/functional/futex_wait_timeout.c
---- a/tools/testing/selftests/futex/functional/futex_wait_timeout.c
-+++ b/tools/testing/selftests/futex/functional/futex_wait_timeout.c
-@@ -64,9 +64,14 @@ void *get_pi_lock(void *arg)
- static void test_timeout(int res, int *ret, char *test_name, int err)
- {
- 	if (!res || errno != err) {
--		ksft_test_result_fail("%s returned %d\n", test_name,
--				      res < 0 ? errno : res);
--		*ret = RET_FAIL;
-+		if (errno == ENOSYS) {
-+			ksft_test_result_skip("%s returned %d\n", test_name,
-+					      errno);
-+		} else {
-+			ksft_test_result_fail("%s returned %d\n", test_name,
-+					      res < 0 ? errno : res);
-+			*ret = RET_FAIL;
-+		}
- 	} else {
- 		ksft_test_result_pass("%s succeeds\n", test_name);
- 	}
 diff --git a/tools/testing/selftests/futex/functional/futex_wait_wouldblock.c b/tools/testing/selftests/futex/functional/futex_wait_wouldblock.c
 --- a/tools/testing/selftests/futex/functional/futex_wait_wouldblock.c
 +++ b/tools/testing/selftests/futex/functional/futex_wait_wouldblock.c
-@@ -98,10 +98,15 @@ int main(int argc, char *argv[])
+@@ -98,7 +98,7 @@ int main(int argc, char *argv[])
  	info("Calling futex_waitv on f1: %u @ %p with val=%u\n", f1, &f1, f1+1);
  	res = futex_waitv(&waitv, 1, 0, &to, CLOCK_MONOTONIC);
  	if (!res || errno != EWOULDBLOCK) {
 -		ksft_test_result_fail("futex_waitv returned: %d %s\n",
--				      res ? errno : res,
--				      res ? strerror(errno) : "");
--		ret = RET_FAIL;
-+		if (errno == ENOSYS) {
-+			ksft_test_result_skip("futex_waitv returned %d\n",
-+					      errno);
-+		} else {
-+			ksft_test_result_fail("futex_waitv returned: %d %s\n",
-+					      res ? errno : res,
-+					      res ? strerror(errno) : "");
-+			ret = RET_FAIL;
-+		}
- 	} else {
- 		ksft_test_result_pass("futex_waitv\n");
- 	}
++		ksft_test_result_pass("futex_waitv returned: %d %s\n",
+ 				      res ? errno : res,
+ 				      res ? strerror(errno) : "");
+ 		ret = RET_FAIL;
 diff --git a/tools/testing/selftests/net/psock_tpacket.c b/tools/testing/selftests/net/psock_tpacket.c
 --- a/tools/testing/selftests/net/psock_tpacket.c
 +++ b/tools/testing/selftests/net/psock_tpacket.c
