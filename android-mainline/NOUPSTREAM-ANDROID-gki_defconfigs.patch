@@ -32,10 +32,10 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  arch/arm64/configs/rockpi4_gki.fragment  |  80 +++
  arch/x86/configs/allmodconfig.fragment   |  13 +
  arch/x86/configs/crashdump_defconfig     |  81 +++
- arch/x86/configs/gki_defconfig           | 720 +++++++++++++++++++++
+ arch/x86/configs/gki_defconfig           | 721 +++++++++++++++++++++
  arch/x86/configs/microdroid_defconfig    | 245 +++++++
  build.config.db845c                      |   3 -
- 14 files changed, 2728 insertions(+), 3 deletions(-)
+ 14 files changed, 2729 insertions(+), 3 deletions(-)
  create mode 100644 arch/arm/configs/allmodconfig.fragment
  create mode 100644 arch/arm64/configs/allmodconfig.fragment
  create mode 100644 arch/arm64/configs/amlogic_gki.fragment
@@ -1873,7 +1873,7 @@ diff --git a/arch/x86/configs/gki_defconfig b/arch/x86/configs/gki_defconfig
 new file mode 100644
 --- /dev/null
 +++ b/arch/x86/configs/gki_defconfig
-@@ -0,0 +1,720 @@
+@@ -0,0 +1,721 @@
 +CONFIG_KERNEL_LZ4=y
 +CONFIG_AUDIT=y
 +CONFIG_TIME_KUNIT_TEST=m
@@ -1936,6 +1936,7 @@ new file mode 100644
 +CONFIG_PARAVIRT_TIME_ACCOUNTING=y
 +CONFIG_NR_CPUS=32
 +# CONFIG_X86_MCE is not set
++# CONFIG_X86_VSYSCALL_EMULATION is not set
 +# CONFIG_MTRR_SANITIZER is not set
 +CONFIG_X86_USER_SHADOW_STACK=y
 +CONFIG_EFI=y

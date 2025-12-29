@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 70de5572a82b Linux v6.17-1410-g70de5572a82b
-# Matches android-mainline e75d9c360e24 ("Merge 70de5572a82b ("Merge tag 'timers-clocksource-2025-09-29' of git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip") into android-mainline")
+# Matches android-mainline aaea4817132f ("ANDROID: GKI: x86: Disable vsyscall emulation")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
