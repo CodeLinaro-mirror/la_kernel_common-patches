@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream a240a79d435a Linux v6.17-540-ga240a79d435a
-# Matches android-mainline f79f9fd698a2 ("Merge a240a79d435a ("Merge tag 'seccomp-v6.18-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/kees/linux") into android-mainline")
+# Matches android-mainline 35a784571873 ("Revert "ANDROID: selinux: modify RTM_GETLINK permission"")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -84,9 +84,6 @@ ANDROID-mm-memfd-ashmem-shim-Introduce-shim-layer.patch
 ANDROID-mm-shmem-Use-memfd-ashmem-shim-ioctl-handler.patch
 ANDROID-mm-add-get_page_owner_handle-function.patch
 ANDROID-mm-Add-slab-object-iteration-helper.patch
-_____ANNOTATION-security-changes_____.patch
-ANDROID-selinux-modify-RTM_GETLINK-permission.patch
-ANDROID-selinux-modify-RTM_GETNEIGH-TBL.patch
 _____ANNOTATION-dma-buf-changes_____.patch
 ANDROID-dma-buf-Add-support-for-partial-cache-maintenance.patch
 ANDROID-dma-buf-Add-support-for-mapping-buffers-with-DMA-attributes.patch
