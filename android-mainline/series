@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 1896ce8eb6c6 Linux v6.17-514-g1896ce8eb6c6
-# Matches android-mainline 1d1d1e6f9558 ("ANDROID: sched: Export migrate_swap function")
+# Applies onto upstream a240a79d435a Linux v6.17-540-ga240a79d435a
+# Matches android-mainline f79f9fd698a2 ("Merge a240a79d435a ("Merge tag 'seccomp-v6.18-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/kees/linux") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
