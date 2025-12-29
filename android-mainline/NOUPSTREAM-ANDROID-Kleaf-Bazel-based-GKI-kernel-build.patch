@@ -22,14 +22,14 @@ Change-Id: I2f06b2b79dbcbf197cb23d68b3c2f6786191e19d
 Signed-off-by: Matthias Maennich <maennich@google.com>
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
- BUILD.bazel               | 3245 +++++++++++++++++++++++++++++++++++++
+ BUILD.bazel               | 3247 +++++++++++++++++++++++++++++++++++++
  Makefile                  |    4 +
  bazel/abi.bzl             |  156 ++
  bazel/constants.scl       |    6 +
  bazel/modules.bzl         |   16 +
  bazel/modules_private.bzl |  332 ++++
  modules.bzl               |   34 +
- 7 files changed, 3793 insertions(+)
+ 7 files changed, 3795 insertions(+)
  create mode 100644 BUILD.bazel
  create mode 100644 bazel/abi.bzl
  create mode 100644 bazel/constants.scl
@@ -41,7 +41,7 @@ diff --git a/BUILD.bazel b/BUILD.bazel
 new file mode 100644
 --- /dev/null
 +++ b/BUILD.bazel
-@@ -0,0 +1,3245 @@
+@@ -0,0 +1,3247 @@
 +# SPDX-License-Identifier: GPL-2.0
 +# Copyright (C) 2021 The Android Open Source Project
 +
@@ -976,8 +976,10 @@ new file mode 100644
 +    "drivers/mmc/host/dw_mmc-rockchip.ko",
 +    "drivers/mmc/host/sdhci-of-arasan.ko",
 +    "drivers/net/ethernet/stmicro/stmmac/dwmac-rk.ko",
++    "drivers/net/ethernet/stmicro/stmmac/dwmac-sun55i.ko",
 +    "drivers/net/ethernet/stmicro/stmmac/stmmac.ko",
 +    "drivers/net/ethernet/stmicro/stmmac/stmmac-platform.ko",
++    "drivers/net/mdio/mdio-mux.ko",
 +    "drivers/net/net_failover.ko",
 +    "drivers/net/pcs/pcs_xpcs.ko",
 +    "drivers/net/virtio_net.ko",
