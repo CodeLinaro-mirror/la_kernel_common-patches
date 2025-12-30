@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream b3fee71e6673 Linux v6.17-9346-gb3fee71e6673
-# Matches android-mainline d6c512a91cc4 ("Merge b3fee71e6673 ("Merge tag 'v6.18rc1-part1-ksmbd-server-fixes' of git://git.samba.org/ksmbd") into android-mainline")
+# Applies onto upstream ee2fe81cdcd1 Linux v6.17-9636-gee2fe81cdcd1
+# Matches android-mainline bbbc2d1cf50e ("Merge ee2fe81cdcd1 ("Merge tag 'docs-6.18' of git://git.lwn.net/linux") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
