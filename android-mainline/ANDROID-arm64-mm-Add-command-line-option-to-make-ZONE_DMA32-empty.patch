@@ -214,16 +214,16 @@ diff --git a/kernel/dma/direct.c b/kernel/dma/direct.c
  		return GFP_DMA32;
  	return 0;
  }
-@@ -146,7 +147,8 @@ static struct page *__dma_direct_alloc_pages(struct device *dev, size_t size,
+@@ -144,7 +145,8 @@ static struct page *__dma_direct_alloc_pages(struct device *dev, size_t size,
  
  		if (IS_ENABLED(CONFIG_ZONE_DMA32) &&
  		    phys_limit < DMA_BIT_MASK(64) &&
--		    !(gfp & (GFP_DMA32 | GFP_DMA))) {
+-		    !(gfp & (GFP_DMA32 | GFP_DMA)))
 +		    !(gfp & (GFP_DMA32 | GFP_DMA)) &&
-+		    !zone_dma32_are_empty()) {
++		    !zone_dma32_are_empty())
  			gfp |= GFP_DMA32;
- 			goto again;
- 		}
+ 		else if (IS_ENABLED(CONFIG_ZONE_DMA) && !(gfp & GFP_DMA))
+ 			gfp = (gfp & ~GFP_DMA32) | GFP_DMA;
 diff --git a/kernel/dma/pool.c b/kernel/dma/pool.c
 --- a/kernel/dma/pool.c
 +++ b/kernel/dma/pool.c
