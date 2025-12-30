@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream cf06d791f840 Linux v6.17-9209-gcf06d791f840
-# Matches android-mainline 7ec0dcc2f8c7 ("Revert "ANDROID: fuse: Allow passthrough without CAP_SYS_ADMIN"")
+# Applies onto upstream 6238729bfce1 Linux v6.17-9236-g6238729bfce1
+# Matches android-mainline 64831d4d543f ("Merge 6238729bfce1 ("Merge tag 'fuse-update-6.18' of git://git.kernel.org/pub/scm/linux/kernel/git/mszeredi/fuse") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
