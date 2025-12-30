@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 6238729bfce1 Linux v6.17-9236-g6238729bfce1
-# Matches android-mainline 6fb1128f2700 ("ANDROID: fuse: Allow passthrough without CAP_SYS_ADMIN")
+# Applies onto upstream b3fee71e6673 Linux v6.17-9346-gb3fee71e6673
+# Matches android-mainline d6c512a91cc4 ("Merge b3fee71e6673 ("Merge tag 'v6.18rc1-part1-ksmbd-server-fixes' of git://git.samba.org/ksmbd") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
