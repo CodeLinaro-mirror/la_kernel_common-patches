@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream cf06d791f840 Linux v6.17-9209-gcf06d791f840
-# Matches android-mainline feff9af9f5d0 ("Merge cf06d791f840 ("Merge tag 'ovl-update-6.18' of git://git.kernel.org/pub/scm/linux/kernel/git/overlayfs/vfs") into android-mainline")
+# Matches android-mainline 7ec0dcc2f8c7 ("Revert "ANDROID: fuse: Allow passthrough without CAP_SYS_ADMIN"")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch

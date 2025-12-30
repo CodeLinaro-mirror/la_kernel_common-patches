@@ -18,11 +18,11 @@ Signed-off-by: Daniel Rosenberg <drosen@google.com>
  fs/fuse/fuse_i.h                        |  9 ++++-
  fs/fuse/inode.c                         | 42 ++++++++++++++++++----
  fs/fuse/iomode.c                        | 48 +++++++++++++++++++++----
- fs/fuse/passthrough.c                   | 33 +++++++++++++++--
+ fs/fuse/passthrough.c                   | 25 +++++++++++--
  fs/notify/inotify/inotify_user.c        | 16 +++++++--
  include/linux/dcache.h                  |  3 +-
  include/uapi/linux/fuse.h               |  1 +
- 11 files changed, 199 insertions(+), 18 deletions(-)
+ 11 files changed, 191 insertions(+), 18 deletions(-)
  create mode 100644 Documentation/ABI/testing/sysfs-fs-fuse
 
 diff --git a/Documentation/ABI/testing/sysfs-fs-fuse b/Documentation/ABI/testing/sysfs-fs-fuse
@@ -448,34 +448,6 @@ diff --git a/fs/fuse/passthrough.c b/fs/fuse/passthrough.c
  	init_sync_kiocb(&iocb, in);
  	iocb.ki_pos = *ppos;
  	ret = backing_file_splice_read(backing_file, &iocb, pipe, len, flags, &ctx);
-@@ -224,9 +245,13 @@ int fuse_backing_open(struct fuse_conn *fc, struct fuse_backing_map *map)
- 	pr_debug("%s: fd=%d flags=0x%x\n", __func__, map->fd, map->flags);
- 
- 	/* TODO: relax CAP_SYS_ADMIN once backing files are visible to lsof */
-+	/* Android already restricts access here, and we don't want to grant extra
-+	 * Permissions to the daemon */
-+#if 0
- 	res = -EPERM;
- 	if (!fc->passthrough || !capable(CAP_SYS_ADMIN))
- 		goto out;
-+#endif
- 
- 	res = -EINVAL;
- 	if (map->flags || map->padding)
-@@ -280,9 +305,13 @@ int fuse_backing_close(struct fuse_conn *fc, int backing_id)
- 	pr_debug("%s: backing_id=%d\n", __func__, backing_id);
- 
- 	/* TODO: relax CAP_SYS_ADMIN once backing files are visible to lsof */
-+	/* Android already restricts access here, and we don't want to grant extra
-+	 * Permissions to the daemon */
-+#if 0
- 	err = -EPERM;
- 	if (!fc->passthrough || !capable(CAP_SYS_ADMIN))
- 		goto out;
-+#endif
- 
- 	err = -EINVAL;
- 	if (backing_id <= 0)
 diff --git a/fs/notify/inotify/inotify_user.c b/fs/notify/inotify/inotify_user.c
 --- a/fs/notify/inotify/inotify_user.c
 +++ b/fs/notify/inotify/inotify_user.c
