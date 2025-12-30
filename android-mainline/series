@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 6238729bfce1 Linux v6.17-9236-g6238729bfce1
-# Matches android-mainline 64831d4d543f ("Merge 6238729bfce1 ("Merge tag 'fuse-update-6.18' of git://git.kernel.org/pub/scm/linux/kernel/git/mszeredi/fuse") into android-mainline")
+# Matches android-mainline 6fb1128f2700 ("ANDROID: fuse: Allow passthrough without CAP_SYS_ADMIN")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
