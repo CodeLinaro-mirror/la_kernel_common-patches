@@ -1353,7 +1353,7 @@ new file mode 100644
 diff --git a/tools/testing/selftests/filesystems/binderfs/binderfs_test.c b/tools/testing/selftests/filesystems/binderfs/binderfs_test.c
 --- a/tools/testing/selftests/filesystems/binderfs/binderfs_test.c
 +++ b/tools/testing/selftests/filesystems/binderfs/binderfs_test.c
-@@ -291,6 +291,11 @@ static int write_id_mapping(enum idmap_type type, pid_t pid, const char *buf,
+@@ -292,6 +292,11 @@ static int write_id_mapping(enum idmap_type type, pid_t pid, const char *buf,
  	return 0;
  }
  
@@ -1365,7 +1365,7 @@ diff --git a/tools/testing/selftests/filesystems/binderfs/binderfs_test.c b/tool
  static void change_userns(struct __test_metadata *_metadata, int syncfds[2])
  {
  	int ret;
-@@ -378,6 +383,9 @@ static void *binder_version_thread(void *data)
+@@ -379,6 +384,9 @@ static void *binder_version_thread(void *data)
   */
  TEST(binderfs_stress)
  {
@@ -1375,7 +1375,7 @@ diff --git a/tools/testing/selftests/filesystems/binderfs/binderfs_test.c b/tool
  	int fds[1000];
  	int syncfds[2];
  	pid_t pid;
-@@ -502,6 +510,8 @@ TEST(binderfs_test_privileged)
+@@ -503,6 +511,8 @@ TEST(binderfs_test_privileged)
  
  TEST(binderfs_test_unprivileged)
  {

@@ -23,17 +23,17 @@ Signed-off-by: Lee Jones <lee.jones@linaro.org>
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  drivers/android/Kconfig       |  12 +++
- drivers/android/Makefile      |   1 +
+ drivers/android/Makefile      |   2 +
  drivers/android/debug_kinfo.c | 185 ++++++++++++++++++++++++++++++++++
  drivers/android/debug_kinfo.h |  69 +++++++++++++
- 4 files changed, 267 insertions(+)
+ 4 files changed, 268 insertions(+)
  create mode 100644 drivers/android/debug_kinfo.c
  create mode 100644 drivers/android/debug_kinfo.h
 
 diff --git a/drivers/android/Kconfig b/drivers/android/Kconfig
 --- a/drivers/android/Kconfig
 +++ b/drivers/android/Kconfig
-@@ -48,4 +48,16 @@ config ANDROID_BINDER_ALLOC_KUNIT_TEST
+@@ -62,4 +62,16 @@ config ANDROID_BINDER_ALLOC_KUNIT_TEST
  	  test-specific freelist, which allows this KUnit module to be loaded
  	  for testing without interfering with a running system.
  
@@ -53,10 +53,11 @@ diff --git a/drivers/android/Kconfig b/drivers/android/Kconfig
 diff --git a/drivers/android/Makefile b/drivers/android/Makefile
 --- a/drivers/android/Makefile
 +++ b/drivers/android/Makefile
-@@ -4,3 +4,4 @@ ccflags-y += -I$(src)			# needed for trace events
- obj-$(CONFIG_ANDROID_BINDERFS)		+= binderfs.o
- obj-$(CONFIG_ANDROID_BINDER_IPC)	+= binder.o binder_alloc.o
+@@ -5,3 +5,5 @@ obj-$(CONFIG_ANDROID_BINDERFS)		+= binderfs.o
+ obj-$(CONFIG_ANDROID_BINDER_IPC)	+= binder.o binder_alloc.o binder_netlink.o
  obj-$(CONFIG_ANDROID_BINDER_ALLOC_KUNIT_TEST)	+= tests/
+ obj-$(CONFIG_ANDROID_BINDER_IPC_RUST)	+= binder/
++obj-$(CONFIG_ANDROID_VENDOR_HOOKS) += vendor_hooks.o
 +obj-$(CONFIG_ANDROID_DEBUG_KINFO)	+= debug_kinfo.o
 diff --git a/drivers/android/debug_kinfo.c b/drivers/android/debug_kinfo.c
 new file mode 100644
