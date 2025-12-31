@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream e7c375b18160 Linux v6.18-rc6-34-ge7c375b18160
-# Matches android-mainline 3d4816f4e9ae ("Merge e7c375b18160 ("Merge tag 'vfs-6.18-rc7.fixes' of gitolite.kernel.org:pub/scm/linux/kernel/git/vfs/vfs") into android-mainline")
+# Applies onto upstream 8b690556d8fe Linux v6.18-rc6-40-g8b690556d8fe
+# Matches android-mainline 5c49cc904bea ("Merge 8b690556d8fe ("Merge tag 'for-linus' of git://git.kernel.org/pub/scm/virt/kvm/kvm") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -43,7 +43,6 @@ FROMLIST-selftests-net-psock_tpacket-Fix-null-argument-warning-in-walk_tx.patch
 FROMLIST-selftests-futex-skip-tests-if-shmget-unsupported.patch
 FROMGIT-dmaengine-mmp_pdma-fix-DMA-mask-handling.patch
 FROMLIST-mm-selftests-Fix-Wtautological-compare-warning-in-mremap_test.c.patch
-UPSTREAM-mm-huge_memory-Fix-initialization-of-huge-zero-folio.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 ANDROID-binder-fix-race-in-priority-restore.patch
