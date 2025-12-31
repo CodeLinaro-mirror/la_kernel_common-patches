@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 439fc29dfd3b Linux v6.18-rc4-248-g439fc29dfd3b
-# Matches android-mainline ca95aa2e732a ("ANDROID: Add rtc test to VTS")
+# Applies onto upstream 3461e958c105 Linux v6.18-rc4-252-g3461e958c105
+# Matches android-mainline de0f6845dc89 ("Merge 3461e958c105 ("Merge tag 'kbuild-fixes-6.18-3' of git://git.kernel.org/pub/scm/linux/kernel/git/kbuild/linux") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
