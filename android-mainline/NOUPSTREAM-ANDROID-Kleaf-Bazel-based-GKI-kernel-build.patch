@@ -22,14 +22,14 @@ Change-Id: I2f06b2b79dbcbf197cb23d68b3c2f6786191e19d
 Signed-off-by: Matthias Maennich <maennich@google.com>
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
- BUILD.bazel               | 3247 +++++++++++++++++++++++++++++++++++++
+ BUILD.bazel               | 3246 +++++++++++++++++++++++++++++++++++++
  Makefile                  |    4 +
  bazel/abi.bzl             |  156 ++
  bazel/constants.scl       |    6 +
  bazel/modules.bzl         |   16 +
  bazel/modules_private.bzl |  332 ++++
  modules.bzl               |   34 +
- 7 files changed, 3795 insertions(+)
+ 7 files changed, 3794 insertions(+)
  create mode 100644 BUILD.bazel
  create mode 100644 bazel/abi.bzl
  create mode 100644 bazel/constants.scl
@@ -41,7 +41,7 @@ diff --git a/BUILD.bazel b/BUILD.bazel
 new file mode 100644
 --- /dev/null
 +++ b/BUILD.bazel
-@@ -0,0 +1,3247 @@
+@@ -0,0 +1,3246 @@
 +# SPDX-License-Identifier: GPL-2.0
 +# Copyright (C) 2021 The Android Open Source Project
 +
@@ -704,7 +704,6 @@ new file mode 100644
 +    "drivers/net/wireless/ath/ath11k/ath11k_pci.ko",
 +    "drivers/net/wireless/ath/ath12k/ath12k.ko",
 +    "drivers/nvmem/nvmem_qfprom.ko",
-+    "drivers/pci/pwrctrl/pci-pwrctrl-core.ko",
 +    "drivers/pci/pwrctrl/pci-pwrctrl-pwrseq.ko",
 +    "drivers/phy/phy-snps-eusb2.ko",
 +    "drivers/phy/qualcomm/phy-qcom-edp.ko",

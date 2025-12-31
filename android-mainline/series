@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 2f2c7254931f Linux v6.17-11585-g2f2c7254931f
-# Matches android-mainline f7e6b87c8de2 ("Merge 2f2c7254931f ("Merge tag 'pci-v6.18-changes' of git://git.kernel.org/pub/scm/linux/kernel/git/pci/pci") into android-mainline")
+# Matches android-mainline 8a07da14c776 ("ANDROID: db845c: pci-pwrctrl-core is now built-in")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -25,6 +25,8 @@ Revert-kbuild-remove-EXTRA_-FLAGS-support.patch
 Revert-eventpoll-fix-sphinx-documentation-build-warning.patch
 Revert-eventpoll-Fix-semi-unbounded-recursion.patch
 Revert-selftests-mm-uffd-refactor-non-composite-global-vars-into-struct.patch
+Revert-PCI-qcom-Prepare-for-the-DWC-ECAM-enablement.patch
+Revert-PCI-dwc-Add-support-for-ELBI-resource-mapping.patch
 _____ANNOTATION-pending-upstream_____.patch
 ONHOLD-FROMLIST-dma-buf-dma-heap-Keep-track-of-the-heap-device-struct.patch
 ONHOLD-FROMLIST-dma-buf-system_heap-Add-a-system-uncached-heap-re-using-the-system-heap.patch
@@ -46,6 +48,7 @@ FROMGIT-dmaengine-mmp_pdma-fix-DMA-mask-handling.patch
 FROMGIT-compiler_types-Introduce-__nocfi_generic.patch
 FROMGIT-ARM-Select-ARCH_USES_CFI_GENERIC_LLVM_PASS.patch
 FROMGIT-libeth-xdp-Disable-generic-kCFI-pass-for-libeth_xdp_tx_xmit_bulk.patch
+UPSTREAM-PCI-Revert-early-bridge-resource-set-up.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 ANDROID-binder-fix-race-in-priority-restore.patch
