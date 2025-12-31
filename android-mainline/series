@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 6a3cc1b749c0 Linux v6.18-rc5-200-g6a3cc1b749c0
-# Matches android-mainline 3d7a7144de54 ("Merge 6a3cc1b749c0 ("Merge tag 'acpi-6.18-rc6' of git://git.kernel.org/pub/scm/linux/kernel/git/rafael/linux-pm") into android-mainline")
+# Applies onto upstream de90cc610eb6 Linux v6.18-rc5-252-gde90cc610eb6
+# Matches android-mainline 8d3191c440dd ("Merge de90cc610eb6 ("Merge tag 'spi-fix-v6.18-rc5' of git://git.kernel.org/pub/scm/linux/kernel/git/broonie/spi") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
