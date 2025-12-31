@@ -145,7 +145,7 @@ diff --git a/mm/percpu.c b/mm/percpu.c
 diff --git a/mm/slub.c b/mm/slub.c
 --- a/mm/slub.c
 +++ b/mm/slub.c
-@@ -10079,4 +10079,6 @@ void get_slabinfo(struct kmem_cache *s, struct slabinfo *sinfo)
+@@ -10087,4 +10087,6 @@ void get_slabinfo(struct kmem_cache *s, struct slabinfo *sinfo)
  	sinfo->objects_per_slab = oo_objects(s->oo);
  	sinfo->cache_order = oo_order(s->oo);
  }
