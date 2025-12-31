@@ -1135,7 +1135,7 @@ diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
  #ifdef CONFIG_CPU_IDLE
  
  static inline void idle_set_state(struct rq *rq,
-@@ -3915,4 +3922,5 @@ void sched_enq_and_set_task(struct sched_enq_and_set_ctx *ctx);
+@@ -3913,4 +3920,5 @@ void sched_enq_and_set_task(struct sched_enq_and_set_ctx *ctx);
  
  #include "ext.h"
  

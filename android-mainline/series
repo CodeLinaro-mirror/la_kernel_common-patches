@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 66cd8e9cb810 Linux v6.18-rc2-180-g66cd8e9cb810
-# Matches android-mainline 3d5b8512a020 ("Merge 66cd8e9cb810 ("Merge tag 'slab-for-6.18-rc3' of git://git.kernel.org/pub/scm/linux/kernel/git/vbabka/slab") into android-mainline")
+# Applies onto upstream 818444a61bd8 Linux v6.18-rc2-261-g818444a61bd8
+# Matches android-mainline 01d524f19b41 ("Merge 818444a61bd8 ("Merge tag 'firewire-fixes-6.18-rc3' of git://git.kernel.org/pub/scm/linux/kernel/git/ieee1394/linux1394") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -25,7 +25,6 @@ Revert-kbuild-remove-EXTRA_-FLAGS-support.patch
 Revert-eventpoll-fix-sphinx-documentation-build-warning.patch
 Revert-eventpoll-Fix-semi-unbounded-recursion.patch
 Revert-selftests-mm-uffd-refactor-non-composite-global-vars-into-struct.patch
-Revert-PCI-qcom-Prepare-for-the-DWC-ECAM-enablement.patch
 Revert-PCI-dwc-Add-support-for-ELBI-resource-mapping.patch
 _____ANNOTATION-pending-upstream_____.patch
 ONHOLD-FROMLIST-dma-buf-dma-heap-Keep-track-of-the-heap-device-struct.patch
