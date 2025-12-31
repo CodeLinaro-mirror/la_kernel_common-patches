@@ -28,10 +28,10 @@ Signed-off-by: Eric Biggers <ebiggers@google.com>
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  drivers/android/vendor_hooks.c   |  4 +++
- drivers/ufs/core/ufshcd-crypto.c | 11 +++++-
+ drivers/ufs/core/ufshcd-crypto.c |  9 ++++-
  drivers/ufs/core/ufshcd.c        | 32 +++++++++++++++--
  include/trace/hooks/ufshcd.h     | 60 ++++++++++++++++++++++++++++++++
- 4 files changed, 104 insertions(+), 3 deletions(-)
+ 4 files changed, 102 insertions(+), 3 deletions(-)
  create mode 100644 include/trace/hooks/ufshcd.h
 
 diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
@@ -66,18 +66,20 @@ diff --git a/drivers/ufs/core/ufshcd-crypto.c b/drivers/ufs/core/ufshcd-crypto.c
  /* Blk-crypto modes supported by UFS crypto */
  static const struct ufs_crypto_alg_entry {
  	enum ufs_crypto_alg ufs_alg;
-@@ -110,7 +113,13 @@ bool ufshcd_crypto_enable(struct ufs_hba *hba)
+@@ -106,11 +109,15 @@ static int ufshcd_crypto_keyslot_evict(struct blk_crypto_profile *profile,
+  */
+ bool ufshcd_crypto_enable(struct ufs_hba *hba)
+ {
++	int err = -EOPNOTSUPP;
++
+ 	if (!(hba->caps & UFSHCD_CAP_CRYPTO))
  		return false;
  
  	/* Reset might clear all keys, so reprogram all the keys. */
 -	blk_crypto_reprogram_all_keys(&hba->crypto_profile);
-+	if (hba->crypto_profile.num_slots) {
-+		int err = -EOPNOTSUPP;
-+
-+		trace_android_rvh_ufs_reprogram_all_keys(hba, &err);
-+		if (err == -EOPNOTSUPP)
-+			blk_crypto_reprogram_all_keys(&hba->crypto_profile);
-+	}
++	trace_android_rvh_ufs_reprogram_all_keys(hba, &err);
++	if (err == -EOPNOTSUPP)
++		blk_crypto_reprogram_all_keys(&hba->crypto_profile);
  
  	if (hba->quirks & UFSHCD_QUIRK_BROKEN_CRYPTO_ENABLE)
  		return false;

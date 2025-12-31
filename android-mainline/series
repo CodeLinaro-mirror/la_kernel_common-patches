@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 765e56e41a5a Linux v6.18-rc7-41-g765e56e41a5a
-# Matches android-mainline 7f75c248ea34 ("Merge 765e56e41a5a ("Merge tag 'v6.18rc7-SMB-client-fix' of git://git.samba.org/sfrench/cifs-2.6") into android-mainline")
+# Matches android-mainline c891428d48de ("ANDROID: scsi: ufs: drop num_slots check for vendor hook")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
