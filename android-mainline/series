@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream fdeee1cc7f35 Linux v6.18-rc6-56-gfdeee1cc7f35
-# Matches android-mainline 30779cd42ee8 ("Merge fdeee1cc7f35 ("Merge tag 'pwm/for-6.18-rc7-fixes' of git://git.kernel.org/pub/scm/linux/kernel/git/ukleinek/linux") into android-mainline")
+# Applies onto upstream 23cb64fb7625 Linux v6.18-rc6-96-g23cb64fb7625
+# Matches android-mainline a4f5d116d2ab ("Merge 23cb64fb7625 ("Merge tag 'soc-fixes-6.18-3' of git://git.kernel.org/pub/scm/linux/kernel/git/soc/soc") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
