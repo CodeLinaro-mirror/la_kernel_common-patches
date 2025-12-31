@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream e9a6fb0bcdd7 Linux v6.18-rc5
-# Matches android-mainline 565d748c58e8 ("Merge tag 'v6.18-rc5' into android-mainline")
+# Matches android-mainline 43c57f545392 ("FROMLIST: mm/selftests: Fix -Wtautological-compare warning in mremap_test.c")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -42,6 +42,7 @@ FROMLIST-Fix-an-integer-overflow-issue-in-the-NSEC_PER_SEC-constant.patch
 FROMLIST-selftests-net-psock_tpacket-Fix-null-argument-warning-in-walk_tx.patch
 FROMLIST-selftests-futex-skip-tests-if-shmget-unsupported.patch
 FROMGIT-dmaengine-mmp_pdma-fix-DMA-mask-handling.patch
+FROMLIST-mm-selftests-Fix-Wtautological-compare-warning-in-mremap_test.c.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 ANDROID-binder-fix-race-in-priority-restore.patch
