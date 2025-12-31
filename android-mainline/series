@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 24172e0d7990 Linux v6.18-rc5-81-g24172e0d7990
-# Matches android-mainline 8a1b0c8aaf5a ("Merge 24172e0d7990 ("Merge tag 'arm64-fixes' of git://git.kernel.org/pub/scm/linux/kernel/git/arm64/linux") into android-mainline")
+# Matches android-mainline eb07213e4c04 ("ANDROID: gki_defconfig: Enable CONFIG_CFS_BANDWIDTH")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
