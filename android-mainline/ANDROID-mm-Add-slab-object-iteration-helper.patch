@@ -101,7 +101,7 @@ diff --git a/mm/slub.c b/mm/slub.c
  #ifdef SLAB_SUPPORTS_SYSFS
  static int sysfs_slab_add(struct kmem_cache *);
  static int sysfs_slab_alias(struct kmem_cache *, const char *);
-@@ -1024,8 +1007,8 @@ static void print_section(char *level, char *text, u8 *addr,
+@@ -1032,8 +1015,8 @@ static void print_section(char *level, char *text, u8 *addr,
  	metadata_access_disable();
  }
  
@@ -112,7 +112,7 @@ diff --git a/mm/slub.c b/mm/slub.c
  {
  	struct track *p;
  
-@@ -1033,6 +1016,52 @@ static struct track *get_track(struct kmem_cache *s, void *object,
+@@ -1041,6 +1024,52 @@ static struct track *get_track(struct kmem_cache *s, void *object,
  
  	return kasan_reset_tag(p + alloc);
  }

@@ -50,7 +50,7 @@ diff --git a/arch/Kconfig b/arch/Kconfig
 diff --git a/include/linux/compiler_types.h b/include/linux/compiler_types.h
 --- a/include/linux/compiler_types.h
 +++ b/include/linux/compiler_types.h
-@@ -459,6 +459,12 @@ struct ftrace_likely_data {
+@@ -461,6 +461,12 @@ struct ftrace_likely_data {
  # define __nocfi
  #endif
  
