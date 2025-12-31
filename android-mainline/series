@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 6146a0f1dfae Linux v6.18-rc4
-# Matches android-mainline 530bc4e9f403 ("Merge tag 'v6.18-rc4' into android-mainline")
+# Matches android-mainline 5750d3bd0b4c ("Revert "ANDROID: arm64/dts: exynos: gs101: add androidboot.boot_device"")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
