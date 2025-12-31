@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream e9a6fb0bcdd7 Linux v6.18-rc5
-# Matches android-mainline 43c57f545392 ("FROMLIST: mm/selftests: Fix -Wtautological-compare warning in mremap_test.c")
+# Applies onto upstream 4ea7c1717f3f Linux v6.18-rc5-32-g4ea7c1717f3f
+# Matches android-mainline f844f8213184 ("Merge 4ea7c1717f3f ("Merge tag 'for-linus' of git://git.kernel.org/pub/scm/virt/kvm/kvm") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
