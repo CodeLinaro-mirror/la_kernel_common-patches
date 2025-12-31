@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 6a23ae0a96a6 Linux v6.18-rc6
-# Matches android-mainline 3d9a52abccbe ("ANDROID: Add headers needed to build ipu6-psys")
+# Applies onto upstream e97c61885bfe Linux v6.18-rc6-8-ge97c61885bfe
+# Matches android-mainline 319295cc6615 ("Merge e97c61885bfe ("Merge tag 'mtd/fixes-for-6.18-rc7' of git://git.kernel.org/pub/scm/linux/kernel/git/mtd/linux") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
