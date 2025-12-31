@@ -163,12 +163,14 @@ function rebase_no_fail
     local aosp_commit=${3}
     local aosp_commit_msg=""
     local auto_patch_msg=""
+    local auto_patch_override=""
 
     if [ "${aosp_commit}" != "" ]; then
         aosp_commit_msg="between us and android-mainline [${aosp_commit}]"
         auto_patch_msg="(or 'p' to auto-patch)"
     else
         aosp_commit_msg="[\e[01;31mno auto-patch available\e[0m]"
+        auto_patch_override=true
     fi
 
     git rebase ${interactive} ${base_commit} && true
@@ -190,8 +192,7 @@ function rebase_no_fail
 
             print_red "\nRebase needs attention\n"
             print_blue "Either use another shell or Ctrl+z this one to fix, then \`fg\` and hit return ${auto_patch_msg}"
-            if [ ! -z {$AUTOPATCH} ]; then
-                print_blue "\nAutopatching\n"
+            if [[ ! -z ${AUTOPATCH} && -z ${auto_patch_override} ]]; then
                 CHOICE="p"
             else
                 read CHOICE
