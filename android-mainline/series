@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream e4c0fdd5af4c Linux v6.17-11410-ge4c0fdd5af4c
-# Matches android-mainline 4c0ac566e910 ("Merge e4c0fdd5af4c ("Merge tag 'dmaengine-6.18-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/vkoul/dmaengine") into android-mainline")
+# Matches android-mainline a96e8450d8b9 ("Reapply "PCI: Rework optional resource handling"")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -21,12 +21,9 @@ Revert-mm-remove-PG_error.patch
 Revert-loop-take-the-file-system-minimum-dio-alignment-into-account.patch
 Revert-lsm-fix-a-missing-security_uring_allowed-prototype.patch
 Revert-io_uring-lsm-selinux-add-LSM-hooks-for-io_uring_setup.patch
-Revert-PCI-Rework-optional-resource-handling.patch
-Revert-PCI-Perform-reset_resource-and-build-fail-list-in-sync.patch
 Revert-kbuild-remove-EXTRA_-FLAGS-support.patch
 Revert-eventpoll-fix-sphinx-documentation-build-warning.patch
 Revert-eventpoll-Fix-semi-unbounded-recursion.patch
-Revert-PCI-dwc-Switch-to-msi_create_parent_irq_domain.patch
 Revert-selftests-mm-uffd-refactor-non-composite-global-vars-into-struct.patch
 _____ANNOTATION-pending-upstream_____.patch
 ONHOLD-FROMLIST-dma-buf-dma-heap-Keep-track-of-the-heap-device-struct.patch
@@ -45,6 +42,10 @@ FROMLIST-selftests-net-psock_tpacket-Fix-null-argument-warning-in-walk_tx.patch
 FROMLIST-selftests-futex-skip-tests-if-shmget-unsupported.patch
 FROMLIST-kunit-prevent-log-overwrite-in-param_tests.patch
 UPSTREAM-f2fs-don-t-call-iput-from-f2fs_drop_inode.patch
+FROMGIT-dmaengine-mmp_pdma-fix-DMA-mask-handling.patch
+FROMGIT-compiler_types-Introduce-__nocfi_generic.patch
+FROMGIT-ARM-Select-ARCH_USES_CFI_GENERIC_LLVM_PASS.patch
+FROMGIT-libeth-xdp-Disable-generic-kCFI-pass-for-libeth_xdp_tx_xmit_bulk.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 ANDROID-binder-fix-race-in-priority-restore.patch
