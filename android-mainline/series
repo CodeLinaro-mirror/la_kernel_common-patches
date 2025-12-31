@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream ac3fd01e4c1e Linux v6.18-rc7
-# Matches android-mainline fa069b23a108 ("Merge tag 'v6.18-rc7' into android-mainline")
+# Matches android-mainline dc15ab181bb8 ("Reapply "selftests/mm/uffd: refactor non-composite global vars into struct"")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -24,7 +24,6 @@ Revert-io_uring-lsm-selinux-add-LSM-hooks-for-io_uring_setup.patch
 Revert-kbuild-remove-EXTRA_-FLAGS-support.patch
 Revert-eventpoll-fix-sphinx-documentation-build-warning.patch
 Revert-eventpoll-Fix-semi-unbounded-recursion.patch
-Revert-selftests-mm-uffd-refactor-non-composite-global-vars-into-struct.patch
 Revert-PCI-dwc-Add-support-for-ELBI-resource-mapping.patch
 _____ANNOTATION-pending-upstream_____.patch
 ONHOLD-FROMLIST-dma-buf-dma-heap-Keep-track-of-the-heap-device-struct.patch
