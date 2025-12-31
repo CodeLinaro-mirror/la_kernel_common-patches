@@ -168,7 +168,7 @@ function rebase_no_fail
         aosp_commit_msg="between us and android-mainline [${aosp_commit}]"
         auto_patch_msg="(or 'p' to auto-patch)"
     else
-        aosp_commit_msg="\e[01;31m[no auto-patch available]\e[0m"
+        aosp_commit_msg="[\e[01;31mno auto-patch available\e[0m]"
     fi
 
     git rebase ${interactive} ${base_commit} && true
@@ -199,6 +199,7 @@ function rebase_no_fail
         fi
 
 	if [ "${CHOICE}" == "p" ]; then
+            print_blue "\nAutopatching\n"
 	    patchfile=$(mktemp)
             for f in ${files[*]}; do
 	        git diff -R ${aosp_commit} -- ${f} > ${patchfile}
