@@ -623,7 +623,7 @@ diff --git a/kernel/sched/Makefile b/kernel/sched/Makefile
 diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
 --- a/kernel/sched/deadline.c
 +++ b/kernel/sched/deadline.c
-@@ -2372,6 +2372,7 @@ static struct task_struct *__pick_task_dl(struct rq *rq)
+@@ -2375,6 +2375,7 @@ static struct task_struct *__pick_task_dl(struct rq *rq)
  			goto again;
  		}
  		rq->dl_server = dl_se;

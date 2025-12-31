@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 1c64efcb083c Linux v6.18-rc1-349-g1c64efcb083c
-# Matches android-mainline b93968c0c628 ("Merge 1c64efcb083c ("Merge tag 'rust-rustfmt' of git://git.kernel.org/pub/scm/linux/kernel/git/ojeda/linux") into android-mainline")
+# Applies onto upstream 211ddde0823f Linux v6.18-rc2
+# Matches android-mainline 14300ed24392 ("Merge tag 'v6.18-rc2' into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
