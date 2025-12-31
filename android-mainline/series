@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 3a8660878839 Linux v6.18-rc1
-# Matches android-mainline b96874a6a70f ("Merge tag 'v6.18-rc1' into android-mainline")
+# Applies onto upstream 98ac9cc4b445 Linux v6.18-rc1-104-g98ac9cc4b445
+# Matches android-mainline 5ca9da66a1a3 ("Merge 98ac9cc4b445 ("Merge tag 'f2fs-fix-6.18-rc2' of git://git.kernel.org/pub/scm/linux/kernel/git/jaegeuk/f2fs") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -43,7 +43,6 @@ FROMLIST-Fix-an-integer-overflow-issue-in-the-NSEC_PER_SEC-constant.patch
 FROMLIST-selftests-net-psock_tpacket-Fix-null-argument-warning-in-walk_tx.patch
 FROMLIST-selftests-futex-skip-tests-if-shmget-unsupported.patch
 FROMLIST-kunit-prevent-log-overwrite-in-param_tests.patch
-UPSTREAM-f2fs-don-t-call-iput-from-f2fs_drop_inode.patch
 FROMGIT-dmaengine-mmp_pdma-fix-DMA-mask-handling.patch
 FROMGIT-compiler_types-Introduce-__nocfi_generic.patch
 FROMGIT-ARM-Select-ARCH_USES_CFI_GENERIC_LLVM_PASS.patch
