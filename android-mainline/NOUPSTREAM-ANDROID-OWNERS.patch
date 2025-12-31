@@ -47,8 +47,8 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  tools/testing/OWNERS                          |  3 ++
  tools/testing/android/OWNERS                  |  3 ++
  tools/testing/selftests/OWNERS                |  3 ++
- .../selftests/filesystems/incfs/OWNERS        |  1 +
- 24 files changed, 105 insertions(+)
+ .../selftests/filesystems/incfs/OWNERS        |  2 ++
+ 24 files changed, 106 insertions(+)
  create mode 100644 Documentation/ABI/testing/OWNERS
  create mode 100644 Documentation/filesystems/OWNERS
  create mode 100644 OWNERS
@@ -298,5 +298,7 @@ diff --git a/tools/testing/selftests/filesystems/incfs/OWNERS b/tools/testing/se
 new file mode 100644
 --- /dev/null
 +++ b/tools/testing/selftests/filesystems/incfs/OWNERS
-@@ -0,0 +1 @@
-+per-file *=file:/fs/incfs/OWNERS
+@@ -0,0 +1,2 @@
++akailash@google.com
++paullawrence@google.com
+\ No newline at end of file

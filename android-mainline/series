@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 6a23ae0a96a6 Linux v6.18-rc6
-# Matches android-mainline 9e84d228ed5a ("Merge tag 'v6.18-rc6' into android-mainline")
+# Matches android-mainline 3d9a52abccbe ("ANDROID: Add headers needed to build ipu6-psys")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -43,9 +43,19 @@ FROMLIST-selftests-net-psock_tpacket-Fix-null-argument-warning-in-walk_tx.patch
 FROMLIST-selftests-futex-skip-tests-if-shmget-unsupported.patch
 FROMGIT-dmaengine-mmp_pdma-fix-DMA-mask-handling.patch
 FROMLIST-mm-selftests-Fix-Wtautological-compare-warning-in-mremap_test.c.patch
+UPSTREAM-mm-huge_memory-Fix-initialization-of-huge-zero-folio.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 ANDROID-binder-fix-race-in-priority-restore.patch
+_____ANNOTATION-ashmem-changes_____.patch
+ANDROID-mm-memfd-ashmem-shim-Introduce-shim-layer.patch
+ANDROID-mm-shmem-Use-memfd-ashmem-shim-ioctl-handler.patch
+ANDROID-rust-miscdevice-add-llseek.patch
+ANDROID-ashmem-update-header-file-for-Rust.patch
+ANDROID-rust-Add-helper-to-set-lockdep-class-for-rw_semaphores.patch
+ANDROID-rust-file-Add-a-helper-for-reading-file-size-from-an-inode.patch
+ANDROID-ashmem_rust-Port-rust-ashmem-driver-from-android16-6.12.patch
+ANDROID-mm-shmem-Match-memfd-ioctl-handler-with-the-ashmem-version.patch
 _____ANNOTATION-kbuild-changes_____.patch
 ANDROID-GKI-scripts-Makefile-update-the-lz4-command.patch
 ANDROID-Clang-LTO-Only-set-fvisibility-hidden-for-x86.patch
@@ -79,8 +89,6 @@ _____ANNOTATION-mm-memory-management-changes_____.patch
 ANDROID-mm-lru_cache_disable-skips-lru-cache-drainnig.patch
 ANDROID-arm64-mm-Add-command-line-option-to-make-ZONE_DMA32-empty.patch
 ANDROID-mm-cma-retry-allocations-in-cma_alloc.patch
-ANDROID-mm-memfd-ashmem-shim-Introduce-shim-layer.patch
-ANDROID-mm-shmem-Use-memfd-ashmem-shim-ioctl-handler.patch
 ANDROID-mm-add-get_page_owner_handle-function.patch
 ANDROID-mm-Add-slab-object-iteration-helper.patch
 _____ANNOTATION-dma-buf-changes_____.patch

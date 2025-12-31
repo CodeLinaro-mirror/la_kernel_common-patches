@@ -22,14 +22,14 @@ Change-Id: I2f06b2b79dbcbf197cb23d68b3c2f6786191e19d
 Signed-off-by: Matthias Maennich <maennich@google.com>
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
- BUILD.bazel               | 3328 +++++++++++++++++++++++++++++++++++++
+ BUILD.bazel               | 3349 +++++++++++++++++++++++++++++++++++++
  Makefile                  |    4 +
  bazel/abi.bzl             |  156 ++
  bazel/constants.scl       |    6 +
  bazel/modules.bzl         |   16 +
  bazel/modules_private.bzl |  332 ++++
  modules.bzl               |   34 +
- 7 files changed, 3876 insertions(+)
+ 7 files changed, 3897 insertions(+)
  create mode 100644 BUILD.bazel
  create mode 100644 bazel/abi.bzl
  create mode 100644 bazel/constants.scl
@@ -41,7 +41,7 @@ diff --git a/BUILD.bazel b/BUILD.bazel
 new file mode 100644
 --- /dev/null
 +++ b/BUILD.bazel
-@@ -0,0 +1,3328 @@
+@@ -0,0 +1,3349 @@
 +# SPDX-License-Identifier: GPL-2.0
 +# Copyright (C) 2021 The Android Open Source Project
 +
@@ -1493,6 +1493,26 @@ new file mode 100644
 +    visibility = ["//visibility:private"],
 +)
 +
++# Headers needed by ipu6-psys
++ddk_headers(
++    name = "ipu6_headers",
++    hdrs = [
++        "drivers/media/pci/intel/ipu6/ipu6.h",
++        "drivers/media/pci/intel/ipu6/ipu6-bus.h",
++        "drivers/media/pci/intel/ipu6/ipu6-buttress.h",
++        "drivers/media/pci/intel/ipu6/ipu6-cpd.h",
++        "drivers/media/pci/intel/ipu6/ipu6-dma.h",
++        "drivers/media/pci/intel/ipu6/ipu6-fw-com.h",
++        "drivers/media/pci/intel/ipu6/ipu6-mmu.h",
++        "drivers/media/pci/intel/ipu6/ipu6-platform-buttress-regs.h",
++        "drivers/media/pci/intel/ipu6/ipu6-platform-regs.h",
++    ],
++    linux_includes = [
++        "drivers/media/pci/intel/ipu6",
++    ],
++    visibility = ["//visibility:private"],
++)
++
 +# DDK headers allowlist. This is the list of all headers and include
 +# directories that are safe to use in DDK modules.
 +ddk_headers(
@@ -1560,6 +1580,7 @@ new file mode 100644
 +    hdrs = [
 +        ":all_headers_allowlist_common_globs",
 +        ":all_headers_allowlist_x86_64_globs",
++        ":ipu6_headers",
 +    ],
 +    # The list of include directories where source files can #include headers
 +    # from. In other words, these are the `-I` option to the C compiler.
@@ -3555,7 +3576,7 @@ new file mode 100644
 +RUSTC_VERSION="1.90.0"
 +AARCH64_NDK_TRIPLE="aarch64-linux-android31"
 +X86_64_NDK_TRIPLE="x86_64-linux-android31"
-+ARM_NDK_TRIPLE="arm-linux-androideabi31"
++ARM_NDK_TRIPLE="armv7a-linux-androideabi31"
 diff --git a/bazel/modules.bzl b/bazel/modules.bzl
 new file mode 100644
 --- /dev/null
