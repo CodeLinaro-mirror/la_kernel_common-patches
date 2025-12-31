@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 1b1391b9c4bf Linux v6.17-12698-g1b1391b9c4bf
-# Matches android-mainline 3b55e4052d03 ("Merge 1b1391b9c4bf ("Merge tag 'block-6.18-20251009' of git://git.kernel.org/pub/scm/linux/kernel/git/axboe/linux") into android-mainline")
+# Applies onto upstream fbde105f132f Linux v6.17-12815-gfbde105f132f
+# Matches android-mainline 063b2b368ec9 ("Merge fbde105f132f ("Merge tag 'bpf-fixes' of git://git.kernel.org/pub/scm/linux/kernel/git/bpf/bpf") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
