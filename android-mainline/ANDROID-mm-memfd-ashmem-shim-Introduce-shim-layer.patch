@@ -41,7 +41,7 @@ Signed-off-by: Isaac J. Manjarres <isaacmanjarres@google.com>
 diff --git a/mm/Kconfig b/mm/Kconfig
 --- a/mm/Kconfig
 +++ b/mm/Kconfig
-@@ -1233,6 +1233,17 @@ config KMAP_LOCAL_NON_LINEAR_PTE_ARRAY
+@@ -1240,6 +1240,17 @@ config KMAP_LOCAL_NON_LINEAR_PTE_ARRAY
  config MEMFD_CREATE
  	bool "Enable memfd_create() system call" if EXPERT
  
