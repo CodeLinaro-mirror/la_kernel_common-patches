@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream cb7f9fc3725a Linux v6.18-rc3-263-gcb7f9fc3725a
-# Matches android-mainline 070b6e3b7423 ("Merge cb7f9fc3725a ("Merge tag 'kbuild-fixes-6.18-2' of git://git.kernel.org/pub/scm/linux/kernel/git/kbuild/linux") into android-mainline")
+# Applies onto upstream 6146a0f1dfae Linux v6.18-rc4
+# Matches android-mainline 530bc4e9f403 ("Merge tag 'v6.18-rc4' into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
