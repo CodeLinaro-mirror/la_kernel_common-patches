@@ -431,7 +431,7 @@ diff --git a/kernel/stop_machine.c b/kernel/stop_machine.c
 diff --git a/kernel/time/tick-sched.c b/kernel/time/tick-sched.c
 --- a/kernel/time/tick-sched.c
 +++ b/kernel/time/tick-sched.c
-@@ -1372,6 +1372,7 @@ ktime_t tick_nohz_get_sleep_length(ktime_t *delta_next)
+@@ -1371,6 +1371,7 @@ ktime_t tick_nohz_get_sleep_length(ktime_t *delta_next)
  
  	return ktime_sub(next_event, now);
  }
@@ -439,7 +439,7 @@ diff --git a/kernel/time/tick-sched.c b/kernel/time/tick-sched.c
  
  /**
   * tick_nohz_get_idle_calls_cpu - return the current idle calls counter value
-@@ -1388,6 +1389,7 @@ unsigned long tick_nohz_get_idle_calls_cpu(int cpu)
+@@ -1387,6 +1388,7 @@ unsigned long tick_nohz_get_idle_calls_cpu(int cpu)
  
  	return ts->idle_calls;
  }
