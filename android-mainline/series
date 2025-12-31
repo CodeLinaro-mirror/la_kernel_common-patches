@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 418592a04021 Linux v6.18-rc6-14-g418592a04021
-# Matches android-mainline 2ec430b768da ("Merge 418592a04021 ("Merge tag 'sched_ext-for-6.18-rc6-fixes' of git://git.kernel.org/pub/scm/linux/kernel/git/tj/sched_ext") into android-mainline")
+# Matches android-mainline d70d323d0cd4 ("ANDROID: scsi: ufs: add vendor hook to override key reprogramming")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch

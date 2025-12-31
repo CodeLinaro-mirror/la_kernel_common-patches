@@ -27,16 +27,23 @@ Change-Id: Icd07b5e475555ef3eaa0ae9e18a1ae9a4b981679
 Signed-off-by: Eric Biggers <ebiggers@google.com>
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
- drivers/android/vendor_hooks.c |  3 ++
- drivers/ufs/core/ufshcd.c      | 32 +++++++++++++++++--
- include/trace/hooks/ufshcd.h   | 56 ++++++++++++++++++++++++++++++++++
- 3 files changed, 89 insertions(+), 2 deletions(-)
+ drivers/android/vendor_hooks.c   |  4 +++
+ drivers/ufs/core/ufshcd-crypto.c | 11 +++++-
+ drivers/ufs/core/ufshcd.c        | 32 +++++++++++++++--
+ include/trace/hooks/ufshcd.h     | 60 ++++++++++++++++++++++++++++++++
+ 4 files changed, 104 insertions(+), 3 deletions(-)
  create mode 100644 include/trace/hooks/ufshcd.h
 
 diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
 --- a/drivers/android/vendor_hooks.c
 +++ b/drivers/android/vendor_hooks.c
-@@ -57,6 +57,9 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_ufs_update_sysfs);
+@@ -52,11 +52,15 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_cpufreq_online);
+ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_cpu_cgroup_attach);
+ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_cpu_cgroup_online);
+ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_ufs_fill_prdt);
++EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_ufs_reprogram_all_keys);
+ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_ufs_prepare_command);
+ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_ufs_update_sysfs);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_ufs_send_command);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_ufs_compl_command);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_syscall_prctl_finished);
@@ -46,6 +53,34 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_cgroup_attach);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_iommu_setup_dma_ops);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_ptype_head);
+diff --git a/drivers/ufs/core/ufshcd-crypto.c b/drivers/ufs/core/ufshcd-crypto.c
+--- a/drivers/ufs/core/ufshcd-crypto.c
++++ b/drivers/ufs/core/ufshcd-crypto.c
+@@ -6,6 +6,9 @@
+ #include <ufs/ufshcd.h>
+ #include "ufshcd-crypto.h"
+ 
++#undef CREATE_TRACE_POINTS
++#include <trace/hooks/ufshcd.h>
++
+ /* Blk-crypto modes supported by UFS crypto */
+ static const struct ufs_crypto_alg_entry {
+ 	enum ufs_crypto_alg ufs_alg;
+@@ -110,7 +113,13 @@ bool ufshcd_crypto_enable(struct ufs_hba *hba)
+ 		return false;
+ 
+ 	/* Reset might clear all keys, so reprogram all the keys. */
+-	blk_crypto_reprogram_all_keys(&hba->crypto_profile);
++	if (hba->crypto_profile.num_slots) {
++		int err = -EOPNOTSUPP;
++
++		trace_android_rvh_ufs_reprogram_all_keys(hba, &err);
++		if (err == -EOPNOTSUPP)
++			blk_crypto_reprogram_all_keys(&hba->crypto_profile);
++	}
+ 
+ 	if (hba->quirks & UFSHCD_QUIRK_BROKEN_CRYPTO_ENABLE)
+ 		return false;
 diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
 --- a/drivers/ufs/core/ufshcd.c
 +++ b/drivers/ufs/core/ufshcd.c
@@ -211,7 +246,7 @@ diff --git a/include/trace/hooks/ufshcd.h b/include/trace/hooks/ufshcd.h
 new file mode 100644
 --- /dev/null
 +++ b/include/trace/hooks/ufshcd.h
-@@ -0,0 +1,56 @@
+@@ -0,0 +1,60 @@
 +/* SPDX-License-Identifier: GPL-2.0 */
 +#undef TRACE_SYSTEM
 +#define TRACE_SYSTEM ufshcd
@@ -233,6 +268,10 @@ new file mode 100644
 +	TP_PROTO(struct ufs_hba *hba, struct ufshcd_lrb *lrbp,
 +		 unsigned int segments, int *err),
 +	TP_ARGS(hba, lrbp, segments, err));
++
++DECLARE_RESTRICTED_HOOK(android_rvh_ufs_reprogram_all_keys,
++			TP_PROTO(struct ufs_hba *hba, int *err),
++			TP_ARGS(hba, err), 1);
 +
 +DECLARE_HOOK(android_vh_ufs_prepare_command,
 +	TP_PROTO(struct ufs_hba *hba, struct request *rq,
