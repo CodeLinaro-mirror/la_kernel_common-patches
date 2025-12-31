@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream e97c61885bfe Linux v6.18-rc6-8-ge97c61885bfe
-# Matches android-mainline 319295cc6615 ("Merge e97c61885bfe ("Merge tag 'mtd/fixes-for-6.18-rc7' of git://git.kernel.org/pub/scm/linux/kernel/git/mtd/linux") into android-mainline")
+# Applies onto upstream 418592a04021 Linux v6.18-rc6-14-g418592a04021
+# Matches android-mainline 2ec430b768da ("Merge 418592a04021 ("Merge tag 'sched_ext-for-6.18-rc6-fixes' of git://git.kernel.org/pub/scm/linux/kernel/git/tj/sched_ext") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
