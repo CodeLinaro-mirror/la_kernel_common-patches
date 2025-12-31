@@ -163,7 +163,7 @@ diff --git a/mm/swapfile.c b/mm/swapfile.c
  
  static void swap_entries_put_cache(struct swap_info_struct *si,
  				   swp_entry_t entry, int nr)
-@@ -3688,6 +3689,7 @@ void si_swapinfo(struct sysinfo *val)
+@@ -3686,6 +3687,7 @@ void si_swapinfo(struct sysinfo *val)
  	val->totalswap = total_swap_pages + nr_to_be_unused;
  	spin_unlock(&swap_lock);
  }

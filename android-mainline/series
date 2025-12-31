@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream ac3fd01e4c1e Linux v6.18-rc7
-# Matches android-mainline dc15ab181bb8 ("Reapply "selftests/mm/uffd: refactor non-composite global vars into struct"")
+# Applies onto upstream 765e56e41a5a Linux v6.18-rc7-41-g765e56e41a5a
+# Matches android-mainline 7f75c248ea34 ("Merge 765e56e41a5a ("Merge tag 'v6.18rc7-SMB-client-fix' of git://git.samba.org/sfrench/cifs-2.6") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
