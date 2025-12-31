@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 0678f5630429 Linux v6.18-rc6-54-g0678f5630429
-# Matches android-mainline 1bd119e1fdd0 ("Merge 0678f5630429 ("Merge tag 'hid-for-linus-2025111901' of git://git.kernel.org/pub/scm/linux/kernel/git/hid/hid") into android-mainline")
+# Applies onto upstream fdeee1cc7f35 Linux v6.18-rc6-56-gfdeee1cc7f35
+# Matches android-mainline 30779cd42ee8 ("Merge fdeee1cc7f35 ("Merge tag 'pwm/for-6.18-rc7-fixes' of git://git.kernel.org/pub/scm/linux/kernel/git/ukleinek/linux") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
