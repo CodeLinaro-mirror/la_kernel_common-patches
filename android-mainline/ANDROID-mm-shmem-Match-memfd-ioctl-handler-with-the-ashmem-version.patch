@@ -34,7 +34,7 @@ diff --git a/mm/Kconfig b/mm/Kconfig
 diff --git a/mm/shmem.c b/mm/shmem.c
 --- a/mm/shmem.c
 +++ b/mm/shmem.c
-@@ -5209,6 +5209,10 @@ static const struct address_space_operations shmem_aops = {
+@@ -5208,6 +5208,10 @@ static const struct address_space_operations shmem_aops = {
  	.error_remove_folio = shmem_error_remove_folio,
  };
  
@@ -45,7 +45,7 @@ diff --git a/mm/shmem.c b/mm/shmem.c
  static const struct file_operations shmem_file_operations = {
  	.mmap		= shmem_mmap,
  	.open		= shmem_file_open,
-@@ -5227,6 +5231,11 @@ static const struct file_operations shmem_file_operations = {
+@@ -5226,6 +5230,11 @@ static const struct file_operations shmem_file_operations = {
  #ifdef CONFIG_COMPAT
  	.compat_ioctl	= memfd_ashmem_shim_compat_ioctl,
  #endif

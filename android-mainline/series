@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 418592a04021 Linux v6.18-rc6-14-g418592a04021
-# Matches android-mainline d70d323d0cd4 ("ANDROID: scsi: ufs: add vendor hook to override key reprogramming")
+# Applies onto upstream e7c375b18160 Linux v6.18-rc6-34-ge7c375b18160
+# Matches android-mainline 3d4816f4e9ae ("Merge e7c375b18160 ("Merge tag 'vfs-6.18-rc7.fixes' of gitolite.kernel.org:pub/scm/linux/kernel/git/vfs/vfs") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
