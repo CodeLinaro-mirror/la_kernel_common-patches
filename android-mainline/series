@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 537d196186e0 Linux v6.18-rc5-63-g537d196186e0
-# Matches android-mainline f41205e6fb46 ("ANDROID: gki_defconfig: Enable CONFIG_ARM_SDE_INTERFACE")
+# Applies onto upstream 8341374f67f6 Linux v6.18-rc5-69-g8341374f67f6
+# Matches android-mainline 38624baa6875 ("Merge 8341374f67f6 ("Merge tag 'for-6.18-rc5-tag' of git://git.kernel.org/pub/scm/linux/kernel/git/kdave/linux") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
