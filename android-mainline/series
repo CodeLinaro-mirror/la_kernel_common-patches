@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream a1388fcb52fc Linux v6.18-rc4-123-ga1388fcb52fc
-# Matches android-mainline 4fea049567a4 ("ANDROID: Kleaf: drop comments referring to android-mainline")
+# Applies onto upstream cff0a1be08ae Linux v6.18-rc4-158-gcff0a1be08ae
+# Matches android-mainline 05665ffdbd52 ("Merge cff0a1be08ae ("Merge tag 'v6.18-rc4-smb-server-fixes' of git://git.samba.org/ksmbd") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
