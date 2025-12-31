@@ -22,14 +22,14 @@ Change-Id: I2f06b2b79dbcbf197cb23d68b3c2f6786191e19d
 Signed-off-by: Matthias Maennich <maennich@google.com>
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
- BUILD.bazel               | 3324 +++++++++++++++++++++++++++++++++++++
+ BUILD.bazel               | 3328 +++++++++++++++++++++++++++++++++++++
  Makefile                  |    4 +
  bazel/abi.bzl             |  156 ++
  bazel/constants.scl       |    6 +
  bazel/modules.bzl         |   16 +
  bazel/modules_private.bzl |  332 ++++
  modules.bzl               |   34 +
- 7 files changed, 3872 insertions(+)
+ 7 files changed, 3876 insertions(+)
  create mode 100644 BUILD.bazel
  create mode 100644 bazel/abi.bzl
  create mode 100644 bazel/constants.scl
@@ -41,7 +41,7 @@ diff --git a/BUILD.bazel b/BUILD.bazel
 new file mode 100644
 --- /dev/null
 +++ b/BUILD.bazel
-@@ -0,0 +1,3324 @@
+@@ -0,0 +1,3328 @@
 +# SPDX-License-Identifier: GPL-2.0
 +# Copyright (C) 2021 The Android Open Source Project
 +
@@ -2905,6 +2905,7 @@ new file mode 100644
 +        ":kselftest_futex_futex_wait_wouldblock_x86_64",
 +        ":kselftest_futex_futex_wait_x86_64",
 +        ":kselftest_kcmp_kcmp_test_x86_64",
++        ":kselftest_rtc_rtctest_x86_64",
 +        # ":kselftest_net_tests_bpf_x86_64", # Disabled due to test failures
 +        # ":kselftest_net_tests_psock_fanout_x86_64", # Disabled due to test failures
 +        ":kselftest_net_tests_psock_tpacket_x86_64",
@@ -3000,6 +3001,7 @@ new file mode 100644
 +        ":kselftest_futex_futex_wait_wouldblock_x86",
 +        ":kselftest_futex_futex_wait_x86",
 +        ":kselftest_kcmp_kcmp_test_x86",
++        ":kselftest_rtc_rtctest_x86",
 +        # ":kselftest_net_tests_bpf_x86", Disabled due to test failures
 +        # ":kselftest_net_tests_psock_fanout_x86", Disabled due to test failures
 +        ":kselftest_net_tests_psock_tpacket_x86",
@@ -3088,6 +3090,7 @@ new file mode 100644
 +        ":kselftest_futex_futex_wait_uninitialized_heap_arm",
 +        ":kselftest_futex_futex_wait_wouldblock_arm",
 +        ":kselftest_kcmp_kcmp_test_arm",
++        ":kselftest_rtc_rtctest_arm",
 +        # ":kselftest_net_tests_bpf_arm", Disabled due to test failures
 +        # ":kselftest_net_tests_psock_fanout_arm", Disabled due to test failures
 +        ":kselftest_net_tests_psock_tpacket_arm",
@@ -3178,6 +3181,7 @@ new file mode 100644
 +        ":kselftest_futex_futex_wait_uninitialized_heap_arm64",
 +        ":kselftest_futex_futex_wait_wouldblock_arm64",
 +        ":kselftest_kcmp_kcmp_test_arm64",
++        ":kselftest_rtc_rtctest_arm64",
 +        # ":kselftest_net_tests_bpf_arm64", Disabled due to test failures
 +        # ":kselftest_net_tests_psock_fanout_arm64", Disabled due to test failures
 +        ":kselftest_net_tests_psock_tpacket_arm64",
