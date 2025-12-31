@@ -164,7 +164,7 @@ diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
  
  /**
   * struct uc_string_id - unicode string
-@@ -5645,6 +5667,7 @@ void ufshcd_compl_one_cqe(struct ufs_hba *hba, int task_tag,
+@@ -5642,6 +5664,7 @@ void ufshcd_compl_one_cqe(struct ufs_hba *hba, int task_tag,
  		lrbp->compl_time_stamp_local_clock = local_clock();
  	}
  	cmd = lrbp->cmd;
@@ -172,7 +172,7 @@ diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
  	if (cmd) {
  		if (unlikely(ufshcd_should_inform_monitor(hba, lrbp)))
  			ufshcd_update_monitor(hba, lrbp);
-@@ -6016,7 +6039,7 @@ static inline int ufshcd_get_bkops_status(struct ufs_hba *hba, u32 *status)
+@@ -6013,7 +6036,7 @@ static inline int ufshcd_get_bkops_status(struct ufs_hba *hba, u32 *status)
   * to know whether auto bkops is enabled or disabled after this function
   * returns control to it.
   */
@@ -181,7 +181,7 @@ diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
  {
  	enum bkops_status status = hba->urgent_bkops_lvl;
  	u32 curr_status = 0;
-@@ -6041,6 +6064,7 @@ static int ufshcd_bkops_ctrl(struct ufs_hba *hba)
+@@ -6038,6 +6061,7 @@ static int ufshcd_bkops_ctrl(struct ufs_hba *hba)
  out:
  	return err;
  }
@@ -189,7 +189,7 @@ diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
  
  static inline int ufshcd_get_ee_status(struct ufs_hba *hba, u32 *status)
  {
-@@ -6994,6 +7018,8 @@ static irqreturn_t ufshcd_check_errors(struct ufs_hba *hba, u32 intr_status)
+@@ -6991,6 +7015,8 @@ static irqreturn_t ufshcd_check_errors(struct ufs_hba *hba, u32 intr_status)
  		queue_eh_work = true;
  	}
  
@@ -198,9 +198,9 @@ diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
  	if (queue_eh_work) {
  		/*
  		 * update the transfer error masks to sticky bits, let's do this
-@@ -10903,6 +10929,8 @@ int ufshcd_init(struct ufs_hba *hba, void __iomem *mmio_base, unsigned int irq)
- 	async_schedule(ufshcd_async_scan, hba);
+@@ -10898,6 +10924,8 @@ int ufshcd_init(struct ufs_hba *hba, void __iomem *mmio_base, unsigned int irq)
  	ufs_sysfs_add_nodes(hba->dev);
+ 	async_schedule(ufshcd_async_scan, hba);
  
 +	trace_android_vh_ufs_update_sysfs(hba);
 +
