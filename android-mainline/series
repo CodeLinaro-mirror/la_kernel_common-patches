@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 6146a0f1dfae Linux v6.18-rc4
-# Matches android-mainline 5750d3bd0b4c ("Revert "ANDROID: arm64/dts: exynos: gs101: add androidboot.boot_device"")
+# Applies onto upstream a1388fcb52fc Linux v6.18-rc4-123-ga1388fcb52fc
+# Matches android-mainline 854d7a9d0594 ("Merge a1388fcb52fc ("Merge tag 'libcrypto-for-linus' of git://git.kernel.org/pub/scm/linux/kernel/git/ebiggers/linux") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -42,9 +42,6 @@ FROMLIST-Fix-an-integer-overflow-issue-in-the-NSEC_PER_SEC-constant.patch
 FROMLIST-selftests-net-psock_tpacket-Fix-null-argument-warning-in-walk_tx.patch
 FROMLIST-selftests-futex-skip-tests-if-shmget-unsupported.patch
 FROMGIT-dmaengine-mmp_pdma-fix-DMA-mask-handling.patch
-FROMGIT-compiler_types-Introduce-__nocfi_generic.patch
-FROMGIT-ARM-Select-ARCH_USES_CFI_GENERIC_LLVM_PASS.patch
-FROMGIT-libeth-xdp-Disable-generic-kCFI-pass-for-libeth_xdp_tx_xmit_bulk.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 ANDROID-binder-fix-race-in-priority-restore.patch
@@ -170,8 +167,6 @@ NOUPSTREAM-ANDROID-pcie-dwc-driver-export-dw_handle_msi_irq.patch
 NOUPSTREAM-ANDROID-block-export-symbols-needed-for-modules-to-use-inline-crypto.patch
 ANDROID-GKI-export-thermal_cdev_update.patch
 ANDROID-cpufreq-Export-cpu_frequency_limits-tracepoint.patch
-_____ANNOTATION-pixel-changes_____.patch
-ANDROID-arm64-dts-exynos-gs101-add-androidboot.boot_device.patch
 _____ANNOTATION-Android-kconfigs-and-build-scripts_____.patch
 ANDROID-Add-document-for-kernel-AutoFDO-profile.patch
 ANDROID-GKI-Android-KABI-and-Android-Vendor.patch

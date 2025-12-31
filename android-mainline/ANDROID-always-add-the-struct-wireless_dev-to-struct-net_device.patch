@@ -56,7 +56,7 @@ diff --git a/include/linux/netdevice.h b/include/linux/netdevice.h
 diff --git a/include/net/cfg80211.h b/include/net/cfg80211.h
 --- a/include/net/cfg80211.h
 +++ b/include/net/cfg80211.h
-@@ -9488,9 +9488,7 @@ int cfg80211_register_netdevice(struct net_device *dev);
+@@ -9566,9 +9566,7 @@ int cfg80211_register_netdevice(struct net_device *dev);
   */
  static inline void cfg80211_unregister_netdevice(struct net_device *dev)
  {
