@@ -33,7 +33,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 diff --git a/drivers/clk/clk.c b/drivers/clk/clk.c
 --- a/drivers/clk/clk.c
 +++ b/drivers/clk/clk.c
-@@ -2387,6 +2387,13 @@ static struct clk_core *clk_propagate_rate_change(struct clk_core *core,
+@@ -2369,6 +2369,13 @@ static struct clk_core *clk_propagate_rate_change(struct clk_core *core,
  			fail_clk = core;
  	}
  
@@ -47,7 +47,7 @@ diff --git a/drivers/clk/clk.c b/drivers/clk/clk.c
  	hlist_for_each_entry(child, &core->children, child_node) {
  		/* Skip children who will be reparented to another clock */
  		if (child->new_parent && child->new_parent != core)
-@@ -2481,6 +2488,9 @@ static void clk_change_rate(struct clk_core *core)
+@@ -2463,6 +2470,9 @@ static void clk_change_rate(struct clk_core *core)
  	if (core->flags & CLK_RECALC_NEW_RATES)
  		(void)clk_calc_new_rates(core, core->new_rate);
  

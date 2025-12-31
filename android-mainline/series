@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 2f2c7254931f Linux v6.17-11585-g2f2c7254931f
-# Matches android-mainline 8a07da14c776 ("ANDROID: db845c: pci-pwrctrl-core is now built-in")
+# Applies onto upstream 522ba450b56f Linux v6.17-12203-g522ba450b56f
+# Matches android-mainline dc41705eb52a ("Merge 522ba450b56f ("Merge tag 'clk-for-linus' of git://git.kernel.org/pub/scm/linux/kernel/git/clk/linux") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
