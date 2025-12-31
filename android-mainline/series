@@ -2,8 +2,8 @@
 # android-mainline patches
 #
 # Applies onto upstream 765e56e41a5a Linux v6.18-rc7-41-g765e56e41a5a
-# Matches android-mainline c891428d48de ("ANDROID: scsi: ufs: drop num_slots check for vendor hook")
-# Status: Tested
+# Matches android-mainline fe12f3f1efac ("Reapply "ANDROID: gki: enable Rust Ashmem and disable C memfd-ashmem shim"")
+# Status: Untested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
 Revert-drm-virtio-fix-DRM_FORMAT_-handling.patch
