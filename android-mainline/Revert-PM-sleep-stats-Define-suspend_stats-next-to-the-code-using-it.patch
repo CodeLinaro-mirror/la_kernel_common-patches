@@ -119,7 +119,7 @@ diff --git a/include/linux/suspend.h b/include/linux/suspend.h
 diff --git a/kernel/power/main.c b/kernel/power/main.c
 --- a/kernel/power/main.c
 +++ b/kernel/power/main.c
-@@ -96,6 +96,19 @@ int unregister_pm_notifier(struct notifier_block *nb)
+@@ -108,6 +108,19 @@ int unregister_pm_notifier(struct notifier_block *nb)
  }
  EXPORT_SYMBOL_GPL(unregister_pm_notifier);
  
@@ -139,7 +139,7 @@ diff --git a/kernel/power/main.c b/kernel/power/main.c
  int pm_notifier_call_chain_robust(unsigned long val_up, unsigned long val_down)
  {
  	int ret;
-@@ -315,69 +328,6 @@ static ssize_t pm_test_store(struct kobject *kobj, struct kobj_attribute *attr,
+@@ -327,69 +340,6 @@ static ssize_t pm_test_store(struct kobject *kobj, struct kobj_attribute *attr,
  power_attr(pm_test);
  #endif /* CONFIG_PM_SLEEP_DEBUG */
  
@@ -221,7 +221,7 @@ diff --git a/kernel/power/power.h b/kernel/power/power.h
 diff --git a/kernel/power/suspend.c b/kernel/power/suspend.c
 --- a/kernel/power/suspend.c
 +++ b/kernel/power/suspend.c
-@@ -633,7 +633,12 @@ int pm_suspend(suspend_state_t state)
+@@ -632,7 +632,12 @@ int pm_suspend(suspend_state_t state)
  
  	pr_info("suspend entry (%s)\n", mem_sleep_labels[state]);
  	error = enter_state(state);

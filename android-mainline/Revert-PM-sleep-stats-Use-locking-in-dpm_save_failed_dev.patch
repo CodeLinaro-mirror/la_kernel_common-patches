@@ -17,7 +17,7 @@ Change-Id: I9a450a9ee1e3ac8e3bbb4121337d3d6db9967482
 diff --git a/kernel/power/main.c b/kernel/power/main.c
 --- a/kernel/power/main.c
 +++ b/kernel/power/main.c
-@@ -334,18 +334,13 @@ struct suspend_stats {
+@@ -346,18 +346,13 @@ struct suspend_stats {
  };
  
  static struct suspend_stats suspend_stats;

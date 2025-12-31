@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream dcb6fa37fd7b Linux v6.18-rc3
-# Matches android-mainline 81545970dad4 ("Merge tag 'v6.18-rc3' into android-mainline")
+# Applies onto upstream 2d51cb1792c7 Linux v6.18-rc3-137-g2d51cb1792c7
+# Matches android-mainline dd366cfdc0fd ("Merge 2d51cb1792c7 ("Merge tag 'scsi-fixes' of git://git.kernel.org/pub/scm/linux/kernel/git/jejb/scsi") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -41,7 +41,6 @@ FROMLIST-setlocalversion-use-objtree-include-config-auto.conf.patch
 FROMLIST-Fix-an-integer-overflow-issue-in-the-NSEC_PER_SEC-constant.patch
 FROMLIST-selftests-net-psock_tpacket-Fix-null-argument-warning-in-walk_tx.patch
 FROMLIST-selftests-futex-skip-tests-if-shmget-unsupported.patch
-FROMLIST-kunit-prevent-log-overwrite-in-param_tests.patch
 FROMGIT-dmaengine-mmp_pdma-fix-DMA-mask-handling.patch
 FROMGIT-compiler_types-Introduce-__nocfi_generic.patch
 FROMGIT-ARM-Select-ARCH_USES_CFI_GENERIC_LLVM_PASS.patch
