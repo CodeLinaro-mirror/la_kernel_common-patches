@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 4bb1f7e19c4a Linux v6.18-rc2-328-g4bb1f7e19c4a
-# Matches android-mainline e8e8e27d2489 ("Merge 4bb1f7e19c4a ("Merge tag 'char-misc-6.18-rc3' of git://git.kernel.org/pub/scm/linux/kernel/git/gregkh/char-misc") into android-mainline")
+# Applies onto upstream dcb6fa37fd7b Linux v6.18-rc3
+# Matches android-mainline 81545970dad4 ("Merge tag 'v6.18-rc3' into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
