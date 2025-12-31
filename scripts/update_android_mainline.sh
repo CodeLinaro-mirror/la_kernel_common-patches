@@ -212,6 +212,7 @@ function rebase_no_fail
 
         if git rebase --show-current-patch 2>&1 | grep -qi "No rebase in progress"; then
             print_blue "Rebase no longer in progress - assuming the issue was rectified"
+            break
         else
             GIT_EDITOR=true git rebase --continue && true
         fi
