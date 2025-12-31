@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream e4c0fdd5af4c Linux v6.17-11410-ge4c0fdd5af4c
-# Matches android-mainline a96e8450d8b9 ("Reapply "PCI: Rework optional resource handling"")
+# Applies onto upstream 2f2c7254931f Linux v6.17-11585-g2f2c7254931f
+# Matches android-mainline f7e6b87c8de2 ("Merge 2f2c7254931f ("Merge tag 'pci-v6.18-changes' of git://git.kernel.org/pub/scm/linux/kernel/git/pci/pci") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
