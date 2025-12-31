@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 4427259cc7f7 Linux v6.18-rc5-36-g4427259cc7f7
-# Matches android-mainline e59b8591fc79 ("Merge 4427259cc7f7 ("Merge tag 'riscv-for-linus-6.18-rc6' of git://git.kernel.org/pub/scm/linux/kernel/git/riscv/linux") into android-mainline")
+# Applies onto upstream 537d196186e0 Linux v6.18-rc5-63-g537d196186e0
+# Matches android-mainline a29fc6d909a3 ("Merge 537d196186e0 ("Merge tag 'mm-hotfixes-stable-2025-11-10-19-30' of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch

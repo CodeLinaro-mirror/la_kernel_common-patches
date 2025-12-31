@@ -35,7 +35,7 @@ diff --git a/mm/shmem.c b/mm/shmem.c
  #define VM_ACCT(size)    (PAGE_ALIGN(size) >> PAGE_SHIFT)
  
  /* Pretend that each entry is of this size in directory's i_size */
-@@ -5215,6 +5219,12 @@ static const struct file_operations shmem_file_operations = {
+@@ -5218,6 +5222,12 @@ static const struct file_operations shmem_file_operations = {
  	.splice_write	= iter_file_splice_write,
  	.fallocate	= shmem_fallocate,
  #endif
