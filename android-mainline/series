@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 2d51cb1792c7 Linux v6.18-rc3-137-g2d51cb1792c7
-# Matches android-mainline dd366cfdc0fd ("Merge 2d51cb1792c7 ("Merge tag 'scsi-fixes' of git://git.kernel.org/pub/scm/linux/kernel/git/jejb/scsi") into android-mainline")
+# Applies onto upstream cb7f9fc3725a Linux v6.18-rc3-263-gcb7f9fc3725a
+# Matches android-mainline 070b6e3b7423 ("Merge cb7f9fc3725a ("Merge tag 'kbuild-fixes-6.18-2' of git://git.kernel.org/pub/scm/linux/kernel/git/kbuild/linux") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch

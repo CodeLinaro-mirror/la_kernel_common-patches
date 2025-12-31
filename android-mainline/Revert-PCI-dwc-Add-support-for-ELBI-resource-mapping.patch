@@ -263,7 +263,7 @@ diff --git a/drivers/pci/controller/dwc/pcie-qcom-ep.c b/drivers/pci/controller/
 diff --git a/drivers/pci/controller/dwc/pcie-qcom.c b/drivers/pci/controller/dwc/pcie-qcom.c
 --- a/drivers/pci/controller/dwc/pcie-qcom.c
 +++ b/drivers/pci/controller/dwc/pcie-qcom.c
-@@ -275,6 +275,7 @@ struct qcom_pcie_port {
+@@ -276,6 +276,7 @@ struct qcom_pcie_port {
  struct qcom_pcie {
  	struct dw_pcie *pci;
  	void __iomem *parf;			/* DT parf */
@@ -271,7 +271,7 @@ diff --git a/drivers/pci/controller/dwc/pcie-qcom.c b/drivers/pci/controller/dwc
  	void __iomem *mhi;
  	union qcom_pcie_resources res;
  	struct icc_path *icc_mem;
-@@ -407,17 +408,12 @@ static void qcom_pcie_configure_dbi_atu_base(struct qcom_pcie *pcie)
+@@ -408,17 +409,12 @@ static void qcom_pcie_configure_dbi_atu_base(struct qcom_pcie *pcie)
  
  static void qcom_pcie_2_1_0_ltssm_enable(struct qcom_pcie *pcie)
  {
@@ -291,7 +291,7 @@ diff --git a/drivers/pci/controller/dwc/pcie-qcom.c b/drivers/pci/controller/dwc
  }
  
  static int qcom_pcie_get_resources_2_1_0(struct qcom_pcie *pcie)
-@@ -1819,6 +1815,12 @@ static int qcom_pcie_probe(struct platform_device *pdev)
+@@ -1851,6 +1847,12 @@ static int qcom_pcie_probe(struct platform_device *pdev)
  		goto err_pm_runtime_put;
  	}
  
