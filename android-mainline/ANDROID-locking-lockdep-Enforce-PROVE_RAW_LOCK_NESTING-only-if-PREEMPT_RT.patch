@@ -34,7 +34,7 @@ Signed-off-by: Tiffany Yang <ynaffit@google.com>
 diff --git a/lib/Kconfig.debug b/lib/Kconfig.debug
 --- a/lib/Kconfig.debug
 +++ b/lib/Kconfig.debug
-@@ -1417,7 +1417,7 @@ config PROVE_LOCKING
+@@ -1427,7 +1427,7 @@ config PROVE_LOCKING
  	 For more details, see Documentation/locking/lockdep-design.rst.
  
  config PROVE_RAW_LOCK_NESTING

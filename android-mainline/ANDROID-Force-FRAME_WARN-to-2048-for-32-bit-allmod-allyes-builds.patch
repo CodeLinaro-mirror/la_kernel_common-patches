@@ -22,7 +22,7 @@ Change-Id: I020e2ff88b1e68fa1e081ccf5c790838e16575ac
 diff --git a/lib/Kconfig.debug b/lib/Kconfig.debug
 --- a/lib/Kconfig.debug
 +++ b/lib/Kconfig.debug
-@@ -438,10 +438,16 @@ config GDB_SCRIPTS
+@@ -448,10 +448,16 @@ config GDB_SCRIPTS
  
  endif # DEBUG_INFO
  
