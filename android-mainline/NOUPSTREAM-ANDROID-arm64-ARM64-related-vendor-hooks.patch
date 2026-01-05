@@ -54,7 +54,7 @@ diff --git a/arch/arm64/include/asm/processor.h b/arch/arm64/include/asm/process
  
  #include <vdso/processor.h>
  
-@@ -194,6 +195,7 @@ struct thread_struct {
+@@ -199,6 +200,7 @@ struct thread_struct {
  	u64			gcs_base;
  	u64			gcs_size;
  #endif
