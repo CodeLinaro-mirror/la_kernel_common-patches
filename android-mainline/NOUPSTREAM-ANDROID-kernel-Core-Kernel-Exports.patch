@@ -197,7 +197,7 @@ diff --git a/kernel/irq/irqdesc.c b/kernel/irq/irqdesc.c
  
  void irq_lock_sparse(void)
  {
-@@ -937,6 +935,7 @@ unsigned int kstat_irqs_cpu(unsigned int irq, int cpu)
+@@ -915,6 +913,7 @@ unsigned int kstat_irqs_cpu(unsigned int irq, int cpu)
  
  	return desc && desc->kstat_irqs ? per_cpu(desc->kstat_irqs->cnt, cpu) : 0;
  }
@@ -205,7 +205,7 @@ diff --git a/kernel/irq/irqdesc.c b/kernel/irq/irqdesc.c
  
  static unsigned int kstat_irqs_desc(struct irq_desc *desc, const struct cpumask *cpumask)
  {
-@@ -1020,3 +1019,4 @@ void __irq_set_lockdep_class(unsigned int irq, struct lock_class_key *lock_class
+@@ -998,3 +997,4 @@ void __irq_set_lockdep_class(unsigned int irq, struct lock_class_key *lock_class
  }
  EXPORT_SYMBOL_GPL(__irq_set_lockdep_class);
  #endif

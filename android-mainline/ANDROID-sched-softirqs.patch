@@ -79,7 +79,7 @@ diff --git a/arch/s390/include/asm/hardirq.h b/arch/s390/include/asm/hardirq.h
 diff --git a/include/linux/interrupt.h b/include/linux/interrupt.h
 --- a/include/linux/interrupt.h
 +++ b/include/linux/interrupt.h
-@@ -526,6 +526,17 @@ DECLARE_STATIC_KEY_FALSE(force_irqthreads_key);
+@@ -539,6 +539,17 @@ DECLARE_STATIC_KEY_FALSE(force_irqthreads_key);
  #define set_softirq_pending(x)	(__this_cpu_write(local_softirq_pending_ref, (x)))
  #define or_softirq_pending(x)	(__this_cpu_or(local_softirq_pending_ref, (x)))
  
@@ -97,7 +97,7 @@ diff --git a/include/linux/interrupt.h b/include/linux/interrupt.h
  #endif /* local_softirq_pending */
  
  /* Some architectures might implement lazy enabling/disabling of
-@@ -574,6 +585,12 @@ enum
+@@ -587,6 +598,12 @@ enum
  #define SOFTIRQ_HOTPLUG_SAFE_MASK (BIT(TIMER_SOFTIRQ) | BIT(IRQ_POLL_SOFTIRQ) |\
  				   BIT(HRTIMER_SOFTIRQ) | BIT(RCU_SOFTIRQ))
  
@@ -110,7 +110,7 @@ diff --git a/include/linux/interrupt.h b/include/linux/interrupt.h
  
  /* map softirq index to softirq name. update 'softirq_to_name' in
   * kernel/softirq.c when adding a new softirq.
-@@ -657,6 +674,10 @@ static inline unsigned int local_timers_pending(void)
+@@ -670,6 +687,10 @@ static inline unsigned int local_timers_pending(void)
  
  DECLARE_PER_CPU(struct task_struct *, ksoftirqd);
  
