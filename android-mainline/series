@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 4664fb427c8f Linux v6.18-339-g4664fb427c8f
-# Matches android-mainline 3448cd455e01 ("ANDROID: GKI: arm64: enable CONFIG_WWAN_DEBUGFS and CONFIG_RELAY")
+# Applies onto upstream db74a7d02ae2 Linux v6.18-360-gdb74a7d02ae2
+# Matches android-mainline 4f6efa41c06d ("Merge db74a7d02ae2 ("Merge tag 'vfs-6.19-rc1.directory.delegations' of git://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
