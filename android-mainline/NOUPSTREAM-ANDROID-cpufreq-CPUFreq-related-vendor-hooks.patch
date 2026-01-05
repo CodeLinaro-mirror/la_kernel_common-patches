@@ -83,7 +83,7 @@ diff --git a/drivers/cpufreq/cpufreq.c b/drivers/cpufreq/cpufreq.c
  show_one(cpuinfo_transition_latency, cpuinfo.transition_latency);
  show_one(scaling_min_freq, min);
  show_one(scaling_max_freq, max);
-@@ -1486,6 +1486,8 @@ static int cpufreq_policy_online(struct cpufreq_policy *policy,
+@@ -1489,6 +1489,8 @@ static int cpufreq_policy_online(struct cpufreq_policy *policy,
  			goto out_destroy_policy;
  		}
  

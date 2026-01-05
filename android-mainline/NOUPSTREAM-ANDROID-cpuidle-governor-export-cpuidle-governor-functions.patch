@@ -35,7 +35,7 @@ diff --git a/drivers/cpuidle/governor.c b/drivers/cpuidle/governor.c
  
  /**
   * cpuidle_governor_latency_req - Compute a latency constraint for CPU
-@@ -117,3 +118,4 @@ s64 cpuidle_governor_latency_req(unsigned int cpu)
+@@ -121,3 +122,4 @@ s64 cpuidle_governor_latency_req(unsigned int cpu)
  
  	return (s64)device_req * NSEC_PER_USEC;
  }
