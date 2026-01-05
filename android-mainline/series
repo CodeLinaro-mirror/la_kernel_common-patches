@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 5028f42416ea Linux v6.18-926-g5028f42416ea
-# Matches android-mainline 3e6f60db9cc2 ("Revert "ANDROID: Disable check_sig_ign within kselftest_timers_posix_timers"")
+# Applies onto upstream d42e504a555d Linux v6.18-946-gd42e504a555d
+# Matches android-mainline 0353b278f029 ("Merge d42e504a555d ("Merge tag 'timers-core-2025-11-30' of git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch

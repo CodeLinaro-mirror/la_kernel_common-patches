@@ -97,7 +97,7 @@ new file mode 100644
 diff --git a/tools/testing/selftests/timers/nanosleep.c b/tools/testing/selftests/timers/nanosleep.c
 --- a/tools/testing/selftests/timers/nanosleep.c
 +++ b/tools/testing/selftests/timers/nanosleep.c
-@@ -138,7 +138,7 @@ int main(int argc, char **argv)
+@@ -188,7 +188,7 @@ int main(int argc, char **argv)
  		fflush(stdout);
  
  		length = 10;
