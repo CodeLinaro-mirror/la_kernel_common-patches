@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 2547f79b0b0c Linux v6.18-1155-g2547f79b0b0c
-# Matches android-mainline 468188c6b15f ("ANDROID: arch_topology: drop unused vendor declaration")
+# Applies onto upstream 44fc84337b6e Linux v6.18-1253-g44fc84337b6e
+# Matches android-mainline 9cfbf0e1ea00 ("Merge 44fc84337b6e ("Merge tag 'arm64-upstream' of git://git.kernel.org/pub/scm/linux/kernel/git/arm64/linux") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
