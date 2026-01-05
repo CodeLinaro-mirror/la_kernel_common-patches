@@ -73,7 +73,7 @@ diff --git a/Documentation/ABI/stable/sysfs-module b/Documentation/ABI/stable/sy
 diff --git a/include/linux/module.h b/include/linux/module.h
 --- a/include/linux/module.h
 +++ b/include/linux/module.h
-@@ -418,6 +418,7 @@ struct module {
+@@ -419,6 +419,7 @@ struct module {
  	struct module_attribute *modinfo_attrs;
  	const char *version;
  	const char *srcversion;
@@ -173,7 +173,7 @@ diff --git a/scripts/mod/modpost.c b/scripts/mod/modpost.c
  /* Only warn about unresolved symbols */
  static bool warn_unresolved;
  
-@@ -1845,6 +1847,9 @@ static void add_header(struct buffer *b, struct module *mod)
+@@ -1850,6 +1852,9 @@ static void add_header(struct buffer *b, struct module *mod)
  	if (!external_module)
  		buf_printf(b, "\nMODULE_INFO(intree, \"Y\");\n");
  
@@ -183,7 +183,7 @@ diff --git a/scripts/mod/modpost.c b/scripts/mod/modpost.c
  	if (strstarts(mod->name, "drivers/staging"))
  		buf_printf(b, "\nMODULE_INFO(staging, \"Y\");\n");
  
-@@ -2268,7 +2273,7 @@ int main(int argc, char **argv)
+@@ -2273,7 +2278,7 @@ int main(int argc, char **argv)
  	LIST_HEAD(dump_lists);
  	struct dump_list *dl, *dl2;
  
@@ -192,7 +192,7 @@ diff --git a/scripts/mod/modpost.c b/scripts/mod/modpost.c
  		switch (opt) {
  		case 'e':
  			external_module = true;
-@@ -2323,6 +2328,9 @@ int main(int argc, char **argv)
+@@ -2328,6 +2333,9 @@ int main(int argc, char **argv)
  		case 'x':
  			extended_modversions = true;
  			break;

@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream b53440f8e5a1 Linux v6.18-504-gb53440f8e5a1
-# Matches android-mainline 39d6a2ed3374 ("ANDROID: OWNERS: Remove mention to removed file fs/fuse/OWNERS")
+# Applies onto upstream 63e6995005be Linux v6.18-636-g63e6995005be
+# Matches android-mainline bb94a1b99c0f ("Merge 63e6995005be ("Merge tag 'objtool-core-2025-12-01' of git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
