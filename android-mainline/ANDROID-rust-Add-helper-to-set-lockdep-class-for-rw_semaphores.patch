@@ -47,7 +47,7 @@ new file mode 100644
 diff --git a/rust/kernel/sync.rs b/rust/kernel/sync.rs
 --- a/rust/kernel/sync.rs
 +++ b/rust/kernel/sync.rs
-@@ -80,7 +80,10 @@ pub fn new_dynamic() -> impl PinInit<Self> {
+@@ -79,7 +79,10 @@ pub fn new_dynamic() -> impl PinInit<Self> {
          })
      }
  
