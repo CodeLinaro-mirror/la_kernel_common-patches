@@ -586,7 +586,7 @@ diff --git a/kernel/fork.c b/kernel/fork.c
  #ifndef CONFIG_THREAD_INFO_IN_TASK
  	/*
  	 * The task is finally done with both the stack and thread_info,
-@@ -960,6 +963,10 @@ static struct task_struct *dup_task_struct(struct task_struct *orig, int node)
+@@ -959,6 +962,10 @@ static struct task_struct *dup_task_struct(struct task_struct *orig, int node)
  	tsk->mm_cid.cid = MM_CID_UNSET;
  	tsk->mm_cid.active = 0;
  #endif
@@ -619,14 +619,14 @@ diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
 diff --git a/kernel/sched/ext.c b/kernel/sched/ext.c
 --- a/kernel/sched/ext.c
 +++ b/kernel/sched/ext.c
-@@ -145,6 +145,7 @@ static struct kset *scx_kset;
+@@ -185,6 +185,7 @@ MODULE_PARM_DESC(bypass_lb_intv_us, "bypass load balance interval in microsecond
  
  #define CREATE_TRACE_POINTS
  #include <trace/events/sched_ext.h>
 +#undef CREATE_TRACE_POINTS
  
  static void process_ddsp_deferred_locals(struct rq *rq);
- static void scx_kick_cpu(struct scx_sched *sch, s32 cpu, u64 flags);
+ static u32 reenq_local(struct rq *rq);
 diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
 --- a/kernel/sched/fair.c
 +++ b/kernel/sched/fair.c
@@ -1095,7 +1095,7 @@ diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
  #endif
  
  };
-@@ -1067,6 +1070,7 @@ static inline void set_rd_overloaded(struct root_domain *rd, int status)
+@@ -1069,6 +1072,7 @@ static inline void set_rd_overloaded(struct root_domain *rd, int status)
  #ifdef HAVE_RT_PUSH_IPI
  extern void rto_push_irq_work_func(struct irq_work *work);
  #endif
@@ -1103,7 +1103,7 @@ diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
  
  #ifdef CONFIG_UCLAMP_TASK
  /*
-@@ -2267,6 +2271,8 @@ static __always_inline bool static_branch_##name(struct static_key *key) \
+@@ -2269,6 +2273,8 @@ static __always_inline bool static_branch_##name(struct static_key *key) \
  #undef SCHED_FEAT
  
  extern struct static_key sched_feat_keys[__SCHED_FEAT_NR];
@@ -1112,7 +1112,7 @@ diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
  #define sched_feat(x) (static_branch_##x(&sched_feat_keys[__SCHED_FEAT_##x]))
  
  #else /* !CONFIG_JUMP_LABEL: */
-@@ -2788,6 +2794,7 @@ static inline struct task_struct *get_push_task(struct rq *rq)
+@@ -2790,6 +2796,7 @@ static inline struct task_struct *get_push_task(struct rq *rq)
  
  extern int push_cpu_stop(void *arg);
  
@@ -1120,7 +1120,7 @@ diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
  #ifdef CONFIG_CPU_IDLE
  
  static inline void idle_set_state(struct rq *rq,
-@@ -3993,4 +4000,5 @@ DEFINE_CLASS_IS_UNCONDITIONAL(sched_change)
+@@ -3995,4 +4002,5 @@ DEFINE_CLASS_IS_UNCONDITIONAL(sched_change)
  
  #include "ext.h"
  
