@@ -96,14 +96,13 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  kernel/sched/debug.c        | 4 +++-
  kernel/sched/pelt.c         | 1 +
  kernel/sched/sched.h        | 7 +++++--
- kernel/sched/syscalls.c     | 2 ++
  kernel/softirq.c            | 4 ++++
  kernel/stacktrace.c         | 1 +
  kernel/stop_machine.c       | 1 +
  kernel/time/tick-sched.c    | 2 ++
  kernel/time/time.c          | 1 +
  kernel/trace/power-traces.c | 2 ++
- 23 files changed, 42 insertions(+), 5 deletions(-)
+ 22 files changed, 40 insertions(+), 5 deletions(-)
 
 diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
 --- a/kernel/cgroup/cgroup.c
@@ -225,7 +224,7 @@ diff --git a/kernel/irq_work.c b/kernel/irq_work.c
 diff --git a/kernel/kthread.c b/kernel/kthread.c
 --- a/kernel/kthread.c
 +++ b/kernel/kthread.c
-@@ -618,6 +618,7 @@ void kthread_bind_mask(struct task_struct *p, const struct cpumask *mask)
+@@ -616,6 +616,7 @@ void kthread_bind_mask(struct task_struct *p, const struct cpumask *mask)
  	__kthread_bind_mask(p, mask, TASK_UNINTERRUPTIBLE);
  	WARN_ON_ONCE(kthread->started);
  }
@@ -233,7 +232,7 @@ diff --git a/kernel/kthread.c b/kernel/kthread.c
  
  /**
   * kthread_bind - bind a just-created kthread to a cpu.
-@@ -679,6 +680,7 @@ void kthread_set_per_cpu(struct task_struct *k, int cpu)
+@@ -677,6 +678,7 @@ void kthread_set_per_cpu(struct task_struct *k, int cpu)
  	kthread->cpu = cpu;
  	set_bit(KTHREAD_IS_PER_CPU, &kthread->flags);
  }
@@ -338,7 +337,7 @@ diff --git a/kernel/sched/pelt.c b/kernel/sched/pelt.c
 diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
 --- a/kernel/sched/sched.h
 +++ b/kernel/sched/sched.h
-@@ -1973,8 +1973,6 @@ enum numa_faults_stats {
+@@ -1987,8 +1987,6 @@ enum numa_faults_stats {
  
  extern void sched_setnuma(struct task_struct *p, int node);
  extern int migrate_task_to(struct task_struct *p, int cpu);
@@ -347,7 +346,7 @@ diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
  extern void init_numa_balancing(u64 clone_flags, struct task_struct *p);
  
  #else /* !CONFIG_NUMA_BALANCING: */
-@@ -1986,6 +1984,11 @@ init_numa_balancing(u64 clone_flags, struct task_struct *p)
+@@ -2000,6 +1998,11 @@ init_numa_balancing(u64 clone_flags, struct task_struct *p)
  
  #endif /* !CONFIG_NUMA_BALANCING */
  
@@ -359,25 +358,6 @@ diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
  static inline void
  queue_balance_callback(struct rq *rq,
  		       struct balance_callback *head,
-diff --git a/kernel/sched/syscalls.c b/kernel/sched/syscalls.c
---- a/kernel/sched/syscalls.c
-+++ b/kernel/sched/syscalls.c
-@@ -802,6 +802,7 @@ int sched_setscheduler(struct task_struct *p, int policy,
- {
- 	return _sched_setscheduler(p, policy, param, true);
- }
-+EXPORT_SYMBOL_GPL(sched_setscheduler);
- 
- int sched_setattr(struct task_struct *p, const struct sched_attr *attr)
- {
-@@ -832,6 +833,7 @@ int sched_setscheduler_nocheck(struct task_struct *p, int policy,
- {
- 	return _sched_setscheduler(p, policy, param, false);
- }
-+EXPORT_SYMBOL_GPL(sched_setscheduler_nocheck);
- 
- /*
-  * SCHED_FIFO is a broken scheduler model; that is, it is fundamentally
 diff --git a/kernel/softirq.c b/kernel/softirq.c
 --- a/kernel/softirq.c
 +++ b/kernel/softirq.c
