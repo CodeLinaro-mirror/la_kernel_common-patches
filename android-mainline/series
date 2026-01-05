@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream a619fe35ab41 Linux v6.18-1694-ga619fe35ab41
-# Matches android-mainline 016365e5370a ("Merge a619fe35ab41 ("Merge tag 'v6.19-p1' of git://git.kernel.org/pub/scm/linux/kernel/git/herbert/crypto-2.6") into android-mainline")
+# Matches android-mainline e913711468ef ("ANDROID: gki_defconfig: drop CRYPTO_ANSI_CPRNG")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
