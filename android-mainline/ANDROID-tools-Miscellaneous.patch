@@ -28,9 +28,8 @@ Change-Id: Ic155709fbf07ec0575fa2fa954ee199e63051a97
  tools/testing/selftests/futex/TEST_MAPPING    |  59 +--
  .../futex/functional/futex_wait_wouldblock.c  |   2 +-
  tools/testing/selftests/rtc/rtctest.c         |   2 +
- tools/testing/selftests/timers/posix_timers.c |   5 +-
  tools/testing/selftests/x86/TEST_MAPPING      |   5 +-
- 24 files changed, 1248 insertions(+), 67 deletions(-)
+ 23 files changed, 1244 insertions(+), 66 deletions(-)
  delete mode 100644 tools/testing/android/OWNERS
  create mode 100644 tools/testing/kunit/android/README
  create mode 100644 tools/testing/kunit/android/patch1.txt
@@ -1515,32 +1514,6 @@ diff --git a/tools/testing/selftests/rtc/rtctest.c b/tools/testing/selftests/rtc
  
  int main(int argc, char **argv)
  {
-diff --git a/tools/testing/selftests/timers/posix_timers.c b/tools/testing/selftests/timers/posix_timers.c
---- a/tools/testing/selftests/timers/posix_timers.c
-+++ b/tools/testing/selftests/timers/posix_timers.c
-@@ -671,7 +671,7 @@ static void check_timer_create_exact(void)
- int main(int argc, char **argv)
- {
- 	ksft_print_header();
--	ksft_set_plan(19);
-+	ksft_set_plan(15);
- 
- 	ksft_print_msg("Testing posix timers. False negative may happen on CPU execution \n");
- 	ksft_print_msg("based timers if other threads run on the CPU...\n");
-@@ -695,10 +695,13 @@ int main(int argc, char **argv)
- 	check_timer_create(CLOCK_PROCESS_CPUTIME_ID, "CLOCK_PROCESS_CPUTIME_ID");
- 	check_timer_distribution();
- 
-+// TODO: b/369693249 - depends on future patches and pthread_cancel replacement
-+#if 0
- 	check_sig_ign(0);
- 	check_sig_ign(1);
- 	check_rearm();
- 	check_delete();
-+#endif
- 	check_sigev_none(CLOCK_MONOTONIC, "CLOCK_MONOTONIC");
- 	check_sigev_none(CLOCK_PROCESS_CPUTIME_ID, "CLOCK_PROCESS_CPUTIME_ID");
- 	check_gettime(CLOCK_MONOTONIC, "CLOCK_MONOTONIC");
 diff --git a/tools/testing/selftests/x86/TEST_MAPPING b/tools/testing/selftests/x86/TEST_MAPPING
 --- a/tools/testing/selftests/x86/TEST_MAPPING
 +++ b/tools/testing/selftests/x86/TEST_MAPPING
