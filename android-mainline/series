@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 6dfafbd0299a Linux v6.18-6705-g6dfafbd0299a
-# Matches android-mainline e224cfeb61fe ("Revert "ANDROID: dma-buf: heaps: Allow cma heaps to be configured as a module"")
+# Applies onto upstream 2aa680df6806 Linux v6.18-7484-g2aa680df6806
+# Matches android-mainline 3364638565b6 ("Merge 2aa680df6806 ("Merge tag 'sound-6.19-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/tiwai/sound") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch

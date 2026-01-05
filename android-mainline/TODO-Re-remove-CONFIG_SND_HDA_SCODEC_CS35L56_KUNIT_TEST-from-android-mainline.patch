@@ -17,7 +17,7 @@ Change-Id: I819fd1d75b7e888b4ed522723da258bddeb3d316
 diff --git a/sound/hda/codecs/side-codecs/cs35l56_hda.c b/sound/hda/codecs/side-codecs/cs35l56_hda.c
 --- a/sound/hda/codecs/side-codecs/cs35l56_hda.c
 +++ b/sound/hda/codecs/side-codecs/cs35l56_hda.c
-@@ -1168,6 +1168,16 @@ const struct dev_pm_ops cs35l56_hda_pm_ops = {
+@@ -1272,6 +1272,16 @@ const struct dev_pm_ops cs35l56_hda_pm_ops = {
  };
  EXPORT_SYMBOL_NS_GPL(cs35l56_hda_pm_ops, "SND_HDA_SCODEC_CS35L56");
  
