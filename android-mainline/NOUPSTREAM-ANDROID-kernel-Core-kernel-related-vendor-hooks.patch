@@ -436,7 +436,7 @@ diff --git a/kernel/printk/printk.c b/kernel/printk/printk.c
  
  #include "printk_ringbuffer.h"
  #include "console_cmdline.h"
-@@ -639,10 +641,14 @@ static ssize_t info_print_ext_header(char *buf, size_t size,
+@@ -642,10 +644,14 @@ static ssize_t info_print_ext_header(char *buf, size_t size,
  	u64 ts_usec = info->ts_nsec;
  	char caller[20];
  #ifdef CONFIG_PRINTK_CALLER
@@ -453,7 +453,7 @@ diff --git a/kernel/printk/printk.c b/kernel/printk/printk.c
  #else
  	caller[0] = '\0';
  #endif
-@@ -1359,9 +1365,12 @@ static size_t print_time(u64 ts, char *buf)
+@@ -1362,9 +1368,12 @@ static size_t print_time(u64 ts, char *buf)
  static size_t print_caller(u32 id, char *buf)
  {
  	char caller[12];
@@ -468,7 +468,7 @@ diff --git a/kernel/printk/printk.c b/kernel/printk/printk.c
  	return sprintf(buf, "[%6s]", caller);
  }
  #else
-@@ -2130,6 +2139,12 @@ static inline void printk_delay(int level)
+@@ -2133,6 +2142,12 @@ static inline void printk_delay(int level)
  
  static inline u32 printk_caller_id(void)
  {
@@ -481,7 +481,7 @@ diff --git a/kernel/printk/printk.c b/kernel/printk/printk.c
  	return in_task() ? task_pid_nr(current) :
  		0x80000000 + smp_processor_id();
  }
-@@ -2789,6 +2804,12 @@ void console_resume_all(void)
+@@ -2810,6 +2825,12 @@ void console_resume_all(void)
   */
  static int console_cpu_notify(unsigned int cpu)
  {
@@ -670,7 +670,7 @@ diff --git a/kernel/workqueue.c b/kernel/workqueue.c
  enum worker_pool_flags {
  	/*
  	 * worker_pool flags
-@@ -7612,6 +7616,7 @@ static void wq_watchdog_timer_fn(struct timer_list *unused)
+@@ -7626,6 +7630,7 @@ static void wq_watchdog_timer_fn(struct timer_list *unused)
  			pr_cont_pool_info(pool);
  			pr_cont(" stuck for %us!\n",
  				jiffies_to_msecs(now - pool_ts) / 1000);

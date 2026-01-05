@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream a619fe35ab41 Linux v6.18-1694-ga619fe35ab41
-# Matches android-mainline e913711468ef ("ANDROID: gki_defconfig: drop CRYPTO_ANSI_CPRNG")
+# Applies onto upstream 2b60145734a0 Linux v6.18-2013-g2b60145734a0
+# Matches android-mainline e9b494f04d4f ("Merge 2b60145734a0 ("Merge tag 'wq-for-6.19' of git://git.kernel.org/pub/scm/linux/kernel/git/tj/wq") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
