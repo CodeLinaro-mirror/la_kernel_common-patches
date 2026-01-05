@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream b1dd1e2f3e4e Linux v6.18-8235-gb1dd1e2f3e4e
-# Matches android-mainline adf27e2130af ("Merge b1dd1e2f3e4e ("Merge tag 'efi-next-for-v6.19' of git://git.kernel.org/pub/scm/linux/kernel/git/efi/efi") into android-mainline")
+# Matches android-mainline 80f440605cb9 ("UPSTREAM: PCI: meson: Fix parsing the DBI register region")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -24,7 +24,6 @@ Revert-io_uring-lsm-selinux-add-LSM-hooks-for-io_uring_setup.patch
 Revert-kbuild-remove-EXTRA_-FLAGS-support.patch
 Revert-eventpoll-fix-sphinx-documentation-build-warning.patch
 Revert-eventpoll-Fix-semi-unbounded-recursion.patch
-Revert-PCI-dwc-Add-support-for-ELBI-resource-mapping.patch
 Revert-arm64-select-HAVE_SHARED_GPIOS-for-ARCH_QCOM.patch
 _____ANNOTATION-pending-upstream_____.patch
 ONHOLD-FROMLIST-dma-buf-dma-heap-Keep-track-of-the-heap-device-struct.patch
@@ -45,6 +44,7 @@ FROMGIT-dmaengine-mmp_pdma-fix-DMA-mask-handling.patch
 FROMLIST-mm-selftests-Fix-Wtautological-compare-warning-in-mremap_test.c.patch
 FROMLIST-selftests-mm-Fix-thread-state-check-in-uffd-unit-tests.patch
 FROMLIST-kbuild-prefer-NM-in-check-function-names.sh.patch
+UPSTREAM-PCI-meson-Fix-parsing-the-DBI-register-region.patch
 _____ANNOTATION-binder-changes_____.patch
 ONHOLD-ANDROID-binder-add-support-for-RT-prio-inheritance.patch
 ANDROID-binder-fix-race-in-priority-restore.patch
@@ -113,6 +113,7 @@ ANDROID-vsock-virtio-Limit-size-of-TX-buffers.patch
 ANDROID-GKI-Disable-KUnit-built-in-testing.patch
 ANDROID-gpiolib-of-add-a-quirk-for-legacy-names-in-max77759_charger.patch
 ANDROID-usb-gadget-configfs-Add-Uevent-to-notify-userspace.patch
+Reapply-PCI-qcom-Prepare-for-the-DWC-ECAM-enablement.patch
 _____ANNOTATION-tty-changes_____.patch
 ANDROID-tty-hvc_dcc-Add-parameter-to-enable-DCC.patch
 ANDROID-Add-more-hvc-devices-for-virtio-console.patch
