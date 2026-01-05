@@ -26,15 +26,15 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  arch/arm64/configs/amlogic_gki.fragment  | 135 ++++
  arch/arm64/configs/crashdump_defconfig   |  78 +++
  arch/arm64/configs/db845c_gki.fragment   | 367 +++++++++++
- arch/arm64/configs/gki_defconfig         | 787 +++++++++++++++++++++++
- arch/arm64/configs/microdroid_defconfig  | 177 +++++
+ arch/arm64/configs/gki_defconfig         | 786 +++++++++++++++++++++++
+ arch/arm64/configs/microdroid_defconfig  | 176 +++++
  arch/arm64/configs/rockpi4_gki.fragment  |  80 +++
  arch/x86/configs/allmodconfig.fragment   |  13 +
  arch/x86/configs/crashdump_defconfig     |  81 +++
- arch/x86/configs/gki_defconfig           | 723 +++++++++++++++++++++
- arch/x86/configs/microdroid_defconfig    | 245 +++++++
+ arch/x86/configs/gki_defconfig           | 722 +++++++++++++++++++++
+ arch/x86/configs/microdroid_defconfig    | 244 +++++++
  build.config.db845c                      |   3 -
- 13 files changed, 2711 insertions(+), 3 deletions(-)
+ 13 files changed, 2707 insertions(+), 3 deletions(-)
  create mode 100644 arch/arm/configs/allmodconfig.fragment
  create mode 100644 arch/arm64/configs/allmodconfig.fragment
  create mode 100644 arch/arm64/configs/amlogic_gki.fragment
@@ -683,7 +683,7 @@ diff --git a/arch/arm64/configs/gki_defconfig b/arch/arm64/configs/gki_defconfig
 new file mode 100644
 --- /dev/null
 +++ b/arch/arm64/configs/gki_defconfig
-@@ -0,0 +1,787 @@
+@@ -0,0 +1,786 @@
 +CONFIG_LOCALVERSION="-4k"
 +CONFIG_AUDIT=y
 +CONFIG_TIME_KUNIT_TEST=m
@@ -1427,7 +1427,6 @@ new file mode 100644
 +CONFIG_CRYPTO_ZSTD=y
 +CONFIG_CRYPTO_ANSI_CPRNG=y
 +CONFIG_CRYPTO_GHASH_ARM64_CE=y
-+CONFIG_CRYPTO_POLYVAL_ARM64_CE=y
 +CONFIG_CRYPTO_AES_ARM64_CE_BLK=y
 +CONFIG_TRACE_MMIO_ACCESS=y
 +CONFIG_XZ_DEC=y
@@ -1475,7 +1474,7 @@ diff --git a/arch/arm64/configs/microdroid_defconfig b/arch/arm64/configs/microd
 new file mode 100644
 --- /dev/null
 +++ b/arch/arm64/configs/microdroid_defconfig
-@@ -0,0 +1,177 @@
+@@ -0,0 +1,176 @@
 +CONFIG_AUDIT=y
 +CONFIG_NO_HZ=y
 +CONFIG_HIGH_RES_TIMERS=y
@@ -1620,7 +1619,6 @@ new file mode 100644
 +CONFIG_CRYPTO_HCTR2=y
 +CONFIG_CRYPTO_LZO=y
 +CONFIG_CRYPTO_SHA2_ARM64_CE=y
-+CONFIG_CRYPTO_POLYVAL_ARM64_CE=y
 +CONFIG_CRYPTO_AES_ARM64_CE_BLK=y
 +CONFIG_TRACE_MMIO_ACCESS=y
 +CONFIG_DMA_RESTRICTED_POOL=y
@@ -1846,7 +1844,7 @@ diff --git a/arch/x86/configs/gki_defconfig b/arch/x86/configs/gki_defconfig
 new file mode 100644
 --- /dev/null
 +++ b/arch/x86/configs/gki_defconfig
-@@ -0,0 +1,723 @@
+@@ -0,0 +1,722 @@
 +CONFIG_KERNEL_LZ4=y
 +CONFIG_AUDIT=y
 +CONFIG_TIME_KUNIT_TEST=m
@@ -2534,7 +2532,6 @@ new file mode 100644
 +CONFIG_CRYPTO_ZSTD=y
 +CONFIG_CRYPTO_ANSI_CPRNG=y
 +CONFIG_CRYPTO_AES_NI_INTEL=y
-+CONFIG_CRYPTO_POLYVAL_CLMUL_NI=y
 +CONFIG_XZ_DEC=y
 +CONFIG_SWIOTLB_DYNAMIC=y
 +CONFIG_DMA_CMA=y
@@ -2574,7 +2571,7 @@ diff --git a/arch/x86/configs/microdroid_defconfig b/arch/x86/configs/microdroid
 new file mode 100644
 --- /dev/null
 +++ b/arch/x86/configs/microdroid_defconfig
-@@ -0,0 +1,245 @@
+@@ -0,0 +1,244 @@
 +CONFIG_KERNEL_LZ4=y
 +CONFIG_AUDIT=y
 +CONFIG_NO_HZ=y
@@ -2791,7 +2788,6 @@ new file mode 100644
 +CONFIG_CRYPTO_HCTR2=y
 +CONFIG_CRYPTO_LZO=y
 +CONFIG_CRYPTO_AES_NI_INTEL=y
-+CONFIG_CRYPTO_POLYVAL_CLMUL_NI=y
 +CONFIG_CRYPTO_SHA256_SSSE3=y
 +CONFIG_PRINTK_TIME=y
 +CONFIG_DYNAMIC_DEBUG_CORE=y
