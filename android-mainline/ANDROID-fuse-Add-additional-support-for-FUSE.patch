@@ -155,7 +155,7 @@ diff --git a/fs/fuse/dir.c b/fs/fuse/dir.c
 diff --git a/fs/fuse/file.c b/fs/fuse/file.c
 --- a/fs/fuse/file.c
 +++ b/fs/fuse/file.c
-@@ -2308,8 +2308,16 @@ static int fuse_file_mmap(struct file *file, struct vm_area_struct *vma)
+@@ -2362,8 +2362,16 @@ static int fuse_file_mmap(struct file *file, struct vm_area_struct *vma)
  	 */
  	if (fuse_file_passthrough(ff))
  		return fuse_passthrough_mmap(file, vma);
@@ -172,7 +172,7 @@ diff --git a/fs/fuse/file.c b/fs/fuse/file.c
  
  	/*
  	 * FOPEN_DIRECT_IO handling is special compared to O_DIRECT,
-@@ -3132,6 +3140,7 @@ void fuse_init_file_inode(struct inode *inode, unsigned int flags)
+@@ -3186,6 +3194,7 @@ void fuse_init_file_inode(struct inode *inode, unsigned int flags)
  	INIT_LIST_HEAD(&fi->queued_writes);
  	fi->writectr = 0;
  	fi->iocachectr = 0;
@@ -244,7 +244,7 @@ diff --git a/fs/fuse/inode.c b/fs/fuse/inode.c
  				fc->passthrough = 1;
  				fc->max_stack_depth = arg->max_stack_depth;
  				fm->sb->s_stack_depth = arg->max_stack_depth;
-@@ -2242,6 +2238,34 @@ static void fuse_fs_cleanup(void)
+@@ -2231,6 +2227,34 @@ static void fuse_fs_cleanup(void)
  
  static struct kobject *fuse_kobj;
  
@@ -279,7 +279,7 @@ diff --git a/fs/fuse/inode.c b/fs/fuse/inode.c
  static int fuse_sysfs_init(void)
  {
  	int err;
-@@ -2256,8 +2280,13 @@ static int fuse_sysfs_init(void)
+@@ -2245,8 +2269,13 @@ static int fuse_sysfs_init(void)
  	if (err)
  		goto out_fuse_unregister;
  
@@ -293,7 +293,7 @@ diff --git a/fs/fuse/inode.c b/fs/fuse/inode.c
   out_fuse_unregister:
  	kobject_put(fuse_kobj);
   out_err:
-@@ -2266,6 +2295,7 @@ static int fuse_sysfs_init(void)
+@@ -2255,6 +2284,7 @@ static int fuse_sysfs_init(void)
  
  static void fuse_sysfs_cleanup(void)
  {

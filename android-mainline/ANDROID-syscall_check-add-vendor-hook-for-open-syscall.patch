@@ -48,7 +48,7 @@ diff --git a/fs/open.c b/fs/open.c
 +	trace_android_vh_check_file_open(f);
  
  	error = security_file_open(f);
- 	if (error)
+ 	if (unlikely(error))
 diff --git a/include/trace/hooks/syscall_check.h b/include/trace/hooks/syscall_check.h
 --- a/include/trace/hooks/syscall_check.h
 +++ b/include/trace/hooks/syscall_check.h

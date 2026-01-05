@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 7d0a66e4bb90 Linux v6.18
-# Matches android-mainline 093b79759e57 ("ANDROID: sched: add vendor hook to modify affinity")
+# Applies onto upstream b04b2e7a6183 Linux v6.18-88-gb04b2e7a6183
+# Matches android-mainline 419f09a5afbe ("Merge b04b2e7a6183 ("Merge tag 'vfs-6.19-rc1.misc' of git://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
