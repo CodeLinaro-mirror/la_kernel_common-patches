@@ -62,9 +62,9 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 diff --git a/drivers/dma-buf/heaps/cma_heap.c b/drivers/dma-buf/heaps/cma_heap.c
 --- a/drivers/dma-buf/heaps/cma_heap.c
 +++ b/drivers/dma-buf/heaps/cma_heap.c
-@@ -425,3 +425,6 @@ static int __init add_default_cma_heap(void)
+@@ -438,3 +438,6 @@ static int __init add_cma_heaps(void)
  }
- module_init(add_default_cma_heap);
+ module_init(add_cma_heaps);
  MODULE_DESCRIPTION("DMA-BUF CMA Heap");
 +MODULE_LICENSE("GPL v2");
 +MODULE_IMPORT_NS("DMA_BUF");
@@ -220,17 +220,17 @@ diff --git a/drivers/dma-buf/heaps/system_heap.c b/drivers/dma-buf/heaps/system_
  	}
  	mutex_unlock(&buffer->lock);
  
-@@ -189,6 +236,9 @@ static int system_heap_mmap(struct dma_buf *dmabuf, struct vm_area_struct *vma)
- 	struct sg_page_iter piter;
- 	int ret;
+@@ -190,6 +237,9 @@ static int system_heap_mmap(struct dma_buf *dmabuf, struct vm_area_struct *vma)
+ 	struct scatterlist *sg;
+ 	int i, ret;
  
 +	if (buffer->uncached)
 +		vma->vm_page_prot = pgprot_writecombine(vma->vm_page_prot);
 +
- 	for_each_sgtable_page(table, &piter, vma->vm_pgoff) {
- 		struct page *page = sg_page_iter_page(&piter);
+ 	for_each_sgtable_sg(table, sg, i) {
+ 		unsigned long n = sg->length >> PAGE_SHIFT;
  
-@@ -210,17 +260,21 @@ static void *system_heap_do_vmap(struct system_heap_buffer *buffer)
+@@ -225,17 +275,21 @@ static void *system_heap_do_vmap(struct system_heap_buffer *buffer)
  	struct page **pages = vmalloc(sizeof(struct page *) * npages);
  	struct page **tmp = pages;
  	struct sg_page_iter piter;
@@ -253,7 +253,7 @@ diff --git a/drivers/dma-buf/heaps/system_heap.c b/drivers/dma-buf/heaps/system_
  	vfree(pages);
  
  	if (!vaddr)
-@@ -320,10 +374,11 @@ static struct page *alloc_largest_available(unsigned long size,
+@@ -335,10 +389,11 @@ static struct page *alloc_largest_available(unsigned long size,
  	return NULL;
  }
  
@@ -269,7 +269,7 @@ diff --git a/drivers/dma-buf/heaps/system_heap.c b/drivers/dma-buf/heaps/system_
  {
  	struct system_heap_buffer *buffer;
  	DEFINE_DMA_BUF_EXPORT_INFO(exp_info);
-@@ -344,6 +399,7 @@ static struct dma_buf *system_heap_allocate(struct dma_heap *heap,
+@@ -359,6 +414,7 @@ static struct dma_buf *system_heap_allocate(struct dma_heap *heap,
  	mutex_init(&buffer->lock);
  	buffer->heap = heap;
  	buffer->len = len;
@@ -277,7 +277,7 @@ diff --git a/drivers/dma-buf/heaps/system_heap.c b/drivers/dma-buf/heaps/system_
  
  	INIT_LIST_HEAD(&pages);
  	i = 0;
-@@ -389,6 +445,18 @@ static struct dma_buf *system_heap_allocate(struct dma_heap *heap,
+@@ -404,6 +460,18 @@ static struct dma_buf *system_heap_allocate(struct dma_heap *heap,
  		ret = PTR_ERR(dmabuf);
  		goto free_pages;
  	}
@@ -296,7 +296,7 @@ diff --git a/drivers/dma-buf/heaps/system_heap.c b/drivers/dma-buf/heaps/system_
  	return dmabuf;
  
  free_pages:
-@@ -406,13 +474,44 @@ static struct dma_buf *system_heap_allocate(struct dma_heap *heap,
+@@ -421,13 +489,44 @@ static struct dma_buf *system_heap_allocate(struct dma_heap *heap,
  	return ERR_PTR(ret);
  }
  
@@ -341,7 +341,7 @@ diff --git a/drivers/dma-buf/heaps/system_heap.c b/drivers/dma-buf/heaps/system_
  	struct dma_heap *sys_heap;
  
  	exp_info.name = "system";
-@@ -423,6 +522,21 @@ static int __init system_heap_create(void)
+@@ -438,6 +537,21 @@ static int __init system_heap_create(void)
  	if (IS_ERR(sys_heap))
  		return PTR_ERR(sys_heap);
  

@@ -25,7 +25,7 @@ Change-Id: Idbd96c8486ad752d88d93b204daaefc605261845
 diff --git a/drivers/dma-buf/heaps/cma_heap.c b/drivers/dma-buf/heaps/cma_heap.c
 --- a/drivers/dma-buf/heaps/cma_heap.c
 +++ b/drivers/dma-buf/heaps/cma_heap.c
-@@ -103,9 +103,10 @@ static struct sg_table *cma_heap_map_dma_buf(struct dma_buf_attachment *attachme
+@@ -119,9 +119,10 @@ static struct sg_table *cma_heap_map_dma_buf(struct dma_buf_attachment *attachme
  {
  	struct dma_heap_attachment *a = attachment->priv;
  	struct sg_table *table = &a->table;
@@ -37,7 +37,7 @@ diff --git a/drivers/dma-buf/heaps/cma_heap.c b/drivers/dma-buf/heaps/cma_heap.c
  	if (ret)
  		return ERR_PTR(-ENOMEM);
  	a->mapped = true;
-@@ -117,9 +118,10 @@ static void cma_heap_unmap_dma_buf(struct dma_buf_attachment *attachment,
+@@ -133,9 +134,10 @@ static void cma_heap_unmap_dma_buf(struct dma_buf_attachment *attachment,
  				   enum dma_data_direction direction)
  {
  	struct dma_heap_attachment *a = attachment->priv;
