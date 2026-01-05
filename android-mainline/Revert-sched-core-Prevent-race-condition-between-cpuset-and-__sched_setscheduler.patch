@@ -30,8 +30,8 @@ Signed-off-by: Todd Kjos <tkjos@google.com>
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  kernel/cgroup/cpuset.c |   1 +
- kernel/sched/core.c    | 209 +++++++++++++++++++++++++++++++++++------
- 2 files changed, 181 insertions(+), 29 deletions(-)
+ kernel/sched/core.c    | 176 ++++++++++++++++++++++++++++++++++++++---
+ 2 files changed, 164 insertions(+), 13 deletions(-)
 
 diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
 --- a/kernel/cgroup/cpuset.c
@@ -565,54 +565,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  	dump_stack();
  	add_taint(TAINT_WARN, LOCKDEP_STILL_OK);
  }
-@@ -5999,6 +6104,23 @@ __pick_next_task(struct rq *rq, struct task_struct *prev, struct rq_flags *rf)
- 	BUG(); /* The idle class should always have a runnable task. */
- }
- 
-+struct task_struct *pick_task(struct rq *rq)
-+{
-+	const struct sched_class *class;
-+	struct task_struct *p;
-+
-+	rq->dl_server = NULL;
-+
-+	for_each_active_class(class) {
-+		p = class->pick_task(rq);
-+		if (p)
-+			return p;
-+	}
-+
-+	BUG(); /* The idle class should always have a runnable task. */
-+}
-+EXPORT_SYMBOL_GPL(pick_task);
-+
- #ifdef CONFIG_SCHED_CORE
- static inline bool is_task_rq_idle(struct task_struct *t)
- {
-@@ -6018,22 +6140,6 @@ static inline bool cookie_match(struct task_struct *a, struct task_struct *b)
- 	return a->core_cookie == b->core_cookie;
- }
- 
--static inline struct task_struct *pick_task(struct rq *rq)
--{
--	const struct sched_class *class;
--	struct task_struct *p;
--
--	rq->dl_server = NULL;
--
--	for_each_active_class(class) {
--		p = class->pick_task(rq);
--		if (p)
--			return p;
--	}
--
--	BUG(); /* The idle class should always have a runnable task. */
--}
--
- extern void task_vruntime_update(struct rq *rq, struct task_struct *p, bool in_fi);
- 
- static void queue_core_balance(struct rq *rq);
-@@ -6882,6 +6988,7 @@ static void __sched notrace __schedule(int sched_mode)
+@@ -6882,6 +6987,7 @@ static void __sched notrace __schedule(int sched_mode)
  keep_resched:
  	rq->last_seen_need_resched_ns = 0;
  
@@ -620,7 +573,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  	is_switch = prev != next;
  	if (likely(is_switch)) {
  		rq->nr_switches++;
-@@ -7332,6 +7439,7 @@ void rt_mutex_setprio(struct task_struct *p, struct task_struct *pi_task)
+@@ -7332,6 +7438,7 @@ void rt_mutex_setprio(struct task_struct *p, struct task_struct *pi_task)
  	struct rq_flags rf;
  	struct rq *rq;
  
@@ -628,7 +581,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  	/* XXX used to be waiter->prio, not waiter->task->prio */
  	prio = __rt_effective_prio(pi_task, p->normal_prio);
  
-@@ -8503,6 +8611,7 @@ int sched_cpu_starting(unsigned int cpu)
+@@ -8503,6 +8610,7 @@ int sched_cpu_starting(unsigned int cpu)
  	sched_core_cpu_starting(cpu);
  	sched_rq_cpu_starting(cpu);
  	sched_tick_start(cpu);
@@ -636,7 +589,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  	return 0;
  }
  
-@@ -8579,6 +8688,8 @@ int sched_cpu_dying(unsigned int cpu)
+@@ -8579,6 +8687,8 @@ int sched_cpu_dying(unsigned int cpu)
  	dl_server_stop(&rq->fair_server);
  	rq_unlock_irqrestore(rq, &rf);
  
@@ -645,7 +598,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  	calc_load_migrate(rq);
  	update_max_interval();
  	hrtick_clear(rq);
-@@ -8634,7 +8745,9 @@ int in_sched_functions(unsigned long addr)
+@@ -8634,7 +8744,9 @@ int in_sched_functions(unsigned long addr)
   * Every task in system belongs to this group at bootup.
   */
  struct task_group root_task_group;
@@ -655,7 +608,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  
  /* Cacheline aligned slab cache for task_group */
  static struct kmem_cache *task_group_cache __ro_after_init;
-@@ -8924,6 +9037,8 @@ void __might_resched(const char *file, int line, unsigned int offsets)
+@@ -8924,6 +9036,8 @@ void __might_resched(const char *file, int line, unsigned int offsets)
  	print_preempt_disable_ip(offsets & MIGHT_RESCHED_PREEMPT_MASK,
  				 preempt_disable_ip);
  
@@ -664,7 +617,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  	dump_stack();
  	add_taint(TAINT_WARN, LOCKDEP_STILL_OK);
  }
-@@ -9280,6 +9395,7 @@ static int cpu_cgroup_css_online(struct cgroup_subsys_state *css)
+@@ -9280,6 +9394,7 @@ static int cpu_cgroup_css_online(struct cgroup_subsys_state *css)
  	cpu_util_update_eff(css);
  #endif
  
@@ -672,7 +625,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  	return 0;
  }
  
-@@ -9332,6 +9448,8 @@ static void cpu_cgroup_attach(struct cgroup_taskset *tset)
+@@ -9332,6 +9447,8 @@ static void cpu_cgroup_attach(struct cgroup_taskset *tset)
  
  	cgroup_taskset_for_each(task, css, tset)
  		sched_move_task(task, false);
@@ -681,7 +634,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  }
  
  static void cpu_cgroup_cancel_attach(struct cgroup_taskset *tset)
-@@ -9511,6 +9629,27 @@ static int cpu_uclamp_max_show(struct seq_file *sf, void *v)
+@@ -9511,6 +9628,27 @@ static int cpu_uclamp_max_show(struct seq_file *sf, void *v)
  	cpu_uclamp_print(sf, UCLAMP_MAX);
  	return 0;
  }
@@ -709,7 +662,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  #endif /* CONFIG_UCLAMP_TASK_GROUP */
  
  #ifdef CONFIG_GROUP_SCHED_WEIGHT
-@@ -10020,6 +10159,12 @@ static struct cftype cpu_legacy_files[] = {
+@@ -10020,6 +10158,12 @@ static struct cftype cpu_legacy_files[] = {
  		.seq_show = cpu_uclamp_max_show,
  		.write = cpu_uclamp_max_write,
  	},
@@ -722,7 +675,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
  #endif
  	{ }	/* Terminate */
  };
-@@ -10285,6 +10430,12 @@ static struct cftype cpu_files[] = {
+@@ -10285,6 +10429,12 @@ static struct cftype cpu_files[] = {
  		.seq_show = cpu_uclamp_max_show,
  		.write = cpu_uclamp_max_write,
  	},
