@@ -31,10 +31,10 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  arch/arm64/configs/rockpi4_gki.fragment  |  80 +++
  arch/x86/configs/allmodconfig.fragment   |  13 +
  arch/x86/configs/crashdump_defconfig     |  81 +++
- arch/x86/configs/gki_defconfig           | 724 +++++++++++++++++++++
+ arch/x86/configs/gki_defconfig           | 722 +++++++++++++++++++++
  arch/x86/configs/microdroid_defconfig    | 245 +++++++
  build.config.db845c                      |   3 -
- 13 files changed, 2713 insertions(+), 3 deletions(-)
+ 13 files changed, 2711 insertions(+), 3 deletions(-)
  create mode 100644 arch/arm/configs/allmodconfig.fragment
  create mode 100644 arch/arm64/configs/allmodconfig.fragment
  create mode 100644 arch/arm64/configs/amlogic_gki.fragment
@@ -1847,7 +1847,7 @@ diff --git a/arch/x86/configs/gki_defconfig b/arch/x86/configs/gki_defconfig
 new file mode 100644
 --- /dev/null
 +++ b/arch/x86/configs/gki_defconfig
-@@ -0,0 +1,724 @@
+@@ -0,0 +1,722 @@
 +CONFIG_KERNEL_LZ4=y
 +CONFIG_AUDIT=y
 +CONFIG_TIME_KUNIT_TEST=m
@@ -2234,7 +2234,6 @@ new file mode 100644
 +# CONFIG_WLAN_VENDOR_ZYDAS is not set
 +# CONFIG_WLAN_VENDOR_QUANTENNA is not set
 +CONFIG_WWAN=m
-+# CONFIG_WWAN_DEBUGFS is not set
 +CONFIG_INPUT_EVDEV=y
 +CONFIG_INPUT_KUNIT_TEST=m
 +CONFIG_KEYBOARD_GPIO=y
@@ -2566,7 +2565,6 @@ new file mode 100644
 +CONFIG_PROVE_LOCKING=y
 +# CONFIG_PROVE_RAW_LOCK_NESTING is not set
 +CONFIG_HIST_TRIGGERS=y
-+CONFIG_UNWINDER_FRAME_POINTER=y
 +CONFIG_KUNIT=m
 +CONFIG_KUNIT_DEBUGFS=y
 +CONFIG_KUNIT_TEST=m

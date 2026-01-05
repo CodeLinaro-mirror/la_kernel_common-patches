@@ -22,8 +22,8 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  arch/arm64/Kconfig |   2 +-
  init/Kconfig       |   2 +
- init/Kconfig.gki   | 348 +++++++++++++++++++++++++++++++++++++++++++++
- 3 files changed, 351 insertions(+), 1 deletion(-)
+ init/Kconfig.gki   | 351 +++++++++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 354 insertions(+), 1 deletion(-)
  create mode 100644 init/Kconfig.gki
 
 diff --git a/arch/arm64/Kconfig b/arch/arm64/Kconfig
@@ -51,7 +51,7 @@ diff --git a/init/Kconfig.gki b/init/Kconfig.gki
 new file mode 100644
 --- /dev/null
 +++ b/init/Kconfig.gki
-@@ -0,0 +1,348 @@
+@@ -0,0 +1,351 @@
 +config GKI_HIDDEN_DRM_CONFIGS
 +	bool "Hidden DRM configs needed for GKI"
 +	select AUXILIARY_BUS if (X86)
@@ -60,6 +60,9 @@ new file mode 100644
 +	select DRM_MIPI_DSI
 +	select DRM_PRIVACY_SCREEN if (X86)
 +	select DRM_TTM if (HAS_IOMEM && DRM)
++	select DRM_BRIDGE_CONNECTOR if (DRM_DISPLAY_HELPER)
++	select DRM_DISPLAY_HDCP_HELPER if (DRM_DISPLAY_HELPER)
++	select DRM_DISPLAY_HDMI_HELPER if (DRM_DISPLAY_HELPER)
 +	select HMM_MIRROR if (DRM)
 +	select VIDEOMODE_HELPERS
 +	select WANT_DEV_COREDUMP

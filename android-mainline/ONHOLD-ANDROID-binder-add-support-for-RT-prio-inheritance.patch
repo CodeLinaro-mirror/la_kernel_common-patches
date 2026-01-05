@@ -32,11 +32,11 @@ Signed-off-by: Matthias Maennich <maennich@google.com>
 Signed-off-by: Eric Biggers <ebiggers@google.com>
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
- drivers/android/binder.c            | 255 +++++++++++++++++++++++++---
+ drivers/android/binder.c            | 254 +++++++++++++++++++++++++---
  drivers/android/binder_internal.h   |  30 +++-
  drivers/android/binder_trace.h      |  24 +++
  include/uapi/linux/android/binder.h |  48 ++++++
- 4 files changed, 328 insertions(+), 29 deletions(-)
+ 4 files changed, 327 insertions(+), 29 deletions(-)
 
 diff --git a/drivers/android/binder.c b/drivers/android/binder.c
 --- a/drivers/android/binder.c
@@ -454,11 +454,6 @@ diff --git a/drivers/android/binder.c b/drivers/android/binder.c
  		   node->has_strong_ref, node->has_weak_ref,
  		   node->local_strong_refs, node->local_weak_refs,
  		   node->internal_strong_refs, count, node->tmp_refs);
-@@ -7156,3 +7358,4 @@ device_initcall(binder_init);
- 
- #define CREATE_TRACE_POINTS
- #include "binder_trace.h"
-+EXPORT_TRACEPOINT_SYMBOL_GPL(binder_transaction_received);
 diff --git a/drivers/android/binder_internal.h b/drivers/android/binder_internal.h
 --- a/drivers/android/binder_internal.h
 +++ b/drivers/android/binder_internal.h
