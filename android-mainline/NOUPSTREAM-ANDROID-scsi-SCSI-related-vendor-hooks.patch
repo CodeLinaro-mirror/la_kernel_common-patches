@@ -37,7 +37,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
 --- a/drivers/android/vendor_hooks.c
 +++ b/drivers/android/vendor_hooks.c
-@@ -52,11 +52,15 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_cpufreq_online);
+@@ -53,11 +53,15 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_cpufreq_online);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_cpu_cgroup_attach);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_cpu_cgroup_online);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_ufs_fill_prdt);

@@ -52,8 +52,8 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
 +#include <trace/hooks/cpuidle_psci.h>
  #include <trace/hooks/vmscan.h>
  #include <trace/hooks/syscall_check.h>
- #include <trace/hooks/timer.h>
-@@ -31,6 +34,8 @@
+ #include <trace/hooks/reboot.h>
+@@ -32,6 +35,8 @@
   * associated with them) to allow external modules to probe them.
   */
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_do_send_sig_info);
@@ -62,7 +62,7 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_mpam_set);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_wq_lockup_pool);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_ipi_stop);
-@@ -51,6 +56,9 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_syscall_prctl_finished);
+@@ -52,6 +57,9 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_syscall_prctl_finished);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_cgroup_attach);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_iommu_setup_dma_ops);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_ptype_head);
@@ -70,8 +70,8 @@ diff --git a/drivers/android/vendor_hooks.c b/drivers/android/vendor_hooks.c
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_cpuidle_psci_enter);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_cpuidle_psci_exit);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_set_balance_anon_file_reclaim);
+ EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_hw_protection_shutdown);
  EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_check_mmap_file);
- EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_check_bpf_syscall);
 diff --git a/drivers/cpuidle/cpuidle-psci.c b/drivers/cpuidle/cpuidle-psci.c
 --- a/drivers/cpuidle/cpuidle-psci.c
 +++ b/drivers/cpuidle/cpuidle-psci.c

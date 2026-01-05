@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 7d0a66e4bb90 Linux v6.18
-# Matches android-mainline c7e117640d8d ("Merge tag 'v6.18' into android-mainline")
+# Matches android-mainline 093b79759e57 ("ANDROID: sched: add vendor hook to modify affinity")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch

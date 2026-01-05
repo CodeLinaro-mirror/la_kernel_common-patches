@@ -84,11 +84,12 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  drivers/base/arch_topology.c       |   5 +
  drivers/cpufreq/cpufreq.c          |   8 +
  include/linux/sched.h              |   4 +
- include/trace/hooks/sched.h        | 343 +++++++++++++++++++++++++++++
+ include/trace/hooks/sched.h        | 349 +++++++++++++++++++++++++++++
  include/trace/hooks/vendor_hooks.h |   9 +
  init/init_task.c                   |   2 +
  kernel/fork.c                      |   7 +
  kernel/sched/Makefile              |   1 +
+ kernel/sched/core.c                |   4 +-
  kernel/sched/deadline.c            |   1 +
  kernel/sched/ext.c                 |   1 +
  kernel/sched/fair.c                | 121 +++++++++-
@@ -97,10 +98,10 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  kernel/sched/sched.h               |   8 +
  kernel/sched/syscalls.c            |   8 +
  kernel/sched/topology.c            |  10 +-
- kernel/sched/vendor_hooks.c        |  92 ++++++++
+ kernel/sched/vendor_hooks.c        |  93 ++++++++
  kernel/sched/wait.c                |   6 +-
  net/core/sock.c                    |  13 +-
- 20 files changed, 661 insertions(+), 12 deletions(-)
+ 21 files changed, 671 insertions(+), 13 deletions(-)
  create mode 100644 include/trace/hooks/sched.h
  create mode 100644 kernel/sched/vendor_hooks.c
 
@@ -202,7 +203,7 @@ diff --git a/include/trace/hooks/sched.h b/include/trace/hooks/sched.h
 new file mode 100644
 --- /dev/null
 +++ b/include/trace/hooks/sched.h
-@@ -0,0 +1,343 @@
+@@ -0,0 +1,349 @@
 +/* SPDX-License-Identifier: GPL-2.0 */
 +#undef TRACE_SYSTEM
 +#define TRACE_SYSTEM sched
@@ -541,6 +542,12 @@ new file mode 100644
 +DECLARE_HOOK(android_vh_dump_dl_server,
 +	TP_PROTO(struct sched_dl_entity *dl_se, struct task_struct *p),
 +	TP_ARGS(dl_se, p));
++
++struct affinity_context;
++DECLARE_RESTRICTED_HOOK(android_rvh_set_cpus_allowed_ptr,
++	TP_PROTO(struct task_struct *p, struct affinity_context *ctx, bool *skip_user_ptr),
++	TP_ARGS(p, ctx, skip_user_ptr), 1);
++
 +/* macro versions of hooks are no longer required */
 +
 +#endif /* _TRACE_HOOK_SCHED_H */
@@ -620,6 +627,26 @@ diff --git a/kernel/sched/Makefile b/kernel/sched/Makefile
  obj-y += build_policy.o
  obj-y += build_utility.o
 +obj-$(CONFIG_ANDROID_VENDOR_HOOKS) += vendor_hooks.o
+diff --git a/kernel/sched/core.c b/kernel/sched/core.c
+--- a/kernel/sched/core.c
++++ b/kernel/sched/core.c
+@@ -3203,13 +3203,15 @@ int __set_cpus_allowed_ptr(struct task_struct *p, struct affinity_context *ctx)
+ {
+ 	struct rq_flags rf;
+ 	struct rq *rq;
++	bool skip_user_ptr = false;
+ 
++	trace_android_rvh_set_cpus_allowed_ptr(p, ctx, &skip_user_ptr);
+ 	rq = task_rq_lock(p, &rf);
+ 	/*
+ 	 * Masking should be skipped if SCA_USER or any of the SCA_MIGRATE_*
+ 	 * flags are set.
+ 	 */
+-	if (p->user_cpus_ptr &&
++	if (!skip_user_ptr && p->user_cpus_ptr &&
+ 	    !(ctx->flags & (SCA_USER | SCA_MIGRATE_ENABLE | SCA_MIGRATE_DISABLE)) &&
+ 	    cpumask_and(rq->scratch_mask, ctx->new_mask, p->user_cpus_ptr))
+ 		ctx->new_mask = rq->scratch_mask;
 diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
 --- a/kernel/sched/deadline.c
 +++ b/kernel/sched/deadline.c
@@ -1230,7 +1257,7 @@ diff --git a/kernel/sched/vendor_hooks.c b/kernel/sched/vendor_hooks.c
 new file mode 100644
 --- /dev/null
 +++ b/kernel/sched/vendor_hooks.c
-@@ -0,0 +1,92 @@
+@@ -0,0 +1,93 @@
 +// SPDX-License-Identifier: GPL-2.0-only
 +/* vendor_hook.c
 + *
@@ -1323,6 +1350,7 @@ new file mode 100644
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_update_load_avg_cfs_rq);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_update_rt_rq_load_avg_internal);
 +EXPORT_TRACEPOINT_SYMBOL_GPL(android_vh_dump_dl_server);
++EXPORT_TRACEPOINT_SYMBOL_GPL(android_rvh_set_cpus_allowed_ptr);
 diff --git a/kernel/sched/wait.c b/kernel/sched/wait.c
 --- a/kernel/sched/wait.c
 +++ b/kernel/sched/wait.c
