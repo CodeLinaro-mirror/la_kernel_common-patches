@@ -19,9 +19,8 @@ Signed-off-by: Will McVicker <willmcvicker@google.com>
 Signed-off-by: Will McVicker <willmcvicker@google.com>
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
- drivers/base/arch_topology.c  | 3 +++
- include/linux/arch_topology.h | 1 +
- 2 files changed, 4 insertions(+)
+ drivers/base/arch_topology.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/drivers/base/arch_topology.c b/drivers/base/arch_topology.c
 --- a/drivers/base/arch_topology.c
@@ -43,13 +42,3 @@ diff --git a/drivers/base/arch_topology.c b/drivers/base/arch_topology.c
  	trace_android_vh_update_topology_flags_workfn(NULL);
  	pr_debug("sched_domain hierarchy rebuilt, flags updated\n");
  	update_topology = 0;
-diff --git a/include/linux/arch_topology.h b/include/linux/arch_topology.h
---- a/include/linux/arch_topology.h
-+++ b/include/linux/arch_topology.h
-@@ -90,5 +90,6 @@ void reset_cpu_topology(void);
- int parse_acpi_topology(void);
- void freq_inv_set_max_ratio(int cpu, u64 max_rate);
- #endif
-+extern bool topology_update_done;
- 
- #endif /* _LINUX_ARCH_TOPOLOGY_H_ */
