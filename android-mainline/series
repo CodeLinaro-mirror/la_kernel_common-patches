@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 500920fa7681 Linux v6.18-7947-g500920fa7681
-# Matches android-mainline ee658a8116f6 ("Merge 500920fa7681 ("Merge tag 'gpio-updates-for-v6.19-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/brgl/linux") into android-mainline")
+# Matches android-mainline 030b463d201a ("Revert "arm64: select HAVE_SHARED_GPIOS for ARCH_QCOM"")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -25,6 +25,7 @@ Revert-kbuild-remove-EXTRA_-FLAGS-support.patch
 Revert-eventpoll-fix-sphinx-documentation-build-warning.patch
 Revert-eventpoll-Fix-semi-unbounded-recursion.patch
 Revert-PCI-dwc-Add-support-for-ELBI-resource-mapping.patch
+Revert-arm64-select-HAVE_SHARED_GPIOS-for-ARCH_QCOM.patch
 _____ANNOTATION-pending-upstream_____.patch
 ONHOLD-FROMLIST-dma-buf-dma-heap-Keep-track-of-the-heap-device-struct.patch
 ONHOLD-FROMLIST-dma-buf-system_heap-Add-a-system-uncached-heap-re-using-the-system-heap.patch
