@@ -86,7 +86,6 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  include/linux/sched.h              |   3 +
  include/trace/hooks/sched.h        | 349 +++++++++++++++++++++++++++++
  include/trace/hooks/vendor_hooks.h |   9 +
- init/init_task.c                   |   2 +
  kernel/fork.c                      |   7 +
  kernel/sched/Makefile              |   1 +
  kernel/sched/deadline.c            |   1 +
@@ -100,7 +99,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  kernel/sched/vendor_hooks.c        |  93 ++++++++
  kernel/sched/wait.c                |   6 +-
  net/core/sock.c                    |  13 +-
- 20 files changed, 669 insertions(+), 12 deletions(-)
+ 19 files changed, 667 insertions(+), 12 deletions(-)
  create mode 100644 include/trace/hooks/sched.h
  create mode 100644 kernel/sched/vendor_hooks.c
 
@@ -567,18 +566,6 @@ diff --git a/include/trace/hooks/vendor_hooks.h b/include/trace/hooks/vendor_hoo
 +#define DECLARE_RESTRICTED_HOOK(name, proto, args, cond)		\
 +	DECLARE_EVENT_NOP(name, PARAMS(proto), PARAMS(args))
 +#endif
-diff --git a/init/init_task.c b/init/init_task.c
---- a/init/init_task.c
-+++ b/init/init_task.c
-@@ -250,6 +250,8 @@ struct task_struct init_task __aligned(L1_CACHE_BYTES) = {
- #ifdef CONFIG_SECCOMP_FILTER
- 	.seccomp	= { .filter_count = ATOMIC_INIT(0) },
- #endif
-+	.android_vendor_data1 = {0, },
-+	.android_oem_data1 = {0, },
- };
- EXPORT_SYMBOL(init_task);
- 
 diff --git a/kernel/fork.c b/kernel/fork.c
 --- a/kernel/fork.c
 +++ b/kernel/fork.c

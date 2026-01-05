@@ -33,8 +33,7 @@ Signed-off-by: Jaskaran Singh <quic_jasksing@quicinc.com>
  drivers/android/Kconfig        |  36 ++++++
  include/linux/android_kabi.h   | 209 +++++++++++++++++++++++++++++++++
  include/linux/android_vendor.h |  15 +++
- init/init_task.c               |   2 +
- 4 files changed, 262 insertions(+)
+ 3 files changed, 260 insertions(+)
  create mode 100644 include/linux/android_kabi.h
 
 diff --git a/drivers/android/Kconfig b/drivers/android/Kconfig
@@ -325,17 +324,3 @@ diff --git a/include/linux/android_vendor.h b/include/linux/android_vendor.h
 +#endif
 +
  #endif /* _ANDROID_VENDOR_H */
-diff --git a/init/init_task.c b/init/init_task.c
---- a/init/init_task.c
-+++ b/init/init_task.c
-@@ -250,8 +250,10 @@ struct task_struct init_task __aligned(L1_CACHE_BYTES) = {
- #ifdef CONFIG_SECCOMP_FILTER
- 	.seccomp	= { .filter_count = ATOMIC_INIT(0) },
- #endif
-+#ifdef CONFIG_ANDROID_VENDOR_OEM_DATA
- 	.android_vendor_data1 = {0, },
- 	.android_oem_data1 = {0, },
-+#endif
- };
- EXPORT_SYMBOL(init_task);
- 

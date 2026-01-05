@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 1dce50698a5c Linux v6.18-780-g1dce50698a5c
-# Matches android-mainline d223b4666e73 ("Merge 1dce50698a5c ("Merge tag 'core-uaccess-2025-11-30' of git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip") into android-mainline")
+# Matches android-mainline c8ba276726e9 ("ANDROID: init_task: remove explicit zero-initialization")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
