@@ -964,7 +964,7 @@ new file mode 100644
 +impl Ashmem {
 +    fn set_name(&self, reader: UserSliceReader) -> Result<isize> {
 +        let mut buf = [0u8; ASHMEM_NAME_LEN];
-+        let name = reader.strcpy_into_buf(&mut buf)?.as_bytes();
++        let name = reader.strcpy_into_buf(&mut buf)?.to_bytes();
 +
 +        let mut v = KVec::with_capacity(name.len(), GFP_KERNEL)?;
 +        v.extend_from_slice(name, GFP_KERNEL)?;
@@ -1460,7 +1460,7 @@ new file mode 100644
 +    alloc::AllocError,
 +    bindings, c_str,
 +    ffi::{c_int, c_long, c_ulong, c_void},
-+    str::CStr,
++    str::{CStr, CStrExt as _},
 +    types::ForeignOwnable,
 +};
 +
@@ -1855,7 +1855,7 @@ new file mode 100644
 +        let mut data = [0; 16];
 +        let len = iov.copy_from_iter(&mut data[..15]);
 +        data[len] = 0;
-+        let data = CStr::from_bytes_with_nul(&data[..len + 1])?;
++        let data = CStr::from_bytes_with_nul(&data[..len + 1]).map_err(|_| EINVAL)?;
 +        T::set(kstrtobool(data)?)?;
 +        Ok(len)
 +    }

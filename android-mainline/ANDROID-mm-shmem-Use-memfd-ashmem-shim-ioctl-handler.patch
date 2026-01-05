@@ -18,9 +18,23 @@ Change-Id: I0bf57ac5a90dba66e5c2c32beff70bcf9d26db6b
 directives in mm/shmem.c]
 Signed-off-by: Isaac J. Manjarres <isaacmanjarres@google.com>
 ---
- mm/shmem.c | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ mm/Kconfig |  3 ++-
+ mm/shmem.c | 19 +++++++++++++++++++
+ 2 files changed, 21 insertions(+), 1 deletion(-)
 
+diff --git a/mm/Kconfig b/mm/Kconfig
+--- a/mm/Kconfig
++++ b/mm/Kconfig
+@@ -1242,7 +1242,8 @@ config MEMFD_CREATE
+ 
+ config MEMFD_ASHMEM_SHIM
+ 	bool "Memfd ashmem ioctl compatibility support"
+-	depends on MEMFD_CREATE
++	default y
++	depends on MEMFD_CREATE && ASHMEM_C
+ 	help
+ 	  This provides compatibility support for ashmem ioctl commands against
+ 	  memfd file descriptors. This is useful for compatibility on Android
 diff --git a/mm/shmem.c b/mm/shmem.c
 --- a/mm/shmem.c
 +++ b/mm/shmem.c
@@ -35,7 +49,18 @@ diff --git a/mm/shmem.c b/mm/shmem.c
  #define VM_ACCT(size)    (PAGE_ALIGN(size) >> PAGE_SHIFT)
  
  /* Pretend that each entry is of this size in directory's i_size */
-@@ -5217,6 +5221,12 @@ static const struct file_operations shmem_file_operations = {
+@@ -5204,6 +5208,10 @@ static const struct address_space_operations shmem_aops = {
+ 	.error_remove_folio = shmem_error_remove_folio,
+ };
+ 
++#ifdef CONFIG_ASHMEM_RUST
++extern long ashmem_memfd_ioctl(struct file *file, unsigned int cmd, unsigned long arg);
++#endif
++
+ static const struct file_operations shmem_file_operations = {
+ 	.mmap		= shmem_mmap,
+ 	.open		= shmem_file_open,
+@@ -5217,6 +5225,17 @@ static const struct file_operations shmem_file_operations = {
  	.splice_write	= iter_file_splice_write,
  	.fallocate	= shmem_fallocate,
  #endif
@@ -43,6 +68,11 @@ diff --git a/mm/shmem.c b/mm/shmem.c
 +	.unlocked_ioctl	= memfd_ashmem_shim_ioctl,
 +#ifdef CONFIG_COMPAT
 +	.compat_ioctl	= memfd_ashmem_shim_compat_ioctl,
++#endif
++#elif defined CONFIG_ASHMEM_RUST
++	.unlocked_ioctl = ashmem_memfd_ioctl,
++#ifdef CONFIG_COMPAT
++	.compat_ioctl = ashmem_memfd_ioctl,
 +#endif
 +#endif
  };

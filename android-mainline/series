@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 784faa8eca82 Linux v6.18-2142-g784faa8eca82
-# Matches android-mainline c808f8375789 ("Merge 784faa8eca82 ("Merge tag 'rust-6.19' of git://git.kernel.org/pub/scm/linux/kernel/git/ojeda/linux") into android-mainline")
+# Matches android-mainline 2e871304d6f5 ("ANDROID: ashmem_rust: switch to 'core::ffi::CStr'")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -55,7 +55,6 @@ ANDROID-ashmem-update-header-file-for-Rust.patch
 ANDROID-rust-Add-helper-to-set-lockdep-class-for-rw_semaphores.patch
 ANDROID-rust-file-Add-a-helper-for-reading-file-size-from-an-inode.patch
 ANDROID-ashmem_rust-Port-rust-ashmem-driver-from-android16-6.12.patch
-ANDROID-mm-shmem-Match-memfd-ioctl-handler-with-the-ashmem-version.patch
 _____ANNOTATION-kbuild-changes_____.patch
 ANDROID-GKI-scripts-Makefile-update-the-lz4-command.patch
 ANDROID-Clang-LTO-Only-set-fvisibility-hidden-for-x86.patch
