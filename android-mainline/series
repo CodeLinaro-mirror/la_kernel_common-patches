@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 1b5dd29869b1 Linux v6.18-484-g1b5dd29869b1
-# Matches android-mainline a473752e652b ("ANDROID: Update OWNERS{,_DrNo}")
+# Applies onto upstream b53440f8e5a1 Linux v6.18-504-gb53440f8e5a1
+# Matches android-mainline abd177c4f58a ("Merge b53440f8e5a1 ("Merge tag 'locking-core-2025-12-01' of git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
