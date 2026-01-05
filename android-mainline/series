@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 63e6995005be Linux v6.18-636-g63e6995005be
-# Matches android-mainline 3faa3f1f037c ("ANDROID: gki_defconfig: disable UNWIND_PATCH_PAC_INTO_SCS")
+# Applies onto upstream 6c26fbe8c9d3 Linux v6.18-675-g6c26fbe8c9d3
+# Matches android-mainline b94261dc2cda ("Merge 6c26fbe8c9d3 ("Merge tag 'perf-core-2025-12-01' of git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
