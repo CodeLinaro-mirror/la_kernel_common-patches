@@ -22,14 +22,14 @@ Change-Id: I2f06b2b79dbcbf197cb23d68b3c2f6786191e19d
 Signed-off-by: Matthias Maennich <maennich@google.com>
 Signed-off-by: Lee Jones <joneslee@google.com>
 ---
- BUILD.bazel               | 3349 +++++++++++++++++++++++++++++++++++++
+ BUILD.bazel               | 3351 +++++++++++++++++++++++++++++++++++++
  Makefile                  |    4 +
  bazel/abi.bzl             |  156 ++
  bazel/constants.scl       |    6 +
  bazel/modules.bzl         |   16 +
  bazel/modules_private.bzl |  332 ++++
  modules.bzl               |   34 +
- 7 files changed, 3897 insertions(+)
+ 7 files changed, 3899 insertions(+)
  create mode 100644 BUILD.bazel
  create mode 100644 bazel/abi.bzl
  create mode 100644 bazel/constants.scl
@@ -41,7 +41,7 @@ diff --git a/BUILD.bazel b/BUILD.bazel
 new file mode 100644
 --- /dev/null
 +++ b/BUILD.bazel
-@@ -0,0 +1,3349 @@
+@@ -0,0 +1,3351 @@
 +# SPDX-License-Identifier: GPL-2.0
 +# Copyright (C) 2021 The Android Open Source Project
 +
@@ -96,6 +96,7 @@ new file mode 100644
 +    "Image",
 +    "Image.lz4",
 +    "Image.gz",
++    "Image.lzma",
 +    "modules",
 +]
 +
@@ -108,6 +109,7 @@ new file mode 100644
 +    "": "67108864",
 +    "lz4": "53477376",
 +    "gz": "47185920",
++    "lzma": "47185920",
 +}
 +
 +_GKI_X86_64_BOOT_IMAGE_SIZES = {
