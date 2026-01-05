@@ -61,7 +61,7 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 diff --git a/block/bio.c b/block/bio.c
 --- a/block/bio.c
 +++ b/block/bio.c
-@@ -270,6 +270,9 @@ void bio_init(struct bio *bio, struct block_device *bdev, struct bio_vec *table,
+@@ -271,6 +271,9 @@ void bio_init(struct bio *bio, struct block_device *bdev, struct bio_vec *table,
  #endif
  #ifdef CONFIG_BLK_INLINE_ENCRYPTION
  	bio->bi_crypt_context = NULL;
@@ -719,7 +719,7 @@ diff --git a/include/linux/blk-crypto.h b/include/linux/blk-crypto.h
 diff --git a/include/linux/blk_types.h b/include/linux/blk_types.h
 --- a/include/linux/blk_types.h
 +++ b/include/linux/blk_types.h
-@@ -247,6 +247,9 @@ struct bio {
+@@ -259,6 +259,9 @@ struct bio {
  
  #ifdef CONFIG_BLK_INLINE_ENCRYPTION
  	struct bio_crypt_ctx	*bi_crypt_context;

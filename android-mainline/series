@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 784faa8eca82 Linux v6.18-2142-g784faa8eca82
-# Matches android-mainline 2e871304d6f5 ("ANDROID: ashmem_rust: switch to 'core::ffi::CStr'")
+# Applies onto upstream 477e31fd1e81 Linux v6.18-4337-g477e31fd1e81
+# Matches android-mainline ccf4fe000a86 ("Merge 477e31fd1e81 ("Merge tag 'erofs-for-6.19-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/xiang/erofs") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
