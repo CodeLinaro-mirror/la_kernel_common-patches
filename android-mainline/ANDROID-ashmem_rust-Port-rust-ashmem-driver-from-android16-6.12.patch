@@ -2162,7 +2162,7 @@ diff --git a/rust/bindings/bindings_helper.h b/rust/bindings/bindings_helper.h
  #include <linux/miscdevice.h>
  #include <linux/of_device.h>
  #include <linux/pci.h>
-@@ -77,6 +79,7 @@
+@@ -78,6 +80,7 @@
  #include <linux/regulator/consumer.h>
  #include <linux/sched.h>
  #include <linux/security.h>
@@ -2170,7 +2170,7 @@ diff --git a/rust/bindings/bindings_helper.h b/rust/bindings/bindings_helper.h
  #include <linux/slab.h>
  #include <linux/task_work.h>
  #include <linux/tracepoint.h>
-@@ -84,6 +87,8 @@
+@@ -85,6 +88,8 @@
  #include <linux/workqueue.h>
  #include <linux/xarray.h>
  #include <trace/events/rust_sample.h>
@@ -2179,7 +2179,7 @@ diff --git a/rust/bindings/bindings_helper.h b/rust/bindings/bindings_helper.h
  
  #if defined(CONFIG_DRM_PANIC_SCREEN_QR_CODE)
  // Used by `#[export]` in `drivers/gpu/drm/drm_panic_qr.rs`.
-@@ -115,3 +120,9 @@ const vm_flags_t RUST_CONST_HELPER_VM_MERGEABLE = VM_MERGEABLE;
+@@ -116,3 +121,9 @@ const vm_flags_t RUST_CONST_HELPER_VM_MERGEABLE = VM_MERGEABLE;
  #include "../../drivers/android/binder/rust_binder_events.h"
  #include "../../drivers/android/binder/page_range_helper.h"
  #endif
