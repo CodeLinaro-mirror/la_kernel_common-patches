@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream 6dfafbd0299a Linux v6.18-6705-g6dfafbd0299a
-# Matches android-mainline 4340d8bb6209 ("Merge 6dfafbd0299a ("Merge tag 'drm-next-2025-12-03' of https://gitlab.freedesktop.org/drm/kernel") into android-mainline")
+# Matches android-mainline e224cfeb61fe ("Revert "ANDROID: dma-buf: heaps: Allow cma heaps to be configured as a module"")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch

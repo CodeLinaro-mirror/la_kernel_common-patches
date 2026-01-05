@@ -25,9 +25,9 @@ Signed-off-by: Lee Jones <joneslee@google.com>
 ---
  drivers/dma-buf/dma-buf.c     |  2 ++
  drivers/dma-buf/dma-heap.c    | 13 +++++++++---
- drivers/dma-buf/heaps/Kconfig |  2 +-
+ drivers/dma-buf/heaps/Kconfig |  4 ++--
  include/linux/dma-heap.h      | 39 +++++++++++++++++++++++++++++++++++
- 4 files changed, 52 insertions(+), 4 deletions(-)
+ 4 files changed, 53 insertions(+), 5 deletions(-)
 
 diff --git a/drivers/dma-buf/dma-buf.c b/drivers/dma-buf/dma-buf.c
 --- a/drivers/dma-buf/dma-buf.c
@@ -116,13 +116,21 @@ diff --git a/drivers/dma-buf/dma-heap.c b/drivers/dma-buf/dma-heap.c
 diff --git a/drivers/dma-buf/heaps/Kconfig b/drivers/dma-buf/heaps/Kconfig
 --- a/drivers/dma-buf/heaps/Kconfig
 +++ b/drivers/dma-buf/heaps/Kconfig
-@@ -1,5 +1,5 @@
+@@ -1,12 +1,12 @@
  config DMABUF_HEAPS_SYSTEM
 -	bool "DMA-BUF System Heap"
 +	tristate "DMA-BUF System Heap"
  	depends on DMABUF_HEAPS
  	help
  	  Choose this option to enable the system dmabuf heap. The system heap
+ 	  is backed by pages from the buddy allocator. If in doubt, say Y.
+ 
+ config DMABUF_HEAPS_CMA
+-	tristate "DMA-BUF CMA Heap"
++	bool "DMA-BUF CMA Heap"
+ 	depends on DMABUF_HEAPS && DMA_CMA
+ 	help
+ 	  Choose this option to enable dma-buf CMA heap. This heap is backed
 diff --git a/include/linux/dma-heap.h b/include/linux/dma-heap.h
 --- a/include/linux/dma-heap.h
 +++ b/include/linux/dma-heap.h
