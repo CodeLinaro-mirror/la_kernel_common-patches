@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream db74a7d02ae2 Linux v6.18-360-gdb74a7d02ae2
-# Matches android-mainline d9ac6b8d26e2 ("ANDROID: incfs: add delegated_inode to vfs api")
+# Applies onto upstream 1b5dd29869b1 Linux v6.18-484-g1b5dd29869b1
+# Matches android-mainline 34ce78d599ad ("Merge 1b5dd29869b1 ("Merge tag 'vfs-6.19-rc1.fd_prepare.fs' of git://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
