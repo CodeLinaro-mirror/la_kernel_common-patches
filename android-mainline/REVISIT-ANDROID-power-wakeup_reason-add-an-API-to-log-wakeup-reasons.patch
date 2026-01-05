@@ -109,7 +109,7 @@ diff --git a/drivers/base/power/main.c b/drivers/base/power/main.c
  	}
  
  	device_unlock(dev);
-@@ -2248,6 +2256,9 @@ int dpm_prepare(pm_message_t state)
+@@ -2249,6 +2257,9 @@ int dpm_prepare(pm_message_t state)
  		} else {
  			dev_info(dev, "not prepared for power transition: code %d\n",
  				 error);

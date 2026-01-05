@@ -1,8 +1,8 @@
 #
 # android-mainline patches
 #
-# Applies onto upstream 500920fa7681 Linux v6.18-7947-g500920fa7681
-# Matches android-mainline 030b463d201a ("Revert "arm64: select HAVE_SHARED_GPIOS for ARCH_QCOM"")
+# Applies onto upstream 7b8653a5799b Linux v6.18-8088-g7b8653a5799b
+# Matches android-mainline 01709d1e9658 ("Merge 7b8653a5799b ("Merge tag 'leds-next-6.19' of git://git.kernel.org/pub/scm/linux/kernel/git/lee/leds") into android-mainline")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
