@@ -2,7 +2,7 @@
 # android-mainline patches
 #
 # Applies onto upstream b53440f8e5a1 Linux v6.18-504-gb53440f8e5a1
-# Matches android-mainline abd177c4f58a ("Merge b53440f8e5a1 ("Merge tag 'locking-core-2025-12-01' of git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip") into android-mainline")
+# Matches android-mainline 39d6a2ed3374 ("ANDROID: OWNERS: Remove mention to removed file fs/fuse/OWNERS")
 # Status: Tested
 #
 Revert-sched-core-Prevent-race-condition-between-cpuset-and-__sched_setscheduler.patch
@@ -97,7 +97,6 @@ ANDROID-dma-buf-Add-support-to-get-flags-associated-with-a-buffer.patch
 ANDROID-dma-heap-Add-proper-kref-handling-on-dma-buf-heaps.patch
 ANDROID-dma-heap-Refactor-code-to-allow-for-future-in-kernel-users.patch
 ANDROID-dma-heap-Rework-allocation-calls-to-return-struct-dma_buf-instead-of-fd.patch
-ANDROID-virtio-disable-virtio_dma_buf-callback-checks-with-CFI.patch
 ANDROID-dma-buf-heaps-Allow-cma-heaps-to-be-configured-as-a-module.patch
 _____ANNOTATION-driver-framework-and-misc-driver-changes_____.patch
 Revert-clk-Emit-a-stern-warning-with-writable-debugfs-enabled.patch

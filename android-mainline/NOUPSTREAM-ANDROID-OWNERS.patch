@@ -40,15 +40,15 @@ Signed-off-by: Lee Jones <joneslee@google.com>
  include/OWNERS                                |  1 +
  include/linux/OWNERS                          |  4 +++
  include/trace/events/OWNERS                   |  1 +
- include/uapi/linux/OWNERS                     |  3 ++
- kernel/sched/OWNERS                           |  3 ++
+ include/uapi/linux/OWNERS                     |  2 ++
+ kernel/sched/OWNERS                           |  2 ++
  mm/OWNERS                                     |  3 ++
  net/OWNERS                                    |  2 ++
  tools/testing/OWNERS                          |  3 ++
  tools/testing/android/OWNERS                  |  3 ++
  tools/testing/selftests/OWNERS                |  3 ++
  .../selftests/filesystems/incfs/OWNERS        |  2 ++
- 24 files changed, 104 insertions(+)
+ 24 files changed, 102 insertions(+)
  create mode 100644 Documentation/ABI/testing/OWNERS
  create mode 100644 Documentation/filesystems/OWNERS
  create mode 100644 OWNERS
@@ -161,7 +161,7 @@ new file mode 100644
 +++ b/arch/arm64/OWNERS
 @@ -0,0 +1,4 @@
 +per-file crypto/**=file:/crypto/OWNERS
-+per-file {include,kernel,kvm,lib}/**=mzyngier@google.com,willdeacon@google.com
++per-file {include,kernel,kvm,lib}/**=willdeacon@google.com
 +per-file mm/**=file:/mm/OWNERS
 +per-file net/**=file:/net/OWNERS
 diff --git a/arch/x86/OWNERS b/arch/x86/OWNERS
@@ -240,16 +240,14 @@ diff --git a/include/uapi/linux/OWNERS b/include/uapi/linux/OWNERS
 new file mode 100644
 --- /dev/null
 +++ b/include/uapi/linux/OWNERS
-@@ -0,0 +1,3 @@
+@@ -0,0 +1,2 @@
 +per-file f2fs**=file:/fs/f2fs/OWNERS
-+per-file fuse**=file:/fs/fuse/OWNERS
 +per-file net**=file:/net/OWNERS
 diff --git a/kernel/sched/OWNERS b/kernel/sched/OWNERS
 new file mode 100644
 --- /dev/null
 +++ b/kernel/sched/OWNERS
-@@ -0,0 +1,3 @@
-+elavila@google.com
+@@ -0,0 +1,2 @@
 +qperret@google.com
 +tkjos@google.com
 diff --git a/mm/OWNERS b/mm/OWNERS

@@ -25,13 +25,13 @@ Signed-off-by: Isaac J. Manjarres <isaacmanjarres@google.com>
  drivers/staging/android/Makefile              |   4 +-
  drivers/staging/android/ashmem.h              |   9 +
  drivers/staging/android/ashmem_range.rs       | 543 +++++++++++++
- drivers/staging/android/ashmem_rust.rs        | 758 ++++++++++++++++++
+ drivers/staging/android/ashmem_rust.rs        | 759 ++++++++++++++++++
  drivers/staging/android/ashmem_rust_exports.c |  22 +
  drivers/staging/android/ashmem_shrinker.rs    | 338 ++++++++
  drivers/staging/android/ashmem_toggle.rs      | 108 +++
  drivers/staging/android/shmem.rs              | 246 ++++++
  rust/bindings/bindings_helper.h               |  11 +
- 10 files changed, 2049 insertions(+), 1 deletion(-)
+ 10 files changed, 2050 insertions(+), 1 deletion(-)
  create mode 100644 drivers/staging/android/ashmem_range.rs
  create mode 100644 drivers/staging/android/ashmem_rust.rs
  create mode 100644 drivers/staging/android/ashmem_rust_exports.c
@@ -655,7 +655,7 @@ diff --git a/drivers/staging/android/ashmem_rust.rs b/drivers/staging/android/as
 new file mode 100644
 --- /dev/null
 +++ b/drivers/staging/android/ashmem_rust.rs
-@@ -0,0 +1,758 @@
+@@ -0,0 +1,759 @@
 +// SPDX-License-Identifier: GPL-2.0
 +
 +// Copyright (C) 2024 Google LLC.
@@ -793,6 +793,7 @@ new file mode 100644
 +    inner: Mutex<AshmemInner>,
 +}
 +
++#[pin_data]
 +struct AshmemInner {
 +    size: usize,
 +    prot_mask: usize,
